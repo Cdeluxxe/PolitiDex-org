@@ -35261,6 +35261,1084 @@
             "note": "Signed May 28, 2021 and published June 3, 2021 at 86 FR 29927. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
           }
         ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 86 FR 6843",
+        "title": "Declassification of Certain Materials Related to the FBI's Crossfire Hurricane Investigation",
+        "actedAt": "2021-01-19",
+        "publishedAt": "2021-01-25",
+        "term": "45",
+        "frCitation": "86 FR 6843",
+        "frDocumentNumber": "2021-01717",
+        "sourceUrl": "https://www.federalregister.gov/documents/2021/01/25/2021-01717/declassification-of-certain-materials-related-to-the-fbis-crossfire-hurricane-investigation",
+        "sourceLabel": "Federal Register — Presidential Memorandum of January 19, 2021, 86 FR 6843",
+        "issues": [
+          {
+            "issueKey": "gov_transparency",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Ordered the declassification and release, to the maximum extent possible, of FBI Crossfire Hurricane investigation materials, while accepting the redactions the FBI said were most crucial to keep classified.",
+            "rationale": "The memorandum states that the materials in the binder should be declassified to the maximum extent possible and accepts the redactions proposed by the FBI on January 17, 2021."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2021-01-25",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 86 FR 6843 document record, 86 FR 6843",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/25/2021-01717/declassification-of-certain-materials-related-to-the-fbis-crossfire-hurricane-investigation",
+            "note": "Signed January 19, 2021 and published January 25, 2021 at 86 FR 6843. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 86 FR 7789",
+        "title": "Presidential Determination on the Pursuant to Section 1245(d)(4)(B) and (C) of the National Defense Authorization Act for FY 2012",
+        "actedAt": "2021-01-14",
+        "publishedAt": "2021-02-02",
+        "term": "45",
+        "frCitation": "86 FR 7789",
+        "frDocumentNumber": "2021-02251",
+        "sourceUrl": "https://www.federalregister.gov/documents/2021/02/02/2021-02251/presidential-determination-on-the-pursuant-to-section-1245d4b-and-c-of-the-national-defense",
+        "sourceLabel": "Federal Register — Presidential Memorandum of January 14, 2021, 86 FR 7789",
+        "issues": [
+          {
+            "issueKey": "iran_policy",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Found that oil supplies from countries other than Iran are sufficient to allow a significant cut in purchases of Iranian oil, keeping the basis for sanctions on Iran's oil sales in place, as earlier determinations also found.",
+            "rationale": "The determination finds, as earlier determinations also found, that there is a sufficient supply of petroleum and petroleum products from countries other than Iran to permit a significant reduction in the volume purchased from Iran. This sustains pressure on Iran's oil revenue, recorded as advances on iran_policy."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2021-02-02",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 86 FR 7789 document record, 86 FR 7789",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/02/02/2021-02251/presidential-determination-on-the-pursuant-to-section-1245d4b-and-c-of-the-national-defense",
+            "note": "Signed January 14, 2021 and published February 2, 2021 at 86 FR 7789. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 86 FR 7787",
+        "title": "Delegation of Authority Under Section 614(a)(2) of the Foreign Assistance Act of 1961",
+        "actedAt": "2021-01-13",
+        "publishedAt": "2021-02-02",
+        "term": "45",
+        "frCitation": "86 FR 7787",
+        "frDocumentNumber": "2021-02250",
+        "sourceUrl": "https://www.federalregister.gov/documents/2021/02/02/2021-02250/delegation-of-authority-under-section-614a2-of-the-foreign-assistance-act-of-1961",
+        "sourceLabel": "Federal Register — Presidential Memorandum of January 13, 2021, 86 FR 7787",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2021-02-02",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 86 FR 7787 document record, 86 FR 7787",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/02/02/2021-02250/delegation-of-authority-under-section-614a2-of-the-foreign-assistance-act-of-1961",
+            "note": "Signed January 13, 2021 and published February 2, 2021 at 86 FR 7787. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 86 FR 2949",
+        "title": "Providing an Order of Succession Within the United States International Development Finance Corporation",
+        "actedAt": "2021-01-08",
+        "publishedAt": "2021-01-13",
+        "term": "45",
+        "frCitation": "86 FR 2949",
+        "frDocumentNumber": "2021-00829",
+        "sourceUrl": "https://www.federalregister.gov/documents/2021/01/13/2021-00829/providing-an-order-of-succession-within-the-united-states-international-development-finance",
+        "sourceLabel": "Federal Register — Presidential Memorandum of January 8, 2021, 86 FR 2949",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2021-01-13",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 86 FR 2949 document record, 86 FR 2949",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/13/2021-00829/providing-an-order-of-succession-within-the-united-states-international-development-finance",
+            "note": "Signed January 8, 2021 and published January 13, 2021 at 86 FR 2949. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 86 FR 435",
+        "title": "Authorizing the City of Pharr, Texas, To Construct, Connect, Operate, and Maintain Bridge Facilities at the International Boundary Between the United States and Mexico",
+        "actedAt": "2020-12-31",
+        "publishedAt": "2021-01-06",
+        "term": "45",
+        "frCitation": "86 FR 435",
+        "frDocumentNumber": "2021-00041",
+        "sourceUrl": "https://www.federalregister.gov/documents/2021/01/06/2021-00041/authorizing-the-city-of-pharr-texas-to-construct-connect-operate-and-maintain-bridge-facilities-at",
+        "sourceLabel": "Federal Register — Presidential Memorandum of December 31, 2020, 86 FR 435",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2021-01-06",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 86 FR 435 document record, 86 FR 435",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/06/2021-00041/authorizing-the-city-of-pharr-texas-to-construct-connect-operate-and-maintain-bridge-facilities-at",
+            "note": "Signed December 31, 2020 and published January 6, 2021 at 86 FR 435. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10128",
+        "title": "To Take Certain Actions Under the African Growth and Opportunity Act and for Other Purposes",
+        "actedAt": "2020-12-22",
+        "publishedAt": "2020-12-29",
+        "term": "45",
+        "frCitation": "85 FR 85491",
+        "frDocumentNumber": "2020-28878",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/12/29/2020-28878/to-take-certain-actions-under-the-african-growth-and-opportunity-act-and-for-other-purposes",
+        "sourceLabel": "Federal Register — Proclamation 10128, 85 FR 85491",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-12-29",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10128 document record, 85 FR 85491",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/12/29/2020-28878/to-take-certain-actions-under-the-african-growth-and-opportunity-act-and-for-other-purposes",
+            "note": "Signed December 22, 2020 and published December 29, 2020 at 85 FR 85491. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 82873",
+        "title": "National Strategy for Space Nuclear Power and Propulsion",
+        "actedAt": "2020-12-16",
+        "publishedAt": "2020-12-21",
+        "term": "45",
+        "frCitation": "85 FR 82873",
+        "frDocumentNumber": "2020-28272",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/12/21/2020-28272/national-strategy-for-space-nuclear-power-and-propulsion",
+        "sourceLabel": "Federal Register — Presidential Memorandum of December 16, 2020, 85 FR 82873",
+        "issues": [
+          {
+            "issueKey": "nuclear_power",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Set a national strategy to develop and use nuclear power and propulsion systems, including radioisotope systems and fission reactors, for spacecraft, rovers and lunar surface operations.",
+            "rationale": "Space Policy Directive-6 sets policy and a strategy for space nuclear power and propulsion systems, including radioisotope power systems and fission reactors used for power or propulsion."
+          },
+          {
+            "issueKey": "tech_innovation",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Directed development of space nuclear power and propulsion to enable missions where solar and chemical power fall short.",
+            "rationale": "The directive states that space nuclear systems can allow operation in environments in which solar and chemical power are inadequate."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-12-21",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 82873 document record, 85 FR 82873",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/12/21/2020-28272/national-strategy-for-space-nuclear-power-and-propulsion",
+            "note": "Signed December 16, 2020 and published December 21, 2020 at 85 FR 82873. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 81775",
+        "title": "Providing an Order of Succession Within the Office of Personnel Management",
+        "actedAt": "2020-12-10",
+        "publishedAt": "2020-12-16",
+        "term": "45",
+        "frCitation": "85 FR 81775",
+        "frDocumentNumber": "2020-27893",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/12/16/2020-27893/providing-an-order-of-succession-within-the-office-of-personnel-management",
+        "sourceLabel": "Federal Register — Presidential Memorandum of December 10, 2020, 85 FR 81775",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-12-16",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 81775 document record, 85 FR 81775",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/12/16/2020-27893/providing-an-order-of-succession-within-the-office-of-personnel-management",
+            "note": "Signed December 10, 2020 and published December 16, 2020 at 85 FR 81775. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 78945",
+        "title": "Extension of Governors' Use of the National Guard To Respond to COVID-19 and To Facilitate Economic Recovery",
+        "actedAt": "2020-12-03",
+        "publishedAt": "2020-12-08",
+        "term": "45",
+        "frCitation": "85 FR 78945",
+        "frDocumentNumber": "2020-27068",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/12/08/2020-27068/extension-of-governors-use-of-the-national-guard-to-respond-to-covid-19-and-to-facilitate-economic",
+        "sourceLabel": "Federal Register — Presidential Memorandum of December 3, 2020, 85 FR 78945",
+        "issues": [
+          {
+            "issueKey": "pandemic_preparedness",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in most states through March 31, 2021.",
+            "rationale": "The memorandum directs FEMA to fund emergency assistance activities that states and territories undertake using their National Guard forces to prevent, mitigate and respond to COVID-19, under the Stafford Act."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-12-08",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 78945 document record, 85 FR 78945",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/12/08/2020-27068/extension-of-governors-use-of-the-national-guard-to-respond-to-covid-19-and-to-facilitate-economic",
+            "note": "Signed December 3, 2020 and published December 8, 2020 at 85 FR 78945. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 78947",
+        "title": "Extension of Governors' Use of the National Guard To Respond to COVID-19 and To Facilitate Economic Recovery",
+        "actedAt": "2020-12-03",
+        "publishedAt": "2020-12-08",
+        "term": "45",
+        "frCitation": "85 FR 78947",
+        "frDocumentNumber": "2020-27069",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/12/08/2020-27069/extension-of-governors-use-of-the-national-guard-to-respond-to-covid-19-and-to-facilitate-economic",
+        "sourceLabel": "Federal Register — Presidential Memorandum of December 3, 2020, 85 FR 78947",
+        "issues": [
+          {
+            "issueKey": "pandemic_preparedness",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in most states through March 31, 2021.",
+            "rationale": "The memorandum directs FEMA to fund emergency assistance activities that states and territories undertake using their National Guard forces to prevent, mitigate and respond to COVID-19, under the Stafford Act."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-12-08",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 78947 document record, 85 FR 78947",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/12/08/2020-27069/extension-of-governors-use-of-the-national-guard-to-respond-to-covid-19-and-to-facilitate-economic",
+            "note": "Signed December 3, 2020 and published December 8, 2020 at 85 FR 78947. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 54883",
+        "title": "Extension of the Use of the National Guard To Respond to COVID-19 and To Facilitate Economic Recovery",
+        "actedAt": "2020-08-29",
+        "publishedAt": "2020-09-02",
+        "term": "45",
+        "frCitation": "85 FR 54883",
+        "frDocumentNumber": "2020-19599",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/09/02/2020-19599/extension-of-the-use-of-the-national-guard-to-respond-to-covid-19-and-to-facilitate-economic",
+        "sourceLabel": "Federal Register — Presidential Memorandum of August 29, 2020, 85 FR 54883",
+        "issues": [
+          {
+            "issueKey": "pandemic_preparedness",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in most states through March 31, 2021.",
+            "rationale": "The memorandum directs FEMA to fund emergency assistance activities that states and territories undertake using their National Guard forces to prevent, mitigate and respond to COVID-19, under the Stafford Act."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-09-02",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 54883 document record, 85 FR 54883",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/09/02/2020-19599/extension-of-the-use-of-the-national-guard-to-respond-to-covid-19-and-to-facilitate-economic",
+            "note": "Signed August 29, 2020 and published September 2, 2020 at 85 FR 54883. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 49223",
+        "title": "Extension of the Use of the National Guard To Respond to COVID-19 and To Facilitate Economic Recovery",
+        "actedAt": "2020-08-07",
+        "publishedAt": "2020-08-12",
+        "term": "45",
+        "frCitation": "85 FR 49223",
+        "frDocumentNumber": "2020-17784",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/08/12/2020-17784/extension-of-the-use-of-the-national-guard-to-respond-to-covid-19-and-to-facilitate-economic",
+        "sourceLabel": "Federal Register — Presidential Memorandum of August 7, 2020, 85 FR 49223",
+        "issues": [
+          {
+            "issueKey": "pandemic_preparedness",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in most states through March 31, 2021.",
+            "rationale": "The memorandum directs FEMA to fund emergency assistance activities that states and territories undertake using their National Guard forces to prevent, mitigate and respond to COVID-19, under the Stafford Act."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-08-12",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 49223 document record, 85 FR 49223",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/08/12/2020-17784/extension-of-the-use-of-the-national-guard-to-respond-to-covid-19-and-to-facilitate-economic",
+            "note": "Signed August 7, 2020 and published August 12, 2020 at 85 FR 49223. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 49225",
+        "title": "Extension of the Use of the National Guard To Respond to COVID-19 and To Facilitate Economic Recovery",
+        "actedAt": "2020-08-07",
+        "publishedAt": "2020-08-12",
+        "term": "45",
+        "frCitation": "85 FR 49225",
+        "frDocumentNumber": "2020-17786",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/08/12/2020-17786/extension-of-the-use-of-the-national-guard-to-respond-to-covid-19-and-to-facilitate-economic",
+        "sourceLabel": "Federal Register — Presidential Memorandum of August 7, 2020, 85 FR 49225",
+        "issues": [
+          {
+            "issueKey": "pandemic_preparedness",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in most states through March 31, 2021.",
+            "rationale": "The memorandum directs FEMA to fund emergency assistance activities that states and territories undertake using their National Guard forces to prevent, mitigate and respond to COVID-19, under the Stafford Act."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-08-12",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 49225 document record, 85 FR 49225",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/08/12/2020-17786/extension-of-the-use-of-the-national-guard-to-respond-to-covid-19-and-to-facilitate-economic",
+            "note": "Signed August 7, 2020 and published August 12, 2020 at 85 FR 49225. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 49227",
+        "title": "Extension of the Use of the National Guard To Respond to COVID-19 and To Facilitate Economic Recovery",
+        "actedAt": "2020-08-07",
+        "publishedAt": "2020-08-12",
+        "term": "45",
+        "frCitation": "85 FR 49227",
+        "frDocumentNumber": "2020-17788",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/08/12/2020-17788/extension-of-the-use-of-the-national-guard-to-respond-to-covid-19-and-to-facilitate-economic",
+        "sourceLabel": "Federal Register — Presidential Memorandum of August 7, 2020, 85 FR 49227",
+        "issues": [
+          {
+            "issueKey": "pandemic_preparedness",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in most states through March 31, 2021.",
+            "rationale": "The memorandum directs FEMA to fund emergency assistance activities that states and territories undertake using their National Guard forces to prevent, mitigate and respond to COVID-19, under the Stafford Act."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-08-12",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 49227 document record, 85 FR 49227",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/08/12/2020-17788/extension-of-the-use-of-the-national-guard-to-respond-to-covid-19-and-to-facilitate-economic",
+            "note": "Signed August 7, 2020 and published August 12, 2020 at 85 FR 49227. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 47885",
+        "title": "Extension of the Use of the National Guard To Respond to COVID-19 and To Facilitate Economic Recovery",
+        "actedAt": "2020-08-03",
+        "publishedAt": "2020-08-06",
+        "term": "45",
+        "frCitation": "85 FR 47885",
+        "frDocumentNumber": "2020-17370",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/08/06/2020-17370/extension-of-the-use-of-the-national-guard-to-respond-to-covid-19-and-to-facilitate-economic",
+        "sourceLabel": "Federal Register — Presidential Memorandum of August 3, 2020, 85 FR 47885",
+        "issues": [
+          {
+            "issueKey": "pandemic_preparedness",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in most states through March 31, 2021.",
+            "rationale": "The memorandum directs FEMA to fund emergency assistance activities that states and territories undertake using their National Guard forces to prevent, mitigate and respond to COVID-19, under the Stafford Act."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-08-06",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 47885 document record, 85 FR 47885",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/08/06/2020-17370/extension-of-the-use-of-the-national-guard-to-respond-to-covid-19-and-to-facilitate-economic",
+            "note": "Signed August 3, 2020 and published August 6, 2020 at 85 FR 47885. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 47887",
+        "title": "Extension of the Use of the National Guard To Respond to COVID-19 and To Facilitate Economic Recovery",
+        "actedAt": "2020-08-03",
+        "publishedAt": "2020-08-06",
+        "term": "45",
+        "frCitation": "85 FR 47887",
+        "frDocumentNumber": "2020-17371",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/08/06/2020-17371/extension-of-the-use-of-the-national-guard-to-respond-to-covid-19-and-to-facilitate-economic",
+        "sourceLabel": "Federal Register — Presidential Memorandum of August 3, 2020, 85 FR 47887",
+        "issues": [
+          {
+            "issueKey": "pandemic_preparedness",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in most states through March 31, 2021.",
+            "rationale": "The memorandum directs FEMA to fund emergency assistance activities that states and territories undertake using their National Guard forces to prevent, mitigate and respond to COVID-19, under the Stafford Act."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-08-06",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 47887 document record, 85 FR 47887",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/08/06/2020-17371/extension-of-the-use-of-the-national-guard-to-respond-to-covid-19-and-to-facilitate-economic",
+            "note": "Signed August 3, 2020 and published August 6, 2020 at 85 FR 47887. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 47889",
+        "title": "Extension of the Use of the National Guard To Respond to COVID-19 and To Facilitate Economic Recovery",
+        "actedAt": "2020-08-03",
+        "publishedAt": "2020-08-06",
+        "term": "45",
+        "frCitation": "85 FR 47889",
+        "frDocumentNumber": "2020-17386",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/08/06/2020-17386/extension-of-the-use-of-the-national-guard-to-respond-to-covid-19-and-to-facilitate-economic",
+        "sourceLabel": "Federal Register — Presidential Memorandum of August 3, 2020, 85 FR 47889",
+        "issues": [
+          {
+            "issueKey": "pandemic_preparedness",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in most states through March 31, 2021.",
+            "rationale": "The memorandum directs FEMA to fund emergency assistance activities that states and territories undertake using their National Guard forces to prevent, mitigate and respond to COVID-19, under the Stafford Act."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-08-06",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 47889 document record, 85 FR 47889",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/08/06/2020-17386/extension-of-the-use-of-the-national-guard-to-respond-to-covid-19-and-to-facilitate-economic",
+            "note": "Signed August 3, 2020 and published August 6, 2020 at 85 FR 47889. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 72889",
+        "title": "Delegation of Authority for Fiscal Year 2021 Cost Estimates and Annual Reports to the Congress for the Land and Water Conservation Fund",
+        "actedAt": "2020-11-09",
+        "publishedAt": "2020-11-13",
+        "term": "45",
+        "frCitation": "85 FR 72889",
+        "frDocumentNumber": "2020-25295",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/11/13/2020-25295/delegation-of-authority-for-fiscal-year-2021-cost-estimates-and-annual-reports-to-the-congress-for",
+        "sourceLabel": "Federal Register — Presidential Memorandum of November 9, 2020, 85 FR 72889",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-11-13",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 72889 document record, 85 FR 72889",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/11/13/2020-25295/delegation-of-authority-for-fiscal-year-2021-cost-estimates-and-annual-reports-to-the-congress-for",
+            "note": "Signed November 9, 2020 and published November 13, 2020 at 85 FR 72889. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 74255",
+        "title": "Delegation of Authority Under Section 506(a)(1) of the Foreign Assistance Act of 1961, as Amended",
+        "actedAt": "2020-11-07",
+        "publishedAt": "2020-11-20",
+        "term": "45",
+        "frCitation": "85 FR 74255",
+        "frDocumentNumber": "2020-25860",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/11/20/2020-25860/delegation-of-authority-under-section-506a1-of-the-foreign-assistance-act-of-1961-as-amended",
+        "sourceLabel": "Federal Register — Presidential Memorandum of November 7, 2020, 85 FR 74255",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-11-20",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 74255 document record, 85 FR 74255",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/11/20/2020-25860/delegation-of-authority-under-section-506a1-of-the-foreign-assistance-act-of-1961-as-amended",
+            "note": "Signed November 7, 2020 and published November 20, 2020 at 85 FR 74255. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10107",
+        "title": "To Modify Duty-Free Treatment Under the Generalized System of Preferences and for Other Purposes",
+        "actedAt": "2020-10-30",
+        "publishedAt": "2020-11-04",
+        "term": "45",
+        "frCitation": "85 FR 70027",
+        "frDocumentNumber": "2020-24589",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/11/04/2020-24589/to-modify-duty-free-treatment-under-the-generalized-system-of-preferences-and-for-other-purposes",
+        "sourceLabel": "Federal Register — Proclamation 10107, 85 FR 70027",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-11-04",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10107 document record, 85 FR 70027",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/11/04/2020-24589/to-modify-duty-free-treatment-under-the-generalized-system-of-preferences-and-for-other-purposes",
+            "note": "Signed October 30, 2020 and published November 4, 2020 at 85 FR 70027. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 71213",
+        "title": "Certification Pursuant to Section 6(E) of the Comprehensive Peace inSudan Act of 2004 (Public Law 108-497), as Amended by the DarfurPeace and Accountability Act of 2006 (Public Law 109-344)",
+        "actedAt": "2020-10-26",
+        "publishedAt": "2020-11-06",
+        "term": "45",
+        "frCitation": "85 FR 71213",
+        "frDocumentNumber": "2020-24901",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/11/06/2020-24901/certification-pursuant-to-section-6e-of-the-comprehensive-peace-insudan-act-of-2004-public-law",
+        "sourceLabel": "Federal Register — Presidential Memorandum of October 26, 2020, 85 FR 71213",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-11-06",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 71213 document record, 85 FR 71213",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/11/06/2020-24901/certification-pursuant-to-section-6e-of-the-comprehensive-peace-insudan-act-of-2004-public-law",
+            "note": "Signed October 26, 2020 and published November 6, 2020 at 85 FR 71213. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 68715",
+        "title": "Delegation of Authority Under Section 404(c) of the Child Soldiers Prevention Act of 2008",
+        "actedAt": "2020-10-14",
+        "publishedAt": "2020-10-30",
+        "term": "45",
+        "frCitation": "85 FR 68715",
+        "frDocumentNumber": "2020-24246",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/10/30/2020-24246/delegation-of-authority-under-section-404c-of-the-child-soldiers-prevention-act-of-2008",
+        "sourceLabel": "Federal Register — Presidential Memorandum of October 14, 2020, 85 FR 68715",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-10-30",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 68715 document record, 85 FR 68715",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/10/30/2020-24246/delegation-of-authority-under-section-404c-of-the-child-soldiers-prevention-act-of-2008",
+            "note": "Signed October 14, 2020 and published October 30, 2020 at 85 FR 68715. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 69117",
+        "title": "Presidential Determination and Certification With Respect to the Child Soldiers Prevention Act of 2008",
+        "actedAt": "2020-10-14",
+        "publishedAt": "2020-10-30",
+        "term": "45",
+        "frCitation": "85 FR 69117",
+        "frDocumentNumber": "2020-24292",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/10/30/2020-24292/presidential-determination-and-certification-with-respect-to-the-child-soldiers-prevention-act-of",
+        "sourceLabel": "Federal Register — Presidential Memorandum of October 14, 2020, 85 FR 69117",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-10-30",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 69117 document record, 85 FR 69117",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/10/30/2020-24292/presidential-determination-and-certification-with-respect-to-the-child-soldiers-prevention-act-of",
+            "note": "Signed October 14, 2020 and published October 30, 2020 at 85 FR 69117. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 65631",
+        "title": "Delegation of Authority Under 15 U.S.C. 634c(b)(3)(B)",
+        "actedAt": "2020-10-09",
+        "publishedAt": "2020-10-15",
+        "term": "45",
+        "frCitation": "85 FR 65631",
+        "frDocumentNumber": "2020-23026",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/10/15/2020-23026/delegation-of-authority-under-15-usc-634cb3b",
+        "sourceLabel": "Federal Register — Presidential Memorandum of October 9, 2020, 85 FR 65631",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-10-15",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 65631 document record, 85 FR 65631",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/10/15/2020-23026/delegation-of-authority-under-15-usc-634cb3b",
+            "note": "Signed October 9, 2020 and published October 15, 2020 at 85 FR 65631. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 63981",
+        "title": "Authorizing Express Pipeline, LLC, To Operate and Maintain Existing Pipeline Facilities at the International Boundary Between the United States and Canada",
+        "actedAt": "2020-10-03",
+        "publishedAt": "2020-10-08",
+        "term": "45",
+        "frCitation": "85 FR 63981",
+        "frDocumentNumber": "2020-22511",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/10/08/2020-22511/authorizing-express-pipeline-llc-to-operate-and-maintain-existing-pipeline-facilities-at-the",
+        "sourceLabel": "Federal Register — Presidential Memorandum of October 3, 2020, 85 FR 63981",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-10-08",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 63981 document record, 85 FR 63981",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/10/08/2020-22511/authorizing-express-pipeline-llc-to-operate-and-maintain-existing-pipeline-facilities-at-the",
+            "note": "Signed October 3, 2020 and published October 8, 2020 at 85 FR 63981. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 63985",
+        "title": "Authorizing Front Range Pipeline, LLC, To Operate and Maintain Existing Pipeline Facilities at the International Boundary Between the United States and Canada",
+        "actedAt": "2020-10-03",
+        "publishedAt": "2020-10-08",
+        "term": "45",
+        "frCitation": "85 FR 63985",
+        "frDocumentNumber": "2020-22521",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/10/08/2020-22521/authorizing-front-range-pipeline-llc-to-operate-and-maintain-existing-pipeline-facilities-at-the",
+        "sourceLabel": "Federal Register — Presidential Memorandum of October 3, 2020, 85 FR 63985",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-10-08",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 63985 document record, 85 FR 63985",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/10/08/2020-22521/authorizing-front-range-pipeline-llc-to-operate-and-maintain-existing-pipeline-facilities-at-the",
+            "note": "Signed October 3, 2020 and published October 8, 2020 at 85 FR 63985. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 63989",
+        "title": "Authorizing NuStar Logistics, L.P., To Operate and Maintain Existing Pipeline Facilities at the International Boundary Between the United States and Mexico",
+        "actedAt": "2020-10-03",
+        "publishedAt": "2020-10-08",
+        "term": "45",
+        "frCitation": "85 FR 63989",
+        "frDocumentNumber": "2020-22526",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/10/08/2020-22526/authorizing-nustar-logistics-lp-to-operate-and-maintain-existing-pipeline-facilities-at-the",
+        "sourceLabel": "Federal Register — Presidential Memorandum of October 3, 2020, 85 FR 63989",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-10-08",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 63989 document record, 85 FR 63989",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/10/08/2020-22526/authorizing-nustar-logistics-lp-to-operate-and-maintain-existing-pipeline-facilities-at-the",
+            "note": "Signed October 3, 2020 and published October 8, 2020 at 85 FR 63989. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 62191",
+        "title": "Authorizing the Alaska to Alberta Railway Development Corporation To Construct, Connect, Operate, and Maintain Railway Facilities at the International Boundary Between the United States and Canada",
+        "actedAt": "2020-09-28",
+        "publishedAt": "2020-10-02",
+        "term": "45",
+        "frCitation": "85 FR 62191",
+        "frDocumentNumber": "2020-21964",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/10/02/2020-21964/authorizing-the-alaska-to-alberta-railway-development-corporation-to-construct-connect-operate-and",
+        "sourceLabel": "Federal Register — Presidential Memorandum of September 28, 2020, 85 FR 62191",
+        "issues": [
+          {
+            "issueKey": "infrastructure",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Granted the Alaska to Alberta Railway Development Corporation a permit to build and run a new railway crossing at the Canadian border.",
+            "rationale": "The permit grants permission to construct, connect, operate and maintain railway border facilities at the international border."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-10-02",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 62191 document record, 85 FR 62191",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/10/02/2020-21964/authorizing-the-alaska-to-alberta-railway-development-corporation-to-construct-connect-operate-and",
+            "note": "Signed September 28, 2020 and published October 2, 2020 at 85 FR 62191. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 71209",
+        "title": "Presidential Determination With Respect to the Efforts of Foreign Governments Regarding Trafficking in Persons",
+        "actedAt": "2020-09-28",
+        "publishedAt": "2020-11-06",
+        "term": "45",
+        "frCitation": "85 FR 71209",
+        "frDocumentNumber": "2020-24894",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/11/06/2020-24894/presidential-determination-with-respect-to-the-efforts-of-foreign-governments-regarding-trafficking",
+        "sourceLabel": "Federal Register — Presidential Memorandum of September 28, 2020, 85 FR 71209",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-11-06",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 71209 document record, 85 FR 71209",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/11/06/2020-24894/presidential-determination-with-respect-to-the-efforts-of-foreign-governments-regarding-trafficking",
+            "note": "Signed September 28, 2020 and published November 6, 2020 at 85 FR 71209. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 60351",
+        "title": "Presidential Determination on Major Drug Transit or Major Illicit Drug Producing Countries for Fiscal Year 2021",
+        "actedAt": "2020-09-16",
+        "publishedAt": "2020-09-25",
+        "term": "45",
+        "frCitation": "85 FR 60351",
+        "frDocumentNumber": "2020-21390",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/09/25/2020-21390/presidential-determination-on-major-drug-transit-or-major-illicit-drug-producing-countries-for",
+        "sourceLabel": "Federal Register — Presidential Memorandum of September 16, 2020, 85 FR 60351",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-09-25",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 60351 document record, 85 FR 60351",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/09/25/2020-21390/presidential-determination-on-major-drug-transit-or-major-illicit-drug-producing-countries-for",
+            "note": "Signed September 16, 2020 and published September 25, 2020 at 85 FR 60351. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10071",
+        "title": "Revision to United States Marine Scientific Research Policy",
+        "actedAt": "2020-09-09",
+        "publishedAt": "2020-09-18",
+        "term": "45",
+        "frCitation": "85 FR 59165",
+        "frDocumentNumber": "2020-20847",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/09/18/2020-20847/revision-to-united-states-marine-scientific-research-policy",
+        "sourceLabel": "Federal Register — Proclamation 10071, 85 FR 59165",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-09-18",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10071 document record, 85 FR 59165",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/09/18/2020-20847/revision-to-united-states-marine-scientific-research-policy",
+            "note": "Signed September 9, 2020 and published September 18, 2020 at 85 FR 59165. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 56155",
+        "title": "Cybersecurity Principles for Space Systems",
+        "actedAt": "2020-09-04",
+        "publishedAt": "2020-09-10",
+        "term": "45",
+        "frCitation": "85 FR 56155",
+        "frDocumentNumber": "2020-20150",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/09/10/2020-20150/cybersecurity-principles-for-space-systems",
+        "sourceLabel": "Federal Register — Presidential Memorandum of September 4, 2020, 85 FR 56155",
+        "issues": [
+          {
+            "issueKey": "cybersecurity",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Set cybersecurity principles for space systems, directing that satellites and ground networks be protected from cyber attacks that could disrupt or destroy them.",
+            "rationale": "Space Policy Directive-5 states it is essential to protect space systems from cyber incidents and sets principles to address malicious cyber activities that can deny, degrade or disrupt space operations."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-09-10",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 56155 document record, 85 FR 56155",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/09/10/2020-20150/cybersecurity-principles-for-space-systems",
+            "note": "Signed September 4, 2020 and published September 10, 2020 at 85 FR 56155. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 60349",
+        "title": "Delegation of Certain Functions and Authorities Under the Global Fragility Act of 2019",
+        "actedAt": "2020-09-04",
+        "publishedAt": "2020-09-25",
+        "term": "45",
+        "frCitation": "85 FR 60349",
+        "frDocumentNumber": "2020-21389",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/09/25/2020-21389/delegation-of-certain-functions-and-authorities-under-the-global-fragility-act-of-2019",
+        "sourceLabel": "Federal Register — Presidential Memorandum of September 4, 2020, 85 FR 60349",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-09-25",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 60349 document record, 85 FR 60349",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/09/25/2020-21389/delegation-of-certain-functions-and-authorities-under-the-global-fragility-act-of-2019",
+            "note": "Signed September 4, 2020 and published September 25, 2020 at 85 FR 60349. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 55585",
+        "title": "Providing an Order of Succession Within the General Services Administration",
+        "actedAt": "2020-09-02",
+        "publishedAt": "2020-09-08",
+        "term": "45",
+        "frCitation": "85 FR 55585",
+        "frDocumentNumber": "2020-19963",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/09/08/2020-19963/providing-an-order-of-succession-within-the-general-services-administration",
+        "sourceLabel": "Federal Register — Presidential Memorandum of September 2, 2020, 85 FR 55585",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-09-08",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 55585 document record, 85 FR 55585",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/09/08/2020-19963/providing-an-order-of-succession-within-the-general-services-administration",
+            "note": "Signed September 2, 2020 and published September 8, 2020 at 85 FR 55585. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 60347",
+        "title": "Delegation of Authority To Submit to the Congress the Notifications and Explanations Specified in the Resolution of Advice and Consent to Ratification of the Agreement Between the United States of America and the International Atomic Energy Agency for the Application of Safeguards in the United States of America",
+        "actedAt": "2020-09-02",
+        "publishedAt": "2020-09-25",
+        "term": "45",
+        "frCitation": "85 FR 60347",
+        "frDocumentNumber": "2020-21388",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/09/25/2020-21388/delegation-of-authority-to-submit-to-the-congress-the-notifications-and-explanations-specified-in",
+        "sourceLabel": "Federal Register — Presidential Memorandum of September 2, 2020, 85 FR 60347",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-09-25",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 60347 document record, 85 FR 60347",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/09/25/2020-21388/delegation-of-authority-to-submit-to-the-congress-the-notifications-and-explanations-specified-in",
+            "note": "Signed September 2, 2020 and published September 25, 2020 at 85 FR 60347. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 46997",
+        "title": "Authorizing NuStar Logistics, L.P., To Construct, Connect, Operate, and Maintain Pipeline Facilities at the International Boundary Between the United States and Mexico",
+        "actedAt": "2020-07-29",
+        "publishedAt": "2020-08-03",
+        "term": "45",
+        "frCitation": "85 FR 46997",
+        "frDocumentNumber": "2020-17016",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/08/03/2020-17016/authorizing-nustar-logistics-lp-to-construct-connect-operate-and-maintain-pipeline-facilities-at-the",
+        "sourceLabel": "Federal Register — Presidential Memorandum of July 29, 2020, 85 FR 46997",
+        "issues": [
+          {
+            "issueKey": "energy_production",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Granted NuStar Logistics a permit to build and run a new pipeline crossing at the Mexican border in Hidalgo County, Texas, to carry hydrocarbons and petroleum products.",
+            "rationale": "The permit grants permission to construct, connect, operate and maintain pipeline border facilities for the transport of hydrocarbons and petroleum products between the United States and Mexico."
+          },
+          {
+            "issueKey": "permitting_reform",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Approved a cross-border permit for a new petroleum pipeline crossing in Texas.",
+            "rationale": "A presidential permit is the federal approval required for cross-border pipeline facilities; granting it allows construction of the new crossing."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-08-03",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 46997 document record, 85 FR 46997",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/08/03/2020-17016/authorizing-nustar-logistics-lp-to-construct-connect-operate-and-maintain-pipeline-facilities-at-the",
+            "note": "Signed July 29, 2020 and published August 3, 2020 at 85 FR 46997. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 47001",
+        "title": "Authorizing NuStar Logistics, L.P., To Operate and Maintain Existing Pipeline Facilities at the International Boundary Between the United States and Mexico",
+        "actedAt": "2020-07-29",
+        "publishedAt": "2020-08-03",
+        "term": "45",
+        "frCitation": "85 FR 47001",
+        "frDocumentNumber": "2020-17034",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/08/03/2020-17034/authorizing-nustar-logistics-lp-to-operate-and-maintain-existingpipeline-facilities-at-the",
+        "sourceLabel": "Federal Register — Presidential Memorandum of July 29, 2020, 85 FR 47001",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-08-03",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 47001 document record, 85 FR 47001",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/08/03/2020-17034/authorizing-nustar-logistics-lp-to-operate-and-maintain-existingpipeline-facilities-at-the",
+            "note": "Signed July 29, 2020 and published August 3, 2020 at 85 FR 47001. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 47009",
+        "title": "Authorizing the Kansas City Southern Railway Company To Construct, Connect, Operate, and Maintain Railway Bridge Facilities at the International Boundary Between the United States and Mexico",
+        "actedAt": "2020-07-29",
+        "publishedAt": "2020-08-03",
+        "term": "45",
+        "frCitation": "85 FR 47009",
+        "frDocumentNumber": "2020-17040",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/08/03/2020-17040/authorizing-the-kansas-city-southern-railway-company-to-construct-connect-operate-and-maintain",
+        "sourceLabel": "Federal Register — Presidential Memorandum of July 29, 2020, 85 FR 47009",
+        "issues": [
+          {
+            "issueKey": "infrastructure",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Granted the Kansas City Southern Railway Company a permit to build and run a new railway bridge crossing at the Mexican border at Laredo.",
+            "rationale": "The permit grants permission to construct, connect, operate and maintain railway bridge border facilities at the international border."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-08-03",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 47009 document record, 85 FR 47009",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/08/03/2020-17040/authorizing-the-kansas-city-southern-railway-company-to-construct-connect-operate-and-maintain",
+            "note": "Signed July 29, 2020 and published August 3, 2020 at 85 FR 47009. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 47005",
+        "title": "Authorizing TransCanada Keystone Pipeline, L.P., To Operate and Maintain Existing Pipeline Facilities at the International Boundary Between the United States and Canada",
+        "actedAt": "2020-07-29",
+        "publishedAt": "2020-08-03",
+        "term": "45",
+        "frCitation": "85 FR 47005",
+        "frDocumentNumber": "2020-17045",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/08/03/2020-17045/authorizing-transcanada-keystone-pipeline-lp-to-operate-and-maintain-existing-pipeline-facilities-at",
+        "sourceLabel": "Federal Register — Presidential Memorandum of July 29, 2020, 85 FR 47005",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-08-03",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 47005 document record, 85 FR 47005",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/08/03/2020-17045/authorizing-transcanada-keystone-pipeline-lp-to-operate-and-maintain-existing-pipeline-facilities-at",
+            "note": "Signed July 29, 2020 and published August 3, 2020 at 85 FR 47005. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
       }
     ]
   };

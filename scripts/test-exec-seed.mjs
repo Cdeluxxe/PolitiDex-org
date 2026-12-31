@@ -138,6 +138,8 @@ const MIGRATION_RELS = [
   "netlify/database/migrations/20270101001126_seed_exec_actions_wave37_trump_action_leads_group1.sql",
   // Wave 38: Trump action leads, batch 1, group 2 (Federal Register documents).
   "netlify/database/migrations/20270101001127_seed_exec_actions_wave38_trump_action_leads_group2.sql",
+  // Wave 39: Trump action leads, batch 1, group 3 (Federal Register documents).
+  "netlify/database/migrations/20270101001128_seed_exec_actions_wave39_trump_action_leads_group3.sql",
   // Not a wave: the forward migration that gives wave 13's two DCPD-only
   // documents their published_dcpd standing. Standing rows only.
   "netlify/database/migrations/20261108000000_vr_exec_dcpd_publication_standing.sql"
@@ -261,7 +263,7 @@ section("1 · shape and vocabulary");
 // Raised from 732 to 736 for the four wave 32 military strikes (December 2026).
 // Raised from 736 to 737 for the wave 33 Iran war letter (December 2026).
 // Raised from 738 to 748 for the ten wave 35 signed laws (December 2026).
-ok(ACTIONS.length === 826, `the seed carries eight hundred twenty-six actions — 5 from wave 1, 1 from wave 2, 11 from wave 3, 10 from wave 4, 9 from wave 5, 4 from wave 6, 8 from wave 7, 8 from wave 8, 1 from wave 9, 5 from wave 10, 15 from wave 11, 3 from wave 12, 3 from wave 13, 5 from wave 14, 1 from wave 15, 1 from wave 16, 8 from wave 17, 31 from wave 18, 1 from wave 19 EO 14387, 30 from wave 19 batch 2, 38 from wave 20 batch 3, 38 from wave 21 batch 4, 38 from wave 22 batch 5, 38 from wave 23 batch 6, 38 from wave 24 batch 7, 28 from wave 25 batch 8, 40 from wave 26 Term 1 batch 1, 40 from wave 27 Term 1 batch 2, 40 from wave 28 Term 1 batch 3, 40 from wave 29 Term 1 batch 4, 26 from wave 30 Term 1 batch 5, 168 from wave 31 Trump proclamations and memoranda, 4 from wave 32 military strikes, 1 from wave 33, 1 from wave 34 (got ${ACTIONS.length})`);
+ok(ACTIONS.length === 865, `the seed carries eight hundred sixty-five actions — 5 from wave 1, 1 from wave 2, 11 from wave 3, 10 from wave 4, 9 from wave 5, 4 from wave 6, 8 from wave 7, 8 from wave 8, 1 from wave 9, 5 from wave 10, 15 from wave 11, 3 from wave 12, 3 from wave 13, 5 from wave 14, 1 from wave 15, 1 from wave 16, 8 from wave 17, 31 from wave 18, 1 from wave 19 EO 14387, 30 from wave 19 batch 2, 38 from wave 20 batch 3, 38 from wave 21 batch 4, 38 from wave 22 batch 5, 38 from wave 23 batch 6, 38 from wave 24 batch 7, 28 from wave 25 batch 8, 40 from wave 26 Term 1 batch 1, 40 from wave 27 Term 1 batch 2, 40 from wave 28 Term 1 batch 3, 40 from wave 29 Term 1 batch 4, 26 from wave 30 Term 1 batch 5, 168 from wave 31 Trump proclamations and memoranda, 4 from wave 32 military strikes, 1 from wave 33, 1 from wave 34 (got ${ACTIONS.length})`);
 
 /* TERM SCOPE IS REAL, and this is the assertion that keeps it real.
    This line used to read `a.term === EX.currentTerm("trump")`, which was true of
@@ -765,7 +767,7 @@ if (sum && sumAll) {
 
   ok(sum.score === null, "summary score is null");
   // Directives raised from 196 to 200 for the four wave 32 military strikes.
-  ok(C.signed_law === 21 && C.executive_order === 518 && C.directive === 280 && C.vetoed_law === 7,
+  ok(C.signed_law === 21 && C.executive_order === 518 && C.directive === 319 && C.vetoed_law === 7,
     `class split is 21 laws + 518 orders + 203 directives + 7 vetoes (got ${C.signed_law}+${C.executive_order}+${C.directive}+${C.vetoed_law})`);
   // The veto class existed in the vocabulary for six waves with no row using it.
   // Pinned so a later edit cannot quietly empty it again: an unexercised class is a
