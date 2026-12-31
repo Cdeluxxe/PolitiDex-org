@@ -22773,6 +22773,26 @@
     'H.R. 7148|119|transit':
       'Funds formula grants for local transit and provides $1.7 billion for grants to build and expand transit lines.',
     // COX UTAH WATER AND DATA CENTERS SLICE 1 (v668). Additional signed Utah bills, and S. 5848.
+    'H.B. 297|2021GS|water':
+      'Created the Colorado River Authority to protect and conserve Utah share of the Colorado River.',
+    'H.B. 473|2026GS|water':
+      'Expanded the Colorado River Authority, whose mission is to protect and conserve Utah river water.',
+    'H.B. 307|2023GS|water':
+      'Created Utah Water Ways to coordinate and promote more careful use of the state water supply.',
+    'H.B. 280|2024GS|water':
+      'Created a water infrastructure fund and a unified plan to rank water infrastructure projects.',
+    'H.B. 150|2023GS|water':
+      'Funded emergency water shortage loans and set water use preferences during shortage emergencies.',
+    'H.B. 311|2025GS|water':
+      'Let the state water agent include facilities and land in water augmentation project negotiations.',
+    'H.B. 433|2024GS|lands_energy':
+      'Allowed designation of brine mining development areas and required a study of brine mining rules.',
+    'H.B. 478|2025GS|lands_energy':
+      'Set state rules for brine production wells and barred local bans on brine mining.',
+    'S.B. 17|2024GS|water':
+      'Extended the Safe Drinking Water Act so state drinking water protections stay in effect.',
+    'H.B. 69|2026GS|water':
+      'Let courts appoint a receiver or require a sale so a public water system meets drinking water rules.',
     'H.B. 63|2026GS|water':
       'Limited new livestock watering claims to historical use and barred any increase in beneficial use.',
     'H.B. 251|2026GS|water':

@@ -47406,6 +47406,22 @@
     }
    ]
   },
+  "2021GS|H.B. 297": {
+   "s": "2021GS",
+   "n": "H.B. 297",
+   "c": "utah house",
+   "t": "Colorado River Amendments",
+   "m": [
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Created the Colorado River Authority to protect and conserve Utah share of the Colorado River.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2021/bills/static/HB0297.html#:~:text=SEC.%2012.",
+     "r": "Sec. 12"
+    }
+   ]
+  },
   "2021GS|H.B. 388": {
    "s": "2021GS",
    "n": "H.B. 388",
@@ -49463,9 +49479,10 @@
     {
      "i": "Water Conservation",
      "k": "water",
-     "l": "Set a process for declaring a temporary water shortage emergency and the water use preferences that apply during one.",
+     "l": "Funded emergency water shortage loans and set water use preferences during shortage emergencies.",
      "d": "s",
-     "u": "https://le.utah.gov/~2023/bills/hbillenr/HB0150.htm"
+     "u": "https://le.utah.gov/~2023/bills/static/HB0150.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
     }
    ],
    "st": "enacted",
@@ -51269,8 +51286,10 @@
     {
      "i": "Water Conservation",
      "k": "water",
+     "l": "Created Utah Water Ways to coordinate and promote more careful use of the state water supply.",
      "d": "s",
-     "u": "https://le.utah.gov/~2023/bills/hbillenr/HB0307.htm"
+     "u": "https://le.utah.gov/~2023/bills/static/HB0307.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
     }
    ],
    "st": "enacted",
@@ -59178,6 +59197,22 @@
    ],
    "rs": "https://le.utah.gov/~2024/bills/static/HB0275.html"
   },
+  "2024GS|H.B. 280": {
+   "s": "2024GS",
+   "n": "H.B. 280",
+   "c": "utah house",
+   "t": "Water Related Changes",
+   "m": [
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Created a water infrastructure fund and a unified plan to rank water infrastructure projects.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2024/bills/static/HB0280.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    }
+   ]
+  },
   "2024GS|H.B. 284": {
    "s": "2024GS",
    "n": "H.B. 284",
@@ -60744,6 +60779,22 @@
    ],
    "rs": "https://le.utah.gov/~2024/bills/static/HB0430.html"
   },
+  "2024GS|H.B. 433": {
+   "s": "2024GS",
+   "n": "H.B. 433",
+   "c": "utah house",
+   "t": "Brine Amendments",
+   "m": [
+    {
+     "i": "Energy & Resource Development",
+     "k": "lands_energy",
+     "l": "Allowed designation of brine mining development areas and required a study of brine mining rules.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2024/bills/static/HB0433.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    }
+   ]
+  },
   "2024GS|H.B. 453": {
    "s": "2024GS",
    "n": "H.B. 453",
@@ -61904,6 +61955,22 @@
     }
    ],
    "rs": "https://le.utah.gov/~2024/bills/static/HB0562.html"
+  },
+  "2024GS|S.B. 17": {
+   "s": "2024GS",
+   "n": "S.B. 17",
+   "c": "utah senate",
+   "t": "Safe Drinking Water Act Sunset Extension",
+   "m": [
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Extended the Safe Drinking Water Act so state drinking water protections stay in effect.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2024/bills/static/SB0017.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    }
+   ]
   },
   "2024GS|S.B. 18": {
    "s": "2024GS",
@@ -67932,6 +67999,22 @@
    ],
    "rs": "https://le.utah.gov/~2025/bills/static/HB0310.html"
   },
+  "2025GS|H.B. 311": {
+   "s": "2025GS",
+   "n": "H.B. 311",
+   "c": "utah house",
+   "t": "Watershed Amendments",
+   "m": [
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Let the state water agent include facilities and land in water augmentation project negotiations.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2025/bills/static/HB0311.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    }
+   ]
+  },
   "2025GS|H.B. 312": {
    "s": "2025GS",
    "n": "H.B. 312",
@@ -69855,6 +69938,22 @@
     }
    ],
    "rs": "https://le.utah.gov/~2025/bills/static/HB0477.html"
+  },
+  "2025GS|H.B. 478": {
+   "s": "2025GS",
+   "n": "H.B. 478",
+   "c": "utah house",
+   "t": "Brine Mining Amendments",
+   "m": [
+    {
+     "i": "Energy & Resource Development",
+     "k": "lands_energy",
+     "l": "Set state rules for brine production wells and barred local bans on brine mining.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2025/bills/static/HB0478.html#:~:text=SEC.%202.",
+     "r": "Sec. 2"
+    }
+   ]
   },
   "2025GS|H.B. 488": {
    "s": "2025GS",
@@ -74149,6 +74248,22 @@
     }
    ]
   },
+  "2026GS|H.B. 69": {
+   "s": "2026GS",
+   "n": "H.B. 69",
+   "c": "utah house",
+   "t": "Drinking Water Restructuring Amendments",
+   "m": [
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Let courts appoint a receiver or require a sale so a public water system meets drinking water rules.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2026/bills/static/HB0069.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    }
+   ]
+  },
   "2026GS|H.B. 76": {
    "s": "2026GS",
    "n": "H.B. 76",
@@ -74855,6 +74970,22 @@
     }
    ],
    "rs": "https://le.utah.gov/~2026GS/bills/static/HB0410.html"
+  },
+  "2026GS|H.B. 473": {
+   "s": "2026GS",
+   "n": "H.B. 473",
+   "c": "utah house",
+   "t": "Colorado River Authority Amendments",
+   "m": [
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Expanded the Colorado River Authority, whose mission is to protect and conserve Utah river water.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2026/bills/static/HB0473.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    }
+   ]
   },
   "2026GS|H.B. 507": {
    "s": "2026GS",
