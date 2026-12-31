@@ -47,7 +47,8 @@ const ACTIVE_IA_HOUSE = activeIa.filter(([id, v]) => !/^Iowa State Senator$/i.te
   for (const [id, v] of Object.entries(cmpSb.window.CMP_DATA || {})) {
     if (!v || v.state !== "Iowa" || v.termEnd !== "2026-12-31" || !/^Former /.test(v.office || "")) continue;
     const office = v.office.replace(/^Former /, "");
-    if (/^(Iowa State Senator|Iowa State Representative)$/i.test(v.heldOffice || office) || (id === "pat_grassley" && /^State House Speaker$/i.test(office))) { if (!activeIa.some(([x]) => x === id)) activeIa.push([id, Object.assign({}, v, { office })]); }
+    const held = String(v.heldOffice || "").replace(/^Former /, "");
+    if (/^(Iowa State Senator|Iowa State Representative)$/i.test(held || office) || (id === "pat_grassley" && /^State House Speaker$/i.test(office))) { if (!activeIa.some(([x]) => x === id)) activeIa.push([id, Object.assign({}, v, { office: held || office })]); }
   }
   ACTIVE_IA_IDS.clear();
   for (const [id] of activeIa) ACTIVE_IA_IDS.add(id);
@@ -253,7 +254,10 @@ test("selected roll calls are each chamber's final binding passage vote and keep
     assert.equal(x.heldOffice, heldOffice, x.id);
     assert.equal(x.heldDistrict, heldDistrict, x.id);
     const p = cmpSb.window.CMP_DATA[x.id];
-    assert.equal(p.heldOffice, heldOffice, x.id);
+    // After January 1, 2027 a crossover member whose legislative term ended is
+    // still the same candidacy row, with the former legislative office recorded.
+    const currentHeld = p.termEnd === "2026-12-31" ? "Former " + heldOffice : heldOffice;
+    assert.equal(p.heldOffice, currentHeld, x.id);
     assert.equal(p.heldDistrict, heldDistrict, x.id);
     assert.equal(p.candidate, true, x.id + " display row stays the candidacy");
   }
