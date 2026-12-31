@@ -22773,6 +22773,12 @@
     'H.R. 7148|119|transit':
       'Funds formula grants for local transit and provides $1.7 billion for grants to build and expand transit lines.',
     // COX UTAH WATER AND DATA CENTERS SLICE 1 (v668). Additional signed Utah bills, and S. 5848.
+    'H.B. 393|2022GS|water':
+      'Required a study of how cooling power plants and making hydrogen affect the water cycle.',
+    'H.B. 61|2024GS|water':
+      'Added telemetry to state water policy and allowed rules for measuring and accounting for water.',
+    'H.B. 93|2026GS|water':
+      'Created the Goshen Bay Waterfowl Management Area on state land at Utah Lake.',
     'H.B. 131|2022GS|water':
       'Created a state watershed restoration initiative and a fund to pay for watershed restoration.',
     'H.B. 282|2022GS|water':

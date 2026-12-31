@@ -47952,6 +47952,75 @@
    ],
    "rs": "https://le.utah.gov/~2022/bills/static/HB0282.html"
   },
+  "2022GS|H.B. 393": {
+   "s": "2022GS",
+   "n": "H.B. 393",
+   "c": "utah house",
+   "t": "Water Reporting Amendments",
+   "m": [
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Required a study of how cooling power plants and making hydrogen affect the water cycle.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2022/bills/static/HB0393.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    }
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "house",
+    "d": "2022-02-15"
+   },
+   "su": {
+    "s": 1,
+    "f": 1
+   },
+   "h": [
+    {
+     "d": "2022-02-15",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2022-02-22",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Substitute Recommendation"
+    },
+    {
+     "d": "2022-02-24",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2022-02-24",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2022-03-01",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Favorable Recommendation"
+    },
+    {
+     "d": "2022-03-02",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension"
+    },
+    {
+     "d": "2022-03-10",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2022-03-21",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2022/bills/static/HB0393.html"
+  },
   "2022GS|H.B. 410": {
    "s": "2022GS",
    "n": "H.B. 410",
@@ -56991,6 +57060,79 @@
     }
    ],
    "rs": "https://le.utah.gov/~2024/bills/static/HB0059.html"
+  },
+  "2024GS|H.B. 61": {
+   "s": "2024GS",
+   "n": "H.B. 61",
+   "c": "utah house",
+   "t": "Water Measuring and Accounting Amendments",
+   "m": [
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Added telemetry to state water policy and allowed rules for measuring and accounting for water.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2024/bills/static/HB0061.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    }
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "house",
+    "d": "2024-01-16"
+   },
+   "sp": {
+    "s": [
+     "carl_albrecht"
+    ],
+    "f": [
+     "mckell_s25"
+    ]
+   },
+   "h": [
+    {
+     "d": "2024-01-16",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2024-01-18",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Favorable Recommendation"
+    },
+    {
+     "d": "2024-01-23",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2024-01-24",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2024-01-26",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Favorable Recommendation"
+    },
+    {
+     "d": "2024-02-07",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 3rd reading"
+    },
+    {
+     "d": "2024-03-08",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2024-03-12",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2024/bills/static/HB0061.html"
   },
   "2024GS|H.B. 62": {
    "s": "2024GS",
@@ -73886,6 +74028,84 @@
     }
    ],
    "rs": "https://le.utah.gov/~2026/bills/static/HB0076.html"
+  },
+  "2026GS|H.B. 93": {
+   "s": "2026GS",
+   "n": "H.B. 93",
+   "c": "utah house",
+   "t": "Goshen Bay Waterfowl Management Area",
+   "m": [
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Created the Goshen Bay Waterfowl Management Area on state land at Utah Lake.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2026/bills/static/HB0093.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    }
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "house",
+    "d": "2026-01-20"
+   },
+   "sp": {
+    "s": [
+     "doug_welton"
+    ],
+    "f": [
+     "dowens_st"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-01-20",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-01-23",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Favorable Recommendation (10-0-4)"
+    },
+    {
+     "d": "2026-02-03",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading (71-0-4)"
+    },
+    {
+     "d": "2026-02-04",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-02-12",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Favorable Recommendation (5-0-2)"
+    },
+    {
+     "d": "2026-02-19",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 3rd reading (25-0-4)"
+    },
+    {
+     "d": "2026-02-23",
+     "a": "Both chambers agreed to one text",
+     "x": "House/ concurs with Senate amendment (63-0-12)"
+    },
+    {
+     "d": "2026-03-03",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2026-03-07",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2026/bills/static/HB0093.html"
   },
   "2026GS|H.B. 187": {
    "s": "2026GS",
