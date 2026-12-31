@@ -652,7 +652,10 @@
     try {
       var sc = document.createElement('script');
       sc.src = '/wva-branch-fair.js'; sc.defer = true;
-      sc.onload = function () { try { if (_key) repaint(); } catch (e) {} };
+      sc.onload = function () {
+        try { refreshFamilyDc(); } catch (e0) {}
+        try { if (_key) repaint(); } catch (e) {}
+      };
       (document.head || document.documentElement).appendChild(sc);
     } catch (e) {}
   }
@@ -698,6 +701,47 @@
         '<details class="pdxif-dc-list" data-pdx-dc-list="1"' + (tied.indexOf(k) !== -1 ? ' open' : '') + '><summary>All topics tied to data centers (' + tied.length + ')</summary><ul>' + rows + '</ul></details>' +
       '</section>';
     } catch (e) { return ''; }
+  }
+
+  function refreshFamilyDc() {
+    if (typeof document === 'undefined') return;
+    var hosts = document.querySelectorAll('[data-pdx-family-dc]');
+    for (var i = 0; i < hosts.length; i++) {
+      var wasOpen = hosts[i].querySelector('details[open]');
+      var html = dcGroupHtml(hosts[i].getAttribute('data-pdx-family-dc'));
+      if (html && hosts[i]._pdxDcHtml !== html) { hosts[i]._pdxDcHtml = html;
+        hosts[i].innerHTML = html;
+        if (wasOpen) { var d = hosts[i].querySelector('details'); if (d) d.open = true; }
+      }
+    }
+  }
+  // Family issue pages (for example /i/climate_energy) are a topic shelf, not an
+  // issue file, so pdx-issue-profile.js asks for the same group block here.
+  function mountFamilyDc(sec, key) {
+    if (!sec || String(key || '') !== 'climate_energy') return;
+    var host = document.createElement('div');
+    host.setAttribute('data-pdx-family-dc', key);
+    host.style.cssText = 'margin:0 0 14px;';
+    host._pdxDcHtml = dcGroupHtml(key); host.innerHTML = host._pdxDcHtml;
+    var list = sec.querySelector('[data-pdx-family-chips]');
+    if (list) sec.insertBefore(host, list); else sec.appendChild(host);
+    if (!document.querySelector('link[href="/issue-file.css"]')) {
+      try {
+        var l = document.createElement('link');
+        l.rel = 'stylesheet'; l.href = '/issue-file.css';
+        (document.head || document.documentElement).appendChild(l);
+      } catch (e) {}
+    }
+    if (sec.getAttribute('data-pdx-dc-timer')) return;
+    sec.setAttribute('data-pdx-dc-timer', '1');
+    if (/[?&]pid=/.test((window.location && window.location.search) || '')) {
+      var n = 0;
+      var timer = setInterval(function () {
+        n++;
+        if (!document.body.contains(host) || n > 12) { clearInterval(timer); return; }
+        try { refreshFamilyDc(); } catch (e) {}
+      }, 1000);
+    }
   }
 
   // ── "District Voice" — the room for this issue, in the reader's district ───
@@ -2028,6 +2072,7 @@
     _topicRows: billSearchRowsFor,
     _topicBillOnFile: topicBillOnFile,
     _topicBillsOnFile: topicBillsOnFile,
+    mountFamilyDc: mountFamilyDc,
     topicShareData: topicShareData,
     _topicHasPole: topicHasPole,
     _node: function () { return el(ID); }
