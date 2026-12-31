@@ -191,7 +191,7 @@ export function validateCompassInpageAction(raw) {
   if (!obj || typeof obj !== "object" || Array.isArray(obj)) return null;
   // Reject anything that smuggles a selector, script, URL or extra target.
   for (const k of Object.keys(obj)) {
-    if (!["id", "action", "value", "zip", "page"].includes(k)) return null;
+    if (!["id", "action", "value", "zip", "page", "state"].includes(k)) return null;
   }
   const id = String(obj.id || obj.action || "").trim().toLowerCase();
   if (!/^[a-z_]{2,40}$/.test(id)) return null;
@@ -222,9 +222,18 @@ export function validateCompassInpageAction(raw) {
     out.value = st;
     return out;
   }
-  const hit = spec.values.values.find((x) => x.toLowerCase() === v.toLowerCase());
+  let hit = spec.values.values.find((x) => x.toLowerCase() === v.toLowerCase());
+  // URL alias: office=state_leg means the State Leg office filter.
+  if (hit === undefined && id === "tracker_office" && v.toLowerCase() === "state_leg") hit = "state";
   if (hit === undefined) return null;
   out.value = hit;
+  if (obj.state !== undefined && obj.state !== null && obj.state !== "") {
+    // tracker_office can carry a state too, so one action sets both filters.
+    if (id !== "tracker_office" || typeof obj.state !== "string") return null;
+    const st = canonState(obj.state) || STATE_ABBR[obj.state.trim().toLowerCase()] || null;
+    if (!st) return null;
+    out.state = st;
+  }
   return out;
 }
 
@@ -251,6 +260,24 @@ export function verifyCompassInpageRoute(route) {
     if (z !== null) parts.push("zip=" + z);
     if (t !== null) parts.push("topic=" + t);
     return "/find" + (parts.length ? "?" + parts.join("&") : "");
+  }
+  if (base === "/tracker" && query) {
+    const p = new URLSearchParams(query);
+    for (const k of p.keys()) if (k !== "office" && k !== "state") return null;
+    const parts = [];
+    const office = p.get("office");
+    if (office !== null) {
+      const a = validateCompassInpageAction({ id: "tracker_office", value: office });
+      if (!a) return null;
+      parts.push("office=" + (a.value === "state" ? "state_leg" : a.value));
+    }
+    const st = p.get("state");
+    if (st !== null) {
+      const code = stateCodeFor(st);
+      if (!code) return null;
+      parts.push("state=" + code);
+    }
+    return "/tracker" + (parts.length ? "?" + parts.join("&") : "");
   }
   if (base === "/voice" && query) {
     const p = new URLSearchParams(query);
@@ -374,6 +401,49 @@ export function compassZipNotFoundTurn(zip) {
     { route: "/find", label: "Who Reps Me" },
     null,
     { status: "not_found", kind: "zip", route: "/find", zip }
+  );
+}
+
+function stateCodeFor(v) {
+  const raw = String(v || "").trim().toLowerCase().replace(/\./g, "");
+  if (!raw) return "";
+  if (Object.prototype.hasOwnProperty.call(STATE_ABBR, raw)) return raw.toUpperCase();
+  for (const [ab, name] of Object.entries(STATE_ABBR)) if (name.toLowerCase() === raw) return ab.toUpperCase();
+  return "";
+}
+
+// "Show me California state legislators" / "list Utah state lawmakers":
+// open the tracker filtered to state legislators AND that state.
+export function resolveCompassStateLegislatorList(text) {
+  const raw = String(text || "").trim();
+  if (!raw || raw.length > 200) return null;
+  const t = normText(raw).replace(/[?!.]+$/, "").trim();
+  if (/\b(my|our)\b/.test(t)) return null; // "my state legislators" stays with Who Reps Me (/find)
+  if (/\b(voted|vote|votes|support|supports|oppose|opposes|against|for)\b/.test(t)) return null;
+  const m = /\b(?:state\s+(?:legislators?|lawmakers?)|(?:legislators?|lawmakers?)\s+(?:in|from)\s+the\s+state)\b/.exec(t);
+  if (!m) return null;
+  if (!/^(?:please\s+)?(?:show|list|see|view|open|find|browse|display|who are|which are|take me to|go to|pull up)?\b/.test(t)) return null;
+  let state = "";
+  const names = Object.entries(STATE_ABBR).sort((a, b) => b[1].length - a[1].length);
+  for (const [ab, name] of names) {
+    if (new RegExp("\\b" + name.toLowerCase() + "\\b").test(t)) { state = ab; break; }
+  }
+  if (!state) {
+    const up = /\b([A-Z]{2})\b/.exec(raw.replace(/[?!.]+$/, ""));
+    if (up && Object.prototype.hasOwnProperty.call(STATE_ABBR, up[1].toLowerCase())) state = up[1].toLowerCase();
+  }
+  const code = state ? state.toUpperCase() : "";
+  const name = state ? STATE_ABBR[state] : "";
+  const route = "/tracker?office=state_leg" + (code ? "&state=" + code : "");
+  const action = { id: "tracker_office", page: "/tracker", value: "state" };
+  if (name) action.state = name;
+  return turn(
+    name
+      ? "Opening the Politician Tracker filtered to " + name + " state legislators."
+      : "Opening the Politician Tracker filtered to state legislators.",
+    { route, label: name ? name + " state legislators" : "State legislators" },
+    action,
+    { status: "match", kind: "state_legislator_list", route, state: code || null }
   );
 }
 
@@ -608,7 +678,7 @@ export function resolveCompassInpageActionIntent(text) {
 
 /** All Mission 2 deterministic resolvers, in priority order. */
 export function resolveCompassInpageNavigation(text) {
-  return resolveCompassZipLookup(text) || resolveCompassRoomNavigation(text) || resolveCompassInpageActionIntent(text) || null;
+  return resolveCompassZipLookup(text) || resolveCompassStateLegislatorList(text) || resolveCompassRoomNavigation(text) || resolveCompassInpageActionIntent(text) || null;
 }
 
 export function compassInpageActionPromptLines() {

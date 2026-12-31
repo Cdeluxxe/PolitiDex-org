@@ -5033,10 +5033,21 @@
       out.value = st;
       return out;
     }
+    var hit;
     for (var j = 0; j < spec.values.length; j++) {
-      if (spec.values[j].toLowerCase() === v.toLowerCase()) { out.value = spec.values[j]; return out; }
+      if (spec.values[j].toLowerCase() === v.toLowerCase()) { hit = spec.values[j]; break; }
     }
-    return null;
+    if (hit === undefined && id === 'tracker_office' && v.toLowerCase() === 'state_leg') hit = 'state';
+    if (hit === undefined) return null;
+    out.value = hit;
+    if (obj.state !== undefined && obj.state !== null && obj.state !== '') {
+      // tracker_office can carry a state too, so one action sets both filters.
+      if (id !== 'tracker_office' || typeof obj.state !== 'string') return null;
+      var st2 = compassCanonState(obj.state);
+      if (!st2) return null;
+      out.state = st2;
+    }
+    return out;
   }
 
   function compassActionPath() {
@@ -5177,6 +5188,13 @@
     }
     if (spec.kind === 'select') {
       if (!el || !isSafeCompassActionControl(el, 'select')) return false;
+      if (a.id === 'tracker_office' && a.state) {
+        var stEl = doc.getElementById('myteam-browse-state');
+        if (!stEl) return false;
+        var stOk = false;
+        for (var si = 0; si < (stEl.options || []).length; si++) if (String(stEl.options[si].value) === String(a.state)) stOk = true;
+        if (!stOk) return false;
+      }
       if (a.id === 'tracker_state' && typeof root._pdxSetStateFilter === 'function') {
         var ok = false;
         var options = el.options || [];
@@ -5184,7 +5202,16 @@
         if (!ok && a.value !== '') return false;
         try { root._pdxSetStateFilter(a.value); return true; } catch (e) { return false; }
       }
-      return compassSetSelect(el, a.value);
+      var setOk = compassSetSelect(el, a.value);
+      if (setOk && a.id === 'tracker_office' && a.state) {
+        var stEl2 = doc.getElementById('myteam-browse-state');
+        if (stEl2 && typeof root._pdxSetStateFilter === 'function') {
+          try { root._pdxSetStateFilter(a.state); } catch (e) { compassSetSelect(stEl2, a.state); }
+        } else if (stEl2) {
+          compassSetSelect(stEl2, a.state);
+        }
+      }
+      return setOk;
     }
     // click kinds
     if (spec.needsMode === 'legislation') {
@@ -5260,7 +5287,29 @@
     return true;
   }
 
+  // /tracker?office=state_leg&state=CA sets both tracker filters from the URL,
+  // so a shared or navigated link opens the filtered list even without a handoff.
+  function compassTrackerFiltersFromUrl() {
+    try {
+      if (compassActionPath() !== '/tracker') return null;
+      var p = new URLSearchParams((root.location && root.location.search) || '');
+      var office = p.get('office');
+      var state = p.get('state');
+      if (office === null && state === null) return null;
+      if (office !== null) {
+        var a = validateCompassInpageAction(state ? { id: 'tracker_office', value: office, state: state } : { id: 'tracker_office', value: office });
+        return a;
+      }
+      return validateCompassInpageAction({ id: 'tracker_state', value: state });
+    } catch (e) { return null; }
+  }
+
   function resumeCompassInpageAction() {
+    var fromUrl = compassTrackerFiltersFromUrl();
+    if (fromUrl && !takeCompassActionHandoff(true)) {
+      scheduleCompassActionRetries(fromUrl);
+      return;
+    }
     var a = takeCompassActionHandoff(true);
     if (!a) return;
     if (compassActionPath() !== a.page) return; // belongs to another page: leave it for that page
