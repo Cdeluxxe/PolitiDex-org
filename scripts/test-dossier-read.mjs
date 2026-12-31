@@ -310,8 +310,8 @@ for (const x of solos) {
     say("the door attribute left the outermost <li>");
   }
   if (/<a\b|<button\b/.test(h)) say("nested an <a> or <button> inside the row");
-  // And the one sentence of rationale is the curator's own words, not a rewrite:
-  // a verbatim prefix of the mapping on file, clipped on a sentence boundary.
+  // And the one sentence of rationale leads with the plain outcome on this issue,
+  // taken from the same item's stored summary or the curator's mapping.
   const wsp = /<span class="pdxgap-drv-w">([\s\S]*?)<\/span>/.exec(h);
   if (wsp) {
     const shown = unesc(wsp[1]);
@@ -320,8 +320,43 @@ for (const x of solos) {
     const items = CS.dossierItems(x.pid, x.key) || [];
     const why = String((items[0] && items[0].rationale) || "").trim();
     if (!why) say("printed a rationale sentence for a mapping that carries none");
-    else if (!why.startsWith(base)) say("the printed sentence is not verbatim");
-    else if (!cut && !/[.!?]$/.test(base) && base !== why) say("clipped mid-sentence");
+    else {
+      // The row leads with the plain outcome. That outcome must come from this
+      // same item and issue: its stored effect line or plain summary, or the
+      // curator's own rationale for the mapping.
+      const it = items[0] || {};
+      const stored = [it.effLine, it.plain, it.seedPlain].map((v) => String(v || "").replace(/\s+/g, " ").trim()).filter(Boolean);
+      const fromStored = stored.some((v) => {
+        const plain = v.replace(/;\s*(?:(?:the\s+)?(?:House|Senate)|signed into law)\b.*$/i, "");
+        return base.replace(/\.$/, "") === plain.replace(/\.+$/, "");
+      });
+      if (fromStored) {
+        if (!cut && !/[.!?]$/.test(base)) say("clipped mid-sentence");
+      } else if (why.startsWith(base)) {
+        if (!cut && !/[.!?]$/.test(base) && base !== why) say("clipped mid-sentence");
+      } else {
+        // A citation or a codifying introduction was removed from the front.
+        const body = base.charAt(1);
+        const cited = /^(?:(?:Div|Divs|Division|Divisions|Sec|Secs|Section|Sections|Title|Titles|Subtitle|Subt|Chapter|Ch|Part|Parts|Article|Art)\b|§|Public\s+Law|Pub\.\s*L\.|The enrolled text\b)/.test(why);
+        const rest = base.slice(1);
+        const chunks = rest.replace(/,+$/, "").trim();
+        const found = chunks.length > 0 && why.includes(chunks);
+        // Parenthetical section citations inside the outcome are removed too.
+        const cleaned = why.replace(/\s*\((?:Secs?\.|Sections?)\s*[^)]*\)/gi, "");
+        if (!cited || !(found || (chunks && cleaned.includes(chunks))) || body === undefined) {
+          say("the printed sentence is not taken from the mapping for this issue: " + JSON.stringify(shown));
+        } else {
+          const at = (found ? why : cleaned).indexOf(chunks);
+          const source = found ? why : cleaned;
+          const after = source.slice(at + chunks.length);
+          if (!cut && !/[.!?]$/.test(base) && after.trim() !== "") say("clipped mid-sentence");
+        }
+      }
+    }
+    if (/^(?:(?:Div|Divs|Division|Divisions|Sec|Secs|Section|Sections|Title|Titles|Subtitle|Subt|Chapter|Ch|Part|Parts|Article|Art)\b\.?\s*(?:\d|[A-Z]\b|[IVXLC]+\b)|§|(?:Public\s+Law|Pub\.\s*L\.)\s*\d|The enrolled text\b)/.test(base)) {
+      say("the row leads with a citation instead of the outcome: " + JSON.stringify(shown));
+    }
+    if (/^[),.:;]/.test(base)) say("the row starts mid-citation: " + JSON.stringify(shown));
     // 'R.' — the string an abbreviation-blind splitter returns for a rationale
     // that opens 'McDowell amendment to H.R. 8800 …'. A clip this short is not a
     // sentence at all, and printing it would put words in the curator's mouth.

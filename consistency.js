@@ -17143,6 +17143,7 @@
           // the case with no second row to compare against and therefore nothing
           // on screen saying why the single act counted on this issue at all.
           why: String((dItem && dItem.rationale) || '').trim(),
+          src: dItem || null,
           // WHERE THIS MEASURE'S OWN SCREEN IS. The roll-up groups by instrument
           // identity, so a measure with three roll calls is one row here and three
           // rows in the list below it. This is the index of the FIRST of those —
@@ -17185,6 +17186,89 @@
     out.more = Math.max(0, rows.length - out.rows.length);
     return out;
   }
+  // One-measure roll-up lines lead with what the provision does on this issue.
+  // Some mapping notes open with a citation or a section title instead:
+  // "Div. I, Sec. 5014. Sec. 5014 extends…". For those, use the stored plain
+  // outcome for this same item and issue, else the note's own outcome sentence
+  // with its opening citation removed. The stored note is left unchanged.
+  var _DOS_DRV_CITED = /^(?:(?:Div|Divs|Division|Divisions|Sec|Secs|Section|Sections|Title|Titles|Subtitle|Subt|Chapter|Ch|Part|Parts|Article|Art)\b\.?\s*(?:\d|[A-Z]\b|[IVXLC]+\b)|§|(?:Public\s+Law|Pub\.\s*L\.)\s*\d|The enrolled text\b)/;
+  var _DOS_DRV_LEAD = /^(?:(?:Div|Divs|Division|Divisions|Sec|Secs|Section|Sections|Title|Titles|Subtitle|Subt|Chapter|Ch|Part|Parts|Article|Art)\b\.?\s*(?:\d[\w().\-–]*|[A-Z](?=\b)|[IVXLC]+\b)|§+\s*\d[\w().\-–]*|(?:Public\s+Law|Pub\.\s*L\.)\s*[\d-]+)/;
+  // Remove a parenthetical citation note, including notes with nested parentheses
+  // such as "(new HAVA Sec. 303A(a)(2))".
+  function _dosDrvDropParen(s) {
+    while (s.charAt(0) === '(') {
+      var depth = 0, end = -1;
+      for (var i = 0; i < s.length; i++) {
+        if (s.charAt(i) === '(') depth++;
+        else if (s.charAt(i) === ')' && --depth === 0) { end = i; break; }
+      }
+      if (end < 0) break;
+      s = s.slice(end + 1).trim();
+    }
+    return s;
+  }
+  function _dosDrvStripCite(s) {
+    s = String(s || '').trim();
+    for (var guard = 0; guard < 12; guard++) {
+      var m = s.match(_DOS_DRV_LEAD);
+      if (!m) break;
+      s = s.slice(m[0].length).trim();
+      // More section numbers in the same citation: "Sec. 104, 114", "Secs. 1 and 2".
+      s = s.replace(/^(?:(?:,|-|–|and|or|through)\s*\d[\w().\-–]*\s*)+/i, '').trim();
+      s = _dosDrvDropParen(s);
+      s = s.replace(/^of\s+(?:Public Law\s+[\d-]+|(?:the\s+)?(?:passed bill|enacted law|enrolled bill)|the\s+[A-Z][^,]{0,50}?Act(?:\s+of\s+\d{4})?)\s*/i, '').trim();
+      s = _dosDrvDropParen(s);
+      if (/^,\s*(?:"[^"]*"|“[^”]*”)[,\s]*/.test(s)) {
+        s = s.replace(/^,\s*(?:"[^"]*"|“[^”]*”)[,\s]*/, '').trim();
+      } else if (/^,\s*the\s+[^,]+,\s*/.test(s)) {
+        s = s.replace(/^,\s*the\s+[^,]+,\s*/, '').trim();
+      }
+      var next = s.replace(/^[,.:;]\s*/, '').trim();
+      if (_DOS_DRV_LEAD.test(next)) s = next;
+      else break;
+    }
+    return s;
+  }
+  function _dosDrvWhy(g) {
+    var first = _dosClipSentences(g.why, 1);
+    if (!first || !_DOS_DRV_CITED.test(first)) return first;
+    var src = g.src || {};
+    var candidates = [src.effLine, src.plain, src.seedPlain];
+    for (var i = 0; i < candidates.length; i++) {
+      var c = String(candidates[i] || '').replace(/\s+/g, ' ').trim();
+      if (!c) continue;
+      // A trailing account of the roll call is not part of the outcome.
+      c = c.replace(/;\s*(?:(?:the\s+)?(?:House|Senate)|signed into law)\b.*$/i, '.').replace(/^\.\./, '.');
+      if (!/[.!?…]$/.test(c)) c += '.';
+      // The roll-up prints no percent sign; where the stored line carries one,
+      // the rationale below gives the same outcome in words.
+      if (c.length >= 24 && c.length <= 220 && c.indexOf('%') < 0 && !_DOS_DRV_CITED.test(c) &&
+          !_dosInternalNote(c) && !_dosBoilerTitle(c)) return c;
+    }
+    var parts = _dosSentences(g.why), kept = [];
+    for (var p = 0; p < parts.length; p++) {
+      var part = parts[p].trim();
+      if (_DOS_DRV_CITED.test(part)) {
+        var rest = _dosDrvStripCite(part);
+        // Nothing left, or only a label in parentheses or a colon-free title:
+        // this sentence was just the citation.
+        if (!rest || /^[,.:;]/.test(rest)) continue;
+        if (rest === part) continue;
+        part = rest.charAt(0).toUpperCase() + rest.slice(1);
+      }
+      kept.push(part);
+      break;
+    }
+    var out = kept.join(' ');
+    // "Adds a section 110B to the National Environmental Policy Act: when a
+    // court…" — the clause after the colon states the actual rule.
+    var codify = out.match(/^(?:Adds|Inserts|Creates)\s+(?:a\s+)?(?:new\s+)?section\s+[\w()]+\s+(?:to|into)\s+[^:]{1,80}:\s+(\S[\s\S]*)$/i);
+    if (codify && codify[1].length >= 24) out = codify[1].charAt(0).toUpperCase() + codify[1].slice(1);
+    if (!out) return '';
+    out = out.replace(/\s*\((?:Secs?\.|Sections?)\s*[^)]*\)/gi, '');
+    return out;
+  }
+
   function _dosDriversHtml(pid, issueKey, ov) {
     var d = _dosDrivers(pid, issueKey, ov);
     // \u2500\u2500 ONE MEASURE IS THE CASE THAT NEEDED THIS MOST \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
@@ -17230,7 +17314,7 @@
       // than the budget is cut on a word boundary and says so with an ellipsis.
       // Nothing is reworded either way — what prints is always a prefix of what
       // the curator wrote.
-      var why = solo ? _dosClipSentences(g.why, 1) : '';
+      var why = solo ? _dosDrvWhy(g) : '';
       if (why && _dosInternalNote(why)) why = '';
       if (why.length > 220) why = why.slice(0, 220).replace(/\s+\S*$/, '') + '…';
       var ttl = g.title && g.title.toLowerCase() !== g.ident.toLowerCase() ? g.title : '';
