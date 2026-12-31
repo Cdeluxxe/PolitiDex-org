@@ -6115,8 +6115,12 @@
       if (runId !== guidedAnswerRunId) return;
       if (idx >= steps.length) {
         if (plan.followup) {
+          // Text mode: keep the answer readable and add the follow-up under it.
+          var endText = (!speakActive && guidedAnswerReplyText && guidedAnswerReplyText.indexOf(plan.followup) === -1)
+            ? guidedAnswerReplyText + '  ' + plan.followup
+            : plan.followup;
           if (typeof setTopStripLine === 'function') setTopStripLine(plan.followup);
-          setGlimpse(plan.followup, 'reply', 0);
+          setGlimpse(endText, 'reply', 0);
           if (speakActive) speak(plan.followup, afterSpokenReply);
         } else if (speakActive) {
           afterSpokenReply();
