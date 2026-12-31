@@ -407,7 +407,14 @@ section("the tree");
       // Key sweep batch 2 (#1574, migration 20270101001012) added the travel_tourism key and mapped
       // S. 195 (American Music Tourism Act) on it, a key that did not exist when this ledger was written.
       // Only that file and that measure are let through.
-      .filter((n) => !(f === "20270101001012_vr_key_sweep_batch2.sql" && n === "S. 195"));
+      .filter((n) => !(f === "20270101001012_vr_key_sweep_batch2.sql" && n === "S. 195"))
+      // retirement_savings was added as a key on Dec 4, 2026 (7c347572), after this ledger was written
+      // on Oct 17, 2026, when no key fit S. 2403 (Retire through Ownership Act, ESOP share valuation).
+      // The Dec 17 bill-mapping batch (00bf1cd0, migration 001045) mapped it on that key. Migration
+      // 001122 (#2034) only records Trump's signing of S. 2403 and maps nothing. Only those files and
+      // that measure are let through.
+      .filter((n) => !((f === "20270101001045_vr_bill_mapping_unmapped_dec2026.sql"
+        || f === "20270101001122_seed_exec_actions_wave35_cost_of_living_laws.sql") && n === "S. 2403"));
     ok(named.length === 0, `${f} sorts after this one and names its measures: ${named.join(", ")}`);
   }
   for (const f of LATER) {
@@ -429,7 +436,9 @@ section("the tree");
     // S. 195 was mapped on travel_tourism by key sweep batch 2 (#1574). Only S. 195, and only when
     // travel_tourism is its one issue, is let through.
     if (!m.mappings.length) ok(!d || !d.m || (m.number === "S. 283" && d.m.every((y) => y.k === "illegal_fishing"))
-      || (m.number === "S. 195" && d.m.every((y) => y.k === "travel_tourism")), `${m.number}: an unmapped measure's bill page names issues`);
+      || (m.number === "S. 195" && d.m.every((y) => y.k === "travel_tourism"))
+      // S. 2403 was mapped on retirement_savings by the Dec 17 batch (00bf1cd0), after that key was added.
+      || (m.number === "S. 2403" && d.m.every((y) => y.k === "retirement_savings")), `${m.number}: an unmapped measure's bill page names issues`);
     ok(sitemap.includes(`/b/${m.sitting}/${encodeURIComponent(m.number)}<`), `${m.number}: not in the sitemap`);
   }
   const sw = R("sw.js");

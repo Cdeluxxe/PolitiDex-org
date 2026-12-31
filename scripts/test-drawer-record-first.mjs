@@ -127,7 +127,16 @@ function check(src, opts = {}) {
         ok(chips === (NO_POLE.has(key) ? 0 : 1), `${where}: ledger row ${r.i} carries ${chips} cut-or-support chips`);
         ok(!/pdxlg-chips|pdxlg-chip\b/.test(r.tr), `${where}: ledger row ${r.i} prints the other issues on its closed face`);
         ok(!CODING.test(text(r.tr)) && !METHOD.test(text(r.tr)), `${where}: ledger row ${r.i} prints the method on its closed face`);
-        if (d.effLine) ok(new RegExp(`data-pdxlg-effr="${r.i}"`).test(h), `${where}: ledger row ${r.i} lost its sentence`);
+        // Since 33b50e46 (Dec 28, 2026) the plain one-line outcome is printed on the collapsed row's
+        // reason line, and the separate sentence row is left out when it would only repeat it.
+        // The sentence counts as printed when it is in either place.
+        if (d.effLine) {
+          const effRow = new RegExp(`data-pdxlg-effr="${r.i}"`).test(h);
+          const reason = (h.match(new RegExp(`data-pdxlg-reasonr="${r.i}"[^>]*>([\\s\\S]*?)</td>`)) || [])[1] || "";
+          const norm = (x) => text(x).replace(/\s+/g, " ").trim();
+          const inReason = norm(reason).includes(norm(d.effLine).replace(/…$/, ""));
+          ok(effRow || inReason, `${where}: ledger row ${r.i} lost its sentence`);
+        }
         ok(new RegExp(`<tr class="pdxlg-morer" data-pdxlg-morer="${r.i}" hidden><td colspan="5" class="pdxlg-more" data-pdxlg-more="1"></td></tr>`).test(h),
           `${where}: ledger row ${r.i} is not closed and empty until opened`);
         // ── 3 · the ledger row, opened ────────────────────────────────────────
