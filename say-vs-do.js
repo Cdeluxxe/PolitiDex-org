@@ -489,7 +489,7 @@
       ? '<div class="svd-line svd-said">' +
           '<span class="svd-line-tag" aria-hidden="true">💬</span>' +
           '<div class="svd-line-label">They said</div>' +
-          '<div class="svd-line-text">' + esc(r.said.word) + ': "' + esc(r.said.text) + '"</div>' +
+          '<div class="svd-line-text">' + esc(r.said.word) + ': ' + esc(wrapSaid(r.said.text)) + '</div>' +
         '</div>'
       : '';
 
@@ -975,7 +975,7 @@
         y += 36;
         ctx.font = 'italic 400 34px "Barlow", sans-serif';
         ctx.fillStyle = '#dbe6f7';
-        var saidLines = wrapText(ctx, (r.said.word ? r.said.word + ': ' : '') + '“' + r.said.text + '”', contentW, 3);
+        var saidLines = wrapText(ctx, (r.said.word ? r.said.word + ': ' : '') + wrapSaid(r.said.text), contentW, 3);
         y = drawLines(ctx, saidLines, x, y, 44) + 8;
         // The disclosure that goes with the relabelled block: said outright on the
         // image, because the image is what travels. Only vote-derived cards set it.
@@ -1411,8 +1411,20 @@
   // marks. Nesting them inside the caption's curly pair reads as a typo, and a
   // trim landing inside one leaves it unbalanced. Inner doubles become singles so
   // the outer pair stays unambiguous; trimTo() already breaks on a word boundary.
+  function saidAlreadyQuoted(text) {
+    return /\bsaid:/i.test(String(text || ''));
+  }
+  function wrapSaid(text, max) {
+    var t = String(text || '').replace(/\s+/g, ' ').trim();
+    if (max) t = trimTo(t, max);
+    if (!t) return '';
+    if (saidAlreadyQuoted(t)) return t;
+    return '“' + t + '”';
+  }
   function quoted(s, max) {
-    var t = String(s || '').replace(/\s+/g, ' ').trim().replace(/[“”"]/g, "'");
+    var raw = String(s || '').replace(/\s+/g, ' ').trim();
+    if (saidAlreadyQuoted(raw)) return trimTo(raw, max);
+    var t = raw.replace(/[“”"]/g, "'");
     return t ? '“' + trimTo(t, max) + '”' : '';
   }
   // ── Official Record caption ─────────────────────────────────────────────────
@@ -1629,7 +1641,7 @@
     if (isRecordCard(r)) return recordCaption(r);
     var lines = [];
     lines.push('🧾 ' + r.name + ' — ' + r.verdict.label.replace(' · ', ': '));
-    if (r.said) lines.push('Said: “' + trimTo(r.said.text, 150) + '”');
+    if (r.said) lines.push('Said: ' + wrapSaid(r.said.text, 150));
     lines.push((r.impact === 'positive' ? 'Record: ' : 'But the record: ') + trimTo(r.headline, 150));
     lines.push('Source: ' + sourceLine(r));
     // Link straight back to THIS receipt, not just the homepage, so a share is
