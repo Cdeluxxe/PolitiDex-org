@@ -172,7 +172,7 @@
       '.vr-scope-badge{font-weight:700;letter-spacing:.02em;}',
       '.vr-scope-badge.is-focused{background:rgba(45,212,191,.13);border-color:rgba(45,212,191,.38);color:#99f6e4;}',
       '.vr-scope-badge.is-omnibus{background:rgba(196,181,253,.14);border-color:rgba(196,181,253,.38);color:#ddd6fe;}',
-      '.vr-stage-pill{display:inline-flex;align-items:center;gap:.24rem;font-size:.67rem;font-weight:700;letter-spacing:.02em;color:#fde68a;background:rgba(245,200,66,.12);border:1px solid rgba(245,200,66,.34);border-radius:999px;padding:.08rem .46rem;white-space:nowrap;}',
+      '.vr-stage-pill{display:inline-flex;align-items:center;gap:.24rem;font-size:.67rem;font-weight:700;letter-spacing:.02em;color:#fde68a;background:rgba(245,200,66,.12);border:1px solid rgba(245,200,66,.34);border-radius:.65rem;padding:.08rem .46rem;white-space:normal;overflow-wrap:normal;word-break:normal;max-width:100%;box-sizing:border-box;flex-shrink:1;}',
       '.vr-bill-cluster{border:1px solid rgba(147,197,253,.2);border-radius:.75rem;padding:.45rem .5rem .35rem;margin-bottom:.55rem;background:rgba(15,23,42,.38);}',
       '.vr-bill-cluster-head{display:flex;align-items:center;justify-content:space-between;gap:.4rem;flex-wrap:wrap;font-size:.71rem;font-weight:700;color:#93c5fd;margin:0 0 .4rem;padding:0 .15rem;}',
       '.vr-bill-cluster-sub{font-weight:500;color:#8fa4c6;font-size:.68rem;}',
@@ -1950,17 +1950,22 @@
   function vrVoteStageLabel(item) {
     var a = String((item && item.action) || '').trim();
     if (!a) return item && item.isAmendment ? 'Amendment' : (item && item.isProcedural ? 'Procedural' : 'Roll call');
+    if (/decision of the chair|chair'?s (?:ruling|decision)|appeal.*ruling of the chair/i.test(a)) return 'Decision of the Chair';
+    if (/point of order/i.test(a)) return 'Point of Order';
+    if (/closing portions/i.test(a)) return 'Conference Closing';
     if (/cloture/i.test(a)) return 'Cloture';
     if (/motion to proceed/i.test(a)) return 'Motion to Proceed';
     if (/recommit/i.test(a)) return 'Motion to Recommit';
-    if (/table/i.test(a)) return 'Motion to Table';
+    if (/\bmotion to commit\b/i.test(a)) return 'Motion to Send Back to Committee';
+    if (/motion to waive/i.test(a)) return 'Motion to Waive a Rule';
+    if (/\btable\b|\btabling\b/i.test(a)) return 'Motion to Table';
     if (/conference/i.test(a)) return 'Conference Report';
     if (/veto/i.test(a)) return 'Veto Override';
     if (/concur|agree to.*senate|agree to.*house/i.test(a)) return 'Concurrence';
     if (/on passage|passage of the bill|final passage/i.test(a)) return 'Final Passage';
     if (/amendment/i.test(a) || (item && item.isAmendment)) return 'Amendment';
     if (item && item.kind === 'position') return titleCase(a);
-    return a.length > 28 ? a.slice(0, 26).replace(/\s+\S*$/, '') + '…' : a;
+    return a;
   }
 
   function buildStageMap(items) {
