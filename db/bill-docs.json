@@ -65340,7 +65340,7 @@
      "i": "Water Conservation",
      "k": "water",
      "l": "Required capital asset management and reserve funding analyses for public water systems seeking state water financing.",
-     "d": "o",
+     "d": "s",
      "u": "https://le.utah.gov/~2025/bills/static/HB0285.html#:~:text=SEC.%2011.",
      "r": "Sec. 11"
     },
@@ -69593,6 +69593,28 @@
    ],
    "rs": "https://le.utah.gov/~2025/bills/static/SB0130.html"
   },
+  "2025GS|S.B. 132": {
+   "s": "2025GS",
+   "n": "S.B. 132",
+   "c": "utah senate",
+   "t": "Electric Utility Amendments",
+   "m": [
+    {
+     "i": "Data Centers & AI Growth",
+     "k": "datacenter_growth",
+     "l": "Created a separate process for utilities and private generators to supply large load customers.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2025/bills/static/SB0132.html"
+    },
+    {
+     "i": "Make Data Centers Pay for Their Power",
+     "k": "datacenter_power",
+     "l": "Required large load customers to pay the incremental costs of the power facilities built to serve them.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2025/bills/static/SB0132.html"
+    }
+   ]
+  },
   "2025GS|S.B. 137": {
    "s": "2025GS",
    "n": "S.B. 137",
@@ -71732,6 +71754,28 @@
    ],
    "rs": "https://le.utah.gov/~2025/bills/static/SB0336.html"
   },
+  "2025S1|H.B. 1001": {
+   "s": "2025S1",
+   "n": "H.B. 1001",
+   "c": "utah house",
+   "t": "Great Salt Lake Amendments",
+   "m": [
+    {
+     "i": "Great Salt Lake",
+     "k": "great_salt_lake",
+     "l": "Changed how the state manages the Great Salt Lake causeway berm that keeps Gilbert Bay salinity in its target range.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2025S1/bills/static/HB1001.html"
+    },
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Changed management of the Great Salt Lake berm used to keep Gilbert Bay salinity within target ranges.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2025S1/bills/static/HB1001.html"
+    }
+   ]
+  },
   "2026GS|H.B. 76": {
    "s": "2026GS",
    "n": "H.B. 76",
@@ -71826,6 +71870,83 @@
    ],
    "rs": "https://le.utah.gov/~2026/bills/static/HB0076.html"
   },
+  "2026GS|H.B. 187": {
+   "s": "2026GS",
+   "n": "H.B. 187",
+   "c": "utah house",
+   "t": "Water Amendments",
+   "m": [
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Blocked certain instream-flow applications in the lower Colorado River basin and shielded some district rights from forfeiture.",
+     "d": "o",
+     "u": "https://le.utah.gov/~2026/bills/static/HB0187.html#:~:text=SEC.%202.",
+     "r": "Sec. 2"
+    }
+   ]
+  },
+  "2026GS|H.B. 247": {
+   "s": "2026GS",
+   "n": "H.B. 247",
+   "c": "utah house",
+   "t": "Great Salt Lake Related Amendments",
+   "m": [
+    {
+     "i": "Great Salt Lake",
+     "k": "great_salt_lake",
+     "l": "Sent brine shrimp royalty money toward leasing water for the Great Salt Lake or protecting the lake brine shrimp.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2026/bills/static/HB0247.html#:~:text=SEC.%205.",
+     "r": "Sec. 5"
+    },
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Directed part of the brine shrimp royalty to leasing a water right for water to be deposited into the Great Salt Lake.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2026/bills/static/HB0247.html#:~:text=SEC.%205.",
+     "r": "Sec. 5"
+    }
+   ]
+  },
+  "2026GS|H.B. 296": {
+   "s": "2026GS",
+   "n": "H.B. 296",
+   "c": "utah house",
+   "t": "Water Commitment Amendments",
+   "m": [
+    {
+     "i": "Great Salt Lake",
+     "k": "great_salt_lake",
+     "l": "Let a water provider count water committed to uses on the Great Salt Lake in its conservation plan.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2026/bills/static/HB0296.html"
+    },
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Let a water provider count water committed to uses on the Great Salt Lake in its conservation plan.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2026/bills/static/HB0296.html"
+    }
+   ]
+  },
+  "2026GS|H.B. 348": {
+   "s": "2026GS",
+   "n": "H.B. 348",
+   "c": "utah house",
+   "t": "Dedicated Water Amendments",
+   "m": [
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Set the process for dedicating water to an instream flow or to use on sovereign lands.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2026/bills/static/HB0348.html"
+    }
+   ]
+  },
   "2026GS|H.B. 392": {
    "s": "2026GS",
    "n": "H.B. 392",
@@ -71847,14 +71968,6 @@
      "d": "o",
      "u": "https://le.utah.gov/~2026/bills/static/HB0392.html#:~:text=SEC.%201.",
      "r": "Sec. 1"
-    },
-    {
-     "i": "Water Conservation",
-     "k": "water",
-     "l": "Created the three-judge panel reassignment mechanism invoked by Utah to seek transfer of the Great Salt Lake public-trust lawsuit.",
-     "d": "o",
-     "u": "https://le.utah.gov/~2026/bills/static/HB0392.html#:~:text=SEC.%203.",
-     "r": "Sec. 3"
     }
    ],
    "st": "enacted",
@@ -71920,6 +72033,28 @@
    ],
    "rs": "https://le.utah.gov/~2026/bills/static/HB0392.html"
   },
+  "2026GS|H.B. 410": {
+   "s": "2026GS",
+   "n": "H.B. 410",
+   "c": "utah house",
+   "t": "Water Leasing Amendments",
+   "m": [
+    {
+     "i": "Great Salt Lake",
+     "k": "great_salt_lake",
+     "l": "Created the Great Salt Lake Preservation Program and directed the lake commissioner to help lease water for the lake.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2026/bills/static/HB0410.html"
+    },
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Set up leasing so water can be delivered to the Great Salt Lake and kept that program money from lapsing.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2026/bills/static/HB0410.html"
+    }
+   ]
+  },
   "2026GS|H.B. 507": {
    "s": "2026GS",
    "n": "H.B. 507",
@@ -71929,6 +72064,7 @@
     {
      "i": "Cut Income & Business Taxes",
      "k": "lower_taxes",
+     "l": "Barred local tax-increment incentives to large load data centers, with exceptions, and allowed a county energy excise tax.",
      "d": "o",
      "u": "https://le.utah.gov/~2026/bills/static/HB0507.html"
     },
@@ -71954,6 +72090,13 @@
      "u": "https://le.utah.gov/~2026/bills/static/HB0507.html"
     },
     {
+     "i": "Limit Data Center Water Use",
+     "k": "datacenter_water",
+     "l": "Barred a property-tax recruitment incentive for new development, including large water users, above 200,000 gallons of potable water a day.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2026/bills/static/HB0507.html"
+    },
+    {
      "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Let counties levy an energy excise tax of up to 6% on large load customers and qualifying data centers on unincorporated land.",
@@ -71965,6 +72108,13 @@
      "k": "gov_transparency",
      "l": "Let confidential economic development information, including nondisclosure agreements, be withheld as protected records.",
      "d": "o",
+     "u": "https://le.utah.gov/~2026/bills/static/HB0507.html"
+    },
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Barred a property-tax incentive for new commercial development that would use more than 200,000 gallons of potable water a day.",
+     "d": "s",
      "u": "https://le.utah.gov/~2026/bills/static/HB0507.html"
     }
    ],
@@ -72074,6 +72224,36 @@
     }
    ],
    "rs": "https://le.utah.gov/~2026/bills/static/HB0585.html"
+  },
+  "2026GS|S.B. 46": {
+   "s": "2026GS",
+   "n": "S.B. 46",
+   "c": "utah senate",
+   "t": "Water Wise Landscaping Amendments",
+   "m": [
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Required state agencies to cut outdoor water use and required new state facilities to use water wise landscaping.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2026/bills/static/SB0046.html"
+    }
+   ]
+  },
+  "2026GS|S.B. 252": {
+   "s": "2026GS",
+   "n": "S.B. 252",
+   "c": "utah senate",
+   "t": "Water Usage at State-owned Facilities Amendments",
+   "m": [
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Required state agencies to cut outdoor water use, repair irrigation, and use low-water turf when replacing lawn.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2026/bills/static/SB0252.html"
+    }
+   ]
   },
   "2026GS|S.B. 282": {
    "s": "2026GS",
