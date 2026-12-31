@@ -12,6 +12,7 @@
 import { resolveCompassSiteKnowledge, detectSiteKnowledgeQuery, lookupPoliticianStanceCards } from "./compass-site-knowledge.mjs";
 import { isCompassStanceQuestion, compassPersonTopicRoute } from "./compass-entity-resolver.mjs";
 import SOURCE_LABELS from "./compass-source-labels.json" with { type: "json" };
+import { buildCompassAipacAnswerTurn } from "./compass-aipac-answers.mjs";
 
 // Questions about a person's stance or record, including ones with no topic.
 const STANCE_ASK_RE =
@@ -165,10 +166,13 @@ function baseTurn(reply, extra = {}) {
 export async function buildCompassDirectAnswerTurn(text, opts = {}) {
   const raw = String(text || "").trim();
   if (!raw || raw.length > 300) return null;
+  try {
+    const aipac = buildCompassAipacAnswerTurn(raw);
+    if (aipac) return aipac;
+  } catch {}
   const plainLookup = isCompassPlainRecordLookup(raw);
   if (!isCompassStanceQuestion(raw) && !plainLookup) return null;
   if (/\b(compare|versus|vs\.?)\b/i.test(raw)) return null;
-  if (/\baipac\b/i.test(raw)) return null; // AIPAC questions have their own grounded answer.
   if (/\balign/i.test(raw)) return null; // alignment questions keep their filtered page
   if (!STANCE_ASK_RE.test(raw) && !plainLookup) return null;
   let q = null;
