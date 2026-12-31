@@ -3737,6 +3737,8 @@
   }
 
   function undock() {
+    // While the emblem is out pointing, it floats home instead of snapping.
+    if (emblemOut) { returnEmblemHome(); return; }
     dockTarget = null;
     clearFocusEasing();
     if (!ui) return;
@@ -4444,7 +4446,7 @@
 
   function clearHighlight() {
     clearPointAndTeach();
-    undock();
+    if (!emblemOut) undock();
     if (highlightEl) { highlightEl.classList.remove('pdx-co-highlight'); highlightEl.classList.remove('pdx-co-spotlight'); highlightEl = null; }
     if (pillEl && pillEl.parentNode) pillEl.parentNode.removeChild(pillEl);
     pillEl = null;
@@ -4465,7 +4467,8 @@
     doc.body.appendChild(pillEl);
     pillTarget = el;
     placePill();
-    setTimeout(function () { if (highlightEl === el) dockBeside(el); }, prefersReducedMotion() ? 0 : 500);
+    programmaticScrollUntil = Math.max(programmaticScrollUntil, Date.now() + 1400);
+    setTimeout(function () { if (highlightEl === el && !emblemOut && !guidedAnswerRunning()) dockBeside(el); }, prefersReducedMotion() ? 0 : 500);
     setTimeout(placePill, 450);
     setTimeout(placePill, 1000);
     return true;
@@ -4534,42 +4537,256 @@
   }
 
   /* ── Visible Compass Guided Pointer (Multi-Step Walkthrough) ─────────── */
-  var pointerEl = null;
-  var pointerPillEl = null;
   var walkthroughActive = false;
   var walkthroughRunId = 0;
   var walkthroughTimers = [];
   var walkthroughSpotEl = null;
-  var pointerTapCount = 0;
 
-  var DESTRUCTIVE_TAP_RE = /\b(delete|remove|logout|log\s*out|sign\s*out|submit|save|confirm|publish|send|post|pay|checkout|purchase|reset|revoke|disconnect|deactivate)\b/i;
 
-  function ensurePointerEl() {
-    if (pointerEl && pointerEl.parentNode) return pointerEl;
-    var el = doc.createElement('div');
-    el.className = 'pdx-co-pointer';
-    el.setAttribute('aria-hidden', 'true');
-    el.setAttribute('data-compass-pointer', 'true');
-    el.innerHTML =
-      '<div class="pdx-co-pointer-tip">' +
-        '<span class="pdx-co-pointer-ripple"></span>' +
-        '<svg class="pdx-co-pointer-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-          '<defs>' +
-            '<linearGradient id="pdxCoPtrGold" x1="4" y1="3" x2="26" y2="28" gradientUnits="userSpaceOnUse">' +
-              '<stop offset="0%" stop-color="#FFF6CC"/>' +
-              '<stop offset="48%" stop-color="#F5C542"/>' +
-              '<stop offset="100%" stop-color="#52C8FF"/>' +
-            '</linearGradient>' +
-          '</defs>' +
-          '<path d="M5 3.5L25.5 14.2L16.4 16.9L12.6 26.2L5 3.5Z" fill="url(#pdxCoPtrGold)" stroke="#0B1628" stroke-width="2.1" stroke-linejoin="round"/>' +
-          '<circle cx="5.4" cy="4.2" r="2.2" fill="#E6F7FF"/>' +
-        '</svg>' +
-      '</div>' +
-      '<div class="pdx-co-pointer-pill"></div>';
-    doc.body.appendChild(el);
-    pointerEl = el;
-    pointerPillEl = el.querySelector('.pdx-co-pointer-pill');
-    return pointerEl;
+  /* ── Compass emblem is the cursor ──────────────────────────────────────
+     Colt (Dec 31, 2026): "compass is the cursor! We dont need another cursor".
+     The little Compass emblem itself flies out of its minimized spot and
+     glides beside whatever it is pointing at (never covering it), moves on
+     to the next target as the answer moves through its points, and floats
+     back to its minimized spot when the answer is done and nothing happens
+     for a few seconds, or as soon as the visitor scrolls, taps or types. */
+  var EMBLEM_IDLE_RETURN_MS = 7000;
+  var emblemOut = false;          // emblem is away from its minimized spot
+  var emblemHome = null;          // minimized spot rect captured before flying out
+  var emblemPointEl = null;       // element the emblem is pointing at
+  var emblemReturnTimer = null;
+  var emblemIdleTimer = null;
+  var emblemDismissed = false;    // visitor took over (scroll / tap / typing)
+  var emblemActivityBound = false;
+  var emblemLastProgrammaticScroll = 0;
+  var emblemLastUserScrollIntent = 0;
+
+  function emblemMarkProgrammaticScroll() { emblemLastProgrammaticScroll = Date.now(); }
+
+  function emblemOverlaps(a, b, pad) {
+    pad = pad || 0;
+    return !(a.right + pad <= b.left || a.left - pad >= b.right || a.bottom + pad <= b.top || a.top - pad >= b.bottom);
+  }
+
+  function emblemVisibleRect(el) {
+    if (!el || !el.getBoundingClientRect) return null;
+    if (el.hidden) return null;
+    var cs;
+    try { cs = root.getComputedStyle(el); } catch (e) { cs = null; }
+    if (cs && (cs.display === 'none' || cs.visibility === 'hidden')) return null;
+    var r = el.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2) return null;
+    return r;
+  }
+
+  // Things the emblem must not sit on top of: the answer banner, the caption
+  // strip, the Compass input / chat panel, and the dock controls.
+  function emblemAvoidRects() {
+    var out = [];
+    var sels = ['.pdx-co-glimpse', '#pdx-compass-standalone-strip', '#pdx-compass-overlay .pdx-co-chat',
+      '#pdx-compass-overlay .pdx-co-input', '#pdx-compass-dockctl', '.pdx-co-pill'];
+    for (var i = 0; i < sels.length; i++) {
+      var list = [];
+      try { list = Array.prototype.slice.call(doc.querySelectorAll(sels[i])); } catch (e) {}
+      for (var j = 0; j < list.length; j++) {
+        var r = emblemVisibleRect(list[j]);
+        if (r) out.push(r);
+      }
+    }
+    return out;
+  }
+
+  function emblemWrapSize() {
+    var r = ui.orbWrap.getBoundingClientRect();
+    var o = ui.orb.getBoundingClientRect();
+    return { w: Math.max(r.width, o.width) || 60, h: Math.max(o.height, 40) };
+  }
+
+  /** Position for the emblem beside a target: right, left, below, then above.
+      Never inside the target, never over the answer banner or Compass input. */
+  function emblemPointPosition(targetRect, vw, vh) {
+    var size = emblemWrapSize();
+    var w = size.w, h = size.h;
+    var gap = 12, margin = 8;
+    var t = targetRect;
+    var topMin = margin;
+    var avoid = emblemAvoidRects();
+    // Keep clear of anything pinned across the top (banner, caption strip).
+    for (var a = 0; a < avoid.length; a++) {
+      if (avoid[a].top <= 4 && avoid[a].bottom < vh * 0.5) topMin = Math.max(topMin, Math.round(avoid[a].bottom + 6));
+    }
+    var cy = t.top + t.height / 2 - h / 2;
+    var cx = t.left + t.width / 2 - w / 2;
+    var candidates = [
+      { left: t.right + gap, top: cy },
+      { left: t.left - gap - w, top: cy },
+      { left: cx, top: t.bottom + gap },
+      { left: t.right - w, top: t.bottom + gap },
+      { left: cx, top: t.top - gap - h },
+      { left: t.right - w, top: t.top - gap - h },
+      { left: vw - w - margin, top: t.bottom + gap },
+      { left: margin, top: t.bottom + gap }
+    ];
+    var best = null, bestScore = -Infinity;
+    for (var i = 0; i < candidates.length; i++) {
+      var c = candidates[i];
+      var fits = c.left >= margin && c.top >= topMin && c.left + w <= vw - margin && c.top + h <= vh - margin;
+      var left = Math.round(Math.max(margin, Math.min(vw - w - margin, c.left)));
+      var top = Math.round(Math.max(topMin, Math.min(vh - h - margin, c.top)));
+      var box = { left: left, top: top, right: left + w, bottom: top + h };
+      var score = (fits ? 1000 : 0) - i * 10;
+      if (emblemOverlaps(box, t, 2)) score -= 600;
+      for (var k = 0; k < avoid.length; k++) if (emblemOverlaps(box, avoid[k], 4)) score -= 300;
+      if (score > bestScore) { bestScore = score; best = { left: left, top: top }; }
+    }
+    return best;
+  }
+
+  function emblemSetTransition(animate) {
+    if (!ui || !ui.orbWrap) return;
+    ui.orbWrap.style.transition = (!animate || prefersReducedMotion()) ? 'none' : '';
+  }
+
+  function clearEmblemIdleTimer() {
+    if (emblemIdleTimer) { clearTimeout(emblemIdleTimer); emblemIdleTimer = null; }
+  }
+
+  function pointEmblemAt(el) {
+    if (!ui || !ui.orbWrap || !ui.orb || !el || introActive) return false;
+    if (emblemDismissed) return false;
+    bindEmblemActivity();
+    if (emblemReturnTimer) { clearTimeout(emblemReturnTimer); emblemReturnTimer = null; }
+    var wrap = ui.orbWrap;
+    if (!emblemOut) {
+      var hr = wrap.getBoundingClientRect();
+      if (hr.width > 0) emblemHome = { left: hr.left, top: hr.top };
+    }
+    var wasDocked = ui.root.getAttribute('data-docked') === 'true';
+    var cur = wrap.getBoundingClientRect();
+    ui.root.setAttribute('data-docked', 'true');
+    ui.root.setAttribute('data-compass-pointing', 'true');
+    if (!wasDocked) {
+      // Start the flight from wherever the emblem is right now.
+      emblemSetTransition(false);
+      wrap.style.left = cur.left + 'px';
+      wrap.style.top = cur.top + 'px';
+      try { void wrap.offsetWidth; } catch (e) {}
+    }
+    emblemOut = true;
+    emblemPointEl = el;
+    dockTarget = el;
+    dockScrollY = root.pageYOffset || 0;
+    var pos = emblemPointPosition(el.getBoundingClientRect(), root.innerWidth || 1024, root.innerHeight || 768);
+    if (!pos) return false;
+    var apply = function () {
+      if (!emblemOut || emblemPointEl !== el) return;
+      wrap.style.left = pos.left + 'px';
+      wrap.style.top = pos.top + 'px';
+      try { aimNeedleAt(el); } catch (e) {}
+    };
+    if (prefersReducedMotion()) { emblemSetTransition(false); apply(); }
+    else { emblemSetTransition(true); requestAnimationFrame(apply); }
+    if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
+    return true;
+  }
+
+  // Re-place beside the same target after layout shifts, without restarting the flight.
+  function refreshEmblemPoint() {
+    if (!emblemOut || !emblemPointEl || !doc.contains(emblemPointEl)) return;
+    var pos = emblemPointPosition(emblemPointEl.getBoundingClientRect(), root.innerWidth || 1024, root.innerHeight || 768);
+    if (!pos) return;
+    var wrap = ui.orbWrap;
+    if (wrap.style.left !== pos.left + 'px') wrap.style.left = pos.left + 'px';
+    if (wrap.style.top !== pos.top + 'px') wrap.style.top = pos.top + 'px';
+    try { aimNeedleAt(emblemPointEl); } catch (e) {}
+  }
+
+  function returnEmblemHome() {
+    clearEmblemIdleTimer();
+    if (emblemReturnTimer) { clearTimeout(emblemReturnTimer); emblemReturnTimer = null; }
+    if (!ui || !ui.orbWrap) return;
+    if (!emblemOut) return;
+    var wrap = ui.orbWrap;
+    emblemOut = false;
+    emblemPointEl = null;
+    dockTarget = null;
+    clearFocusEasing();
+    setNeedle(0);
+    ui.root.removeAttribute('data-compass-pointing');
+    var home = emblemHome;
+    var finish = function () {
+      emblemReturnTimer = null;
+      if (emblemOut) return;
+      ui.root.removeAttribute('data-docked');
+      wrap.style.left = '';
+      wrap.style.top = '';
+      wrap.style.transition = '';
+      emblemHome = null;
+      if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
+    };
+    if (!home || prefersReducedMotion()) { finish(); return; }
+    emblemSetTransition(true);
+    wrap.style.left = Math.round(home.left) + 'px';
+    wrap.style.top = Math.round(home.top) + 'px';
+    emblemReturnTimer = setTimeout(finish, 780);
+  }
+
+  function scheduleEmblemIdleReturn(ms) {
+    clearEmblemIdleTimer();
+    if (!emblemOut) return;
+    emblemIdleTimer = setTimeout(function () {
+      emblemIdleTimer = null;
+      returnEmblemHome();
+    }, typeof ms === 'number' ? ms : EMBLEM_IDLE_RETURN_MS);
+  }
+
+  function emblemUserTookOver() {
+    if (!emblemOut && !guidedAnswerRunning()) return;
+    emblemDismissed = true;
+    if (stopGuidedPointTracking) { stopGuidedPointTracking(); stopGuidedPointTracking = null; }
+    returnEmblemHome();
+  }
+
+  function guidedAnswerRunning() {
+    return !!(ui && ui.root && ui.root.getAttribute('data-compass-guided') === 'active');
+  }
+
+  function bindEmblemActivity() {
+    if (emblemActivityBound) return;
+    emblemActivityBound = true;
+    var active = function () { return emblemOut || guidedAnswerRunning(); };
+    var onScroll = function (ev) {
+      if (!active()) return;
+      if (Date.now() - emblemLastUserScrollIntent > 1200) return;
+      if (Date.now() <= programmaticScrollUntil || Date.now() - emblemLastProgrammaticScroll < 50) return;
+      // Scrolls inside Compass itself (chat log) are not the visitor reading the page.
+      var t = ev && ev.target;
+      if (t && t.nodeType === 1 && ui && ui.root && ui.root.contains(t)) return;
+      emblemUserTookOver();
+    };
+    var onTap = function (ev) {
+      if (!active()) return;
+      var t = ev && ev.target;
+      if (t && t.nodeType === 1 && ui && ui.root && ui.root.contains(t)) {
+        // Tapping the emblem itself opens Compass; leave pointing alone unless it is idle.
+        if (!(t.closest && t.closest('.pdx-co-orb'))) return;
+      }
+      emblemUserTookOver();
+    };
+    var onKey = function (ev) {
+      if (!active() || !ev) return;
+      if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+      var k = ev.key || '';
+      if (k === 'Shift' || k === 'Control' || k === 'Alt' || k === 'Meta') return;
+      if (/^(Arrow|Page|Home|End| )/.test(k) || k === 'Spacebar') emblemLastUserScrollIntent = Date.now();
+      emblemUserTookOver();
+    };
+    var onWheel = function () { emblemLastUserScrollIntent = Date.now(); if (active()) emblemUserTookOver(); };
+    try { root.addEventListener('wheel', onWheel, { passive: true, capture: true }); } catch (e) {}
+    try { root.addEventListener('touchmove', onWheel, { passive: true, capture: true }); } catch (e) {}
+    try { doc.addEventListener('pointerdown', onTap, true); } catch (e) {}
+    try { doc.addEventListener('keydown', onKey, true); } catch (e) {}
+    try { root.addEventListener('scroll', onScroll, { passive: true, capture: true }); } catch (e) {}
   }
 
   function isSafeWalkthroughTapTarget(el) {
@@ -4623,13 +4840,6 @@
       walkthroughSpotEl = null;
     }
     if (ui && ui.root) ui.root.removeAttribute('data-walkthrough');
-    if (pointerEl) {
-      pointerEl.classList.remove('is-visible');
-      pointerEl.classList.remove('is-tapping');
-      pointerEl.removeAttribute('data-step-index');
-      pointerEl.removeAttribute('data-step-target');
-      pointerEl.removeAttribute('data-step-action');
-    }
   }
 
   function runWalkthrough(rawSteps, opts) {
@@ -4655,34 +4865,10 @@
     cancelWalkthrough();
     var runId = walkthroughRunId;
     walkthroughActive = true;
-    pointerTapCount = 0;
     ui.root.setAttribute('data-walkthrough', 'active');
 
-    var ptr = ensurePointerEl();
-    ptr.setAttribute('data-tap-count', '0');
-
-    // Launch pointer from the Compass orb center
-    var vw = root.innerWidth || 1024;
-    var vh = root.innerHeight || 768;
-    var startX = vw - 56;
-    var startY = vh - 56;
-    try {
-      var orbRect = ui.orb.getBoundingClientRect();
-      if (orbRect && orbRect.width > 0) {
-        startX = Math.round(orbRect.left + orbRect.width / 2);
-        startY = Math.round(orbRect.top + orbRect.height / 2);
-      }
-    } catch (e) {}
-
-    var prevTransition = ptr.style.transition;
-    ptr.style.transition = 'none';
-    ptr.style.left = startX + 'px';
-    ptr.style.top = startY + 'px';
-    if (pointerPillEl) pointerPillEl.textContent = '';
-    ptr.classList.add('is-visible');
-    // Force layout flush so the first glide animates cleanly from the orb
-    try { void ptr.offsetWidth; } catch (e) {}
-    ptr.style.transition = prevTransition || '';
+    // The Compass emblem itself flies out and points at each step.
+    emblemDismissed = false;
 
     var reduced = prefersReducedMotion();
     var travelMs = typeof opts.travelMs === 'number' ? opts.travelMs : (reduced ? 0 : 420);
@@ -4695,6 +4881,7 @@
       var tEnd = setTimeout(function () {
         if (runId !== walkthroughRunId) return;
         cancelWalkthrough();
+        scheduleEmblemIdleReturn();
       }, holdMs);
       walkthroughTimers.push(tEnd);
     }
@@ -4727,39 +4914,22 @@
         walkthroughSpotEl = el;
         el.classList.add('pdx-co-spotlight');
 
-        if (idx === 0) {
-          dockBeside(el);
-        } else {
-          triggerScaleFocusEasing(el);
-        }
-
-        var r = el.getBoundingClientRect();
-        var cx = Math.round(Math.max(12, Math.min((root.innerWidth || 1024) - 24, r.left + r.width / 2)));
-        var cy = Math.round(Math.max(12, Math.min((root.innerHeight || 768) - 24, r.top + r.height / 2)));
-
-      ptr.classList.remove('is-tapping');
-      ptr.setAttribute('data-step-index', String(idx));
-      ptr.setAttribute('data-step-target', step.target);
-      ptr.setAttribute('data-step-action', step.action);
-      ptr.style.left = cx + 'px';
-      ptr.style.top = cy + 'px';
-      if (pointerPillEl) {
-        pointerPillEl.textContent = step.label || ((idx + 1) + '. ' + (step.action === 'hover' ? 'See ' : 'Tap ') + describeTarget(el));
-      }
+        if (idx !== 0) triggerScaleFocusEasing(el);
+        pointEmblemAt(el);
+        ui.root.setAttribute('data-walkthrough-step', String(idx));
 
         var tArrive = setTimeout(function () {
           if (runId !== walkthroughRunId) return;
           if (step.action !== 'hover') {
-            pointerTapCount++;
-            ptr.setAttribute('data-tap-count', String(pointerTapCount));
-            ptr.classList.add('is-tapping');
+            ui.root.setAttribute('data-walkthrough-taps', String((Number(ui.root.getAttribute('data-walkthrough-taps')) || 0) + 1));
+            ui.root.classList.add('is-walkthrough-tap');
             if (isSafeWalkthroughTapTarget(el)) {
               programmaticClickUntil = Date.now() + 140;
               try { el.click(); } catch (e) {}
             }
             var tRelease = setTimeout(function () {
               if (runId !== walkthroughRunId) return;
-              if (!opts.keepTapping) ptr.classList.remove('is-tapping');
+              if (!opts.keepTapping) ui.root.classList.remove('is-walkthrough-tap');
             }, tapDurationMs);
             walkthroughTimers.push(tRelease);
           }
@@ -5771,7 +5941,7 @@
   /* ══ Guided Answer Navigation + Synced Pointing ═════════════════════════════
      Reuses collapseCompassPanelForPageNav, dismissBlockingWelcomeForPageNav,
      scheduleCompassPageNavigation, handsFreeResolveElement, handsFreeOpenAncestors,
-     ensurePointerEl, dockBeside, aimNeedleAt, highlightTarget, setTopStripLine
+     pointEmblemAt, dockBeside, aimNeedleAt, highlightTarget, setTopStripLine
      and setGlimpse so Compass navigates to the right PolitiDex page and points
      at the proof in sync with the answer (both voice and silent text mode). */
   var GUIDED_ANSWER_KEY = 'pdx_compass_guided_answer_v1';
@@ -5811,12 +5981,6 @@
       guidedAnswerResizeHandler = null;
     }
     if (ui && ui.root) ui.root.removeAttribute('data-compass-guided');
-    if (pointerEl && pointerEl.getAttribute('data-guided-active') === 'true') {
-      pointerEl.classList.remove('is-visible');
-      pointerEl.classList.remove('is-tapping');
-      pointerEl.removeAttribute('data-guided-active');
-      pointerEl.removeAttribute('data-guided-step');
-    }
   }
 
   function writeGuidedAnswerHandoff(plan, reply, spoken) {
@@ -5943,42 +6107,12 @@
     return null;
   }
 
+  // The Compass emblem itself is the pointer: it glides beside the target.
   function placeGuidedPointerAt(el, label, stepIndex) {
-    if (!el || !visible(el)) {
-      if (pointerEl && pointerEl.getAttribute('data-guided-active') === 'true') {
-        pointerEl.classList.remove('is-visible');
-      }
-      return false;
-    }
-    var ptr = ensurePointerEl();
-    var r = el.getBoundingClientRect();
-    var vw = root.innerWidth || 1024;
-    var vh = root.innerHeight || 768;
-    // Point near the leading top-left of the target, clamped safely inside viewport (works at 390px).
-    var px = Math.max(12, Math.min(vw - 44, Math.round(r.left + Math.min(28, Math.max(8, r.width * 0.12)))));
-    var py = Math.max(58, Math.min(vh - 76, Math.round(r.top + Math.min(24, Math.max(6, r.height * 0.12)))));
-    ptr.style.left = px + 'px';
-    ptr.style.top = py + 'px';
-    if (pointerPillEl) {
-      pointerPillEl.textContent = label || '';
-      // Keep the pill inside 390px viewports when pointer is near the right edge.
-      if (px > vw - 180) {
-        pointerPillEl.style.left = 'auto';
-        pointerPillEl.style.right = '28px';
-      } else {
-        pointerPillEl.style.left = '28px';
-        pointerPillEl.style.right = 'auto';
-      }
-    }
-    ptr.setAttribute('data-guided-active', 'true');
-    ptr.setAttribute('data-guided-step', String(stepIndex));
-    ptr.classList.add('is-visible');
-    if (!prefersReducedMotion()) {
-      ptr.classList.remove('is-tapping');
-      void ptr.offsetWidth;
-      ptr.classList.add('is-tapping');
-    }
-    return true;
+    if (!el || !visible(el)) return false;
+    if (emblemDismissed) return false;
+    if (emblemOut && emblemPointEl === el) { refreshEmblemPoint(); return true; }
+    return pointEmblemAt(el);
   }
 
 
@@ -6049,9 +6183,8 @@
     try { handsFreeOpenAncestors(el); } catch (e) {}
     highlightTarget(el, label || describeTarget(el));
     scrollGuidedTargetIntoView(el);
-    try { dockBeside(el); aimNeedleAt(el); } catch (e) {}
+    try { aimNeedleAt(el); } catch (e) {}
     if (guidedTargetInView(el)) placeGuidedPointerAt(el, label, stepIndex);
-    else if (pointerEl) pointerEl.classList.remove('is-visible');
 
     // Re-anchor as soon as the DOM or layout changes, for as long as late
     // sections keep loading. Only one pointing step tracks the page at a time.
@@ -6123,16 +6256,17 @@
         if (!el.classList.contains('pdx-co-highlight')) el.classList.add('pdx-co-highlight');
         if (guidedTargetInView(el)) {
           var topNow = Math.round(el.getBoundingClientRect().top);
-          if (lastPointerTop !== topNow || !pointerEl || !pointerEl.classList.contains('is-visible')) {
+          if (lastPointerTop !== topNow || !emblemOut || emblemPointEl !== el) {
             placeGuidedPointerAt(el, label, stepIndex);
             lastPointerTop = topNow;
             try { aimNeedleAt(el); } catch (e) {}
+          } else {
+            refreshEmblemPoint();
           }
-        } else if (pointerEl) {
-          pointerEl.classList.remove('is-visible');
+        } else {
           lastPointerTop = null;
         }
-      } else if (pointerEl) pointerEl.classList.remove('is-visible');
+      }
 
       if (Date.now() >= settleUntil) { cleanup(); return; }
       if (fromTimer) timer = setTimeout(function () { resync(true); }, 250);
@@ -6242,6 +6376,9 @@
     if (!plan || !Array.isArray(plan.steps) || !plan.steps.length) return false;
     stopGuidedAnswer();
     var runId = guidedAnswerRunId;
+    emblemDismissed = false;
+    clearEmblemIdleTimer();
+    bindEmblemActivity();
     if (ui && ui.root) ui.root.setAttribute('data-compass-guided', 'active');
 
     dismissBlockingWelcomeForPageNav();
@@ -6251,7 +6388,7 @@
     guidedAnswerResizeHandler = function () {
       if (runId !== guidedAnswerRunId || !guidedAnswerActiveEl) return;
       if (visible(guidedAnswerActiveEl)) {
-        placeGuidedPointerAt(guidedAnswerActiveEl, pointerPillEl ? pointerPillEl.textContent : '', Number(pointerEl && pointerEl.getAttribute('data-guided-step')) || 0);
+        placeGuidedPointerAt(guidedAnswerActiveEl, '', 0);
         try { aimNeedleAt(guidedAnswerActiveEl); } catch (e) {}
       }
     };
@@ -6300,10 +6437,15 @@
           }
           if (typeof setTopStripLine === 'function') setTopStripLine(plan.followup);
           setGlimpse(endText, 'reply', 0, endFollow);
-          if (speakActive) speak(plan.followup, afterSpokenReply);
+          if (speakActive) speak(plan.followup, function () { afterSpokenReply(); scheduleEmblemIdleReturn(); });
+          else scheduleEmblemIdleReturn();
         } else if (speakActive) {
           afterSpokenReply();
+          scheduleEmblemIdleReturn();
+        } else {
+          scheduleEmblemIdleReturn();
         }
+        if (ui && ui.root) ui.root.setAttribute('data-compass-guided', 'done');
         return;
       }
 
@@ -6319,8 +6461,7 @@
         if (el && visible(el)) {
           pointGuidedElement(el, pillLabel, caption, idx);
         } else {
-          // Never point at nothing: hide pointer and state plainly in the caption strip.
-          if (pointerEl) pointerEl.classList.remove('is-visible');
+          // Never point at nothing: state plainly in the caption strip.
           if (typeof setTopStripLine === 'function') setTopStripLine(caption);
           setGlimpse(caption, 'reply', 0);
         }
@@ -7160,41 +7301,21 @@
       try { heroTourSpots[i].classList.remove('pdx-co-spotlight'); } catch (e) {}
     }
     heroTourSpots = [];
-    if (pointerEl && !walkthroughActive && pointerEl.getAttribute('data-intro-tour')) {
-      pointerEl.classList.remove('is-visible');
-      pointerEl.classList.remove('is-tapping');
-      pointerEl.removeAttribute('data-intro-tour');
-    }
   }
 
   function runHeroTour(done) {
     var steps = tourTargets();
     if (!steps.length || prefersReducedMotion()) { heroLater(done, steps.length ? 1200 : 2600); return; }
-    var ptr = ensurePointerEl();
-    ptr.setAttribute('data-intro-tour', 'active');
-    var sx = (root.innerWidth || 400) / 2, sy = 120;
-    try { var hr = heroEl.querySelector('.pdx-co-hero-emblem').getBoundingClientRect(); sx = hr.left + hr.width / 2; sy = hr.top + hr.height / 2; } catch (e) {}
-    var prev = ptr.style.transition;
-    ptr.style.transition = 'none';
-    ptr.style.left = Math.round(sx) + 'px';
-    ptr.style.top = Math.round(sy) + 'px';
-    if (pointerPillEl) pointerPillEl.textContent = '';
-    ptr.classList.add('is-visible');
-    try { void ptr.offsetWidth; } catch (e) {}
-    ptr.style.transition = prev || '';
+    // The Compass emblem itself points at each Welcome direction.
+    emblemDismissed = false;
     steps.forEach(function (st, idx) {
       heroLater(function () {
         if (!heroActive) return;
         for (var j = 0; j < heroTourSpots.length; j++) heroTourSpots[j].classList.remove('pdx-co-spotlight');
         st.el.classList.add('pdx-co-spotlight');
         heroTourSpots.push(st.el);
-        var r = st.el.getBoundingClientRect();
-        ptr.style.left = Math.round(r.left + r.width / 2) + 'px';
-        ptr.style.top = Math.round(r.top + r.height / 2) + 'px';
-        ptr.setAttribute('data-intro-step', String(idx));
-        if (pointerPillEl) pointerPillEl.textContent = (idx + 1) + '. ' + st.label;
-        ptr.classList.remove('is-tapping');
-        heroLater(function () { if (heroActive) ptr.classList.add('is-tapping'); }, 450);
+        pointEmblemAt(st.el);
+        if (ui && ui.root) ui.root.setAttribute('data-intro-step', String(idx));
       }, 300 + idx * 1150);
     });
     heroLater(done, 300 + steps.length * 1150 + 500);
@@ -7253,6 +7374,7 @@
     try { if (dockCtlEl) placeDockControls(); } catch (e) {}
     clearHeroTimers();
     clearTourSpots();
+    if (emblemOut) returnEmblemHome();
     if (ui) ui.root.removeAttribute('data-hero-intro');
     var el = heroEl;
     heroEl = null;

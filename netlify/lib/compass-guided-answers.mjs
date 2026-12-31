@@ -353,6 +353,36 @@ export function buildEvidenceGuidedPlan({ caption = "" } = {}) {
   };
 }
 
+// Other PolitiDex pages (Follow the Money, courts, library, tracker, roll-call
+// votes, committees, district boards, Sunlight ledgers, ...). Compass still flies
+// to the page and points at its main heading or content when it answers.
+const PAGE_POINT_SELECTORS = {
+  "/money": ["#pdx-money-head", "main h1", "h1"],
+};
+
+export function buildPageGuidedPlan({ route, label = "" } = {}) {
+  if (!route || typeof route !== "string" || !route.startsWith("/")) return null;
+  const path = route.split(/[?#]/)[0] || "/";
+  const cleanLabel = cleanText(label, 80) || compassSiteMapLabel(route) || "this page";
+  let selectors = PAGE_POINT_SELECTORS[path] || ["main h1", "[role=main] h1", "h1", "main h2", "main", "[role=main]"];
+  if (/^\/(vote|committee|district)\//i.test(path)) selectors = ["main h1", "h1", "main table", "main"];
+  return {
+    route,
+    label: cleanLabel,
+    kind: "page",
+    steps: [{
+      id: "page_main",
+      label: cleanLabel,
+      selectors,
+      fallbackSelectors: ["main", "[role=main]", "body"],
+      waitMs: 6000,
+      caption: "Here is " + cleanLabel + " on PolitiDex.",
+      missingNote: "Pointing to the main content on this page.",
+    }],
+    followup: "Want me to point out anything else on this page?",
+  };
+}
+
 function buildSectionFollowupPlan(route, person, text) {
   const t = String(text || "").toLowerCase();
   const name = (person && person.name) || "this profile";
@@ -601,6 +631,9 @@ export function attachCompassGuidedAnswer(result, ctx = {}) {
       plan = buildIssueGuidedPlan({ route: verified, label: targetLabel || compassSiteMapLabel(verified) || "Issue File" });
     } else if (verified === "/evidence") {
       plan = buildEvidenceGuidedPlan();
+    } else if (verified !== "/" && !/^\/(compass|me|my-stances)\b/i.test(verified)) {
+      // Any other verified PolitiDex page: point at its main heading or content.
+      plan = buildPageGuidedPlan({ route: verified, label: targetLabel });
     }
   }
 

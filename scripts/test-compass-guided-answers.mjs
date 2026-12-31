@@ -170,13 +170,15 @@ await test("Client overlay reuses existing helpers and handles persistence, late
   assert.ok(js.includes("dismissBlockingWelcomeForPageNav()"));
   assert.ok(js.includes("handsFreeResolveElement("));
   assert.ok(js.includes("handsFreeOpenAncestors("));
-  assert.ok(js.includes("ensurePointerEl()"));
+  assert.ok(js.includes("pointEmblemAt(el)"), "the Compass emblem itself is the pointer");
+  assert.ok(!js.includes("pdx-co-pointer"), "no separate pointer element in the overlay script");
   assert.ok(js.includes("dockBeside(el)"));
   assert.ok(js.includes("aimNeedleAt(el)"));
   assert.ok(js.includes("MutationObserver"));
   assert.ok(js.includes("prefersReducedMotion()"));
   const css = read("compass-overlay.css");
-  assert.ok(css.includes("/* Guided answer pointer mobile & reduced-motion polish */"));
+  assert.ok(css.includes("Compass emblem is the cursor"));
+  assert.ok(!css.includes("pdx-co-pointer"), "no separate pointer styles");
 });
 
 
@@ -234,6 +236,176 @@ await test("Every guided helper called by the overlay is defined", async () => {
   for (const name of new Set(calls)) {
     assert.ok(js.includes("function " + name) || js.includes(name + " ="), name);
   }
+});
+
+
+await test("Other PolitiDex pages get a guided plan that points at the page's main content", async () => {
+  for (const [route, label] of [["/money", "Follow the Money"], ["/courts", "Utah Courts"], ["/vote/118/house/2/700", "Roll Call Vote"]]) {
+    const plan = ga.buildPageGuidedPlan({ route, label });
+    assert.ok(plan && plan.kind === "page", route);
+    assert.ok(plan.steps[0].selectors.some((x) => /h1|money-head/.test(x)), route);
+    const valid = ga.validateGuidedAnswer(plan);
+    assert.ok(valid && valid.route === route, route);
+  }
+  const res = ga.attachCompassGuidedAnswer(
+    { reply: "Here is who funds your representatives: [Follow the Money](/money).", stage_directions: { navigate: { route: "/money", label: "Follow the Money" } } },
+    { text: "Show me who funds my representatives" }
+  );
+  assert.equal(res.stage_directions?.guided_answer?.route, "/money");
+  assert.equal(res.stage_directions?.guided_answer?.kind, "page");
+  const home = ga.attachCompassGuidedAnswer(
+    { reply: "Here is the homepage: [PolitiDex Home](/).", stage_directions: { navigate: { route: "/", label: "PolitiDex Home" } } },
+    { text: "Take me home" }
+  );
+  assert.ok(!home.stage_directions?.guided_answer, "homepage keeps its plain navigation");
+});
+
+await test("Emblem points beside targets, moves target to target, and floats home after 7s idle", async () => {
+  const vm = await import("node:vm");
+  const js = read("compass-overlay.js");
+  const a = js.indexOf("  var EMBLEM_IDLE_RETURN_MS = 7000;");
+  const b = js.indexOf("  function isSafeWalkthroughTapTarget(el) {", a);
+  assert.ok(a > 0 && b > a, "emblem cursor block present");
+  const src = js.slice(a, b);
+
+  // Minimal fake DOM: rects keyed by element name.
+  const rect = (left, top, width, height) => ({ left, top, width, height, right: left + width, bottom: top + height });
+  function makeEnv({ vw = 1280, vh = 800, reduced = false, avoid = [] } = {}) {
+    const timers = [];
+    let now = 0;
+    const wrap = { style: {}, getBoundingClientRect: () => wrapRect };
+    let wrapRect = rect(vw - 72, vh - 80, 60, 60);
+    const orb = { getBoundingClientRect: () => wrapRect };
+    const attrs = {};
+    const rootEl = {
+      getAttribute: (k) => (k in attrs ? attrs[k] : null),
+      setAttribute: (k, v) => { attrs[k] = String(v); },
+      removeAttribute: (k) => { delete attrs[k]; },
+      contains: () => false,
+      classList: { add() {}, remove() {} },
+    };
+    const listeners = [];
+    const ctx = {
+      console,
+      requestAnimationFrame: (f) => { f(); return 1; },
+      ui: { root: rootEl, orbWrap: wrap, orb, rose: { style: { setProperty() {} } } },
+      doc: {
+        contains: () => true,
+        querySelectorAll: (sel) => avoid.filter((x) => x.sel === sel).map((x) => ({ hidden: false, getBoundingClientRect: () => x.r })),
+        addEventListener: (t, f) => listeners.push([t, f]),
+      },
+      root: {
+        innerWidth: vw, innerHeight: vh,
+        getComputedStyle: () => ({ display: "block", visibility: "visible" }),
+        requestAnimationFrame: (f) => { f(); return 1; },
+        addEventListener: (t, f) => listeners.push([t, f]),
+        pageYOffset: 0,
+      },
+      introActive: false,
+      dockTarget: null,
+      dockScrollY: 0,
+      programmaticScrollUntil: 0,
+      stopGuidedPointTracking: null,
+      prefersReducedMotion: () => reduced,
+      aimNeedleAt() {},
+      setNeedle() {},
+      clearFocusEasing() {},
+      setTimeout: (f, ms) => { timers.push({ f, at: now + (ms || 0) }); return timers.length; },
+      clearTimeout: (id) => { if (id && timers[id - 1]) timers[id - 1].f = null; },
+    };
+    vm.createContext(ctx);
+    vm.runInContext(src + "\nthis.api = { pointEmblemAt, returnEmblemHome, scheduleEmblemIdleReturn, emblemPointPosition, bindEmblemActivity, EMBLEM_IDLE_RETURN_MS, isOut: () => emblemOut, setDismissed: (v) => { emblemDismissed = v; } };", ctx);
+    const advance = (ms) => {
+      now += ms;
+      for (const t of timers) if (t.f && t.at <= now) { const f = t.f; t.f = null; f(); }
+    };
+    const pos = () => [parseFloat(wrap.style.left), parseFloat(wrap.style.top)];
+    const setWrap = (r) => { wrapRect = r; };
+    return { ctx, api: ctx.api, advance, pos, wrap, attrs, listeners, setWrap };
+  }
+  const overlaps = (p, size, t) => !(p[0] + size <= t.left || p[0] >= t.right || p[1] + size <= t.top || p[1] >= t.bottom);
+
+  // Desktop: emblem flies beside the target, not on top of it.
+  {
+    const env = makeEnv();
+    const target = { getBoundingClientRect: () => rect(300, 300, 600, 160) };
+    assert.equal(env.api.pointEmblemAt(target), true);
+    const p = env.pos();
+    assert.ok(!overlaps(p, 60, rect(300, 300, 600, 160)), "emblem does not cover the target: " + p);
+    assert.ok(p[0] > 900 || p[0] + 60 < 300, "emblem sits beside the target on desktop: " + p);
+    assert.equal(env.attrs["data-compass-pointing"], "true");
+
+    // Moves on to the next target as the answer moves through its points.
+    const next = { getBoundingClientRect: () => rect(300, 520, 600, 120) };
+    env.api.pointEmblemAt(next);
+    const q = env.pos();
+    assert.ok(!overlaps(q, 60, rect(300, 520, 600, 120)), "second target not covered");
+    assert.notDeepEqual(q, p, "emblem moved to the next target");
+
+    // Idle return: still out before 7s, home after.
+    env.api.scheduleEmblemIdleReturn();
+    env.advance(6900);
+    assert.equal(env.api.isOut(), true, "stays out until the idle timeout");
+    env.advance(200);
+    assert.equal(env.api.isOut(), false, "returns after 7s idle");
+    env.advance(800);
+    assert.equal(env.wrap.style.left, "", "inline position cleared so it rests in its minimized spot");
+    assert.equal(env.attrs["data-docked"], undefined);
+    assert.equal(env.api.EMBLEM_IDLE_RETURN_MS, 7000);
+  }
+
+  // Mobile 390px: target spans the width, so the emblem sits below or above it.
+  {
+    const env = makeEnv({ vw: 390, vh: 844 });
+    const t = rect(16, 300, 358, 300);
+    env.api.pointEmblemAt({ getBoundingClientRect: () => t });
+    const p = env.pos();
+    assert.ok(!overlaps(p, 44, t), "mobile emblem does not cover the target: " + p);
+    assert.ok(p[0] >= 0 && p[0] + 40 <= 390, "mobile emblem stays inside the viewport");
+  }
+
+  // Answer banner at the top is avoided.
+  {
+    const env = makeEnv({ vw: 390, vh: 844, avoid: [{ sel: ".pdx-co-glimpse", r: rect(8, 0, 374, 150) }] });
+    const t = rect(16, 120, 358, 200);
+    env.api.pointEmblemAt({ getBoundingClientRect: () => t });
+    const p = env.pos();
+    assert.ok(p[1] >= 150, "emblem stays below the answer banner: " + p);
+  }
+
+  // Reduced motion: jumps (no transition) instead of gliding.
+  {
+    const env = makeEnv({ reduced: true });
+    env.api.pointEmblemAt({ getBoundingClientRect: () => rect(300, 300, 600, 160) });
+    assert.equal(env.wrap.style.transition, "none");
+  }
+
+  // Visitor scroll / tap / typing sends it home right away.
+  {
+    const env = makeEnv();
+    env.api.pointEmblemAt({ getBoundingClientRect: () => rect(300, 300, 600, 160) });
+    const wheel = env.listeners.find(([t]) => t === "wheel");
+    assert.ok(wheel, "wheel listener bound");
+    wheel[1]({});
+    assert.equal(env.api.isOut(), false, "user scroll returns the emblem home");
+    // After the visitor takes over, it does not fly out again until a new answer.
+    assert.equal(env.api.pointEmblemAt({ getBoundingClientRect: () => rect(300, 300, 600, 160) }), false);
+    env.api.setDismissed(false);
+    assert.equal(env.api.pointEmblemAt({ getBoundingClientRect: () => rect(300, 300, 600, 160) }), true, "a new answer flies out again");
+    const tap = env.listeners.find(([t]) => t === "pointerdown");
+    tap[1]({ target: { nodeType: 1 } });
+    assert.equal(env.api.isOut(), false, "user tap returns the emblem home");
+    env.api.setDismissed(false);
+    env.api.pointEmblemAt({ getBoundingClientRect: () => rect(300, 300, 600, 160) });
+    const key = env.listeners.find(([t]) => t === "keydown");
+    key[1]({ key: "a" });
+    assert.equal(env.api.isOut(), false, "typing returns the emblem home");
+  }
+
+  // Clearing a highlight between steps must not send the emblem home.
+  assert.ok(/function clearHighlight\(\) \{\s*clearPointAndTeach\(\);\s*if \(!emblemOut\) undock\(\);/.test(js));
+  // The answer finishing schedules the idle return.
+  assert.ok(js.includes("scheduleEmblemIdleReturn();"));
 });
 
 console.log("\n" + passed + " passed, 0 failed");
