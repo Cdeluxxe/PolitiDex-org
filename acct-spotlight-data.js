@@ -2286,12 +2286,7 @@ Object.assign((window.ACCT_SPOTLIGHT = window.ACCT_SPOTLIGHT || {}),
           headline:'Signed H.B. 285 water-infrastructure financing while Bear River upstream diversion plans remain active',
           facts:'On Mar. 24, 2025, Cox signed H.B. 285 (Water Infrastructure Modifications), consolidating loan repayments and fund transfers into Utah\'s Water Infrastructure Fund and modifying prioritization exemptions; Utah Division of Water Resources feasibility studies estimate full Bear River Development would deplete 85,600 acre-feet annually upstream of the Great Salt Lake.',
           why:'Expanding state water-development financing while keeping major upstream Bear River diversions on the books conflicts with maximizing inflows to the drying lake.',
-          source:{ label:'le.utah.gov — H.B. 285 (2025)', url:'https://le.utah.gov/~2025/bills/static/HB0285.html' } },
-        { impact:'negative', category:'rhetoric', issueKey:'datacenter_water', date:'Dec 21, 2026', tags:['Rhetoric vs Reality'],
-          headline:'West Desert water freeze applies to new water rights and allows limited exceptions',
-          facts:'Cox\'s Dec. 21, 2026 proclamation suspends new surface water and groundwater appropriations in parts of the West Desert. The Governor\'s Office release says it allows limited exceptions for non-consumptive uses, for applications with mitigation plans acceptable to the State Engineer that offset depletions, and for small amounts of water or livestock watering.',
-          why:'The pause covers new water rights only, and the release lists exceptions, so it is a narrower step than a full stop on new water use near the lake.',
-          source:{ label:'governor.utah.gov — Dec. 21, 2026 proclamation release', url:'https://governor.utah.gov/uncategorized/news-release-gov-cox-issues-proclamation-closing-additional-great-salt-lake-basin-areas-to-new-water-right-appropriations/' } }
+          source:{ label:'le.utah.gov — H.B. 285 (2025)', url:'https://le.utah.gov/~2025/bills/static/HB0285.html' } }
       ],
       trump: [
         { impact:'positive', category:'voting', date:'2017–2020', tags:['Notable Actions','Consistency'],
