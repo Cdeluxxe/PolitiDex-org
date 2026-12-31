@@ -340,6 +340,69 @@ function cleanExtractedTarget(s) {
 /**
  * Extract (personPhrase, topicPhrase, intent) from a natural Compass question.
  */
+const FLIP_WORDS_RE = /\b(?:change[sd]?|changed|flip(?:s|ped)?|switch(?:ed)?|reverse[sd]?|reversed|walk(?:ed)?\s+back)\b/i;
+const FLIP_QUESTION_RE =
+  /^(?:.*?\b)?(?:did|does|has|have|had|is|was)\s+(.+?)\s+(?:ever\s+)?(?:change[sd]?|changed|flip(?:s|ped)?|switch(?:ed)?|reverse[sd]?|reversed|walk(?:ed)?\s+back)\b(?:\s+(?:his|her|their)\s+(?:stance|position|view|mind))?(?:\s+(?:on|about)\s+([^?.;]+?))?(?:\s+(?:on\s+)?anything)?\s*[?.!]*$/i;
+const SCORE_QUESTION_RE =
+  /^(?:why\s+(?:is|does|was)\s+(.+?)\s+(?:only\s+|at\s+)?\d{1,3}\s*%|why\s+(?:is|does)\s+(.+?)(?:['’]s)?\s+(?:word\s+(?:vs\.?|versus)\s+action\s+)?score\b)/i;
+
+// Words that never appear inside a politician's name. A captured phrase that
+// contains one ("me their", "me who", "Where do the") is not a person, so it
+// must not become an "unprofiled politician" gap disclosure.
+const NON_NAME_WORDS = new Set([
+  "me", "my", "their", "them", "they", "who", "whom", "whose", "the", "do", "does", "did", "where", "what",
+  "why", "how", "when", "which", "show", "tell", "give", "us", "you", "your", "our", "we", "i", "is", "are",
+  "was", "were", "has", "have", "had", "and", "or", "also", "voted", "vote", "votes", "stances", "stance",
+  "come", "from", "his", "her", "its", "this", "that", "these", "those", "any", "some", "all", "about",
+]);
+function phraseHasNonNameWords(phrase) {
+  const words = normalizeEntityText(phrase).split(" ").filter(Boolean);
+  return words.some((w) => NON_NAME_WORDS.has(w));
+}
+
+// Unique profiled politician named in free text, by full name, "first last",
+// or a distinctive surname / nickname. Common-word surnames need a first name.
+function findProfiledPersonInText(text, index) {
+  const norm = " " + normalizeEntityText(text) + " ";
+  const hits = new Map();
+  for (const p of index.people) {
+    if (p.full && p.tokens.length >= 2 && norm.includes(" " + p.full + " ")) { hits.set(p.pid, p); continue; }
+    if (p.tokens.length >= 2 && norm.includes(" " + p.first + " " + p.last + " ")) { hits.set(p.pid, p); continue; }
+    if (p.initials && norm.includes(" " + p.initials + " ")) hits.set(p.pid, p);
+  }
+  if (hits.size === 0) {
+    for (const [nick, pid] of Object.entries({ trump: "trump", massie: "massie", rubio: "rubio", biden: "biden", bernie: "sanders", schumer: "schumer", newsom: "newsom", vance: "vance", aoc: "aoc" })) {
+      if (!norm.includes(" " + nick + " ")) continue;
+      const r = resolveCompassPerson(nick, index);
+      if (r.status === "one") hits.set(r.person.pid, r.person);
+      else if (index.bySlug.has(pid)) hits.set(pid, index.bySlug.get(pid));
+    }
+  }
+  if (hits.size === 0) {
+    // Distinctive single surname ("Massie"), only when exactly one person has it
+    // and it is not a common English word.
+    const byLast = new Map();
+    for (const p of index.people) {
+      if (!p.last || p.last.length < 4) continue;
+      if (!byLast.has(p.last)) byLast.set(p.last, []);
+      byLast.get(p.last).push(p);
+    }
+    for (const [last, list] of byLast) {
+      if (!norm.includes(" " + last + " ")) continue;
+      const r = resolveCompassPerson(last, index);
+      if (r.status === "one") hits.set(r.person.pid, r.person);
+    }
+  }
+  return hits.size === 1 ? [...hits.values()][0] : null;
+}
+
+function topicAfterOn(text) {
+  const m = /\b(?:on|about|regarding)\s+(?:the\s+)?([^?.;]+?)\s*[?.!]*$/i.exec(String(text || ""));
+  if (!m) return null;
+  const t = cleanExtractedTarget(m[1]);
+  return /^(?:anything|something|it|this|that)$/i.test(t) ? null : t;
+}
+
 export function detectSiteKnowledgeQuery(rawText, index = defaultCompassEntityIndex()) {
   const text = String(rawText || "").trim();
   if (!text || text.length < 6) return null;
@@ -350,13 +413,13 @@ export function detectSiteKnowledgeQuery(rawText, index = defaultCompassEntityIn
 
   const patterns = [
     // "Where does Thomas Massie stand on healthcare?"
-    /where\s+does\s+([^?,;]+?)\s+stand(?:\s+on\s+([^?.;]+))?/i,
+    /\bwhere\s+does\s+([^?,;]+?)\s+stand(?:\s+on\s+([^?.;]+))?/i,
     // "What is Thomas Massie's stance/position/Word vs Action score on healthcare?"
-    /what(?:'s|\s+is|\s+are)\s+([^?,;]+?)(?:['’]s)?\s+(?:word\s+(?:vs\.?|versus)\s+action(?:\s+score|\s+verdict|\s+record)?|wva(?:\s+score|\s+verdict|\s+record)?|voting\s+record|stances?|positions?|views?|record)(?:\s+(?:on|about|for)\s+([^?.;]+))?/i,
+    /\bwhat(?:'s|\s+is|\s+are)\s+([^?,;]+?)(?:['’]s)?\s+(?:word\s+(?:vs\.?|versus)\s+action(?:\s+score|\s+verdict|\s+record)?|wva(?:\s+score|\s+verdict|\s+record)?|voting\s+record|stances?|positions?|views?|record)(?:\s+(?:on|about|for)\s+([^?.;]+))?/i,
     // "How does Thomas Massie vote on healthcare?" / "Does Thomas Massie vote how he talks on healthcare?"
-    /(?:how|does)\s+([^?,;]+?)\s+(?:vote|voted|act|walk\s+the\s+talk|match\s+(?:his|her|their)\s+words?|support|oppose|feel|say)(?:\s+(?:how\s+(?:he|she|they)\s+talks?\s+)?(?:on|about)?\s*([^?.;]+))?/i,
+    /\b(?:how|does)\s+([^?,;]+?)\s+(?:vote|voted|act|walk\s+the\s+talk|match\s+(?:his|her|their)\s+words?|support|oppose|feel|say)(?:\s+(?:how\s+(?:he|she|they)\s+talks?\s+)?(?:on|about)?\s*([^?.;]+))?/i,
     // "Tell me about Thomas Massie's Word vs Action / stances on healthcare"
-    /(?:tell\s+me\s+about|show\s+me|check|look\s+up|what\s+do\s+you\s+have\s+on)\s+([^?,;]+?)(?:['’]s)?\s+(?:word\s+(?:vs\.?|versus)\s+action(?:\s+score|\s+verdict|\s+record)?|wva(?:\s+score|\s+verdict)?|voting\s+record|stances?|positions?)(?:\s+(?:on|about)\s+([^?.;]+))?/i,
+    /\b(?:tell\s+me\s+about|show\s+me|check|look\s+up|what\s+do\s+you\s+have\s+on)\s+([^?,;]+?)(?:['’]s)?\s+(?:word\s+(?:vs\.?|versus)\s+action(?:\s+score|\s+verdict|\s+record)?|wva(?:\s+score|\s+verdict)?|voting\s+record|stances?|positions?)(?:\s+(?:on|about)\s+([^?.;]+))?/i,
     // "Thomas Massie's stance on healthcare" / "Thomas Massie Word vs Action"
     /^([^?,;]{3,55}?)(?:['’]s)?\s+(?:word\s+(?:vs\.?|versus)\s+action(?:\s+score|\s+verdict|\s+record)?|wva(?:\s+score|\s+verdict)?|voting\s+record|stances?|positions?)(?:\s+(?:on|about)\s+([^?.;]+))?/i,
   ];
@@ -371,11 +434,52 @@ export function detectSiteKnowledgeQuery(rawText, index = defaultCompassEntityIn
     break;
   }
 
-  if (!personPhrase) return null;
+  // Flip / score questions the patterns above do not cover:
+  // "Did Trump change his stance on Bitcoin?", "Has Massie flipped on anything?",
+  // "why is Trump 87%?", "Why is Massie's score what it is?".
+  let flipAsk = false;
+  if (!personPhrase) {
+    const flip = FLIP_QUESTION_RE.exec(text);
+    if (flip) {
+      personPhrase = cleanExtractedTarget(flip[1]);
+      if (flip[2]) topicPhrase = cleanExtractedTarget(flip[2]);
+      flipAsk = true;
+    } else {
+      const sc = SCORE_QUESTION_RE.exec(text);
+      if (sc) personPhrase = cleanExtractedTarget(sc[1] || sc[2] || "");
+    }
+  } else if (FLIP_WORDS_RE.test(personPhrase)) {
+    // "Did Trump change his stance on Bitcoin?" matched the "<X> stance on <Y>"
+    // pattern with X = "Did Trump change his". Keep the name only.
+    const inner = /^(?:did|does|has|have|had|is|was)\s+(.+?)\s+(?:ever\s+)?(?:change[sd]?|changed|flip(?:ped)?|switch(?:ed)?|reverse[sd]?|reversed|walk(?:ed)?\s+back)(?:\s+(?:his|her|their))?$/i.exec(personPhrase);
+    if (inner) {
+      personPhrase = cleanExtractedTarget(inner[1]);
+      flipAsk = true;
+    }
+  }
+
+  if (!personPhrase) {
+    // "What has Massie said about the national debt?", "Tell me about Senator
+    // Jim Justice", "why is Trump 87%": find a profiled politician named
+    // anywhere in the question. Only a unique match counts.
+    const found = findProfiledPersonInText(text, index);
+    if (!found) return null;
+    const topicPhrase2 = topicAfterOn(text);
+    const topicRes2 = topicPhrase2 ? resolveCompassTopic(topicPhrase2, found.pid) : { status: "none" };
+    return {
+      intent: FLIP_WORDS_RE.test(text) ? "flip_lookup" : /\bscore\b|%|\bword\s+(?:vs\.?|versus)\s+action\b/i.test(text) ? "wva_lookup" : "stance_lookup",
+      personStatus: "found",
+      person: found,
+      rawPersonName: found.name,
+      topicPhrase: topicPhrase2 || null,
+      topicKey: topicRes2.status === "one" ? topicRes2.key : null,
+    };
+  }
+  if (phraseHasNonNameWords(personPhrase)) return null;
 
   // Resolve politician against PolitiDex roster
   const personRes = resolveCompassPerson(personPhrase, index);
-  const intent = isWva ? "wva_lookup" : "stance_lookup";
+  const intent = flipAsk ? "flip_lookup" : isWva || SCORE_QUESTION_RE.test(text) ? "wva_lookup" : "stance_lookup";
 
   if (personRes.status === "one" && personRes.person) {
     const pid = personRes.person.pid || personRes.person.id;
@@ -455,7 +559,7 @@ export function siteKnowledgePromptBlock(k) {
     const w = k.wvaSummary;
     const scorePart = w.overallScore != null ? `${w.overallScore}% (${w.verdictLabel})` : w.verdictLabel;
     lines.push(
-      `- Verified Word vs Action Score, default lens "${w.defaultLensLabel}" (the lens the profile opens on): ${scorePart} across ${w.testedCount} tested issue(s) — ${w.backedUpCount} backed up, ${w.mixedCount} mixed, ${w.contradictedCount} contradicted.`
+      `- Word vs Action Score on the site's saved record (it can trail the live profile by a few points, so say "on the site's record" and point to ${k.politician ? k.politician.route : "the profile"} for the live figure), default lens "${w.defaultLensLabel}" (the lens the profile opens on): ${scorePart} across ${w.testedCount} tested issue(s) — ${w.backedUpCount} backed up, ${w.mixedCount} mixed, ${w.contradictedCount} contradicted.`
     );
     const others = (w.lenses || []).filter((l) => !l.isDefault);
     if (others.length) {
@@ -500,6 +604,25 @@ export function siteKnowledgePromptBlock(k) {
  * Main entry point: resolve live site knowledge (stance cards + WvA verdicts +
  * honest gap disclosure + anonymized demand gap payload) for a visitor turn.
  */
+// Questions about what the Word vs Action score or its verdict words mean.
+const SCORE_METHOD_RE =
+  /\b(?:word\s+(?:vs\.?|versus)\s+action|wva|score|backed\s+up|mostly\s+backs\s+it\s+up|mixed\s+record|mostly\s+contradicts|says\s+one\s+thing)\b/i;
+function isScoreMethodQuestion(text) {
+  const t = String(text || "");
+  if (!SCORE_METHOD_RE.test(t)) return false;
+  return /\b(?:mean|means|calculate[sd]?|computed?|work|works|how|what\s+is|what's|explain|ladder|tiers?|verdict)\b/i.test(t);
+}
+const SCORE_METHOD_BLOCK = [
+  "",
+  "LIVE POLITIDEX SITE KNOWLEDGE (GROUNDED — CITE ONLY THESE VERIFIED FACTS):",
+  "- Word vs Action compares what a politician said (their stated positions, from primary sources) with what they did in office (votes, and for executives signed bills, vetoes and executive actions).",
+  "- Each tested topic uses its actual match percentage, never a fixed value for a label. Topics are weighted equally, with less weight for topics backed by only a few actions, and a topic where the politician flipped away from the position they campaigned on counts more heavily against them.",
+  "- Promised-result checks (such as groceries, gas prices, or a war deadline) count at 1x.",
+  "- Default lens: every profile opens on the shared bills lane. Executives open on Bills Signed or Vetoed, with All Actions one tap away. Legislators open on Focused bills (1 to 3 topics), with All Votes one tap away.",
+  "- Five-tier ladder, used site-wide: 85-100 Backed up, 70-84 Mostly backs it up, 50-69 Mixed record, 30-49 Mostly contradicts, 0-29 Says one thing, does another.",
+  "- On a flipped topic the stated stance shows both positions with their years (for example 'Was against (2019), now supports (2024)'), and the score is measured against the position promised while campaigning for the current office.",
+].join("\n");
+
 export async function resolveCompassSiteKnowledge(text, opts = {}) {
   const index = opts.entityIndex || defaultCompassEntityIndex();
   // Compass Mission 4 (Part 2): check high-signal voting-record, bill, Sunlight
@@ -510,6 +633,23 @@ export async function resolveCompassSiteKnowledge(text, opts = {}) {
     if (p2 && p2.matched) return p2;
   }
   const q = detectSiteKnowledgeQuery(text, index);
+  if (!q && isScoreMethodQuestion(text)) {
+    return {
+      matched: true,
+      intent: "wva_method",
+      politician: null,
+      unprofiledName: null,
+      topic: null,
+      stanceHit: null,
+      stanceTotalCount: 0,
+      topTrackedTopics: [],
+      wvaSummary: null,
+      topicWva: null,
+      gap: null,
+      disclosure: null,
+      promptBlock: SCORE_METHOD_BLOCK,
+    };
+  }
   if (!q) {
     return {
       matched: false,

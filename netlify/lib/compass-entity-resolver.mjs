@@ -57,6 +57,31 @@ export function normalizeEntityText(s) {
     .trim();
 }
 
+// Spoken nicknames that name a profiled politician.
+const PERSON_NICKNAMES = {
+  "sleepy joe": "biden",
+  "joe": "biden",
+  "aoc": "aoc",
+  "mtg": "mtg",
+  "rfk": "rfkjr",
+  "rfk jr": "rfkjr",
+  "bernie": "sanders",
+};
+
+// Join a leading run of single-letter initials: ["j","d","vance"] -> "jd vance".
+function initialsKey(tokens) {
+  let i = 0;
+  while (i < tokens.length - 1 && tokens[i].length === 1) i++;
+  if (i < 2) return "";
+  return tokens.slice(0, i).join("") + " " + tokens.slice(i).join(" ");
+}
+// Query side: also split a joined initials token, "jd vance" stays "jd vance".
+function queryInitialsKey(tokens) {
+  const joined = initialsKey(tokens);
+  if (joined) return joined;
+  return tokens.join(" ");
+}
+
 const SUFFIXES = new Set(["jr", "sr", "ii", "iii", "iv", "v"]);
 function nameTokens(s) {
   return normalizeEntityText(s).split(" ").filter((t) => t && !SUFFIXES.has(t));
@@ -135,6 +160,8 @@ export function buildCompassEntityIndex(opts = {}) {
       full: tokens.join(" "),
       last: tokens[tokens.length - 1],
       first: tokens[0],
+      // "J.D. Vance" tokenizes to j d vance; its initials key is "jd vance".
+      initials: initialsKey(tokens),
       flags: officeFlags(row.o),
     };
     people.push(p);
@@ -644,11 +671,18 @@ function matchesTitle(p, title) {
   if (title === "vicePresident") return f.vicePresident;
   return true;
 }
+const STATE_CODE_OF = Object.fromEntries(Object.entries(STATE_ABBR).map(([ab, name]) => [name, ab]));
 function matchesState(p, state) {
   if (!state) return true;
-  return new RegExp("\\b" + state + "\\b").test(p.stateText);
+  const word = (txt, w) => (" " + String(txt || "") + " ").includes(" " + w + " ");
+  if (word(p.stateText, state)) return true;
+  // State legislators store the postal code ("UT District 49"), so also try it.
+  const code = STATE_CODE_OF[state];
+  if (code && word(p.stateText, code)) return true;
+  const office = normalizeEntityText(p.office || "");
+  if (word(office, state)) return true;
+  return false;
 }
-
 function dedupePeople(list) {
   const seen = new Set();
   return list.filter((p) => (seen.has(p.pid) ? false : (seen.add(p.pid), true)));
@@ -672,12 +706,24 @@ export const COMMON_WORD_SURNAMES = new Set([
 ]);
 
 export function resolveCompassPerson(target, index = defaultCompassEntityIndex()) {
-  const { q, rest } = extractQualifiers(normalizeEntityText(target));
+  const { q, rest: restRaw } = extractQualifiers(normalizeEntityText(target));
+  // "Utah state representative X": the title word is removed, "state" is left.
+  const rest = restRaw.replace(/^(?:state|us|u s)\s+(?=[a-z])/, "").replace(/\s+(?:state)$/, "").trim() || restRaw;
   const tokens = nameTokens(rest);
   if (!tokens.length) return { status: "none" };
   const want = tokens.join(" ");
   let cands = [];
   let how = "";
+  // nickname ("sleepy joe")
+  const nick = PERSON_NICKNAMES[want];
+  if (nick && index.bySlug.has(nick)) return { status: "one", person: index.bySlug.get(nick), how: "nickname" };
+  if (nick && index.aliases.has(nick) && index.bySlug.has(index.aliases.get(nick))) return { status: "one", person: index.bySlug.get(index.aliases.get(nick)), how: "nickname" };
+  // initials: "jd vance" -> "J.D. Vance"
+  {
+    const qk = queryInitialsKey(tokens);
+    const hits = index.people.filter((p) => p.initials && (p.initials === qk || p.initials === want));
+    if (hits.length === 1) return { status: "one", person: hits[0], how: "initials" };
+  }
   // slug spoken/typed directly ("bmoore")
   if (tokens.length === 1 && index.bySlug.has(tokens[0])) { cands = [index.bySlug.get(tokens[0])]; how = "slug"; }
   if (!cands.length && tokens.length === 1 && index.aliases.has(tokens[0])) { cands = [index.bySlug.get(index.aliases.get(tokens[0]))]; how = "slug"; }
@@ -1282,6 +1328,22 @@ function cleanPersonPhrase(s) {
 const JUMP_LEAD_RE =
   /^(?:(?:hey |ok |okay |hi )?compass )?(?:(?:please|can you|could you|would you|will you|i want to|i wanna|i would like to|id like to|lets|let us|let's|now)\s+)*(?:please\s+)?/;
 
+// "compare Trump and Massie on guns": a trailing "on <topic>" belongs to the
+// comparison, not to the last name. Split it off when the topic resolves to a
+// canonical issue and the remaining text still names people.
+function splitCompareTopic(body) {
+  const m = /^(.+\S)\s+(?:on|about|regarding)\s+(?:the\s+)?(.+)$/.exec(body);
+  if (!m) return { body, topic: null };
+  const t = resolveCompassTopic(m[2], null);
+  if (t.status !== "one") return { body, topic: null };
+  return { body: m[1].trim(), topic: { key: t.key, phrase: m[2].trim() } };
+}
+
+function compareTopicNote(topic) {
+  if (!topic) return "";
+  return " On " + topic.phrase + ", open each person's row in All Issues by Topic to see where they stand.";
+}
+
 // ── Head-to-head compare ────────────────────────────────────────────────────
 export function detectCompassCompareIntent(text) {
   const raw = String(text || "").trim();
@@ -1304,9 +1366,11 @@ export function detectCompassCompareIntent(text) {
     .replace(/^(?:between\s+)/, "")
     .replace(/\s+(?:in|on|with) (?:the )?(?:compare|comparison|tracker)(?: tool| page)?$/, "")
     .trim();
+  const split = splitCompareTopic(body);
+  body = split.body;
   const parts = body.split(/\s+(?:vs|versus|and|with|to|against)\s+/).map(cleanPersonPhrase).filter(Boolean);
   if (parts.length !== 2) return null;
-  return { a: parts[0], b: parts[1] };
+  return { a: parts[0], b: parts[1], topic: split.topic };
 }
 
 // 3+ compare (Mission 2): commas are kept as separators here (jumpNorm turns
@@ -1342,6 +1406,8 @@ export function detectCompassMultiCompareIntent(text) {
     .replace(/^(?:between\s+)/, "")
     .replace(/\s+(?:in|on|with) (?:the )?(?:compare|comparison|tracker)(?: tool| page)?$/, "")
     .trim();
+  const split = splitCompareTopic(body);
+  body = split.body;
   if (!body.includes(",") && !/\bvs\b.*\bvs\b/.test(body)) return null;
   const chunks = body.split(/\s*,\s*/).map((c) => c.replace(/^(?:and|vs|versus)\s+/, "").trim()).filter(Boolean);
   const parts = [];
@@ -1352,13 +1418,13 @@ export function detectCompassMultiCompareIntent(text) {
     }
   }
   if (parts.length < 3) return null;
-  return { parts };
+  return { parts, topic: split.topic };
 }
 
-function compareTurnFor(pa, pb) {
+function compareTurnFor(pa, pb, topic = null) {
   const route = "/tracker?compare=" + pa.pid + "," + pb.pid;
   return turn(
-    "Opening " + pa.name + " and " + pb.name + " side by side.",
+    "Opening " + pa.name + " and " + pb.name + " side by side." + compareTopicNote(topic),
     { route, label: pa.name + " vs " + pb.name },
     { status: "match", kind: "compare", route }
   );
@@ -1415,9 +1481,9 @@ export function resolveCompassMultiCompareNavigation(text, index = defaultCompas
   const picked = people.slice(0, COMPASS_COMPARE_MAX);
   const route = compassCompareRoute(picked.map((p) => p.pid), index);
   if (!route) return null;
-  const reply = capped
+  const reply = (capped
     ? "The tracker compares up to " + COMPASS_COMPARE_MAX + " politicians at once, so I'm opening the first " + COMPASS_COMPARE_MAX + ": " + joinNames(picked.map((p) => p.name)) + "."
-    : "Opening " + joinNames(picked.map((p) => p.name)) + " side by side.";
+    : "Opening " + joinNames(picked.map((p) => p.name)) + " side by side.") + compareTopicNote(intent.topic || null);
   return turn(
     reply,
     { route, label: picked.map((p) => p.name).join(" vs ") },
@@ -1447,7 +1513,7 @@ export function resolveCompassCompareNavigation(text, index = defaultCompassEnti
   }
   if (ra.status === "one" && rb.status === "one") {
     if (ra.person.pid === rb.person.pid) return null;
-    return compareTurnFor(ra.person, rb.person);
+    return compareTurnFor(ra.person, rb.person, intent.topic || null);
   }
   const lefts = ra.status === "one" ? [ra.person] : ra.people.slice(0, 4);
   const rights = rb.status === "one" ? [rb.person] : rb.people.slice(0, 4);
@@ -1499,6 +1565,10 @@ export function detectCompassPersonTopicIntent(text) {
     const topic = m[2].replace(/\s+(?:please|for me)$/, "").trim();
     if (!person || !topic) continue;
     if (/\b(page|site|politidex|compass|tracker|compare)\b/.test(person)) continue;
+    // "Did Trump change his stance on Bitcoin?" is a flip question for Q&A,
+    // not a request to open a profile named "did trump change his".
+    if (/^(?:did|does|do|has|have|had|is|was|were|will|would|can|could|should|why|how|when|who|which)\b/.test(person) ||
+        /\b(?:change[sd]?|changed|flip(?:s|ped)?|switch(?:ed)?|reverse[sd]?|reversed|backed off|walk(?:ed)? back)\b/.test(person)) return null;
     return { person, topic, bare };
   }
   return null;
