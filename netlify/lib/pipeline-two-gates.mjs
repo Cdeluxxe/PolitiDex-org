@@ -76,6 +76,21 @@ function straighten(s) {
     .replace(/\u00a0/g, " ");
 }
 
+/** Preprocessed source documents, scoped to one intake request. */
+export function createSourceCache() {
+  return new Map();
+}
+
+function preparedSource(cache, text) {
+  if (!cache) return {};
+  let doc = cache.get(text);
+  if (!doc) {
+    doc = {};
+    cache.set(text, doc);
+  }
+  return doc;
+}
+
 /** HTML → text: tags dropped, entities decoded, GPO `` '' quotes and curly quotes straightened. */
 export function htmlToText(html) {
   let s = String(html ?? "");
@@ -95,12 +110,19 @@ const collapse = (s) => s.replace(/\s+/g, " ").trim();
  * line-break hyphen as "high- voltage" when the drip copied the break as a
  * space. "joined" first joins "high-\nvoltage" into "high-voltage".
  */
-export function textForms(text, { isHtml = true } = {}) {
-  const t = isHtml ? htmlToText(text) : straighten(String(text ?? ""));
-  return {
+export function textForms(text, { isHtml = true, sourceCache = null } = {}) {
+  const doc = preparedSource(sourceCache, text);
+  const key = isHtml ? "htmlForms" : "textForms";
+  if (doc[key]) return doc[key];
+  let t;
+  if (isHtml) t = doc.raw ??= htmlToText(text);
+  else t = straighten(String(text ?? ""));
+  const forms = {
     plain: collapse(t),
     joined: collapse(t.replace(/(\w)-[ \t]*\n\s*(\w)/g, "$1-$2")),
   };
+  doc[key] = forms;
+  return forms;
 }
 
 const ELLIPSIS = /\s*(?:\.\.\.+|\u2026|\[\s*(?:\.\.\.+|\u2026)\s*\]|\(\s*(?:\.\.\.+|\u2026)\s*\))\s*/;
@@ -110,11 +132,11 @@ export function quoteSegments(quote) {
 }
 
 /** Is the quote verbatim in the source? { ok, form, missing }. Ellipsis segments must appear in order. */
-export function quoteMatch(quote, sourceText, { isHtml = true } = {}) {
+export function quoteMatch(quote, sourceText, { isHtml = true, sourceCache = null } = {}) {
   const segs = quoteSegments(quote);
   if (!segs.length) return { ok: false, form: null, missing: "empty quote" };
   if (!sourceText) return { ok: false, form: null, missing: "source text unavailable" };
-  const src = textForms(sourceText, { isHtml });
+  const src = textForms(sourceText, { isHtml, sourceCache });
   for (const form of ["plain", "joined"]) {
     const hay = src[form];
     let pos = 0, ok = true;
@@ -421,44 +443,81 @@ export function committeeRoles(text) {
   return roles;
 }
 
+const foldedCharacters = new Map();
+const asciiCharacters = new Array(128);
+function foldedCharacter(ch) {
+  const cached = foldedCharacters.get(ch);
+  if (cached !== undefined) return cached;
+  const value = (/\s/.test(ch) || ch === "-" || ch === '"' || ch === "`") ? "" : fold(ch);
+  foldedCharacters.set(ch, value);
+  return value;
+}
+for (let i = 0; i < 128; i++) asciiCharacters[i] = foldedCharacter(String.fromCharCode(i));
+
 function flatIndex(raw) {
-  const chars = [], map = [];
+  const parts = [];
+  let map = new Int32Array(raw.length);
+  let n = 0;
   for (let i = 0; i < raw.length; i++) {
-    const ch = raw[i];
-    if (/\s/.test(ch) || ch === "-" || ch === '"' || ch === "`") continue;
-    for (const c of fold(ch)) { chars.push(c); map.push(i); }
+    const code = raw.charCodeAt(i);
+    const folded = code < 128 ? asciiCharacters[code] : foldedCharacter(raw[i]);
+    if (!folded) continue;
+    parts.push(folded);
+    // One entry per code point, as before.
+    const count = folded.length === 1 || code < 128 ? 1 : [...folded].length;
+    if (n + count > map.length) {
+      const grown = new Int32Array(Math.max(n + count, map.length * 2));
+      grown.set(map);
+      map = grown;
+    }
+    for (let k = 0; k < count; k++) map[n++] = i;
   }
-  return { flat: chars.join(""), map };
+  return { flat: parts.join(""), map: map.subarray(0, n) };
+}
+
+function speakerDocument(sourceHtml, sourceCache) {
+  const doc = preparedSource(sourceCache, sourceHtml);
+  if (doc.speaker) return doc.speaker;
+  const raw = doc.raw ??= htmlToText(sourceHtml);
+  const { flat, map } = flatIndex(raw);
+  const marks = [];
+  for (const m of raw.matchAll(TURN_RE)) marks.push({ at: m.index, kind: "turn", label: m[0].trim(), title: m[1], name: m[2] || null });
+  const parsedTurns = new Set(marks.filter((m) => m.kind === "turn").map((m) => m.at));
+  for (const m of raw.matchAll(UNPARSED_TURN_RE)) {
+    if (!parsedTurns.has(m.index)) marks.push({ at: m.index, kind: "unknown", label: m[0].trim(), title: null, name: null });
+  }
+  for (const m of raw.matchAll(HEAD_RE)) marks.push({ at: m.index, kind: "head", label: m[1].replace(/\s+/g, " ").trim() });
+  // A statement heading is followed by its speaker label ("Senator Lummis.");
+  // when that label comes right after the heading, the label decides.
+  marks.sort((a, b) => a.at - b.at || (a.kind === "head" ? -1 : 1));
+  doc.speaker = { raw, flat, map, marks, doc };
+  return doc.speaker;
 }
 
 /**
  * Who spoke the quote in a GovInfo hearing transcript?
  * { status: "match" | "other" | "unresolved", speaker, how }
  */
-export function speakerAttribution(sourceHtml, quote, personName, people = null) {
-  const raw = htmlToText(sourceHtml);
+export function speakerAttribution(sourceHtml, quote, personName, people = null, sourceCache = null) {
   const surname = surnameOf(personName);
   if (!surname) return { status: "unresolved", speaker: null, how: "no politician name" };
-  const { flat, map } = flatIndex(raw);
+  const prepared = speakerDocument(sourceHtml, sourceCache);
+  const { raw, flat, map, marks } = prepared;
   const seg = quoteSegments(quote)[0] || "";
   const needle = fold(straighten(seg)).replace(/[\s\-]+/g, "").replace(/["`]/g, "");
   let j = needle ? flat.indexOf(needle) : -1;
   if (j < 0 && needle.length > 40) j = flat.indexOf(needle.slice(0, 40));
   if (j < 0) return { status: "unresolved", speaker: null, how: "quote not located in transcript" };
   const at = map[j];
-  const marks = [];
-  for (const m of raw.matchAll(TURN_RE)) if (m.index < at) marks.push({ at: m.index, kind: "turn", label: m[0].trim(), title: m[1], name: m[2] || null });
-  const parsedTurns = new Set(marks.filter((m) => m.kind === "turn").map((m) => m.at));
-  for (const m of raw.matchAll(UNPARSED_TURN_RE)) {
-    if (m.index < at && !parsedTurns.has(m.index)) marks.push({ at: m.index, kind: "unknown", label: m[0].trim(), title: null, name: null });
+  let lo = 0, hi = marks.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1;
+    if (marks[mid].at < at) lo = mid + 1;
+    else hi = mid;
   }
-  for (const m of raw.matchAll(HEAD_RE)) if (m.index < at) marks.push({ at: m.index, kind: "head", label: m[1].replace(/\s+/g, " ").trim() });
-  // A statement heading is followed by its speaker label ("Senator Lummis.");
-  // when that label comes right after the heading, the label decides.
-  marks.sort((a, b) => a.at - b.at || (a.kind === "head" ? -1 : 1));
   // A statement heading only governs until the next speaker label; a speaker
   // label governs until the next label or heading. The latest mark wins.
-  const last = marks[marks.length - 1];
+  const last = marks[lo - 1];
   if (!last) return { status: "unresolved", speaker: null, how: "no speaker label before the quote" };
   if (last.kind === "head") {
     if (/^OPENING STATEMENTS?$/i.test(last.label.replace(/STATEMENT OF\s*/i, ""))) return { status: "unresolved", speaker: last.label, how: "statement heading names no one" };
@@ -470,7 +529,7 @@ export function speakerAttribution(sourceHtml, quote, personName, people = null)
     if (nameMatches(last.name, surname)) return { status: "match", speaker: last.label, how: "speaker label" };
     const labeled = fold(last.name).replace(/\s+of\s+[a-z'\-]+$/, "").trim();
     if (adjacentTransposition(labeled, surname)) {
-      const previous = marks[marks.length - 2];
+      const previous = marks[lo - 2];
       const preceding = previous?.kind === "turn" ? raw.slice(previous.at, last.at) : "";
       const anotherKnownPerson = rosterSurnameCount(people, labeled) > 0;
       const ambiguousTarget = rosterSurnameCount(people, surname) > 1;
@@ -483,7 +542,7 @@ export function speakerAttribution(sourceHtml, quote, personName, people = null)
     }
     return { status: "other", speaker: last.label, how: "the transcript labels this turn as another speaker" };
   }
-  const roles = committeeRoles(raw);
+  const roles = prepared.doc.roles ??= committeeRoles(raw);
   const t = fold(last.title);
   let holders = null;
   if (/ranking/.test(t)) holders = roles.ranking;
@@ -563,14 +622,14 @@ export function evaluateCard(card, ctx = {}) {
   if (primaryWhy) reasons.push("not a primary source: " + primaryWhy);
 
   const quote = String(card?.quote || "").trim();
-  const qm = quoteMatch(quote, ctx.sourceText, { isHtml: ctx.sourceIsHtml !== false });
+  const qm = quoteMatch(quote, ctx.sourceText, { isHtml: ctx.sourceIsHtml !== false, sourceCache: ctx.sourceCache });
   gates.quote = qm.ok ? (quoteSegments(quote).length > 1 ? "pass (ellipsis segments)" : "pass") : "fail";
   if (!qm.ok) reasons.push(ctx.sourceText ? "quote is not verbatim in the primary source" + (qm.missing ? ": \"" + String(qm.missing).slice(0, 80) + "\"" : "") : "primary source text could not be fetched, so the quote cannot be verified");
 
   let speaker = null;
   if (isGovinfoHearing(url)) {
     if (ctx.sourceText && qm.ok) {
-      speaker = speakerAttribution(ctx.sourceText, quote, people[pid]?.n || card?.politician, people);
+      speaker = speakerAttribution(ctx.sourceText, quote, people[pid]?.n || card?.politician, people, ctx.sourceCache);
       gates.speaker = speaker.status;
       if (speaker.status === "other") reasons.push("quote is spoken by someone else in the transcript (" + speaker.speaker + ")");
       else if (speaker.status !== "match") review.push("speaker unresolved: " + speaker.how + (speaker.speaker ? " (" + speaker.speaker + ")" : ""));

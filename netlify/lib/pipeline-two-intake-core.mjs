@@ -15,7 +15,7 @@ import issueKeyFile from "../../db/issue-keys.json" with { type: "json" };
 import curatedPairsFile from "./pipeline-two-curated-pairs.json" with { type: "json" };
 import curatedDirectionsFile from "./pipeline-two-curated-directions.json" with { type: "json" };
 import curatedEvidenceFile from "./pipeline-two-curated-evidence.json" with { type: "json" };
-import { evaluateCard, PIPELINE_TWO, PIPELINE_TWO_VERSION } from "./pipeline-two-gates.mjs";
+import { createSourceCache, evaluateCard, PIPELINE_TWO, PIPELINE_TWO_VERSION } from "./pipeline-two-gates.mjs";
 
 export const REFERENCE = {
   people: shareIndex.people || {},
@@ -54,7 +54,7 @@ export async function runIntake(body, { fetchImpl = fetch, existingRows = new Ma
   const parsed = cardsOf(body);
   const batchLane = lane || parsed.lane;
   const cache = new Map();
-  const ctx = { ...reference, existingRows, intakeRows, batchSeen, lane: batchLane, retryReview };
+  const ctx = { ...reference, existingRows, intakeRows, batchSeen, lane: batchLane, retryReview, sourceCache: createSourceCache() };
   const results = [];
   for (const card of parsed.cards) {
     const url = String(card?.url || card?.sourceUrl || "").trim();
