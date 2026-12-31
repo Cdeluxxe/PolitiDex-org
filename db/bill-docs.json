@@ -47404,7 +47404,65 @@
      "u": "https://le.utah.gov/~2021/bills/static/HB0223.html#:~:text=SEC.%201.",
      "r": "Sec. 1"
     }
-   ]
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "house",
+    "d": "2021-01-22"
+   },
+   "su": {
+    "s": 1,
+    "f": 1
+   },
+   "h": [
+    {
+     "d": "2021-01-22",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2021-02-17",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Substitute Recommendation"
+    },
+    {
+     "d": "2021-02-17",
+     "a": "Not passed out of House committee",
+     "x": "House Comm - Held"
+    },
+    {
+     "d": "2021-02-26",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2021-02-26",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2021-03-02",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Favorable Recommendation"
+    },
+    {
+     "d": "2021-03-04",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension"
+    },
+    {
+     "d": "2021-03-15",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2021-03-22",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2021/bills/static/HB0223.html"
   },
   "2021GS|H.B. 297": {
    "s": "2021GS",
@@ -47420,7 +47478,65 @@
      "u": "https://le.utah.gov/~2021/bills/static/HB0297.html#:~:text=SEC.%2012.",
      "r": "Sec. 12"
     }
-   ]
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "house",
+    "d": "2021-02-03"
+   },
+   "su": {
+    "s": 1,
+    "f": 1
+   },
+   "h": [
+    {
+     "d": "2021-02-03",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2021-02-04",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Amendment Recommendation"
+    },
+    {
+     "d": "2021-02-16",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2021-02-17",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2021-02-25",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Amendment Recommendation"
+    },
+    {
+     "d": "2021-03-03",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension"
+    },
+    {
+     "d": "2021-03-04",
+     "a": "Both chambers agreed to one text",
+     "x": "House/ concurs with Senate amendment"
+    },
+    {
+     "d": "2021-03-11",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2021-03-16",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2021/bills/static/HB0297.html"
   },
   "2021GS|H.B. 388": {
    "s": "2021GS",
@@ -47444,7 +47560,65 @@
      "u": "https://le.utah.gov/~2021/bills/static/HB0388.html#:~:text=SEC.%201.",
      "r": "Sec. 1"
     }
-   ]
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "house",
+    "d": "2021-02-19"
+   },
+   "su": {
+    "s": 1,
+    "f": 1
+   },
+   "h": [
+    {
+     "d": "2021-02-19",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2021-02-23",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Substitute Recommendation"
+    },
+    {
+     "d": "2021-02-25",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2021-02-25",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2021-03-02",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Substitute Recommendation"
+    },
+    {
+     "d": "2021-03-05",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 3rd reading"
+    },
+    {
+     "d": "2021-03-05",
+     "a": "Both chambers agreed to one text",
+     "x": "House/ concurs with Senate amendment"
+    },
+    {
+     "d": "2021-03-15",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2021-03-22",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2021/bills/static/HB0388.html"
   },
   "2021GS|S.B. 199": {
    "s": "2021GS",
@@ -52481,7 +52655,64 @@
      "u": "https://le.utah.gov/~2023/bills/static/HB0389.html#:~:text=SEC.%201.",
      "r": "Sec. 1"
     }
-   ]
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "house",
+    "d": "2023-02-06"
+   },
+   "sp": {
+    "s": [
+     "colin_w_jack"
+    ],
+    "f": [
+     "dhinkins"
+    ]
+   },
+   "h": [
+    {
+     "d": "2023-02-06",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2023-02-13",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Substitute Recommendation"
+    },
+    {
+     "d": "2023-02-16",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2023-02-16",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2023-02-23",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Favorable Recommendation"
+    },
+    {
+     "d": "2023-03-02",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension"
+    },
+    {
+     "d": "2023-03-13",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2023-03-14",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2023/bills/static/HB0389.html"
   },
   "2023GS|H.B. 398": {
    "s": "2023GS",
@@ -52956,7 +53187,69 @@
      "u": "https://le.utah.gov/~2023/bills/static/HB0426.html#:~:text=SEC.%201.",
      "r": "Sec. 1"
     }
-   ]
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "house",
+    "d": "2023-02-09"
+   },
+   "sp": {
+    "s": [
+     "jefferson_moss"
+    ],
+    "f": [
+     "kcullimore"
+    ]
+   },
+   "h": [
+    {
+     "d": "2023-02-09",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2023-02-15",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Substitute Recommendation"
+    },
+    {
+     "d": "2023-02-17",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2023-02-21",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2023-02-23",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Favorable Recommendation"
+    },
+    {
+     "d": "2023-02-28",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension"
+    },
+    {
+     "d": "2023-03-01",
+     "a": "Both chambers agreed to one text",
+     "x": "House/ concurs with Senate amendment"
+    },
+    {
+     "d": "2023-03-13",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2023-03-14",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2023/bills/static/HB0426.html"
   },
   "2023GS|H.B. 427": {
    "s": "2023GS",
@@ -57668,7 +57961,69 @@
      "u": "https://le.utah.gov/~2024/bills/static/HB0124.html#:~:text=SEC.%201.",
      "r": "Sec. 1"
     }
-   ]
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "house",
+    "d": "2024-01-16"
+   },
+   "sp": {
+    "s": [
+     "carl_albrecht"
+    ],
+    "f": [
+     "dowens_st"
+    ]
+   },
+   "h": [
+    {
+     "d": "2024-01-16",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2024-01-30",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Substitute Recommendation"
+    },
+    {
+     "d": "2024-02-12",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2024-02-12",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2024-02-15",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Amendment Recommendation"
+    },
+    {
+     "d": "2024-02-29",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension"
+    },
+    {
+     "d": "2024-02-29",
+     "a": "Both chambers agreed to one text",
+     "x": "House/ concurs with Senate amendment"
+    },
+    {
+     "d": "2024-03-11",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2024-03-12",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2024/bills/static/HB0124.html"
   },
   "2024GS|H.B. 137": {
    "s": "2024GS",
@@ -59211,7 +59566,74 @@
      "u": "https://le.utah.gov/~2024/bills/static/HB0280.html#:~:text=SEC.%201.",
      "r": "Sec. 1"
     }
-   ]
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "house",
+    "d": "2024-01-16"
+   },
+   "sp": {
+    "s": [
+     "snider_h5"
+    ],
+    "f": [
+     "ssandall"
+    ]
+   },
+   "h": [
+    {
+     "d": "2024-01-16",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2024-01-29",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Substitute Recommendation"
+    },
+    {
+     "d": "2024-01-29",
+     "a": "Not passed out of House committee",
+     "x": "House Comm - Held"
+    },
+    {
+     "d": "2024-02-16",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2024-02-20",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2024-02-22",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Favorable Recommendation"
+    },
+    {
+     "d": "2024-02-27",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension"
+    },
+    {
+     "d": "2024-02-28",
+     "a": "Both chambers agreed to one text",
+     "x": "House/ concurs with Senate amendment"
+    },
+    {
+     "d": "2024-03-11",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2024-03-18",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2024/bills/static/HB0280.html"
   },
   "2024GS|H.B. 284": {
    "s": "2024GS",
@@ -59381,7 +59803,64 @@
      "u": "https://le.utah.gov/~2024/bills/static/HB0295.html#:~:text=SEC.%203.",
      "r": "Sec. 3"
     }
-   ]
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "house",
+    "d": "2024-01-16"
+   },
+   "sp": {
+    "s": [
+     "steven_lund"
+    ],
+    "f": [
+     "evickers"
+    ]
+   },
+   "h": [
+    {
+     "d": "2024-01-16",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2024-01-24",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Favorable Recommendation"
+    },
+    {
+     "d": "2024-02-02",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2024-02-02",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2024-02-08",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Favorable Recommendation"
+    },
+    {
+     "d": "2024-02-16",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 3rd reading"
+    },
+    {
+     "d": "2024-03-11",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2024-03-12",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2024/bills/static/HB0295.html"
   },
   "2024GS|H.B. 303": {
    "s": "2024GS",
@@ -60469,7 +60948,69 @@
      "u": "https://le.utah.gov/~2024/bills/static/HB0410.html#:~:text=SEC.%201.",
      "r": "Sec. 1"
     }
-   ]
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "house",
+    "d": "2024-01-26"
+   },
+   "sp": {
+    "s": [
+     "christine_watkins"
+    ],
+    "f": [
+     "dhinkins"
+    ]
+   },
+   "h": [
+    {
+     "d": "2024-01-26",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2024-02-01",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Substitute Recommendation"
+    },
+    {
+     "d": "2024-02-15",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2024-02-16",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2024-02-23",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Favorable Recommendation"
+    },
+    {
+     "d": "2024-02-27",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension"
+    },
+    {
+     "d": "2024-02-28",
+     "a": "Both chambers agreed to one text",
+     "x": "House/ concurs with Senate amendment"
+    },
+    {
+     "d": "2024-03-11",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2024-03-21",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2024/bills/static/HB0410.html"
   },
   "2024GS|H.B. 424": {
    "s": "2024GS",
@@ -60793,7 +61334,64 @@
      "u": "https://le.utah.gov/~2024/bills/static/HB0433.html#:~:text=SEC.%201.",
      "r": "Sec. 1"
     }
-   ]
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "house",
+    "d": "2024-01-31"
+   },
+   "sp": {
+    "s": [
+     "bolinder_h68"
+    ],
+    "f": [
+     "dowens_st"
+    ]
+   },
+   "h": [
+    {
+     "d": "2024-01-31",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2024-02-07",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Substitute Recommendation"
+    },
+    {
+     "d": "2024-02-15",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2024-02-16",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2024-02-20",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Favorable Recommendation"
+    },
+    {
+     "d": "2024-03-01",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension"
+    },
+    {
+     "d": "2024-03-12",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2024-03-12",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2024/bills/static/HB0433.html"
   },
   "2024GS|H.B. 453": {
    "s": "2024GS",
@@ -61970,7 +62568,59 @@
      "u": "https://le.utah.gov/~2024/bills/static/SB0017.html#:~:text=SEC.%201.",
      "r": "Sec. 1"
     }
-   ]
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "senate",
+    "d": "2024-01-16"
+   },
+   "sp": {
+    "s": [
+     "ssandall"
+    ],
+    "f": [
+     "walt_brooks"
+    ]
+   },
+   "h": [
+    {
+     "d": "2024-01-16",
+     "a": "Introduced in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2024-01-16",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension"
+    },
+    {
+     "d": "2024-01-17",
+     "a": "Received in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2024-01-29",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Favorable Recommendation"
+    },
+    {
+     "d": "2024-01-31",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2024-03-12",
+     "a": "Sent to the Governor",
+     "x": "Senate/ to Governor"
+    },
+    {
+     "d": "2024-03-18",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2024/bills/static/SB0017.html"
   },
   "2024GS|S.B. 18": {
    "s": "2024GS",
@@ -63649,7 +64299,59 @@
      "u": "https://le.utah.gov/~2024/bills/static/SB0214.html#:~:text=SEC.%201.",
      "r": "Sec. 1"
     }
-   ]
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "senate",
+    "d": "2024-02-09"
+   },
+   "sp": {
+    "s": [
+     "dhinkins"
+    ],
+    "f": [
+     "tlee"
+    ]
+   },
+   "h": [
+    {
+     "d": "2024-02-09",
+     "a": "Introduced in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2024-02-12",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Favorable Recommendation"
+    },
+    {
+     "d": "2024-02-27",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 3rd reading"
+    },
+    {
+     "d": "2024-02-27",
+     "a": "Received in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2024-03-01",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2024-03-12",
+     "a": "Sent to the Governor",
+     "x": "Senate/ to Governor"
+    },
+    {
+     "d": "2024-03-13",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2024/bills/static/SB0214.html"
   },
   "2024GS|S.B. 224": {
    "s": "2024GS",
@@ -64400,7 +65102,64 @@
      "u": "https://le.utah.gov/~2025/bills/static/HB0047.html#:~:text=SEC.%202.",
      "r": "Sec. 2"
     }
-   ]
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "house",
+    "d": "2025-01-21"
+   },
+   "sp": {
+    "s": [
+     "carl_albrecht"
+    ],
+    "f": [
+     "dowens_st"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-21",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2025-01-24",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Favorable Recommendation (10-0-4)"
+    },
+    {
+     "d": "2025-02-04",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading (71-0-4)"
+    },
+    {
+     "d": "2025-02-05",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2025-02-10",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Favorable Recommendation (3-0-4)"
+    },
+    {
+     "d": "2025-02-20",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 3rd reading (23-0-6)"
+    },
+    {
+     "d": "2025-02-28",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2025-03-19",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2025/bills/static/HB0047.html"
   },
   "2025GS|H.B. 67": {
    "s": "2025GS",
@@ -66765,7 +67524,64 @@
      "u": "https://le.utah.gov/~2025/bills/static/HB0249.html#:~:text=SEC.%201.",
      "r": "Sec. 1"
     }
-   ]
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "house",
+    "d": "2025-01-21"
+   },
+   "sp": {
+    "s": [
+     "carl_albrecht"
+    ],
+    "f": [
+     "amillner"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-21",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2025-01-27",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Substitute Recommendation (10-0-3)"
+    },
+    {
+     "d": "2025-02-05",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading (72-0-3)"
+    },
+    {
+     "d": "2025-02-06",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2025-02-13",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Substitute Recommendation (6-0-2)"
+    },
+    {
+     "d": "2025-03-05",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension (22-6-1)"
+    },
+    {
+     "d": "2025-03-17",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2025-03-26",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2025/bills/static/HB0249.html"
   },
   "2025GS|H.B. 250": {
    "s": "2025GS",
@@ -68013,7 +68829,69 @@
      "u": "https://le.utah.gov/~2025/bills/static/HB0311.html#:~:text=SEC.%201.",
      "r": "Sec. 1"
     }
-   ]
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "house",
+    "d": "2025-01-24"
+   },
+   "sp": {
+    "s": [
+     "snider_h5"
+    ],
+    "f": [
+     "ssandall"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-24",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2025-02-13",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Substitute Recommendation (8-0-5)"
+    },
+    {
+     "d": "2025-02-21",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading (68-0-7)"
+    },
+    {
+     "d": "2025-02-24",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2025-02-27",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Favorable Recommendation (4-1-2)"
+    },
+    {
+     "d": "2025-03-07",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension (21-4-4)"
+    },
+    {
+     "d": "2025-03-07",
+     "a": "Both chambers agreed to one text",
+     "x": "House/ concurs with Senate amendment (69-0-6)"
+    },
+    {
+     "d": "2025-03-13",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2025-03-24",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2025/bills/static/HB0311.html"
   },
   "2025GS|H.B. 312": {
    "s": "2025GS",
@@ -68298,7 +69176,64 @@
      "u": "https://le.utah.gov/~2025/bills/static/HB0340.html#:~:text=SEC.%201.",
      "r": "Sec. 1"
     }
-   ]
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "house",
+    "d": "2025-01-28"
+   },
+   "sp": {
+    "s": [
+     "rward"
+    ],
+    "f": [
+     "harper_s16"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-28",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2025-02-04",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Substitute Recommendation (8-0-5)"
+    },
+    {
+     "d": "2025-02-13",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading (72-0-3)"
+    },
+    {
+     "d": "2025-02-14",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2025-02-19",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Favorable Recommendation (5-0-3)"
+    },
+    {
+     "d": "2025-02-28",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 3rd reading (26-0-3)"
+    },
+    {
+     "d": "2025-03-12",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2025-03-25",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2025/bills/static/HB0340.html"
   },
   "2025GS|H.B. 350": {
    "s": "2025GS",
@@ -69953,7 +70888,69 @@
      "u": "https://le.utah.gov/~2025/bills/static/HB0478.html#:~:text=SEC.%202.",
      "r": "Sec. 2"
     }
-   ]
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "house",
+    "d": "2025-02-11"
+   },
+   "sp": {
+    "s": [
+     "bolinder_h68"
+    ],
+    "f": [
+     "dhinkins"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-02-11",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2025-02-20",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Favorable Recommendation (12-0-2)"
+    },
+    {
+     "d": "2025-02-25",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading (69-0-6)"
+    },
+    {
+     "d": "2025-02-26",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2025-03-03",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Substitute Recommendation (4-0-2)"
+    },
+    {
+     "d": "2025-03-07",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension (23-0-6)"
+    },
+    {
+     "d": "2025-03-07",
+     "a": "Both chambers agreed to one text",
+     "x": "House/ concurs with Senate amendment (68-1-6)"
+    },
+    {
+     "d": "2025-03-17",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2025-03-24",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2025/bills/static/HB0478.html"
   },
   "2025GS|H.B. 488": {
    "s": "2025GS",
@@ -74246,7 +75243,64 @@
      "u": "https://le.utah.gov/~2026/bills/static/HB0063.html#:~:text=SEC.%201.",
      "r": "Sec. 1"
     }
-   ]
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "house",
+    "d": "2026-01-20"
+   },
+   "sp": {
+    "s": [
+     "chew_h68"
+    ],
+    "f": [
+     "ssandall"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-01-20",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-01-23",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Amendment Recommendation (11-0-3)"
+    },
+    {
+     "d": "2026-02-03",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading (69-0-6)"
+    },
+    {
+     "d": "2026-02-04",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-02-12",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Favorable Recommendation (5-0-2)"
+    },
+    {
+     "d": "2026-03-04",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension (28-0-1)"
+    },
+    {
+     "d": "2026-03-12",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2026-03-25",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2026/bills/static/HB0063.html"
   },
   "2026GS|H.B. 69": {
    "s": "2026GS",
@@ -74262,7 +75316,64 @@
      "u": "https://le.utah.gov/~2026/bills/static/HB0069.html#:~:text=SEC.%201.",
      "r": "Sec. 1"
     }
-   ]
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "house",
+    "d": "2026-01-20"
+   },
+   "sp": {
+    "s": [
+     "carl_albrecht"
+    ],
+    "f": [
+     "kstratton"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-01-20",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-01-22",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading (60-11-4)"
+    },
+    {
+     "d": "2026-01-23",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-01-30",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Substitute Recommendation (5-0-2)"
+    },
+    {
+     "d": "2026-02-06",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 3rd reading (26-0-3)"
+    },
+    {
+     "d": "2026-02-10",
+     "a": "Both chambers agreed to one text",
+     "x": "House/ concurs with Senate amendment (68-1-6)"
+    },
+    {
+     "d": "2026-03-03",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2026-03-25",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2026/bills/static/HB0069.html"
   },
   "2026GS|H.B. 76": {
    "s": "2026GS",
@@ -74374,7 +75485,69 @@
      "u": "https://le.utah.gov/~2026/bills/static/HB0078.html#:~:text=SEC.%201.",
      "r": "Sec. 1"
     }
-   ]
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "house",
+    "d": "2026-01-20"
+   },
+   "sp": {
+    "s": [
+     "carl_albrecht"
+    ],
+    "f": [
+     "dowens_st"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-01-20",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-01-21",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Amendment Recommendation (9-0-3)"
+    },
+    {
+     "d": "2026-01-26",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading (75-0-0)"
+    },
+    {
+     "d": "2026-01-27",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-01-30",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Amendment Recommendation (5-0-3)"
+    },
+    {
+     "d": "2026-03-04",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension (23-2-4)"
+    },
+    {
+     "d": "2026-03-05",
+     "a": "Both chambers agreed to one text",
+     "x": "House/ concurs with Senate amendment (61-8-6)"
+    },
+    {
+     "d": "2026-03-16",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2026-03-25",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2026/bills/static/HB0078.html"
   },
   "2026GS|H.B. 93": {
    "s": "2026GS",
@@ -74541,7 +75714,69 @@
      "u": "https://le.utah.gov/~2026/bills/static/HB0238.html#:~:text=SEC.%201.",
      "r": "Sec. 1"
     }
-   ]
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "house",
+    "d": "2026-01-20"
+   },
+   "sp": {
+    "s": [
+     "carl_albrecht"
+    ],
+    "f": [
+     "evickers"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-01-20",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-01-26",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Favorable Recommendation (10-0-2)"
+    },
+    {
+     "d": "2026-02-05",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading (68-1-6)"
+    },
+    {
+     "d": "2026-02-06",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-02-12",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Substitute Recommendation (4-0-3)"
+    },
+    {
+     "d": "2026-02-19",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 3rd reading (24-0-5)"
+    },
+    {
+     "d": "2026-02-20",
+     "a": "Both chambers agreed to one text",
+     "x": "House/ concurs with Senate amendment (69-1-5)"
+    },
+    {
+     "d": "2026-03-11",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2026-03-25",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2026/bills/static/HB0238.html"
   },
   "2026GS|H.B. 247": {
    "s": "2026GS",
@@ -74648,7 +75883,64 @@
      "u": "https://le.utah.gov/~2026/bills/static/HB0251.html#:~:text=SEC.%201.",
      "r": "Sec. 1"
     }
-   ]
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "house",
+    "d": "2026-01-20"
+   },
+   "sp": {
+    "s": [
+     "chew_h68"
+    ],
+    "f": [
+     "dhinkins"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-01-20",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-02-02",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Substitute Recommendation (12-0-2)"
+    },
+    {
+     "d": "2026-02-12",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading (68-0-7)"
+    },
+    {
+     "d": "2026-02-17",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-02-18",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Favorable Recommendation (5-0-2)"
+    },
+    {
+     "d": "2026-02-26",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 3rd reading (19-0-10)"
+    },
+    {
+     "d": "2026-03-11",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2026-03-25",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2026/bills/static/HB0251.html"
   },
   "2026GS|H.B. 296": {
    "s": "2026GS",
@@ -74985,7 +76277,64 @@
      "u": "https://le.utah.gov/~2026/bills/static/HB0473.html#:~:text=SEC.%201.",
      "r": "Sec. 1"
     }
-   ]
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "house",
+    "d": "2026-02-04"
+   },
+   "sp": {
+    "s": [
+     "chew_h68"
+    ],
+    "f": [
+     "dhinkins"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-02-04",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-02-11",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Substitute Recommendation (9-0-5)"
+    },
+    {
+     "d": "2026-02-19",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading (65-1-9)"
+    },
+    {
+     "d": "2026-02-20",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-02-24",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Favorable Recommendation (5-1-1)"
+    },
+    {
+     "d": "2026-03-05",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension (25-1-3)"
+    },
+    {
+     "d": "2026-03-12",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2026-03-25",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2026/bills/static/HB0473.html"
   },
   "2026GS|H.B. 507": {
    "s": "2026GS",
@@ -75138,7 +76487,69 @@
      "u": "https://le.utah.gov/~2026/bills/static/HB0514.html#:~:text=SEC.%201.",
      "r": "Sec. 1"
     }
-   ]
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "house",
+    "d": "2026-02-09"
+   },
+   "sp": {
+    "f": [
+     "amillner"
+    ]
+   },
+   "su": {
+    "s": 1
+   },
+   "h": [
+    {
+     "d": "2026-02-09",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-02-19",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Favorable Recommendation (10-0-2)"
+    },
+    {
+     "d": "2026-02-26",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading (68-1-6)"
+    },
+    {
+     "d": "2026-02-27",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-03-02",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Favorable Recommendation (5-0-2)"
+    },
+    {
+     "d": "2026-03-05",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension (22-5-2)"
+    },
+    {
+     "d": "2026-03-06",
+     "a": "Both chambers agreed to one text",
+     "x": "House/ concurs with Senate amendment (53-14-8)"
+    },
+    {
+     "d": "2026-03-17",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2026-03-26",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2026/bills/static/HB0514.html"
   },
   "2026GS|H.B. 585": {
    "s": "2026GS",
@@ -75292,7 +76703,64 @@
      "u": "https://le.utah.gov/~2026/bills/static/SB0135.html#:~:text=SEC.%201.",
      "r": "Sec. 1"
     }
-   ]
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "senate",
+    "d": "2026-01-20"
+   },
+   "sp": {
+    "s": [
+     "dowens_st"
+    ],
+    "f": [
+     "carl_albrecht"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-01-20",
+     "a": "Introduced in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-01-22",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Substitute Recommendation (4-0-3)"
+    },
+    {
+     "d": "2026-02-06",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 3rd reading (21-5-3)"
+    },
+    {
+     "d": "2026-02-09",
+     "a": "Received in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-02-12",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Favorable Recommendation (6-2-4)"
+    },
+    {
+     "d": "2026-03-04",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading (59-12-4)"
+    },
+    {
+     "d": "2026-03-11",
+     "a": "Sent to the Governor",
+     "x": "Senate/ to Governor"
+    },
+    {
+     "d": "2026-03-25",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2026/bills/static/SB0135.html"
   },
   "2026GS|S.B. 252": {
    "s": "2026GS",
