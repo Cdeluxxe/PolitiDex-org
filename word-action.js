@@ -923,33 +923,166 @@
     try { return cs.execActions.scope(); } catch (e) { return null; }
   }
 
-  // The one formula, exported so every face and every test asks the same thing.
-  // `counts` is read()'s tally by verdict token; `n` is the tested set's size.
-  // EXACT PER-TOPIC PERCENTAGE. The headline averages each tested topic's own
-  // underlying alignment score (test.score, 0–100) directly, one tested topic =
-  // one equal slot. Backed up / Mixed / Contradicted stay display tiers only and
-  // no longer snap a topic to 100 / 50 / 0 before averaging. A tested item with
-  // no numeric score falls back to its tier's value so it still counts once.
-  function exactTopicPct(tested) {
-    var list = Array.isArray(tested) ? tested : [];
-    var sum = 0, n = 0;
-    for (var i = 0; i < list.length; i++) {
-      var it = list[i];
-      if (!it) continue;
-      var t = it.test || it;
-      var sc = (typeof t.score === 'number' && isFinite(t.score)) ? t.score : null;
-      if (sc === null) {
-        var tk = String(t.token || '');
-        if (tk === 'consistent') sc = 100;
-        else if (tk === 'mixed') sc = 50;
-        else if (tk === 'contradicts') sc = 0;
-      }
-      if (sc === null) continue;
-      var fw = (t.flip && window.PDXStanceTimeline) ? window.PDXStanceTimeline.FLIP_HEADLINE_WEIGHT : 1;
-      sum += Math.max(0, Math.min(100, sc)) * fw;
-      n += fw;
+  // THE ONE HEADLINE FORMULA. read() publishes the ramped topic score: each
+  // tested topic's actual match percentage, ramped by how many judged actions sit
+  // behind that topic. Every surface that prints a Word vs Action headline reads
+  // this figure, and wva-branch-fair.js uses this same function when it is loaded
+  // (its own copy remains only for pages and tests that load it standalone).
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : (v > hi ? hi : v);
+  }
+
+  // THE SLOT VALUE IS THE TOPIC'S ACTUAL MATCH PERCENTAGE (Colt, Dec 28 2026:
+  // "We got rid of that and it should be the actual"). A topic used to be
+  // snapped to its label: consistent 1, mixed 0.5, contradicts 0. Trump's
+  // states_federal_power is 83% matched in Focused but labelled mixed, so it
+  // counted 0.5. Now the slot is the topic's own score: test.score / 100, then
+  // aligned / total, then pct. The label is only the fallback when the topic
+  // carries no numeric score, and it still names the bucket and the word.
+  function bucketFromToken(tk) {
+    if (tk === 'consistent' || tk === 'backed' || tk === 'aligned') return 'consistent';
+    if (tk === 'mixed') return 'mixed';
+    if (tk === 'contradicts' || tk === 'contradicted' || tk === 'opposed') return 'contradicts';
+    return '';
+  }
+  function bucketFromRatio(v) {
+    return v >= 0.8 ? 'consistent' : (v >= 0.4 ? 'mixed' : 'contradicts');
+  }
+  function slotValueFromEntry(entry) {
+    if (!entry || typeof entry !== 'object') return null;
+    var tk = (entry.test && entry.test.token) || entry.token || entry.outcome || '';
+    tk = String(tk).toLowerCase();
+    var bucket = bucketFromToken(tk);
+    var value = null;
+    if (entry.test && typeof entry.test.score === 'number' && isFinite(entry.test.score)) {
+      value = clamp(entry.test.score / 100, 0, 1);
+    } else if (typeof entry.score === 'number' && isFinite(entry.score)) {
+      value = clamp(entry.score / 100, 0, 1);
+    } else if (typeof entry.aligned === 'number' && typeof entry.total === 'number' && entry.total > 0) {
+      value = clamp(entry.aligned / entry.total, 0, 1);
+    } else if (typeof entry.pct === 'number' && isFinite(entry.pct)) {
+      value = clamp(entry.pct / 100, 0, 1);
     }
-    return n ? Math.round(sum / n) : null;
+    if (value !== null) return { value: value, bucket: bucket || bucketFromRatio(value) };
+    if (bucket === 'consistent') return { value: 1, bucket: 'consistent' };
+    if (bucket === 'mixed') return { value: 0.5, bucket: 'mixed' };
+    if (bucket === 'contradicts') return { value: 0, bucket: 'contradicts' };
+    return null;
+  }
+
+  // ── PER-TOPIC EVIDENCE WEIGHT RAMP (Colt, Dec 26 2026) ───────────────────
+  // A tested topic's slot grows with how many judged actions sit behind it:
+  //   1 action  -> 0.25 (quarter)
+  //   2 actions -> 0.50 (half)
+  //   3 actions -> 0.75 (three-quarters)
+  //   4+ actions -> 1.0 (full topic slot)
+  // The action count is read from test.judged, then judged, actionCount, total.
+  // An entry with none of those fields keeps a full 1.0 slot (older fixtures).
+  function actionCountFromEntry(entry) {
+    if (!entry || typeof entry !== 'object') return null;
+    var cands = [];
+    if (entry.test && typeof entry.test === 'object') cands.push(entry.test.judged);
+    cands.push(entry.judged, entry.actionCount, entry.total);
+    for (var i = 0; i < cands.length; i++) {
+      var n = cands[i];
+      if (typeof n === 'number' && isFinite(n) && n > 0) return n;
+    }
+    return null;
+  }
+
+  function topicEvidenceRamp(actionCount) {
+    if (typeof actionCount !== 'number' || !isFinite(actionCount) || actionCount <= 0) return 1;
+    if (actionCount >= 4) return 1;
+    if (actionCount >= 3) return 0.75;
+    if (actionCount >= 2) return 0.5;
+    return 0.25;
+  }
+
+  // ── 1. TOPIC-EQUAL SCORING, RAMPED BY ACTIONS ON THE TOPIC ───────────────
+  function topicEqualScore(input) {
+    var list = null;
+    if (Array.isArray(input)) {
+      list = input;
+    } else if (input && Array.isArray(input.tested)) {
+      list = input.tested;
+    } else if (input && input.counts && typeof input.counts === 'object') {
+      var c = Number(input.counts.consistent) || 0;
+      var m = Number(input.counts.mixed) || 0;
+      var x = Number(input.counts.contradicts) || 0;
+      var n = c + m + x;
+      return {
+        pct: n > 0 ? Math.round(100 * (c + 0.5 * m) / n) : null,
+        slotCount: n,
+        consistent: c,
+        mixed: m,
+        contradicts: x,
+        slots: [],
+        formula: 'topic-equal'
+      };
+    }
+
+    if (!list || !list.length) {
+      return {
+        pct: null,
+        slotCount: 0,
+        consistent: 0,
+        mixed: 0,
+        contradicts: 0,
+        slots: [],
+        formula: 'topic-equal'
+      };
+    }
+
+    var seenKeys = Object.create(null);
+    var slots = [];
+    var sum = 0;
+    var weightSum = 0;
+    var consistent = 0, mixed = 0, contradicts = 0;
+
+    for (var i = 0; i < list.length; i++) {
+      var item = list[i];
+      if (!item) continue;
+      var key = item.issueKey ? String(item.issueKey) : ('__slot_' + i);
+      if (item.issueKey && seenKeys[key]) continue;
+      var sv = slotValueFromEntry(item);
+      if (!sv) continue;
+      seenKeys[key] = 1;
+      var actions = actionCountFromEntry(item);
+      var ramp = topicEvidenceRamp(actions);
+      var TL = window.PDXStanceTimeline;
+      if (TL && ((item.test && item.test.flip) || item.flip)) {
+        ramp *= TL.FLIP_HEADLINE_WEIGHT;
+      }
+      sum += sv.value * ramp;
+      weightSum += ramp;
+      if (sv.bucket === 'consistent') consistent++;
+      else if (sv.bucket === 'mixed') mixed++;
+      else contradicts++;
+      slots.push({
+        issueKey: item.issueKey || null,
+        value: sv.value,
+        bucket: sv.bucket,
+        actionCount: actions,
+        ramp: ramp
+      });
+    }
+
+    var slotCount = slots.length;
+    return {
+      pct: weightSum > 0 ? Math.round(100 * sum / weightSum) : null,
+      exactPct: weightSum > 0 ? 100 * sum / weightSum : null,
+      weightedSlots: Math.round(weightSum * 1000) / 1000,
+      slotCount: slotCount,
+      consistent: consistent,
+      mixed: mixed,
+      contradicts: contradicts,
+      slots: slots,
+      formula: 'topic-equal'
+    };
+  }
+
+  function exactTopicPct(tested) {
+    return topicEqualScore(Array.isArray(tested) ? tested : []).pct;
   }
 
   function directionPct(counts, n) {
@@ -8590,8 +8723,11 @@
   }
 
   window.PDXWordAction = {
+    topicEqualScore: topicEqualScore,
     FRAME: FRAME,
     directionPct: directionPct,
+    topicEvidenceRamp: topicEvidenceRamp,
+    actionCountFromEntry: actionCountFromEntry,
     // Per-family figures for the topic tree. Display only — see familyScores().
     familyScores: familyScores,
     TIERS: TIERS,

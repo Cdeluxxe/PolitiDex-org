@@ -87,6 +87,9 @@
   // The action count is read from test.judged, then judged, actionCount, total.
   // An entry with none of those fields keeps a full 1.0 slot (older fixtures).
   function actionCountFromEntry(entry) {
+    if (root.PDXWordAction && typeof root.PDXWordAction.topicEqualScore === 'function' && root.PDXWordAction.actionCountFromEntry) {
+      return root.PDXWordAction.actionCountFromEntry(entry);
+    }
     if (!entry || typeof entry !== 'object') return null;
     var cands = [];
     if (entry.test && typeof entry.test === 'object') cands.push(entry.test.judged);
@@ -99,6 +102,9 @@
   }
 
   function topicEvidenceRamp(actionCount) {
+    if (root.PDXWordAction && typeof root.PDXWordAction.topicEqualScore === 'function' && root.PDXWordAction.topicEvidenceRamp) {
+      return root.PDXWordAction.topicEvidenceRamp(actionCount);
+    }
     if (typeof actionCount !== 'number' || !isFinite(actionCount) || actionCount <= 0) return 1;
     if (actionCount >= 4) return 1;
     if (actionCount >= 3) return 0.75;
@@ -108,6 +114,9 @@
 
   // ── 1. TOPIC-EQUAL SCORING, RAMPED BY ACTIONS ON THE TOPIC ───────────────
   function topicEqualScore(input) {
+    if (root.PDXWordAction && typeof root.PDXWordAction.topicEqualScore === 'function' && root.PDXWordAction.topicEqualScore) {
+      return root.PDXWordAction.topicEqualScore(input);
+    }
     var list = null;
     if (Array.isArray(input)) {
       list = input;

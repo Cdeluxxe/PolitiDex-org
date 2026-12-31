@@ -816,6 +816,73 @@
       if (!s && !o && b) return 'gov_board';
       return 'bundled';
     },
+    // Minority-appointed boards (Colt, Dec 31 2026): when the governor appointed
+    // a majority of a board's sitting voting members, the whole board approval
+    // counts. When the governor appointed only a minority, only the votes of the
+    // governor's own appointees count, taken from official minutes or roll calls:
+    // yes advances the measure, no opposes it, abstain or absent counts nothing.
+    // Input: { governorName, boardName, sittingVoting, governorAppointed,
+    //          appointeeVotes: [{ name, vote }], boardApproved }
+    // Output: { mode, counts, entries: [{ name, vote, advances }], explanation }
+    boardAppointeeRule: function (input) {
+      var o = input || {};
+      var sitting = Number(o.sittingVoting) || 0;
+      var appointed = Number(o.governorAppointed) || 0;
+      var gov = String(o.governorName || 'the governor');
+      var board = String(o.boardName || 'the board');
+      if (!(sitting > 0) || appointed < 0 || appointed > sitting) {
+        return { mode: 'unknown', counts: false, entries: [], explanation: 'Official records do not show how many sitting members of ' + board + ' ' + gov + ' appointed.' };
+      }
+      if (appointed * 2 > sitting) {
+        var approved = o.boardApproved !== false;
+        return {
+          mode: 'majority', counts: approved, entries: [],
+          explanation: gov + ' appointed ' + appointed + ' of ' + sitting + ' voting members of ' + board + ', a majority, so the whole board approval counts toward ' + gov + '\u2019s record.'
+        };
+      }
+      var votes = Array.isArray(o.appointeeVotes) ? o.appointeeVotes : [];
+      var entries = [], yes = 0, no = 0, skipped = 0;
+      for (var i = 0; i < votes.length; i++) {
+        var v = votes[i] || {};
+        var vote = String(v.vote || '').trim().toLowerCase();
+        if (vote === 'yes' || vote === 'aye' || vote === 'yea') { entries.push({ name: v.name || '', vote: 'yes', advances: true }); yes++; }
+        else if (vote === 'no' || vote === 'nay') { entries.push({ name: v.name || '', vote: 'no', advances: false }); no++; }
+        else skipped++;
+      }
+      var recorded = yes + no;
+      var parts = [];
+      if (recorded) {
+        var who = appointed + ' of ' + sitting + ' board members appointed by ' + gov;
+        if (yes && !no) parts.push(who + (appointed === 1 ? ' voted yes' : (yes === appointed ? ' all voted yes' : ': ' + yes + ' voted yes')));
+        else if (no && !yes) parts.push(who + (appointed === 1 ? ' voted no' : (no === appointed ? ' all voted no' : ': ' + no + ' voted no')));
+        else parts.push(who + ': ' + yes + ' voted yes and ' + no + ' voted no');
+      }
+      if (skipped) parts.push(skipped + ' abstained or ' + (skipped === 1 ? 'was' : 'were') + ' absent, which counts as nothing');
+      if (!votes.length) parts.push('No official minutes or roll call shows how ' + gov + '\u2019s appointees voted, so nothing is counted');
+      return {
+        mode: 'minority', counts: recorded > 0, entries: entries,
+        explanation: gov + ' appointed ' + appointed + ' of ' + sitting + ' voting members of ' + board + ', a minority, so only the votes of ' + gov + '\u2019s own appointees count. ' + parts.join('; ') + '.'
+      };
+    },
+    // The plain-language line printed on every board entry on a profile.
+    boardEntryExplanation: function (item) {
+      if (!item) return '';
+      if (item.item && !item.measureIdent) item = item.item;
+      if (!this.isBoardApproval(item)) return '';
+      var b = (item.measureIdent && item.measureIdent.board) || item.board || null;
+      if (!b) return '';
+      var gov = String(b.governor || 'The governor');
+      var appointed = Number(b.governorAppointed);
+      var sitting = Number(b.sittingVoting);
+      var rule = this.boardAppointeeRule({
+        governorName: gov, sittingVoting: sitting, governorAppointed: appointed,
+        appointeeVotes: Array.isArray(b.appointeeVotes) ? b.appointeeVotes : [],
+        boardApproved: b.boardApproved !== false
+      });
+      if (rule.mode !== 'majority') return rule.explanation;
+      var vote = b.vote ? String(b.vote) : (b.boardApproved === false ? 'the board did not approve it' : 'the board approved it');
+      return gov + ' appointed ' + appointed + ' of ' + sitting + ' voting members, a majority; ' + vote + '. The whole board approval counts toward the governor\u2019s record.';
+    },
     governorLensCounts: function (id) {
       var key = canonPid(id);
       var raw = this._records[key];
@@ -2223,6 +2290,7 @@
           '<div class="vr-card-sum-right">' + verdictHtml + '<span class="vr-card-chev" aria-hidden="true">▾</span></div>' +
         '</div>' +
         (item.title ? '<div class="vr-card-sum-title">' + esc(item.title) + '</div>' : '') +
+        (PDXVotingRecord.boardEntryExplanation(item) ? '<div class="pdx-board-explanation" data-pdx-board-explanation="1">' + esc(PDXVotingRecord.boardEntryExplanation(item)) + '</div>' : '') +
       '</summary>' +
       '<div class="vr-card-body">' +
         whoHtml +

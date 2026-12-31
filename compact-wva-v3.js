@@ -1335,6 +1335,11 @@
         '<span class="bt">' + esc(String(d.title || '').trim()) + (d.held ? ' <span class="held">(not scored)</span>' : '') + '</span>' +
         '<span class="vt ' + esc(v.cls || 'o') + '">' + esc(v.word || '') + '</span>' +
         dirBadge(CS, d) +
+        (function () {
+          var VRb = window.PDXVotingRecord;
+          var exb = VRb && typeof VRb.boardEntryExplanation === 'function' ? VRb.boardEntryExplanation(d.item || d) : '';
+          return exb ? '<span class="pdx-board-explanation" data-pdx-board-explanation="1">' + esc(exb) + '</span>' : '';
+        })() +
       '</div>';
     });
     return html;

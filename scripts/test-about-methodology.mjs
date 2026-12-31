@@ -58,7 +58,7 @@ ok(/average of each tested issue&#39;s own alignment score/.test(numCard) && /ev
 ok(/85–100% Backed up/.test(numCard) && /70–84% Mostly backs it up/.test(numCard) && /50–69% Mixed record/.test(numCard) && /30–49% Mostly contradicts/.test(numCard) && /0–29% Says one thing, does another/.test(numCard), "About: 'The number' lists the five-tier ladder");
 ok(!/count half|count in full|count zero/i.test(visible), "About: no 'Mixed counts half' / full / zero wording remains");
 ok(/Every item counts the same/.test(numCard) && /each separate idea in a bill is mapped to its topic and counts 1/.test(numCard) && /one bill can count more than once on the same topic/.test(numCard) && !/3×|count up to/.test(numCard), "About: 'The number' says every item counts the same, each separate idea in a bill counts 1 on its topic, and names no multiplier");
-ok(/function exactTopicPct\(tested\)[\s\S]*?Math\.max\(0, Math\.min\(100, sc\)\) \* fw/.test(wa), "word-action.js exactTopicPct averages each tested topic's own score");
+ok(/function exactTopicPct\(tested\) \{\s*return topicEqualScore\(/.test(wa), "word-action.js exactTopicPct uses each tested topic's own score, ramped by evidence");
 ok(/var pct = publishable \? exactTopicPct\(tested\) : null;/.test(wa), "word-action.js read() uses the exact per-topic average (exactTopicPct), not applied weights");
 // Limited record (#1514, merged): small records still show their number, labeled.
 ok(/only 1 tested item still shows its number, labeled <strong[^>]*>Limited record<\/strong>, as an early read, not a full grade/.test(numCard), "About: 'The number' says 1-2 item profiles still show a labeled Limited record, an early read not a full grade");

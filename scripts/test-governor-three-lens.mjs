@@ -108,7 +108,7 @@ if (boardMig) {
   ok(/'board_approved'/.test(sql), "migration uses the board_approved action type");
   const stratosBlock = sql.slice(sql.indexOf("MIDA-2026-STRATOS"), sql.indexOf("GOEO-2026-CREEKSTONE"));
   ok(/'datacenter_growth'/.test(stratosBlock) && /'enviro_energy'/.test(stratosBlock), "Stratos maps data center growth and energy");
-  ok(!/'great_salt_lake'|'water'|'datacenter_water'/.test(stratosBlock.replace(/--.*$/gm, "")), "Stratos leaves water and Great Salt Lake unmapped");
+  ok(!/'datacenter_water'/.test(stratosBlock.replace(/--.*$/gm, "")), "Stratos leaves datacenter_water unmapped (Cox's stance is mixed)");
   ok(!/INSERT INTO vr_measure_issues[^;]*\bweight\b/s.test(sql), "mappings carry no weight field");
 }
 const prefixes = migs.map((f) => f.slice(0, 14));
@@ -124,6 +124,127 @@ ok(/governorLensFromFlags\(nextFlags\)/.test(ui), "tapping a governor toggle sta
 ok(/aria-pressed/.test(ui), "toggles expose aria-pressed");
 ok(/\.pdxv3-gov-toggles/.test(R("wva-lens.css")), "governor toggle styles exist");
 ok(/POS_LABEL[\s\S]*board_approved: "Board-approved"/.test(R("netlify/functions/voting-record.mts")) || /board_approved: "Board-approved"/.test(R("netlify/functions/voting-record.mts")), "API labels board approvals");
+
+
+console.log("── 8 · plans count, appointee votes ──");
+const planMig = migs.find((f) => f.endsWith("_vr_utah_cox_board_planning_water.sql"));
+ok(!!planMig, "planning water migration exists");
+if (planMig) {
+  ok(planMig > "20270101001152", "planning migration is numbered after 20270101001152 (got " + planMig + ")");
+  const psql = readFileSync(join(migDir, planMig), "utf8");
+  const code = psql.replace(/--.*$/gm, "");
+  const strat = code.slice(code.indexOf("MIDA-2026-STRATOS"), code.indexOf("GOEO-2026-CREEKSTONE"));
+  ok(/'water', false, 'yea_opposes'/.test(strat) && /'great_salt_lake', false, 'yea_opposes'/.test(strat), "Stratos maps water and Great Salt Lake as yea_opposes");
+  ok(/a55167/.test(strat) && /1,712/.test(strat) && /986\.55/.test(strat), "Stratos cites filed application a55167 and its figures");
+  const creek = code.slice(code.indexOf("GOEO-2026-CREEKSTONE"), code.indexOf("UIPA-2026-GOOGLE-MILFORD'"));
+  ok(/'water', false, 'yea_opposes'/.test(creek), "Creekstone maps statewide water as yea_opposes from the Delta City will-serve letter");
+  ok(!/'great_salt_lake'/.test(creek), "Creekstone is not mapped to Great Salt Lake (Sevier River Basin)");
+  ok(/will_serve_letter/.test(psql), "Creekstone cites the Delta City Will Serve Letter");
+  const goog = code.slice(code.indexOf("UIPA-2026-GOOGLE-MILFORD"));
+  ok(/'water', false, 'yea_opposes'/.test(goog) && /360 acre-feet/.test(goog), "Google Milford maps planned water use (up to 360 acre-feet a year) as yea_opposes");
+  ok(!/'great_salt_lake'/.test(goog), "Google Milford is not mapped to Great Salt Lake");
+  ok(/3 of 5 voting members/.test(goog), "Google Milford records the governor's 3 of 5 majority on UIPA");
+  ok(!/INSERT INTO vr_measure_issues[^;]*\bweight\b/s.test(psql), "planning mappings carry no weight field");
+  eq(prefixes.filter((p) => p === planMig.slice(0, 14)).length, 1, planMig + " has a unique number");
+}
+const rule = VR.boardAppointeeRule;
+ok(typeof rule === "function", "boardAppointeeRule is exported for any governor and board");
+if (typeof rule === "function") {
+  const maj = rule({ governorName: "Cox", boardName: "UIPA", sittingVoting: 5, governorAppointed: 3, boardApproved: true });
+  eq(maj.mode, "majority", "3 of 5 governor appointees is a majority board");
+  ok(maj.counts && /whole board approval counts/.test(maj.explanation), "majority board counts the whole approval");
+  const min = rule({ governorName: "Cox", boardName: "Example Board", sittingVoting: 5, governorAppointed: 2, appointeeVotes: [{ name: "A", vote: "yes" }, { name: "B", vote: "yes" }] });
+  eq(min.mode, "minority", "2 of 5 governor appointees is a minority board");
+  eq(min.entries.length, 2, "each minority-board appointee yes vote is an entry");
+  ok(min.entries.every((e) => e.advances === true), "appointee yes votes advance the measure");
+  ok(/2 of 5 board members appointed by Cox/.test(min.explanation), "minority explanation names the appointees' votes in plain language");
+  const mixedVotes = rule({ governorName: "Cox", boardName: "Example Board", sittingVoting: 7, governorAppointed: 3, appointeeVotes: [{ name: "A", vote: "no" }, { name: "B", vote: "abstain" }, { name: "C", vote: "absent" }] });
+  eq(mixedVotes.mode, "minority", "3 of 7 is not a majority");
+  eq(mixedVotes.entries.length, 1, "abstain and absent appointee votes count as nothing");
+  eq(mixedVotes.entries[0].advances, false, "an appointee no vote opposes the measure");
+  const none = rule({ governorName: "Cox", boardName: "Example Board", sittingVoting: 5, governorAppointed: 2, appointeeVotes: [] });
+  ok(!none.counts && /nothing is counted/.test(none.explanation), "minority board without an official roll call counts nothing");
+  const other = rule({ governorName: "Lee", boardName: "Other Board", sittingVoting: 9, governorAppointed: 5 });
+  eq(other.mode, "majority", "rule works for any governor and board");
+}
+
+console.log("── 9 · one headline score everywhere, board explanations ──");
+{
+  const mk = (id, issue, meaning, action) => ({
+    kind: "position", measureId: 880000 + id, measureType: action === "board_approved" ? "board_approval" : "bill",
+    number: "TEST-" + id, title: "Test measure " + id, chamber: "executive", status: "approved",
+    date: "2026-04-0" + (1 + (id % 9)) + "T00:00:00.000Z",
+    action: action || "gov_signed", actionType: action || "gov_signed", position: action || "gov_signed",
+    supports: true, isProcedural: false, advanceInverted: false,
+    issues: [{ issueKey: issue, supportMeaning: meaning, isPrimary: true }],
+    source: { url: "https://le.utah.gov/", label: "Utah Legislature" }
+  });
+  const recs = [];
+  let id = 0;
+  for (const k of ["water", "great_salt_lake", "enviro_energy", "school_choice"])
+    for (let j = 0; j < 4; j++) recs.push(mk(++id, k, "yea_supports"));
+  recs.push(mk(++id, "datacenter_growth", "yea_opposes"));
+  recs.push(mk(++id, "water", "yea_opposes", "board_approved"));
+  recs.push(mk(++id, "water", "yea_supports", "issued"));
+  VR.noteMember("cox", recs);
+  const ls = sb.PDXBranchFair.lensScores("cox");
+  const WA = sb.PDXWordAction;
+  let compared = 0;
+  for (const lens of ["bundled", "gov_ordered", "gov_board", "gov_signed_ordered", "gov_signed_board", "gov_ordered_board", "all"]) {
+    VR.withBillFocusLens(lens, () => {
+      const r = WA.read("cox");
+      const ramped = sb.PDXBranchFair.topicEqualScore(r).pct;
+      if (typeof r.pct === "number") { compared++; eq(r.pct, ramped, lens + ": read() publishes the ramped topic score"); eq(r.pct, ls[lens].pct, lens + ": read() equals the lens toggle score"); }
+      if (r.limited && typeof r.limited.pct === "number") eq(r.limited.pct, ramped, lens + ": limited read publishes the ramped topic score");
+      if (typeof WA.figure === "function") {
+        const fig = WA.figure("cox", null, WA.scopedRead("cox"));
+        if (fig && typeof fig.pct === "number") eq(fig.pct, ls[lens].pct, lens + ": profile figure equals the lens toggle score");
+      }
+    });
+  }
+  ok(compared > 0, "at least one governor lens published a score");
+  const signedRead = VR.withBillFocusLens("bundled", () => WA.read("cox"));
+  const avg = Math.round(signedRead.tested.reduce((a, t) => a + t.test.score, 0) / signedRead.tested.length);
+  ok(typeof signedRead.pct === "number" && signedRead.pct !== avg, "fixture distinguishes ramped score (" + signedRead.pct + ") from plain average (" + avg + ")");
+
+  // The central read gives the same score before the lazily loaded lens helper arrives.
+  const savedBF = sb.PDXBranchFair;
+  sb.PDXBranchFair = undefined;
+  const early = VR.withBillFocusLens("bundled", () => WA.read("cox"));
+  sb.PDXBranchFair = savedBF;
+  eq(early.pct, ls.bundled.pct, "headline before wva-branch-fair.js loads equals the toggle score");
+
+  const alone = { window: {} };
+  alone.window = alone; alone.self = alone; alone.globalThis = alone;
+  vm.runInNewContext(R("wva-branch-fair.js"), alone, { filename: "wva-branch-fair.js" });
+  const fixtures = [
+    [{ issueKey: "a", test: { score: 100, judged: 4 } }, { issueKey: "b", test: { score: 0, judged: 1 } }],
+    [{ issueKey: "a", aligned: 2, total: 3, actionCount: 3 }, { issueKey: "b", token: "mixed", total: 2 }, { issueKey: "a", pct: 0 }],
+    signedRead.tested
+  ];
+  for (const fx of fixtures) eq(JSON.stringify(alone.PDXBranchFair.topicEqualScore(fx)), JSON.stringify(sb.PDXBranchFair.topicEqualScore(fx)), "standalone lens helper and central read use the same formula");
+
+  const majority = Object.assign({}, recs[0], {
+    measureType: "board_approval", action: "board_approved", actionType: "board_approved", position: "board_approved",
+    measureIdent: { board: { governor: "Gov. Cox", governorAppointed: 3, sittingVoting: 5, vote: "all 5 voted yes", appointeeVotes: [], boardApproved: true } }
+  });
+  const majText = VR.boardEntryExplanation(majority);
+  ok(/Gov\. Cox appointed 3 of 5 voting members, a majority; all 5 voted yes\./.test(majText), "majority board entry explains appointments and vote");
+  const minority = Object.assign({}, majority, {
+    measureIdent: { board: { governor: "Gov. Cox", governorAppointed: 2, sittingVoting: 5, vote: null, appointeeVotes: [{ name: "A", vote: "yes" }, { name: "B", vote: "no" }], boardApproved: true } }
+  });
+  const minText = VR.boardEntryExplanation(minority);
+  ok(/a minority/.test(minText) && /1 voted yes and 1 voted no/.test(minText), "minority board entry explains only the appointees' votes");
+  eq(VR.boardEntryExplanation(Object.assign({}, recs[0], { measureIdent: majority.measureIdent })), "", "non-board entries do not show a board explanation");
+  const card = sb._vrCardHtml(majority, {});
+  ok(card.includes('data-pdx-board-explanation="1"') && card.includes("Gov. Cox appointed 3 of 5 voting members"), "Official Record card shows the board explanation");
+  for (const file of ["netlify/functions/voting-record.mts", "netlify/lib/vr-pack.ts"]) ok(/x\.boardRule/.test(R(file)), file + " sends the board rule to the browser");
+  ok(/VRb\.boardEntryExplanation\(d\.item \|\| d\)/.test(R("compact-wva-v3.js")), "Word vs Action mapped actions show the board explanation");
+  if (planMig) {
+    const p = R("netlify/database/migrations/" + planMig);
+    eq((p.match(/jsonb_build_object\('boardRule'/g) || []).length, 3, "all three Cox board entries store their board rule");
+  }
+}
 
 console.log("\nResult: " + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
