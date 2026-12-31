@@ -6118,7 +6118,7 @@
       if (idx >= steps.length) {
         if (plan.followup) {
           // Text mode: keep the answer readable and add the follow-up under it.
-          var endText = (!speakActive && guidedAnswerReplyText && guidedAnswerReplyText.indexOf(plan.followup) === -1)
+          var endText = (!speakActive && guidedAnswerReplyText)
             ? guidedAnswerReplyText + '  ' + plan.followup
             : plan.followup;
           if (typeof setTopStripLine === 'function') setTopStripLine(plan.followup);
