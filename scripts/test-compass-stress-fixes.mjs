@@ -171,6 +171,7 @@ await test("my state legislators still goes to Who Reps Me", async () => {
 await test("the overlay applies both tracker filters", () => {
   const js = fs.readFileSync(path.join(ROOT, "compass-overlay.js"), "utf8");
   assert.match(js, /compassTrackerFiltersFromUrl/);
+  assert.match(js, /'zip', 'page', 'state'\]/);
   assert.match(js, /a\.id === 'tracker_office' && a\.state/);
 });
 

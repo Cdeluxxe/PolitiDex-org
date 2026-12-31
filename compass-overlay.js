@@ -5005,7 +5005,7 @@
     if (typeof raw === 'string') obj = { id: raw };
     if (!obj || typeof obj !== 'object' || Object.prototype.toString.call(obj) === '[object Array]') return null;
     var keys = Object.keys(obj);
-    for (var k = 0; k < keys.length; k++) if (['id', 'action', 'value', 'zip', 'page'].indexOf(keys[k]) === -1) return null;
+    for (var k = 0; k < keys.length; k++) if (['id', 'action', 'value', 'zip', 'page', 'state'].indexOf(keys[k]) === -1) return null;
     var id = String(obj.id || obj.action || '').trim().toLowerCase();
     if (!/^[a-z_]{2,40}$/.test(id) || !Object.prototype.hasOwnProperty.call(COMPASS_INPAGE_ACTIONS, id)) return null;
     var spec = COMPASS_INPAGE_ACTIONS[id];
