@@ -1261,6 +1261,14 @@ async function handleAgentRequestCore(body, deps) {
  * (missing politician, stance/evidence, bill/action, unmatched topic, user
  * idea or friction) fire-and-forget. Logging never delays or breaks a reply.
  */
+async function settleCompassFrictionLog(p, deps) {
+  const promise = Promise.resolve(p).catch(() => []);
+  if (deps && typeof deps.waitUntil === "function") {
+    try { deps.waitUntil(promise); return; } catch { /* fall through to bounded wait */ }
+  }
+  await Promise.race([promise, new Promise((r) => setTimeout(r, 800))]);
+}
+
 export async function handleAgentRequest(body, deps) {
   let result;
   try {
@@ -1279,9 +1287,12 @@ export async function handleAgentRequest(body, deps) {
   try {
     if ((!deps || deps.frictionLogging !== false) && String(body?.mode || "turn").toLowerCase() !== "interrupt") {
       const text = String((result && result.transcript) || body?.message || "");
-      // Awaited: a serverless function can freeze as soon as the response is
+      // Kept alive: a serverless function can freeze as soon as the response is
       // sent, so a fire-and-forget write was usually dropped before it landed.
-      await logCompassFriction(
+      // The endpoint hands the write to context.waitUntil, which keeps the
+      // function running until it finishes without holding the reply. Without
+      // waitUntil, wait briefly (bounded) so a slow store never stalls a reply.
+      await settleCompassFrictionLog(logCompassFriction(
         {
           text,
           result,
@@ -1289,7 +1300,7 @@ export async function handleAgentRequest(body, deps) {
           loadLiveVotingRecord: deps && deps.loadLiveVotingRecord,
         },
         { store: deps && deps.frictionGapStore }
-      );
+      ), deps);
     }
   } catch {}
   return result;

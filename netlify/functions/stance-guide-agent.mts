@@ -264,7 +264,7 @@ async function buildGuestGate(ip: string, accountUid: string | null = null) {
   };
 }
 
-export default async (req: Request) => {
+export default async (req: Request, context?: { waitUntil?: (p: Promise<unknown>) => void }) => {
   if (req.method !== "POST") {
     return Response.json({ error: "Method not allowed" }, { status: 405 });
   }
@@ -315,6 +315,7 @@ export default async (req: Request) => {
       loadExtraBillRows,
       loadLiveStances,
       loadLiveVotingRecord,
+      waitUntil: context && typeof context.waitUntil === "function" ? (p: Promise<unknown>) => context!.waitUntil!(p) : undefined,
       guestGate,
       viewerTier,
       env: {
