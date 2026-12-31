@@ -565,6 +565,9 @@
     var v = next === 'speaking' ? 'talking' : (next || 'idle');
     if (!/^(idle|listening|thinking|talking)$/.test(v)) v = 'idle';
     var prev = ui.root.getAttribute('data-orb-state');
+    if (prev !== v && (v === 'thinking' || (v === 'talking' && !(typeof emblemDismissed !== 'undefined' && emblemDismissed)))) {
+      ui.root.removeAttribute('data-compass-settled');
+    }
     ui.root.setAttribute('data-orb-state', v);
     if (ui.orb) ui.orb.setAttribute('data-orb-state', v);
     if (prev !== v) {
@@ -3698,8 +3701,17 @@
     if (!ui || !el) return;
     var o = ui.orb.getBoundingClientRect();
     var t = el.getBoundingClientRect();
+    var center = { x: o.left + o.width / 2, y: o.top + o.height / 2 };
+    // Aim from the landing position, even while the emblem is still flying.
+    if (typeof emblemOut !== 'undefined' && emblemOut && emblemPointEl === el && ui.orbWrap) {
+      var l = parseFloat(ui.orbWrap.style.left), tp = parseFloat(ui.orbWrap.style.top);
+      if (isFinite(l) && isFinite(tp)) {
+        var sz = emblemWrapSize();
+        center = { x: l + sz.w / 2, y: tp + sz.h / 2 };
+      }
+    }
     setNeedle(aimAngle(
-      { x: o.left + o.width / 2, y: o.top + o.height / 2 },
+      center,
       { x: t.left + t.width / 2, y: t.top + t.height / 2 }
     ));
   }
@@ -4549,7 +4561,7 @@
   /* ── Compass emblem is the cursor ──────────────────────────────────────
      Colt (Dec 31, 2026): "compass is the cursor! We dont need another cursor".
      The little Compass emblem itself flies out of its minimized spot and
-     glides beside whatever it is pointing at (never covering it), moves on
+     glides to the edge of whatever it is pointing at (never covering its text), moves on
      to the next target as the answer moves through its points, and floats
      back to its minimized spot when the answer is done and nothing happens
      for a few seconds, or as soon as the visitor scrolls, taps or types. */
@@ -4600,49 +4612,139 @@
   }
 
   function emblemWrapSize() {
+    if (ui.root.getAttribute('data-compass-pointing') === 'true' && typeof doc.createTreeWalker === 'function') {
+      var fixed = (root.innerWidth || 1024) <= 640 ? 56 : 64;
+      return { w: fixed, h: fixed };
+    }
     var r = ui.orbWrap.getBoundingClientRect();
     var o = ui.orb.getBoundingClientRect();
     return { w: Math.max(r.width, o.width) || 60, h: Math.max(o.height, 40) };
   }
 
-  /** Position for the emblem beside a target: right, left, below, then above.
-      Never inside the target, never over the answer banner or Compass input. */
-  function emblemPointPosition(targetRect, vw, vh) {
+  function emblemTargetTextRects(el) {
+    var out = [];
+    if (!el || typeof doc.createTreeWalker !== 'function' || typeof doc.createRange !== 'function') return out;
+    try {
+      var walker = doc.createTreeWalker(el, 4);
+      var n, count = 0;
+      var range = doc.createRange();
+      while ((n = walker.nextNode()) && count++ < 500) {
+        if (!n.nodeValue || !n.nodeValue.trim()) continue;
+        var p = n.parentElement;
+        if (p && /^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName)) continue;
+        range.selectNodeContents(n);
+        var rects = range.getClientRects();
+        for (var i = 0; i < rects.length; i++) {
+          if (rects[i].width > 0 && rects[i].height > 0) out.push(rects[i]);
+        }
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  function emblemArea(a, b) {
+    var w = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+    var h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+    return w > 0 && h > 0 ? w * h : 0;
+  }
+
+  /** Pin the emblem to the highlighted edge, inside its profile panel.
+      Mobile: top-right corner. Desktop: right edge. Keep the text readable. */
+  function emblemPointPosition(targetRect, vw, vh, el) {
     var size = emblemWrapSize();
     var w = size.w, h = size.h;
-    var gap = 12, margin = 8;
+    var margin = 6;
     var t = targetRect;
-    var topMin = margin;
+    var mobile = vw <= 640;
+    var minX = margin, maxX = vw - w - margin;
+    var minY = margin, maxY = vh - h - margin;
     var avoid = emblemAvoidRects();
-    // Keep clear of anything pinned across the top (banner, caption strip).
-    for (var a = 0; a < avoid.length; a++) {
-      if (avoid[a].top <= 4 && avoid[a].bottom < vh * 0.5) topMin = Math.max(topMin, Math.round(avoid[a].bottom + 6));
+    var panel = null, body = null;
+    try {
+      if (el && typeof el.closest === 'function') {
+        panel = el.closest('#modal-panel, dialog, [role="dialog"], [aria-modal="true"]');
+        body = panel ? el.closest('#modal-body') : null;
+      }
+    } catch (e) {}
+    if (panel && ui && ui.root.contains && ui.root.contains(panel)) panel = body = null;
+    var pr = panel ? emblemVisibleRect(panel) : null;
+    if (pr) {
+      minX = Math.max(minX, pr.left + margin);
+      maxX = Math.min(maxX, pr.right - w - margin);
+      minY = Math.max(minY, pr.top + margin);
+      maxY = Math.min(maxY, pr.bottom - h - margin);
     }
-    var cy = t.top + t.height / 2 - h / 2;
-    var cx = t.left + t.width / 2 - w / 2;
-    var candidates = [
-      { left: t.right + gap, top: cy },
-      { left: t.left - gap - w, top: cy },
-      { left: cx, top: t.bottom + gap },
-      { left: t.right - w, top: t.bottom + gap },
-      { left: cx, top: t.top - gap - h },
-      { left: t.right - w, top: t.top - gap - h },
-      { left: vw - w - margin, top: t.bottom + gap },
-      { left: margin, top: t.bottom + gap }
-    ];
+    var br = body ? emblemVisibleRect(body) : null;
+    for (var a = 0; a < avoid.length; a++) {
+      if (avoid[a].top <= 4 && avoid[a].bottom < vh * 0.5) minY = Math.max(minY, Math.round(avoid[a].bottom + 6));
+    }
+    minX = Math.ceil(minX); minY = Math.ceil(minY);
+    maxX = Math.floor(Math.max(minX, maxX)); maxY = Math.floor(Math.max(minY, maxY));
+
+    var candidates = [];
+    var rightX = t.right + 5 - Math.round(w * 0.4);
+    var topY = t.top - 5 - h * 0.58;
+    if (mobile) candidates.push({ left: t.right + 2 - w * 0.58, top: topY });
+    var visTop = Math.max(t.top, minY);
+    var visBottom = Math.min(t.bottom, maxY + h);
+    if (visBottom < visTop) { visTop = t.top; visBottom = t.bottom; }
+    var span = Math.max(0, visBottom - visTop);
+    var fractions = [0.5, 0.35, 0.65, 0.22, 0.78];
+    for (var f = 0; f < fractions.length; f++) {
+      candidates.push({ left: rightX, top: visTop + span * fractions[f] - h / 2 });
+    }
+    candidates.push({ left: rightX, top: topY });
+    candidates.push({ left: rightX, top: t.bottom + 5 - h * 0.42 });
+    for (var y = visTop; y <= visBottom; y += 24) {
+      candidates.push({ left: rightX, top: y - h / 2 });
+    }
+
+    var texts = emblemTargetTextRects(el);
     var best = null, bestScore = -Infinity;
     for (var i = 0; i < candidates.length; i++) {
       var c = candidates[i];
-      var fits = c.left >= margin && c.top >= topMin && c.left + w <= vw - margin && c.top + h <= vh - margin;
-      var left = Math.round(Math.max(margin, Math.min(vw - w - margin, c.left)));
-      var top = Math.round(Math.max(topMin, Math.min(vh - h - margin, c.top)));
+      var left = Math.max(minX, Math.min(maxX, Math.round(c.left)));
+      var top = Math.max(minY, Math.min(maxY, Math.round(c.top)));
       var box = { left: left, top: top, right: left + w, bottom: top + h };
-      var score = (fits ? 1000 : 0) - i * 10;
-      if (emblemOverlaps(box, t, 2)) score -= 600;
-      for (var k = 0; k < avoid.length; k++) if (emblemOverlaps(box, avoid[k], 4)) score -= 300;
+      var score = -i * 3 - (Math.abs(left - c.left) + Math.abs(top - c.top)) * 0.15;
+      var inner = { left: left + 3, top: top + 3, right: left + w - 3, bottom: top + h - 3 };
+      var covered = 0;
+      for (var x = 0; x < texts.length; x++) {
+        var tx = texts[x], area = emblemArea(inner, tx);
+        if (!area) continue;
+        var cx = left + w / 2, cy = top + h / 2;
+        var nx = Math.max(tx.left, Math.min(cx, tx.right));
+        var ny = Math.max(tx.top, Math.min(cy, tx.bottom));
+        if (Math.hypot(nx - cx, ny - cy) < w / 2 - 2) covered += area;
+      }
+      if (covered > 0) score -= 2000 + covered * 4;
+      for (var k = 0; k < avoid.length; k++) if (emblemOverlaps(box, avoid[k], 4)) score -= 1200;
+      if (br && (box.top < br.top - 2 || box.bottom > br.bottom + 2)) score -= 700;
+      if (box.left > t.right + 7 || box.right < t.left - 7 || box.top > t.bottom + 7 || box.bottom < t.top - 7) score -= 1500;
       if (score > bestScore) { bestScore = score; best = { left: left, top: top }; }
     }
     return best;
+  }
+
+  var emblemArrivalTimer = null;
+
+  function clearEmblemArrival() {
+    if (emblemArrivalTimer) { clearTimeout(emblemArrivalTimer); emblemArrivalTimer = null; }
+    if (ui && ui.root) ui.root.removeAttribute('data-compass-arrival');
+  }
+
+  function scheduleEmblemArrival(el) {
+    clearEmblemArrival();
+    if (prefersReducedMotion()) return;
+    emblemArrivalTimer = setTimeout(function () {
+      emblemArrivalTimer = null;
+      if (!emblemOut || emblemPointEl !== el || !ui) return;
+      ui.root.setAttribute('data-compass-arrival', 'true');
+      emblemArrivalTimer = setTimeout(function () {
+        emblemArrivalTimer = null;
+        if (ui) ui.root.removeAttribute('data-compass-arrival');
+      }, 1100);
+    }, 680);
   }
 
   function emblemSetTransition(animate) {
@@ -4668,6 +4770,7 @@
     var cur = wrap.getBoundingClientRect();
     ui.root.setAttribute('data-docked', 'true');
     ui.root.setAttribute('data-compass-pointing', 'true');
+    ui.root.removeAttribute('data-compass-settled');
     if (!wasDocked) {
       // Start the flight from wherever the emblem is right now.
       emblemSetTransition(false);
@@ -4675,11 +4778,13 @@
       wrap.style.top = cur.top + 'px';
       try { void wrap.offsetWidth; } catch (e) {}
     }
+    var newTarget = !emblemOut || emblemPointEl !== el;
     emblemOut = true;
     emblemPointEl = el;
+    if (newTarget) scheduleEmblemArrival(el);
     dockTarget = el;
     dockScrollY = root.pageYOffset || 0;
-    var pos = emblemPointPosition(el.getBoundingClientRect(), root.innerWidth || 1024, root.innerHeight || 768);
+    var pos = emblemPointPosition(el.getBoundingClientRect(), root.innerWidth || 1024, root.innerHeight || 768, el);
     if (!pos) return false;
     var apply = function () {
       if (!emblemOut || emblemPointEl !== el) return;
@@ -4696,7 +4801,7 @@
   // Re-place beside the same target after layout shifts, without restarting the flight.
   function refreshEmblemPoint() {
     if (!emblemOut || !emblemPointEl || !doc.contains(emblemPointEl)) return;
-    var pos = emblemPointPosition(emblemPointEl.getBoundingClientRect(), root.innerWidth || 1024, root.innerHeight || 768);
+    var pos = emblemPointPosition(emblemPointEl.getBoundingClientRect(), root.innerWidth || 1024, root.innerHeight || 768, emblemPointEl);
     if (!pos) return;
     var wrap = ui.orbWrap;
     if (wrap.style.left !== pos.left + 'px') wrap.style.left = pos.left + 'px';
@@ -4723,9 +4828,11 @@
       guidedPointSeq++;
       guidedAnswerUserScrolledAt = Date.now();
     }
+    clearEmblemArrival();
     clearFocusEasing();
     setNeedle(0);
     ui.root.removeAttribute('data-compass-pointing');
+    ui.root.setAttribute('data-compass-settled', 'true');
     var home = emblemHome;
     var finish = function () {
       emblemReturnTimer = null;

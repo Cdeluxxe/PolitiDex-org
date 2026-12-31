@@ -260,7 +260,7 @@ await test("Other PolitiDex pages get a guided plan that points at the page's ma
   assert.ok(!home.stage_directions?.guided_answer, "homepage keeps its plain navigation");
 });
 
-await test("Emblem points beside targets, moves target to target, and floats home after 7s idle", async () => {
+await test("Emblem pins to target edges, moves target to target, and floats home after 7s idle", async () => {
   const vm = await import("node:vm");
   const js = read("compass-overlay.js");
   const a = js.indexOf("  var EMBLEM_IDLE_RETURN_MS = 7000;");
@@ -325,21 +325,20 @@ await test("Emblem points beside targets, moves target to target, and floats hom
   }
   const overlaps = (p, size, t) => !(p[0] + size <= t.left || p[0] >= t.right || p[1] + size <= t.top || p[1] >= t.bottom);
 
-  // Desktop: emblem flies beside the target, not on top of it.
+  // Desktop: emblem is pinned to the right edge of the target.
   {
     const env = makeEnv();
     const target = { getBoundingClientRect: () => rect(300, 300, 600, 160) };
     assert.equal(env.api.pointEmblemAt(target), true);
     const p = env.pos();
-    assert.ok(!overlaps(p, 60, rect(300, 300, 600, 160)), "emblem does not cover the target: " + p);
-    assert.ok(p[0] > 900 || p[0] + 60 < 300, "emblem sits beside the target on desktop: " + p);
+    assert.ok(p[0] < 900 && p[0] + 60 > 900 && p[0] > 860, "emblem straddles the right border on desktop: " + p);
     assert.equal(env.attrs["data-compass-pointing"], "true");
 
     // Moves on to the next target as the answer moves through its points.
     const next = { getBoundingClientRect: () => rect(300, 520, 600, 120) };
     env.api.pointEmblemAt(next);
     const q = env.pos();
-    assert.ok(!overlaps(q, 60, rect(300, 520, 600, 120)), "second target not covered");
+    assert.ok(q[0] < 900 && q[0] + 60 > 900 && q[1] + 60 > 520 && q[1] < 640, "emblem is pinned to the second target");
     assert.notDeepEqual(q, p, "emblem moved to the next target");
 
     // Idle return: still out before 7s, home after.
@@ -354,14 +353,23 @@ await test("Emblem points beside targets, moves target to target, and floats hom
     assert.equal(env.api.EMBLEM_IDLE_RETURN_MS, 7000);
   }
 
-  // Mobile 390px: target spans the width, so the emblem sits below or above it.
+  // Mobile 390px: emblem sits on the top-right corner.
   {
     const env = makeEnv({ vw: 390, vh: 844 });
     const t = rect(16, 300, 358, 300);
     env.api.pointEmblemAt({ getBoundingClientRect: () => t });
     const p = env.pos();
-    assert.ok(!overlaps(p, 44, t), "mobile emblem does not cover the target: " + p);
+    assert.ok(p[1] < t.top && p[1] + 60 > t.top, "mobile emblem sits on the top border: " + p);
+    assert.ok(p[0] < t.right && p[0] + 60 > t.right, "mobile emblem sits on the right corner: " + p);
     assert.ok(p[0] >= 0 && p[0] + 40 <= 390, "mobile emblem stays inside the viewport");
+
+    const desktopEnv = makeEnv();
+    const panelRect = rect(159, 32, 952, 736);
+    const panel = { hidden: false, getBoundingClientRect: () => panelRect };
+    const files = rect(368, 369, 718, 165);
+    const pinned = desktopEnv.api.emblemPointPosition(files, 1280, 800, { closest: (sel) => sel.includes("#modal-panel") ? panel : null });
+    assert.ok(pinned.left >= panelRect.left && pinned.left + 60 <= panelRect.right, "emblem stays inside the profile panel: " + JSON.stringify(pinned));
+    assert.ok(pinned.left < files.right && pinned.left + 60 > files.right, "emblem touches the highlighted border");
   }
 
   // Answer banner at the top is avoided.

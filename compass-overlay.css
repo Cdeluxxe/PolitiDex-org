@@ -2974,3 +2974,204 @@ body.pdx-district-map-open #pdx-compass-topstrip {
   #pdx-compass-overlay[data-compass-pointing="true"] .pdx-co-orb-wrap { transition: none !important; }
 }
 html.pdx-co-reduced-motion #pdx-compass-overlay[data-compass-pointing="true"] .pdx-co-orb-wrap { transition: none !important; }
+
+/* ── Pinned, high-contrast pointing emblem ─────────────────────────────── */
+#pdx-compass-overlay#pdx-compass-overlay[data-compass-pointing="true"] .pdx-co-orb-wrap {
+  opacity: 1;
+  transform: none;
+}
+#pdx-compass-overlay#pdx-compass-overlay[data-compass-pointing="true"] .pdx-co-orb {
+  width: 64px !important;
+  height: 64px !important;
+  min-width: 64px !important;
+  min-height: 64px !important;
+  max-width: 64px !important;
+  max-height: 64px !important;
+  box-sizing: border-box;
+  align-self: center;
+  flex: 0 0 64px;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  opacity: 1 !important;
+  border: 1.5px solid rgba(255, 220, 120, 0.95) !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle, #132447 0 58%, #091326 100%) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.85), 0 0 0 3px rgba(7, 15, 30, 0.8), 0 0 18px rgba(245, 197, 66, 0.65) !important;
+  filter: none !important;
+}
+#pdx-compass-overlay#pdx-compass-overlay[data-compass-pointing="true"] .pdx-co-orb .pdx-co-rose {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  transform: rotate(var(--pdx-co-rot, 0deg)) !important;
+}
+
+/* Arrival: one short ring when the emblem lands. */
+#pdx-compass-overlay[data-compass-arrival="true"] .pdx-co-orb-wrap,
+#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb-wrap {
+  isolation: isolate;
+}
+#pdx-compass-overlay[data-compass-arrival="true"] .pdx-co-orb-wrap::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  width: 76px;
+  height: 76px;
+  margin-left: -38px;
+  pointer-events: none;
+  border: 2px solid #FFE18A;
+  border-radius: 50%;
+  box-shadow: 0 0 18px 5px rgba(245, 197, 66, 0.7);
+  z-index: -1;
+  animation: pdxCoArrivalRing 1s ease-out 1 both;
+}
+@keyframes pdxCoArrivalRing {
+  0% { opacity: 0; transform: scale(0.78); }
+  20% { opacity: 1; transform: scale(0.95); }
+  100% { opacity: 0; transform: scale(1.45); }
+}
+
+/* Idle and returned emblems are still. */
+#pdx-compass-overlay:not(:is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"])):not([data-orb-state="listening"]) .pdx-co-orb-wrap,
+#pdx-compass-overlay:not(:is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"])):not([data-orb-state="listening"]) .pdx-co-orb,
+#pdx-compass-overlay:not(:is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"])):not([data-orb-state="listening"]) .pdx-co-orb *,
+#pdx-compass-overlay[data-compass-settled="true"]:not([data-orb-state="listening"]) .pdx-co-orb-wrap,
+#pdx-compass-overlay[data-compass-settled="true"]:not([data-orb-state="listening"]) .pdx-co-orb,
+#pdx-compass-overlay[data-compass-settled="true"]:not([data-orb-state="listening"]) .pdx-co-orb * {
+  animation: none !important;
+}
+#pdx-compass-overlay:not(:is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"])):not([data-orb-state="listening"]) .pdx-co-stars,
+#pdx-compass-overlay[data-compass-settled="true"]:not([data-orb-state="listening"]) .pdx-co-stars {
+  opacity: 0 !important;
+}
+
+/* Thinking and talking build on the existing sun rays and outer stars. */
+#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb,
+#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb-wrap {
+  animation: none !important;
+}
+#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb * {
+  animation: none;
+}
+#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"])[data-compass-pointing="true"] .pdx-co-orb::before,
+#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb::before {
+  content: "";
+  position: absolute;
+  display: block !important;
+  inset: -42%;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(circle, rgba(255, 220, 130, 0.5) 0%, rgba(245, 197, 66, 0.38) 38%, rgba(245, 197, 66, 0.16) 52%, rgba(245, 197, 66, 0) 70%);
+  animation: pdxCoAliveGlow 2.8s ease-in-out infinite;
+}
+#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb .pdx-tn-rays {
+  transform-box: view-box;
+  transform-origin: 60px 60px;
+  animation: pdxCoAliveRays 12s linear infinite !important;
+}
+#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb .pdx-tn-ray {
+  stroke-dashoffset: 0;
+  animation: pdxCoAliveShimmer 2.8s ease-in-out infinite !important;
+}
+#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb .pdx-co-stars {
+  display: block;
+  opacity: 1 !important;
+  animation: none;
+}
+#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb .pdx-co-stars i {
+  display: none;
+}
+#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb .pdx-co-stars i:nth-child(2),
+#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb .pdx-co-stars i:nth-child(4),
+#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb .pdx-co-stars i:nth-child(5) {
+  display: block;
+  width: 9px;
+  height: 9px;
+  background: #FFE699;
+  z-index: 3;
+  animation: pdxCoAliveSparkle 2.4s ease-in-out infinite !important;
+}
+#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb .pdx-co-stars i:nth-child(4) { animation-delay: -0.8s !important; }
+#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb .pdx-co-stars i:nth-child(5) { animation-delay: -1.6s !important; }
+
+@keyframes pdxCoAliveRays { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes pdxCoAliveShimmer { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+@keyframes pdxCoAliveGlow {
+  0%, 100% { opacity: 0.55; transform: scale(0.94); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+@keyframes pdxCoAliveSparkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.65); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 640px) {
+  #pdx-compass-overlay#pdx-compass-overlay[data-compass-pointing="true"] .pdx-co-orb {
+    width: 56px !important;
+    height: 56px !important;
+    min-width: 56px !important;
+    min-height: 56px !important;
+    max-width: 56px !important;
+    max-height: 56px !important;
+    flex-basis: 56px;
+  }
+  #pdx-compass-overlay[data-compass-arrival="true"] .pdx-co-orb-wrap::after {
+    width: 68px;
+    height: 68px;
+    margin-left: -34px;
+  }
+  #pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"])[data-compass-pointing="true"] .pdx-co-orb::before,
+  #pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb::before {
+    inset: -42%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+#pdx-compass-overlay#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb-wrap,
+#pdx-compass-overlay#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb,
+#pdx-compass-overlay#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb *,
+#pdx-compass-overlay#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb *::before,
+#pdx-compass-overlay#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb::before,
+#pdx-compass-overlay#pdx-compass-overlay[data-compass-arrival="true"] .pdx-co-orb-wrap::after,
+#pdx-compass-overlay#pdx-compass-overlay[data-compass-pointing="true"] .pdx-co-orb {
+  animation: none !important;
+}
+#pdx-compass-overlay#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb::before {
+  opacity: 0.9;
+  transform: none;
+}
+#pdx-compass-overlay#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb .pdx-co-stars i {
+  opacity: 0.85;
+  transform: none;
+}
+#pdx-compass-overlay#pdx-compass-overlay[data-compass-arrival="true"] .pdx-co-orb-wrap::after { display: none; }
+#pdx-compass-overlay#pdx-compass-overlay[data-compass-pointing="true"] .pdx-co-orb .pdx-co-rose { transition: none !important; }
+
+}
+#pdx-compass-overlay#pdx-compass-overlay.pdx-co-reduced-motion:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb-wrap,
+#pdx-compass-overlay#pdx-compass-overlay.pdx-co-reduced-motion:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb,
+#pdx-compass-overlay#pdx-compass-overlay.pdx-co-reduced-motion:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb *,
+#pdx-compass-overlay#pdx-compass-overlay.pdx-co-reduced-motion:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb *::before,
+#pdx-compass-overlay#pdx-compass-overlay.pdx-co-reduced-motion:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb::before,
+#pdx-compass-overlay#pdx-compass-overlay.pdx-co-reduced-motion[data-compass-arrival="true"] .pdx-co-orb-wrap::after,
+#pdx-compass-overlay#pdx-compass-overlay.pdx-co-reduced-motion[data-compass-pointing="true"] .pdx-co-orb {
+  animation: none !important;
+}
+#pdx-compass-overlay#pdx-compass-overlay.pdx-co-reduced-motion:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb::before {
+  opacity: 0.9;
+  transform: none;
+}
+#pdx-compass-overlay#pdx-compass-overlay.pdx-co-reduced-motion:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb .pdx-co-stars i {
+  opacity: 0.85;
+  transform: none;
+}
+#pdx-compass-overlay#pdx-compass-overlay.pdx-co-reduced-motion[data-compass-arrival="true"] .pdx-co-orb-wrap::after { display: none; }
+#pdx-compass-overlay#pdx-compass-overlay.pdx-co-reduced-motion[data-compass-pointing="true"] .pdx-co-orb .pdx-co-rose { transition: none !important; }
+
+
+#pdx-compass-overlay .pdx-co-orb { isolation: isolate; }
+#pdx-compass-overlay#pdx-compass-overlay[data-compass-pointing="true"] .pdx-co-orb .pdx-co-rose { scale: 1.3; }
