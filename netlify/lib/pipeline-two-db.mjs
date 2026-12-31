@@ -59,6 +59,35 @@ export function dbStore(db) {
           ${r.groundTruth || null}, ${batch || null}, ${r.conflict ? JSON.stringify(r.conflict) : null}::jsonb)
         ON CONFLICT (card_hash) DO NOTHING
         RETURNING id`));
+      if (!res.length && r.retryRequested && ["published", "attached", "review"].includes(r.decision)) {
+        // Recover a card automatically rejected only because its quote could not
+        // be verified. The card has just passed every gate again.
+        const recovered = rowsOf(await db.execute(sql`
+          UPDATE pdx_pipeline_two_intake i
+          SET decision = ${r.decision}, reasons = ${JSON.stringify(r.reasons || [])}::jsonb,
+              gates = ${JSON.stringify(r.gates || {})}::jsonb,
+              speaker = ${r.speaker ? JSON.stringify(r.speaker) : null}::jsonb,
+              summary = ${r.summary || null}, confidence = ${r.confidence},
+              ground_truth = ${r.groundTruth || null},
+              conflict = ${r.conflict ? JSON.stringify(r.conflict) : null}::jsonb,
+              updated_at = now()
+          WHERE i.card_hash = ${r.cardHash} AND i.pipeline_label = 'pipeline_two'
+            AND i.decision = 'rejected' AND i.review_status = 'pending'
+            AND i.reviewed_by IS NULL AND i.reviewed_at IS NULL AND i.stated_position_id IS NULL
+            AND i.politician_id = ${r.personId} AND i.issue_key = ${r.issueKey} AND i.stance = ${r.stance}
+            AND jsonb_array_length(CASE WHEN jsonb_typeof(i.reasons) = 'array' THEN i.reasons ELSE '[]'::jsonb END) > 0
+            AND NOT EXISTS (
+              SELECT 1 FROM jsonb_array_elements_text(
+                CASE WHEN jsonb_typeof(i.reasons) = 'array' THEN i.reasons ELSE '[]'::jsonb END
+              ) AS reason(value)
+              WHERE NOT (
+                starts_with(reason.value, 'quote is not verbatim in the primary source')
+                OR reason.value = 'primary source text could not be fetched, so the quote cannot be verified'
+              )
+            )
+          RETURNING i.id`));
+        return { inserted: recovered.length > 0, id: recovered[0]?.id ?? null };
+      }
       return { inserted: res.length > 0, id: res[0]?.id ?? null };
     },
     /** Move an intake card to review when publishing it was blocked by an existing row. */

@@ -4,7 +4,8 @@
 // Body: a staging file ({ cards: [...] }), { cards: [...], lane?, batch? } or an
 // array of cards. ?dryRun=1 evaluates and answers without writing.
 // ?retryReview=1 reevaluates submitted cards that are still pending only because
-// earlier Pipeline Two intake held the same person and issue.
+// earlier Pipeline Two intake held the same person and issue, or were rejected
+// only because their quote could not be verified.
 //
 // AUTH: Authorization: Bearer <PIPELINE_TWO_INTAKE_TOKEN>. When the env var is
 // unset the endpoint is DISABLED (503), never open. A wrong or missing token is

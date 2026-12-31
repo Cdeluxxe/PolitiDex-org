@@ -82,7 +82,9 @@ export function htmlToText(html) {
   s = s.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, " ");
   s = s.replace(/<br\s*\/?>/gi, "\n");
   s = s.replace(/<\/(p|div|pre|li|h\d|tr)>/gi, "\n");
-  s = s.replace(/<[^>]+>/g, "");
+  // Only markup starts a tag. A literal "<" such as the symbol "<3" in a
+  // transcript must not consume the text up to the next closing tag.
+  s = s.replace(/<!--[\s\S]*?-->|<!DOCTYPE[^<>]*>|<\?[^<>]*>|<\/?[A-Za-z](?:[^<>"']|"[^"]*"|'[^']*')*>|<\/?[A-Za-z][^<>]*>/gi, "");
   return straighten(decodeEntities(s));
 }
 
@@ -183,7 +185,7 @@ const fold = (s) => String(s ?? "").normalize("NFKD").replace(/[\u0300-\u036f]/g
 
 const TITLE_WORDS = "(?:The Chairman|The Chairwoman|The Chair|Chairman|Chairwoman|Chair|Vice Chairman|Acting Chairman|Ranking Member|Mr|Ms|Mrs|Miss|Senator|Representative|Dr|Governor)";
 // A speaker label opens a line: "    Senator Markey. Thank you ..."
-const TURN_RE = new RegExp("\n(?:[ \t]{2,}|\u2003+)(?:(The Chairman|The Chairwoman|The Chair|The Ranking Member)\\.|" + TITLE_WORDS + "\\.?[ \t]+([A-Z][A-Za-z'\-]+(?:[ \t]+(?:of[ \t]+)?[A-Z][A-Za-z'\-]+)?)[ \t]*\\.)(?:[ \t]|\n)", "g");
+const TURN_RE = new RegExp("\n(?:[ \t]{2,}|\u2003+)(?:(The Chairman|The Chairwoman|The Chair|The Ranking Member)\\.|" + TITLE_WORDS + "\\.?[ \t]+([A-Z][A-Za-z'\-]+(?:[ \t]+(?:of[ \t]+)?[A-Z][A-Za-z'\-]+)?)(?:[ \t]+\\[presiding\\])?[ \t]*\\.)(?:[ \t]|\n)", "g");
 // A prepared or opening statement heading: "OPENING STATEMENT OF HON. RICK LARSEN OF WASHINGTON, RANKING"
 const HEAD_RE = /\n[ \t]*((?:OPENING[ \t]+|PREPARED[ \t]+)?STATEMENT[ \t]+OF[ \t]+[^\n]+(?:\n[ \t]+[^\n]+){0,2})/g;
 

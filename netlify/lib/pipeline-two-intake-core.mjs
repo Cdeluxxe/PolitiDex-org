@@ -65,9 +65,9 @@ export async function runIntake(body, { fetchImpl = fetch, existingRows = new Ma
   const writes = { intakeRows: 0, published: 0, publishSkipped: [] };
   if (!dryRun && store) {
     for (const r of results) {
-      const saved = await store.saveIntake(r, parsed.batch);
+      const saved = await store.saveIntake(retryReview ? { ...r, retryRequested: true } : r, parsed.batch);
       writes.intakeRows += saved?.inserted ? 1 : 0;
-      if (r.retryId != null && !saved?.inserted) {
+      if ((r.retryId != null || (retryReview && r.decision === "published")) && !saved?.inserted) {
         (writes.retrySkipped ??= []).push({ personId: r.personId, issueKey: r.issueKey, reason: "queued card was not changed" });
         continue;
       }
