@@ -22773,6 +22773,24 @@
     'H.R. 7148|119|transit':
       'Funds formula grants for local transit and provides $1.7 billion for grants to build and expand transit lines.',
     // COX UTAH WATER AND DATA CENTERS SLICE 1 (v668). Additional signed Utah bills, and S. 5848.
+    'S.B. 199|2021GS|water':
+      'Required secondary water metering steps and a statewide strategy to promote water conservation and efficiency.',
+    'H.B. 33|2022GS|water':
+      'Let water rights be changed so water can stay in a stream or be used on sovereign lands.',
+    'H.B. 37|2022GS|water':
+      'Added aquifer recharge to the state water policy.',
+    'H.B. 121|2022GS|water':
+      'Required water conservation at state facilities and incentives to replace lawn with drought resistant landscaping.',
+    'H.B. 242|2022GS|water':
+      'Required meters on pressurized secondary water and allowed grants to pay for those meters.',
+    'H.B. 177|2022GS|water':
+      'Barred the state engineer from exempting a deep water well from drilling and abandonment rules.',
+    'S.B. 251|2023GS|water':
+      'Allowed secondary-water grants for ditch lining only when that saves more water than metering.',
+    'S.B. 144|2023GS|water':
+      'Allowed water to be moved to a Colorado River reservoir under a drought or conservation program.',
+    'H.B. 60|2026GS|water':
+      'Narrowed the protests and public-welfare grounds for rejecting a new water appropriation.',
     'H.B. 410|2022GS|great_salt_lake':
       'Created a $40 million water trust program to keep water flowing to the Great Salt Lake and its wetlands.',
     'H.B. 410|2022GS|water':
