@@ -555,6 +555,16 @@ export function siteKnowledgePromptBlock(k) {
     if (topicRoute) lines.push(`  Deep link: ${topicRoute}`);
   }
 
+  if (Array.isArray(k.relatedCards) && k.relatedCards.length && k.topic) {
+    lines.push(
+      `- No card is filed under the exact topic ${k.topic.issueLabel} [${k.topic.issueKey}], but this is NOT a gap: ${k.politician ? k.politician.name : "this politician"} has ${k.relatedCards.length} documented stance card(s) on the same branch (${k.topic.branchLabel || k.topic.branchKey}). Use these:`
+    );
+    for (const c of k.relatedCards.slice(0, 6)) {
+      const meta = canonicalTopicMeta(c.issueKey);
+      lines.push(`  · [${c.issueKey} — ${meta.issueLabel}]: direction=${c.stance}; headline="${c.headline}"${c.text ? ". " + String(c.text).slice(0, 300) : ""}${c.sourceLabel ? " (Source: " + c.sourceLabel + ")" : ""}`);
+    }
+  }
+
   if (k.wvaSummary && k.wvaSummary.hasVerdict) {
     const w = k.wvaSummary;
     const scorePart = w.overallScore != null ? `${w.overallScore}% (${w.verdictLabel})` : w.verdictLabel;
@@ -622,6 +632,11 @@ const SCORE_METHOD_BLOCK = [
   "- Five-tier ladder, used site-wide: 85-100 Backed up, 70-84 Mostly backs it up, 50-69 Mixed record, 30-49 Mostly contradicts, 0-29 Says one thing, does another.",
   "- On a flipped topic the stated stance shows both positions with their years (for example 'Was against (2019), now supports (2024)'), and the score is measured against the position promised while campaigning for the current office.",
 ].join("\n");
+
+function relatedStanceCards(cards, topicMeta) {
+  if (!topicMeta || !topicMeta.branchKey) return [];
+  return (cards || []).filter((c) => c.issueKey !== topicMeta.issueKey && canonicalTopicMeta(c.issueKey).branchKey === topicMeta.branchKey);
+}
 
 export async function resolveCompassSiteKnowledge(text, opts = {}) {
   const index = opts.entityIndex || defaultCompassEntityIndex();
@@ -728,6 +743,7 @@ export async function resolveCompassSiteKnowledge(text, opts = {}) {
 
   let gap = null;
   let disclosure = null;
+  let relatedCards = [];
 
   if (q.intent === "wva_lookup") {
     if (topicMeta && !topicWva) {
@@ -759,6 +775,11 @@ export async function resolveCompassSiteKnowledge(text, opts = {}) {
         query_category: "wva_lookup",
       };
     }
+  } else if (topicMeta && !stanceHit && relatedStanceCards(stanceCards, topicMeta).length) {
+    // The exact leaf has no card, but the same branch does (for example
+    // "immigration" resolves to one leaf while the person has border and
+    // deportation cards). That is not a gap: list the related cards instead.
+    relatedCards = relatedStanceCards(stanceCards, topicMeta);
   } else if (topicMeta && !stanceHit) {
     disclosure = `PolitiDex doesn't have a documented stance card for ${politician.name} on ${topicMeta.issueLabel} yet.`;
     if (stanceCards.length > 0) {
@@ -799,6 +820,7 @@ export async function resolveCompassSiteKnowledge(text, opts = {}) {
     topicWva,
     gap,
     disclosure,
+    relatedCards,
     promptBlock: "",
   };
   result.promptBlock = siteKnowledgePromptBlock(result);
