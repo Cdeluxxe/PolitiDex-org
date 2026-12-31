@@ -25,7 +25,7 @@ BEGIN
       ('memorandum', NULL, 'executive', 'Presidential Memorandum, 86 FR 6843',
        'Declassification of Certain Materials Related to the FBI''s Crossfire Hurricane Investigation',
        'Declassification of Certain Materials Related to the FBI''s Crossfire Hurricane Investigation',
-       'Signed 2021-01-19 and published at 86 FR 6843 on 2021-01-25. Ordered the declassification and release, to the maximum extent possible, of FBI Crossfire Hurricane investigation materials, while accepting the redactions the FBI said were most crucial to keep classified.',
+       'Signed 2021-01-19 and published at 86 FR 6843 on 2021-01-25. Ordered the declassification and release, as fully as possible, of FBI Crossfire Hurricane investigation materials, while accepting the redactions the FBI said were crucial to keep classified.',
        NULL, TIMESTAMPTZ '2021-01-19T00:00:00Z', NULL, 'enacted',
        u, 'Federal Register',
        '{"frCitation": "86 FR 6843", "frDocumentNumber": "2021-01717"}'::jsonb)
@@ -35,7 +35,7 @@ BEGIN
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'gov_transparency') THEN
       INSERT INTO vr_measure_issues
         (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
-      VALUES (m_id, 'gov_transparency', true, 'yea_supports', 'The memorandum states that the materials in the binder should be declassified to the maximum extent possible and accepts the redactions proposed by the FBI on January 17, 2021.', u);
+      VALUES (m_id, 'gov_transparency', true, 'yea_supports', 'The memorandum states that the materials in the binder should be declassified as fully as possible and accepts the redactions proposed by the FBI on January 17, 2021.', u);
     END IF;
     INSERT INTO vr_positions (measure_id, politician_id, action_type, supports, acted_at, source_url, note)
     VALUES (m_id, 'trump', 'issued', true, TIMESTAMPTZ '2021-01-19T00:00:00Z', u, 'Signed Presidential Memorandum, 86 FR 6843 on 2021-01-19. Sole authorship.')
@@ -269,7 +269,7 @@ BEGIN
       ('memorandum', NULL, 'executive', 'Presidential Memorandum, 85 FR 78945',
        'Extension of Governors'' Use of the National Guard To Respond to COVID-19 and To Facilitate Economic Recovery',
        'Extension of Governors'' Use of the National Guard To Respond to COVID-19 and To Facilitate Economic Recovery',
-       'Signed 2020-12-03 and published at 85 FR 78945 on 2020-12-08. Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in most states through March 31, 2021.',
+       'Signed 2020-12-03 and published at 85 FR 78945 on 2020-12-08. Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in nearly all states through March 31, 2021.',
        NULL, TIMESTAMPTZ '2020-12-03T00:00:00Z', NULL, 'enacted',
        u, 'Federal Register',
        '{"frCitation": "85 FR 78945", "frDocumentNumber": "2020-27068"}'::jsonb)
@@ -302,7 +302,7 @@ BEGIN
       ('memorandum', NULL, 'executive', 'Presidential Memorandum, 85 FR 78947',
        'Extension of Governors'' Use of the National Guard To Respond to COVID-19 and To Facilitate Economic Recovery',
        'Extension of Governors'' Use of the National Guard To Respond to COVID-19 and To Facilitate Economic Recovery',
-       'Signed 2020-12-03 and published at 85 FR 78947 on 2020-12-08. Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in most states through March 31, 2021.',
+       'Signed 2020-12-03 and published at 85 FR 78947 on 2020-12-08. Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in nearly all states through March 31, 2021.',
        NULL, TIMESTAMPTZ '2020-12-03T00:00:00Z', NULL, 'enacted',
        u, 'Federal Register',
        '{"frCitation": "85 FR 78947", "frDocumentNumber": "2020-27069"}'::jsonb)
@@ -335,7 +335,7 @@ BEGIN
       ('memorandum', NULL, 'executive', 'Presidential Memorandum, 85 FR 54883',
        'Extension of the Use of the National Guard To Respond to COVID-19 and To Facilitate Economic Recovery',
        'Extension of the Use of the National Guard To Respond to COVID-19 and To Facilitate Economic Recovery',
-       'Signed 2020-08-29 and published at 85 FR 54883 on 2020-09-02. Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in most states through March 31, 2021.',
+       'Signed 2020-08-29 and published at 85 FR 54883 on 2020-09-02. Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in nearly all states through March 31, 2021.',
        NULL, TIMESTAMPTZ '2020-08-29T00:00:00Z', NULL, 'enacted',
        u, 'Federal Register',
        '{"frCitation": "85 FR 54883", "frDocumentNumber": "2020-19599"}'::jsonb)
@@ -368,7 +368,7 @@ BEGIN
       ('memorandum', NULL, 'executive', 'Presidential Memorandum, 85 FR 49223',
        'Extension of the Use of the National Guard To Respond to COVID-19 and To Facilitate Economic Recovery',
        'Extension of the Use of the National Guard To Respond to COVID-19 and To Facilitate Economic Recovery',
-       'Signed 2020-08-07 and published at 85 FR 49223 on 2020-08-12. Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in most states through March 31, 2021.',
+       'Signed 2020-08-07 and published at 85 FR 49223 on 2020-08-12. Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in nearly all states through March 31, 2021.',
        NULL, TIMESTAMPTZ '2020-08-07T00:00:00Z', NULL, 'enacted',
        u, 'Federal Register',
        '{"frCitation": "85 FR 49223", "frDocumentNumber": "2020-17784"}'::jsonb)
@@ -401,7 +401,7 @@ BEGIN
       ('memorandum', NULL, 'executive', 'Presidential Memorandum, 85 FR 49225',
        'Extension of the Use of the National Guard To Respond to COVID-19 and To Facilitate Economic Recovery',
        'Extension of the Use of the National Guard To Respond to COVID-19 and To Facilitate Economic Recovery',
-       'Signed 2020-08-07 and published at 85 FR 49225 on 2020-08-12. Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in most states through March 31, 2021.',
+       'Signed 2020-08-07 and published at 85 FR 49225 on 2020-08-12. Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in nearly all states through March 31, 2021.',
        NULL, TIMESTAMPTZ '2020-08-07T00:00:00Z', NULL, 'enacted',
        u, 'Federal Register',
        '{"frCitation": "85 FR 49225", "frDocumentNumber": "2020-17786"}'::jsonb)
@@ -434,7 +434,7 @@ BEGIN
       ('memorandum', NULL, 'executive', 'Presidential Memorandum, 85 FR 49227',
        'Extension of the Use of the National Guard To Respond to COVID-19 and To Facilitate Economic Recovery',
        'Extension of the Use of the National Guard To Respond to COVID-19 and To Facilitate Economic Recovery',
-       'Signed 2020-08-07 and published at 85 FR 49227 on 2020-08-12. Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in most states through March 31, 2021.',
+       'Signed 2020-08-07 and published at 85 FR 49227 on 2020-08-12. Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in nearly all states through March 31, 2021.',
        NULL, TIMESTAMPTZ '2020-08-07T00:00:00Z', NULL, 'enacted',
        u, 'Federal Register',
        '{"frCitation": "85 FR 49227", "frDocumentNumber": "2020-17788"}'::jsonb)
@@ -467,7 +467,7 @@ BEGIN
       ('memorandum', NULL, 'executive', 'Presidential Memorandum, 85 FR 47885',
        'Extension of the Use of the National Guard To Respond to COVID-19 and To Facilitate Economic Recovery',
        'Extension of the Use of the National Guard To Respond to COVID-19 and To Facilitate Economic Recovery',
-       'Signed 2020-08-03 and published at 85 FR 47885 on 2020-08-06. Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in most states through March 31, 2021.',
+       'Signed 2020-08-03 and published at 85 FR 47885 on 2020-08-06. Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in nearly all states through March 31, 2021.',
        NULL, TIMESTAMPTZ '2020-08-03T00:00:00Z', NULL, 'enacted',
        u, 'Federal Register',
        '{"frCitation": "85 FR 47885", "frDocumentNumber": "2020-17370"}'::jsonb)
@@ -500,7 +500,7 @@ BEGIN
       ('memorandum', NULL, 'executive', 'Presidential Memorandum, 85 FR 47887',
        'Extension of the Use of the National Guard To Respond to COVID-19 and To Facilitate Economic Recovery',
        'Extension of the Use of the National Guard To Respond to COVID-19 and To Facilitate Economic Recovery',
-       'Signed 2020-08-03 and published at 85 FR 47887 on 2020-08-06. Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in most states through March 31, 2021.',
+       'Signed 2020-08-03 and published at 85 FR 47887 on 2020-08-06. Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in nearly all states through March 31, 2021.',
        NULL, TIMESTAMPTZ '2020-08-03T00:00:00Z', NULL, 'enacted',
        u, 'Federal Register',
        '{"frCitation": "85 FR 47887", "frDocumentNumber": "2020-17371"}'::jsonb)
@@ -533,7 +533,7 @@ BEGIN
       ('memorandum', NULL, 'executive', 'Presidential Memorandum, 85 FR 47889',
        'Extension of the Use of the National Guard To Respond to COVID-19 and To Facilitate Economic Recovery',
        'Extension of the Use of the National Guard To Respond to COVID-19 and To Facilitate Economic Recovery',
-       'Signed 2020-08-03 and published at 85 FR 47889 on 2020-08-06. Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in most states through March 31, 2021.',
+       'Signed 2020-08-03 and published at 85 FR 47889 on 2020-08-06. Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in nearly all states through March 31, 2021.',
        NULL, TIMESTAMPTZ '2020-08-03T00:00:00Z', NULL, 'enacted',
        u, 'Federal Register',
        '{"frCitation": "85 FR 47889", "frDocumentNumber": "2020-17386"}'::jsonb)

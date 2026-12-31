@@ -17597,7 +17597,7 @@
             "direction": "advances",
             "isPrimary": false,
             "plain": "Told every agency to make sure the ranching measures, and other food supply actions, help American consumers through lower prices as much as possible.",
-            "rationale": "Section 5 directs the head of each agency to take steps so that the measures in the order and other food production and supply measures benefit American consumers in the form of lower prices to the maximum extent possible."
+            "rationale": "Section 5 directs the head of each agency to take steps so that the measures in the order and other food production and supply measures benefit American consumers in the form of lower prices as fully as possible."
           }
         ],
         "status": [
@@ -29680,7 +29680,7 @@
             "direction": "advances",
             "isPrimary": true,
             "plain": "Ordered a plan so that new, repaired or expanded pipelines in the U.S. use American-made materials and equipment wherever possible.",
-            "rationale": "The Secretary of Commerce shall develop a plan under which all new pipelines, as well as retrofitted, repaired, or expanded pipelines, inside the United States use materials and equipment produced in the United States, to the maximum extent possible, and submit it within 180 days."
+            "rationale": "The Secretary of Commerce shall develop a plan under which all new pipelines, as well as retrofitted, repaired, or expanded pipelines, inside the United States use materials and equipment produced in the United States, as fully as possible, and submit it within 180 days."
           },
           {
             "issueKey": "energy_production",
@@ -35278,8 +35278,8 @@
             "issueKey": "gov_transparency",
             "direction": "advances",
             "isPrimary": true,
-            "plain": "Ordered the declassification and release, to the maximum extent possible, of FBI Crossfire Hurricane investigation materials, while accepting the redactions the FBI said were most crucial to keep classified.",
-            "rationale": "The memorandum states that the materials in the binder should be declassified to the maximum extent possible and accepts the redactions proposed by the FBI on January 17, 2021."
+            "plain": "Ordered the declassification and release, as fully as possible, of FBI Crossfire Hurricane investigation materials, while accepting the redactions the FBI said were crucial to keep classified.",
+            "rationale": "The memorandum states that the materials in the binder should be declassified as fully as possible and accepts the redactions proposed by the FBI on January 17, 2021."
           }
         ],
         "status": [
@@ -35501,7 +35501,7 @@
             "issueKey": "pandemic_preparedness",
             "direction": "advances",
             "isPrimary": true,
-            "plain": "Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in most states through March 31, 2021.",
+            "plain": "Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in nearly all states through March 31, 2021.",
             "rationale": "The memorandum directs FEMA to fund emergency assistance activities that states and territories undertake using their National Guard forces to prevent, mitigate and respond to COVID-19, under the Stafford Act."
           }
         ],
@@ -35533,7 +35533,7 @@
             "issueKey": "pandemic_preparedness",
             "direction": "advances",
             "isPrimary": true,
-            "plain": "Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in most states through March 31, 2021.",
+            "plain": "Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in nearly all states through March 31, 2021.",
             "rationale": "The memorandum directs FEMA to fund emergency assistance activities that states and territories undertake using their National Guard forces to prevent, mitigate and respond to COVID-19, under the Stafford Act."
           }
         ],
@@ -35565,7 +35565,7 @@
             "issueKey": "pandemic_preparedness",
             "direction": "advances",
             "isPrimary": true,
-            "plain": "Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in most states through March 31, 2021.",
+            "plain": "Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in nearly all states through March 31, 2021.",
             "rationale": "The memorandum directs FEMA to fund emergency assistance activities that states and territories undertake using their National Guard forces to prevent, mitigate and respond to COVID-19, under the Stafford Act."
           }
         ],
@@ -35597,7 +35597,7 @@
             "issueKey": "pandemic_preparedness",
             "direction": "advances",
             "isPrimary": true,
-            "plain": "Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in most states through March 31, 2021.",
+            "plain": "Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in nearly all states through March 31, 2021.",
             "rationale": "The memorandum directs FEMA to fund emergency assistance activities that states and territories undertake using their National Guard forces to prevent, mitigate and respond to COVID-19, under the Stafford Act."
           }
         ],
@@ -35629,7 +35629,7 @@
             "issueKey": "pandemic_preparedness",
             "direction": "advances",
             "isPrimary": true,
-            "plain": "Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in most states through March 31, 2021.",
+            "plain": "Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in nearly all states through March 31, 2021.",
             "rationale": "The memorandum directs FEMA to fund emergency assistance activities that states and territories undertake using their National Guard forces to prevent, mitigate and respond to COVID-19, under the Stafford Act."
           }
         ],
@@ -35661,7 +35661,7 @@
             "issueKey": "pandemic_preparedness",
             "direction": "advances",
             "isPrimary": true,
-            "plain": "Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in most states through March 31, 2021.",
+            "plain": "Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in nearly all states through March 31, 2021.",
             "rationale": "The memorandum directs FEMA to fund emergency assistance activities that states and territories undertake using their National Guard forces to prevent, mitigate and respond to COVID-19, under the Stafford Act."
           }
         ],
@@ -35693,7 +35693,7 @@
             "issueKey": "pandemic_preparedness",
             "direction": "advances",
             "isPrimary": true,
-            "plain": "Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in most states through March 31, 2021.",
+            "plain": "Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in nearly all states through March 31, 2021.",
             "rationale": "The memorandum directs FEMA to fund emergency assistance activities that states and territories undertake using their National Guard forces to prevent, mitigate and respond to COVID-19, under the Stafford Act."
           }
         ],
@@ -35725,7 +35725,7 @@
             "issueKey": "pandemic_preparedness",
             "direction": "advances",
             "isPrimary": true,
-            "plain": "Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in most states through March 31, 2021.",
+            "plain": "Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in nearly all states through March 31, 2021.",
             "rationale": "The memorandum directs FEMA to fund emergency assistance activities that states and territories undertake using their National Guard forces to prevent, mitigate and respond to COVID-19, under the Stafford Act."
           }
         ],
@@ -35757,7 +35757,7 @@
             "issueKey": "pandemic_preparedness",
             "direction": "advances",
             "isPrimary": true,
-            "plain": "Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in most states through March 31, 2021.",
+            "plain": "Extended federal funding for National Guard forces that governors activated to respond to COVID-19, with the federal government covering 75 percent of the cost in nearly all states through March 31, 2021.",
             "rationale": "The memorandum directs FEMA to fund emergency assistance activities that states and territories undertake using their National Guard forces to prevent, mitigate and respond to COVID-19, under the Stafford Act."
           }
         ],
