@@ -215,6 +215,57 @@
           "status": "too_early"
         }
       ]
+    },
+    {
+      "pid": "cox",
+      "term": "2025-2029",
+      "termStart": "2025-01-06",
+      "termYears": 4,
+      "key": "result_gsl_4198_2034",
+      "parent": "great_salt_lake",
+      "parentLabel": "Great Salt Lake",
+      "label": "Great Salt Lake at 4,198 Feet by 2034",
+      "icon": "🌊",
+      "kind": "deadline",
+      "promise": {
+        "date": "2026-12-17",
+        "quote": "No, it's it's not too ambitious. I I I really believe that we can make it happen. … it is an ambitious goal, but it's it's absolutely one we can accomplish and and one I'm not willing to give up on.",
+        "sourceUrl": "https://www.youtube.com/watch?v=SIkXDA3DrvA&t=63s",
+        "sourceType": "video interview",
+        "sourceLabel": "FOX 13 News Utah: Cox defends goal to raise Great Salt Lake water levels by 2034, Dec. 17, 2026",
+        "timestamp": "1:03"
+      },
+      "alsoPromised": [
+        {
+          "date": "2025-09-24",
+          "quote": "We envision a future where Utahns rally to restore the Great Salt Lake to improved health in time for the 2034 Olympic and Paralympic Winter Games.",
+          "sourceUrl": "https://governor.utah.gov/wp-content/uploads/2024.09.24-GSL-2034-Charter-PUBLIC.pdf",
+          "sourceType": "Great Salt Lake 2034 Charter signed by Gov. Spencer Cox",
+          "sourceLabel": "Great Salt Lake 2034 Charter, signed by Gov. Cox on Sept. 24, 2025"
+        }
+      ],
+      "deadline": "2034-12-31",
+      "measuredAgainst": "4,198 feet by 2034",
+      "targetNote": "On Dec. 17, 2026, Cox affirmed this goal when asked whether getting to 4,198 feet by 2034 was too ambitious. USGS gauge 10010000 at Saltair: 4,191.1 ft when Cox signed the Great Salt Lake 2034 Charter on Sept. 24, 2025, and 4,190.7 ft on Dec. 29, 2026 (provisional), down 0.4 ft and 7.3 ft short of 4,198 (https://waterdata.usgs.gov/monitoring-location/10010000/). Not scored before the 2034 deadline",
+      "seriesInfo": {
+        "label": "USGS 10010000, Great Salt Lake at Saltair Boat Harbor, UT",
+        "url": "https://waterdata.usgs.gov/monitoring-location/10010000/",
+        "unit": "ft",
+        "cadence": "daily",
+        "id": "10010000"
+      },
+      "phrases": {
+        "support": "Will raise the Great Salt Lake to 4,198 feet by 2034",
+        "oppose": "Dropped the 2034 Great Salt Lake goal"
+      },
+      "checkpoints": [
+        {
+          "id": "result_gsl_4198_2034:deadline",
+          "label": "Deadline",
+          "end": "2034-12-31",
+          "status": "too_early"
+        }
+      ]
     }
   ],
   "data": {
