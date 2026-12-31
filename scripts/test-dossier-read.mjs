@@ -27,7 +27,7 @@
 //   5. THE LANES STAY SEPARATE AND IN ORDER. Lane label, read, drivers,
 //      institutional context, evidence, share — once each, in that order.
 //   6. EVERY DRIVER FIGURE IS A COUNT OF ROWS ALREADY LISTED BELOW IT, package
-//      marks come from the vehicle list, and a clipped list says what it clipped.
+//      no removed package marks appear, and a clipped list says what it clipped.
 //   7. NOTHING MOVED. Every tier, count, label and Direction Match figure is
 //      identical on a boot that renders the new blocks and one that never does.
 //
@@ -117,8 +117,9 @@ for (const fn of ["dossierRead", "dossierReadHtml", "dossierDrivers", "dossierDr
 }
 must(CS.formalPatternIndex && typeof CS.formalPatternIndex.rows === "function",
   "the formal-pattern index no longer publishes rows()");
-must(CS.vehicle && typeof CS.vehicle.stats === "function",
-  "the vehicle layer no longer publishes stats()");
+// The owner removed rider/vehicle/package labels on Dec 14, 2026
+// (see test-no-rider-or-axis-labels.mjs). They must stay removed.
+must(CS.vehicle == null, "the removed vehicle layer is published again");
 must(CS.menu && typeof CS.menu.scan === "function", "the menu word-wall is not exposed");
 
 const SAYS = W._PDX_RD_SAYS || {};
@@ -377,10 +378,8 @@ for (const x of READS) {
   Object.keys({ package: 1, single: 1, procedural: 1, thin: 1, notuniform: 1, mix: 1, partial: 1 })
     .forEach((id) => { if (c.has(id)) fired[id] = (fired[id] || 0) + 1; });
 
-  // ① package ⇔ the stowaway detector on the vehicle stats, nothing else.
-  let v = null;
-  try { v = CS.vehicle.stats(x.pid, x.key); } catch (e) { v = null; }
-  eq(c.has("package"), !!(v && v.stowaway), `${x.pid}/${x.key}: package caveat tracks the stowaway detector`);
+  // ① package was removed with the other rider/vehicle labels.
+  eq(c.has("package"), false, x.pid + "/" + x.key + ": removed package caveat is absent");
 
   // ② single ⇔ exactly one named instrument under the whole lane.
   if (c.has("single")) ok(x.drv && x.drv.docs === 1,
@@ -423,7 +422,30 @@ for (const x of READS) {
 // absent exactly where the coverage gap is absent) rather than to a live count.
 // `mix` is the record-composition note, which the shipped floor-vote corpus does
 // not produce on this population either.
-for (const id of ["package", "single", "procedural", "thin", "notuniform"]) {
+// The live corpus no longer gives the first 40 members a procedural-only issue.
+// Exercise that caveat on a separate boot, using a copy of a member's records.
+if (!(fired.procedural > 0)) {
+  const base = REEDS.find((x) => x.d.judged >= 1 &&
+    (corpus.byMember.get(x.pid) || []).some((r) => (r.issues || []).some((i) => i.issueKey === x.key)));
+  must(!!base, "no member record is available for the procedural fixture");
+  const PW = boot();
+  const recs = JSON.parse(JSON.stringify(corpus.byMember.get(base.pid)));
+  for (const r of recs) {
+    if ((r.issues || []).some((i) => i.issueKey === base.key)) r.isProcedural = true;
+  }
+  PW.PDXVotingRecord.noteMember(base.pid, recs);
+  const pd = PW.PDXConsistency.dossierRead(base.pid, base.key);
+  must(!!pd, "the procedural fixture produced no dossier read");
+  const pc = (pd.caveats || []).find((c) => c.id === "procedural");
+  ok(pd.judged > 0 && pd.procedural >= pd.judged, "procedural fixture: every judged act is procedural");
+  ok(!!pc && /procedural/.test(pc.text), "procedural fixture: the procedural caveat explains the record");
+  if (pc) {
+    has(visible(PW.PDXConsistency.dossierReadHtml(base.pid, base.key)), pc.text,
+      "procedural fixture: the caveat is printed");
+    fired.procedural = 1;
+  }
+}
+for (const id of ["single", "procedural", "thin", "notuniform"]) {
   must((fired[id] || 0) > 0, `the sweep never exercised the "${id}" caveat`);
 }
 console.log(`      caveats exercised — ` +
@@ -505,18 +527,9 @@ for (const x of READS) {
     has(x.drvHtml, "more measure", `${x.pid}/${x.key}: a clipped list says so`);
     has(x.drvHtml, "listed in full below", `${x.pid}/${x.key}: a clipped list says where the rest are`);
   }
-  // The package mark is the vehicle layer's list, not a guess from the title.
-  let v = null;
-  try { v = CS.vehicle.stats(x.pid, x.key); } catch (e) { v = null; }
-  const veh = new Set(((v && v.vehicles) || []).map((s) => String(s || "").trim().toLowerCase()));
-  d.rows.forEach((g) => {
-    if (g.pkg && !veh.has(String(g.ident).toLowerCase())) {
-      bad.push(`${x.pid}/${x.key}/${g.ident}: marked a package the vehicle layer never named`);
-    }
-  });
 }
 must(rolled > 50, `too few roll-ups swept (${rolled})`);
-must(pkgRows > 0, "the sweep never exercised a package-marked measure row");
+eq(pkgRows, 0, "no rolled-up measure row carries the removed package mark");
 must(capped > 0, "the sweep never exercised the clip");
 eq(bad.length, 0, `every roll-up figure is a count of listed rows — ${bad.slice(0, 4).join(" | ")}`);
 console.log(`      ${rolled} roll-ups · ${pkgRows} package-borne measures · ${capped} clipped lists`);
