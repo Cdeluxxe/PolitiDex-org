@@ -6117,11 +6117,30 @@
       if (runId !== guidedAnswerRunId) return;
       if (idx >= steps.length) {
         if (plan.followup) {
-          // Text mode: keep the answer readable and add the follow-up under it.
           // Text mode: the answer stays in the banner and the follow-up sits on
-          // its own line under it, so a long answer cannot push it out of view.
+          // its own line under it, without repeating the question.
           var endText = (!speakActive && guidedAnswerReplyText) ? guidedAnswerReplyText : plan.followup;
           var endFollow = (!speakActive && guidedAnswerReplyText) ? plan.followup : '';
+          if (endFollow) {
+            var atFollow = endText.indexOf(plan.followup);
+            if (atFollow > 0) {
+              endText = (endText.slice(0, atFollow) + endText.slice(atFollow + plan.followup.length)).trim();
+            } else if (/\?\s*$/.test(endText)) {
+              var parts = endText.split(/\n\s*\n/);
+              if (parts.length > 1 && /\?\s*$/.test(parts[parts.length - 1])) {
+                endFollow = parts.pop().trim();
+                endText = parts.join('\n\n').trim();
+              } else {
+                var qm = /[.!]\s+([^.!?\n]+\?)\s*$/.exec(endText);
+                if (qm && qm[1]) {
+                  endFollow = qm[1].trim();
+                  endText = endText.slice(0, endText.lastIndexOf(qm[1])).trim();
+                } else {
+                  endFollow = '';
+                }
+              }
+            }
+          }
           if (typeof setTopStripLine === 'function') setTopStripLine(plan.followup);
           setGlimpse(endText, 'reply', 0, endFollow);
           if (speakActive) speak(plan.followup, afterSpokenReply);
