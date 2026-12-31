@@ -22773,6 +22773,8 @@
     'H.R. 7148|119|transit':
       'Funds formula grants for local transit and provides $1.7 billion for grants to build and expand transit lines.',
     // COX UTAH WATER AND DATA CENTERS SLICE 1 (v668). Additional signed Utah bills, and S. 5848.
+    'H.B. 60|2026GS|great_salt_lake':
+      'Narrowed the review used to reject new water appropriations, including in the Great Salt Lake basin.',
     'S.B. 199|2021GS|water':
       'Required secondary water metering steps and a statewide strategy to promote water conservation and efficiency.',
     'H.B. 33|2022GS|water':

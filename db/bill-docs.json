@@ -72841,6 +72841,14 @@
    "t": "Water Rights Amendments",
    "m": [
     {
+     "i": "Great Salt Lake",
+     "k": "great_salt_lake",
+     "l": "Narrowed the review used to reject new water appropriations, including in the Great Salt Lake basin.",
+     "d": "o",
+     "u": "https://le.utah.gov/~2026/bills/static/HB0060.html#:~:text=SEC.%203.",
+     "r": "Sec. 3"
+    },
+    {
      "i": "Water Conservation",
      "k": "water",
      "l": "Narrowed the protests and public-welfare grounds for rejecting a new water appropriation.",

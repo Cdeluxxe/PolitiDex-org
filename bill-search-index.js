@@ -1057,7 +1057,7 @@ window.PDX_BILL_SEARCH = [
   ["2025GS","S.B. 330","Cosmetology Modifications","enacted","senate",["econ_smallbiz"],{"econ_smallbiz":"s"}],
   ["2025GS","S.B. 336","Utah Fairpark Area Investment and Restoration District Modifications","enacted","senate",["dev_district_finance"],{"dev_district_finance":"s"}],
   ["2025S1","H.B. 1001","Great Salt Lake Amendments","enacted","house",["great_salt_lake","water"],{"great_salt_lake":"s","water":"s"}],
-  ["2026GS","H.B. 60","Water Rights Amendments","enacted","house",["water"],{"water":"o"}],
+  ["2026GS","H.B. 60","Water Rights Amendments","enacted","house",["great_salt_lake","water"],{"great_salt_lake":"o","water":"o"}],
   ["2026GS","H.B. 76","Data Center Water Transparency Amendments","enacted","house",["datacenter_water","water"],{"datacenter_water":"s","water":"s"}],
   ["2026GS","H.B. 187","Water Amendments","enacted","house",["water"],{"water":"o"}],
   ["2026GS","H.B. 247","Great Salt Lake Related Amendments","enacted","house",["great_salt_lake","water"],{"great_salt_lake":"s","water":"s"}],
