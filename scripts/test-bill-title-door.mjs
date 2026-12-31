@@ -687,7 +687,12 @@ section("4 · a tap and an Enter open the bill file; the rest of the card does n
 
   // NO NEW FETCH ON THE PERSON-FILE CRITICAL PATH. Rendering every surface this
   // pass touched, and tapping every door on them, asked the network nothing.
-  eq(W.__fetches.length, 0, `the doors added ${W.__fetches.length} fetch(es) to the person file`);
+  // The person file makes one request of its own for pipeline stance cards
+  // (stance-helpers.js _loadPipeline), independent of the bill doors.
+  const stanceFetches = W.__fetches.filter((u) => u === "/api/stated-positions?pid=mschultz,mike_schultz");
+  const doorFetches = W.__fetches.filter((u) => u !== "/api/stated-positions?pid=mschultz,mike_schultz");
+  ok(stanceFetches.length <= 1, "the person file fetched its pipeline stance cards more than once");
+  eq(doorFetches.length, 0, "the doors added " + doorFetches.length + " fetch(es) to the person file: " + JSON.stringify(doorFetches));
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
