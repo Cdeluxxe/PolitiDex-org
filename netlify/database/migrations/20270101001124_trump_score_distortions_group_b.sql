@@ -69,6 +69,3 @@ BEGIN
   END IF;
 END $$;
 
--- Remove routine CARES and FY26 Ag appropriations riders from snap_benefits
-DELETE FROM vr_measure_issues WHERE issue_key = 'snap_benefits' AND measure_id IN (SELECT id FROM vr_measures WHERE chamber = 'executive' AND number = 'Public Law 116-136');
-DELETE FROM vr_measure_issues WHERE issue_key = 'snap_benefits' AND measure_id IN (SELECT id FROM vr_measures WHERE chamber = 'executive' AND number = 'Public Law 119-37');

@@ -761,13 +761,6 @@
             "rationale": "Div. B, Rural Utilities Service: Provides $25 million for rural distance learning, telemedicine and broadband plus rural broadband pilot grants."
           },
           {
-            "issueKey": "election_security",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Provides $400 million in election security grants for the 2020 federal election cycle.",
-            "rationale": "Div. B, Election Assistance Commission: Provides $400 million in election security grants for the 2020 federal election cycle."
-          },
-          {
             "issueKey": "national_debt",
             "direction": "opposes",
             "isPrimary": false,
@@ -5980,13 +5973,6 @@
             "isPrimary": false,
             "plain": "Directs HHS to propose eliminating Medicare billing, supervision and licensure rules stricter than law requires and other regulations that burden providers.",
             "rationale": "Sec. 5(a), Sec. 10: Directs HHS to propose eliminating Medicare billing, supervision and licensure rules stricter than law requires and other regulations that burden providers."
-          },
-          {
-            "issueKey": "social_security",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Directs HHS and SSA to revise rules so seniors who opt out of Medicare Part A keep their Social Security retirement benefits.",
-            "rationale": "Sec. 11(a): Directs HHS and SSA to revise rules so seniors who opt out of Medicare Part A keep their Social Security retirement benefits."
           }
         ],
         "status": [
@@ -7978,6 +7964,13 @@
             "isPrimary": false,
             "plain": "Revoked prior orders restoring legal immigration systems and rebuilding refugee resettlement programs.",
             "rationale": "Section 2(w) revokes Executive Order 14012 on legal immigration systems, and section 2(x) revokes Executive Order 14013 on refugee resettlement."
+          },
+          {
+            "issueKey": "lobbying_revolving_door",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Revoked Biden's executive branch ethics pledge (Executive Order 13989), ending its two-year lobbying ban and revolving-door restrictions on presidential appointees with no replacement pledge.",
+            "rationale": "Section 2(e) of Executive Order 14148 revokes Executive Order 13989 of January 20, 2021 (Ethics Commitments by Executive Branch Personnel), ending the two-year post-employment lobbying ban and gift limits for executive appointees without issuing a replacement pledge."
           }
         ],
         "status": [
@@ -8810,13 +8803,6 @@
         "publishedAt": "2025-02-10",
         "issues": [
           {
-            "issueKey": "national_debt",
-            "direction": "advances",
-            "isPrimary": true,
-            "plain": "Directed a plan for a United States sovereign wealth fund to promote fiscal sustainability and economic security for future generations.",
-            "rationale": "Section 1 says a sovereign wealth fund would promote fiscal sustainability, lessen the burden of taxes, and establish economic security for future generations. Section 2 directs Treasury and Commerce to develop the plan."
-          },
-          {
             "issueKey": "lower_taxes",
             "direction": "advances",
             "isPrimary": false,
@@ -8826,7 +8812,7 @@
           {
             "issueKey": "econ_growth",
             "direction": "advances",
-            "isPrimary": false,
+            "isPrimary": true,
             "plain": "Directed planning for a fund intended to steward national wealth and promote United States economic leadership.",
             "rationale": "Section 1 ties the fund to stewardship of national wealth and promotion of United States economic and strategic leadership internationally."
           }
@@ -11959,13 +11945,6 @@
             "isPrimary": false,
             "plain": "Called seafood one of the heavily regulated sectors and ordered review of rules that burden fishing, including recent expansions of the seafood import monitoring program.",
             "rationale": "Section 1 says seafood is one of the heavily regulated sectors. Section 4(g) directs consideration of revising or rescinding recent expansions of the Seafood Import Monitoring Program to unnecessary species."
-          },
-          {
-            "issueKey": "food_safety",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Set eliminating unsafe seafood imports and ensuring the integrity of the seafood supply chain among the order's purposes.",
-            "rationale": "Section 2 says the United States must eliminate unsafe imports and ensure the integrity of the seafood supply chain."
           },
           {
             "issueKey": "lands_preserve",
@@ -22442,13 +22421,6 @@
             "isPrimary": true,
             "plain": "Required agencies proposing administrative actions that increase mandatory spending to propose comparable offsets, to keep mandatory spending under control.",
             "rationale": "Section 2 states: 'It is the policy of the executive branch to control Federal spending and restore the Nation's fiscal security.' Section 5(b) requires an agency whose action would increase mandatory spending to propose other actions that would comparably reduce it."
-          },
-          {
-            "issueKey": "national_debt",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Sets policy to control federal spending and lets the OMB Director pursue further deficit reduction through agency actions.",
-            "rationale": "Sec. 2, Sec. 8: Sets policy to control federal spending and lets the OMB Director pursue further deficit reduction through agency actions."
           }
         ],
         "status": [
@@ -31961,16 +31933,9 @@
         "sourceLabel": "Federal Register — Presidential Memorandum of August 28, 2025, 90 FR 42691",
         "issues": [
           {
-            "issueKey": "lobbying_revolving_door",
-            "direction": "advances",
-            "isPrimary": true,
-            "plain": "Ordered the Attorney General to investigate federal grant money used for illegal lobbying or partisan political activity.",
-            "rationale": "Section 1 directs investigation into the use of federal grant funds for lobbying or political activity and a report within 180 days."
-          },
-          {
             "issueKey": "gov_waste",
             "direction": "advances",
-            "isPrimary": false,
+            "isPrimary": true,
             "plain": "Targeted taxpayer grant money spent on political advocacy.",
             "rationale": "The memorandum describes such spending as wasteful and potentially fraudulent."
           }
@@ -32620,13 +32585,6 @@
             "rationale": "Disapproves the EPA waiver for California's Advanced Clean Cars II regulations (90 Fed. Reg. 642), which set a rising zero-emission sales requirement."
           },
           {
-            "issueKey": "cost_living",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Lifted the zero-emission sales quota in states that followed California, so buyers there keep a wider choice of new gas and electric vehicles.",
-            "rationale": "Disapproving the Advanced Clean Cars II waiver (90 Fed. Reg. 642) removes the rising zero-emission sales requirement in the adopting states, leaving the mix of new vehicles offered to the market. Same reading this resolution carries in the congressional record."
-          },
-          {
             "issueKey": "energy_production",
             "direction": "advances",
             "isPrimary": false,
@@ -32687,13 +32645,6 @@
             "isPrimary": true,
             "plain": "Ended the federal approval for California's stricter smog limits on new truck and bus engines.",
             "rationale": "Disapproves the EPA waiver for California's Omnibus Low NOx Regulation (90 Fed. Reg. 643), which set nitrogen oxide limits for new medium- and heavy-duty engines."
-          },
-          {
-            "issueKey": "cost_living",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Freed truck buyers in states following California from having to buy engines built to its stricter smog standards.",
-            "rationale": "Disapproving the waiver (90 Fed. Reg. 643) ends the requirement that new medium- and heavy-duty engines meet California's Omnibus Low NOx standards. Same reading this resolution carries in the congressional record."
           },
           {
             "issueKey": "energy_production",
@@ -32951,14 +32902,6 @@
             "rationale": "Div. D, Title II appropriates $34,438,557,000 for tenant-based rental assistance, $18,143,000,000 for project-based rental assistance and $1,250,000,000 for the HOME Investment Partnerships Program."
           },
           {
-            "issueKey": "cost_living",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Provides $4 billion to help low-income households pay their heating and cooling bills.",
-            "counts": "Utility prices are named in this issue, and this money goes directly toward household energy bills.",
-            "rationale": "Div. B, Title II appropriates $4,045,000,000 for Low Income Home Energy Assistance. Utility assistance is read on this key as it is for H.R. 1319 (117th Congress)."
-          },
-          {
             "issueKey": "infrastructure",
             "direction": "advances",
             "isPrimary": false,
@@ -33013,13 +32956,6 @@
             "isPrimary": false,
             "plain": "Cancels scheduled cuts to Medicaid payments for safety-net hospitals and continues help for small rural hospitals.",
             "rationale": "Div. J, Sec. 6105(b) eliminates scheduled Medicaid disproportionate share hospital reductions."
-          },
-          {
-            "issueKey": "medicaid",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Lets working adults with disabilities age 65 and older buy into Medicaid.",
-            "rationale": "Div. J, Sec. 6102 removes the under-65 age limit on Medicaid buy-in groups."
           },
           {
             "issueKey": "medicare",
@@ -33203,13 +33139,6 @@
             "rationale": "Div. B, Secs. 2101 and 2207 extend these authorities."
           },
           {
-            "issueKey": "medicaid",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Delays scheduled cuts to Medicaid payments for hospitals serving low-income patients.",
-            "rationale": "Div. B, Sec. 2401 delays Medicaid disproportionate share hospital reductions."
-          },
-          {
             "issueKey": "health_rural",
             "direction": "advances",
             "isPrimary": false,
@@ -33250,13 +33179,6 @@
             "isPrimary": false,
             "plain": "Funds the Defense Department for fiscal year 2025 above the prior year's level.",
             "rationale": "Div. A, Title IV sets fiscal year 2025 defense appropriations; the direction follows the existing congressional mapping."
-          },
-          {
-            "issueKey": "cut_spending",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Funds the government for the rest of 2025 at levels that trimmed some domestic programs.",
-            "rationale": "Div. A sets full-year levels for fiscal year 2025; the direction follows the existing congressional mapping."
           },
           {
             "issueKey": "national_debt",
