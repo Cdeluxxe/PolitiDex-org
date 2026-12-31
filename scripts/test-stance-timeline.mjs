@@ -256,15 +256,15 @@ test("Trump Epstein topic scores 20%: one backing action, one contradiction, one
   assert.equal(ov.score, 20);
   assert.equal(withFlip.PDXStanceTimeline.tier(ov.score).label, "Says one thing, does another");
   assert.equal(noFlip.PDXConsistency.officialRecord("trump", "epstein_files_transparency").score, 50);
-  // Epstein, the Bitcoin & crypto adoption flip (2019 oppose, 2024 support), No New Wars and the Ukraine war result topic.
-  assert.match(withFlip.PDXStanceTimeline.counterHtml("trump"), /Changed stances: 4/);
+  // Epstein, Bitcoin & crypto adoption (2019->2024), No New Wars, Ukraine war result, and FISA Section 702 (2024->2026).
+  assert.match(withFlip.PDXStanceTimeline.counterHtml("trump"), /Changed stances: 5/);
   const inf = withFlip.PDXStanceTimeline.info("trump", "epstein_files_transparency");
   assert.equal(inf.flip.date, "2026-02-03");
   assert.equal(inf.timeline.length, 7);
   assert.equal(inf.timeline.find((e) => e.date === "2025-07-08").unclear, true);
   assert.match(withFlip.PDXStanceTimeline.timelineHtml(inf), /Are you still talking about Jeffrey Epstein/);
   // With the Epstein change removed, the Bitcoin and No New Wars flips still count.
-  assert.match(noFlip.PDXStanceTimeline.counterHtml("trump"), /Changed stances: 3/);
+  assert.match(noFlip.PDXStanceTimeline.counterHtml("trump"), /Changed stances: 4/);
 });
 
 test("a flipped topic counts four times in the headline of every lens", () => {
@@ -459,7 +459,9 @@ test("Trump issue sheet header shows both positions on flipped topics only", () 
   assert.equal(T.flipStanceLabel("trump", "no_tax_on_tips"), "");
   const tips = withFlip.PDXConsistency.gapViewHtml("trump", "no_tax_on_tips");
   assert.doesNotMatch(tips, /pdxtl-flip-label|pdxtl-flip-basis/);
-  assert.equal(withFlip.PDXConsistency.officialRecord("trump", "bitcoin_crypto_support").score, 57);
+  assert.equal(withFlip.PDXConsistency.officialRecord("trump", "bitcoin_crypto_support").score, 63);
+  assert.equal(T.flipStanceLabel("trump", "fisa_surveillance"), "Was against (2024), now supports (2026)");
+  assert.equal(withFlip.PDXConsistency.officialRecord("trump", "fisa_surveillance").score, 0);
   assert.equal(withFlip.PDXConsistency.officialRecord("trump", "epstein_files_transparency").score, 20);
 });
 

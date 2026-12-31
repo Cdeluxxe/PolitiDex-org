@@ -131,6 +131,8 @@ const MIGRATION_RELS = [
   "netlify/database/migrations/20270101001121_seed_exec_actions_wave34_nigeria_strike_no_new_wars.sql",
   // Wave 35: ten signed laws on household costs, taxes, tariffs and housing.
   "netlify/database/migrations/20270101001122_seed_exec_actions_wave35_cost_of_living_laws.sql",
+  // Trump score distortions Group B: additive PL 119-21, EO 14248, PL 115-97/116-136, PL 119-27 mappings.
+  "netlify/database/migrations/20270101001124_trump_score_distortions_group_b.sql",
   // Not a wave: the forward migration that gives wave 13's two DCPD-only
   // documents their published_dcpd standing. Standing rows only.
   "netlify/database/migrations/20261108000000_vr_exec_dcpd_publication_standing.sql"
@@ -157,7 +159,9 @@ const REKEY_RELS = [
   "netlify/database/migrations/20270101001074_exec_rekey_birthright_eos_14418_14419.sql",
   // Trump single-key audit: adds audited issue rows, removes mappings of
   // routine or unsupported orders, and corrects recorded directions and keys.
-  "netlify/database/migrations/20270101001091_trump_single_key_audit.sql"
+  "netlify/database/migrations/20270101001091_trump_single_key_audit.sql",
+  // Trump score distortions Group C: remove routine riders/mismatches and map EO 14148 Sec. 2(e).
+  "netlify/database/migrations/20270101001125_trump_score_distortions_group_c.sql"
 ];
 const REKEY_SQL = REKEY_RELS.map(R).join("\n").replace(/^\s*--.*$/gm, "");
 const SEED_TEXT = R("db/exec-action-seed.json");
@@ -696,7 +700,7 @@ for (const a of ACTIONS) {
 // signed omnibus would read as a clean win in the 🏛️ lane and a mixed one here.
 const hr1 = ACTIONS.find((a) => a.documentId === "Public Law 119-21");
 const hr1Opposes = (hr1.issues || []).filter((m) => m.direction === "opposes").map((m) => m.issueKey);
-ok(hr1Opposes.length === 7, `H.R. 1 carries seven opposing mappings (${hr1Opposes.join(", ")})`);
+ok(hr1Opposes.length === 8, `H.R. 1 carries eight opposing mappings (${hr1Opposes.join(", ")})`);
 for (const k of hr1Opposes) {
   ok(new RegExp(`'${k}',\\s*(?:\\d+,\\s*)?(?:true|false),\\s*'yea_opposes'`).test(SQL_CODE),
     `H.R. 1/${k}: recorded as yea_opposes in the migration`);
@@ -874,7 +878,8 @@ if (sum && sumAll) {
   // Guard under the governor, so that mapping was removed and the hole reopens. 38 + 1 = 39 after merging #2030.
   // Wave 33: EO 14216 only ordered recommendations, so ivf_access has no action. 39 + 1 = 40.
   // Wave 35: signed laws now cover child_care, child_tax_credit, farm_programs, health_rural, medicare, no_tax_on_tips, snap_benefits and taiwan_support. 40 - 8 = 32.
-  const NO_ACTION_FOUND_KEYS = ["ivf_access", "guard_authority", "corporate_tax_rate", "counter_extremism", "counterterrorism", "daca_dreamers", "debt_ceiling", "election_security", "estate_tax", "fed_independence", "foreign_election_interference", "government_shutdowns", "guantanamo_detention", "healthcare_market", "interrogation_policy", "long_term_care", "mail_voting", "nato_commitment", "originalist_judges", "paid_leave", "power_of_purse", "proof_of_citizenship", "remittance_restrictions", "scotus_reform", "section_230", "senate_filibuster", "social_security", "stock_trading_ban", "syria_policy", "teacher_tenure", "term_limits", "wealth_inequality_tax_fairness"];
+  // Trump score distortions (Dec 31, 2026): debt_ceiling, proof_of_citizenship and remittance_restrictions now have current-term actions, while removing EO 14276 (seafood) reopens food_safety: 32 - 3 + 1 = 30.
+  const NO_ACTION_FOUND_KEYS = ["ivf_access", "guard_authority", "corporate_tax_rate", "counter_extremism", "counterterrorism", "daca_dreamers", "election_security", "estate_tax", "fed_independence", "food_safety", "foreign_election_interference", "government_shutdowns", "guantanamo_detention", "healthcare_market", "interrogation_policy", "long_term_care", "mail_voting", "nato_commitment", "originalist_judges", "paid_leave", "power_of_purse", "scotus_reform", "section_230", "senate_filibuster", "social_security", "stock_trading_ban", "syria_policy", "teacher_tenure", "term_limits", "wealth_inequality_tax_fairness"];
   const noActionFoundKeys = Object.keys(ctx.window._polPositionMap("trump", ctx.window.CMP_DATA.trump) || {})
     .filter((k) => EX.issue("trump", k).token === "said_not_done").sort();
   ok(A.noActionFound === NO_ACTION_FOUND_KEYS.length &&

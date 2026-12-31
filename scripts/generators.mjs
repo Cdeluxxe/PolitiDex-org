@@ -53,6 +53,7 @@ export const GENERATORS = [
   // the raw-ingest rotation builders and the share-preview edge, so it runs
   // ahead of all of them.
   { script: "gen-share-index.mjs" },
+  { script: "build-pipeline-two-curated.mjs" },
   { script: "gen-stance-person-names.mjs" },
   { script: "gen-spotlight-index.mjs" },
   // Word vs Action lens scores Compass quotes (db/compass-wva-scores.json).
