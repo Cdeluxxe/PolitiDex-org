@@ -101,7 +101,7 @@
   }
   function fmtDate(iso) {
     if (!iso) return '';
-    try { return new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }); }
+    try { return new Date(iso).toLocaleDateString(undefined, Object.assign({ year: 'numeric', month: 'short', day: 'numeric' }, (typeof iso === 'string' && /^\d{4}-\d{2}-\d{2}(?:[T ]00:00(?::00(?:\.0+)?)?(?:Z|[+-]00(?::?00)?))?$/.test(iso.trim())) ? { timeZone: 'UTC' } : {})); }
     catch (e) { return String(iso).slice(0, 10); }
   }
   // The same day without the year. A vote chip and the identity line both print a
@@ -112,7 +112,7 @@
   // waypoint.
   function shortDate(iso) {
     if (!iso) return '';
-    try { return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }); }
+    try { return new Date(iso).toLocaleDateString(undefined, Object.assign({ month: 'short', day: 'numeric' }, (typeof iso === 'string' && /^\d{4}-\d{2}-\d{2}(?:[T ]00:00(?::00(?:\.0+)?)?(?:Z|[+-]00(?::?00)?))?$/.test(iso.trim())) ? { timeZone: 'UTC' } : {})); }
     catch (e) { return String(iso).slice(0, 10); }
   }
   // ONE ORDER FOR THE ROLLS, EVERYWHERE. The chips, the identity dates and the

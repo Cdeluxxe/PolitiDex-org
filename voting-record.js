@@ -1506,12 +1506,13 @@
     var m = (window.ISSUE_MAP && window.ISSUE_MAP[key]) || null;
     return m && m.label ? m.label : key;
   }
+  // Calendar dates (bare dates or midnight UTC) stay on their written day.
   function fmtDate(iso) {
     if (!iso) return '';
     var d = new Date(iso);
     if (isNaN(d.getTime())) return '';
     try {
-      return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+      return d.toLocaleDateString('en-US', Object.assign({ year: 'numeric', month: 'short', day: 'numeric' }, (typeof iso === 'string' && /^\d{4}-\d{2}-\d{2}(?:[T ]00:00(?::00(?:\.0+)?)?(?:Z|[+-]00(?::?00)?))?$/.test(iso.trim())) ? { timeZone: 'UTC' } : {}));
     } catch (e) { return iso.slice(0, 10); }
   }
   function titleCase(s) {

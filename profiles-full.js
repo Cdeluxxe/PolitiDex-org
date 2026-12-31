@@ -4362,7 +4362,9 @@
       else {
         var t = Date.parse(s);
         if (!isFinite(t)) return;
-        var dt = new Date(t); y = dt.getFullYear(); mo = dt.getMonth() + 1; d = dt.getDate();
+        var dt = new Date(t);
+        if ((typeof s === 'string' && /^\d{4}-\d{2}-\d{2}(?:[T ]00:00(?::00(?:\.0+)?)?(?:Z|[+-]00(?::?00)?))?$/.test(s.trim()))) { y = dt.getUTCFullYear(); mo = dt.getUTCMonth() + 1; d = dt.getUTCDate(); }
+        else { y = dt.getFullYear(); mo = dt.getMonth() + 1; d = dt.getDate(); }
       }
       if (!y || y < 1900 || y > nowY || mo > 12 || d > 31) return;
       prec = d ? 3 : (mo ? 2 : 1);
@@ -4839,7 +4841,7 @@
     if (!iso) return '';
     var d = new Date(iso);
     if (isNaN(d.getTime())) return String(iso).slice(0, 10);
-    try { return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }); }
+    try { return d.toLocaleDateString('en-US', Object.assign({ year: 'numeric', month: 'short', day: 'numeric' }, (typeof iso === 'string' && /^\d{4}-\d{2}-\d{2}(?:[T ]00:00(?::00(?:\.0+)?)?(?:Z|[+-]00(?::?00)?))?$/.test(iso.trim())) ? { timeZone: 'UTC' } : {})); }
     catch (e) { return String(iso).slice(0, 10); }
   }
   // Newest first; undated records sort last rather than being dropped.

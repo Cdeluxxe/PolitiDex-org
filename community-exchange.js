@@ -128,7 +128,7 @@
     var m = s / 60; if (m < 60) return Math.floor(m) + 'm ago';
     var h = m / 60; if (h < 24) return Math.floor(h) + 'h ago';
     var d = h / 24; if (d < 30) return Math.floor(d) + 'd ago';
-    try { return new Date(iso).toLocaleDateString(); } catch (e) { return ''; }
+    try { return new Date(iso).toLocaleDateString(undefined, Object.assign({}, (typeof iso === 'string' && /^\d{4}-\d{2}-\d{2}(?:[T ]00:00(?::00(?:\.0+)?)?(?:Z|[+-]00(?::?00)?))?$/.test(iso.trim())) ? { timeZone: 'UTC' } : {})); } catch (e) { return ''; }
   }
   function coreIssues() { return (window.CORE_NATIONAL_ISSUES || []); }
   function issueMap() { return (window.ISSUE_MAP || {}); }
