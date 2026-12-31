@@ -1179,7 +1179,12 @@
     }
     appendPlainLinkedText(container, str);
   }
-  var MD_LINK_RE = /\[([^\]\n]+)\]\(\s*(\/[^)\s]*)\s*\)/g;
+  // Allowlist: https only, no credentials or port, host is a .gov domain.
+  function isOfficialSourceHref(href) {
+    var m = /^https:\/\/([a-z0-9-]+(?:\.[a-z0-9-]+)*\.gov)(?:[\/?#][^\s]*)?$/i.exec(String(href || ''));
+    return !!m;
+  }
+  var MD_LINK_RE = /\[([^\]\n]+)\]\(\s*((?:\/|https:\/\/)[^)\s]*)\s*\)/g;
   function appendPlainLinkedText(container, text) {
     var str = String(text == null ? '' : text);
     var mdLast = 0;
@@ -1190,6 +1195,22 @@
       sawMd = true;
       if (md.index > mdLast) appendBareLinkedText(container, str.slice(mdLast, md.index));
       var href = md[2];
+      // Official-source links (FEC, Congress, GovInfo, other .gov sites) open in a new tab.
+      if (/^https:\/\//i.test(href)) {
+        if (isOfficialSourceHref(href)) {
+          var ext = doc.createElement('a');
+          ext.className = 'pdx-co-inline-link pdx-co-external-link';
+          ext.setAttribute('href', href);
+          ext.setAttribute('target', '_blank');
+          ext.setAttribute('rel', 'noopener noreferrer');
+          ext.textContent = md[1];
+          container.appendChild(ext);
+        } else {
+          container.appendChild(doc.createTextNode(md[1]));
+        }
+        mdLast = md.index + md[0].length;
+        continue;
+      }
       // Bill files (/b/<sitting>/<number>) carry dots and %20, e.g. /b/119/H.R.%204405.
       var billHref = typeof canonicalCompassBillFileRoute === 'function' ? canonicalCompassBillFileRoute(href) : '';
       if (billHref || (/^\/[a-z0-9\/_-]+(?:\?[a-z0-9_=&%-]+)?(?:#[a-z0-9_-]+)?$/i.test(href) && href.indexOf('//') !== 0)) {

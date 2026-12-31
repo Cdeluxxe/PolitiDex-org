@@ -39,9 +39,9 @@ function turn(reply, kind) {
 export function aipacExplainer() {
   return [
     "AIPAC is the American Israel Public Affairs Committee, a U.S. organization that advocates for the U.S.-Israel relationship.",
-    "AIPAC PAC (FEC ID C00797670) is its political action committee. The FEC lists it as a qualified, lobbyist/registrant PAC affiliated with the American Israel Public Affairs Committee. It gives money directly to candidate committees. FEC: AIPAC PAC: " + AIPAC_PAC_URL + "",
-    "NORPAC (FEC ID C00247403) is a separate qualified PAC, registered with the FEC since 1990, that also contributes to federal candidates. FEC: NORPAC: " + NORPAC_URL + "",
-    "United Democracy Project (FEC ID C00799031) is a super PAC, registered in January 2022. The FEC lists it as independent-expenditure-only, so it spends for or against candidates on its own and does not give money to their campaigns. FEC: United Democracy Project: " + UDP_URL + "",
+    "AIPAC PAC (FEC ID C00797670) is its political action committee. The FEC lists it as a qualified, lobbyist/registrant PAC affiliated with the American Israel Public Affairs Committee. It gives money directly to candidate committees. [FEC: AIPAC PAC](" + AIPAC_PAC_URL + ")",
+    "NORPAC (FEC ID C00247403) is a separate qualified PAC, registered with the FEC since 1990, that also contributes to federal candidates. [FEC: NORPAC](" + NORPAC_URL + ")",
+    "United Democracy Project (FEC ID C00799031) is a super PAC, registered in January 2022. The FEC lists it as independent-expenditure-only, so it spends for or against candidates on its own and does not give money to their campaigns. [FEC: United Democracy Project](" + UDP_URL + ")",
     "PolitiDex reports these from FEC filings only.",
   ].join("\n");
 }
@@ -57,7 +57,7 @@ function directLines(pid) {
       const amt = row[pac][cycle];
       if (!(amt > 0)) continue;
       const link = "https://www.fec.gov/data/candidate/" + row.fec + "/?cycle=" + cycle;
-      lines.push("• " + cycle + ": " + money(amt) + " from " + name + " (FEC candidate filings: " + link + ")");
+      lines.push("• " + cycle + ": " + money(amt) + " from " + name + " ([FEC candidate filings](" + link + "))");
     }
   }
   return lines;
@@ -67,7 +67,7 @@ function udpLines(pid) {
   const rows = UDP.people[pid] || [];
   const lines = [];
   for (const r of rows) {
-    const link = r.fec ? " (FEC independent expenditures: " + r.fec + ")" : "";
+    const link = r.fec ? " ([FEC independent expenditures](" + r.fec + "))" : "";
     if (r.kind === "refund" || !(r.amount > 0)) {
       lines.push("• " + r.cycle + ": a net refund or adjustment of " + money(Math.abs(r.amount)) + " on the " + (r.side === "oppose" ? "opposing" : "supporting") + " side, not spending" + link);
       continue;
@@ -106,7 +106,7 @@ function personAnswer(person) {
   } else {
     parts.push("No United Democracy Project independent expenditures for or against " + person.name + " are matched to this profile in those cycles.");
   }
-  parts.push("Sources: AIPAC PAC on the FEC: " + AIPAC_PAC_URL + ", NORPAC on the FEC: " + NORPAC_URL + ", United Democracy Project on the FEC: " + UDP_URL + ". Profile: [" + person.name + "](" + person.route + ").");
+  parts.push("Sources: [AIPAC PAC on the FEC](" + AIPAC_PAC_URL + "), [NORPAC on the FEC](" + NORPAC_URL + "), [United Democracy Project on the FEC](" + UDP_URL + "). Profile: [" + person.name + "](" + person.route + ").");
   return parts.join("\n");
 }
 
@@ -126,11 +126,11 @@ function topAnswer() {
   ];
   top.forEach((t, i) => {
     const name = displayName(t.pid);
-    lines.push((i + 1) + ". " + name + ": " + money(t.sum) + " (FEC: https://www.fec.gov/data/candidate/" + t.fec + "/)");
+    lines.push((i + 1) + ". " + name + ": " + money(t.sum) + " ([FEC](https://www.fec.gov/data/candidate/" + t.fec + "/))");
   });
   lines.push("This counts money given directly to candidate committees. It does not count United Democracy Project independent expenditures, which are spending for or against a candidate, not money the candidate received.");
   lines.push("Some candidates United Democracy Project spent for or against are not on PolitiDex, so they are not in this list.");
-  lines.push("Sources: AIPAC PAC on the FEC: " + AIPAC_PAC_URL + ", NORPAC on the FEC: " + NORPAC_URL + ".");
+  lines.push("Sources: [AIPAC PAC on the FEC](" + AIPAC_PAC_URL + "), [NORPAC on the FEC](" + NORPAC_URL + ").");
   return lines.join("\n");
 }
 
