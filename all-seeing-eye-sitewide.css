@@ -569,7 +569,9 @@ body.pdx-eyesw #pdx-compass-overlay[data-unified-eye="true"][data-surface="topst
 }
 
 /* While the sitewide Eye overlay is open, keep the Compass standalone strip from drawing over the search bar (it sits at z-index 2147482000). The overlay itself is raised above the Compass dock controls (z-index 2147483006) so they cannot cover the pinned Ask Compass footer. */
-html.pdx-eyesw-open #pdx-compass-standalone-strip{display:none !important;}
+/* The Compass strip stays in the page while the Eye overlay is open. The overlay
+   (z-index 2147483100) sits above the strip (z-index 2147482000), so the strip
+   cannot draw over the search bar, and it is there again as soon as the Eye closes. */
 .pdx-eyesw-foot{margin:0.15rem 0 0;}
 .pdx-eyesw-foot[hidden]{display:none !important;}
 .pdx-eyesw-foot .pdx-eyesw-ask{width:100%;margin:0.45rem 0 0;}

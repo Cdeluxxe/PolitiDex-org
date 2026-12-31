@@ -1259,6 +1259,19 @@
 
   function appendMessage(role, text) {
     if (!ui || !ui.log || !text) return;
+    // Shared history with the Eye: remember what the visitor asked Compass, and
+    // open the reply with what they were just looking at or searching.
+    if (!restoringChat && role === 'user') {
+      try { if (window.PDXSharedHistory) window.PDXSharedHistory.record({ kind: 'compass', label: String(text).slice(0, 140) }); } catch (e) {}
+    }
+    if (!restoringChat && role === 'compass' && sharedHistoryContextPending) {
+      sharedHistoryContextPending = false;
+      try {
+        var ctxLine = window.PDXSharedHistory ? window.PDXSharedHistory.contextLine() : '';
+        if (ctxLine && String(text).indexOf(ctxLine) !== 0) text = ctxLine + '\n' + text;
+      } catch (e) {}
+    }
+    if (!restoringChat && role === 'user') sharedHistoryContextPending = true;
     // Any new visitor message supersedes a claim check still waiting on
     // /api/claim-resolve, so a slow receipt never lands under a newer turn.
     if (role === 'user' && !restoringChat) claimTurnSeq++;
@@ -1276,6 +1289,15 @@
   }
 
   var restoringChat = false;
+  var sharedHistoryContextPending = false;
+  (function loadSharedHistory() {
+    if (window.PDXSharedHistory || doc.getElementById('pdx-shared-history-js')) return;
+    var sc = doc.createElement('script');
+    sc.id = 'pdx-shared-history-js';
+    sc.src = '/pdx-shared-history.js';
+    sc.defer = true;
+    (doc.head || doc.documentElement).appendChild(sc);
+  })();
   function saveChat() {
     try {
       if (!ui || !ui.log || !ls()) return;

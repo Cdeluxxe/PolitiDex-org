@@ -4130,6 +4130,53 @@
       return h + '</div>';
     }
 
+    // ── Shared history with Compass ─────────────────────────────────────
+    // One store (pdx-shared-history.js) holds page views, Eye searches and
+    // Compass topics. The Eye records its searches and, on the empty focused
+    // panel, shows recent history with a way to clear it.
+    function ensureSharedHistory() {
+      if (window.PDXSharedHistory || document.getElementById('pdx-shared-history-js')) return;
+      var sc = document.createElement('script');
+      sc.id = 'pdx-shared-history-js';
+      sc.src = '/pdx-shared-history.js';
+      sc.defer = true;
+      sc.onload = function () {
+        try { window.PDXSharedHistory.onChange(function () { if (!norm(input.value).trim() && eye.classList.contains('is-open')) render(''); }); } catch (e) {}
+        try { if (!norm(input.value).trim() && eye.classList.contains('is-open')) render(''); } catch (e) {}
+      };
+      (document.head || document.documentElement).appendChild(sc);
+    }
+    function recordEyeSearch(q) {
+      q = norm(q || '').trim();
+      if (q.length < 2) return;
+      try { if (window.PDXSharedHistory) window.PDXSharedHistory.record({ kind: 'search', label: q }); } catch (e) {}
+    }
+    function sharedHistoryBlock() {
+      var H = window.PDXSharedHistory;
+      if (!H) return '';
+      var items = [];
+      try { items = H.list(8); } catch (e) { items = []; }
+      if (!items.length) return '';
+      var kindLabel = { page: 'Visited', search: 'Searched', compass: 'Asked Compass' };
+      var h = '<div class="pdx-eye-cat pdx-eye-history" data-eye-history="1">' +
+        '<div class="pdx-eye-cat-h"><span class="pdx-eye-cat-dot" style="background:#7dd3fc;"></span>Recent history' +
+        '<button type="button" class="pdx-eye-history-clear" data-eye-history-clear="1" style="margin-left:auto;appearance:none;border:1px solid rgba(148,163,184,0.35);background:transparent;color:#c9d8f2;border-radius:999px;padding:0.1rem 0.55rem;font:600 0.72rem/1.4 Barlow,sans-serif;cursor:pointer;">Clear history</button></div>';
+      items.forEach(function (e) {
+        var inner = '<span style="flex:none;font-size:0.7rem;color:#9fb4d4;min-width:5.6rem;">' + esc(kindLabel[e.kind] || 'Recent') + '</span>' +
+          '<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(e.label) + '</span>';
+        var style = 'display:flex;gap:0.55rem;align-items:center;padding:0.4rem 0.6rem;border-radius:9px;text-decoration:none;color:inherit;';
+        if (e.kind === 'search') {
+          h += '<button type="button" data-eye-history-search="' + esc(e.label) + '" style="' + style + 'width:100%;border:0;background:transparent;text-align:left;cursor:pointer;font:inherit;">' + inner + '</button>';
+        } else if (e.href) {
+          h += '<a href="' + esc(e.href) + '" style="' + style + '">' + inner + '</a>';
+        } else {
+          h += '<div style="' + style + '">' + inner + '</div>';
+        }
+      });
+      return h + '</div>';
+    }
+    ensureSharedHistory();
+
     function render(q) {
       var data = getIndex();
       curCtx = personalContext();   // who this eye belongs to, refreshed each render
@@ -4192,6 +4239,7 @@
         // complete, and reachable through All Politicians; it is not what this
         // box is for.
         html += '<div class="pdx-eye-empty"><b>Find the Record.</b> Search the archive — a name, a bill number, or an issue.</div>';
+        html += sharedHistoryBlock();
         html += connectionsBlock();
         html += savedBlock();
         html += teamBlock();
@@ -4604,6 +4652,25 @@
       return isNaN(i) ? null : flat[i];
     }
     function wire() {
+      panel.querySelectorAll('[data-eye-history-clear]').forEach(function (btn) {
+        btn.addEventListener('mousedown', function (ev) { ev.preventDefault(); });
+        btn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          try { if (window.PDXSharedHistory) window.PDXSharedHistory.clear(); } catch (e) {}
+          render(input.value);
+        });
+      });
+      panel.querySelectorAll('[data-eye-history-search]').forEach(function (btn) {
+        btn.addEventListener('mousedown', function (ev) { ev.preventDefault(); });
+        btn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          var q = btn.getAttribute('data-eye-history-search') || '';
+          input.value = q;
+          eye.classList.add('has-text');
+          try { growField(); } catch (e) {}
+          render(q);
+        });
+      });
       // Each result lives in a .pdx-eye-res wrapper: the row opens it, the action
       // strip (revealed on focus/hover) runs a command without leaving the eye.
       panel.querySelectorAll('.pdx-eye-res').forEach(function (res) {
@@ -4625,6 +4692,7 @@
             var PL = window.PDXPersonLink;
             if (PL && typeof PL.isBrowserNav === 'function' && PL.isBrowserNav(ev)) return;
             if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
+            recordEyeSearch(input.value);
             activateEntry(flat[i]);
           });
         }
@@ -5049,7 +5117,8 @@
         if (actIdx >= 0) {
           var res = activeRes(), btns = actBtns(res);
           if (res && btns[actIdx]) { runAction(flat[parseInt(res.getAttribute('data-i'), 10)], btns[actIdx].getAttribute('data-act')); }
-        } else if (active >= 0 && flat[active]) { activateEntry(flat[active]); }
+        } else if (active >= 0 && flat[active]) { recordEyeSearch(input.value); activateEntry(flat[active]); }
+        else { recordEyeSearch(input.value); }
       } else if (ev.key === 'Escape') {
         if (actIdx >= 0) { setActFocus(-1); }
         else if (input.value) { input.value = ''; eye.classList.remove('has-text'); growField(); render(''); }
