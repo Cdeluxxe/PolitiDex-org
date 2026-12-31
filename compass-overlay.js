@@ -3738,7 +3738,7 @@
 
   function undock() {
     // While the emblem is out pointing, it floats home instead of snapping.
-    if (emblemOut) { returnEmblemHome(); return; }
+    if (emblemOut) { returnPointingEmblemHome(); return; }
     dockTarget = null;
     clearFocusEasing();
     if (!ui) return;
@@ -4701,7 +4701,7 @@
     try { aimNeedleAt(emblemPointEl); } catch (e) {}
   }
 
-  function returnEmblemHome() {
+  function returnPointingEmblemHome() {
     clearEmblemIdleTimer();
     if (emblemReturnTimer) { clearTimeout(emblemReturnTimer); emblemReturnTimer = null; }
     if (!ui || !ui.orbWrap) return;
@@ -4736,7 +4736,7 @@
     if (!emblemOut) return;
     emblemIdleTimer = setTimeout(function () {
       emblemIdleTimer = null;
-      returnEmblemHome();
+      returnPointingEmblemHome();
     }, typeof ms === 'number' ? ms : EMBLEM_IDLE_RETURN_MS);
   }
 
@@ -4744,7 +4744,7 @@
     if (!emblemOut && !guidedAnswerRunning()) return;
     emblemDismissed = true;
     if (stopGuidedPointTracking) { stopGuidedPointTracking(); stopGuidedPointTracking = null; }
-    returnEmblemHome();
+    returnPointingEmblemHome();
   }
 
   function guidedAnswerRunning() {
@@ -7374,7 +7374,7 @@
     try { if (dockCtlEl) placeDockControls(); } catch (e) {}
     clearHeroTimers();
     clearTourSpots();
-    if (emblemOut) returnEmblemHome();
+    if (emblemOut) returnPointingEmblemHome();
     if (ui) ui.root.removeAttribute('data-hero-intro');
     var el = heroEl;
     heroEl = null;

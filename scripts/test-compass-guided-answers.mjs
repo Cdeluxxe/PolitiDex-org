@@ -314,7 +314,7 @@ await test("Emblem points beside targets, moves target to target, and floats hom
       clearTimeout: (id) => { if (id && timers[id - 1]) timers[id - 1].f = null; },
     };
     vm.createContext(ctx);
-    vm.runInContext(src + "\nthis.api = { pointEmblemAt, returnEmblemHome, scheduleEmblemIdleReturn, emblemPointPosition, bindEmblemActivity, EMBLEM_IDLE_RETURN_MS, isOut: () => emblemOut, setDismissed: (v) => { emblemDismissed = v; } };", ctx);
+    vm.runInContext(src + "\nthis.api = { pointEmblemAt, returnPointingEmblemHome, scheduleEmblemIdleReturn, emblemPointPosition, bindEmblemActivity, EMBLEM_IDLE_RETURN_MS, isOut: () => emblemOut, setDismissed: (v) => { emblemDismissed = v; } };", ctx);
     const advance = (ms) => {
       now += ms;
       for (const t of timers) if (t.f && t.at <= now) { const f = t.f; t.f = null; f(); }
