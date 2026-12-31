@@ -4160,10 +4160,10 @@
       var kindLabel = { page: 'Visited', search: 'Searched', compass: 'Asked Compass' };
       var h = '<div class="pdx-eye-cat pdx-eye-history" data-eye-history="1">' +
         '<div class="pdx-eye-cat-h"><span class="pdx-eye-cat-dot" style="background:#7dd3fc;"></span>Recent history' +
-        '<button type="button" class="pdx-eye-history-clear" data-eye-history-clear="1" style="margin-left:auto;appearance:none;border:1px solid rgba(148,163,184,0.35);background:transparent;color:#c9d8f2;border-radius:999px;padding:0.1rem 0.55rem;font:600 0.72rem/1.4 Barlow,sans-serif;cursor:pointer;">Clear history</button></div>';
+        '<button type="button" class="pdx-eye-history-clear" data-eye-history-clear="1" style="margin-left:auto;appearance:none;border:1px solid rgba(148,163,184,0.35);background:transparent;color:#c9d8f2;border-radius:999px;padding:0.1rem 0.55rem;min-height:0;text-transform:none;letter-spacing:normal;font:600 0.72rem/1.4 Barlow,sans-serif;cursor:pointer;">Clear history</button></div>';
       items.forEach(function (e) {
         var inner = '<span style="flex:none;font-size:0.7rem;color:#9fb4d4;min-width:5.6rem;">' + esc(kindLabel[e.kind] || 'Recent') + '</span>' +
-          '<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(e.label) + '</span>';
+          '<span style="flex:1 1 auto;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(e.kind === 'page' ? e.label.replace(/\s*[|\u00b7\u2022\u2013\u2014-]\s*PolitiDex.*$/i, '') : e.label) + '</span>';
         var style = 'display:flex;gap:0.55rem;align-items:center;padding:0.4rem 0.6rem;border-radius:9px;text-decoration:none;color:inherit;';
         if (e.kind === 'search') {
           h += '<button type="button" data-eye-history-search="' + esc(e.label) + '" style="' + style + 'width:100%;border:0;background:transparent;text-align:left;cursor:pointer;font:inherit;">' + inner + '</button>';

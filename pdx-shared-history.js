@@ -127,7 +127,7 @@
       var path = location.pathname + (location.search || '');
       if (/^\/(admin|api|compass)?\/?$/.test(location.pathname) && location.pathname !== '/') return;
       if (/^\/admin/.test(location.pathname)) return;
-      var label = clean(document.title.replace(/\s*[|\u2013\u2014-]\s*PolitiDex.*$/i, ''), 140) || location.pathname;
+      var label = clean(document.title.replace(/\s*[|\u00b7\u2022\u2013\u2014-]\s*PolitiDex.*$/i, ''), 140) || location.pathname;
       if (location.pathname === '/') label = 'PolitiDex homepage';
       record({ kind: 'page', label: label, href: path });
     } catch (e) {}
