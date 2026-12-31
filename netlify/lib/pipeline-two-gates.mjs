@@ -343,6 +343,66 @@ function nameMatches(label, surname) {
   return surname.length >= 5 && lev(last, surname) <= 1;
 }
 
+/** True only when two surnames differ by one swap of adjacent letters. */
+function adjacentTransposition(a, b) {
+  if (!a || !b || a.length !== b.length || a.length < 6 || a === b) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  return i + 1 < a.length && a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2);
+}
+
+const rosterSurnameCache = new WeakMap();
+function rosterSurnameCount(people, surname) {
+  if (!people || typeof people !== "object") return 0;
+  let counts = rosterSurnameCache.get(people);
+  if (!counts) {
+    counts = new Map();
+    for (const p of Object.values(people)) {
+      const s = surnameOf(p?.n);
+      if (s) counts.set(s, (counts.get(s) || 0) + 1);
+    }
+    rosterSurnameCache.set(people, counts);
+  }
+  return counts.get(surname) || 0;
+}
+
+/** The preceding turn explicitly handed the floor to the correctly spelled person. */
+function introducedByPreviousTurn(previousText, surname) {
+  const text = fold(previousText).replace(/\s+/g, " ").trim();
+  const tail = text.slice(-500);
+  const titles = new Set(["mr", "ms", "mrs", "dr", "senator", "representative", "congressman", "congresswoman", "secretary", "ambassador", "chairman", "chairwoman", "chair", "governor"]);
+  const calls = [...tail.matchAll(/\b(?:recognize|recognise|yield(?: the remainder of my time| the rest of my time)? to|turn to)\s+/g)];
+  const passive = [...tail.matchAll(/\b([a-z][a-z'-]*),? (?:is recognized|you are recognized)\b/g)];
+  const found = [];
+  for (const call of calls) {
+    let pos = call.index + call[0].length;
+    let name = "";
+    for (let i = 0; i < 4; i++) {
+      const word = /^[a-z][a-z'-]*/.exec(tail.slice(pos));
+      if (!word) break;
+      name = word[0];
+      pos += name.length;
+      const dot = tail[pos] === "." && ["mr", "ms", "mrs", "dr"].includes(name) ? 1 : 0;
+      if (!titles.has(name) || tail[pos + dot] !== " ") break;
+      pos += dot + 1;
+    }
+    found.push({ index: call.index, end: pos, name });
+  }
+  for (const m of passive) found.push({ index: m.index, end: m.index + m[0].length, name: m[1] });
+  if (!found.length) return false;
+  found.sort((a, b) => a.index - b.index);
+  const latest = found[found.length - 1];
+  if (latest.name !== surname) return false;
+  const before = tail.slice(Math.max(0, latest.index - 30), latest.index);
+  if (/(?:\bnot|n't|\bnever|\bcannot|\bbefore i|\bwill not)\s+(?:now\s+)?$/.test(before)) return false;
+  // Only a short handoff may follow the introduction. If the chair goes on
+  // to address anyone else, or changes the subject, leave it for review.
+  let rest = tail.slice(latest.end);
+  rest = rest.replace(/^ from (?:the (?:great )?state of )?[a-z]+(?: [a-z]+)?(?=[.,])/, "");
+  const allowed = /^(?:for (?:a statement on the bill|an amendment|his amendment|her amendment|their amendment)|for (?:\d+|one|two|three|four|five|ten) minutes|you are recognized(?: for (?:\d+|five) minutes)?|your time starts now|please proceed|go ahead)$/;
+  return rest.split(/[.,:]/).map((part) => part.trim()).filter(Boolean).every((part) => allowed.test(part));
+}
+
 /** Committee chair / ranking member names from the transcript's member list. */
 export function committeeRoles(text) {
   const c = text.search(/C\s*O\s*N\s*T\s*E\s*N\s*T\s*S|CONTENTS/);
@@ -375,7 +435,7 @@ function flatIndex(raw) {
  * Who spoke the quote in a GovInfo hearing transcript?
  * { status: "match" | "other" | "unresolved", speaker, how }
  */
-export function speakerAttribution(sourceHtml, quote, personName) {
+export function speakerAttribution(sourceHtml, quote, personName, people = null) {
   const raw = htmlToText(sourceHtml);
   const surname = surnameOf(personName);
   if (!surname) return { status: "unresolved", speaker: null, how: "no politician name" };
@@ -408,6 +468,19 @@ export function speakerAttribution(sourceHtml, quote, personName) {
   if (last.kind === "unknown") return { status: "unresolved", speaker: last.label, how: "speaker label could not be parsed" };
   if (last.name) {
     if (nameMatches(last.name, surname)) return { status: "match", speaker: last.label, how: "speaker label" };
+    const labeled = fold(last.name).replace(/\s+of\s+[a-z'\-]+$/, "").trim();
+    if (adjacentTransposition(labeled, surname)) {
+      const previous = marks[marks.length - 2];
+      const preceding = previous?.kind === "turn" ? raw.slice(previous.at, last.at) : "";
+      const anotherKnownPerson = rosterSurnameCount(people, labeled) > 0;
+      const ambiguousTarget = rosterSurnameCount(people, surname) > 1;
+      // A repeated use of the variant spelling may identify a distinct person.
+      const variant = new RegExp("(^|[^a-z])" + labeled.replace(/[-']/g, "[-']?") + "([^a-z]|$)", "g");
+      const occurrences = [...fold(raw).matchAll(variant)].length;
+      if (people && !anotherKnownPerson && !ambiguousTarget && occurrences === 1 && introducedByPreviousTurn(preceding, surname))
+        return { status: "match", speaker: last.label, how: "transposed letters in speaker label; preceding turn introduced the politician" };
+      return { status: "unresolved", speaker: last.label, how: "speaker surname differs by transposed letters and could not be confirmed" };
+    }
     return { status: "other", speaker: last.label, how: "the transcript labels this turn as another speaker" };
   }
   const roles = committeeRoles(raw);
@@ -497,7 +570,7 @@ export function evaluateCard(card, ctx = {}) {
   let speaker = null;
   if (isGovinfoHearing(url)) {
     if (ctx.sourceText && qm.ok) {
-      speaker = speakerAttribution(ctx.sourceText, quote, people[pid]?.n || card?.politician);
+      speaker = speakerAttribution(ctx.sourceText, quote, people[pid]?.n || card?.politician, people);
       gates.speaker = speaker.status;
       if (speaker.status === "other") reasons.push("quote is spoken by someone else in the transcript (" + speaker.speaker + ")");
       else if (speaker.status !== "match") review.push("speaker unresolved: " + speaker.how + (speaker.speaker ? " (" + speaker.speaker + ")" : ""));
