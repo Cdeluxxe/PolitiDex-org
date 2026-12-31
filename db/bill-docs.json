@@ -47390,6 +47390,62 @@
    ],
    "rs": "https://www.congress.gov/nomination/119th-congress/11/22"
   },
+  "2022GS|H.B. 410": {
+   "s": "2022GS",
+   "n": "H.B. 410",
+   "c": "utah house",
+   "t": "Great Salt Lake Watershed Enhancement",
+   "m": [
+    {
+     "i": "Great Salt Lake",
+     "k": "great_salt_lake",
+     "l": "Created a $40 million water trust program to keep water flowing to the Great Salt Lake and its wetlands.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2022/bills/static/HB0410.html#:~:text=SEC.%204.",
+     "r": "Sec. 4"
+    },
+    {
+     "i": "Protect Public Lands",
+     "k": "lands_preserve",
+     "l": "Funded restoration of upstream habitat, uplands, and wetlands that protect the Great Salt Lake.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2022/bills/static/HB0410.html#:~:text=SEC.%204.",
+     "r": "Sec. 4"
+    },
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Funded projects that retain or enhance water flows and improve water quantity for the Great Salt Lake.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2022/bills/static/HB0410.html#:~:text=SEC.%204.",
+     "r": "Sec. 4"
+    }
+   ]
+  },
+  "2022GS|H.B. 429": {
+   "s": "2022GS",
+   "n": "H.B. 429",
+   "c": "utah house",
+   "t": "Great Salt Lake Amendments",
+   "m": [
+    {
+     "i": "Great Salt Lake",
+     "k": "great_salt_lake",
+     "l": "Required a water assessment and water budget for the Great Salt Lake watershed.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2022/bills/static/HB0429.html#:~:text=SEC.%202.",
+     "r": "Sec. 2"
+    },
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Required the state to measure available water and study stormwater rules that affect the lake water budget.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2022/bills/static/HB0429.html#:~:text=SEC.%202.",
+     "r": "Sec. 2"
+    }
+   ]
+  },
   "2023GS|H.B. 27": {
    "s": "2023GS",
    "n": "H.B. 27",
@@ -52861,9 +52917,33 @@
    "t": "Great Salt Lake Amendments",
    "m": [
     {
+     "i": "Energy & Resource Development",
+     "k": "lands_energy",
+     "l": "Clarified royalties on minerals taken from Great Salt Lake brine and sent them toward the lake account.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2023/bills/static/HB0513.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    },
+    {
+     "i": "Great Salt Lake",
+     "k": "great_salt_lake",
+     "l": "Let the state raise the causeway berm to manage salinity when Great Salt Lake levels hit an emergency trigger.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2023/bills/static/HB0513.html#:~:text=SEC.%209.",
+     "r": "Sec. 9"
+    },
+    {
+     "i": "Protect Public Lands",
+     "k": "lands_preserve",
+     "l": "Directed the causeway berm to be managed to protect the ecosystem of Gilbert Bay.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2023/bills/static/HB0513.html#:~:text=SEC.%208.",
+     "r": "Sec. 8"
+    },
+    {
      "i": "Water Conservation",
      "k": "water",
-     "l": "Required Great Salt Lake brine leases to minimize water depletion and let the state curtail production in a lake emergency.",
+     "l": "Sent specified Great Salt Lake mineral royalties to an account used to manage the lake water levels.",
      "d": "s",
      "u": "https://le.utah.gov/~2023/bills/hbillenr/HB0513.htm"
     }
@@ -53624,6 +53704,30 @@
     }
    ],
    "rs": "https://le.utah.gov/~2023/bills/static/SB0058.html"
+  },
+  "2023GS|S.B. 76": {
+   "s": "2023GS",
+   "n": "S.B. 76",
+   "c": "utah senate",
+   "t": "Water Amendments",
+   "m": [
+    {
+     "i": "Great Salt Lake",
+     "k": "great_salt_lake",
+     "l": "Required planners to consult the state on how land use and water plans may affect the Great Salt Lake.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2023/bills/static/SB0076.html#:~:text=SEC.%202.",
+     "r": "Sec. 2"
+    },
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Required city and county planners to consider regional water conservation goals in their general plans.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2023/bills/static/SB0076.html#:~:text=SEC.%202.",
+     "r": "Sec. 2"
+    }
+   ]
   },
   "2023GS|S.B. 88": {
    "s": "2023GS",
@@ -68156,6 +68260,30 @@
     }
    ],
    "rs": "https://le.utah.gov/~2025/bills/static/HB0513.html"
+  },
+  "2025GS|H.B. 520": {
+   "s": "2025GS",
+   "n": "H.B. 520",
+   "c": "utah house",
+   "t": "Water Entity Amendments",
+   "m": [
+    {
+     "i": "Great Salt Lake",
+     "k": "great_salt_lake",
+     "l": "Expanded Great Salt Lake Trust Council review of spending on lake water trust projects.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2025/bills/static/HB0520.html#:~:text=SEC.%206.",
+     "r": "Sec. 6"
+    },
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Kept the lake water trust using grant money to protect wetlands and carry out Great Salt Lake projects.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2025/bills/static/HB0520.html#:~:text=SEC.%205.",
+     "r": "Sec. 5"
+    }
+   ]
   },
   "2025GS|H.B. 528": {
    "s": "2025GS",

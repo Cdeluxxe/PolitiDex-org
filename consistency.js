@@ -22773,6 +22773,32 @@
     'H.R. 7148|119|transit':
       'Funds formula grants for local transit and provides $1.7 billion for grants to build and expand transit lines.',
     // COX UTAH WATER AND DATA CENTERS SLICE 1 (v668). Additional signed Utah bills, and S. 5848.
+    'H.B. 410|2022GS|great_salt_lake':
+      'Created a $40 million water trust program to keep water flowing to the Great Salt Lake and its wetlands.',
+    'H.B. 410|2022GS|water':
+      'Funded projects that retain or enhance water flows and improve water quantity for the Great Salt Lake.',
+    'H.B. 410|2022GS|lands_preserve':
+      'Funded restoration of upstream habitat, uplands, and wetlands that protect the Great Salt Lake.',
+    'H.B. 429|2022GS|great_salt_lake':
+      'Required a water assessment and water budget for the Great Salt Lake watershed.',
+    'H.B. 429|2022GS|water':
+      'Required the state to measure available water and study stormwater rules that affect the lake water budget.',
+    'H.B. 513|2023GS|great_salt_lake':
+      'Let the state raise the causeway berm to manage salinity when Great Salt Lake levels hit an emergency trigger.',
+    'H.B. 513|2023GS|water':
+      'Sent specified Great Salt Lake mineral royalties to an account used to manage the lake water levels.',
+    'H.B. 513|2023GS|lands_energy':
+      'Clarified royalties on minerals taken from Great Salt Lake brine and sent them toward the lake account.',
+    'H.B. 513|2023GS|lands_preserve':
+      'Directed the causeway berm to be managed to protect the ecosystem of Gilbert Bay.',
+    'H.B. 520|2025GS|great_salt_lake':
+      'Expanded Great Salt Lake Trust Council review of spending on lake water trust projects.',
+    'H.B. 520|2025GS|water':
+      'Kept the lake water trust using grant money to protect wetlands and carry out Great Salt Lake projects.',
+    'S.B. 76|2023GS|water':
+      'Required city and county planners to consider regional water conservation goals in their general plans.',
+    'S.B. 76|2023GS|great_salt_lake':
+      'Required planners to consult the state on how land use and water plans may affect the Great Salt Lake.',
     'S.B. 132|2025GS|datacenter_power':
       'Required large load customers to pay the incremental costs of the power facilities built to serve them.',
     'S.B. 132|2025GS|datacenter_growth':
