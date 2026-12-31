@@ -412,6 +412,13 @@
             "isPrimary": false,
             "plain": "Opens the ANWR Coastal Plain, previously closed to oil and gas development, to leasing.",
             "rationale": "sec 20001: Opens the ANWR Coastal Plain, previously closed to oil and gas development, to leasing."
+          },
+          {
+            "issueKey": "national_debt",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Cut individual and corporate tax rates without offsetting spending reductions, adding an estimated $1.9 trillion to federal deficits over ten years.",
+            "rationale": "Public Law 115-97 (Tax Cuts and Jobs Act of 2017) permanently lowered the corporate tax rate to 21 percent and reduced individual rates without offsetting revenue or spending cuts; CBO projected the law would increase federal deficits by $1.9 trillion over 2018–2028."
           }
         ],
         "status": [
@@ -619,13 +626,6 @@
             "rationale": "sec 1102: Creates the Paycheck Protection Program of forgivable loans to help small businesses keep workers paid."
           },
           {
-            "issueKey": "snap_benefits",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Provides an additional $15.81 billion for SNAP, mainly as a contingency reserve.",
-            "rationale": "Div. B, SNAP appropriation: Provides an additional $15.81 billion for SNAP, mainly as a contingency reserve."
-          },
-          {
             "issueKey": "veterans",
             "direction": "advances",
             "isPrimary": false,
@@ -659,6 +659,13 @@
             "isPrimary": false,
             "plain": "Provides $400 million in election security grants for the 2020 federal election cycle.",
             "rationale": "Div. B, Election Assistance Commission: Provides $400 million in election security grants for the 2020 federal election cycle."
+          },
+          {
+            "issueKey": "national_debt",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Enacted roughly $2.2 trillion in emergency pandemic spending, loans, and tax relief financed by federal borrowing without offsets.",
+            "rationale": "Public Law 116-136 (CARES Act, March 27, 2020) authorized roughly $2.2 trillion in deficit-financed emergency spending, Paycheck Protection Program loans, unemployment supplements, and tax relief without offsetting cuts or revenue."
           }
         ],
         "status": [
@@ -2555,6 +2562,13 @@
             "plain": "Directed the federal government into the running of elections that the Constitution leaves to the states — setting a ballot-receipt rule and conditioning federal election funding on state compliance.",
             "counts": "Running elections is the textbook case of a power left to the states. This order directs it from Washington — a ballot-receipt rule enforced against states, and federal election money conditioned on adopting a registration form the order rewrote.",
             "rationale": "The order directs the Election Assistance Commission to condition federal funds on state adoption of the national mail voter registration form as amended by the order, and directs the Attorney General to enforce against states that count absentee or mail ballots received after election day. Mapped opposes on the chip \"keep decisions with the states unless there’s a clear national reason for Washington to override them,\" which the order overrides by directing state election administration from Washington. Note the standing rows already on this document: a federal court has permanently enjoined parts of it. This mapping records what the order directed, and the standing rows record what survived."
+          },
+          {
+            "issueKey": "proof_of_citizenship",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Directed the Election Assistance Commission to require documentary proof of U.S. citizenship, such as a passport or REAL ID, to register on the national federal voter form.",
+            "rationale": "Section 2(a) of Executive Order 14248 directs the Election Assistance Commission within 30 days to update the national mail voter registration form to require documentary proof of U.S. citizenship."
           }
         ],
         "status": [
@@ -3036,6 +3050,34 @@
             "isPrimary": false,
             "plain": "Keeps the larger child tax credit from expiring after 2025 and raises it from $2,000 to $2,200 per child, with yearly inflation increases.",
             "rationale": "Sec. 70104 of Public Law 119-21 removes the 2025 expiry of the expanded child tax credit, raises it from $2,000 to $2,200 and indexes it to inflation; it also requires a Social Security number for at least one parent."
+          },
+          {
+            "issueKey": "snap_benefits",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Cut roughly $186 billion from SNAP food assistance over ten years by expanding work requirements up to age 64 and shifting administrative and benefit costs onto states.",
+            "rationale": "Title I, Subtitle A (Secs. 10101–10108) of Public Law 119-21 expands SNAP work requirements for able-bodied adults, restricts state waivers, and shifts a share of benefit and administrative costs to states — reductions the CBO estimates cut federal SNAP outlays by about $186 billion over ten years."
+          },
+          {
+            "issueKey": "debt_ceiling",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Raised the federal statutory debt limit by $5 trillion, allowing $5 trillion in additional federal borrowing.",
+            "rationale": "Section 72001 of Public Law 119-21 increases the statutory federal debt limit under 31 U.S.C. 3101(b) by $5 trillion."
+          },
+          {
+            "issueKey": "no_tax_on_tips",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Created a federal income tax deduction of up to $25,000 a year for qualified tip income from 2025 through 2028.",
+            "rationale": "Section 70201 of Public Law 119-21 establishes an above-the-line federal income tax deduction of up to $25,000 per year for qualified cash and charged tips for tax years 2025 through 2028, phasing out above $150,000 ($300,000 joint)."
+          },
+          {
+            "issueKey": "remittance_restrictions",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Imposed a 1 percent federal excise tax on cash and similar remittance transfers sent from the United States to recipients abroad.",
+            "rationale": "Section 70604 of Public Law 119-21 levies a 1 percent federal excise tax on remittance transfers funded with cash, money orders, or cashier's checks sent from the United States to foreign recipients."
           }
         ],
         "status": [
@@ -3169,6 +3211,13 @@
             "isPrimary": false,
             "plain": "Signed the GENIUS Act. Created the first federal legal framework for payment stablecoins, setting conditions under which companies can issue them.",
             "rationale": "Created the first federal legal framework for payment stablecoins, setting conditions under which companies can issue them."
+          },
+          {
+            "issueKey": "bitcoin_crypto_support",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Created the first federal legal framework for dollar-backed payment stablecoins, giving crypto issuers and banks clear federal and state licensing rules.",
+            "rationale": "Public Law 119-27 (GENIUS Act, signed July 18, 2025) establishes the first federal regulatory framework authorizing banks and licensed nonbank issuers to issue dollar-backed payment stablecoins backed 1-to-1 by reserves."
           }
         ],
         "status": [
@@ -3375,13 +3424,6 @@
             "plain": "Signed the funding law that bars federal funds from being used for any reduction in force, voids the reductions taken since October 1, 2025, and orders those employees reinstated with back pay. Signing it stopped workforce cuts rather than making them.",
             "counts": "Shrinking the federal payroll is a spending cut, and this issue counts it. This law bars reductions in force, voids the ones already taken and orders those employees reinstated with back pay.",
             "rationale": "Section 120(a) provides that no federal funds may be used to initiate, carry out, implement or otherwise notice a reduction in force to reduce the number of employees within any department, agency or office of the Federal Government, and section 120(b) applies that to all civilian positions without regard to the source of their funding. Section 120(e) provides that any reduction in force taken by an Executive Agency between October 1, 2025 and enactment \"shall have no force or effect\", requires each notice to be rescinded, returns the employee to employment status as of September 30, 2025 without interruption, and directs back pay."
-          },
-          {
-            "issueKey": "snap_benefits",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Funds SNAP food assistance for fiscal year 2026 with $107.5 billion.",
-            "rationale": "Div. B, Title IV appropriates $107,481,218,000 for the Supplemental Nutrition Assistance Program."
           },
           {
             "issueKey": "family_support",

@@ -157,7 +157,9 @@ const REKEY_RELS = [
   "netlify/database/migrations/20270101001074_exec_rekey_birthright_eos_14418_14419.sql",
   // Trump single-key audit: adds audited issue rows, removes mappings of
   // routine or unsupported orders, and corrects recorded directions and keys.
-  "netlify/database/migrations/20270101001091_trump_single_key_audit.sql"
+  "netlify/database/migrations/20270101001091_trump_single_key_audit.sql",
+  // Trump score distortions Group B: PL 119-21, EO 14248, PL 115-97/116-136, PL 119-27 mappings.
+  "netlify/database/migrations/20270101001124_trump_score_distortions_group_b.sql"
 ];
 const REKEY_SQL = REKEY_RELS.map(R).join("\n").replace(/^\s*--.*$/gm, "");
 const SEED_TEXT = R("db/exec-action-seed.json");
