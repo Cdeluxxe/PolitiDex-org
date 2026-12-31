@@ -59,14 +59,38 @@ ok("politician resolved by id or exact roster name");
   ok("cached transcript is not queued again");
 }
 
-// uploader gate refused (real uploaderCheck, third-party podcast channel)
+// any uploader channel is allowed when the title names the politician
 {
   const store = memStore();
   const r = await enqueueOne({ videoId: "Q8Qk_3a3lUw", personId: "vivek_ramaswamy" }, { store, oembed: meta("Vivek Ramaswamy: Trump | Lex Fridman Podcast #445", "Lex Fridman", "https://www.youtube.com/@lexfridman") });
+  assert.equal(r.status, "queued", JSON.stringify(r));
+  assert.equal(r.tier, "third_party");
+  const entry = await store.get(queueKey("Q8Qk_3a3lUw"), { type: "json" });
+  assert.equal(entry.src.authenticity.named_in_title, true);
+  assert.equal(entry.src.authenticity.uploader_allowlisted, undefined);
+  ok("podcast channel naming the politician is queued as a third-party video");
+}
+
+// title does not name the politician: refused and held for review
+{
+  const store = memStore();
+  const r = await enqueueOne({ videoId: "GGGGGGGGGG7", politician_id: "massie" }, { store, oembed: meta("Congress debates the debt", "Some Podcast", "https://www.youtube.com/@somepodcast") });
   assert.equal(r.status, "refused");
-  assert.match(r.reason, /not vivek_ramaswamy's verified channel/);
+  assert.equal(r.review, true);
+  assert.match(r.reason, /does not name Thomas Massie/);
+  assert.equal(await store.get(queueKey("GGGGGGGGGG7"), { type: "json" }), null);
+  const held = await store.get("review/GGGGGGGGGG7.json", { type: "json" });
+  assert.equal(held.status, "needs_review");
+  ok("a title that does not name the politician is refused and held for review");
+}
+
+// dry run of a refused title writes no review hold
+{
+  const store = memStore();
+  const r = await enqueueOne({ videoId: "HHHHHHHHHH8", politician_id: "massie" }, { store, dryRun: true, oembed: meta("Congress debates the debt", "Some Podcast", "https://www.youtube.com/@somepodcast") });
+  assert.equal(r.status, "refused");
   assert.equal(store.m.size, 0);
-  ok("non-allowlisted third-party uploader refused, nothing queued");
+  ok("dry run writes no review hold");
 }
 
 // allowlisted publisher naming the politician → queued as third party

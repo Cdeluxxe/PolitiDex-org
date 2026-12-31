@@ -40,6 +40,7 @@
 import { logCandidateStances, hasRulesFor, TOPIC_RULES, NO_POLE_TOPICS, SCORED_TOPICS, WEIGHTS } from "./stance-score-core.mjs";
 import { maybeWriteLockerItem, citationExcerpts } from "./evidence-locker-core.mjs";
 import { isCspanSource } from "./page-ownership.mjs";
+import { confirmVideoIdentity, isThirdPartyVideo, identityConfirmed, holdVideoForReview } from "./video-identity.mjs";
 
 export const TRANSCRIPT_STORE_NAME = "video-transcripts";
 export const TRANSCRIPT_PROVIDER = "gemini";
@@ -99,6 +100,7 @@ export function transcriptPrompt(name) {
     `\`speaker_is_politician\`: true only when the person speaking is ${name || "the politician who owns this channel"}; false for anyone else (a host, moderator, opponent, narrator, voice-over or crowd).`,
     "Optionally give `speaker_confidence`: \"low\" when you cannot tell from the video who is speaking that segment, else \"high\".",
     "Leave out music, sound effects and on-screen text that nobody says. If nobody speaks, return an empty list of segments.",
+    `Also return \`identity\`: { confirmed, identified_as, evidence, evidence_type, reason }. Set confirmed true only when this video itself shows that ${name || "the politician"} is the person speaking: a spoken introduction, welcome or address that names them, or an on-screen name label on the speaker. identified_as is the full name of the person identified. evidence is the exact spoken words of that introduction or address, copied from the transcript, or the exact on-screen label. evidence_type is "spoken" or "on_screen". If the video does not identify the speaker, set confirmed false and say why in reason. Never treat the host, interviewer, narrator or another guest as ${name || "the politician"}.`,
   ].join("\n");
 }
 
@@ -117,6 +119,18 @@ const RESPONSE_SCHEMA = {
     },
   },
   required: ["segments"],
+};
+
+const IDENTITY_SCHEMA = {
+  type: "OBJECT",
+  properties: {
+    confirmed: { type: "BOOLEAN" },
+    identified_as: { type: "STRING" },
+    evidence: { type: "STRING" },
+    evidence_type: { type: "STRING", enum: ["spoken", "on_screen", "none"] },
+    reason: { type: "STRING" },
+  },
+  required: ["confirmed"],
 };
 
 /**
@@ -140,7 +154,7 @@ export async function geminiGenerate({ videoId, name, model = TRANSCRIPT_MODEL, 
     }],
     config: {
       responseMimeType: "application/json",
-      responseSchema: RESPONSE_SCHEMA,
+      responseSchema: { ...RESPONSE_SCHEMA, properties: { ...RESPONSE_SCHEMA.properties, identity: IDENTITY_SCHEMA } },
       mediaResolution: "MEDIA_RESOLUTION_LOW",
       thinkingConfig: { thinkingLevel: "low" },
     },
@@ -264,7 +278,7 @@ export async function transcribeVideo(videoId, { name, generate = geminiGenerate
       : await call;
     const raw = normaliseSegments(out);
     const segments = startSeconds ? windowToVideoSeconds(raw, startSeconds) : raw;
-    return { ok: true, segments, text: segments.map((s) => s.text).join(" ") };
+    return { ok: true, segments, text: segments.map((s) => s.text).join(" "), identity: out?.identity && typeof out.identity === "object" ? out.identity : null };
   } catch (e) {
     return { ok: false, error: oneLine(e?.message || e).slice(0, 300) || "transcription failed" };
   } finally {
@@ -309,6 +323,8 @@ export const readTranscript = (store, videoId) => getJSON(store, cacheKey(videoI
 
 /** The politician's own segments of a cached transcript doc. */
 export const ownSegments = (doc) => segmentSeconds(doc).filter((s) => s.own !== false && s.text)
+  // Another channel's video: only turns confidently attributed to the politician.
+  .filter((s) => !doc?.third_party || (s.own === true && !s.low && !s.unflagged))
   // A cached segment with no own flag at all is an uncertain speaker, never assumed to be them.
   .map((s) => (s.own === true ? s : { ...s, low: true, unflagged: true }));
 
@@ -460,7 +476,7 @@ export function videoRecordKey(src, videoId) {
  * segments = [{ t, at }] (start second, character offset into body).
  */
 export function buildVideoRecord({ src, videoId, title = "", doc, fetchedAt, published = "", channel = "" }) {
-  const own = ownSegments(doc);
+  const own = ownSegments(isThirdPartyVideo(src) ? { ...doc, third_party: true } : doc);
   if (!own.length) return null;
   // The body is ONLY the politician's spoken words: the title is not speech,
   // and the sentence splitter would otherwise fold it into the first quote.
@@ -497,6 +513,7 @@ export function buildVideoRecord({ src, videoId, title = "", doc, fetchedAt, pub
     // Own-channel / institutional / third-party checks made before the video
     // was queued (raw-ingest-social.mjs uploaderCheck); audited on every item.
     ...(src.authenticity && typeof src.authenticity === "object" ? { authenticity: { ...src.authenticity } } : {}),
+    ...(doc.identity ? { identity: { ...doc.identity } } : {}),
     transcript: { provider: doc.provider || TRANSCRIPT_PROVIDER, model: doc.model || TRANSCRIPT_MODEL, transcribed_at: doc.transcribed_at || null, own_segments: own.length, all_segments: (doc.segments || []).length, ...versionFields(doc), ...(own.some((s) => s.low) ? { low_confidence_segments: own.filter((s) => s.low).length } : {}) },
   };
 }
@@ -670,7 +687,7 @@ export function windowRecord(rec, w, of, topic = rec.topic) {
  * scored in time windows (see above).
  */
 export function scoreRecordCandidates(rec, { log = console.log } = {}) {
-  return scoreWholeOrWindows(rec, { log }).map((x) => thirdPartyRule(uncertainSpeaker(x, rec, { log }), rec, { log }));
+  return scoreWholeOrWindows(rec, { log }).map((x) => thirdPartyRule(uncertainSpeaker(x, rec, { log }), rec, { log })).filter((x) => !x.unpublished);
 }
 
 // ── Speaker confidence ─────────────────────────────────────────────────────
@@ -721,62 +738,27 @@ function uncertainSpeaker(x, rec, { log }) {
   return down(`${cited?.low ? "the cited words are in a segment whose speaker the transcriber marked uncertain" : `${lows} of ${segs.length} of the politician's segments have an uncertain speaker`} in a video with other speakers`);
 }
 
-// ── Authentic third-party video (publisher allowlist) ──────────────────────
-// A video uploaded by an allowlisted publisher (db/video-publishers.json), not
-// by the politician. It counts only when EVERY check holds; the checks are
-// stamped on the candidate (authenticity.checks) and the Locker item for audit:
-//   · uploader_allowlisted — uploader on the allowlist (checked before queueing);
-//   · named_in_title — the politician is named in the video title;
-//   · transcript_current — transcribed with the current prompt (speaker confidence);
-//   · speaker_high_confidence — the cited words are flagged as theirs with high
-//     confidence, and under LOW_SPEAKER_SHARE of their segments are uncertain;
-//   · corroborated — when the publisher's own transcript text is on the record,
-//     the cited quote is in it (a mismatch reads as a mention).
-// A failed check reads the item as a mention. With no corroboration the clear
-// read is capped at THIRD_PARTY_UNCORROBORATED_MAX: a weak item, never strong.
-export const THIRD_PARTY_UNCORROBORATED_MAX = 0.6;
-const squash = (t) => foldText(t).replace(/[^a-z0-9' ]/g, " ").replace(/\s+/g, " ").trim();
-export function quoteInText(text, excerpt) {
-  const needle = squash(String(excerpt || "").replace(/…\s*$/, "")).slice(0, 80);
-  if (needle.length < 12) return false;
-  return squash(text).includes(needle);
-}
+// ── Third-party channel video: the politician's own words ──────────────────
+// A video from any other channel (a podcast, a show, an interview) counts as
+// the politician's own primary-source words when identity is confirmed:
+// the title names them, and Gemini's identification is verified against the
+// transcript (video-identity.mjs). The body already holds only turns
+// confidently attributed to them. A confirmed video is scored like their own
+// channel, with no weak-confidence cap.
+// When identity is not confirmed, nothing from the video is published; the
+// worker holds it for admin review and logs the reason.
 export function thirdPartyRule(x, rec, { log = () => {} } = {}) {
-  const a = rec?.authenticity;
-  if (rec?.type !== "video" || a?.tier !== "third_party") return x;
+  if (rec?.type !== "video" || !isThirdPartyVideo(rec)) return x;
   const c = x.candidate;
-  const segs = Array.isArray(rec.segments) ? rec.segments : [];
-  const checks = {
-    uploader_allowlisted: a.uploader_allowlisted === true,
-    named_in_title: a.named_in_title === true,
-    transcript_current: rec.transcript?.prompt_version === TRANSCRIPT_PROMPT_VERSION,
-    speaker_high_confidence: null,
-    corroborated: null,
-  };
-  const stamp = (cand, extra = {}) => ({ ...cand, authenticity: { ...a, checks, ...extra } });
-  if (!CLEAR(c)) return { ...x, candidate: stamp(c) };
-  const cited = videoExcerptSegment(x.raw, c.sources?.[0]?.excerpt);
-  const lows = segs.filter((s) => s.low || s.unflagged).length;
-  checks.speaker_high_confidence = !!cited && !cited.low && !cited.unflagged && lows / Math.max(1, segs.length) < LOW_SPEAKER_SHARE;
-  const text = rec.corroboration?.text;
-  if (typeof text === "string" && text.trim()) checks.corroborated = quoteInText(text, c.sources?.[0]?.excerpt);
-  const fail = !checks.uploader_allowlisted ? "the uploader is not on the publisher allowlist"
-    : !checks.named_in_title ? "the politician is not named in the video title"
-    : !checks.transcript_current ? "the transcript predates speaker confidence"
-    : !checks.speaker_high_confidence ? "the cited words are not attributed to the politician with high confidence"
-    : checks.corroborated === false ? "the quote does not match the publisher's own transcript"
-    : null;
+  const identity = rec.identity;
+  if (identityConfirmed(identity, rec.politician_id)) {
+    return { ...x, candidate: { ...c, authenticity: { ...(rec.authenticity || {}), identity, passed: true } } };
+  }
+  const reason = identity?.reason || "the speaker's identity is not confirmed";
   const id = `${rec.politician_id}|${c.topic}${rec.source_id ? "|" + rec.source_id : ""}`;
-  if (fail) {
-    log(`stance-score: THIRD-PARTY VIDEO ${id} — ${c.position} ${c.confidence} read as a mention: ${fail}`);
-    const m = toMention(x, c, `third-party video: ${fail}`);
-    return { ...m, candidate: stamp(m.candidate, { passed: false, failed: fail }) };
-  }
-  if (checks.corroborated !== true && c.confidence > THIRD_PARTY_UNCORROBORATED_MAX) {
-    log(`stance-score: THIRD-PARTY VIDEO ${id} — ${c.position} capped ${c.confidence} → ${THIRD_PARTY_UNCORROBORATED_MAX}: no publisher transcript corroborates the quote`);
-    return { ...x, candidate: stamp({ ...c, confidence: THIRD_PARTY_UNCORROBORATED_MAX, confidence_reason: `${c.confidence_reason}; third-party video not corroborated by a publisher transcript: capped at ${THIRD_PARTY_UNCORROBORATED_MAX} (weak)` }, { passed: true, cap: "weak" }) };
-  }
-  return { ...x, candidate: stamp(c, { passed: true }) };
+  log(`stance-score: IDENTITY REVIEW ${id} — not published: ${reason}`);
+  const m = toMention(x, c, `identity not confirmed: ${reason}`);
+  return { ...m, candidate: { ...m.candidate, authenticity: { ...(rec.authenticity || {}), identity: identity || null, passed: false, failed: reason, review: true } }, unpublished: true };
 }
 
 function scoreWholeOrWindows(rec, { log }) {
@@ -1007,11 +989,18 @@ export async function processTranscriptQueue({
           const own = tr.segments.filter((s) => s.own).length;
           doc = { video_id: videoId, politician_id: pid, status: tr.segments.length ? "ok" : "empty", provider: TRANSCRIPT_PROVIDER, model: TRANSCRIPT_MODEL, prompt_version: TRANSCRIPT_PROMPT_VERSION, schema_version: TRANSCRIPT_SCHEMA_VERSION, transcribed_at: now().toISOString(), speaker: name, max_seconds: readTo, ...(windowsRead > 1 ? { windows_read: windowsRead } : {}), time_format: TIME_FORMAT, segments: tr.segments,
             ...(previous ? { previous } : {}) };
+          if (isThirdPartyVideo(entry.src)) {
+            doc.identity = confirmVideoIdentity({ identity: tr.identity, title: entry.title, name, politician_id: pid, segments: tr.segments });
+          }
           log(`video-transcribe: OK ${pid} ${watchUrl(videoId)} — ${tr.segments.length} segment(s), ${own} by ${name}`);
         }
         try { await store.setJSON(cacheKey(videoId), doc); } catch (e) { log(`video-transcribe: cache write failed for ${videoId} — ${e?.message || e}`); }
       }
-      if (hasOwnSpeech(doc) && rawStore) {
+      if (isThirdPartyVideo(entry.src) && doc?.status !== "failed" && !identityConfirmed(doc?.identity, pid)) {
+        const reason = doc?.identity?.reason || "the transcript does not confirm that the politician is the speaker";
+        await holdVideoForReview(store, { videoId, src: entry.src, title: entry.title, channel: entry.channel, reason }, log);
+        summary.review = (summary.review || 0) + 1;
+      } else if (hasOwnSpeech(doc) && rawStore) {
         const rec = buildVideoRecord({ src: entry.src, videoId, title: entry.title, doc, fetchedAt: now().toISOString(), published: entry.published, channel: entry.channel });
         const rk = videoRecordKey(entry.src, videoId);
         try {

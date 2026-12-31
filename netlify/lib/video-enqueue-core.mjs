@@ -10,14 +10,17 @@
 //
 // Same gates as the raw-ingest pull of a cited video (pullYouTubeVideo):
 //   · C-SPAN is never a source;
-//   · the uploader must be the politician's verified channel, an institutional
-//     channel, or an allowlisted publisher whose title names the politician
-//     (uploaderCheck). Anything else is refused and never queued.
+//   · any uploader channel is allowed, including podcasts and shows, when the
+//     video is the politician's own channel, an institutional channel, or a
+//     title that names the politician. The transcript later confirms that the
+//     politician is the speaker before anything is published. A title that
+//     does not name them is held for admin review and never queued.
 // Idempotent: a video already queued, or already transcribed (cached), is
 // reported as such and nothing is written.
 import { createHash } from "node:crypto";
 import { enqueueTranscript, readTranscript, queueKey, cacheKey, TRANSCRIPT_STORE_NAME } from "./video-transcripts.mjs";
 import { uploaderCheck } from "./raw-ingest-social.mjs";
+import { holdVideoForReview, identityReviewKey } from "./video-identity.mjs";
 import { fetchOEmbed } from "./youtube-oembed.mjs";
 import { ownYouTubeChannels, politicianNameOf, ROSTER } from "./raw-ingest-core.mjs";
 import { topicForTitle, speechKindOf, INSTITUTIONAL_CHANNELS } from "./raw-ingest-video.mjs";
@@ -90,12 +93,15 @@ export async function enqueueOne(v, { store, fetch = globalThis.fetch, dryRun = 
   const src0 = { politician_id: pid, url: watchUrl(videoId), ...(inst ? { institutional: true } : {}) };
   const up = await check(src0, meta, { fetch, ownChannels: ownYouTubeChannels(pid), politicianName: politicianNameOf(pid) });
   const info = { title: meta.title, channel: meta.channel, channel_url: meta.channelUrl };
-  if (!up.ok) return { ...base, ...info, status: up.retry ? "retry" : "refused", reason: up.reason };
+  if (!up.ok) {
+    if (up.review && !dryRun) await holdVideoForReview(store, { videoId, src: { politician_id: pid, url: watchUrl(videoId) }, title: meta.title, channel: meta.channel, reason: up.reason }, console.log);
+    return { ...base, ...info, status: up.retry ? "retry" : "refused", reason: up.reason, ...(up.review ? { review: true } : {}) };
+  }
 
   const tier = up.authenticity?.tier;
   const kind = speechKindOf(meta.title);
   const source_type = tier === "third_party"
-    ? `third-party video (${up.authenticity.publisher}) — ${up.authenticity.publisher_kind || "news"}`
+    ? `third-party video (${up.authenticity.publisher}) — ${up.authenticity.publisher_kind || "interview"}`
     : tier === "institutional"
       ? `official ${inst?.chamber === "senate" ? "Senate" : "House"} ${inst?.kind === "conference" ? "party conference" : "committee"} video (${inst?.label || meta.channel}) — ${kind}`
       : `official YouTube video (own channel) — ${kind}`;
@@ -121,6 +127,8 @@ export async function statusOf(videoId, { store, rawStore = null, lockerStore = 
   out.queued = !!q;
   if (q) out.queue_entry = { queued_at: q.queued_at || null, attempts: q.attempts ?? 0, politician_id: q.src?.politician_id || null, last_error: q.last_error || null, requested_by: q.src?.authenticity?.requested_by || null };
   const c = await readTranscript(store, videoId).catch(() => null);
+  const held = await getJSON(store, identityReviewKey(videoId));
+  out.review = held ? { status: held.status || "needs_review", reason: held.reason || null, politician_id: held.politician_id || null, held_at: held.held_at || null } : null;
   out.transcript = c ? { status: c.status || null, transcribed_at: c.transcribed_at || null, segments: (c.segments || []).length, own_segments: (c.segments || []).filter((s) => s.own !== false).length, politician_id: c.politician_id || null, error: c.error || null, attempts: c.attempts ?? null } : null;
   const p = pid || q?.src?.politician_id || c?.politician_id || null;
   if (p && rawStore) {
