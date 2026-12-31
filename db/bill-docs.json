@@ -47390,6 +47390,46 @@
    ],
    "rs": "https://www.congress.gov/nomination/119th-congress/11/22"
   },
+  "2021GS|H.B. 223": {
+   "s": "2021GS",
+   "n": "H.B. 223",
+   "c": "utah house",
+   "t": "Alternative Fuel Incentives Amendments",
+   "m": [
+    {
+     "i": "Expand Domestic Energy Production",
+     "k": "energy_production",
+     "l": "Created income tax credits for systems that produce hydrogen.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2021/bills/static/HB0223.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    }
+   ]
+  },
+  "2021GS|H.B. 388": {
+   "s": "2021GS",
+   "n": "H.B. 388",
+   "c": "utah house",
+   "t": "State Energy Policy Amendments",
+   "m": [
+    {
+     "i": "Energy Independence",
+     "k": "enviro_energy",
+     "l": "Added pumped storage, hydrogen, and energy reserves to the state energy policy.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2021/bills/static/HB0388.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    },
+    {
+     "i": "Expand Domestic Energy Production",
+     "k": "energy_production",
+     "l": "Added pumped storage and hydrogen systems to the state energy policy.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2021/bills/static/HB0388.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    }
+   ]
+  },
   "2021GS|S.B. 199": {
    "s": "2021GS",
    "n": "S.B. 199",
@@ -52408,6 +52448,22 @@
    ],
    "rs": "https://le.utah.gov/~2023/bills/static/HB0386.html"
   },
+  "2023GS|H.B. 389": {
+   "s": "2023GS",
+   "n": "H.B. 389",
+   "c": "utah house",
+   "t": "Electrical Power Delivery Quality Amendments",
+   "m": [
+    {
+     "i": "Power Grid Reliability",
+     "k": "grid_reliability",
+     "l": "Required certain electric utilities to prepare a power delivery quality plan.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2023/bills/static/HB0389.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    }
+   ]
+  },
   "2023GS|H.B. 398": {
    "s": "2023GS",
    "n": "H.B. 398",
@@ -52791,9 +52847,17 @@
     {
      "i": "Expand Domestic Energy Production",
      "k": "energy_production",
-     "l": "Required a project entity to give lawmakers 180 days’ notice before decommissioning a coal-powered generating plant.",
+     "l": "Required advance notice before a coal-powered generation facility is decommissioned.",
      "d": "s",
      "u": "https://le.utah.gov/~2023/bills/static/HB0425.html"
+    },
+    {
+     "i": "Power Grid Reliability",
+     "k": "grid_reliability",
+     "l": "Required 180 days notice before shutting down a coal-powered generation facility.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2023/bills/static/HB0425.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
     }
    ],
    "st": "enacted",
@@ -52858,6 +52922,22 @@
     }
    ],
    "rs": "https://le.utah.gov/~2023/bills/static/HB0425.html"
+  },
+  "2023GS|H.B. 426": {
+   "s": "2023GS",
+   "n": "H.B. 426",
+   "c": "utah house",
+   "t": "Statewide Energy Policy Amendments",
+   "m": [
+    {
+     "i": "Expand Domestic Energy Production",
+     "k": "energy_production",
+     "l": "Required a strategic energy plan and created an energy research grant program.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2023/bills/static/HB0426.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    }
+   ]
   },
   "2023GS|H.B. 427": {
    "s": "2023GS",
@@ -57555,6 +57635,22 @@
    ],
    "rs": "https://le.utah.gov/~2024/bills/static/HB0119.html"
   },
+  "2024GS|H.B. 124": {
+   "s": "2024GS",
+   "n": "H.B. 124",
+   "c": "utah house",
+   "t": "Energy Infrastructure Amendments",
+   "m": [
+    {
+     "i": "Expand Domestic Energy Production",
+     "k": "energy_production",
+     "l": "Updated the high cost infrastructure tax credit for energy infrastructure projects.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2024/bills/static/HB0124.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    }
+   ]
+  },
   "2024GS|H.B. 137": {
    "s": "2024GS",
    "n": "H.B. 137",
@@ -60307,6 +60403,22 @@
     }
    ],
    "rs": "https://le.utah.gov/~2024/bills/static/HB0409.html"
+  },
+  "2024GS|H.B. 410": {
+   "s": "2024GS",
+   "n": "H.B. 410",
+   "c": "utah house",
+   "t": "Utah San Rafael State Energy Lab",
+   "m": [
+    {
+     "i": "Expand Domestic Energy Production",
+     "k": "energy_production",
+     "l": "Created the Utah San Rafael Energy Lab and an energy research fund.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2024/bills/static/HB0410.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    }
+   ]
   },
   "2024GS|H.B. 424": {
    "s": "2024GS",
@@ -63440,6 +63552,22 @@
    ],
    "rs": "https://le.utah.gov/~2024/bills/static/SB0211.html"
   },
+  "2024GS|S.B. 214": {
+   "s": "2024GS",
+   "n": "S.B. 214",
+   "c": "utah senate",
+   "t": "Community Renewable Energy Amendments",
+   "m": [
+    {
+     "i": "Energy Independence",
+     "k": "enviro_energy",
+     "l": "Removed the requirement that cities and counties adopt a 100 percent renewable energy goal.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2024/bills/static/SB0214.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    }
+   ]
+  },
   "2024GS|S.B. 224": {
    "s": "2024GS",
    "n": "S.B. 224",
@@ -66516,6 +66644,30 @@
    ],
    "rs": "https://le.utah.gov/~2025/bills/static/HB0246.html"
   },
+  "2025GS|H.B. 249": {
+   "s": "2025GS",
+   "n": "H.B. 249",
+   "c": "utah house",
+   "t": "Nuclear Power Amendments",
+   "m": [
+    {
+     "i": "Expand Domestic Energy Production",
+     "k": "energy_production",
+     "l": "Created the Utah Energy Council and electrical energy development zones.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2025/bills/static/HB0249.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    },
+    {
+     "i": "Nuclear Power",
+     "k": "nuclear_power",
+     "l": "Created a Nuclear Energy Consortium to advance nuclear energy development in Utah.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2025/bills/static/HB0249.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    }
+   ]
+  },
   "2025GS|H.B. 250": {
    "s": "2025GS",
    "n": "H.B. 250",
@@ -68016,6 +68168,22 @@
     }
    ],
    "rs": "https://le.utah.gov/~2025/bills/static/HB0332.html"
+  },
+  "2025GS|H.B. 340": {
+   "s": "2025GS",
+   "n": "H.B. 340",
+   "c": "utah house",
+   "t": "Solar Power Amendments",
+   "m": [
+    {
+     "i": "Energy Independence",
+     "k": "enviro_energy",
+     "l": "Exempted portable solar generation devices from utility interconnection requirements.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2025/bills/static/HB0340.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    }
+   ]
   },
   "2025GS|H.B. 350": {
    "s": "2025GS",
@@ -74029,6 +74197,22 @@
    ],
    "rs": "https://le.utah.gov/~2026/bills/static/HB0076.html"
   },
+  "2026GS|H.B. 78": {
+   "s": "2026GS",
+   "n": "H.B. 78",
+   "c": "utah house",
+   "t": "Nuclear Regulatory Amendments",
+   "m": [
+    {
+     "i": "Nuclear Power",
+     "k": "nuclear_power",
+     "l": "Created a state Nuclear Energy Regulatory Office for nuclear licensing and oversight.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2026/bills/static/HB0078.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    }
+   ]
+  },
   "2026GS|H.B. 93": {
    "s": "2026GS",
    "n": "H.B. 93",
@@ -74179,6 +74363,22 @@
     }
    ],
    "rs": "https://le.utah.gov/~2026GS/bills/static/HB0187.html"
+  },
+  "2026GS|H.B. 238": {
+   "s": "2026GS",
+   "n": "H.B. 238",
+   "c": "utah house",
+   "t": "Utah Energy Generation and Transmission Planning",
+   "m": [
+    {
+     "i": "Power Grid Reliability",
+     "k": "grid_reliability",
+     "l": "Required state participation in regional transmission organizations used by Utah utilities.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2026/bills/static/HB0238.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    }
+   ]
   },
   "2026GS|H.B. 247": {
    "s": "2026GS",
@@ -74721,6 +74921,30 @@
    ],
    "rs": "https://le.utah.gov/~2026/bills/static/HB0507.html"
   },
+  "2026GS|H.B. 514": {
+   "s": "2026GS",
+   "n": "H.B. 514",
+   "c": "utah house",
+   "t": "Utah Energy Council Amendments",
+   "m": [
+    {
+     "i": "Expand Domestic Energy Production",
+     "k": "energy_production",
+     "l": "Created an energy infrastructure district that can own and operate generation and transmission facilities.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2026/bills/static/HB0514.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    },
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Let a new energy district acquire water rights for energy facilities, with no limit on depletion.",
+     "d": "o",
+     "u": "https://le.utah.gov/~2026/bills/static/HB0514.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    }
+   ]
+  },
   "2026GS|H.B. 585": {
    "s": "2026GS",
    "n": "H.B. 585",
@@ -74842,6 +75066,38 @@
     }
    ],
    "rs": "https://le.utah.gov/~2026GS/bills/static/SB0046.html"
+  },
+  "2026GS|S.B. 135": {
+   "s": "2026GS",
+   "n": "S.B. 135",
+   "c": "utah senate",
+   "t": "Nuclear Reprocessing Amendments",
+   "m": [
+    {
+     "i": "Data Centers & AI Growth",
+     "k": "datacenter_growth",
+     "l": "Required a review of barriers to co-locating data centers with nuclear power generation.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2026/bills/static/SB0135.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    },
+    {
+     "i": "Nuclear Power",
+     "k": "nuclear_power",
+     "l": "Authorized the state energy office to coordinate nuclear fuel recycling facility development.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2026/bills/static/SB0135.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    },
+    {
+     "i": "Nuclear Waste Storage",
+     "k": "nuclear_waste_storage",
+     "l": "Authorized planning for nuclear fuel recycling facilities in the state.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2026/bills/static/SB0135.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    }
+   ]
   },
   "2026GS|S.B. 252": {
    "s": "2026GS",

@@ -22773,6 +22773,46 @@
     'H.R. 7148|119|transit':
       'Funds formula grants for local transit and provides $1.7 billion for grants to build and expand transit lines.',
     // COX UTAH WATER AND DATA CENTERS SLICE 1 (v668). Additional signed Utah bills, and S. 5848.
+    'H.B. 223|2021GS|energy_production':
+      'Created income tax credits for systems that produce hydrogen.',
+    'H.B. 388|2021GS|energy_production':
+      'Added pumped storage and hydrogen systems to the state energy policy.',
+    'H.B. 388|2021GS|enviro_energy':
+      'Added pumped storage, hydrogen, and energy reserves to the state energy policy.',
+    'H.B. 389|2023GS|grid_reliability':
+      'Required certain electric utilities to prepare a power delivery quality plan.',
+    'H.B. 425|2023GS|grid_reliability':
+      'Required 180 days notice before shutting down a coal-powered generation facility.',
+    'H.B. 425|2023GS|energy_production':
+      'Required advance notice before a coal-powered generation facility is decommissioned.',
+    'H.B. 426|2023GS|energy_production':
+      'Required a strategic energy plan and created an energy research grant program.',
+    'H.B. 124|2024GS|energy_production':
+      'Updated the high cost infrastructure tax credit for energy infrastructure projects.',
+    'H.B. 410|2024GS|energy_production':
+      'Created the Utah San Rafael Energy Lab and an energy research fund.',
+    'S.B. 214|2024GS|enviro_energy':
+      'Removed the requirement that cities and counties adopt a 100 percent renewable energy goal.',
+    'H.B. 249|2025GS|nuclear_power':
+      'Created a Nuclear Energy Consortium to advance nuclear energy development in Utah.',
+    'H.B. 249|2025GS|energy_production':
+      'Created the Utah Energy Council and electrical energy development zones.',
+    'H.B. 340|2025GS|enviro_energy':
+      'Exempted portable solar generation devices from utility interconnection requirements.',
+    'H.B. 78|2026GS|nuclear_power':
+      'Created a state Nuclear Energy Regulatory Office for nuclear licensing and oversight.',
+    'H.B. 238|2026GS|grid_reliability':
+      'Required state participation in regional transmission organizations used by Utah utilities.',
+    'S.B. 135|2026GS|nuclear_power':
+      'Authorized the state energy office to coordinate nuclear fuel recycling facility development.',
+    'S.B. 135|2026GS|nuclear_waste_storage':
+      'Authorized planning for nuclear fuel recycling facilities in the state.',
+    'S.B. 135|2026GS|datacenter_growth':
+      'Required a review of barriers to co-locating data centers with nuclear power generation.',
+    'H.B. 514|2026GS|energy_production':
+      'Created an energy infrastructure district that can own and operate generation and transmission facilities.',
+    'H.B. 514|2026GS|water':
+      'Let a new energy district acquire water rights for energy facilities, with no limit on depletion.',
     'H.B. 393|2022GS|water':
       'Required a study of how cooling power plants and making hydrogen affect the water cycle.',
     'H.B. 61|2024GS|water':
