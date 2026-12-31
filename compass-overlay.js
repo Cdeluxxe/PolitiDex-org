@@ -5876,7 +5876,9 @@
         } catch (e) {}
       }
     }
-    if (step && (step.section || step.topic)) {
+    // A step that names its own selectors waits for them (late sections such as
+    // the AIPAC filings block) instead of settling for the broader section.
+    if (step && step.topic) {
       try {
         var hf = handsFreeResolveElement({
           section: step.section || '',

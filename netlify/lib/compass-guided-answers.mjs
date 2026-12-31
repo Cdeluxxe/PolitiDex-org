@@ -131,7 +131,7 @@ export function buildAipacGuidedPlan({ person, hasFilings, directCount = 0, udpC
         {
           id: "aipac_filings",
           label: "AIPAC & UDP FEC filings",
-          selectors: ["section.pdx-afec", "#pdx-money-glance", "#pdxsec-funding"],
+          selectors: ["section.pdx-afec"],
           fallbackSelectors: ["#pdx-money-glance", "#pdxsec-funding", "#modal-body", "main"],
           section: "money",
           waitMs: 12000,
