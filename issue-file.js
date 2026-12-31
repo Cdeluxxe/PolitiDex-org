@@ -646,27 +646,101 @@
     var label = pct >= 85 ? 'Backed up' : pct >= 70 ? 'Mostly backs it up' : pct >= 50 ? 'Mixed record' : pct >= 30 ? 'Mostly contradicts' : 'Says one thing, does another';
     return { label: label, color: '#e2e8f0' };
   }
-  function dcEnsureScores() {
-    if (window.PDXBranchFair || _dcBfLoading || typeof document === 'undefined') return;
+  var _dcPid = '', _dcOwnEngine = false;
+  function dcPending() { return _dcOwnEngine && !_dcReady; }
+  var _dcReady = false;
+  function dcRefresh() {
+    if (typeof document === 'undefined') return;
+    try { refreshFamilyDc(); } catch (e0) {}
+    var groups = document.querySelectorAll('.pdxif-dc[data-pdx-dc-key]');
+    for (var i = 0; i < groups.length; i++) {
+      var g = groups[i];
+      if (g.parentNode && g.parentNode.hasAttribute && g.parentNode.hasAttribute('data-pdx-family-dc')) continue;
+      var key = g.getAttribute('data-pdx-dc-key');
+      var tmp = document.createElement('div');
+      tmp.innerHTML = dcGroupHtml(key);
+      var next = tmp.firstChild;
+      if (!next) continue;
+      var oldD = g.querySelector('details');
+      var newD = next.querySelector('details');
+      if (oldD && newD) newD.open = oldD.open;
+      if (next.outerHTML !== g.outerHTML) g.parentNode.replaceChild(next, g);
+    }
+  }
+  function dcEnsureScores(pid) {
+    if (_dcBfLoading || typeof document === 'undefined') return;
+    if (window.PDXBranchFair && window.PDXWordAction) return;
     _dcBfLoading = true;
+    _dcPid = pid || '';
     try {
-      var sc = document.createElement('script');
-      sc.src = '/wva-branch-fair.js'; sc.defer = true;
-      sc.onload = function () {
-        try { refreshFamilyDc(); } catch (e0) {}
-        try { if (_key) repaint(); } catch (e) {}
-      };
-      (document.head || document.documentElement).appendChild(sc);
-    } catch (e) {}
+      var files = [];
+      function have(src) {
+        var all = document.getElementsByTagName('script');
+        for (var i = 0; i < all.length; i++) {
+          if (String(all[i].src || '').split('?')[0].slice(-src.length) === src) return true;
+        }
+        return false;
+      }
+      if (!window.PDXWordAction) {
+        _dcOwnEngine = true;
+        ['/acct-spotlight-data.js', '/exec-action-data.js', '/exec-record.js', '/exec-record-ui.js', '/word-action.js'].forEach(function (f) {
+          if (!have(f)) files.push(f);
+        });
+      }
+      if (!window.PDXBranchFair) files.push('/wva-branch-fair.js');
+      function load(f) {
+        return new Promise(function (resolve) {
+          var sc = document.createElement('script');
+          sc.src = f; sc.async = false;
+          sc.onload = function () { resolve(true); };
+          sc.onerror = function () { resolve(false); };
+          (document.head || document.documentElement).appendChild(sc);
+        });
+      }
+      var record = Promise.resolve(null);
+      if (_dcOwnEngine && _dcPid && typeof fetch === 'function') {
+        record = fetch('/api/voting-record/member/' + encodeURIComponent(_dcPid) + '?pageSize=1000', { headers: { accept: 'application/json' } })
+          .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+      }
+      var chain = Promise.resolve();
+      files.forEach(function (f) { chain = chain.then(function () { return load(f); }); });
+      Promise.all([chain, record]).then(function (res) {
+        var vr = res[1];
+        try {
+          if (_dcOwnEngine && vr && Array.isArray(vr.items) && window.PDXVotingRecord && typeof window.PDXVotingRecord.noteMember === 'function') {
+            window.PDXVotingRecord.noteMember(_dcPid, vr.items);
+          }
+        } catch (e) {}
+        _dcReady = true;
+        dcRefresh();
+      }).catch(function () { _dcReady = true; try { dcRefresh(); } catch (e) {} });
+    } catch (e) { _dcReady = true; }
+  }
+  function dcProfileLens(pid) {
+    var VR = window.PDXVotingRecord, BF = window.PDXBranchFair;
+    if (!_dcOwnEngine || !VR || !BF || typeof VR.withBillFocusLens !== 'function') return null;
+    try {
+      var c = typeof VR.billFocusCounts === 'function' ? VR.billFocusCounts(pid) : null;
+      if (!c) return null;
+      if (typeof VR.usesExecutiveLenses === 'function' && VR.usesExecutiveLenses(pid)) {
+        var e = BF.lensScores(pid).bundled;
+        return c.bundled > 0 && e && typeof e.pct === 'number' ? 'bundled' : 'all';
+      }
+      var execOnly = typeof window.PDXRecordWording === 'function' && window.PDXRecordWording(pid) === 'exec';
+      return !execOnly && c.focused > 0 ? 'focused' : 'all';
+    } catch (e2) { return null; }
   }
   function dcGroupScore(pid, keys) {
     var BF = window.PDXBranchFair;
     if (!pid || !BF || typeof BF.groupScore !== 'function') return null;
     try {
-      var g = BF.groupScore(pid, function (k, it) { return keys.indexOf((it.test && it.test.parentKey) || k) !== -1; });
+      var read = function () { return BF.groupScore(pid, function (k, it) { return keys.indexOf((it.test && it.test.parentKey) || k) !== -1; }); };
+      var lens = _dcLens[pid];
+      var g = lens ? window.PDXVotingRecord.withBillFocusLens(lens, read) : read();
       return g && typeof g.pct === 'number' ? g : null;
     } catch (e) { return null; }
   }
+  var _dcLens = {};
   function dcGroupHtml(key) {
     try {
       var k = String(key || '');
@@ -675,8 +749,9 @@
       var M = window.ISSUE_MAP || {};
       var pid = '';
       try { var pm = /[?&]pid=([^&#]*)/.exec((window.location && window.location.search) || ''); if (pm) pid = decodeURIComponent(pm[1]); } catch (e1) {}
-      if (pid) dcEnsureScores();
-      var g = pid ? dcGroupScore(pid, DC_CORE_KEYS) : null;
+      if (pid) dcEnsureScores(pid);
+      if (pid && _dcOwnEngine && _dcReady) { var pl = dcProfileLens(pid); if (pl) _dcLens[pid] = pl; }
+      var g = pid && !dcPending() ? dcGroupScore(pid, DC_CORE_KEYS) : null;
       var head = '';
       if (g) {
         var t = dcTier(g.pct);
@@ -692,10 +767,10 @@
         return '<li class="pdxif-dc-row' + (c === k ? ' is-here' : '') + '" data-pdx-dc-topic="' + esc(c) + '">' +
           '<a href="/i/' + esc(encodeURIComponent(c)) + (pid ? '?pid=' + esc(encodeURIComponent(pid)) : '') + '">' + esc((M[c] && M[c].label) || c) + '</a>' +
           (cross ? '<span class="pdxif-dc-x">linked</span>' : '') +
-          (pid ? (pct === null ? '<span class="pdxif-dc-p is-none">Not tested yet</span>' : '<span class="pdxif-dc-p" style="color:' + esc(tt.color) + '">' + esc(pct + '%') + ' \u00b7 ' + esc(tt.label) + '</span>') : '') +
+          (pid ? (pct === null ? '<span class="pdxif-dc-p is-none">' + (dcPending() ? 'Loading…' : 'Not tested yet') + '</span>' : '<span class="pdxif-dc-p" style="color:' + esc(tt.color) + '">' + esc(pct + '%') + ' \u00b7 ' + esc(tt.label) + '</span>') : '') +
           '</li>';
       }).join('');
-      return '<section class="pdxif-dc" data-pdx-dc-group="1" aria-label="Data Centers group">' +
+      return '<section class="pdxif-dc" data-pdx-dc-group="1" data-pdx-dc-key="' + esc(k) + '" aria-label="Data Centers group">' +
         '<div class="pdxif-dc-hd"><span class="pdxif-dc-t">\ud83d\udda5 Data Centers</span>' +
           '<span class="pdxif-dc-sub">group under Climate &amp; Energy' + (who ? ' \u00b7 ' + esc(who) : '') + '</span>' + head + '</div>' +
         '<details class="pdxif-dc-list" data-pdx-dc-list="1"' + (tied.indexOf(k) !== -1 ? ' open' : '') + '><summary>All topics tied to data centers (' + tied.length + ')</summary><ul>' + rows + '</ul></details>' +
