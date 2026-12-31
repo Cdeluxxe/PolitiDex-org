@@ -149,12 +149,12 @@
     } catch (e) {}
     return realPid(pid) ? '/p/' + encodeURIComponent(String(pid)) : '';
   }
-  function dateText(iso) {
+  function dateText(iso, record) {
     if (!iso) return '';
     var d = new Date(iso);
     if (isNaN(d.getTime())) return '';
     try {
-      return d.toLocaleDateString('en-US', Object.assign({ year: 'numeric', month: 'short', day: 'numeric' }, (typeof iso === 'string' && /^\d{4}-\d{2}-\d{2}(?:[T ]00:00(?::00(?:\.0+)?)?(?:Z|[+-]00(?::?00)?))?$/.test(iso.trim())) ? { timeZone: 'UTC' } : {}));
+      return window.PDXOfficialDate.format(iso, record, { year: 'numeric', month: 'short', day: 'numeric' }, 'en-US');
     } catch (e) { return String(iso).slice(0, 10); }
   }
 
@@ -255,7 +255,7 @@
         lane: lane,
         say: SAY[lane] || SAY_DEFAULT,
         date: receipt.date || null,
-        dateText: dateText(receipt.date),
+        dateText: dateText(receipt.date, receipt),
         personPath: personPath(pid),
         // Where the WHOLE record on this issue is, including anything that ran the
         // other way. Every item carries it; an item is an entry point, not a verdict.

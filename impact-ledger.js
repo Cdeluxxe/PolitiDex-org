@@ -75,9 +75,9 @@
     } catch (e) {}
   }
 
-  function fmtDate(iso) {
+  function fmtDate(iso, record) {
     if (!iso) return '';
-    try { return new Date(iso).toLocaleDateString(undefined, Object.assign({ year: 'numeric', month: 'short' }, (typeof iso === 'string' && /^\d{4}-\d{2}-\d{2}(?:[T ]00:00(?::00(?:\.0+)?)?(?:Z|[+-]00(?::?00)?))?$/.test(iso.trim())) ? { timeZone: 'UTC' } : {})); }
+    try { return window.PDXOfficialDate.format(iso, record, { year: 'numeric', month: 'short' }, undefined); }
     catch (e) { return String(iso).slice(0, 7); }
   }
 

@@ -729,10 +729,11 @@
       .sort(function (a, b) { return a.start - b.start; });
   }
   function daysUntil(ms) { return Math.max(0, Math.ceil((ms - now()) / 86400000)); }
-  function fmtDate(ms, raw) {
+  function fmtDate(ms, raw, record) {
     try {
       var opts = { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' };
-      if (typeof raw === 'string' && /^\d{4}-\d{2}-\d{2}(?:T00:00(?::00(?:\.0+)?)?Z)?$/.test(raw)) opts.timeZone = 'UTC';
+      if (window.PDXOfficialDate.isCalendar(raw)) opts.timeZone = 'UTC';
+      else if (record) opts.timeZone = window.PDXOfficialDate.zone(record);
       return new Date(ms).toLocaleDateString('en-US', opts);
     }
     catch (e) { return ''; }
@@ -850,7 +851,7 @@
         '<div class="pdx-act-dl-body">' +
           '<div class="pdx-act-dl-tag">' + esc(e.tag || e.kind) + '</div>' +
           '<div class="pdx-act-dl-title">' + esc(e.title) + '</div>' +
-          '<div class="pdx-act-dl-when">' + countHtml + ' · ' + fmtDate(x.start, x.e.date) + '</div>' +
+          '<div class="pdx-act-dl-when">' + countHtml + ' · ' + fmtDate(x.start, x.e.date, x.e) + '</div>' +
           '<div class="pdx-act-dl-actions">' +
             '<button type="button" class="pdx-act-btn pdx-act-btn--sm pdx-act-btn--gold" data-act-ics="' + esc(e.id) + '">＋ Add to calendar</button>' +
             cta +

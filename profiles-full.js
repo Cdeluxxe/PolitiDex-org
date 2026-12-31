@@ -4363,7 +4363,7 @@
         var t = Date.parse(s);
         if (!isFinite(t)) return;
         var dt = new Date(t);
-        if ((typeof s === 'string' && /^\d{4}-\d{2}-\d{2}(?:[T ]00:00(?::00(?:\.0+)?)?(?:Z|[+-]00(?::?00)?))?$/.test(s.trim()))) { y = dt.getUTCFullYear(); mo = dt.getUTCMonth() + 1; d = dt.getUTCDate(); }
+        if (window.PDXOfficialDate.isCalendar(s)) { y = dt.getUTCFullYear(); mo = dt.getUTCMonth() + 1; d = dt.getUTCDate(); }
         else { y = dt.getFullYear(); mo = dt.getMonth() + 1; d = dt.getDate(); }
       }
       if (!y || y < 1900 || y > nowY || mo > 12 || d > 31) return;
@@ -4837,11 +4837,11 @@
   function _vrhiTitleCase(s) {
     return String(s == null ? '' : s).replace(/_/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
   }
-  function _vrhiDate(iso) {
+  function _vrhiDate(iso, record) {
     if (!iso) return '';
     var d = new Date(iso);
     if (isNaN(d.getTime())) return String(iso).slice(0, 10);
-    try { return d.toLocaleDateString('en-US', Object.assign({ year: 'numeric', month: 'short', day: 'numeric' }, (typeof iso === 'string' && /^\d{4}-\d{2}-\d{2}(?:[T ]00:00(?::00(?:\.0+)?)?(?:Z|[+-]00(?::?00)?))?$/.test(iso.trim())) ? { timeZone: 'UTC' } : {})); }
+    try { return window.PDXOfficialDate.format(iso, record, { year: 'numeric', month: 'short', day: 'numeric' }, 'en-US'); }
     catch (e) { return String(iso).slice(0, 10); }
   }
   // Newest first; undated records sort last rather than being dropped.
@@ -4859,7 +4859,7 @@
   };
   function _vrhiCard(it, posMap) {
     var num = it.number ? '<span class="pdx-vrhi-num">' + _pdxEyeEsc(it.number) + '</span>' : '';
-    var when = it.date ? '<span class="pdx-vrhi-date">' + _pdxEyeEsc(_vrhiDate(it.date)) + '</span>' : '';
+    var when = it.date ? '<span class="pdx-vrhi-date">' + _pdxEyeEsc(_vrhiDate(it.date, it)) + '</span>' : '';
     var pos = String(it.position || '').toLowerCase();
     var pill = '';
     if (it.kind === 'position') {

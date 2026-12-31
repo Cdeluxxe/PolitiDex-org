@@ -2808,7 +2808,7 @@
     try {
       var d = new Date(v);
       if (isNaN(d.getTime())) return '';
-      return d.toLocaleDateString(undefined, Object.assign({ year: 'numeric', month: 'short', day: 'numeric' }, (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}(?:[T ]00:00(?::00(?:\.0+)?)?(?:Z|[+-]00(?::?00)?))?$/.test(v.trim())) ? { timeZone: 'UTC' } : {}));
+      return window.PDXOfficialDate.format(v, false, { year: 'numeric', month: 'short', day: 'numeric' }, undefined);
     } catch (e) { return ''; }
   }
 

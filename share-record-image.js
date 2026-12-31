@@ -103,17 +103,11 @@
   // A calendar date. A bare YYYY-MM-DD is printed as written (no timezone shift);
   // a timestamp is printed in the reader's local day, the way the vote card on the
   // page prints it, so the image and the card never disagree about the day.
-  function dayText(d) {
+  function dayText(d, record) {
     var s = str(d).trim();
     if (!s) return '';
-    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
-    if (m) return MONTHS[+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1];
-    var t = new Date(s);
-    if (isNaN(t.getTime())) return '';
-    // A timestamp at exactly 00:00:00Z is a date the source gave without a time (the roll-call
-    // list stores some that way); read it as that calendar day, not the evening before.
-    if (/T00:00:00(\.000)?Z$/.test(s)) return MONTHS[t.getUTCMonth()] + ' ' + t.getUTCDate() + ', ' + t.getUTCFullYear();
-    return MONTHS[t.getMonth()] + ' ' + t.getDate() + ', ' + t.getFullYear();
+    var p = window.PDXOfficialDate.parts(s, record === undefined ? false : record);
+    return p ? MONTHS[p.month - 1] + ' ' + p.day + ', ' + p.year : '';
   }
   function hostOf(u) {
     var m = /^https?:\/\/([^\/?#:]+)/i.exec(str(u));
@@ -162,7 +156,7 @@
     var pos = str(it.position).toLowerCase();
     var ch = str(it.chamber).toLowerCase().trim();
     var chamber = CHAMBER[ch] || clean(it.chamber).replace(/\b\w/g, function (c) { return c.toUpperCase(); });
-    var date = dayText(it.date);
+    var date = dayText(it.date, it);
     var src = it.source || {};
     var host = hostOf(src.url);
     var cite = [];
@@ -189,7 +183,7 @@
   // A floor vote from "State legislature votes" (the ?view=state-votes item shape).
   function fromStateVote(it, pid) {
     it = it || {};
-    var date = dayText(it.date);
+    var date = dayText(it.date, it);
     var host = hostOf(it.sourceUrl);
     var res = clean(it.resultLabel);
     if (res && it.tally && it.tally.yes != null) res += ' ' + it.tally.yes + '–' + it.tally.no;
@@ -509,7 +503,7 @@
         ident: g.ident, congress: g.congress, verdict: g.verdict, votes: g.n,
         title: shortTitle(stripIdent(g.title).replace(/\s*\([^)]*\)\s*$/, '').trim() || clean((b.measureIdent && b.measureIdent.officialTitle) || '')),
         vote: str(b.position).toLowerCase() === 'yea' ? 'Yea' : 'Nay',
-        date: dayText(b.date), time: new Date(b.date).getTime() || 0,
+        date: dayText(b.date, b), time: new Date(b.date).getTime() || 0,
         chamber: CHAMBER[ch] || '', roll: b.rollNumber || '',
         label: clean(b.source && b.source.label).replace(/\s*\([^)]*\)\s*/g, ' ').trim()
       };
@@ -750,7 +744,7 @@
     var outcomes = [];
     (Array.isArray(b.outcomes) ? b.outcomes : []).forEach(function (o) {
       if (!o || !clean(o.text)) return;
-      var d = dayText(o.date);
+      var d = dayText(o.date, Object.assign({}, o, { item: { jurisdiction: b.jurisdiction, state: b.state, sources: b.sources } }));
       outcomes.push({ label: clean(o.label), text: clean(o.text), date: d, cite: clean(o.cite) });
       if (clean(o.cite)) cites.push(clean(o.cite));
     });
@@ -2007,9 +2001,9 @@
     t = t || {};
     var key = str(t.key), m = (window.ISSUE_MAP && window.ISSUE_MAP[key]) || {};
     var rows = (Array.isArray(t.rows) ? t.rows : []).filter(function (r) { return r && clean(r.number); }).map(function (r) {
-      var a = r.action && clean(r.action.label) && dayText(r.action.date) ? r.action : null;
+      var a = r.action && clean(r.action.label) && dayText(r.action.date, r.action) ? r.action : null;
       return { sitting: str(r.sitting), number: clean(r.number), title: clean(r.title), status: str(r.status), dir: str(r.dir),
-        line: clean((r.lines && r.lines[0]) || ''), when: a ? clean(a.label) + ' · ' + dayText(a.date) : '' };
+        line: clean((r.lines && r.lines[0]) || ''), when: a ? clean(a.label) + ' · ' + dayText(a.date, Object.assign({}, a, { item: { state: r.state, jurisdiction: r.jurisdiction, source: r.source, sourceUrl: r.sourceUrl } })) : '' };
     });
     // Congress first (newest sitting first), then Utah sessions, so a capped card leads with the federal record.
     rows.sort(function (a, b) {
@@ -3188,8 +3182,8 @@
       .map(function (m) { return { label: clean(m.label), date: clean(m.date), fullDate: clean(m.fullDate), kind: str(m.kind), tone: str(m.tone) || stepTone(str(m.kind), clean(m.label)), tally: clean(m.tally) }; }).slice(0, 6);
     return { st: str(x.st), group: str(x.group) || standsGroupOf(x.st, headline), headline: headline, votes: votes, steps: steps };
   }
-  function shortDay(d) {
-    var t = dayText(d);
+  function shortDay(d, record) {
+    var t = dayText(d, record);
     return t ? t.replace(/,\s*\d{4}$/, '') : '';
   }
   function histTally(x) {
@@ -3230,7 +3224,7 @@
     return label;
   }
   // Chamber vote chips from the official history: the latest passage / failure / override step per chamber.
-  function votesFromHistory(history) {
+  function votesFromHistory(history, context) {
     var latest = {};
     (Array.isArray(history) ? history : []).forEach(function (row) {
       if (!row) return;
@@ -3240,7 +3234,7 @@
       var result = k.kind === 'failed' ? 'Failed' : k.kind === 'override' ? 'Override passed' : (k.confirm ? 'Confirmed' : 'Passed');
       if (!t && /voice vote/i.test(str(row.x))) t = 'voice vote';
       else if (!t && /unanimous consent/i.test(str(row.x))) t = 'unanimous consent';
-      latest[k.ch] = { chamber: k.ch, result: result, tally: t, date: dayText(row.d) };
+      latest[k.ch] = { chamber: k.ch, result: result, tally: t, date: dayText(row.d, { chamber: k.ch, sourceUrl: row.url, item: context || null }) };
     });
     return [latest.House, latest.Senate].filter(Boolean);
   }
@@ -3253,7 +3247,7 @@
   }
   // Fallback chamber votes from the record's roll calls: passage votes only (never cloture or
   // motions to proceed), latest per chamber, counts read from totals.
-  function votesFromRolls(rolls) {
+  function votesFromRolls(rolls, context) {
     var list = (Array.isArray(rolls) ? rolls : []).filter(function (rc) {
       if (!rc || rc.procedural) return false;
       if (rc.actionType) return /^(passage|adoption|confirmation|veto_override)$/i.test(str(rc.actionType));
@@ -3270,19 +3264,19 @@
       var res = str(rc.result);
       var failed = /fail|reject|not agree|defeat/i.test(res);
       if (!failed && !/pass|agree|confirm|adopt|sustain/i.test(res)) return;
-      latest[ch] = { chamber: ch, result: failed ? 'Failed' : (/veto/i.test(str(rc.question)) ? 'Override passed' : 'Passed'), tally: rollCounts(rc), date: dayText(rc.voteDate) };
+      latest[ch] = { chamber: ch, result: failed ? 'Failed' : (/veto/i.test(str(rc.question)) ? 'Override passed' : 'Passed'), tally: rollCounts(rc), date: dayText(rc.voteDate, context ? Object.assign({}, rc, { item: context }) : rc) };
     });
     return [latest.House, latest.Senate].filter(Boolean);
   }
   // 2–5 key milestones: introduced, each chamber's latest passage/failure, agreement, sent to the
   // President, veto / override, became law, died. Committee steps are left off to keep it compact.
-  function stepsFromHistory(history) {
+  function stepsFromHistory(history, context) {
     var rows = (Array.isArray(history) ? history : []).filter(Boolean);
     var keep = [], intro = null, chambers = {}, tail = [];
     rows.forEach(function (row, i) {
       var k = histKind(row.a);
       if (!k.kind) return;
-      var item = { i: i, label: stepLabel(row, k), date: shortDay(row.d), fullDate: dayText(row.d), kind: k.kind, ch: k.ch,
+      var item = { i: i, label: stepLabel(row, k), date: shortDay(row.d, { chamber: k.ch, sourceUrl: row.url, item: context || null }), fullDate: dayText(row.d, { chamber: k.ch, sourceUrl: row.url, item: context || null }), kind: k.kind, ch: k.ch,
         tally: (k.kind === 'passed' || k.kind === 'failed' || k.kind === 'override' || k.kind === 'agreed') ? histTally(row.x) : '' };
       if (k.kind === 'introduced') { if (!intro) intro = item; return; }
       if ((k.kind === 'passed' || k.kind === 'failed') && k.ch) { chambers[k.ch] = item; return; }
@@ -3306,7 +3300,7 @@
   // Status from the record alone, used when the bill page document is missing.
   function standsFromDetail(detail) {
     var m = (detail && detail.measure) || {};
-    var votes = votesFromRolls(detail && detail.rollcalls);
+    var votes = votesFromRolls(detail && detail.rollcalls, m);
     var st = str(m.status);
     var hp = votes.filter(function (v) { return v.chamber === 'House'; })[0];
     var sp = votes.filter(function (v) { return v.chamber === 'Senate'; })[0];
@@ -3336,9 +3330,9 @@
     if (!headline && st) headline = STANDS_HEADLINE[st] || '';
     if (!headline && fallback) headline = fallback.headline;
     if (!headline) return fallback || null;
-    var votes = votesFromHistory(hist);
+    var votes = votesFromHistory(hist, doc);
     if (!votes.length && fallback) votes = fallback.votes || [];
-    var steps = stepsFromHistory(hist);
+    var steps = stepsFromHistory(hist, doc);
     if (!steps.length && fallback) steps = fallback.steps || [];
     // The page's own status wins; but if the page says pending while its history records passage,
     // say what the history records instead of "Pending".

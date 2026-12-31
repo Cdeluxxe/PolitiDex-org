@@ -15427,7 +15427,7 @@
       (d.held ? '<span class="pdxdos-rec-vd pdxdos-rec-hold">Not scored</span>'
         : (dir ? '<span class="pdxdos-rec-dir" data-pdxdos-cut="' + dir + '">' + esc(_ledDirShort(dir)) + '</span>' : '')) +
       _dosScopeBadgeHtml(d, pid) +
-      (d.date ? '<span class="pdxdos-rec-st">' + esc(_dosDay(d.date)) + '</span>' : '') +
+      (d.date ? '<span class="pdxdos-rec-st">' + esc(_dosDay(d.date, d)) + '</span>' : '') +
       '</span>' +
       (_eff ? '<span class="pdxdos-rec-eff' + (d.effLine ? '' : ' pdxdos-rec-ptr') + '">' + esc(_eff) + '</span>' : '') +
       '<span class="pdxdos-rec-reason" data-pdxdos-reason="1">' + esc(_dosOneLineReason(d, issueKey, _vw, _kw, dir)) + '</span>';
@@ -15781,8 +15781,9 @@
   // moment, and "2023-02-27T00:00:00.000Z" printed beside a bill number is a
   // timestamp pretending to be a fact. Truncation only — no locale reformatting,
   // because the day is also the string a reader searches the clerk's site with.
-  function _dosDay(v) {
+  function _dosDay(v, record) {
     var s = String(v == null ? '' : v).trim();
+    if (record && s) return window.PDXOfficialDate.day(s, record.item || record) || s;
     var m = s.match(/^(\d{4}-\d{2}-\d{2})/);
     return m ? m[1] : s;
   }
@@ -15984,7 +15985,7 @@
         // the act it was.
         recBits.push(esc(d.act));
       }
-      var day = _dosDay(d.date);
+      var day = _dosDay(d.date, d);
       if (day) recBits.push('on ' + esc(day));
       var rdir = _dosItemDir(d);
       if (rdir) {
@@ -18491,7 +18492,7 @@
   function _dosFoldDate(rows) {
     var days = [], i, d;
     for (i = 0; i < rows.length; i++) {
-      d = _dosDay(rows[i].d && rows[i].d.date) || '';
+      d = _dosDay(rows[i].d && rows[i].d.date, rows[i].d) || '';
       if (d && days.indexOf(d) < 0) days.push(d);
     }
     days.sort();
@@ -18529,7 +18530,7 @@
       var num = _dosDoor('pdxlg-num', d, esc(d.ident || d.billNum || 'Measure'));
       if (!d.docUrl) num += (_billPageDoor(d.billNum, d.billSit, d.ident) || _dosDirectBillLink(d));
       out += '<tr data-pdxlg-row="' + p.i + '"' + sub + '>' +
-          '<td class="pdxlg-d">' + esc(_dosDay(d.date) || '') + '</td>' +
+          '<td class="pdxlg-d">' + esc(_dosDay(d.date, d) || '') + '</td>' +
           '<td>' + num + '</td>' +
           '<td class="pdxlg-k">' + esc(p.kind.word) + '</td>' +
           '<td class="pdxlg-v pdxlg-v-' + p.vote.cls + '">' + esc(p.vote.word) + '</td>' +
@@ -24238,7 +24239,7 @@
     try { cl = _dosFoldClusters(rows); } catch (e) { return []; }
     var items = cl.map(function (c) {
       var d0 = c.rows[0].d || {}, last = '';
-      c.rows.forEach(function (p) { var dy = _dosDay(p.d && p.d.date) || ''; if (dy > last) last = dy; });
+      c.rows.forEach(function (p) { var dy = _dosDay(p.d && p.d.date, p.d) || ''; if (dy > last) last = dy; });
       var mix = c.rows.length > 1 ? c.rows.length + ' votes' : '1 ' + (c.rows[0].kind && c.rows[0].kind.group === 'exec' ? 'act' : 'vote');
       var vm = ''; try { vm = _dosVoteMix(c.rows); } catch (e2) { vm = ''; }
       return { last: last, text: [d0.ident || d0.billNum || 'Measure', last, mix + (vm ? ': ' + vm : '')].filter(Boolean).join(' \u00b7 ') };

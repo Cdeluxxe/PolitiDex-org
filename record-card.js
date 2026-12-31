@@ -213,11 +213,11 @@
     try { if (typeof window._issueLabel === 'function') return window._issueLabel(k) || k; } catch (e) {}
     return String(k);
   }
-  function dateText(iso) {
+  function dateText(iso, record) {
     if (!iso) return '';
     var d = new Date(iso);
     if (isNaN(d.getTime())) return String(iso).slice(0, 10);
-    try { return d.toLocaleDateString('en-US', Object.assign({ year: 'numeric', month: 'short', day: 'numeric' }, (typeof iso === 'string' && /^\d{4}-\d{2}-\d{2}(?:[T ]00:00(?::00(?:\.0+)?)?(?:Z|[+-]00(?::?00)?))?$/.test(iso.trim())) ? { timeZone: 'UTC' } : {})); }
+    try { return window.PDXOfficialDate.format(iso, record, { year: 'numeric', month: 'short', day: 'numeric' }, 'en-US'); }
     catch (e) { return String(iso).slice(0, 10); }
   }
 
@@ -284,7 +284,7 @@
       if (card.headline) quoted.push(String(card.headline));
       if (card.didLine) quoted.push(String(card.didLine));
       if (card.instrument && card.instrument.label) quoted.push('Instrument: ' + card.instrument.label);
-      if (card.date) quoted.push('Dated ' + dateText(card.date));
+      if (card.date) quoted.push('Dated ' + dateText(card.date, card));
     }
     if (!issueKey) {
       // The whole-person pattern, in counts. shape() is the four-fact summary of

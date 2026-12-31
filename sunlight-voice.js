@@ -96,7 +96,7 @@
     try {
       var d = new Date(iso);
       if (isNaN(d.getTime())) return '';
-      return d.toLocaleDateString('en-US', Object.assign({ month: 'short', day: 'numeric', year: 'numeric' }, (typeof iso === 'string' && /^\d{4}-\d{2}-\d{2}(?:[T ]00:00(?::00(?:\.0+)?)?(?:Z|[+-]00(?::?00)?))?$/.test(iso.trim())) ? { timeZone: 'UTC' } : {}));
+      return window.PDXOfficialDate.format(iso, false, { month: 'short', day: 'numeric', year: 'numeric' }, 'en-US');
     } catch (e) { return ''; }
   }
 

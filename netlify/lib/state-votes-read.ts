@@ -366,7 +366,7 @@ export async function readStateVotes(deps: ReadDeps, politicianId: string, opts:
       bill: str(r.measureNumber) || null,
       title: titleByBill.get(r.billKey) || info?.title || null,
       motion: str(r.question) || null,
-      date: dayOf(r.voteDate),
+      date: r.voteDate instanceof Date ? r.voteDate.toISOString() : (r.voteDate ? String(r.voteDate) : ""),
       vote: stateVoteChoice(r.vote),
       voteWord: stateVoteWord(r.vote, r.voteRaw),
       result: str(r.result) || null,

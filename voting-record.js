@@ -1507,12 +1507,12 @@
     return m && m.label ? m.label : key;
   }
   // Calendar dates (bare dates or midnight UTC) stay on their written day.
-  function fmtDate(iso) {
+  function fmtDate(iso, record) {
     if (!iso) return '';
     var d = new Date(iso);
     if (isNaN(d.getTime())) return '';
     try {
-      return d.toLocaleDateString('en-US', Object.assign({ year: 'numeric', month: 'short', day: 'numeric' }, (typeof iso === 'string' && /^\d{4}-\d{2}-\d{2}(?:[T ]00:00(?::00(?:\.0+)?)?(?:Z|[+-]00(?::?00)?))?$/.test(iso.trim())) ? { timeZone: 'UTC' } : {}));
+      return window.PDXOfficialDate.format(iso, record, { year: 'numeric', month: 'short', day: 'numeric' }, 'en-US');
     } catch (e) { return iso.slice(0, 10); }
   }
   function titleCase(s) {
@@ -2168,7 +2168,7 @@
 
   function cardHtml(item, positionMap, stageInfo) {
     var num = item.number ? '<span class="vr-num">' + LNUM(item.number) + '</span>' : '';
-    var date = item.date ? '<span class="vr-date-txt">' + esc(fmtDate(item.date)) + '</span>' : '';
+    var date = item.date ? '<span class="vr-date-txt">' + esc(fmtDate(item.date, item)) + '</span>' : '';
     var vb = verdictBadge(item, positionMap);
     // The badge carries one stance comparison. On a multi-issue bill that is one of
     // several answers, so say which issue it belongs to rather than letting it read
@@ -3440,9 +3440,9 @@
   }
 
   var SV_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  function svDate(d) {
-    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d || ''));
-    return m ? SV_MONTHS[+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1] : '';
+  function svDate(d, record) {
+    var p = d ? window.PDXOfficialDate.parts(d, record || {}) : null;
+    return p ? SV_MONTHS[p.month - 1] + ' ' + p.day + ', ' + p.year : '';
   }
   function svSafeUrl(u) {
     var s = String(u || '');
@@ -3487,7 +3487,7 @@
     return '<li class="pdx-sv-row" data-vote="' + v + '" data-sv-key="' + escAttr(it.key || '') + '">' +
       '<div class="pdx-sv-top">' + chip +
         (it.bill ? '<span class="pdx-sv-bill">' + esc(it.bill) + '</span>' : '') + kind +
-        (it.date ? '<span class="pdx-sv-date">' + esc(svDate(it.date)) + '</span>' : '') +
+        (it.date ? '<span class="pdx-sv-date">' + esc(svDate(it.date, it)) + '</span>' : '') +
       '</div>' +
       (it.title ? '<div class="pdx-sv-title">' + esc(it.title) + '</div>' : '') +
       svLongTitleHtml(it) +
@@ -3514,8 +3514,8 @@
   }
 
   // Calendar day from YYYY-MM-DD or an ISO stamp, no time-zone shift.
-  function svDay(v) {
-    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(v || ''));
+  function svDay(v, record) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String((record && window.PDXOfficialDate.day(v, record)) || v || ''));
     if (!m) return '';
     var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
     var mon = months[Number(m[2]) - 1];
@@ -3527,7 +3527,7 @@
   function svStampHtml(s) {
     var updated = svDay(s && s.asOf);
     var through = svDay(s && s.through);
-    if (!through && s && s.items && s.items[0]) through = svDay(s.items[0].date);
+    if (!through && s && s.items && s.items[0]) through = svDay(s.items[0].date, s.items[0]);
     var bits = [];
     if (updated) bits.push('Updated ' + updated);
     if (through && through !== updated) bits.push((updated ? 'votes through ' : 'Votes through ') + through);
@@ -3796,7 +3796,7 @@
     return '<li class="pdx-sv-row" data-vote="' + (yes ? 'yes' : 'no') + '" data-sr-key="' + escAttr(v.key || '') + '">' +
       '<div class="pdx-sv-top"><span class="pdx-sv-chip is-' + (yes ? 'yes' : 'no') + '">' + (yes ? 'Yes' : 'No') + '</span>' +
         '<span class="pdx-sv-bill">' + esc(v.bill || '') + '</span><span class="pdx-sv-kind">State vote</span>' +
-        (v.date ? '<span class="pdx-sv-date">' + esc(svDate(v.date)) + '</span>' : '') + '</div>' +
+        (v.date ? '<span class="pdx-sv-date">' + esc(svDate(v.date, v)) + '</span>' : '') + '</div>' +
       (v.title ? '<div class="pdx-sv-title">' + esc(v.title) + '</div>' : '') +
       issues +
       '<div class="pdx-sv-meta"><span>' + esc((v.chamberLabel || '') + ' · ' + (v.motion || '3rd Reading')) + '</span>' +
@@ -4056,7 +4056,7 @@
     var html = '<li class="pdx-sv-row pdx-ba-row" data-vote="other" data-ba-id="' + escAttr(a.id || '') + '">' +
       '<div class="pdx-sv-top">' + chip +
         '<span class="pdx-sv-bill">' + esc(a.action || '') + '</span>' +
-        (a.date ? '<span class="pdx-sv-date">' + esc(svDate(a.date)) + '</span>' : '') +
+        (a.date ? '<span class="pdx-sv-date">' + esc(svDate(a.date, Object.assign({ state: "WY" }, a))) + '</span>' : '') +
       '</div>' +
       (a.item ? '<div class="pdx-sv-title pdx-ba-item">' + esc(a.item) + '</div>' : '') +
       '<div class="pdx-sv-meta">' + (a.body ? '<span>' + esc(a.body) + '</span>' : '') + '</div>';

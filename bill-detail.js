@@ -99,9 +99,22 @@
     return CHAMBERS[k] ||
       String(c).replace(/\b\w/g, function (m) { return m.toUpperCase(); });
   }
-  function fmtDate(iso) {
+  function dateContext(record) {
+    var m = (typeof _detail !== 'undefined' && _detail && _detail.measure) || {};
+    if (!record) return m;
+    return {
+      jurisdiction: record.jurisdiction || m.jurisdiction,
+      state: record.state || m.state,
+      chamber: record.chamber || m.chamber,
+      chamberLabel: record.chamberLabel || '',
+      source: record.source || null,
+      sourceUrl: record.sourceUrl || record.url || '',
+      item: m
+    };
+  }
+  function fmtDate(iso, record) {
     if (!iso) return '';
-    try { return new Date(iso).toLocaleDateString(undefined, Object.assign({ year: 'numeric', month: 'short', day: 'numeric' }, (typeof iso === 'string' && /^\d{4}-\d{2}-\d{2}(?:[T ]00:00(?::00(?:\.0+)?)?(?:Z|[+-]00(?::?00)?))?$/.test(iso.trim())) ? { timeZone: 'UTC' } : {})); }
+    try { return window.PDXOfficialDate.format(iso, dateContext(record), { year: 'numeric', month: 'short', day: 'numeric' }, undefined); }
     catch (e) { return String(iso).slice(0, 10); }
   }
   // The same day without the year. A vote chip and the identity line both print a
@@ -110,9 +123,9 @@
   // line whose whole job is to be short. The full date is still on the roll call
   // itself, in the roll-call section, where the vote is the subject rather than a
   // waypoint.
-  function shortDate(iso) {
+  function shortDate(iso, record) {
     if (!iso) return '';
-    try { return new Date(iso).toLocaleDateString(undefined, Object.assign({ month: 'short', day: 'numeric' }, (typeof iso === 'string' && /^\d{4}-\d{2}-\d{2}(?:[T ]00:00(?::00(?:\.0+)?)?(?:Z|[+-]00(?::?00)?))?$/.test(iso.trim())) ? { timeZone: 'UTC' } : {})); }
+    try { return window.PDXOfficialDate.format(iso, dateContext(record), { month: 'short', day: 'numeric' }, undefined); }
     catch (e) { return String(iso).slice(0, 10); }
   }
   // ONE ORDER FOR THE ROLLS, EVERYWHERE. The chips, the identity dates and the
@@ -138,7 +151,7 @@
   function chamberDates(rollcalls) {
     var seen = {}, out = [];
     rollOrder(rollcalls).forEach(function (rc) {
-      var lb = chamberLabel(rc && rc.chamber), d = shortDate(rc && rc.voteDate);
+      var lb = chamberLabel(rc && rc.chamber), d = shortDate(rc && rc.voteDate, rc);
       if (!lb || !d) return;
       if (seen[lb] != null) { out[seen[lb]] = lb + ' ' + d; return; }  // a later roll in the same chamber wins
       seen[lb] = out.length;
@@ -649,7 +662,7 @@
     }).filter(Boolean).join('');
     var head = '<div class="bd-rc-head">' +
       '<span class="bd-rc-q">' + esc(rc.question || 'Vote') + '</span>' +
-      '<span class="bd-rc-meta">' + [chamberLabel(rc.chamber), fmtDate(rc.voteDate), rc.result ? statusLabelResult(rc.result) : ''].filter(Boolean).join(' · ') + '</span>' +
+      '<span class="bd-rc-meta">' + [chamberLabel(rc.chamber), fmtDate(rc.voteDate, rc), rc.result ? statusLabelResult(rc.result) : ''].filter(Boolean).join(' · ') + '</span>' +
       '</div>' + (tally ? '<div class="bd-tallies">' + tally + '</div>' : '');
 
     var votes = (rc.votes || []).slice();
@@ -1065,7 +1078,7 @@
       esc(meta.ico) + ' ' + esc(meta.label) + '</span>';
   }
   function standingEntryHtml(s) {
-    var when = s.effectiveAt ? '<span class="bd-stand-when">' + esc(fmtDate(s.effectiveAt)) + '</span>' : '';
+    var when = s.effectiveAt ? '<span class="bd-stand-when">' + esc(fmtDate(s.effectiveAt, s)) + '</span>' : '';
     var who = s.authority ? '<span class="bd-stand-who">' + esc(s.authority) + '</span>' : '';
     var src = (s.source && s.source.url)
       ? '<a class="bd-src" href="' + escAttr(s.source.url) + '" target="_blank" rel="noopener">🔗 ' +
@@ -1105,7 +1118,7 @@
     var rows = (positions || []).filter(isExecAction);
     if (!rows.length) return '';
     var html = rows.map(function (p) {
-      var when = p.actedAt ? '<span class="bd-stand-when">' + esc(fmtDate(p.actedAt)) + '</span>' : '';
+      var when = p.actedAt ? '<span class="bd-stand-when">' + esc(fmtDate(p.actedAt, p)) + '</span>' : '';
       var src = (p.source && p.source.url)
         ? '<a class="bd-src" href="' + escAttr(p.source.url) + '" target="_blank" rel="noopener">🔗 ' +
           esc((p.source && p.source.label) || 'Official record') + '</a>' : '';
@@ -1371,13 +1384,13 @@
     if (it.isRoll) {
       var rs = tlStanceAttrs(tlRollMotion(it.roll.rc), issues);
       return '<li class="bd-tl-item bd-tl-roll"' + rs.attr + '><span class="bd-tl-dot" aria-hidden="true"></span>' + rs.word +
-        '<div class="bd-tl-body"><span class="bd-tl-date">' + esc(fmtDate(it.roll.rc.voteDate)) + '</span>' +
+        '<div class="bd-tl-body"><span class="bd-tl-date">' + esc(fmtDate(it.roll.rc.voteDate, it.roll.rc)) + '</span>' +
         rollBlockHtml(it.roll.rc, issues) + '</div></li>';
     }
     var e = it.ref;
     var ss = tlStanceAttrs(tlStepMotion(e.label, e.stage), issues);
     return '<li class="bd-tl-item" data-bd-tl-step' + ss.attr + '><span class="bd-tl-dot" aria-hidden="true"></span>' + ss.word +
-      '<div class="bd-tl-body"><span class="bd-tl-date">' + (e.date ? esc(fmtDate(e.date)) : '') + '</span>' +
+      '<div class="bd-tl-body"><span class="bd-tl-date">' + (e.date ? esc(fmtDate(e.date, e)) : '') + '</span>' +
       '<span class="bd-tl-label">' + (e.url ? '<a href="' + escAttr(e.url) + '" target="_blank" rel="noopener">' + esc(e.label) + '</a>' : esc(e.label)) + '</span>' +
       (e.sub ? '<span class="bd-tl-sub">' + esc(e.sub) + '</span>' : '') + rolls + '</div></li>';
   }
@@ -1801,7 +1814,7 @@
     return (bag && k && bag[k]) || null;
   }
   function crsDay(iso) {
-    var x = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '');
+    var x = /^(\d{4})-(\d{2})-(\d{2})/.exec((iso && window.PDXOfficialDate.day(iso, {})) || iso || '');
     if (!x) return '';
     var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     return months[+x[2] - 1] + ' ' + (+x[3]) + ', ' + x[1];
@@ -1878,7 +1891,7 @@
     var where = [chamberLabel(m.chamber), sit].filter(Boolean).join(' \u00b7 ');
     if (where) rows.push([sit && chamberLabel(m.chamber) ? 'Chamber &amp; session' : 'Chamber', where]);
     var when = [];
-    if (m.introducedAt) when.push('Introduced ' + fmtDate(m.introducedAt));
+    if (m.introducedAt) when.push('Introduced ' + fmtDate(m.introducedAt, m));
     // A BILL THAT PASSED TWO CHAMBERS HAS TWO FLOOR DATES. This line used to print
     // one: "Voted Mar 12, 2026", the latest roll call we hold. On a measure the
     // House passed in June and the Senate in March that is not a summary, it is a
@@ -1893,7 +1906,7 @@
     if (floor.length) when = when.concat(floor);
     else {
       var dd = decidedDate(data && data.rollcalls);
-      if (dd) when.push('Voted ' + fmtDate(dd));
+      if (dd) when.push('Voted ' + fmtDate(dd, (data.rollcalls || []).find(function (rc) { return rc && String(rc.voteDate || "") === dd; }) || m));
     }
     rows.push(['Date', when.length ? when.join(' \u00b7 ') : 'No date is on file for this measure yet.']);
     var out = rows.map(function (r) {
@@ -2255,7 +2268,7 @@
     var segs = [];
     var ch = chamberLabel(rc.chamber);
     if (ch) segs.push(['ch', ch]);
-    var d = shortDate(rc.voteDate);
+    var d = shortDate(rc.voteDate, rc);
     if (d) segs.push(['date', d]);
     if (rc.result) segs.push(['res', statusLabelResult(rc.result)]);
     // The margin, as the record states it. No percentage and no party split: this
