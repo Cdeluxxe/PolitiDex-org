@@ -22157,17 +22157,13 @@
     // S. 5848 (Dec 2026): technical changes to Public Law 119-155, passed both chambers and
     // presented to the President Dec. 18, 2026; not yet law. Display only.
     'S. 5848|119|datacenter_power':
-      "Would keep the rule that data centers pay the full cost of the power built for them, and make clear that internet, cable and phone providers are not treated as data centers.",
+      "Sec. 1(h) and 1(i): would keep the rule that data centers pay the full cost of the power built for them, and make clear that internet, cable and phone providers are not treated as data centers.",
     'S. 5848|119|cost_living':
-      "Would keep the cost of power and grid upgrades built for data centers off household electric bills, while making clear internet, cable and phone providers are not covered.",
+      "Sec. 1(i): would keep the cost of power and grid upgrades built for data centers off household electric bills, while making clear internet, cable and phone providers are not covered.",
     'S. 5848|119|gov_transparency':
-      "Would require federal permits and approvals under the affordability and jobs law to be made public.",
-    'S. 5848|119|property_rights':
-      "Would require written notice to landowners in the path of new power lines, land restoration paid by the permit holder, and honest dealings with landowners.",
+      "Sec. 1(f)(2): would require federal permits and approvals under the affordability and jobs law to be made public.",
     'S. 5848|119|infrastructure':
-      "Would add landowner notice, land restoration and public meeting rules to federal permits for new or upgraded power lines.",
-    'S. 5848|119|national_monuments_heritage':
-      "Would keep historic preservation review for Transportation projects with more than $10 million in federal aid and raise Historic Preservation Fund funding from $200 million to $300 million.",
+      "Sec. 1(g): would add landowner notice, land restoration and public meeting rules to federal permits for new or upgraded power lines.",
     'H.R. 8033|119|datacenter_power':
       "Would make data centers over 50 megawatts pay the full cost of the grid and power plants built for them, not other customers.",
     'H.R. 8241|119|datacenter_power':

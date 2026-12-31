@@ -9,14 +9,17 @@
 -- Sections (enrolled text, GovInfo BILLS-119s5848enr):
 --   Sec. 1(f)  federal authorizations and permits under the Act must be made public -> gov_transparency (yea_supports)
 --   Sec. 1(g)  transmission permits: written landowner notice, land restoration paid by the permit holder,
---              and a standard of conduct for talking with affected landowners -> property_rights (yea_supports),
---              infrastructure (yea_supports)
+--              and a standard of conduct for talking with affected landowners -> infrastructure (yea_supports).
+--              Not mapped to property_rights: that key covers a government taking a parcel or
+--              forbidding a use of it, and Sec. 1(g) does neither.
 --   Sec. 1(h)-(k) narrow "computational load site" so internet access, cable and phone providers, and
 --              computing that only supports another business, are not treated as data centers under the
 --              ratepayer, data collection and community assistance sections -> datacenter_power (yea_supports),
 --              cost_living (yea_supports)
 --   Sec. 1(l)  historic preservation: Transportation projects with more than $10M in federal aid stay under
---              historic review; Historic Preservation Fund raised from $200M to $300M -> national_monuments_heritage (yea_supports)
+--              historic review; Historic Preservation Fund raised from $200M to $300M.
+--              Not mapped: national_monuments_heritage covers monuments, memorials and historic
+--              names, which Sec. 1(l) does not touch.
 --   Sec. 1(a)-(e) citation and wording fixes only; not mapped.
 -- pack-generation: derived
 
@@ -48,16 +51,8 @@ BEGIN
     INSERT INTO vr_measure_issues (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
     VALUES (m_id, 'gov_transparency', false, 'yea_supports', 'Enrolled text, Sec. 1(f)(2): adds Sec. 1403(h) to Public Law 119-155, requiring any action that is a federal authorization or permit to be made public unless other law provides otherwise.', 'https://www.govinfo.gov/content/pkg/BILLS-119s5848enr/html/BILLS-119s5848enr.htm');
   END IF;
-  IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'property_rights') THEN
-    INSERT INTO vr_measure_issues (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
-    VALUES (m_id, 'property_rights', false, 'yea_supports', 'Enrolled text, Sec. 1(g): defines landowner input for transmission permits, lets FERC require the permit holder to restore land and pay for corrective action, and requires applicants to keep a log of landowner contacts, avoid coercive communications and hold public meetings in each affected county.', 'https://www.govinfo.gov/content/pkg/BILLS-119s5848enr/html/BILLS-119s5848enr.htm');
-  END IF;
   IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'infrastructure') THEN
     INSERT INTO vr_measure_issues (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
     VALUES (m_id, 'infrastructure', false, 'yea_supports', 'Enrolled text, Sec. 1(g): sets landowner notice, land restoration and communication rules for federal permits to build or modify electric transmission facilities.', 'https://www.govinfo.gov/content/pkg/BILLS-119s5848enr/html/BILLS-119s5848enr.htm');
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'national_monuments_heritage') THEN
-    INSERT INTO vr_measure_issues (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
-    VALUES (m_id, 'national_monuments_heritage', false, 'yea_supports', 'Enrolled text, Sec. 1(l): treats Transportation Department projects receiving more than $10,000,000 in federal aid as under that department''s control for historic preservation review, and raises Historic Preservation Fund funding from $200,000,000 to $300,000,000.', 'https://www.govinfo.gov/content/pkg/BILLS-119s5848enr/html/BILLS-119s5848enr.htm');
   END IF;
 END $$;
