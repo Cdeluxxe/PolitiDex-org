@@ -183,9 +183,134 @@ export function buildSummary(card, { name = null, issueLabel = null } = {}) {
 
 const fold = (s) => String(s ?? "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
-const TITLE_WORDS = "(?:The Chairman|The Chairwoman|The Chair|Chairman|Chairwoman|Chair|Vice Chairman|Acting Chairman|Ranking Member|Mr|Ms|Mrs|Miss|Senator|Representative|Dr|Governor)";
+const BASE_TITLES = [
+  "The Chairman",
+  "The Chairwoman",
+  "The Chair",
+  "Chairman",
+  "Chairwoman",
+  "Chair",
+  "Vice Chairman",
+  "Acting Chairman",
+  "Ranking Member",
+  "Mr",
+  "Ms",
+  "Mrs",
+  "Miss",
+  "Senator",
+  "Representative",
+  "Dr",
+  "Governor",
+  "Ambassador",
+  "Secretary",
+  "Undersecretary",
+  "Attorney General",
+  "AG",
+  "Solicitor General",
+  "Inspector General",
+  "Surgeon General",
+  "Comptroller General",
+  "Postmaster General",
+  "General Counsel",
+  "General",
+  "Admiral",
+  "Colonel",
+  "Col",
+  "Lieutenant Colonel",
+  "Lieutenant General",
+  "Lieutenant Governor",
+  "Lieutenant Commander",
+  "Lieutenant",
+  "Lt. Colonel",
+  "Lt. General",
+  "Lt. Gen",
+  "Lt. Governor",
+  "Lt",
+  "Major General",
+  "Major",
+  "Brigadier General",
+  "Rear Admiral",
+  "Vice Admiral",
+  "Captain",
+  "Commander",
+  "Commandant",
+  "Commodore",
+  "Master Chief Petty Officer",
+  "Chief Master Sergeant",
+  "Senior Master Sergeant",
+  "Command Sergeant Major",
+  "Sergeant Major",
+  "Master Sergeant",
+  "Master Chief",
+  "Chief Petty Officer",
+  "Petty Officer",
+  "Sergeant",
+  "Corporal",
+  "Chief Justice",
+  "Chief",
+  "Sheriff",
+  "Magistrate Judge",
+  "Judge",
+  "Justice",
+  "Director",
+  "Administrator",
+  "Commissioner",
+  "Professor",
+  "Prof",
+  "President",
+  "Vice President",
+  "Vice Chair",
+  "Vice Chairwoman",
+  "Co-chair",
+  "Co-Chair",
+  "Cochair",
+  "Co-chairman",
+  "Co-Chairman",
+  "Congressman",
+  "Congresswoman",
+  "Congressperson",
+  "Sen",
+  "Rep",
+  "Delegate",
+  "Resident Commissioner",
+  "Speaker",
+  "Mayor",
+  "Chancellor",
+  "Superintendent",
+  "Hon",
+  "The Honorable",
+  "Honorable",
+  "Reverend",
+  "Rev",
+  "Doctor",
+  "Gov",
+  "Treasurer",
+  "Auditor",
+  "Comptroller",
+  "Marshal",
+  "Detective",
+  "Officer",
+  "Special Agent",
+  "Agent",
+  "Minister",
+  "Counsel",
+  "Executive Director",
+  "Staff Director",
+  "Chairperson",
+];
+const MODIFIED_TITLES = BASE_TITLES.filter((t) => !/^(?:The |Mr$|Ms$|Mrs$|Miss$|Dr$)/.test(t));
+const ALL_TITLES = [...new Set([
+  ...BASE_TITLES,
+  ...["Acting", "Deputy", "Assistant", "Associate", "Interim", "Under", "Principal Deputy", "Former"]
+    .flatMap((prefix) => MODIFIED_TITLES.map((t) => prefix + " " + t)),
+])].sort((a, b) => b.length - a.length);
+const TITLE_WORDS = "(?:" + ALL_TITLES.map((t) => t.split(" ").map((part) => part.split(".").join("\\.")).join("[ \\t]+")).join("|") + ")";
+const SPEAKER_ANNOTATION = "(?:[ \\t]+\\[(?:presiding|Presiding|continuing|Continuing|continued|Continued|interrupting|Interrupting|interposing|Interposing)\\.?\\])?";
 // A speaker label opens a line: "    Senator Markey. Thank you ..."
-const TURN_RE = new RegExp("\n(?:[ \t]{2,}|\u2003+)(?:(The Chairman|The Chairwoman|The Chair|The Ranking Member)\\.|" + TITLE_WORDS + "\\.?[ \t]+([A-Z][A-Za-z'\-]+(?:[ \t]+(?:of[ \t]+)?[A-Z][A-Za-z'\-]+)?)(?:[ \t]+\\[presiding\\])?[ \t]*\\.)(?:[ \t]|\n)", "g");
+const TURN_RE = new RegExp("\n(?:[ \t]{2,}| +)(?:(The Chairman|The Chairwoman|The Chair|The Ranking Member|The Clerk|The CLERK|The Witness|A Voice|Voice|Question|Answer)" + SPEAKER_ANNOTATION + "\\.|" + TITLE_WORDS + "\\.?[ \t]+([A-Z][A-Za-z'\\-]+(?:[ \\t]+(?:of[ \\t]+)?[A-Z][A-Za-z'\\-]+)?)" + SPEAKER_ANNOTATION + "[ \t]*\\.)(?=[ \t]|\n)", "g");
+// Preserve a boundary for speaker turns whose label cannot be parsed, so the
+// following words are sent to review instead of being credited to the previous speaker.
+const UNPARSED_TURN_RE = new RegExp("\n(?:[ \t]{2,}| +)" + "(?:" + "([A-Z][A-Za-z'\\-]*(?:\\.?[ \\t]+[A-Z][A-Za-z'\\-]*){0,4}[ \\t]+\\[(?:presiding|Presiding|continuing|Continuing|continued|interrupting|interposing)\\]\\.)" + "|(" + TITLE_WORDS + "\\.?[ \\t]+[A-Z][A-Za-z'.\\-]*(?:[ \\t]+[A-Z][A-Za-z'.\\-]*){0,4}\\.)" + ")" + "(?=[ \\t]|\\n)", "g");
 // A prepared or opening statement heading: "OPENING STATEMENT OF HON. RICK LARSEN OF WASHINGTON, RANKING"
 const HEAD_RE = /\n[ \t]*((?:OPENING[ \t]+|PREPARED[ \t]+)?STATEMENT[ \t]+OF[ \t]+[^\n]+(?:\n[ \t]+[^\n]+){0,2})/g;
 
@@ -263,6 +388,10 @@ export function speakerAttribution(sourceHtml, quote, personName) {
   const at = map[j];
   const marks = [];
   for (const m of raw.matchAll(TURN_RE)) if (m.index < at) marks.push({ at: m.index, kind: "turn", label: m[0].trim(), title: m[1], name: m[2] || null });
+  const parsedTurns = new Set(marks.filter((m) => m.kind === "turn").map((m) => m.at));
+  for (const m of raw.matchAll(UNPARSED_TURN_RE)) {
+    if (m.index < at && !parsedTurns.has(m.index)) marks.push({ at: m.index, kind: "unknown", label: m[0].trim(), title: null, name: null });
+  }
   for (const m of raw.matchAll(HEAD_RE)) if (m.index < at) marks.push({ at: m.index, kind: "head", label: m[1].replace(/\s+/g, " ").trim() });
   // A statement heading is followed by its speaker label ("Senator Lummis.");
   // when that label comes right after the heading, the label decides.
@@ -276,6 +405,7 @@ export function speakerAttribution(sourceHtml, quote, personName) {
     if (nameMatches(last.label, surname)) return { status: "match", speaker: last.label, how: "prepared statement heading" };
     return { status: "unresolved", speaker: last.label, how: "prepared statement heading does not name the politician" };
   }
+  if (last.kind === "unknown") return { status: "unresolved", speaker: last.label, how: "speaker label could not be parsed" };
   if (last.name) {
     if (nameMatches(last.name, surname)) return { status: "match", speaker: last.label, how: "speaker label" };
     return { status: "other", speaker: last.label, how: "the transcript labels this turn as another speaker" };

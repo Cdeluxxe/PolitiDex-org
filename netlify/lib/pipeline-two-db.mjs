@@ -60,8 +60,8 @@ export function dbStore(db) {
         ON CONFLICT (card_hash) DO NOTHING
         RETURNING id`));
       if (!res.length && r.retryRequested && ["published", "attached", "review"].includes(r.decision)) {
-        // Recover a card automatically rejected only because its quote could not
-        // be verified. The card has just passed every gate again.
+        // Recover a card automatically rejected only because its quote or speaker
+        // could not be verified. The card has just passed every gate again.
         const recovered = rowsOf(await db.execute(sql`
           UPDATE pdx_pipeline_two_intake i
           SET decision = ${r.decision}, reasons = ${JSON.stringify(r.reasons || [])}::jsonb,
@@ -83,6 +83,7 @@ export function dbStore(db) {
               WHERE NOT (
                 starts_with(reason.value, 'quote is not verbatim in the primary source')
                 OR reason.value = 'primary source text could not be fetched, so the quote cannot be verified'
+                OR (starts_with(reason.value, 'quote is spoken by someone else in the transcript (') AND ${r.speaker?.status === "match"}::boolean)
               )
             )
           RETURNING i.id`));

@@ -9,7 +9,7 @@
 //   node scripts/pipeline-two-intake.mjs --post URL FILE.json      (send to the intake endpoint)
 // Add --retry-review to reevaluate pending cards previously held only because
 // earlier Pipeline Two intake had the same person and issue, or cards rejected
-// only because their quote could not be verified.
+// only because their quote or speaker could not be verified.
 //
 // The default is a dry run: sources are fetched, gates run, nothing is written
 // anywhere. When a database is available (NETLIFY_DB_URL, or --db-env NAME for
