@@ -68,7 +68,7 @@
   }
   function governorInfoHtml() {
     var bw = boardApprovalFactor();
-    var text = 'Governors put policy into motion three ways: bills they signed or vetoed from the legislature, orders they issued themselves (executive orders, emergency declarations, proclamations), and approvals by state boards where official records show the governor appointed a majority of sitting members (each counted at ' + bw + '× a signed bill). Toggle any slice on its own or stack them together.';
+    var text = 'Governors put policy into motion three ways: bills they signed or vetoed from the legislature, orders they issued themselves (executive orders, emergency declarations, proclamations), and approvals by state boards where official records show the governor appointed a majority of sitting members, or only the votes of that governor\u2019s own appointees on boards where the governor appointed a minority (each counted at ' + bw + '× a signed bill). Toggle any slice on its own or stack them together.';
     return '<span class="pdxv3-execinfo" data-pdxv3-execinfo="1">' +
       '<button type="button" class="pdxv3-execinfo-btn" data-pdxv3-execinfo-btn="1" aria-expanded="false"' +
         ' aria-controls="pdxv3-execinfo-pop" aria-describedby="pdxv3-execinfo-pop" aria-label="How these three governor lenses work">' +
@@ -81,7 +81,7 @@
     var bw = boardApprovalFactor();
     if (flags.signed) { parts.push('Signed'); desc.push('bills signed or vetoed'); }
     if (flags.ordered) { parts.push('Ordered'); desc.push('executive orders, emergency declarations, and proclamations'); }
-    if (flags.board) { parts.push('Board-approved'); desc.push('governor-majority board approvals (each counted at ' + bw + '× a signed bill)'); }
+    if (flags.board) { parts.push('Board-approved'); desc.push('board approvals attributable to the governor (each counted at ' + bw + '× a signed bill)'); }
     return {
       title: parts.length === 3 ? 'All 3 stacked (Signed + Ordered + Board-approved)' : parts.join(' + '),
       body: 'Scoring ' + desc.join(', plus ') + '. Tap any toggle to view it alone or stack it with the others.'
@@ -265,7 +265,7 @@
           tip: 'Actions the governor ordered themselves: executive orders, emergency declarations, and proclamations.' },
         { key: 'board',   lensId: 'gov_board',   label: 'Board-approved', n: lc.board || 0,
           subFactor: bw + '×',
-          tip: 'Approvals by state boards where official records show the governor appointed a majority of sitting members (each counted at ' + bw + '× a signed bill).' }
+          tip: 'Approvals by state boards where the governor appointed a majority of sitting members, or the votes of the governor\'s own appointees where the governor appointed a minority (each counted at ' + bw + '× a signed bill).' }
       ];
       var govButtons = slices.map(function (sl) {
         var entry = govSnap && govSnap[sl.lensId];
@@ -908,6 +908,7 @@
       var lcA = lensCounts(pid);
       if (lcA) {
         var lkA = (lens === 'focused' || lens === 'bundled') ? lens : 'all';
+        if (governorLenses(pid)) { var gA = window.PDXVotingRecord.governorLensCounts(pid); var gF = window.PDXVotingRecord.governorLensFlags(lens); if (gA && gF) { lcA = Object.assign({}, lcA, { govSelected: (gF.signed ? gA.signed : 0) + (gF.ordered ? gA.ordered : 0) + (gF.board ? gA.board : 0) }); lkA = 'govSelected'; } }
         if (typeof lcA[lkA] === 'number') lensActionN = lcA[lkA];
       }
     } catch (e) { lensActionN = null; }
@@ -956,7 +957,7 @@
     var snap = readLensSnapshot(pid);
     var siteN = sitewideIssueCount(tracked);
     var exH = execOnly(pid);
-    var activeLensLabel = executiveLenses(pid) ? (lens === 'bundled' ? 'Bills Signed or Vetoed Score' : 'All Actions Score') : lens === 'focused' ? 'Focused Score' : (lens === 'bundled' ? (exH ? 'Multi-Topic Score' : 'Omnibus Score') : (exH ? 'All Actions Score' : 'All Votes Score'));
+    var activeLensLabel = governorLenses(pid) && /^gov_/.test(lens || '') ? governorShowingSummary(window.PDXVotingRecord.governorLensFlags(lens)).title + ' Score' : executiveLenses(pid) ? (lens === 'bundled' ? 'Bills Signed or Vetoed Score' : 'All Actions Score') : lens === 'focused' ? 'Focused Score' : (lens === 'bundled' ? (exH ? 'Multi-Topic Score' : 'Omnibus Score') : (exH ? 'All Actions Score' : 'All Votes Score'));
     return '' +
       '<div class="pdxv3-hm-h"><span class="pdxv3-hm-k">Word vs Action · how the score is built</span>' + scorePopoverHtml(pid, snap) + '<span class="pdxv3-hm-by">by topic</span></div>' +
       lensControlsHtml(pid, lens) +

@@ -246,5 +246,9 @@ console.log("── 9 · one headline score everywhere, board explanations ─�
   }
 }
 
+// The headline names the selected governor lens and counts only that lens's actions.
+ok(/governorLenses\(pid\) && \/\^gov_\/\.test\(lens \|\| ''\) \? governorShowingSummary/.test(R("compact-wva-v3.js")), "headline label names the selected governor lens");
+ok(/lkA = 'govSelected'/.test(R("compact-wva-v3.js")), "headline action count uses the selected governor slices");
+
 console.log("\nResult: " + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
