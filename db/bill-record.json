@@ -96479,6 +96479,123 @@
     }
    ]
   },
+  "119|S. 5848": {
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/5848",
+   "ch": "senate",
+   "in": "2026-12-03",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "S001194",
+     "n": "Sen. Schatz, Brian [D-HI]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001047",
+     "n": "Sen. Capito, Shelley Moore [R-WV]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "W000802",
+     "n": "Sen. Whitehouse, Sheldon [D-RI]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000577",
+     "n": "Sen. Lee, Mike [R-UT]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001046",
+     "n": "Sen. Heinrich, Martin [D-NM]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000574",
+     "n": "Sen. Gallego, Ruben [D-AZ]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001113",
+     "n": "Sen. Cortez Masto, Catherine [D-NV]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H000273",
+     "n": "Sen. Hickenlooper, John W. [D-CO]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000608",
+     "n": "Sen. Rosen, Jacky [D-NV]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000595",
+     "n": "Sen. Peters, Gary C. [D-MI]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001153",
+     "n": "Sen. Murkowski, Lisa [R-AK]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M000934",
+     "n": "Sen. Moran, Jerry [R-KS]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000386",
+     "n": "Sen. Grassley, Chuck [R-IA]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "K000367",
+     "n": "Sen. Klobuchar, Amy [D-MN]",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-12-03",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2026-12-03",
+     "s": "passed",
+     "c": "senate",
+     "x": "Introduced in the Senate, read twice, considered, read the third time, and passed without amendment by Unanimous Consent. (consideration: CR S5932-5934)"
+    },
+    {
+     "d": "2026-12-09",
+     "s": "passed",
+     "c": "house",
+     "x": "On motion to suspend the rules and pass the bill Agreed to by voice vote. (text: CR H6688-6689)"
+    },
+    {
+     "d": "2026-12-18",
+     "s": "presented",
+     "c": "",
+     "x": "Presented to President."
+    }
+   ]
+  },
   "119|S. 6019": {
    "src": "https://www.congress.gov/bill/119th-congress/senate-bill/6019",
    "ch": "senate",
@@ -121323,6 +121440,81 @@
     }
    ]
   },
+  "2025GS|S.B. 132": {
+   "src": "https://le.utah.gov/~2025GS/bills/static/SB0132.html",
+   "ch": "senate",
+   "in": "2025-01-21",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "SANDASD",
+     "n": "Sen. Sandall, Scott D.",
+     "h": "S"
+    },
+    {
+     "r": "floor_sponsor",
+     "id": "JACKC",
+     "n": "Rep. Jack, Colin W.",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-01-21",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2025-02-05",
+     "s": "reported",
+     "c": "senate",
+     "x": "Senate Comm - Substitute Recommendation (4-0-3)"
+    },
+    {
+     "d": "2025-03-03",
+     "s": "passed",
+     "c": "senate",
+     "x": "Senate/ passed 3rd reading (28-1-0)"
+    },
+    {
+     "d": "2025-03-03",
+     "s": "introduced",
+     "c": "house",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2025-03-04",
+     "s": "reported",
+     "c": "house",
+     "x": "House Comm - Substitute Recommendation (10-0-4)"
+    },
+    {
+     "d": "2025-03-07",
+     "s": "passed",
+     "c": "house",
+     "x": "House/ passed 3rd reading (71-0-4)"
+    },
+    {
+     "d": "2025-03-07",
+     "s": "resolved",
+     "c": "senate",
+     "x": "Senate/ concurs with House amendment (27-0-2)"
+    },
+    {
+     "d": "2025-03-14",
+     "s": "presented",
+     "c": "",
+     "x": "Senate/ to Governor"
+    },
+    {
+     "d": "2025-03-25",
+     "s": "signed",
+     "c": "",
+     "x": "Governor Signed"
+    }
+   ]
+  },
   "2025GS|S.B. 137": {
    "src": "https://le.utah.gov/~2025/bills/static/SB0137.html",
    "ch": "senate",
@@ -123336,6 +123528,63 @@
     }
    ]
   },
+  "2025S1|H.B. 1001": {
+   "src": "https://le.utah.gov/~2025S1/bills/static/HB1001.html",
+   "ch": "house",
+   "in": "2025-10-06",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "KOFORJ",
+     "n": "Rep. Koford, Jill",
+     "h": "H"
+    },
+    {
+     "r": "floor_sponsor",
+     "id": "SANDASD",
+     "n": "Sen. Sandall, Scott D.",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-10-06",
+     "s": "introduced",
+     "c": "house",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2025-10-06",
+     "s": "passed",
+     "c": "house",
+     "x": "House/ passed 3rd reading (73-0-2)"
+    },
+    {
+     "d": "2025-10-06",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2025-10-06",
+     "s": "passed",
+     "c": "senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension (27-0-2)"
+    },
+    {
+     "d": "2025-10-06",
+     "s": "presented",
+     "c": "",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2025-10-14",
+     "s": "signed",
+     "c": "",
+     "x": "Governor Signed"
+    }
+   ]
+  },
   "2026GS|H.B. 76": {
    "src": "https://le.utah.gov/~2026/bills/static/HB0076.html",
    "ch": "house",
@@ -123423,6 +123672,294 @@
     }
    ]
   },
+  "2026GS|H.B. 187": {
+   "src": "https://le.utah.gov/~2026GS/bills/static/HB0187.html",
+   "ch": "house",
+   "in": "2026-01-20",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "JACKC",
+     "n": "Rep. Jack, Colin W.",
+     "h": "H"
+    },
+    {
+     "r": "floor_sponsor",
+     "id": "IPSONDL",
+     "n": "Sen. Ipson, Don L.",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-01-20",
+     "s": "introduced",
+     "c": "house",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-02-02",
+     "s": "reported",
+     "c": "house",
+     "x": "House Comm - Substitute Recommendation (10-0-4)"
+    },
+    {
+     "d": "2026-02-12",
+     "s": "passed",
+     "c": "house",
+     "x": "House/ passed 3rd reading (66-0-9)"
+    },
+    {
+     "d": "2026-02-17",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-02-18",
+     "s": "reported",
+     "c": "senate",
+     "x": "Senate Comm - Favorable Recommendation (4-0-3)"
+    },
+    {
+     "d": "2026-02-26",
+     "s": "passed",
+     "c": "senate",
+     "x": "Senate/ passed 3rd reading (20-1-8)"
+    },
+    {
+     "d": "2026-03-12",
+     "s": "presented",
+     "c": "",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2026-03-25",
+     "s": "signed",
+     "c": "",
+     "x": "Governor Signed"
+    }
+   ]
+  },
+  "2026GS|H.B. 247": {
+   "src": "https://le.utah.gov/~2026GS/bills/static/HB0247.html",
+   "ch": "house",
+   "in": "2026-01-20",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "WARDR",
+     "n": "Rep. Ward, Raymond P.",
+     "h": "H"
+    },
+    {
+     "r": "floor_sponsor",
+     "id": "SANDASD",
+     "n": "Sen. Sandall, Scott D.",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-01-20",
+     "s": "introduced",
+     "c": "house",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-02-05",
+     "s": "reported",
+     "c": "house",
+     "x": "House Comm - Substitute Recommendation (13-0-1)"
+    },
+    {
+     "d": "2026-02-17",
+     "s": "passed",
+     "c": "house",
+     "x": "House/ passed 3rd reading (71-0-4)"
+    },
+    {
+     "d": "2026-02-18",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-02-24",
+     "s": "committee_failed",
+     "c": "senate",
+     "x": "Senate Comm - Not Considered"
+    },
+    {
+     "d": "2026-02-26",
+     "s": "reported",
+     "c": "senate",
+     "x": "Senate Comm - Favorable Recommendation (4-0-3)"
+    },
+    {
+     "d": "2026-03-06",
+     "s": "passed",
+     "c": "senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension (21-0-8)"
+    },
+    {
+     "d": "2026-03-06",
+     "s": "resolved",
+     "c": "house",
+     "x": "House/ concurs with Senate amendment (67-0-8)"
+    },
+    {
+     "d": "2026-03-16",
+     "s": "presented",
+     "c": "",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2026-03-25",
+     "s": "signed",
+     "c": "",
+     "x": "Governor Signed"
+    }
+   ]
+  },
+  "2026GS|H.B. 296": {
+   "src": "https://le.utah.gov/~2026GS/bills/static/HB0296.html",
+   "ch": "house",
+   "in": "2026-01-21",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "NGUYEH",
+     "n": "Rep. Nguyen, Hoang",
+     "h": "H"
+    },
+    {
+     "r": "floor_sponsor",
+     "id": "SANDASD",
+     "n": "Sen. Sandall, Scott D.",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-01-21",
+     "s": "introduced",
+     "c": "house",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-01-28",
+     "s": "reported",
+     "c": "house",
+     "x": "House Comm - Favorable Recommendation (10-0-4)"
+    },
+    {
+     "d": "2026-02-06",
+     "s": "passed",
+     "c": "house",
+     "x": "House/ passed 3rd reading (48-19-8)"
+    },
+    {
+     "d": "2026-02-09",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-02-17",
+     "s": "reported",
+     "c": "senate",
+     "x": "Senate Comm - Favorable Recommendation (5-0-2)"
+    },
+    {
+     "d": "2026-02-20",
+     "s": "passed",
+     "c": "senate",
+     "x": "Senate/ passed 3rd reading (25-2-2)"
+    },
+    {
+     "d": "2026-03-03",
+     "s": "presented",
+     "c": "",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2026-03-25",
+     "s": "signed",
+     "c": "",
+     "x": "Governor Signed"
+    }
+   ]
+  },
+  "2026GS|H.B. 348": {
+   "src": "https://le.utah.gov/~2026GS/bills/static/HB0348.html",
+   "ch": "house",
+   "in": "2026-01-23",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "KOFORJ",
+     "n": "Rep. Koford, Jill",
+     "h": "H"
+    },
+    {
+     "r": "floor_sponsor",
+     "id": "SANDASD",
+     "n": "Sen. Sandall, Scott D.",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-01-23",
+     "s": "introduced",
+     "c": "house",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-02-05",
+     "s": "reported",
+     "c": "house",
+     "x": "House Comm - Substitute Recommendation (13-0-1)"
+    },
+    {
+     "d": "2026-02-17",
+     "s": "passed",
+     "c": "house",
+     "x": "House/ passed 3rd reading (70-0-5)"
+    },
+    {
+     "d": "2026-02-18",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-02-24",
+     "s": "reported",
+     "c": "senate",
+     "x": "Senate Comm - Favorable Recommendation (4-0-3)"
+    },
+    {
+     "d": "2026-03-06",
+     "s": "passed",
+     "c": "senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension (26-0-3)"
+    },
+    {
+     "d": "2026-03-12",
+     "s": "presented",
+     "c": "",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2026-03-23",
+     "s": "signed",
+     "c": "",
+     "x": "Governor Signed"
+    }
+   ]
+  },
   "2026GS|H.B. 392": {
    "src": "https://le.utah.gov/~2026/bills/static/HB0392.html",
    "ch": "house",
@@ -123492,6 +124029,75 @@
     },
     {
      "d": "2026-02-13",
+     "s": "signed",
+     "c": "",
+     "x": "Governor Signed"
+    }
+   ]
+  },
+  "2026GS|H.B. 410": {
+   "src": "https://le.utah.gov/~2026GS/bills/static/HB0410.html",
+   "ch": "house",
+   "in": "2026-01-28",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "KOFORJ",
+     "n": "Rep. Koford, Jill",
+     "h": "H"
+    },
+    {
+     "r": "floor_sponsor",
+     "id": "SANDASD",
+     "n": "Sen. Sandall, Scott D.",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-01-28",
+     "s": "introduced",
+     "c": "house",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-02-05",
+     "s": "reported",
+     "c": "house",
+     "x": "House Comm - Substitute Recommendation (13-0-1)"
+    },
+    {
+     "d": "2026-02-17",
+     "s": "passed",
+     "c": "house",
+     "x": "House/ passed 3rd reading (69-1-5)"
+    },
+    {
+     "d": "2026-02-18",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-02-24",
+     "s": "reported",
+     "c": "senate",
+     "x": "Senate Comm - Favorable Recommendation (4-0-3)"
+    },
+    {
+     "d": "2026-03-04",
+     "s": "passed",
+     "c": "senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension (22-0-7)"
+    },
+    {
+     "d": "2026-03-12",
+     "s": "presented",
+     "c": "",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2026-03-23",
      "s": "signed",
      "c": "",
      "x": "Governor Signed"
@@ -123606,6 +124212,144 @@
     }
    ]
   },
+  "2026GS|S.B. 46": {
+   "src": "https://le.utah.gov/~2026GS/bills/static/SB0046.html",
+   "ch": "senate",
+   "in": "2026-01-20",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "STRATKJ",
+     "n": "Sen. Stratton, Keven J.",
+     "h": "S"
+    },
+    {
+     "r": "floor_sponsor",
+     "id": "SNIDEC",
+     "n": "Rep. Snider, Casey",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-01-20",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-01-21",
+     "s": "passed",
+     "c": "senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension (28-0-1)"
+    },
+    {
+     "d": "2026-01-28",
+     "s": "introduced",
+     "c": "house",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-02-02",
+     "s": "committee_failed",
+     "c": "house",
+     "x": "House Comm - Not Considered"
+    },
+    {
+     "d": "2026-02-05",
+     "s": "reported",
+     "c": "house",
+     "x": "House Comm - Favorable Recommendation (12-0-2)"
+    },
+    {
+     "d": "2026-02-11",
+     "s": "passed",
+     "c": "house",
+     "x": "House/ passed 3rd reading (59-11-5)"
+    },
+    {
+     "d": "2026-03-03",
+     "s": "presented",
+     "c": "",
+     "x": "Senate/ to Governor"
+    },
+    {
+     "d": "2026-03-24",
+     "s": "signed",
+     "c": "",
+     "x": "Governor Signed"
+    }
+   ]
+  },
+  "2026GS|S.B. 252": {
+   "src": "https://le.utah.gov/~2026GS/bills/static/SB0252.html",
+   "ch": "senate",
+   "in": "2026-02-04",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "PITCHS",
+     "n": "Sen. Pitcher, Stephanie",
+     "h": "S"
+    },
+    {
+     "r": "floor_sponsor",
+     "id": "KOFORJ",
+     "n": "Rep. Koford, Jill",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-02-04",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-02-24",
+     "s": "reported",
+     "c": "senate",
+     "x": "Senate Comm - Substitute Recommendation (4-0-3)"
+    },
+    {
+     "d": "2026-03-03",
+     "s": "passed",
+     "c": "senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension (25-2-2)"
+    },
+    {
+     "d": "2026-03-03",
+     "s": "introduced",
+     "c": "house",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-03-04",
+     "s": "reported",
+     "c": "house",
+     "x": "House Comm - Favorable Recommendation (9-0-1)"
+    },
+    {
+     "d": "2026-03-06",
+     "s": "passed",
+     "c": "house",
+     "x": "House/ passed 3rd reading (41-28-6)"
+    },
+    {
+     "d": "2026-03-13",
+     "s": "presented",
+     "c": "",
+     "x": "Senate/ to Governor"
+    },
+    {
+     "d": "2026-03-26",
+     "s": "signed",
+     "c": "",
+     "x": "Governor Signed"
+    }
+   ]
+  },
   "2026GS|S.B. 282": {
    "src": "https://le.utah.gov/~2026/bills/static/SB0282.html",
    "ch": "senate",
@@ -123681,123 +124425,6 @@
      "s": "filed",
      "c": "senate",
      "x": "Senate/ filed — Senate file for bills not passed"
-    }
-   ]
-  },
-  "119|S. 5848": {
-   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/5848",
-   "ch": "senate",
-   "in": "2026-12-03",
-   "sp": [
-    {
-     "r": "sponsor",
-     "id": "S001194",
-     "n": "Sen. Schatz, Brian [D-HI]",
-     "h": "S"
-    },
-    {
-     "r": "cosponsor",
-     "id": "C001047",
-     "n": "Sen. Capito, Shelley Moore [R-WV]",
-     "h": "S"
-    },
-    {
-     "r": "cosponsor",
-     "id": "W000802",
-     "n": "Sen. Whitehouse, Sheldon [D-RI]",
-     "h": "S"
-    },
-    {
-     "r": "cosponsor",
-     "id": "L000577",
-     "n": "Sen. Lee, Mike [R-UT]",
-     "h": "S"
-    },
-    {
-     "r": "cosponsor",
-     "id": "H001046",
-     "n": "Sen. Heinrich, Martin [D-NM]",
-     "h": "S"
-    },
-    {
-     "r": "cosponsor",
-     "id": "G000574",
-     "n": "Sen. Gallego, Ruben [D-AZ]",
-     "h": "S"
-    },
-    {
-     "r": "cosponsor",
-     "id": "C001113",
-     "n": "Sen. Cortez Masto, Catherine [D-NV]",
-     "h": "S"
-    },
-    {
-     "r": "cosponsor",
-     "id": "H000273",
-     "n": "Sen. Hickenlooper, John W. [D-CO]",
-     "h": "S"
-    },
-    {
-     "r": "cosponsor",
-     "id": "R000608",
-     "n": "Sen. Rosen, Jacky [D-NV]",
-     "h": "S"
-    },
-    {
-     "r": "cosponsor",
-     "id": "P000595",
-     "n": "Sen. Peters, Gary C. [D-MI]",
-     "h": "S"
-    },
-    {
-     "r": "cosponsor",
-     "id": "M001153",
-     "n": "Sen. Murkowski, Lisa [R-AK]",
-     "h": "S"
-    },
-    {
-     "r": "cosponsor",
-     "id": "M000934",
-     "n": "Sen. Moran, Jerry [R-KS]",
-     "h": "S"
-    },
-    {
-     "r": "cosponsor",
-     "id": "G000386",
-     "n": "Sen. Grassley, Chuck [R-IA]",
-     "h": "S"
-    },
-    {
-     "r": "cosponsor",
-     "id": "K000367",
-     "n": "Sen. Klobuchar, Amy [D-MN]",
-     "h": "S"
-    }
-   ],
-   "a": [
-    {
-     "d": "2026-12-03",
-     "s": "introduced",
-     "c": "senate",
-     "x": "Introduced in Senate"
-    },
-    {
-     "d": "2026-12-03",
-     "s": "passed",
-     "c": "senate",
-     "x": "Introduced in the Senate, read twice, considered, read the third time, and passed without amendment by Unanimous Consent. (consideration: CR S5932-5934)"
-    },
-    {
-     "d": "2026-12-09",
-     "s": "passed",
-     "c": "house",
-     "x": "On motion to suspend the rules and pass the bill Agreed to by voice vote. (text: CR H6688-6689)"
-    },
-    {
-     "d": "2026-12-18",
-     "s": "presented",
-     "c": "",
-     "x": "Presented to President."
     }
    ]
   }
