@@ -232,7 +232,7 @@ const MUTANTS = [
     edit: (s) => s.replace("'<span class=\"pdxdos-rec-line\">' +", "'<span class=\"pdxdos-rec-line\">' + (ledRow ? '<span class=\"pdxdos-rec-vd pdxdos-rec-led\">' + esc(_LED.status) + '</span>' : '') +"),
     expect: /repeats the Direction Match standing/ },
   { name: "the cut-or-support chip dropped",
-    edit: (s) => s.replace("function _dosCutChip(p, issueKey) {\n    if (_DOS_LEDGER_NO_SIDE[issueKey]) return '';", "function _dosCutChip(p, issueKey) {\n    return '';"),
+    edit: (s) => s.replace("function _dosCutChip(p, issueKey) {\n    var dir = p && p.dir;", "function _dosCutChip(p, issueKey) {\n    return '';"),
     expect: /cut-or-support chips/ },
   { name: "\"Not scored yet\" restored on a drawer that names a direction",
     // The drawer's header is what now suppresses this label; the summary line is
