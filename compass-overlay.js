@@ -1097,7 +1097,7 @@
        approved from the voice samples (Dec 21). Visible text
        stays "PolitiDex". */
   function formatForSpeech(text) {
-    var t = String(text == null ? '' : text);
+    var t = plainCompassText(text);
     t = t.replace(/\[([^\]\n]+)\]\(\s*\/[^)\s]*\s*\)/g, '$1');
     t = t.replace(/\(\s*\/(?:p|b|bill|bills|find|reps|voice|education|learn|ballot|me|compare|issues?)(?:\/[A-Za-z0-9_.%-]+)*\/?\s*\)/g, '');
     t = t.replace(/(^|[\s(\[{"'])\/(?:p|b|bill)\/[A-Za-z0-9_.%-]+\/?/g, '$1');
@@ -9024,12 +9024,36 @@
     } catch (e) {}
     glimpseEl.style.top = top + 'px';
   }
+  /* Plain, spoken-style text for banners and speech: markdown links become
+     their label, source parentheticals that only hold a link are dropped,
+     bare URLs and markdown marks are removed, and bullets become pauses. */
+  function plainCompassText(text) {
+    var t = String(text == null ? '' : text);
+    t = t.replace(/\s*\(\s*!?\[[^\]\n]*\]\(\s*[^)\s]*\s*\)\s*\)/g, '');
+    t = t.replace(/!?\[([^\]\n]*)\]\(\s*[^)\s]*\s*\)/g, '$1');
+    t = t.replace(/\[([^\]\n]+)\]\[[^\]\n]*\]/g, '$1');
+    t = t.replace(/\s*\(\s*https?:\/\/[^)\s]*\s*\)/gi, '');
+    t = t.replace(/https?:\/\/\S+/gi, '');
+    t = t.replace(/(^|\s)www\.\S+/gi, '$1');
+    t = t.replace(/\*\*([^*\n]+)\*\*/g, '$1').replace(/__([^_\n]+)__/g, '$1');
+    t = t.replace(/(^|[\s(])\*([^*\n]+)\*(?=$|[\s).,;:!?])/g, '$1$2');
+    t = t.replace(/`([^`\n]*)`/g, '$1');
+    t = t.replace(/(^|\n)\s{0,3}#{1,6}\s+/g, '$1');
+    t = t.replace(/\s*(?:[\u2022\u25E6\u2023])\s*/g, function (m, off, all) {
+      var before = all.slice(0, off).replace(/\s+$/, '');
+      return (!before || /[:.;!?]$/.test(before)) ? ' ' : '. ';
+    });
+    t = t.replace(/(^|\n)\s*[-*]\s+/g, '$1');
+    t = t.replace(/\(\s*\)/g, '');
+    return t.replace(/[ \t]{2,}/g, ' ').replace(/\s+([.,;:!?])/g, '$1').trim();
+  }
+
   function setGlimpse(text, kind, autoHideMs) {
     var el = ensureGlimpse();
     if (glimpseTimer) { clearTimeout(glimpseTimer); glimpseTimer = null; }
     if (!text) { el.hidden = true; return; }
     if (kind === 'handoff' && tourActive) { dismissHandoffGlimpse(); return; }
-    var clean = String(text).replace(/\s+/g, ' ').trim();
+    var clean = plainCompassText(text).replace(/\s+/g, ' ').trim();
     var maxLen = kind === 'reply' ? 420 : 180;
     if (clean.length > maxLen) clean = clean.slice(0, maxLen - 3).trimEnd() + '…';
     el.querySelector('.pdx-co-glimpse-text').textContent = clean;
