@@ -282,8 +282,8 @@ export function buildBillGuidedPlan({ route, label = "Bill File", caption = "" }
       {
         id: "bill_votes",
         label: "Votes & status",
-        selectors: ["#pdx-bill-doc [data-pdx-bill-record]", "#pdx-bill-doc .pdx-bill-glance-item", "#pdx-bill-doc .pdx-bill-does-t"],
-        fallbackSelectors: ["#pdx-bill-doc", "main"],
+        selectors: ["#pdx-bill-doc li.pdx-bill-rolls-r", ".pdx-bill-rolls li.pdx-bill-rolls-r", "#pdx-bill-doc [data-pdx-bill-norec]", "#pdx-bill-doc ol.pdx-bill-hx-main", "#pdx-bill-doc .pdx-bill-history", "#pdx-bill-doc .pdx-bill-status"],
+        fallbackSelectors: ["#pdx-bill-doc .pdx-bill-history", "#pdx-bill-doc .pdx-bill-status", "#pdx-bill-doc .pdx-bill-glance", "#pdx-bill-doc .pdx-bill-head"],
         waitMs: 7000,
         caption: "Here is the vote and status breakdown on the bill page.",
         missingNote: "No roll-call vote table is on file for this bill yet — pointing to the bill summary instead.",
@@ -625,6 +625,50 @@ export function attachCompassGuidedAnswer(result, ctx = {}) {
 }
 
 
+// Match the whole request to one issue. Requiring an informational request
+// (or an explicit "issue"/"topic") keeps ordinary conversation out of navigation.
+async function resolveOfflineIssue(raw) {
+  let t = String(raw || "").toLowerCase().replace(/[’']/g, "'").trim();
+  t = t.replace(/[?!.,]+/g, " ").replace(/\s+/g, " ").trim();
+  if (!t) return null;
+  if (/\b(my|me myself|i|i'm|we|our|you think|do you|senator|sen|representative|congressman|congresswoman|governor|president|politician|candidate)\b/.test(t)) return null;
+  t = t.replace(/^(?:(?:hey|hi|ok|okay|so|compass|please)\s+)+/, "");
+  t = t.replace(/\s+(?:please|for me|thanks|thank you)$/, "");
+  t = t.replace(/\s+(?:on|in|at|from)\s+(?:the\s+)?(?:politi\s?dex|this site|the site)(?:\s+website)?$/, "");
+  t = t.replace(/\s+(?:please|for me)$/, "");
+  const lead = /^(?:(?:can|could|would|will)\s+you\s+)?(?:explain(?:\s+to\s+me)?|tell\s+me\s+(?:more\s+)?about|describe|summari[sz]e|give\s+me\s+(?:an?\s+)?(?:overview|summary)\s+(?:of|on)|show\s+me|take\s+me\s+to|open|what\s+is|what's|whats|what\s+are|what's\s+the\s+deal\s+with|i\s+want\s+to\s+(?:learn|know)\s+about)\s+/;
+  const hadLead = lead.test(t);
+  let phrase = t.replace(lead, "");
+  const explicitLead = /^(?:the\s+)?(?:issue|topic)(?:\s+(?:page|file))?\s+(?:of|on|about)\s+/;
+  const explicitSuffix = /\s+(?:issue|topic)(?:\s+(?:page|file))?$/;
+  const explicit = explicitLead.test(phrase) || explicitSuffix.test(phrase);
+  phrase = phrase.replace(explicitLead, "").replace(/^(?:the|a|an)\s+/, "").replace(explicitSuffix, "").trim();
+  if (!hadLead && !explicit) return null;
+  if (!phrase || phrase.split(" ").length > 8) return null;
+
+  const er = await import("./compass-entity-resolver.mjs");
+  let key = null;
+  try {
+    const r = er.resolveCompassTopic(phrase);
+    if (r && r.status === "one" && r.key) key = r.key;
+  } catch {}
+  // Preserve explicit issue phrasing for guide-only labels, but only when the
+  // phrase itself names the issue.
+  if (!key && explicit) {
+    try {
+      const { matchIssueGuideKeys } = await import("./compass-issue-guide.mjs");
+      const keys = matchIssueGuideKeys(phrase, 1) || [];
+      if (keys.length) key = keys[0];
+    } catch {}
+  }
+  if (!key) return null;
+  try {
+    const share = (await import("../../db/share-index.json", { with: { type: "json" } })).default;
+    if (share && share.issues && Object.keys(share.issues).length && !Object.prototype.hasOwnProperty.call(share.issues, key)) return null;
+  } catch {}
+  return key;
+}
+
 // Deterministic bill and issue answers, used only when the AI side could not
 // answer (manual fallback) or the visitor's free taste is used up, so Compass
 // still takes people to the bill or issue page and points while it explains.
@@ -665,13 +709,11 @@ export async function buildOfflineBillOrIssueTurn(text) {
       };
     }
   }
-  if (/\b(issue|issues|topic)\b/i.test(raw) && !/\b(senator|sen\.|representative|congressman|congresswoman|governor|president)\b/i.test(raw)) {
-    const { matchIssueGuideKeys } = await import("./compass-issue-guide.mjs");
+  const offlineIssueKey = await resolveOfflineIssue(raw);
+  if (offlineIssueKey) {
+    const key = offlineIssueKey;
     const { compassIssueFileLabel } = await import("./compass-page-nav.mjs");
-    let keys = [];
-    try { keys = matchIssueGuideKeys(raw, 2) || []; } catch { keys = []; }
-    if (keys.length >= 1) {
-      const key = keys[0];
+    {
       const route = "/i/" + key;
       const label = compassIssueFileLabel(key);
       return {

@@ -5785,11 +5785,14 @@
   var guidedAnswerActiveEl = null;
   var guidedAnswerReplyText = '';
   var guidedAnswerActiveStep = null;
+  var guidedPointSeq = 0;
+  var stopGuidedPointTracking = null;
   var guidedAnswerUserScrollBound = false;
   var guidedAnswerUserScrolledAt = 0;
   var guidedAnswerSpeakActive = false;
 
   function clearGuidedAnswerTimers() {
+    if (stopGuidedPointTracking) { stopGuidedPointTracking(); stopGuidedPointTracking = null; }
     for (var i = 0; i < guidedAnswerTimers.length; i++) clearTimeout(guidedAnswerTimers[i]);
     guidedAnswerTimers = [];
     if (guidedAnswerObserver) {
@@ -5858,7 +5861,51 @@
     return null;
   }
 
+  // Bill votes: prefer a substantive roll-call card (final passage first), then
+  // the vote or status timeline. Never link-only records such as "Official text".
+  function guidedResolveBillVotes(selectors) {
+    var rolls = [];
+    var alternatives = [];
+    for (var i = 0; i < selectors.length; i++) {
+      var nodes = [];
+      try { nodes = Array.prototype.slice.call(doc.querySelectorAll(selectors[i])); } catch (e) { continue; }
+      nodes.forEach(function (n) {
+        if (!visible(n)) return;
+        var tag = String(n.tagName || '').toUpperCase();
+        if (tag === 'A' || tag === 'BUTTON' || (n.closest && n.closest('.pdx-bill-src'))) return;
+        if (n.matches('.pdx-bill-rolls-r, [data-pdx-bill-roll]')) rolls.push(n);
+        else alternatives.push(n);
+      });
+      if (rolls.length) break;
+    }
+    if (rolls.length) {
+      var ranked = rolls.map(function (n, idx) {
+        var q = n.querySelector('.pdx-bill-rolls-q');
+        var text = String((q || n).textContent || '');
+        var time = n.querySelector('time');
+        var procedural = /procedural/i.test(String(time ? time.textContent : ''));
+        var score = 1;
+        if (/\b(on\s+)?passage\b|\bpass(ed)?\b.*\bbill\b|\bon\s+the\s+joint\s+resolution\b|\bvotes?\s+on\s+final\b/i.test(text)) score = 4;
+        else if (/\bfinal\b|\bconcurr|\boverride\b|\bconfirm/i.test(text)) score = 3;
+        if (procedural) score -= 2;
+        return { n: n, score: score, idx: idx };
+      });
+      // Among equally important votes, the latest one shows the latest outcome.
+      ranked.sort(function (a, b) { return (b.score - a.score) || (b.idx - a.idx); });
+      return ranked[0].n;
+    }
+    if (alternatives.length) return alternatives[0];
+    // A tallied history entry is the next best thing when no roll-call card loaded.
+    var pills = doc.querySelectorAll('#pdx-bill-doc [data-pdx-vote-pill]');
+    for (var j = pills.length - 1; j >= 0; j--) {
+      var row = pills[j].closest('li');
+      if (row && visible(row) && selectors.some(function (s) { return /pdx-bill-(rolls-r|hx-main|history)/.test(s); })) return row;
+    }
+    return null;
+  }
+
   function guidedResolveSelectors(selectors, step) {
+    if (step && step.id === 'bill_votes' && Array.isArray(selectors)) return guidedResolveBillVotes(selectors);
     if (Array.isArray(selectors)) {
       for (var i = 0; i < selectors.length; i++) {
         var sel = selectors[i];
@@ -5953,7 +6000,9 @@
   function scrollGuidedTargetIntoView(el) {
     if (!el || !el.getBoundingClientRect) return;
     programmaticScrollUntil = Date.now() + 1200;
-    var behavior = prefersReducedMotion() ? 'auto' : 'smooth';
+    // Instant anchoring avoids competing or interrupted smooth scrolls while
+    // late sections are still changing the page layout.
+    var behavior = 'instant';
     var box = guidedScrollContainer(el);
     try {
       if (box) {
@@ -5978,45 +6027,146 @@
     var r = el.getBoundingClientRect();
     var box = guidedScrollContainer(el);
     var top = 0, bottom = root.innerHeight || 768;
-    if (box) { var br = box.getBoundingClientRect(); top = br.top; bottom = br.bottom; }
-    return r.bottom > top + 40 && r.top < bottom - 40 && r.top >= top - 4;
+    if (box) {
+      var br = box.getBoundingClientRect();
+      top = Math.max(0, br.top);
+      bottom = Math.min(bottom, br.bottom);
+    }
+    // Partly visible at the bottom edge is not enough: most of the target
+    // (or most of the viewport, for a tall target) must be on screen.
+    var overlap = Math.min(r.bottom, bottom) - Math.max(r.top, top);
+    var need = Math.min(r.height, bottom - top) * 0.75;
+    return r.height > 0 && overlap >= need && r.top >= top - 4;
   }
 
   function pointGuidedElement(el, label, caption, stepIndex) {
     if (!el || !visible(el)) return false;
+    if (stopGuidedPointTracking) { stopGuidedPointTracking(); stopGuidedPointTracking = null; }
+    var seq = ++guidedPointSeq;
+    var runId = guidedAnswerRunId;
+    var step = guidedAnswerActiveStep;
     guidedAnswerActiveEl = el;
     try { handsFreeOpenAncestors(el); } catch (e) {}
     highlightTarget(el, label || describeTarget(el));
     scrollGuidedTargetIntoView(el);
     try { dockBeside(el); aimNeedleAt(el); } catch (e) {}
-    placeGuidedPointerAt(el, label, stepIndex);
-    // Keep the target in view while late sections load and shift the layout,
-    // and restore the highlight if the page re-rendered the section.
+    if (guidedTargetInView(el)) placeGuidedPointerAt(el, label, stepIndex);
+    else if (pointerEl) pointerEl.classList.remove('is-visible');
+
+    // Re-anchor as soon as the DOM or layout changes, for as long as late
+    // sections keep loading. Only one pointing step tracks the page at a time.
     var settleUntil = Date.now() + 30000;
-    var resync = function () {
-      if (guidedAnswerActiveEl !== el && !(guidedAnswerActiveEl && !doc.contains(guidedAnswerActiveEl))) return;
-      if (!doc.contains(el)) {
-        // The page re-rendered this section: find it again and keep pointing.
-        var again = guidedAnswerActiveStep ? guidedResolveSelectors(guidedAnswerActiveStep.selectors, guidedAnswerActiveStep) : null;
-        if (!again && guidedAnswerActiveStep) again = guidedResolveSelectors(guidedAnswerActiveStep.fallbackSelectors || [], null);
-        if (!again) {
-          if (Date.now() < settleUntil) guidedAnswerTimers.push(setTimeout(resync, 450));
-          return;
-        }
-        el = again;
-        guidedAnswerActiveEl = el;
-        scrollGuidedTargetIntoView(el);
+    var stopped = false;
+    var frame = 0;
+    var timer = 0;
+    var mo = null, ro = null;
+
+    function cleanup() {
+      stopped = true;
+      if (timer) { clearTimeout(timer); timer = 0; }
+      if (frame) {
+        try { if (root.cancelAnimationFrame) root.cancelAnimationFrame(frame); else clearTimeout(frame); } catch (e) {}
+        frame = 0;
       }
-      if (guidedAnswerUserScrolledAt && Date.now() - guidedAnswerUserScrolledAt < 15000) {
-        // The visitor scrolled on their own: stop pulling the page back.
-      } else if (Date.now() < settleUntil && !guidedTargetInView(el)) scrollGuidedTargetIntoView(el);
-      if (!el.classList.contains('pdx-co-highlight')) el.classList.add('pdx-co-highlight');
-      if (guidedTargetInView(el)) placeGuidedPointerAt(el, label, stepIndex);
-      else if (pointerEl) pointerEl.classList.remove('is-visible');
-      try { aimNeedleAt(el); } catch (e) {}
-      if (Date.now() < settleUntil) guidedAnswerTimers.push(setTimeout(resync, 450));
-    };
-    guidedAnswerTimers.push(setTimeout(resync, prefersReducedMotion() ? 60 : 420));
+      if (mo) { try { mo.disconnect(); } catch (e) {} mo = null; }
+      if (ro) { try { ro.disconnect(); } catch (e) {} ro = null; }
+      try {
+        root.removeEventListener('scroll', schedule, true);
+        root.removeEventListener('resize', schedule);
+      } catch (e) {}
+    }
+    stopGuidedPointTracking = cleanup;
+
+    function live() { return !stopped && seq === guidedPointSeq && runId === guidedAnswerRunId; }
+
+    function schedule() {
+      if (!live() || frame) return;
+      var run = function () { frame = 0; resync(false); };
+      frame = root.requestAnimationFrame ? root.requestAnimationFrame(run) : setTimeout(run, 16);
+    }
+
+    var lastPointerTop = null;
+    function resync(fromTimer) {
+      if (!live()) return;
+      var userScrolled = !!(guidedAnswerUserScrolledAt);
+      if (!doc.contains(el)) {
+        var again = step ? guidedResolveSelectors(step.selectors, step) : null;
+        // A disconnected target may be temporarily absent during a re-render.
+        // Keep waiting for the real target before using the broader section.
+        if (!again && step && Date.now() >= settleUntil - 25000) again = guidedFallbackForStep(step);
+        if (again) {
+          if (highlightEl === el || highlightEl && !doc.contains(highlightEl)) {
+            try { el.classList.remove('pdx-co-highlight'); } catch (e) {}
+            highlightEl = again;
+            pillTarget = again;
+          }
+          el = again;
+          guidedAnswerActiveEl = el;
+          if (!userScrolled) scrollGuidedTargetIntoView(el);
+        }
+      } else if (step && step.id === 'bill_votes') {
+        // Roll-call cards can arrive after the timeline: move to the vote card.
+        var better = guidedResolveBillVotes(step.selectors || []);
+        if (better && better !== el && !el.matches('.pdx-bill-rolls-r, [data-pdx-bill-roll]') &&
+            better.matches('.pdx-bill-rolls-r, [data-pdx-bill-roll]')) {
+          el.classList.remove('pdx-co-highlight');
+          el = better;
+          highlightEl = el;
+          pillTarget = el;
+          guidedAnswerActiveEl = el;
+          if (!userScrolled) scrollGuidedTargetIntoView(el);
+        }
+      }
+
+      if (doc.contains(el)) {
+        if (!userScrolled && !guidedTargetInView(el)) scrollGuidedTargetIntoView(el);
+        if (!el.classList.contains('pdx-co-highlight')) el.classList.add('pdx-co-highlight');
+        if (guidedTargetInView(el)) {
+          var topNow = Math.round(el.getBoundingClientRect().top);
+          if (lastPointerTop !== topNow || !pointerEl || !pointerEl.classList.contains('is-visible')) {
+            placeGuidedPointerAt(el, label, stepIndex);
+            lastPointerTop = topNow;
+            try { aimNeedleAt(el); } catch (e) {}
+          }
+        } else if (pointerEl) {
+          pointerEl.classList.remove('is-visible');
+          lastPointerTop = null;
+        }
+      } else if (pointerEl) pointerEl.classList.remove('is-visible');
+
+      if (Date.now() >= settleUntil) { cleanup(); return; }
+      if (fromTimer) timer = setTimeout(function () { resync(true); }, 250);
+    }
+
+    try {
+      if (typeof MutationObserver === 'function' && doc.body) {
+        mo = new MutationObserver(function (records) {
+          // Ignore changes inside Compass itself (pointer movement), which
+          // would otherwise keep waking this observer.
+          for (var i = 0; i < records.length; i++) {
+            var t = records[i].target;
+            if (t && t.nodeType === 3) t = t.parentNode;
+            if (ui && ui.root && t && ui.root.contains && ui.root.contains(t)) continue;
+            schedule();
+            break;
+          }
+        });
+        mo.observe(doc.body, { childList: true, subtree: true });
+      }
+      if (typeof root.ResizeObserver === 'function') {
+        ro = new root.ResizeObserver(schedule);
+        if (doc.body) ro.observe(doc.body);
+        var container = guidedScrollContainer(el);
+        if (container) {
+          ro.observe(container);
+          for (var ci = 0; ci < container.children.length && ci < 30; ci++) ro.observe(container.children[ci]);
+        }
+      }
+      root.addEventListener('scroll', schedule, true);
+      root.addEventListener('resize', schedule);
+    } catch (e) {}
+    timer = setTimeout(function () { resync(true); }, 60);
+
     var shown = (!guidedAnswerSpeakActive && guidedAnswerReplyText) ? guidedAnswerReplyText : caption;
     if (shown) {
       if (typeof setTopStripLine === 'function') setTopStripLine(caption || shown);
@@ -6053,14 +6203,15 @@
       // While waiting on late-loading sections (like FEC money), show the closest real
       // parent section after 1.2s so Compass is never idle or pointing at nothing.
       if (!previewedFallback && elapsed >= 1200 && step.fallbackSelectors && step.fallbackSelectors.length) {
-        var pre = guidedResolveSelectors(step.fallbackSelectors, null);
+        var pre = guidedFallbackForStep(step);
         if (pre) {
           previewedFallback = true;
+          guidedAnswerActiveStep = step;
           pointGuidedElement(pre, step.label, 'Loading ' + (step.label || 'section') + '…', 0);
         }
       }
       if (elapsed >= waitMs) {
-        var fb = guidedResolveSelectors(step.fallbackSelectors || ['#modal-body', 'main'], null);
+        var fb = guidedFallbackForStep(step, step.fallbackSelectors || ['#modal-body', 'main']);
         finish(fb || null, true);
         return;
       }
@@ -9064,6 +9215,15 @@
       return (!before || /[:.;!?]$/.test(before)) ? ' ' : '. ';
     });
     t = t.replace(/(^|\n)\s*[-*]\s+/g, '$1');
+    // Join separate lines as sentences, keeping headings that end in a colon.
+    t = t.split(/\n+/).map(function (line, idx, lines) {
+      var lineText = line.trim();
+      if (!lineText) return '';
+      var next = '';
+      for (var k = idx + 1; k < lines.length; k++) { if (lines[k].trim()) { next = lines[k].trim(); break; } }
+      if (next && !/[.!?:;,…—–-]$/.test(lineText)) lineText += '.';
+      return lineText;
+    }).filter(Boolean).join(' ');
     t = t.replace(/\(\s*\)/g, '');
     return t.replace(/[ \t]{2,}/g, ' ').replace(/\s+([.,;:!?])/g, '$1').trim();
   }

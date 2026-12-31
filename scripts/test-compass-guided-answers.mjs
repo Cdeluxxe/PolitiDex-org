@@ -179,4 +179,53 @@ await test("Client overlay reuses existing helpers and handles persistence, late
   assert.ok(css.includes("/* Guided answer pointer mobile & reduced-motion polish */"));
 });
 
+
+await test("Bill votes step targets roll-call and status blocks, not source links", async () => {
+  const plan = ga.buildBillGuidedPlan({ route: "/b/118/H.R.%208035", label: "H.R. 8035" });
+  const step = plan.steps.find((s) => s.id === "bill_votes");
+  assert.equal(step.selectors[0], "#pdx-bill-doc li.pdx-bill-rolls-r");
+  assert.ok(step.selectors.includes("#pdx-bill-doc ol.pdx-bill-hx-main"));
+  assert.ok(![...step.selectors, ...step.fallbackSelectors].some((s) => s.includes("data-pdx-bill-record")));
+  const valid = ga.validateGuidedAnswer(plan);
+  assert.deepEqual(valid.steps[1].selectors, step.selectors);
+});
+
+await test("Offline fallback recognizes plain issue questions without taking over conversation", async () => {
+  const down = { ...deps, callThinkingModel: async () => { throw new Error("down"); } };
+  for (const q of ["Explain healthcare on PolitiDex", "tell me about healthcare", "Can you explain healthcare?", "Explain the healthcare issue on PolitiDex"]) {
+    const r = await core.handleAgentRequest({ mode: "turn", message: q }, down);
+    assert.equal(r.fallback_to_manual, false, q);
+    assert.equal(r.stage_directions?.navigate?.route, "/i/healthcare", q);
+    // Some phrasings already open the issue page before the AI is called.
+    if (q !== "tell me about healthcare") assert.equal(r.stage_directions?.guided_answer?.kind, "issue", q);
+    assert.equal((await ga.buildOfflineBillOrIssueTurn(q))?.offline_guided, "issue", q);
+  }
+  for (const q of ["How are you?", "Tell me about yourself", "I have an issue with healthcare", "Healthcare is important to me", "Tell me about the weather", "Tell me a joke about taxes", "Tell me about Ted Cruz on healthcare"]) {
+    assert.equal(await ga.buildOfflineBillOrIssueTurn(q), null, q);
+  }
+  const bill = await core.handleAgentRequest({ mode: "turn", message: "Summarize H.R. 8035 for me" }, down);
+  assert.equal(bill.stage_directions?.navigate?.route, "/b/118/H.R.%208035");
+});
+
+await test("AIPAC banner and speech end each list item with a period", async () => {
+  const vm = await import("node:vm");
+  const r = await core.handleAgentRequest({ mode: "turn", message: "Has Ted Cruz taken AIPAC money?" }, deps);
+  const js = read("compass-overlay.js");
+  const extract = (name) => {
+    const a = js.indexOf("  function " + name + "(");
+    assert.ok(a >= 0, name);
+    const b = js.indexOf("\n  }\n", a);
+    return js.slice(a, b + 4);
+  };
+  const ctx = {};
+  vm.createContext(ctx);
+  vm.runInContext(extract("plainCompassText") + extract("formatForSpeech"), ctx);
+  for (const out of [ctx.plainCompassText(r.reply), ctx.formatForSpeech(r.reply)]) {
+    assert.match(out, /NORPAC\. No United Democracy Project/);
+    assert.doesNotMatch(out, /https?:|\]\(|•/);
+  }
+  assert.match(r.reply, /\[FEC candidate filings\]\(https:\/\//);
+  assert.equal(ctx.plainCompassText("Items:\nFirst item\nSecond item"), "Items: First item. Second item");
+});
+
 console.log("\n" + passed + " passed, 0 failed");

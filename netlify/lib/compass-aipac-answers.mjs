@@ -91,6 +91,15 @@ function personFromQuestion(text) {
   return null;
 }
 
+// Each list item is its own sentence in the spoken and banner versions.
+function joinAnswerParts(parts) {
+  return parts.map(function (part, i) {
+    var line = String(part || "").trim();
+    if (/^(?:•|\d+\.)\s/.test(line) && line && !/[.!?:][)"'”’]*$/.test(line)) line += ".";
+    return line;
+  }).join("\n");
+}
+
 function personAnswer(person) {
   const pid = person.pid;
   const direct = directLines(pid);
@@ -109,7 +118,7 @@ function personAnswer(person) {
     parts.push("No United Democracy Project independent expenditures for or against " + person.name + " are matched to this profile in those cycles.");
   }
   parts.push("Sources: [AIPAC PAC on the FEC](" + AIPAC_PAC_URL + "), [NORPAC on the FEC](" + NORPAC_URL + "), [United Democracy Project on the FEC](" + UDP_URL + "). Profile: [" + person.name + "](" + person.route + ").");
-  return parts.join("\n");
+  return joinAnswerParts(parts);
 }
 
 function topAnswer() {
@@ -133,7 +142,7 @@ function topAnswer() {
   lines.push("This counts money given directly to candidate committees. It does not count United Democracy Project independent expenditures, which are spending for or against a candidate, not money the candidate received.");
   lines.push("Some candidates United Democracy Project spent for or against are not on PolitiDex, so they are not in this list.");
   lines.push("Sources: [AIPAC PAC on the FEC](" + AIPAC_PAC_URL + "), [NORPAC on the FEC](" + NORPAC_URL + ").");
-  return lines.join("\n");
+  return joinAnswerParts(lines);
 }
 
 let NAMES = null;
