@@ -3155,9 +3155,9 @@
 
   var SV_FED_OR_OTHER = /\bu\.\s?s\.|\bcongress|\bcandidate\b|\bformer\b|\bgovernor\b|\bmayor\b|attorney general|secretary of|\bjudge\b|\bjustice\b|\bcouncil|\bcommission|\btreasurer\b|\bauditor\b|\bcomptroller\b|\bpresident of the united states\b/i;
   var SV_STATE_SEAT = /\bstate\s+(representative|senator|legislator|assembly|house|senate|delegate)|\bassembly\s?member\b|\bhouse of delegates\b|\b(?:ut|utah)\s+(house|senate)\b|\bsenate president\b|\bspeaker of the [a-z ]*house\b/i;
-  /** True when the office is a seat in a state legislature (the only offices with state floor votes). */
+  /** True when the office is a current or former seat in a state legislature. Leaving office does not remove the member's floor votes. */
   function svIsStateSeat(office) {
-    var o = String(office || '').trim();
+    var o = String(office || '').trim().replace(/^former\s+/i, '');
     if (!o || SV_FED_OR_OTHER.test(o)) return false;
     return SV_STATE_SEAT.test(o);
   }
