@@ -808,6 +808,35 @@
   }
 
   function renderCanvas(r) {
+    // Cox's Great Salt Lake issue card carries the whole topic's actual score,
+    // not only the verdict on the single action shown.
+    var topicPct = null;
+    if (r && r.pid === 'cox' && r.issueKey === 'great_salt_lake') {
+      try {
+        var BF = window.PDXBranchFair;
+        var gs = BF && typeof BF.groupScore === 'function'
+          ? BF.groupScore(r.pid, function (k, it) { return ((it.test && it.test.parentKey) || k) === 'great_salt_lake'; })
+          : null;
+        if (gs && typeof gs.pct === 'number') topicPct = gs.pct;
+        else if (window.PDXWordAction && typeof window.PDXWordAction.read === 'function') {
+          var rd = window.PDXWordAction.read(r.pid);
+          var hit = ((rd && rd.tested) || []).filter(function (it) { return it.issueKey === 'great_salt_lake'; })[0];
+          if (hit && hit.test && typeof hit.test.score === 'number') topicPct = hit.test.score;
+        }
+      } catch (e) { topicPct = null; }
+    }
+    var topicTier = null;
+    if (topicPct !== null) {
+      topicTier = topicPct >= 85 ? 'Backed up' : topicPct >= 70 ? 'Mostly backs it up' :
+        topicPct >= 50 ? 'Mixed record' : topicPct >= 30 ? 'Mostly contradicts' : 'Says one thing, does another';
+      var copy = {};
+      for (var rk in r) if (Object.prototype.hasOwnProperty.call(r, rk)) copy[rk] = r[rk];
+      var vcopy = {};
+      for (var vk in r.verdict) if (Object.prototype.hasOwnProperty.call(r.verdict, vk)) vcopy[vk] = r.verdict[vk];
+      vcopy.label = topicTier;
+      copy.verdict = vcopy;
+      r = copy;
+    }
     return ensureFonts().then(function () {
       var c = document.createElement('canvas');
       c.width = IMG_W; c.height = IMG_H;
@@ -1162,6 +1191,17 @@
             by = drawLines(ctx, blk.lines, x, by, FACT_LH);
           });
         }
+      }
+
+      if (topicPct !== null) {
+        var ty = Math.min((typeof by === 'number' ? by : y) + 36, footTop - 110);
+        ctx.textBaseline = 'top'; ctx.textAlign = 'left';
+        ctx.fillStyle = '#7ab0f0';
+        ctx.font = '800 22px "Barlow Condensed", sans-serif';
+        ctx.fillText('WORD VS ACTION · GREAT SALT LAKE', x + 18, ty);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 38px "Barlow", sans-serif';
+        ctx.fillText(topicPct + '% · ' + topicTier, x + 18, ty + 34);
       }
 
       // ── Footer: source + date · watermark ──
