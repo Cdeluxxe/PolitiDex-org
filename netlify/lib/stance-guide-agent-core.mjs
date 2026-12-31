@@ -33,7 +33,7 @@ import {
   resolveCompassBillChoiceFollowup,
   verifyCompassDetailRoute,
 } from "./compass-entity-resolver.mjs";
-import { validateCompassInpageAction } from "./compass-inpage-actions.mjs";
+import { validateCompassInpageAction, verifyCompassZipExists, compassZipNotFoundTurn } from "./compass-inpage-actions.mjs";
 import { issueGuidePromptBlock } from "./compass-issue-guide.mjs";
 import { validateCursorAction } from "./compass-handsfree-cursor.mjs";
 import {
@@ -818,6 +818,17 @@ async function resolveEntityJumpTurn(text, transcript, budgetEval, deps, history
     try { intentTurn = resolveCompassBillChoiceFollowup(text, history, defaultCompassEntityIndex()); } catch { intentTurn = null; }
     if (!intentTurn) intentTurn = resolveCompassEntityNavigation(text, defaultCompassEntityIndex());
     if (!intentTurn) return null;
+    // A well-formed ZIP is checked against zippopotam.us (1.5s); a 404 means the
+    // ZIP is not assigned, so don't hand it to Who Reps Me as if it were real.
+    if (intentTurn.entity_jump && intentTurn.entity_jump.kind === "zip" && intentTurn.entity_jump.status === "match" && intentTurn.entity_jump.zip) {
+      let zipState = "unknown";
+      try {
+        zipState = await verifyCompassZipExists(intentTurn.entity_jump.zip, { fetch: deps && deps.fetch, timeoutMs: 1500 });
+      } catch {
+        zipState = "unknown";
+      }
+      if (zipState === "not_found") return compassZipNotFoundTurn(intentTurn.entity_jump.zip);
+    }
     let turn = intentTurn;
     if (turn.entity_jump && turn.entity_jump.status === "not_found" && deps && typeof deps.loadExtraBillRows === "function") {
       const idx = await loadEntityIndex(deps);
