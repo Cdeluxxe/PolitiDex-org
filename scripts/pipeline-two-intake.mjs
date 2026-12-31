@@ -7,6 +7,8 @@
 //
 //   node scripts/pipeline-two-intake.mjs FILE.json [FILE2.json ...] [--out results.json]
 //   node scripts/pipeline-two-intake.mjs --post URL FILE.json      (send to the intake endpoint)
+// Add --retry-review to reevaluate pending cards previously held only because
+// earlier Pipeline Two intake had the same person and issue.
 //
 // The default is a dry run: sources are fetched, gates run, nothing is written
 // anywhere. When a database is available (NETLIFY_DB_URL, or --db-env NAME for
@@ -21,9 +23,10 @@ import { runIntake } from "../netlify/lib/pipeline-two-intake-core.mjs";
 
 const args = process.argv.slice(2);
 const files = [];
-let out = null, post = null, dbEnv = "NETLIFY_DB_URL";
+let out = null, post = null, dbEnv = "NETLIFY_DB_URL", retryReview = false;
 for (let i = 0; i < args.length; i++) {
-  if (args[i] === "--out") out = args[++i];
+  if (args[i] === "--retry-review") retryReview = true;
+  else if (args[i] === "--out") out = args[++i];
   else if (args[i] === "--post") post = args[++i];
   else if (args[i] === "--db-env") dbEnv = args[++i];
   else files.push(args[i]);
@@ -48,10 +51,10 @@ async function liveRows() {
     }
     const intakeRows = new Map();
     try {
-      for (const r of (await client.query("SELECT politician_id, issue_key, source_url, decision FROM pdx_pipeline_two_intake WHERE decision IN ('published','attached','review') AND review_status <> 'rejected'")).rows) {
+      for (const r of (await client.query("SELECT id, card_hash, politician_id, issue_key, source_url, source_label, source_date, stance, quote, decision, reasons, review_status FROM pdx_pipeline_two_intake WHERE decision IN ('published','attached','review') AND review_status <> 'rejected' ORDER BY id")).rows) {
         const k = `${r.politician_id}|${r.issue_key}`;
         if (!intakeRows.has(k)) intakeRows.set(k, []);
-        intakeRows.get(k).push({ sourceUrl: r.source_url, decision: r.decision });
+        intakeRows.get(k).push({ id: r.id, cardHash: r.card_hash, sourceUrl: r.source_url, sourceLabel: r.source_label, date: r.source_date, stance: r.stance, quote: r.quote, decision: r.decision, reasons: r.reasons, reviewStatus: r.review_status });
       }
     } catch { /* intake table not migrated yet */ }
     return { note: `live DB rows checked (read-only, from ${dbEnv}): ${existingRows.size} stated-position rows, ${intakeRows.size} Pipeline Two pairs`, existingRows, intakeRows };
@@ -74,13 +77,15 @@ for (const f of files) {
     const token = process.env.PIPELINE_TWO_INTAKE_TOKEN;
     if (!token) { console.error("PIPELINE_TWO_INTAKE_TOKEN is not set"); process.exit(2); }
     const cards = Array.isArray(body) ? body : body.cards;
-    const res = await fetch(post, { method: "POST", headers: { authorization: `Bearer ${token}`, "content-type": "application/json" }, body: JSON.stringify({ cards, lane: laneOfFile(f), batch: f.split("/").pop() }) });
+    const destination = new URL(post);
+    if (retryReview) destination.searchParams.set("retryReview", "1");
+    const res = await fetch(destination, { method: "POST", headers: { authorization: `Bearer ${token}`, "content-type": "application/json" }, body: JSON.stringify({ cards, lane: laneOfFile(f), batch: f.split("/").pop() }) });
     const json = await res.json().catch(() => ({}));
     console.log(f, res.status, JSON.stringify(json.summary || json));
     perFile[f] = json;
     continue;
   }
-  const r = await runIntake(body, { dryRun: true, lane: laneOfFile(f), existingRows: live.existingRows, intakeRows: live.intakeRows, batchSeen: sharedBatch });
+  const r = await runIntake(body, { dryRun: true, lane: laneOfFile(f), existingRows: live.existingRows, intakeRows: live.intakeRows, batchSeen: sharedBatch, retryReview });
   perFile[f] = { summary: r.summary };
   for (const x of r.results) all.push({ file: f, ...x });
 }

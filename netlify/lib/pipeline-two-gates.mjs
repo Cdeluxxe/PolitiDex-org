@@ -33,8 +33,9 @@
 //                stance is never overwritten.
 //   dedupe       person + issue key + source against existing cards (curated
 //                cards, live pipeline rows, earlier Pipeline Two cards, and the
-//                same batch). The same person and key from another source goes
-//                to review rather than overwrite the existing card.
+//                same batch). The same person and key from another source is
+//                attached when the direction agrees; a direction conflict goes
+//                to review. Existing cards are never overwritten.
 //
 // CONFIDENCE. Hard failures reject. Cards that pass every hard gate but carry a
 // review reason go to review. The rest get a confidence score; at or above
@@ -311,6 +312,17 @@ export function cardHash(pid, key, url, quote) {
   return h1.toString(16).padStart(8, "0") + h2.toString(16).padStart(8, "0");
 }
 
+const batchCardDetails = new WeakMap();
+
+/** An old queue entry held only because Pipeline Two had seen this person and issue. */
+export function heldOnlyForEarlierIntake(decision, reviewStatus, reasons, pk) {
+  if (decision !== "review" || (reviewStatus && reviewStatus !== "pending")) return false;
+  if (typeof reasons === "string") { try { reasons = JSON.parse(reasons); } catch { return false; } }
+  return Array.isArray(reasons) && reasons.length === 1 &&
+    (reasons[0] === "Pipeline Two already holds " + pk + " from another source" ||
+     reasons[0] === "this batch already has " + pk + " from another source");
+}
+
 /**
  * Evaluate one staged card. ctx fields:
  *   sourceText, sourceIsHtml (default true), lane (batch default),
@@ -392,13 +404,21 @@ export function evaluateCard(card, ctx = {}) {
   let duplicate = null;
   let attaching = false;
   let conflict = null;
+  let retryRow = null;
   const nurl = normalizeSourceUrl(url);
   const pk = pid + "|" + key;
   if (pidOk && keyOk) {
     const aliasIds = [pid, rawPid, ...Object.entries(aliases).filter(([, v]) => v === pid).map(([a]) => a)];
     const curated = !!ctx.curatedPairs && aliasIds.some((a) => ctx.curatedPairs.has(a + "|" + key));
     const row = ctx.existingRows?.get(pk);
-    const prior = (ctx.intakeRows?.get(pk) || []).filter((r) => r.decision === "published" || r.decision === "review" || r.decision === "attached");
+    let loaded = (ctx.intakeRows?.get(pk) || []).filter((r) => r.reviewStatus !== "rejected" && r.review_status !== "rejected");
+    if (ctx.retryReview) {
+      const hash = cardHash(pid, key, url, quote);
+      retryRow = loaded.find((r) => r.id != null && r.cardHash === hash && r.stance === stance &&
+        heldOnlyForEarlierIntake(r.decision, r.reviewStatus, r.reasons, pk)) || null;
+      if (retryRow) loaded = loaded.filter((r) => r !== retryRow);
+    }
+    const prior = loaded.filter((r) => r.decision === "published" || r.decision === "review" || r.decision === "attached");
     const batch = ctx.batchSeen?.get(pk) || [];
     const curatedIds = curated ? [...new Set(aliasIds)].filter((a) => ctx.curatedPairs.has(a + "|" + key)) : [];
     const curatedDirs = curatedIds.map((a) => ctx.curatedDirections?.get(a + "|" + key) || null);
@@ -452,8 +472,45 @@ export function evaluateCard(card, ctx = {}) {
       }
     }
     else if (row && row.status === "withdrawn") review.push("a withdrawn card already covers " + pk + "; not published over it");
-    else if (prior.length) review.push("Pipeline Two already holds " + pk + " from another source");
-    else if (batch.length) review.push("this batch already has " + pk + " from another source");
+    else if (prior.length || batch.length) {
+      // No curated or live card exists yet. Earlier intake may still be waiting
+      // in review, or an earlier card in this same batch will publish below.
+      const earlierBatch = batchCardDetails.get(batch) || [];
+      const earlier = [...prior, ...earlierBatch];
+      const missingBatchDetails = earlierBatch.length < batch.length;
+      const differing = earlier.filter((r) => DIRECTIONS.includes(r.stance) && r.stance !== stance);
+      const agrees = DIRECTIONS.includes(stance) && !missingBatchDetails && earlier.length > 0 &&
+        earlier.every((r) => r.stance === stance);
+      const held = prior.length
+        ? "Pipeline Two already holds " + pk + " from another source"
+        : "this batch already has " + pk + " from another source";
+      if (agrees) {
+        if (earlierBatch.some((r) => r.decision === "published")) attaching = true;
+        // Otherwise the new card is judged on its own gates and becomes the live
+        // card. Earlier unpublished cards keep their own review decisions.
+      } else if (differing.length && DIRECTIONS.includes(stance)) {
+        const dirs = [...new Set(differing.map((r) => r.stance))].join(", ");
+        review.push(held + "; direction conflict: existing " + dirs + ", new " + stance);
+        if (!reasons.length) conflict = {
+          type: "direction_conflict",
+          issueKey: key,
+          existing: differing.map((r) => ({
+            kind: "pipeline_two", personId: pid, stance: r.stance,
+            quote: r.quote || "",
+            sourceUrl: r.sourceUrl ?? r.source_url ?? null,
+            sourceLabel: r.sourceLabel || null,
+            date: r.date || null,
+          })),
+          incoming: {
+            kind: "pipeline_two", personId: pid, stance, quote,
+            sourceUrl: url, sourceLabel: card?.sourceLabel || null,
+            date: card?.date || null, sourceLane: lane,
+          },
+        };
+      } else {
+        review.push(held + "; direction of an earlier card is unknown");
+      }
+    }
     gates.dedupe = duplicate ? "duplicate" : review.some((r) => /already/.test(r)) ? "review" : attaching ? "attach" : "pass";
   }
 
@@ -475,6 +532,9 @@ export function evaluateCard(card, ctx = {}) {
   if ((decision === "published" || decision === "review" || decision === "attached") && ctx.batchSeen) {
     const arr = ctx.batchSeen.get(pk) || [];
     arr.push(nurl);
+    const details = batchCardDetails.get(arr) || [];
+    details.push({ sourceUrl: url, sourceLabel: card?.sourceLabel || null, stance, quote, date: card?.date || null, decision });
+    batchCardDetails.set(arr, details);
     ctx.batchSeen.set(pk, arr);
   }
 
@@ -485,6 +545,7 @@ export function evaluateCard(card, ctx = {}) {
     reasons: decision === "duplicate" ? [duplicate] : [...reasons, ...review],
     gates, speaker, groundTruth: gt, cardHash: cardHash(pid, key, url, quote),
     conflict: decision === "rejected" ? null : conflict,
+    ...(retryRow ? { retryId: retryRow.id } : {}),
   };
 }
 

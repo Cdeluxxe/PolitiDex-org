@@ -16,10 +16,14 @@ export async function loadExisting(db) {
     existingRows.set(`${r.politician_id}|${r.issue_key}`, { sourceUrl: r.source_url, sourceLabel: r.source_label, status: r.status, pipelineLabel: r.pipeline_label, stance: r.stance, text: r.text, quote: r.quote, date: r.source_date, evidence: r.evidence });
   }
   const intakeRows = new Map();
-  for (const r of rowsOf(await db.execute(sql`SELECT politician_id, issue_key, source_url, decision, review_status FROM pdx_pipeline_two_intake WHERE decision IN ('published','attached','review') AND review_status <> 'rejected'`))) {
+  for (const r of rowsOf(await db.execute(sql`SELECT id, card_hash, politician_id, issue_key, source_url, source_label, source_date, stance, quote, decision, reasons, review_status FROM pdx_pipeline_two_intake WHERE decision IN ('published','attached','review') AND review_status <> 'rejected' ORDER BY id`))) {
     const k = `${r.politician_id}|${r.issue_key}`;
     if (!intakeRows.has(k)) intakeRows.set(k, []);
-    intakeRows.get(k).push({ sourceUrl: r.source_url, decision: r.decision });
+    intakeRows.get(k).push({
+      id: r.id, cardHash: r.card_hash, sourceUrl: r.source_url, sourceLabel: r.source_label,
+      date: r.source_date, stance: r.stance, quote: r.quote, decision: r.decision,
+      reasons: r.reasons, reviewStatus: r.review_status,
+    });
   }
   return { existingRows, intakeRows };
 }
@@ -27,6 +31,25 @@ export async function loadExisting(db) {
 export function dbStore(db) {
   return {
     async saveIntake(r, batch) {
+      if (r.retryId != null) {
+        // Reevaluate only the same pending card, and never overwrite a curator decision.
+        if (!["published", "attached", "review"].includes(r.decision)) return { inserted: false, id: null };
+        const retried = rowsOf(await db.execute(sql`
+          UPDATE pdx_pipeline_two_intake
+          SET decision = ${r.decision}, reasons = ${JSON.stringify(r.reasons || [])}::jsonb,
+              gates = ${JSON.stringify(r.gates || {})}::jsonb,
+              speaker = ${r.speaker ? JSON.stringify(r.speaker) : null}::jsonb,
+              summary = ${r.summary || null}, confidence = ${r.confidence},
+              ground_truth = ${r.groundTruth || null},
+              conflict = ${r.conflict ? JSON.stringify(r.conflict) : null}::jsonb,
+              updated_at = now()
+          WHERE id = ${r.retryId} AND card_hash = ${r.cardHash} AND pipeline_label = 'pipeline_two'
+            AND decision = 'review' AND review_status = 'pending' AND stance = ${r.stance}
+            AND (reasons = jsonb_build_array('Pipeline Two already holds ' || politician_id || '|' || issue_key || ' from another source')
+              OR reasons = jsonb_build_array('this batch already has ' || politician_id || '|' || issue_key || ' from another source'))
+          RETURNING id`));
+        return { inserted: retried.length > 0, id: retried[0]?.id ?? null };
+      }
       const res = rowsOf(await db.execute(sql`
         INSERT INTO pdx_pipeline_two_intake (card_hash, pipeline_label, source_lane, politician_id, issue_key, stance, quote, summary, title,
           source_url, source_label, source_date, confidence, decision, reasons, gates, speaker, ground_truth, batch, conflict)

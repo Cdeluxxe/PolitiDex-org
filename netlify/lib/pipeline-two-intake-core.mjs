@@ -50,11 +50,11 @@ export async function fetchSourceText(url, { fetchImpl = fetch, cache = new Map(
  * Evaluate a batch. deps: { fetchImpl, existingRows, intakeRows, dryRun, store }
  * store (only when not dryRun): { saveIntake(result, batch), publish(result) }
  */
-export async function runIntake(body, { fetchImpl = fetch, existingRows = new Map(), intakeRows = new Map(), dryRun = true, store = null, lane = null, reference = REFERENCE, batchSeen = new Map() } = {}) {
+export async function runIntake(body, { fetchImpl = fetch, existingRows = new Map(), intakeRows = new Map(), dryRun = true, store = null, lane = null, reference = REFERENCE, batchSeen = new Map(), retryReview = false } = {}) {
   const parsed = cardsOf(body);
   const batchLane = lane || parsed.lane;
   const cache = new Map();
-  const ctx = { ...reference, existingRows, intakeRows, batchSeen, lane: batchLane };
+  const ctx = { ...reference, existingRows, intakeRows, batchSeen, lane: batchLane, retryReview };
   const results = [];
   for (const card of parsed.cards) {
     const url = String(card?.url || card?.sourceUrl || "").trim();
@@ -67,6 +67,10 @@ export async function runIntake(body, { fetchImpl = fetch, existingRows = new Ma
     for (const r of results) {
       const saved = await store.saveIntake(r, parsed.batch);
       writes.intakeRows += saved?.inserted ? 1 : 0;
+      if (r.retryId != null && !saved?.inserted) {
+        (writes.retrySkipped ??= []).push({ personId: r.personId, issueKey: r.issueKey, reason: "queued card was not changed" });
+        continue;
+      }
       if (r.decision === "published") {
         const p = await store.publish(r);
         if (p?.published) writes.published++;
