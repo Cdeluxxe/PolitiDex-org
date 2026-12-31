@@ -31,50 +31,19 @@ console.log("1. loadLiveVotingRecord wiring in /api/stance-guide-agent");
   check("core forwards loadLiveVotingRecord to site knowledge", (c.match(/loadLiveVotingRecord: deps/g) || []).length >= 1);
 }
 
-console.log("\n2. compass-site-knowledge.mjs aggregates per-vote live rows per issue");
-const liveVotes = [
-  // Yea on passage: advances cut_spending, opposes healthcare (yea_opposes mapping).
-  { billNumber: "H.R. 1", congress: 119, chamber: "house", session: "1", rollNumber: 10, voteDate: "2026-01-01", question: "On Passage", position: "yea",
-    issueKeys: ["cut_spending", "healthcare"], issueEffects: [{ issueKey: "cut_spending", supportMeaning: "yea_supports" }, { issueKey: "healthcare", supportMeaning: "yea_opposes" }], jurisdiction: "federal", route: "/vote/119/house/1/10" },
-  // Nay on recommit keeps the bill alive → advances.
-  { billNumber: "H.R. 1", congress: 119, chamber: "house", session: "1", rollNumber: 9, voteDate: "2026-01-01", question: "On Motion to Recommit", position: "nay",
-    issueEffects: [{ issueKey: "cut_spending", supportMeaning: "yea_supports" }], jurisdiction: "federal", route: "/vote/119/house/1/9" },
-  // Yea on motion to table kills the bill → against.
-  { billNumber: "H.R. 2", congress: 119, chamber: "senate", session: "1", rollNumber: 11, voteDate: "2026-01-02", question: "On the Motion to Table", position: "yea",
-    issueEffects: [{ issueKey: "cut_spending", supportMeaning: "yea_supports" }], jurisdiction: "federal", route: "/vote/119/senate/1/11" },
-  // Yea on motion to commit → against.
-  { billNumber: "S. 5", congress: 119, chamber: "house", session: "1", rollNumber: 13, voteDate: "2026-01-04", question: "On Motion to Commit", position: "yea",
-    issueEffects: [{ issueKey: "border_security", supportMeaning: "yea_supports" }], jurisdiction: "federal", route: "/vote/119/house/1/13" },
-  // Not voting → skipped.
-  { billNumber: "H.R. 3", congress: 119, chamber: "house", session: "1", rollNumber: 12, voteDate: "2026-01-03", question: "On Passage", position: "not_voting",
-    issueEffects: [{ issueKey: "cut_spending", supportMeaning: "yea_supports" }], jurisdiction: "federal", route: "/vote/119/house/1/12" },
-  // Duplicate of roll 10 → counted once.
-  { billNumber: "H.R. 1", congress: 119, chamber: "house", session: "1", rollNumber: 10, voteDate: "2026-01-01", question: "On Passage", position: "yea",
-    issueEffects: [{ issueKey: "cut_spending", supportMeaning: "yea_supports" }, { issueKey: "healthcare", supportMeaning: "yea_opposes" }], jurisdiction: "federal", route: "/vote/119/house/1/10" },
-  // State row with only issueKeys → defaults to yea_supports.
-  { billNumber: "HB 10", chamber: "house", session: "2026GS", rollNumber: 3, voteDate: "2026-02-01", question: "Third Reading", position: "nay",
-    issueKeys: ["social_security"], issueEffects: [], jurisdiction: "state", route: null },
-];
+console.log("\n2. compass-site-knowledge.mjs quotes Word vs Action from db/compass-wva-scores.json");
 {
-  const agg = sk.aggregateLiveVotingRecordRows(liveVotes);
-  const by = Object.fromEntries(agg.map((r) => [r.issueKey, r]));
-  check("cut_spending = 2 advanced / 1 against (passage yea, recommit nay, table yea)", by.cut_spending && by.cut_spending.advanced === 2 && by.cut_spending.against === 1, agg);
-  check("healthcare yea_opposes flips: passage yea = 1 against", by.healthcare && by.healthcare.advanced === 0 && by.healthcare.against === 1, agg);
-  check("motion to commit yea = against", by.border_security && by.border_security.advanced === 0 && by.border_security.against === 1, agg);
-  check("state row issueKeys default yea_supports: nay = against", by.social_security && by.social_security.advanced === 0 && by.social_security.against === 1, agg);
-  const pre = sk.aggregateLiveVotingRecordRows([{ issueKey: "guns", advanced: 3, against: 1 }]);
-  check("pre-aggregated rows pass through unchanged", pre.length === 1 && pre[0].advanced === 3 && pre[0].against === 1, pre);
-
-  const wvaLive = await sk.lookupPoliticianWvaSummary("massie", { personRecords: {}, loadLiveVotingRecord: async () => liveVotes });
-  const cs = wvaLive.topics.find((t) => t.issueKey === "cut_spending") || wvaLive.formalRecordOnly.find((t) => t.issueKey === "cut_spending");
-  check("lookupPoliticianWvaSummary uses aggregated live per-vote rows", !!cs && cs.advanced === 2 && cs.against === 1, wvaLive);
-  const wvaAgg = await sk.lookupPoliticianWvaSummary("massie", {
-    loadLiveVotingRecord: async () => [{ issueKey: "social_security", advanced: 4, against: 0 }],
-  });
-  const ss = wvaAgg.topics.find((t) => t.issueKey === "social_security");
-  check("lookupPoliticianWvaSummary still accepts pre-aggregated live rows", !!ss && ss.advanced === 4 && ss.against === 0, wvaAgg.topics);
-  const wvaEmpty = await sk.lookupPoliticianWvaSummary("a_dane_anderson", { personRecords: {}, loadLiveVotingRecord: async () => [] });
-  check("empty live record never fabricates a score", wvaEmpty.hasVerdict === false && wvaEmpty.overallScore === null);
+  const scores = JSON.parse(fs.readFileSync(path.join(ROOT, "db", "compass-wva-scores.json"), "utf8"));
+  const row = scores.people.massie;
+  const wva = await sk.lookupPoliticianWvaSummary("massie");
+  check("default lens score comes from the generated score file", wva.hasVerdict && wva.defaultLens === row.def && wva.overallScore === row.lenses[row.def][0], wva);
+  const ss = wva.topics.find((t) => t.issueKey === "social_security");
+  check("per-topic score is the topic's actual match percentage", !!ss && ss.score === row.topics.social_security[0], wva.topics);
+  check("every lens is published with its label", wva.lenses.length === Object.keys(row.lenses).length && wva.lenses.every((l) => l.label && typeof l.score === "number"), wva.lenses);
+  const injected = await sk.lookupPoliticianWvaSummary("test_person", { wvaScores: { test_person: { lenses: { focused: [72, 4] }, def: "focused", topics: { guns: [72, 3] } } } });
+  check("an injected score table is read the same way", injected.overallScore === 72 && injected.verdictLabel === "Mostly backs it up", injected);
+  const wvaEmpty = await sk.lookupPoliticianWvaSummary("a_dane_anderson");
+  check("no published score never fabricates a score", wvaEmpty.hasVerdict === false && wvaEmpty.overallScore === null);
 }
 
 console.log("\n3. compass-site-knowledge-p2.mjs dedupes live rows against saved static rows");
