@@ -120,7 +120,25 @@ const waterContradicts = coxWaterReceipts.filter(r => r.verdict && r.verdict.key
 ok(waterConsistent.length >= 4, "Cox water receipts include >= 4 backing-up-his-word (consistent) items (got " + waterConsistent.length + ")");
 ok(waterContradicts.length >= 3, "Cox water receipts include >= 3 contradicting/tension items (got " + waterContradicts.length + ")");
 ok(coxWaterReceipts.every(r => r.said && r.said.text), "Every Cox water receipt pairs DID with Cox's stated SAID position");
-ok(coxDcWaterReceipts.some(r => r.verdict && r.verdict.key === "contradicts"), "Cox datacenter_water has contradicting receipt for ag-to-data-center carve-outs");
+const dec21 = "news-release-gov-cox-issues-proclamation-closing-additional-great-salt-lake-basin-areas-to-new-water-right-appropriations";
+const coxDec21 = allReceipts.filter(r => r.pid === "cox" && r.source && String(r.source.url || "").includes(dec21));
+ok(!allReceipts.some(r => r.pid === "cox" && r.verdict && r.verdict.key === "contradicts" &&
+  (String(r.source && r.source.url || "").includes(dec21) || String(r.source && r.source.url || "").includes("utahnewsdispatch.com/2026/12/21"))),
+  "Cox Dec. 21 water-rights pause is not presented as a contradiction");
+ok(coxDcWaterReceipts.length === 0 && coxWaterReceipts.filter(r => String(r.source && r.source.url || "").includes(dec21)).length === 1,
+  "Cox water receipts keep one backing receipt for the Dec. 21 proclamation");
+const coxLake = allReceipts.filter(r => r.pid === "cox" && r.issueKey === "great_salt_lake");
+ok(coxLake.length === 1 && coxLake[0].verdict && coxLake[0].verdict.key === "consistent" &&
+  coxLake[0].said && coxLake[0].said.text && coxDec21.includes(coxLake[0]) &&
+  new URL(coxLake[0].source.url).hostname === "governor.utah.gov",
+  "Cox Great Salt Lake share receipt pairs his statement with the official Dec. 21 proclamation");
+const coxDc = (coxStances || []).filter(s => ["datacenter_growth", "datacenter_water", "datacenter_power"].includes(s.issueKey));
+ok(coxDc.length >= 3 && coxDc.every(s => !/deseret\.com|deseretnews\.com|utahnewsdispatch\.com|grist\.org|documentcloud\.org/.test(JSON.stringify(s))) &&
+  coxDc.every(s => s.source && /youtube\.com/.test(s.source.url || "")),
+  "Cox data center stances cite his own videos instead of news articles");
+ok(coxDc.filter(s => s.issueKey !== "datacenter_growth").every(s =>
+  (s.sources || []).some(x => String(x.link || "").startsWith("https://governor.utah.gov/") && /Executive Order 2026-03/.test(x.label || ""))),
+  "Cox water and power stances cite Executive Order 2026-03 from governor.utah.gov");
 
 // 6. Verify PDXConsistency.sayVsDo + issueVerdict score Cox's Word vs Action on water
 const C = sandbox.window.PDXConsistency;
