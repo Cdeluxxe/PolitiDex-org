@@ -80,12 +80,10 @@ console.log("3. Solution intents resolve");
 const queries = [
   ["How do we fix drug prices?", "/sunlight-pharma"],
   ["What's the solution for healthcare costs?", "/sunlight-healthcare"],
-  ["Why are insurance premiums so high?", "/sunlight-banking"],
-  ["how do we fix housing costs", "/sunlight-concrete"],
-  ["How can we fix corporate greed?", "/sunlight-banking"],
-  ["What can be done about government waste and transparency?", "/sunlight/rocky-mountain-power"],
+  ["How do we fix banking?", "/sunlight-banking"],
+  ["How do we fix concrete bids and public works?", "/sunlight-concrete"],
+  ["How do we fix electric rates?", "/sunlight/rocky-mountain-power"],
   ["What is Sunlight Governance?", "/sunlight"],
-  ["How do we fix it?", "/sunlight"],
 ];
 for (const [q, want] of queries) {
   const reply = buildSunlightSolutionReply(q);
@@ -93,7 +91,7 @@ for (const [q, want] of queries) {
   check("intent resolves: " + q, !!detectSunlightSolutionIntent(q) && !!reply && links.includes("/sunlight") && links.includes(want) && links.every((l) => !!routeFile(l)), JSON.stringify(links));
   check("  reply carries all four pillars: " + q, !!reply && ["radical transparency", "cost-anchored fair pricing", "broad wealth-sharing", "impact-scaled idea rewards"].every((p) => reply.toLowerCase().includes(p)) && /effort/.test(reply));
 }
-for (const q of ["I support term limits", "who are my reps", "show me the four tabs", "84041"]) {
+for (const q of ["I support term limits", "who are my reps", "show me the four tabs", "84041", "Why are insurance premiums so high?", "how do we fix housing costs", "How can we fix corporate greed?", "What can be done about government waste and transparency?", "How do we fix it?"]) {
   check("non-solution question untouched: " + q, detectSunlightSolutionIntent(q) === null);
 }
 
@@ -134,7 +132,7 @@ const api = sandbox.api;
 check("client route table matches server", JSON.stringify(api.SUNLIGHT_ROUTES) === JSON.stringify(SUNLIGHT_ROUTES));
 let parity = true;
 for (const [q] of queries) if (api.buildSunlightSolutionReply(q) !== buildSunlightSolutionReply(q)) parity = false;
-for (const q of ["I support term limits", "who are my reps"]) if (!!api.detectSunlightSolutionIntent(q) !== !!detectSunlightSolutionIntent(q)) parity = false;
+for (const q of ["I support term limits", "who are my reps", "Why are insurance premiums so high?", "how do we fix housing costs", "How can we fix corporate greed?", "How do we fix immigration?", "How do we fix it?"]) if (!!api.detectSunlightSolutionIntent(q) !== !!detectSunlightSolutionIntent(q)) parity = false;
 check("client fallback answers match the server answers", parity);
 const spoken = api.formatForSpeech(buildSunlightSolutionReply("How do we fix drug prices?") + " See (/sunlight-pharma) or /sunlight/rocky-mountain-power.");
 check("formatForSpeech strips Sunlight markdown links, keeps labels", !/\/sunlight/.test(spoken) && !/\]\(/.test(spoken) && spoken.includes("Sunlight Pharma & Drug Pricing") && spoken.includes("Sunlight Governance"), spoken);

@@ -2111,15 +2111,11 @@
   };
   var SG_SOLUTION_CUE = /\b(how (do|can|could|should|would) (we|i|you|they)|how to fix|what('s| is| are)? (the |a |some )?(solution|solutions|fix|answer)|any solutions?|solutions? (for|to)|fix (this|that|it)|solve|the fix|ideas? (for|to) fix|what can be done|what should be done)\b/;
   var SG_TOPICS = [
-    { key: 'pharma', re: /\b(pharma\w*|drug (prices?|pricing|costs?)|prescription (prices?|costs?)|medicine (prices?|costs?)|insulin)\b/ },
-    { key: 'healthcare', re: /\b(health ?care|health insurance|medical (bills?|costs?|prices?)|hospital (bills?|prices?|costs?)|hospitals?)\b/ },
-    { key: 'insurance', re: /\b(insurance|insurers?|premiums?)\b/ },
-    { key: 'housing', re: /\b(housing|rent|cost of living|afford\w*|groceries|grocery prices)\b/ },
-    { key: 'corporate', re: /\b(corporate greed|corporations?|monopol\w*|price gouging|wall street|banks?|banking)\b/ },
-    { key: 'utilities', re: /\b(utilit(y|ies)|power bill|electric(ity)? (bill|rates?)|rocky mountain power|rate case)\b/ },
-    { key: 'waste', re: /\b(government waste|wasteful spending|government spending|transparency|accountab\w*|contracts?)\b/ },
-    { key: 'publicworks', re: /\b(concrete|public works|construction bids?)\b/ },
-    { key: 'ideas', re: /\b(my idea|ideas? from (citizens|people|workers)|citizen(-| )submitted ideas?|reward(ing)? ideas)\b/ }
+    { key: "pharma", re: /\b(pharma\w*|drug (prices?|pricing|costs?)|prescription (drug )?(prices?|costs?)|medicine (prices?|costs?)|insulin)\b/ },
+    { key: "healthcare", re: /\b(health ?care (costs?|prices?|pricing|bills?)|health insurance|medical (bills?|costs?|prices?)|hospital (bills?|prices?|costs?|pricing)|hospitals?)\b/ },
+    { key: "banking", re: /\b(banks?|banking|public deposits|bank deposits)\b/ },
+    { key: "utilities", re: /\b(rocky mountain power|utilit(y|ies) (rates?|bills?|rate case)|power bill|electric(ity)? (bill|rates?)|rate case)\b/ },
+    { key: "publicworks", re: /\b(concrete|public works|construction bids?)\b/ },
   ];
   var SG_SITE_HOWTO = /\b(set(ting)?( up)? (my |your |our |their )?(first |own )?stances?|my stances|stances? on (my |your )?profile|my profile|your profile|personaldex|compare (my |two |the |some )?(reps?|representatives?|politicians?|candidates)|use (this |the )?(site|website|app|politidex)|politidex work|find (my |your )?(reps?|representatives?|districts?|ballot|senators?|congress\w*)|who represents me|sign (in|up)|log ?in|create an account|save (my |your )?stances|navigate|where (is|are|do i find) (the |my )?(page|tab|button|stances?|reps?|ballot|bills?)|(four|4) tabs)\b/;
   var SG_SITE_CONTEXT = /\b(politidex|this (site|website|app|page)|your (site|website|app)|profile|stances?|reps?|representatives?|ballot|tabs?|account)\b/;
@@ -2138,6 +2134,7 @@
     for (var i = 0; i < SG_TOPICS.length; i++) { if (SG_TOPICS[i].re.test(t)) { topic = SG_TOPICS[i].key; break; } }
     if (/\bsunlight( governance| ledger)?\b/.test(t)) return { intent: 'sunlight', topic: topic };
     if (isSiteHowToQuestion(t)) return null;
+    if (!topic) return null;
     if (SG_SOLUTION_CUE.test(t)) return { intent: 'solution', topic: topic };
     if (topic && /\b(prices?|pricing|costs?|greed|gouging|overcharg\w*|too expensive|too high|so high|rip(ping)? off)\b/.test(t) && /\?|\b(why|what|how)\b/.test(t)) {
       return { intent: 'solution', topic: topic };
@@ -2149,13 +2146,8 @@
     switch (topic) {
       case 'pharma': return 'For drug prices, [Sunlight Pharma & Drug Pricing](' + R.pharma + ') puts Medicare negotiated prices, company payments, patents and drug company margins in one open place, with the Utah hospital side on [Sunlight Healthcare](' + R.healthcare + ').';
       case 'healthcare': return 'For health care costs, [Sunlight Healthcare](' + R.healthcare + ') gathers Utah hospital prices, company payments and nonprofit hospital books, and [Sunlight Pharma & Drug Pricing](' + R.pharma + ') does the same for medicine.';
-      case 'insurance': return 'For insurance and banking, [Sunlight Banking](' + R.banking + ') lays out who holds deposits and public funds and what public backing stands behind them, and [Sunlight Healthcare](' + R.healthcare + ') opens up hospital prices behind medical bills.';
-      case 'housing': return 'For housing and cost of living, [Sunlight Concrete](' + R.concrete + ') follows who bids, wins and supplies public works, and [Sunlight Banking](' + R.banking + ') tracks public deposits and loans, including housing loans.';
-      case 'corporate': return 'For corporate accountability, [Sunlight Banking](' + R.banking + ') and [Sunlight Concrete](' + R.concrete + ') show who holds the money and who wins public contracts, and the [Rocky Mountain Power rate case](' + R.rmp + ') is the first working example.';
       case 'utilities': return 'The [Rocky Mountain Power rate case](' + R.rmp + ') is the first working example: what was asked for, what was approved, and what stayed confidential, side by side.';
       case 'publicworks': return '[Sunlight Concrete](' + R.concrete + ') follows who bids, who wins and who supplies concrete for public works in northern Utah.';
-      case 'waste': return 'On waste and transparency, the [Rocky Mountain Power rate case](' + R.rmp + ') shows how putting a request and the decision side by side lets anyone see the gap, and [Sunlight Banking](' + R.banking + ') and [Sunlight Concrete](' + R.concrete + ') follow public money and public contracts.';
-      case 'ideas': return 'On ideas, Sunlight Governance rewards ideas by how much they help the organization, and recognizes real effort alongside results.';
       default: return 'You can see it in action on [Sunlight Pharma & Drug Pricing](' + R.pharma + '), [Sunlight Healthcare](' + R.healthcare + '), [Sunlight Banking](' + R.banking + '), [Sunlight Concrete](' + R.concrete + ') and the [Rocky Mountain Power rate case](' + R.rmp + ').';
     }
   }
