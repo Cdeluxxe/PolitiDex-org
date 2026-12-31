@@ -3058,3 +3058,8 @@ body.pdx-district-map-open #pdx-compass-topstrip {
   .pdx-co-pointer, .pdx-co-pointer-icon { transition: none !important; animation: none !important; }
   .pdx-co-pointer.is-tapping .pdx-co-pointer-ripple { animation: none !important; }
 }
+
+/* Guided answers: the follow-up question sits under the answer, outside the line clamp. */
+.pdx-co-glimpse-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.pdx-co-glimpse-followup { font-weight: 600; color: #f5c542; }
+.pdx-co-glimpse-followup[hidden] { display: none !important; }

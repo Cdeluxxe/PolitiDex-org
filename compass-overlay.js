@@ -6118,11 +6118,12 @@
       if (idx >= steps.length) {
         if (plan.followup) {
           // Text mode: keep the answer readable and add the follow-up under it.
-          var endText = (!speakActive && guidedAnswerReplyText)
-            ? guidedAnswerReplyText + '  ' + plan.followup
-            : plan.followup;
+          // Text mode: the answer stays in the banner and the follow-up sits on
+          // its own line under it, so a long answer cannot push it out of view.
+          var endText = (!speakActive && guidedAnswerReplyText) ? guidedAnswerReplyText : plan.followup;
+          var endFollow = (!speakActive && guidedAnswerReplyText) ? plan.followup : '';
           if (typeof setTopStripLine === 'function') setTopStripLine(plan.followup);
-          setGlimpse(endText, 'reply', 0);
+          setGlimpse(endText, 'reply', 0, endFollow);
           if (speakActive) speak(plan.followup, afterSpokenReply);
         } else if (speakActive) {
           afterSpokenReply();
@@ -9000,7 +9001,7 @@
     el.setAttribute('role', 'status');
     el.setAttribute('aria-live', 'polite');
     el.hidden = true;
-    el.innerHTML = '<span class="pdx-co-glimpse-dot" aria-hidden="true"></span><span class="pdx-co-glimpse-text"></span>';
+    el.innerHTML = '<span class="pdx-co-glimpse-dot" aria-hidden="true"></span><span class="pdx-co-glimpse-body"><span class="pdx-co-glimpse-text"></span><span class="pdx-co-glimpse-followup" hidden></span></span>';
     el.addEventListener('click', function () {
       if (el.getAttribute('data-kind') === 'reply') {
         el.hidden = true;
@@ -9048,7 +9049,7 @@
     return t.replace(/[ \t]{2,}/g, ' ').replace(/\s+([.,;:!?])/g, '$1').trim();
   }
 
-  function setGlimpse(text, kind, autoHideMs) {
+  function setGlimpse(text, kind, autoHideMs, followup) {
     var el = ensureGlimpse();
     if (glimpseTimer) { clearTimeout(glimpseTimer); glimpseTimer = null; }
     if (!text) { el.hidden = true; return; }
@@ -9057,6 +9058,12 @@
     var maxLen = kind === 'reply' ? 420 : 180;
     if (clean.length > maxLen) clean = clean.slice(0, maxLen - 3).trimEnd() + '…';
     el.querySelector('.pdx-co-glimpse-text').textContent = clean;
+    var fu = el.querySelector('.pdx-co-glimpse-followup');
+    if (fu) {
+      var fuText = followup ? plainCompassText(followup).replace(/\s+/g, ' ').trim() : '';
+      fu.textContent = fuText;
+      fu.hidden = !fuText;
+    }
     el.setAttribute('data-kind', kind || 'reply');
     el.hidden = false;
     placeGlimpse();

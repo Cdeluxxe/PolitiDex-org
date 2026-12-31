@@ -47,7 +47,7 @@ import { COMPASS_BILL_ROWS } from "./compass-entity-bills.mjs";
 import { evaluateGuestTaste, buildGuestCapResponse, guestTasteMeta, COMPASS_USAGE_TIERS } from "./compass-guest-cap.mjs";
 import { resolveCompassSiteKnowledge } from "./compass-site-knowledge.mjs";
 import { buildCompassDirectAnswerTurn } from "./compass-direct-answers.mjs";
-import { validateGuidedAnswer, attachCompassGuidedAnswer } from "./compass-guided-answers.mjs";
+import { validateGuidedAnswer, attachCompassGuidedAnswer, buildOfflineBillOrIssueTurn } from "./compass-guided-answers.mjs";
 import { enrichVoteNavigationTurn } from "./compass-site-knowledge-p2.mjs";
 import { recordDemandGap } from "./compass-demand-gaps.mjs";
 import { logCompassFriction } from "./compass-friction-gaps.mjs";
@@ -1356,6 +1356,12 @@ export async function handleAgentRequest(body, deps) {
   } catch {}
   try {
     if (String(body?.mode || "turn").toLowerCase() !== "interrupt") {
+      if (result && (result.fallback_to_manual || result.mode === "manual" || result.guest_capped || result.account_capped)) {
+        try {
+          const offline = await buildOfflineBillOrIssueTurn(String((result && result.transcript) || body?.message || ""));
+          if (offline) result = { ...offline, transcript: result.transcript || null };
+        } catch {}
+      }
       result = attachCompassGuidedAnswer(result, {
         text: String((result && result.transcript) || body?.message || ""),
         pageManifest: body && body.page_manifest,

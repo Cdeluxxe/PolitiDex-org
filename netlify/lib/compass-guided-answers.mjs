@@ -623,3 +623,72 @@ export function attachCompassGuidedAnswer(result, ctx = {}) {
     stage_directions: nextStage,
   };
 }
+
+
+// Deterministic bill and issue answers, used only when the AI side could not
+// answer (manual fallback) or the visitor's free taste is used up, so Compass
+// still takes people to the bill or issue page and points while it explains.
+export async function buildOfflineBillOrIssueTurn(text) {
+  const raw = String(text || "").trim();
+  if (!raw || raw.length > 240) return null;
+  if (/\b(compare|versus|vs\.?)\b/i.test(raw)) return null;
+  if (/\b(?:H\.?\s*R\.?|S\.?)\s*\d+\b/i.test(raw)) {
+    const { lookupBillRecord } = await import("./compass-site-knowledge-p2.mjs");
+    let br = null;
+    try { br = await lookupBillRecord(raw); } catch { br = null; }
+    const bill = br && br.found && br.bill;
+    if (bill && /^\/b\//.test(String(bill.route || ""))) {
+      let line = "";
+      try {
+        const docs = (await import("../../db/bill-docs.json", { with: { type: "json" } })).default;
+        const key = String(bill.congress) + "|" + String(bill.billNumber);
+        const doc = docs && docs.docs && docs.docs[key];
+        const hit = doc && Array.isArray(doc.m) ? doc.m.find((m) => m && typeof m.l === "string" && m.l.trim()) : null;
+        if (hit) line = hit.l.trim();
+      } catch {}
+      const outcome = bill.outcome ? " Outcome on file: " + String(bill.outcome).trim() + "." : "";
+      const reply = bill.billNumber + " is the " + bill.title + "." + (line ? " " + line : "") + outcome +
+        " Here is its bill file: [" + bill.billNumber + "](" + bill.route + ").";
+      return {
+        mode: "frontier",
+        interrupted: false,
+        fallback_to_manual: false,
+        reply,
+        active_topic_key: null,
+        proposed_stance: null,
+        suggested_topics: [],
+        actions: [],
+        stage_directions: { navigate: { route: bill.route, label: bill.billNumber + " bill file" } },
+        saved: false,
+        direct_answer: true,
+        offline_guided: "bill",
+      };
+    }
+  }
+  if (/\b(issue|issues|topic)\b/i.test(raw) && !/\b(senator|sen\.|representative|congressman|congresswoman|governor|president)\b/i.test(raw)) {
+    const { matchIssueGuideKeys } = await import("./compass-issue-guide.mjs");
+    const { compassIssueFileLabel } = await import("./compass-page-nav.mjs");
+    let keys = [];
+    try { keys = matchIssueGuideKeys(raw, 2) || []; } catch { keys = []; }
+    if (keys.length >= 1) {
+      const key = keys[0];
+      const route = "/i/" + key;
+      const label = compassIssueFileLabel(key);
+      return {
+        mode: "frontier",
+        interrupted: false,
+        fallback_to_manual: false,
+        reply: "Here is the " + label + " issue file on PolitiDex, with the bills and votes on this topic: [" + label + "](" + route + ").",
+        active_topic_key: key,
+        proposed_stance: null,
+        suggested_topics: [],
+        actions: [],
+        stage_directions: { navigate: { route, label } },
+        saved: false,
+        direct_answer: true,
+        offline_guided: "issue",
+      };
+    }
+  }
+  return null;
+}
