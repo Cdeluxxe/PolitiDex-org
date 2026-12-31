@@ -11,6 +11,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { resolveCompassSiteKnowledge, detectSiteKnowledgeQuery, lookupPoliticianStanceCards } from "./compass-site-knowledge.mjs";
 import { isCompassStanceQuestion, compassPersonTopicRoute } from "./compass-entity-resolver.mjs";
+import SOURCE_LABELS from "./compass-source-labels.json" with { type: "json" };
 
 // Questions about a person's stance or record, including ones with no topic.
 const STANCE_ASK_RE =
@@ -68,11 +69,20 @@ function scoreSentences(k, relatedScored) {
 // Lead with the card's own plain-language summary of what the person said or
 // did. Never pair support/oppose with a label: "Opposes Tariffs & Trade
 // Authority" reads as opposing tariffs, which is not what the card says.
-function cardSentence(name, c) {
+// db/share-stances.json caps source labels at 40 characters for share cards.
+// Name the whole source in chat, from the generated full-label map.
+function fullSourceLabel(pid, c) {
+  const label = String(c.sourceLabel || "");
+  if (!label.endsWith("…") || !pid || !c.issueKey) return label;
+  const full = SOURCE_LABELS.labels[pid + "|" + c.issueKey];
+  return full || label;
+}
+
+function cardSentence(name, c, pid) {
   const body = clip(c.text);
   let s = body || (c.headline ? c.headline + "." : "");
   if (c.quote && !s.includes(c.quote)) s += " In " + possessive(name) + " own words: \"" + clip(c.quote, 200) + "\"";
-  if (c.sourceLabel) s += " (Source: " + c.sourceLabel + ")";
+  if (c.sourceLabel) s += " (Source: " + fullSourceLabel(pid, c) + ")";
   return s;
 }
 
@@ -190,7 +200,7 @@ export async function buildCompassDirectAnswerTurn(text, opts = {}) {
       const siblings = await siblingCards(p.id, k.stanceHit, askedPhrase, opts);
       lead = pickLeadCard(k.stanceHit, siblings, askedPhrase);
       leadKeyForRoute = lead.issueKey;
-      parts.push(p.name + " on " + (askedPhrase || k.topic.issueLabel) + ": " + cardSentence(p.name, lead));
+      parts.push(p.name + " on " + (askedPhrase || k.topic.issueLabel) + ": " + cardSentence(p.name, lead, p.id));
       relatedCardsForScore.push(lead);
       // A broad word ("tariffs") can land on one narrow leaf. Add this person's
       // other cards whose label shares the asked word.
@@ -198,11 +208,11 @@ export async function buildCompassDirectAnswerTurn(text, opts = {}) {
       if (lead.issueKey !== k.stanceHit.issueKey) sib.unshift(k.stanceHit);
       if (sib.length) {
         parts.push("Related cards on " + possessive(p.name) + " record:");
-        for (const c of sib.slice(0, 3)) { parts.push("• " + cardTitle(c) + ": " + cardSentence(p.name, c)); relatedCardsForScore.push(c); }
+        for (const c of sib.slice(0, 3)) { parts.push("• " + cardTitle(c) + ": " + cardSentence(p.name, c, p.id)); relatedCardsForScore.push(c); }
       }
     } else if (Array.isArray(k.relatedCards) && k.relatedCards.length) {
       parts.push("PolitiDex has no card filed under exactly " + k.topic.issueLabel + " for " + p.name + ", but these related cards on " + (k.topic.branchLabel || "the same branch") + " are on file:");
-      for (const c of k.relatedCards.slice(0, 3)) { parts.push("• " + cardTitle(c) + ": " + cardSentence(p.name, c)); relatedCardsForScore.push(c); }
+      for (const c of k.relatedCards.slice(0, 3)) { parts.push("• " + cardTitle(c) + ": " + cardSentence(p.name, c, p.id)); relatedCardsForScore.push(c); }
     } else {
       parts.push("PolitiDex doesn't have a documented stance card for " + p.name + " on " + k.topic.issueLabel + " yet.");
     }
@@ -211,7 +221,7 @@ export async function buildCompassDirectAnswerTurn(text, opts = {}) {
     try { cards = await lookupPoliticianStanceCards(p.id, { loadLiveStances: opts.loadLiveStances }); } catch { cards = []; }
     if (cards.length) {
       parts.push(p.name + " has " + cards.length + " documented stance card" + (cards.length === 1 ? "" : "s") + " on PolitiDex. A few of them:");
-      for (const c of cards.slice(0, 3)) parts.push("• " + cardTitle(c) + ": " + cardSentence(p.name, c));
+      for (const c of cards.slice(0, 3)) parts.push("• " + cardTitle(c) + ": " + cardSentence(p.name, c, p.id));
       route = p.route + "#stances";
     } else {
       parts.push("PolitiDex doesn't have documented stance cards for " + p.name + " yet.");
