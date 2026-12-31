@@ -22,6 +22,7 @@ import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import SHARE_INDEX from "../../db/share-index.json" with { type: "json" };
+import WVA_SCORES from "../../db/compass-wva-scores.json" with { type: "json" };
 import {
   compassBillRoute,
   compassPersonRoute,
@@ -530,6 +531,54 @@ function voteIdentityKeys(v) {
 }
 
 // ── Capability 1: Federal & State Voting Records Lookup ──────────────────────
+// Named bills a visitor asks about by nickname rather than number.
+const NAMED_BILL_PATTERNS = [
+  [/\bepstein\s+(?:files?\s+)?(?:transparency\s+)?(?:act\s+)?(?:ii|2)\b/i, { number: "H.R. 185", label: "Epstein Files Transparency Act II" }],
+  [/\bepstein(?:\s+files?)?\b/i, { number: "H.R. 4405", label: "Epstein Files Transparency Act" }],
+  [/\bdebt\s+(?:ceiling|limit)\b/i, { number: "H.R. 3746", label: "Fiscal Responsibility Act of 2023 (debt ceiling)", titleRe: /fiscal responsibility act|debt\s+(?:ceiling|limit)/i }],
+  [/\b(?:one\s+)?big\s+beautiful\s+bill\b|\bobbb\b/i, { number: "H.R. 1", label: "One Big Beautiful Bill Act" }],
+  [/\binflation\s+reduction\s+act\b/i, { number: "H.R. 5376", label: "Inflation Reduction Act" }],
+  [/\binfrastructure\s+(?:bill|law|act)\b/i, { number: "H.R. 3684", label: "Infrastructure Investment and Jobs Act" }],
+  [/\bchips\s+(?:and\s+science\s+)?act\b/i, { number: "H.R. 4346", label: "CHIPS and Science Act" }],
+  [/\bfarm\s+bill\b/i, { number: null, label: "Farm Bill", titleRe: /farm bill|farm, food/i }],
+  [/\blaken\s+riley\s+act\b/i, { number: "H.R. 29", label: "Laken Riley Act" }],
+  [/\bgenius\s+act\b/i, { number: null, label: "GENIUS Act", titleRe: /genius act/i }],
+  [/\bsave\s+act\b/i, { number: "H.R. 22", label: "SAVE Act" }],
+];
+
+export function detectNamedBillInText(text) {
+  const t = String(text || "");
+  for (const [re, bill] of NAMED_BILL_PATTERNS) if (re.test(t)) return bill;
+  return null;
+}
+
+function voteMatchesNamedBill(v, bill) {
+  if (bill.number && normalizeBillNum(v.billNumber) === normalizeBillNum(bill.number)) return true;
+  if (bill.titleRe && bill.titleRe.test(String(v.billTitle || "") + " " + String(v.question || ""))) return true;
+  return false;
+}
+
+// Word vs Action score and flips from db/compass-wva-scores.json, appended to
+// Part 2 grounding so vote answers can cite the same figures the profile shows.
+function wvaLinesForPid(pid) {
+  const row = WVA_SCORES && WVA_SCORES.people && WVA_SCORES.people[pid];
+  if (!row) return [];
+  const out = [];
+  const labels = (WVA_SCORES.lensLabels || {})[row.exec ? "executive" : "legislator"] || {};
+  const word = (pct) => (pct >= 85 ? "Backed up" : pct >= 70 ? "Mostly backs it up" : pct >= 50 ? "Mixed record" : pct >= 30 ? "Mostly contradicts" : "Says one thing, does another");
+  const def = row.lenses && row.def && row.lenses[row.def];
+  if (def) {
+    out.push("- Word vs Action on the site's saved record, default lens '" + (labels[row.def] || row.def) + "': " + def[0] + "% (" + word(def[0]) + ") across " + def[1] + " tested issue(s).");
+    const others = Object.entries(row.lenses).filter(([l]) => l !== row.def).map(([l, v]) => (labels[l] || l) + ": " + v[0] + "% (" + word(v[0]) + ")");
+    if (others.length) out.push("  Other lenses: " + others.join("; ") + ".");
+  }
+  if (Array.isArray(row.flips) && row.flips.length) {
+    out.push("- Stance flips on file (" + row.flips.length + "):");
+    for (const f of row.flips.slice(0, 8)) out.push("  · " + f[0] + ": " + (f[1] || "") + (f[2] ? ". " + f[2] + "." : ""));
+  }
+  return out;
+}
+
 export async function lookupVotingRecord(pidOrPerson, opts = {}) {
   const root = resolveRepoRoot(opts.repoRoot);
   const pid = canonicalPid(typeof pidOrPerson === "string" ? pidOrPerson : pidOrPerson?.pid || pidOrPerson?.id || "");
@@ -673,6 +722,10 @@ export async function lookupVotingRecord(pidOrPerson, opts = {}) {
   if (billFilter) {
     filtered = filtered.filter((v) => normalizeBillNum(v.billNumber) === billFilter);
   }
+  const namedBill = opts.namedBill || null;
+  if (!billFilter && namedBill) {
+    filtered = filtered.filter((v) => voteMatchesNamedBill(v, namedBill));
+  }
   if (topicKey) {
     const topicMeta = canonicalTopicMeta(topicKey);
     filtered = filtered.filter((v) => {
@@ -695,6 +748,7 @@ export async function lookupVotingRecord(pidOrPerson, opts = {}) {
       politician,
       jurisdiction: filtered[0].jurisdiction || (isStateOffice ? "state" : "federal"),
       votes: filtered.slice(0, 8),
+      billAsked: billFilter || (namedBill ? namedBill.label : null),
       totalMatched: filtered.length,
       totalVotesOnFile,
       shareRecordCount: shareRecCount,
@@ -707,6 +761,8 @@ export async function lookupVotingRecord(pidOrPerson, opts = {}) {
   let disclosure;
   if (isStateOffice && !stateIngested && person.s) {
     disclosure = "PolitiDex has not ingested the " + person.s + " state legislative voting record yet, so there are no recorded floor votes on file for " + politician.name + ".";
+  } else if (!billFilter && namedBill) {
+    disclosure = "PolitiDex does not have a recorded vote for " + politician.name + " on the " + namedBill.label + " in its current voting-record archive (view their profile at " + politician.recordRoute + ").";
   } else if (billFilter) {
     disclosure = "PolitiDex does not have a recorded vote for " + politician.name + " on " + billFilter + " in its current voting-record archive (view their profile at " + politician.recordRoute + ").";
   } else if (topicMeta) {
@@ -1358,7 +1414,7 @@ export function lookupDistrictVoiceStatus(query, opts = {}) {
 
 // ── Intent Detection & Unified Dispatcher ────────────────────────────────────
 const WVA_GUARD_RE = /\b(word\s+vs\.?\s+action|say\s+vs\.?\s+do|says\s+vs\.?\s+does|back(?:s|ed)?\s+up|walk(?:s)?\s+the\s+talk|contradict|wva\b)/i;
-const VOTING_RECORD_RE = /\b(how\s+did\b.*\bvote|voting\s+record|roll[\s-]*call|floor\s+vote|voted\s+(?:on|for|against)|cast\s+(?:a|their|his|her)\s+vote|did\s+.+\s+vote\s+(?:yes|no|yea|nay|for|against|on))\b/i;
+const VOTING_RECORD_RE = /\b(how\s+did\b.*\bvote|voting\s+record|roll[\s-]*call|floor\s+vote|voted\s+(?:on|for|against)|cast\s+(?:a|their|his|her)\s+vote|did\s+.+\s+vote\s+(?:yes|no|yea|nay|for|against|on)|\bvoted\s+(?:yes|no|yea|nay))\b/i;
 const BILL_QUERY_RE = /\b(H\.?\s*R\.?\s*\d+|S\.?\s*\d+|H\.?\s*J\.?\s*Res\.?\s*\d+|S\.?\s*J\.?\s*Res\.?\s*\d+|(?:HB|SB|HF|SF|AB)\s*#?\s*\d+|bill\s+timeline|what\s+(?:is|happened\s+with)\s+(?:the\s+)?.+(?:act|bill))\b/i;
 const SUNLIGHT_RE = /\b(sunlight\s+(?:ledger|pharma|healthcare|concrete|governance|banking)|pharma\s+ledger|healthcare\s+ledger|concrete\s+ledger|open\s+payments|orange\s+book|purple\s+book|medicare\s+negotiation|hospital\s+price\s+posting|udot\s+(?:bid|project)|dogm\s+permit|daq\s+site|eli\s+lilly\s+10-k)\b/i;
 const FUNDING_RE = /\b(who\s+funds?|campaign\s+(?:fund|financ|donor|money|contribution|receipt)|top\s+donors?|how\s+much\s+(?:money\s+)?did\b.+\braise|total\s+raised|cash\s+on\s+hand|follow\s+the\s+money|fec\s+(?:filing|summary|receipts))\b/i;
@@ -1401,9 +1457,18 @@ function findPersonInText(raw, index) {
         if (subRes.status === "one") return subRes.person;
       }
     }
+    // Single surnames ("Massie") in a longer sentence: accept only a unique
+    // surname or slug match, never a loose prefix.
+    for (const tok of tokens) {
+      if (tok.length < 4 || P2_NON_NAME_TOKENS.has(tok)) continue;
+      const subRes = resolveCompassPerson(tok, index);
+      if (subRes.status === "one" && ["slug", "surname", "lastname", "alias", "nickname", "initials"].includes(subRes.how)) return subRes.person;
+    }
   }
   return null;
 }
+
+const P2_NON_NAME_TOKENS = new Set(["vote", "voted", "votes", "friend", "says", "said", "true", "that", "this", "they", "them", "their", "debt", "ceiling", "limit", "bill", "bills", "files", "guns", "taxes", "border", "what", "when", "where", "which", "about", "does", "have", "with", "from", "record", "score"]);
 
 export function siteKnowledgeP2PromptBlock(k) {
   if (!k || !k.matched) return "";
@@ -1423,7 +1488,7 @@ export function siteKnowledgeP2PromptBlock(k) {
       lines.push("- Politician: " + vr.politician.name + " (" + [vr.politician.office, vr.politician.state, vr.politician.party].filter(Boolean).join(" · ") + ") — record route: " + vr.politician.recordRoute);
     }
     if (vr.found && vr.votes.length) {
-      lines.push("- Verified floor votes (" + vr.totalMatched + " matched of " + vr.totalVotesOnFile + " on file):");
+      lines.push("- Verified floor votes" + (vr.billAsked ? " on " + vr.billAsked : "") + " (" + vr.totalMatched + " matched of " + vr.totalVotesOnFile + " on file):");
       for (const v of vr.votes.slice(0, 6)) {
         const tallyStr = v.totals ? v.totals.yea + "–" + v.totals.nay + (v.totals.notVoting ? " (" + v.totals.notVoting + " NV)" : "") : "";
         const issueStr = (v.issueKeys || []).slice(0, 2).map((ik) => canonicalTopicMeta(ik).issueLabel).join(", ");
@@ -1436,6 +1501,10 @@ export function siteKnowledgeP2PromptBlock(k) {
         );
       }
     }
+  }
+
+  if (k.intent === "voting_record_lookup" && k.votingRecord && k.votingRecord.politician) {
+    for (const l of wvaLinesForPid(k.votingRecord.politician.id)) lines.push(l);
   }
 
   if (k.intent === "bill_lookup" && k.billRecord?.found && k.billRecord.bill) {
@@ -1529,6 +1598,7 @@ export async function resolveCompassSiteKnowledgeP2(text, opts = {}) {
     const topicMeta = topicRes.status === "one" ? canonicalTopicMeta(topicRes.key) : null;
     const billMatch = /\b(H\.?\s*R\.?\s*\d+|S\.?\s*\d+|(?:HB|SB|HF|SF|AB)\s*#?\s*\d+)\b/i.exec(text);
     const billNumber = billMatch ? normalizeBillNum(billMatch[1]) : null;
+    const namedBill = billNumber ? null : detectNamedBillInText(text);
 
     if (!person) {
       const stHit = detectStateInText(text);
@@ -1561,6 +1631,7 @@ export async function resolveCompassSiteKnowledgeP2(text, opts = {}) {
       ...opts,
       topicKey: topicMeta?.issueKey || null,
       billNumber,
+      namedBill,
     });
     base.politician = vr.politician;
     base.topic = topicMeta;
