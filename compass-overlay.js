@@ -5784,6 +5784,9 @@
   var guidedAnswerResizeHandler = null;
   var guidedAnswerActiveEl = null;
   var guidedAnswerReplyText = '';
+  var guidedAnswerActiveStep = null;
+  var guidedAnswerUserScrollBound = false;
+  var guidedAnswerUserScrolledAt = 0;
   var guidedAnswerSpeakActive = false;
 
   function clearGuidedAnswerTimers() {
@@ -5987,13 +5990,27 @@
     placeGuidedPointerAt(el, label, stepIndex);
     // Keep the target in view while late sections load and shift the layout,
     // and restore the highlight if the page re-rendered the section.
-    var settleUntil = Date.now() + 9000;
+    var settleUntil = Date.now() + 30000;
     var resync = function () {
-      if (guidedAnswerActiveEl !== el) return;
-      if (!doc.contains(el)) return;
-      if (Date.now() < settleUntil && !guidedTargetInView(el)) scrollGuidedTargetIntoView(el);
+      if (guidedAnswerActiveEl !== el && !(guidedAnswerActiveEl && !doc.contains(guidedAnswerActiveEl))) return;
+      if (!doc.contains(el)) {
+        // The page re-rendered this section: find it again and keep pointing.
+        var again = guidedAnswerActiveStep ? guidedResolveSelectors(guidedAnswerActiveStep.selectors, guidedAnswerActiveStep) : null;
+        if (!again && guidedAnswerActiveStep) again = guidedResolveSelectors(guidedAnswerActiveStep.fallbackSelectors || [], null);
+        if (!again) {
+          if (Date.now() < settleUntil) guidedAnswerTimers.push(setTimeout(resync, 450));
+          return;
+        }
+        el = again;
+        guidedAnswerActiveEl = el;
+        scrollGuidedTargetIntoView(el);
+      }
+      if (guidedAnswerUserScrolledAt && Date.now() - guidedAnswerUserScrolledAt < 15000) {
+        // The visitor scrolled on their own: stop pulling the page back.
+      } else if (Date.now() < settleUntil && !guidedTargetInView(el)) scrollGuidedTargetIntoView(el);
       if (!el.classList.contains('pdx-co-highlight')) el.classList.add('pdx-co-highlight');
-      placeGuidedPointerAt(el, label, stepIndex);
+      if (guidedTargetInView(el)) placeGuidedPointerAt(el, label, stepIndex);
+      else if (pointerEl) pointerEl.classList.remove('is-visible');
       try { aimNeedleAt(el); } catch (e) {}
       if (Date.now() < settleUntil) guidedAnswerTimers.push(setTimeout(resync, 450));
     };
@@ -6080,6 +6097,13 @@
       }
     };
     try { root.addEventListener('scroll', guidedAnswerResizeHandler, true); } catch (e) {}
+    guidedAnswerUserScrolledAt = 0;
+    if (!guidedAnswerUserScrollBound) {
+      guidedAnswerUserScrollBound = true;
+      var markUserScroll = function () { if (ui && ui.root && ui.root.getAttribute('data-compass-guided') === 'active') guidedAnswerUserScrolledAt = Date.now(); };
+      try { root.addEventListener('wheel', markUserScroll, { passive: true, capture: true }); } catch (e) {}
+      try { root.addEventListener('touchmove', markUserScroll, { passive: true, capture: true }); } catch (e) {}
+    }
     try { root.addEventListener('resize', guidedAnswerResizeHandler); } catch (e) {}
 
     var steps = plan.steps;
@@ -6108,6 +6132,7 @@
           : (step.caption || step.label);
         var pillLabel = usedFallback ? (el ? describeTarget(el) : step.label) : step.label;
 
+        guidedAnswerActiveStep = step;
         if (el && visible(el)) {
           pointGuidedElement(el, pillLabel, caption, idx);
         } else {
