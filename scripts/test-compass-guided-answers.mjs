@@ -228,4 +228,12 @@ await test("AIPAC banner and speech end each list item with a period", async () 
   assert.equal(ctx.plainCompassText("Items:\nFirst item\nSecond item"), "Items: First item. Second item");
 });
 
+await test("Every guided helper called by the overlay is defined", async () => {
+  const js = read("compass-overlay.js");
+  const calls = js.split("(").slice(0, -1).map(s => (s.match(/guided[A-Z][A-Za-z0-9_]*$/) || [""])[0]).filter(Boolean);
+  for (const name of new Set(calls)) {
+    assert.ok(js.includes("function " + name) || js.includes(name + " ="), name);
+  }
+});
+
 console.log("\n" + passed + " passed, 0 failed");

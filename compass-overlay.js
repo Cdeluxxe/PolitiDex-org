@@ -6175,6 +6175,12 @@
     return true;
   }
 
+  function guidedFallbackForStep(step, list) {
+    var sels = list || step.fallbackSelectors || [];
+    if (step && step.id === 'bill_votes') return guidedResolveBillVotes(sels);
+    return guidedResolveSelectors(sels, null);
+  }
+
   function waitForGuidedTarget(step, runId, onFound) {
     var immediate = guidedResolveSelectors(step.selectors, step);
     if (immediate) { onFound(immediate, false); return; }
