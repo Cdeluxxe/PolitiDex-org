@@ -15,7 +15,7 @@ import issueKeyFile from "../../db/issue-keys.json" with { type: "json" };
 import curatedPairsFile from "./pipeline-two-curated-pairs.json" with { type: "json" };
 import curatedDirectionsFile from "./pipeline-two-curated-directions.json" with { type: "json" };
 import curatedEvidenceFile from "./pipeline-two-curated-evidence.json" with { type: "json" };
-import { evaluateCard, PIPELINE_TWO, PIPELINE_TWO_VERSION } from "./pipeline-two-gates.mjs";
+import { createSourceCache, evaluateCard, PIPELINE_TWO, PIPELINE_TWO_VERSION } from "./pipeline-two-gates.mjs";
 
 export const REFERENCE = {
   people: shareIndex.people || {},
@@ -50,11 +50,11 @@ export async function fetchSourceText(url, { fetchImpl = fetch, cache = new Map(
  * Evaluate a batch. deps: { fetchImpl, existingRows, intakeRows, dryRun, store }
  * store (only when not dryRun): { saveIntake(result, batch), publish(result) }
  */
-export async function runIntake(body, { fetchImpl = fetch, existingRows = new Map(), intakeRows = new Map(), dryRun = true, store = null, lane = null, reference = REFERENCE, batchSeen = new Map() } = {}) {
+export async function runIntake(body, { fetchImpl = fetch, existingRows = new Map(), intakeRows = new Map(), dryRun = true, store = null, lane = null, reference = REFERENCE, batchSeen = new Map(), retryReview = false } = {}) {
   const parsed = cardsOf(body);
   const batchLane = lane || parsed.lane;
   const cache = new Map();
-  const ctx = { ...reference, existingRows, intakeRows, batchSeen, lane: batchLane };
+  const ctx = { ...reference, existingRows, intakeRows, batchSeen, lane: batchLane, retryReview, sourceCache: createSourceCache() };
   const results = [];
   for (const card of parsed.cards) {
     const url = String(card?.url || card?.sourceUrl || "").trim();
@@ -65,8 +65,12 @@ export async function runIntake(body, { fetchImpl = fetch, existingRows = new Ma
   const writes = { intakeRows: 0, published: 0, publishSkipped: [] };
   if (!dryRun && store) {
     for (const r of results) {
-      const saved = await store.saveIntake(r, parsed.batch);
+      const saved = await store.saveIntake(retryReview ? { ...r, retryRequested: true } : r, parsed.batch);
       writes.intakeRows += saved?.inserted ? 1 : 0;
+      if ((r.retryId != null || (retryReview && r.decision === "published")) && !saved?.inserted) {
+        (writes.retrySkipped ??= []).push({ personId: r.personId, issueKey: r.issueKey, reason: "queued card was not changed" });
+        continue;
+      }
       if (r.decision === "published") {
         const p = await store.publish(r);
         if (p?.published) writes.published++;
