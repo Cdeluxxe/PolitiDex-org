@@ -768,7 +768,29 @@ section("5 · and never two — the 88-then-72 flash");
 // over 3 of 13 while the roll-call ledger is still filling; warm, he settles to a
 // different number over a bigger set. Every claim below is about what a reader
 // sees between those two moments.
-const FLASH = "bennie_thompson";
+// The shipped data changes, so keep bennie_thompson while he still shows this
+// state and otherwise use the first corpus member in the same state.
+function pickFlashMember() {
+  const cold = cardEngine([]);
+  const candidates = ["bennie_thompson", ...[...corpus.byMember.keys()].filter((k) => k !== "bennie_thompson")]
+    .filter((k) => cold.CMP_DATA[k] && corpus.byMember.has(k));
+  let warm = null;
+  for (const pid of candidates) {
+    try {
+      const p = cold.CMP_DATA[pid];
+      const early = cold.PDXWordAction.read(pid, p);
+      const fig = cold.PDXWordAction.figure(pid, p);
+      if (!early || !early.publishable || !fig || !fig.warming || typeof fig.pct !== "number") continue;
+      warm = warm || cardEngine([]);
+      warm.PDXVotingRecord.noteMember(pid, corpus.byMember.get(pid));
+      if (typeof warm.PDXDataChanged === "function") warm.PDXDataChanged();
+      const settled = warm.PDXWordAction.figure(pid, warm.CMP_DATA[pid]);
+      if (settled && settled.ready && settled.pct !== fig.pct) return pid;
+    } catch { /* keep looking for a member in the reported state */ }
+  }
+  return "bennie_thompson";
+}
+const FLASH = pickFlashMember();
 {
   const cold = cardEngine([]);
   const p = cold.CMP_DATA[FLASH];
