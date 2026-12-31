@@ -34,7 +34,7 @@ import { cleanReadableText } from "./evidence-locker-core.mjs";
 import { fetchOEmbed } from "./youtube-oembed.mjs";
 import { readTranscript, hasOwnSpeech, enqueueTranscript, buildVideoRecord, videoRecordKey } from "./video-transcripts.mjs";
 import { isCspanSource } from "./page-ownership.mjs";
-import { publisherForUploader, namedInTitle } from "./video-publishers.mjs";
+import { namesPolitician, holdVideoForReview, isThirdPartyVideo, identityConfirmed } from "./video-identity.mjs";
 import { describeFetchError } from "./raw-ingest-hosts.mjs";
 
 export const SOCIAL_CLASSES = {
@@ -238,19 +238,25 @@ export async function pullYouTubeVideo(src, { fetch, store, now = () => new Date
     if (!id) throw new Error("not a YouTube video URL");
     const meta = await fetchOEmbed(id, { fetch, timeoutMs: VIDEO_META_TIMEOUT_MS });
     if (!meta.ok) throw new Error(`oEmbed ${meta.status ? `HTTP ${meta.status}` : "unreachable"} — ${meta.error}`);
-    // Only an authentic uploader's video goes on (video-quality-v1).
+    // Any channel goes on when the politician is named; the transcript confirms the speaker.
     const up = await uploaderCheck(src, meta, { fetch, ownChannels, politicianName });
     if (!up.ok && up.retry) throw new Error(up.reason);
     if (!up.ok) {
       log(`raw-ingest: SKIP ${src.politician_id} ${youtubeWatchUrl(id)} — ${up.reason}`);
-      return { ok: true, key: null, url: src.url, fetched_at: fetchedAt, skipped: up.reason, youtube: stats };
+      if (up.review && transcriptStore) await holdVideoForReview(transcriptStore, { videoId: id, src, title: meta.title, channel: meta.channel, reason: up.reason }, log);
+      return { ok: true, key: null, url: src.url, fetched_at: fetchedAt, skipped: up.reason, ...(up.review ? { review: true } : {}), youtube: stats };
     }
     src = { ...src, authenticity: up.authenticity,
-      // A publisher's video is labelled as theirs, never as the politician's channel.
-      ...(up.authenticity?.tier === "third_party" ? { source_type: `third-party video (${up.authenticity.publisher}) — ${up.authenticity.publisher_kind || "news"}` } : {}) };
+      // Another channel's video is labelled with that channel, never as the politician's own.
+      ...(up.authenticity?.tier === "third_party" ? { source_type: `third-party video (${up.authenticity.publisher}) — ${up.authenticity.publisher_kind || "interview"}` } : {}) };
     // The video's publish date, when the source carries it (cited and discovered videos).
     const published = src.published || src.date || "";
     const doc = await readTranscript(transcriptStore, id);
+    if (isThirdPartyVideo(src) && hasOwnSpeech(doc) && !identityConfirmed(doc.identity, src.politician_id)) {
+      const reason = doc.identity?.reason || "the transcript does not confirm that the politician is the speaker";
+      await holdVideoForReview(transcriptStore, { videoId: id, src, title: meta.title, channel: meta.channel, reason }, log);
+      return { ok: true, key: null, url: src.url, fetched_at: fetchedAt, review: true, skipped: reason, youtube: stats };
+    }
     if (hasOwnSpeech(doc)) {
       const key = await storeTranscriptRecord(src, id, doc, { store, onRecord, fetchedAt, title: meta.title, channel: meta.channel, published, storeName });
       stats.stored++; stats.transcript++;
@@ -275,11 +281,13 @@ export async function pullYouTubeVideo(src, { fetch, store, now = () => new Date
 }
 
 // ── UPLOADER CHECK (video-quality-v1) ──────────────────────────────────────
-// A cited single video is only transcribed when its uploader is authentic:
-// the politician's own verified channel, the institutional channel whose own
-// public feed listed it, or an allowlisted publisher (db/video-publishers.json)
-// whose title names the politician. Anything else (reuploads, clip,
-// compilation and reaction channels) is skipped before any transcript call.
+// A cited single video may come from any channel, including podcasts and
+// shows: what matters is that the politician is the person speaking. Their own
+// verified channel and the institutional channel that listed the video pass as
+// before. Any other channel passes when the title names the politician; the
+// transcript then has to confirm they are the speaker before anything is
+// published (video-identity.mjs). A video whose title does not name them is
+// skipped before any transcript call.
 const ownFeedAuthors = new Map(); // channel_id → { name, uri } from the channel's public feed
 async function ownChannelAuthor(channelId, fetch) {
   if (ownFeedAuthors.has(channelId)) return ownFeedAuthors.get(channelId);
@@ -294,16 +302,19 @@ async function ownChannelAuthor(channelId, fetch) {
 const squashName = (s) => String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
 
 /**
- * Who uploaded this video, checked against the allowed tiers. Returns
- * { ok: true, authenticity } | { ok: false, reason, retry? }. With no
- * ownChannels list (a caller that predates the check) the video passes as
- * before, tagged "unchecked".
+ * Which kind of channel uploaded this video. Any channel is allowed; another
+ * channel's video must name the politician in its title, and its transcript
+ * must confirm the speaker before publication.
+ * Returns { ok: true, authenticity } | { ok: false, reason, retry?, review? }.
  */
 export async function uploaderCheck(src, meta, { fetch, ownChannels = null, politicianName = "" } = {}) {
+  if (isCspanSource({ sourceType: meta?.channel || "", link: meta?.channelUrl || "" }) || /c-span/i.test(meta?.channel || "")) {
+    return { ok: false, reason: "C-SPAN video is not used as a source" };
+  }
   if (src?.institutional || src?.authenticity?.tier === "institutional") {
     return { ok: true, authenticity: { tier: "institutional", channel: meta?.channel || "", checks: { listed_by_institutional_feed: true } } };
   }
-  if (!Array.isArray(ownChannels)) return { ok: true, authenticity: src?.authenticity || { tier: "unchecked" } };
+  ownChannels = Array.isArray(ownChannels) ? ownChannels : [];
   const idm = /youtube\.com\/channel\/(UC[A-Za-z0-9_-]{22})/.exec(String(meta?.channelUrl || ""));
   if (idm && ownChannels.includes(idm[1])) return { ok: true, authenticity: { tier: "own", channel_id: idm[1], channel: meta?.channel || "", checks: { uploader_is_own_channel: true } } };
   let feedError = null;
@@ -316,16 +327,20 @@ export async function uploaderCheck(src, meta, { fetch, ownChannels = null, poli
       }
     } catch (e) { feedError = e?.message || String(e); }
   }
-  const pub = publisherForUploader(meta);
-  if (pub) {
-    const name = src?.speaker_name || politicianName || "";
-    const named = namedInTitle(meta?.title, name);
-    if (!named) return { ok: false, reason: `uploader ${pub.name} is an allowlisted publisher, but the title does not name ${name || src?.politician_id}` };
-    return { ok: true, authenticity: { tier: "third_party", publisher: pub.name, channel_id: pub.channel_id, handle: pub.handle, publisher_kind: pub.kind, uploader_allowlisted: true, named_in_title: true } };
+  const name = src?.speaker_name || politicianName || "";
+  if (namesPolitician(meta?.title, name)) {
+    const channel = String(meta?.channel || "unknown channel").replace(/[()]/g, "").trim() || "unknown channel";
+    const discovered = src?.authenticity?.tier === "third_party" ? src.authenticity : null;
+    return { ok: true, authenticity: {
+      tier: "third_party", publisher: channel, channel,
+      publisher_kind: discovered?.publisher_kind || "interview",
+      ...(discovered?.found_via ? { found_via: discovered.found_via } : {}),
+      named_in_title: true,
+    } };
   }
-  // An own channel whose feed could not be read: try again on a later run rather than reject.
+  // An own channel whose feed could not be read: it may be the politician's own video with a generic title.
   if (feedError) return { ok: false, retry: true, reason: `own-channel feed unreadable (${feedError}) — uploader not checked yet` };
-  return { ok: false, reason: `uploader "${meta?.channel || "unknown"}" is not ${src?.politician_id}'s verified channel, an institutional channel, or an allowlisted publisher` };
+  return { ok: false, review: true, reason: `the title "${meta?.title || ""}" does not name ${name || src?.politician_id}, so the speaker cannot be confirmed` };
 }
 
 /**
