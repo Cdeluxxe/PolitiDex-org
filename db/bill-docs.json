@@ -50931,6 +50931,14 @@
    "t": "Water Reuse Projects Amendments",
    "m": [
     {
+     "i": "Great Salt Lake",
+     "k": "great_salt_lake",
+     "l": "Blocked water reuse projects that would diminish flows to the Great Salt Lake unless narrow exceptions are met.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2023/bills/static/HB0349.html#:~:text=SEC.%204.",
+     "r": "Sec. 4"
+    },
+    {
      "i": "Practical Stewardship",
      "k": "enviro_balance",
      "l": "Balanced municipal water-reuse project approvals against downstream watershed impacts on the Great Salt Lake.",
@@ -52607,6 +52615,14 @@
    "c": "utah house",
    "t": "Amendments Related to the Great Salt Lake",
    "m": [
+    {
+     "i": "Great Salt Lake",
+     "k": "great_salt_lake",
+     "l": "Created the Great Salt Lake commissioner to coordinate lake-level recovery and water conservation.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2023/bills/static/HB0491.html#:~:text=SEC.%2011.",
+     "r": "Sec. 11"
+    },
     {
      "i": "Practical Stewardship",
      "k": "enviro_balance",
@@ -59129,6 +59145,14 @@
      "d": "s",
      "u": "https://le.utah.gov/~2024/bills/hbillint/HB0453S04.htm#:~:text=SEC.%2010.",
      "r": "Sec. 10"
+    },
+    {
+     "i": "Great Salt Lake",
+     "k": "great_salt_lake",
+     "l": "Tightened water limits on mineral extraction from the Great Salt Lake and directed saved water toward the lake.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2024/bills/static/HB0453.html#:~:text=SEC.%2011.",
+     "r": "Sec. 11"
     },
     {
      "i": "Practical Stewardship",
@@ -67332,6 +67356,14 @@
      "d": "s",
      "u": "https://le.utah.gov/~2025/bills/static/HB0446.html#:~:text=SEC.%201.",
      "r": "Sec. 1"
+    },
+    {
+     "i": "Great Salt Lake",
+     "k": "great_salt_lake",
+     "l": "Updated Great Salt Lake Commissioner duties and berm rules used to manage lake levels and salinity.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2025/bills/static/HB0446.html#:~:text=SEC.%206.",
+     "r": "Sec. 6"
     },
     {
      "i": "Practical Stewardship",
