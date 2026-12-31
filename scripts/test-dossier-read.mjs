@@ -7,7 +7,7 @@
 // list of cards: everything a reader needed to work out what the formal record
 // showed, and nothing that actually said it. This phase adds two blocks above the
 // evidence — "What the record shows" (the read: direction, depth, and the
-// qualifiers that matter) and "Which measures this came from" (the roll-up of
+// qualifiers that matter) and "Which bills & orders this came from" (the roll-up of
 // named instruments the signal was built out of).
 //
 // Both are RE-PRINTS. Every word and every number in them already existed
@@ -24,7 +24,7 @@
 //   4. EVERY CAVEAT HAS A DETECTOR BEHIND IT. Package, single-instrument,
 //      procedural, thin, not-one-sided, partial — each fires only where the
 //      shipped function that owns that fact fired, and never on its own reading.
-//   5. THE LANES STAY SEPARATE AND IN ORDER. Lane label, read, drivers,
+//   5. THE LANES STAY SEPARATE AND IN ORDER. Formal record heading, read, drivers,
 //      institutional context, evidence, share — once each, in that order.
 //   6. EVERY DRIVER FIGURE IS A COUNT OF ROWS ALREADY LISTED BELOW IT, package
 //      no removed package marks appear, and a clipped list says what it clipped.
@@ -280,8 +280,8 @@ eq(coldHtml, 0, "a member whose record has not arrived renders no read at all");
 // the explainer door did not exist. So the gate is gone and the promises move
 // here, stated positively: a lane of one renders the roll-up, and everything that
 // makes it honest is checked rather than assumed.
-// Iran joined the two when its drawer took the second-term instruments.
-const SUBJECT_NO_SIDE = new Set(["iran_policy", "ukraine_policy", "yemen_policy", "venezuela_policy"]);
+// #2034 (Dec 29, 2026) gave the country topics a side. Their one-measure rows
+// state that side in the same locked words as every other topic.
 const solos = READS.filter((x) => x.drv && x.drv.items === 1 && x.drv.docs === 1);
 must(solos.length > 0, "no single-item lanes swept to check the one-measure roll-up");
 const soloBad = [];
@@ -289,16 +289,13 @@ for (const x of solos) {
   const h = x.drvHtml;
   const say = (m) => soloBad.push(`${x.pid}/${x.key}: ${m}`);
   if (!h) { say("renders no roll-up at all"); continue; }
-  // The heading is singular, and the plural is nowhere on the card.
-  if (!h.includes("Which measure this came from")) say("plural or missing heading");
-  if (h.includes("Which measures this came from")) say("counts one measure as measures");
+  // The heading is singular, and the plural is nowhere on the card. #1953
+  // (Dec 26, 2026) renamed "measures" to bills and orders.
+  if (!unesc(h).includes("Which bill or order this came from")) say("plural or missing heading");
+  if (unesc(h).includes("Which bills & orders this came from")) say("counts one measure as measures");
   // The side is a word from the locked set, and never a count of one.
   const bits = /<span class="pdxgap-drv-c">([\s\S]*?)<\/span>/.exec(h);
-  // A country subject (Iran, Ukraine, Yemen) has no side for the row to be on, so the
-  // only word it may carry is "not scorable".
-  if (SUBJECT_NO_SIDE.has(x.key)) {
-    if (bits && visible(bits[1]).trim() !== "not scorable") say(`a subject row states a side: "${visible(bits[1]).trim()}"`);
-  } else if (!bits) say("no side stated on the only row");
+  if (!bits) say("no side stated on the only row");
   else {
     const w = visible(bits[1]).trim();
     if (!["not scorable", "advanced", "against", "took no side"].includes(w)) {
@@ -355,7 +352,14 @@ for (const x of READS) {
     scored.push(`${x.pid}/${x.key}: Direction Match named outside the lane sentence`);
   }
   if (/\b\d+(\.\d+)?\s*(out of|\/)\s*\d+\b/.test(txt)) scored.push(`${x.pid}/${x.key}: a ratio`);
-  if (/\branked?\b|\bscore[sd]?\b|\brating\b|\bgrade\b/i.test(txt)) scored.push(`${x.pid}/${x.key}: ranking language`);
+  // A curator's quoted education sentence can name a school grade. Only those
+  // exact phrases, inside the quoted rationale, are exempt; every other use of
+  // the banned words, including in that same rationale, still fails.
+  const rated = visible(x.html) + " " + visible(String(x.drvHtml).replace(
+    /<span class="pdxgap-drv-w">([\s\S]*?)<\/span>/g,
+    (_, q) => '<span class="pdxgap-drv-w">' + q.replace(/\b(grade level)\b/gi, " ")
+      .replace(/\b((?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth) grade)\b/gi, " ") + '</span>'));
+  if (/\branked?\b|\bscore[sd]?\b|\brating\b|\bgrade\b/i.test(rated)) scored.push(`${x.pid}/${x.key}: ranking language`);
   if (String(x.html).indexOf("pdxgap-pill") >= 0) scored.push(`${x.pid}/${x.key}: a score pill`);
 }
 eq(scored.length, 0, `no score reaches the read or the roll-up — ${scored.slice(0, 4).join(" | ")}`);
@@ -465,6 +469,7 @@ for (const x of withCav.slice(0, 40)) {
 // ═════════════════════════════════════════════════════════════════════════════
 section("5 · the lanes stay separate, and in order");
 // ═════════════════════════════════════════════════════════════════════════════
+const FORMAL_HEAD = 'data-pdxgap-sec="record">Formal record<';
 const LANES = (CS.menu.LANES || {});
 must(LANES.record && LANES.menu, "the lane labels are no longer published");
 let sheets = 0, ctxSheets = 0;
@@ -473,12 +478,17 @@ for (const x of REEDS) {
   const html = String(CS.gapViewHtml(x.pid, x.key) || "");
   if (html.indexOf('data-pdxgap-read="reads"') < 0) continue;
   sheets++;
-  const iLane = html.indexOf("pdxgap-lane-lb");
+  const iLane = html.indexOf(FORMAL_HEAD);
+  // #1959 (Dec 26, 2026) dropped the duplicate Official Record panel heading
+  // and its repeated lane label. The Formal record section names this lane now.
+  const iDetail = html.search(/data-pdxgap-record-detail="(?:1|context)"/);
   const iRead = html.indexOf('data-pdxgap-read=');
   const iShare = html.indexOf("pdxgap-share");
   const iDrv = html.indexOf('data-pdxgap-drv=');
   const iCtx = html.indexOf("pdxgap-ctx-h");
   const iMenu = html.indexOf("data-pdxgap-menu");
+  if (html.includes("pdxgap-lane-lb")) misplaced.push(x.pid + "/" + x.key + ": the removed duplicate lane label is back");
+  if (!(iDetail > iLane && iDetail < iRead)) misplaced.push(x.pid + "/" + x.key + ": the read is not inside the formal record detail");
   if (!(iLane > 0 && iLane < iRead)) misplaced.push(`${x.pid}/${x.key}: lane label not above the read`);
   if (!(iRead < iShare)) misplaced.push(`${x.pid}/${x.key}: read below the share row`);
   if (iDrv > 0 && !(iRead < iDrv)) misplaced.push(`${x.pid}/${x.key}: roll-up above the read`);
@@ -498,7 +508,7 @@ eq(misplaced.length, 0, `every dossier keeps the lanes ordered — ${misplaced.s
 console.log(`      ${sheets} assembled dossiers checked · ${ctxSheets} with institutional context`);
 // The frame says whose lane each half is, in the shipped words.
 const framed = String(CS.gapViewHtml(REEDS[0].pid, REEDS[0].key) || "");
-has(framed, LANES.record, "the personal lane is labelled in the shipped words");
+has(framed, FORMAL_HEAD, "the personal lane is labelled in the shipped words");
 
 // ═════════════════════════════════════════════════════════════════════════════
 section("6 · every driver figure counts rows that are listed below it");
