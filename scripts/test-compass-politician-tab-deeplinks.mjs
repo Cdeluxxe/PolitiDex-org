@@ -64,11 +64,8 @@ const CASES = [
   ["rand paul wva", "/p/rand_paul#word-vs-action"],
   ["Rand Paul W.V.A.", "/p/rand_paul#word-vs-action"],
   ["open rand paul's word vs. action", "/p/rand_paul#word-vs-action"],
-  ["does Rand Paul keep his word", "/p/rand_paul#word-vs-action"],
   // stances
   ["Open Bernie Sanders' stances", "/p/sanders#stances"],
-  ["where does Bernie Sanders stand", "/p/sanders#stances"],
-  ["Bernie Sanders positions", "/p/sanders#stances"],
   ["pull up Bernie Sanders' positions", "/p/sanders#stances"],
   ["Compass, show me Bernie Sanders stances", "/p/sanders#stances"],
   // bills
@@ -172,7 +169,31 @@ for (const q of [
   // Compare + topic jumps: a politician + issue question now opens that stance row.
   const q = "Where does Bernie Sanders stand on healthcare?";
   const a = await ask(q);
-  check(JSON.stringify(q) + " opens /p/sanders?topic=healthcare#stances", a.route === "/p/sanders?topic=healthcare#stances" && !a.ai, JSON.stringify({ ai: a.ai, route: a.route, ej: a.r?.entity_jump }));
+  const reply = String(a.r?.reply || "");
+  const answered = !a.route && !a.ai && a.r?.direct_answer === true && /Bernie Sanders on health ?care: \S/.test(reply) &&
+    /Word vs Action/.test(reply) && /\d+% \(|not yet tested/.test(reply) && /\]\(\/p\/sanders\?topic=healthcare#stances\)/.test(reply);
+  check(JSON.stringify(q) + " is answered in chat with his stance, the score and a link to /p/sanders?topic=healthcare#stances", answered, JSON.stringify({ ai: a.ai, route: a.route, reply }));
+}
+// Stance and word-vs-action questions are answered in chat (stance, score, profile link).
+for (const [q, link] of [
+  ["does Rand Paul keep his word", /^\/p\/rand_paul/],
+  ["where does Bernie Sanders stand", /^\/p\/sanders/],
+  ["Bernie Sanders positions", /^\/p\/sanders/],
+  ["Trump issues", /^\/p\/trump/],
+]) {
+  const a = await ask(q);
+  const reply = String(a.reply || "");
+  const links = [...reply.matchAll(/\]\((\/p\/[^)\s]+)\)/g)].map((m) => m[1]);
+  const answered = !a.route && !a.ai && a.r?.direct_answer === true && /Word vs Action/.test(reply) &&
+    (/\d+% \(/.test(reply) || /not yet tested/.test(reply)) && links.some((l) => link.test(l));
+  check(JSON.stringify(q) + " is answered in chat with the record, the score and a profile link", answered, JSON.stringify({ ai: a.ai, route: a.route, reply }));
+}
+for (const [q, want] of [
+  ["show me Trump issues", "/p/trump#stances"],
+  ["Open Bernie Sanders' stances", "/p/sanders#stances"],
+]) {
+  const a = await ask(q);
+  check("command " + JSON.stringify(q) + " still navigates to " + want, a.route === want && !a.ai, JSON.stringify({ ai: a.ai, route: a.route, reply: a.reply }));
 }
 for (const [q, want] of [
   ["Take me to Bernie Sanders", "/p/sanders"],

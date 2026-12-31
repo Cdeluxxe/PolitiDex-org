@@ -38,6 +38,9 @@ for (const [label, run] of [["typed", typed], ["spoken", spoken]]) {
   let t = await run("What issue does Trump most align with?");
   check(label + ": Trump issues → /p/trump#stances + scroll stances + collapse", nav(t) === "/p/trump#stances" && pnav(t)?.scroll === "stances" && pnav(t)?.collapse === true, J(t.stage_directions));
   t = await run("What does Massie think about taxes?");
+  check(label + ": Massie on taxes is answered in chat with the score and a link to /p/massie?topic=econ_balance#stances",
+    !nav(t) && t?.direct_answer === true && /Word vs Action/.test(String(t.reply)) && /\]\(\/p\/massie\?topic=econ_balance#stances\)/.test(String(t.reply)), J({ sd: t.stage_directions, reply: t.reply }));
+  t = await run("Show me Massie on taxes");
   check(label + ": Massie on taxes → /p/massie?topic=econ_balance#stances", nav(t) === "/p/massie?topic=econ_balance#stances" && pnav(t)?.topic === "econ_balance", J(t.stage_directions));
   t = await run("I want to see what one of my reps actually voted for the Epstein transparency");
   check(label + ": one of my reps voted → /find with ZIP focus", nav(t) === "/find" && pnav(t)?.focus === "zip", J(t.stage_directions));
@@ -56,6 +59,8 @@ for (const [label, run] of [["typed", typed], ["spoken", spoken]]) {
   t = await run("take me to Bernie Sanders");
   check(label + ": existing politician jump keeps its route and gains collapse hint", nav(t) === "/p/sanders" && pnav(t)?.collapse === true, J(t.stage_directions));
   t = await run("Where does Bernie Sanders stand on healthcare?");
+  check(label + ": politician + topic question is answered in chat and links the topic row", !nav(t) && t?.direct_answer === true && /\]\(\/p\/sanders\?topic=healthcare#stances\)/.test(String(t.reply)), J({ sd: t.stage_directions, reply: t.reply }));
+  t = await run("Show me Bernie Sanders' stance on healthcare");
   check(label + ": existing politician + topic jump gains topic scroll hint", /topic=healthcare/.test(nav(t)) && pnav(t)?.scroll === "topic", J(t.stage_directions));
   // Common English word surnames ("best" != Russell Best) & ranking/discovery questions
   for (const q of [

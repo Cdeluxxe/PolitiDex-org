@@ -440,7 +440,7 @@ await test("5.1 handleAgentRequest injects grounded site knowledge and records d
   assert.equal(listed.items[0].key, "missing_stance:aaron_bean:cannabis_reform");
 });
 
-await test("5.2 Fast-path person_topic jump also logs missing_stance demand gap and attaches disclosure", async () => {
+await test("5.2 Direct answer to a person_topic question also logs missing_stance demand gap and attaches disclosure", async () => {
   const store = createMemoryGapStore();
   const res = await handleAgentRequest(
     {
@@ -455,7 +455,11 @@ await test("5.2 Fast-path person_topic jump also logs missing_stance demand gap 
     }
   );
   await new Promise((r) => setTimeout(r, 15));
-  assert.equal(res.entity_jump?.kind, "person_topic");
+  assert.equal(res.direct_answer, true);
+  assert.equal(res.direct_answer_kind, "person_stance");
+  assert.equal(res.stage_directions?.navigate?.route ?? null, null);
+  assert.equal(res.demand_gap, undefined);
+  assert.match(String(res.reply || ""), /\]\(\/p\/aaron_bean\?topic=cannabis_reform#stances\)/);
   assert.equal(res.site_knowledge?.gap_kind, "missing_stance");
   assert.ok(res.site_knowledge?.disclosure?.includes("doesn't have a documented stance card"));
   const listed = await listDemandGaps({ store });

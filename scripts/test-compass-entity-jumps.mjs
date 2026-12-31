@@ -140,7 +140,15 @@ for (const q of [
   // Compare + topic jumps: a politician + issue question now opens that stance row.
   const q = "Where does Bernie Sanders stand on healthcare?";
   const a = await ask(q);
-  check(JSON.stringify(q) + " opens /p/sanders?topic=healthcare#stances", a.route === "/p/sanders?topic=healthcare#stances" && !a.ai, JSON.stringify({ ai: a.ai, route: a.route, ej: a.r?.entity_jump }));
+  const reply = String(a.r?.reply || "");
+  const answered = !a.route && !a.ai && a.r?.direct_answer === true && /Bernie Sanders on health ?care: \S/.test(reply) &&
+    /Word vs Action/.test(reply) && /\d+% \(|not yet tested/.test(reply) && /\]\(\/p\/sanders\?topic=healthcare#stances\)/.test(reply);
+  check(JSON.stringify(q) + " is answered in chat with his stance, the score and a link to /p/sanders?topic=healthcare#stances", answered, JSON.stringify({ ai: a.ai, route: a.route, reply }));
+}
+{
+  const q = "Show me Bernie Sanders' stance on healthcare";
+  const a = await ask(q);
+  check(JSON.stringify(q) + " still opens /p/sanders?topic=healthcare#stances", a.route === "/p/sanders?topic=healthcare#stances" && !a.ai, JSON.stringify({ ai: a.ai, route: a.route, ej: a.r?.entity_jump }));
 }
 {
   const before = modelCalls;

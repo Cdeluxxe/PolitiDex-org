@@ -1574,6 +1574,20 @@ export function detectCompassPersonTopicIntent(text) {
   return null;
 }
 
+// Question wording, as opposed to a navigation command. A leading "show me" /
+// "take me to" / "open" makes it a navigation request even if it ends in "?".
+const STANCE_NAV_COMMAND_RE =
+  /^(?:(?:hey |ok |okay |hi )?compass[, ]+)?(?:(?:please|can you|could you|would you|will you|i want to|i wanna|lets|let's)\s+)*(?:please\s+)?(?:show|open|pull up|take me|bring me|go to|navigate|jump to|see|view|find|head to|send me|get me)\b/;
+const STANCE_QUESTION_CUE_RE =
+  /^(?:(?:hey |ok |okay |hi )?compass[, ]+)?(?:please\s+)?(?:where|what|what's|whats|how|why|who|does|do|did|is|are|has|have|tell me|explain|can you tell me|could you tell me)\b|\b(?:stance|stances|position|positions|views?) (?:on|about|regarding)\b|\?\s*$/;
+export function isCompassStanceQuestion(text) {
+  const t = String(text || "").trim().toLowerCase();
+  if (!t) return false;
+  if (STANCE_NAV_COMMAND_RE.test(t)) return false;
+  // Bare "Ted Cruz on gun rights" is a lookup request and keeps its jump.
+  return STANCE_QUESTION_CUE_RE.test(t);
+}
+
 export function resolveCompassPersonTopicNavigation(text, index = defaultCompassEntityIndex()) {
   const intent = detectCompassPersonTopicIntent(text);
   if (!intent) return null;

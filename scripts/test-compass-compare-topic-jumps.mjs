@@ -84,17 +84,43 @@ for (const q of ["compare two reps", "Let me compare two reps", "Compare the bil
 }
 
 // ── 2. Topic-filtered stances ──────────────────────────────────────────────
-console.log("Topic-filtered stance jumps");
+
+// Direct answers (Colt, Dec 31 2026): a stance question is answered in chat with
+// the documented stance, the Word vs Action score (actual percentage plus its
+// five-tier label, or "not yet tested") and a profile link, instead of jumping.
+const TIER_RE = /\d+% \((?:Backed up|Mostly backs it up|Mixed record|Mostly contradicts|Says one thing, does another)\)|not yet tested/;
+function directAnswerProblem(a, linkRe) {
+  const reply = String(a.reply || "");
+  if (a.route) return "navigated to " + a.route;
+  if (a.ai) return "fell through to the model";
+  if (a.r?.direct_answer !== true) return "not a direct answer";
+  if (/^Opening /.test(reply)) return "reply is an opening line";
+  if (!/Word vs Action/.test(reply) || !TIER_RE.test(reply)) return "no Word vs Action score";
+  const links = [...reply.matchAll(/\]\((\/p\/[^)\s]+)\)/g)].map((m) => m[1]);
+  if (!links.length) return "no profile link";
+  if (linkRe && !links.some((l) => linkRe.test(l))) return "profile link mismatch: " + links.join(", ");
+  return "";
+}
+
+console.log("Topic-filtered stance questions are answered in chat");
+for (const [q, link] of [
+  ["Where does Bernie Sanders stand on healthcare?", /^\/p\/sanders\?topic=healthcare#stances$/],
+  ["where does bernie sanders stand on health care", /^\/p\/sanders\?topic=/],
+  ["What is Bernie Sanders' position on healthcare?", /^\/p\/sanders\?topic=healthcare#stances$/],
+  ["Bernie Sanders stance on healthcare", /^\/p\/sanders\?topic=healthcare#stances$/],
+  ["Where does Bernie Sanders stand on abortion?", /^\/p\/sanders\?topic=/],
+  ["Where does Ted Cruz stand on abortion?", /^\/p\/cruz\?topic=/],
+]) {
+  const a = await ask(q);
+  const problem = directAnswerProblem(a, link);
+  check(JSON.stringify(q) + " is answered in chat with the stance, the score and a profile link", !problem, problem + " " + JSON.stringify({ route: a.route, ai: a.ai, reply: a.reply }));
+}
+console.log("Topic-filtered stance jumps (commands and bare lookups still navigate)");
 for (const [q, want] of [
-  ["Where does Bernie Sanders stand on healthcare?", "/p/sanders?topic=healthcare#stances"],
-  ["where does bernie sanders stand on health care", "/p/sanders?topic=healthcare#stances"],
-  ["What is Bernie Sanders' position on healthcare?", "/p/sanders?topic=healthcare#stances"],
   ["Show me Bernie Sanders' stance on healthcare", "/p/sanders?topic=healthcare#stances"],
-  ["Bernie Sanders stance on healthcare", "/p/sanders?topic=healthcare#stances"],
   ["Ted Cruz on gun rights", "/p/cruz?topic=gun_rights#stances"],
   ["Show me Senator Mike Lee's stance on border security", "/p/lee?topic=border_security#stances"],
-  ["Where does Bernie Sanders stand on abortion?", "/p/sanders?topic=pro_choice#stances"],
-  ["Where does Ted Cruz stand on abortion?", "/p/cruz?topic=pro_life#stances"],
+  ["Take me to Bernie Sanders on abortion", "/p/sanders?topic=pro_choice#stances"],
 ]) {
   const a = await ask(q);
   check(JSON.stringify(q) + " -> " + want, a.route === want && !a.ai && ejOf(a)?.kind === "person_topic", JSON.stringify({ route: a.route, ai: a.ai, ej: ejOf(a), reply: a.reply }));
@@ -160,12 +186,17 @@ for (const [q, want] of [
   ["Show me Ro Khanna", "/p/khanna"],
   ["Go to H.R. 8035", "/b/118/H.R.%208035"],
   ["Open Bernie Sanders' stances", "/p/sanders#stances"],
-  ["where does Bernie Sanders stand", "/p/sanders#stances"],
   ["Show me Senator Mike Lee's voting record", "/p/lee#voting-record"],
   ["Take me to Rand Paul's Word vs Action", "/p/rand_paul#word-vs-action"],
 ]) {
   const a = await ask(q);
   check("existing jump " + JSON.stringify(q) + " -> " + want, a.route === want && !a.ai, JSON.stringify({ route: a.route, ai: a.ai }));
+}
+{
+  const q = "where does Bernie Sanders stand";
+  const a = await ask(q);
+  const problem = directAnswerProblem(a, /^\/p\/sanders/);
+  check(JSON.stringify(q) + " is answered in chat with his record, the score and a profile link", !problem, problem + " " + JSON.stringify({ route: a.route, ai: a.ai, reply: a.reply }));
 }
 for (const q of ["How did Senator Mike Lee vote on H.R. 8035?", "What did Ro Khanna vote on H.R. 8035?", "Tell me about the Laken Riley Act"]) {
   const a = await ask(q);

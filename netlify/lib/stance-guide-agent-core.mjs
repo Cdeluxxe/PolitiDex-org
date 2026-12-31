@@ -46,6 +46,7 @@ import {
 import { COMPASS_BILL_ROWS } from "./compass-entity-bills.mjs";
 import { evaluateGuestTaste, buildGuestCapResponse, guestTasteMeta, COMPASS_USAGE_TIERS } from "./compass-guest-cap.mjs";
 import { resolveCompassSiteKnowledge } from "./compass-site-knowledge.mjs";
+import { buildCompassDirectAnswerTurn } from "./compass-direct-answers.mjs";
 import { enrichVoteNavigationTurn } from "./compass-site-knowledge-p2.mjs";
 import { recordDemandGap } from "./compass-demand-gaps.mjs";
 import { logCompassFriction } from "./compass-friction-gaps.mjs";
@@ -915,6 +916,29 @@ function politicianIssueNavTurn(text, transcript, budgetEval) {
   }
 }
 
+async function directAnswerTurn(text, transcript, budgetEval, deps, history) {
+  try {
+    // "The first one" / "4405" right after Compass asked which bill is a choice,
+    // not a new question.
+    try {
+      if (resolveCompassBillChoiceFollowup(text, history, defaultCompassEntityIndex())) return null;
+    } catch {}
+    const turn = await buildCompassDirectAnswerTurn(text, {
+      loadLiveStances: deps && deps.loadLiveStances,
+      loadLiveVotingRecord: deps && deps.loadLiveVotingRecord,
+    });
+    if (!turn) return null;
+    const { demand_gap: gap, ...rest } = turn;
+    if (gap) {
+      const gapRecorder = deps && typeof deps.recordDemandGap === "function" ? deps.recordDemandGap : recordDemandGap;
+      Promise.resolve(gapRecorder(gap, { store: deps && deps.demandGapStore })).catch(() => {});
+    }
+    return { ...rest, transcript, budget: budgetEval };
+  } catch {
+    return null;
+  }
+}
+
 async function handleAgentRequestCore(body, deps) {
   const {
     issueKeys = [],
@@ -996,6 +1020,16 @@ async function handleAgentRequestCore(body, deps) {
     if (sunlightTurn) return sunlightTurn;
   }
 
+  // Direct answers (Colt, Dec 31 2026): person/stance questions are answered in
+  // chat from the site's record, with the profile link after the answer. This
+  // runs ahead of the page jumps, so a question is answered instead of being
+  // turned into an "Opening ..." jump. A question this path cannot answer
+  // returns null and keeps its existing jump or Q&A path.
+  if (mode !== "voice" && typeof body?.message === "string") {
+    const direct = await directAnswerTurn(body.message, null, budgetEval, deps, body?.history);
+    if (direct) return direct;
+  }
+
   if (mode !== "voice" && typeof body?.message === "string") {
     const entityTurn = await resolveEntityJumpTurn(body.message, null, budgetEval, deps, body?.history);
     if (entityTurn) return entityTurn;
@@ -1004,6 +1038,7 @@ async function handleAgentRequestCore(body, deps) {
     const ifTurn = issueFileNavTurn(body.message, null, budgetEval);
     if (ifTurn) return ifTurn;
   }
+
 
 
   if (!budgetEval.allowed) {
@@ -1079,6 +1114,12 @@ async function handleAgentRequestCore(body, deps) {
   }
 
   // Politician / bill jumps (spoken), checked on the transcript.
+  // Spoken person/stance questions are answered in chat the same way, ahead of
+  // the spoken page jumps.
+  if (mode === "voice") {
+    const direct = await directAnswerTurn(userText, transcript, budgetEval, deps, body?.history);
+    if (direct) return direct;
+  }
   if (mode === "voice") {
     const entityTurn = await resolveEntityJumpTurn(userText, transcript, budgetEval, deps, body?.history);
     if (entityTurn) return entityTurn;
