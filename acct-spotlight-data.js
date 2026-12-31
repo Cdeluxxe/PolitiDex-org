@@ -2288,10 +2288,10 @@ Object.assign((window.ACCT_SPOTLIGHT = window.ACCT_SPOTLIGHT || {}),
           why:'Expanding state water-development financing while keeping major upstream Bear River diversions on the books conflicts with maximizing inflows to the drying lake.',
           source:{ label:'le.utah.gov — H.B. 285 (2025)', url:'https://le.utah.gov/~2025/bills/static/HB0285.html' } },
         { impact:'negative', category:'rhetoric', issueKey:'datacenter_water', date:'Dec 21, 2026', tags:['Rhetoric vs Reality'],
-          headline:'West Desert water freeze left carve-outs and existing ag-to-data-center water conversions open',
-          facts:'Cox\'s Dec. 21, 2026 West Desert proclamation suspended only new appropriations while carving out mitigation-plan and non-consumptive exceptions and leaving developers free to buy and convert existing agricultural water rights — the exact path pursued by the proposed Box Elder Stratos AI data center.',
-          why:'Closing new claims while leaving agricultural-to-data-center water conversions and mitigation carve-outs open creates a gap between conservation rhetoric and industrial water demand.',
-          source:{ label:'Utah News Dispatch', url:'https://utahnewsdispatch.com/2026/12/21/cox-closes-more-lands-near-the-great-salt-lake-to-new-water-right-appropriations/' } }
+          headline:'West Desert water freeze applies to new water rights and allows limited exceptions',
+          facts:'Cox\'s Dec. 21, 2026 proclamation suspends new surface water and groundwater appropriations in parts of the West Desert. The Governor\'s Office release says it allows limited exceptions for non-consumptive uses, for applications with mitigation plans acceptable to the State Engineer that offset depletions, and for small amounts of water or livestock watering.',
+          why:'The pause covers new water rights only, and the release lists exceptions, so it is a narrower step than a full stop on new water use near the lake.',
+          source:{ label:'governor.utah.gov — Dec. 21, 2026 proclamation release', url:'https://governor.utah.gov/uncategorized/news-release-gov-cox-issues-proclamation-closing-additional-great-salt-lake-basin-areas-to-new-water-right-appropriations/' } }
       ],
       trump: [
         { impact:'positive', category:'voting', date:'2017–2020', tags:['Notable Actions','Consistency'],

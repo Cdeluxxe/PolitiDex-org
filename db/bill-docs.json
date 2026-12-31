@@ -44122,6 +44122,107 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5747"
   },
+  "119|S. 5848": {
+   "s": "119",
+   "n": "S. 5848",
+   "c": "senate",
+   "t": "A bill to make technical changes to the Bipartisan American Affordability and Jobs Act of 2026 and the amendments made by that Act, and for other purposes.",
+   "m": [
+    {
+     "i": "Make Data Centers Pay for Their Power",
+     "k": "datacenter_power",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s5848enr/html/BILLS-119s5848enr.htm#:~:text=SEC.%201.",
+     "r": "Sec. 1(h)"
+    },
+    {
+     "i": "National Monuments & Heritage",
+     "k": "national_monuments_heritage",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s5848enr/html/BILLS-119s5848enr.htm#:~:text=SEC.%201.",
+     "r": "Sec. 1(l)"
+    },
+    {
+     "i": "Private Property Rights",
+     "k": "property_rights",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s5848enr/html/BILLS-119s5848enr.htm#:~:text=SEC.%201.",
+     "r": "Sec. 1(g)"
+    },
+    {
+     "i": "Rebuild Roads & Bridges",
+     "k": "infrastructure",
+     "l": "Would add landowner notice, land restoration and public meeting rules to federal permits for new or upgraded power lines.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s5848enr/html/BILLS-119s5848enr.htm#:~:text=SEC.%201.",
+     "r": "Sec. 1(g)"
+    },
+    {
+     "i": "Tackle the Cost of Living",
+     "k": "cost_living",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s5848enr/html/BILLS-119s5848enr.htm#:~:text=SEC.%201.",
+     "r": "Sec. 1(h)"
+    },
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency",
+     "l": "Would require federal permits and approvals under the affordability and jobs law to be made public.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s5848enr/html/BILLS-119s5848enr.htm#:~:text=SEC.%201.",
+     "r": "Sec. 1(f)"
+    }
+   ],
+   "st": "passed_both",
+   "sl": "Passed both chambers — not yet law",
+   "o": {
+    "c": "senate",
+    "d": "2026-12-03"
+   },
+   "sp": {
+    "s": [
+     "schatz"
+    ],
+    "c": [
+     "capito",
+     "whitehouse",
+     "lee",
+     "heinrich",
+     "gallego",
+     "cortez_masto",
+     "hickenlooper",
+     "rosen",
+     "peters",
+     "murkowski",
+     "jerry_moran",
+     "grassley",
+     "klobuchar"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-12-03",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2026-12-03",
+     "a": "Passed the Senate",
+     "x": "Introduced in the Senate, read twice, considered, read the third time, and passed without amendment by Unanimous Consent. (consideration: CR S5932-5934)"
+    },
+    {
+     "d": "2026-12-09",
+     "a": "Passed the House",
+     "x": "On motion to suspend the rules and pass the bill Agreed to by voice vote. (text: CR H6688-6689)"
+    },
+    {
+     "d": "2026-12-18",
+     "a": "Presented to the President",
+     "x": "Presented to President."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/5848"
+  },
   "119|S. 6019": {
    "s": "119",
    "n": "S. 6019",

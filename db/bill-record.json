@@ -123683,6 +123683,123 @@
      "x": "Senate/ filed — Senate file for bills not passed"
     }
    ]
+  },
+  "119|S. 5848": {
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/5848",
+   "ch": "senate",
+   "in": "2026-12-03",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "S001194",
+     "n": "Sen. Schatz, Brian [D-HI]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001047",
+     "n": "Sen. Capito, Shelley Moore [R-WV]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "W000802",
+     "n": "Sen. Whitehouse, Sheldon [D-RI]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000577",
+     "n": "Sen. Lee, Mike [R-UT]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001046",
+     "n": "Sen. Heinrich, Martin [D-NM]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000574",
+     "n": "Sen. Gallego, Ruben [D-AZ]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001113",
+     "n": "Sen. Cortez Masto, Catherine [D-NV]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H000273",
+     "n": "Sen. Hickenlooper, John W. [D-CO]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000608",
+     "n": "Sen. Rosen, Jacky [D-NV]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000595",
+     "n": "Sen. Peters, Gary C. [D-MI]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001153",
+     "n": "Sen. Murkowski, Lisa [R-AK]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M000934",
+     "n": "Sen. Moran, Jerry [R-KS]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000386",
+     "n": "Sen. Grassley, Chuck [R-IA]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "K000367",
+     "n": "Sen. Klobuchar, Amy [D-MN]",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-12-03",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2026-12-03",
+     "s": "passed",
+     "c": "senate",
+     "x": "Introduced in the Senate, read twice, considered, read the third time, and passed without amendment by Unanimous Consent. (consideration: CR S5932-5934)"
+    },
+    {
+     "d": "2026-12-09",
+     "s": "passed",
+     "c": "house",
+     "x": "On motion to suspend the rules and pass the bill Agreed to by voice vote. (text: CR H6688-6689)"
+    },
+    {
+     "d": "2026-12-18",
+     "s": "presented",
+     "c": "",
+     "x": "Presented to President."
+    }
+   ]
   }
  }
 }
