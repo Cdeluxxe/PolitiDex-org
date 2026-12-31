@@ -1439,3 +1439,25 @@ button.pdxv3-execinfo-btn:focus-visible { outline: 2px solid #93c5fd; outline-of
   font: 400 13px/1.4 Barlow, system-ui, sans-serif; text-align: left; white-space: normal;
 }
 .pdxv3-execinfo.is-open .pdxv3-execinfo-pop { display: block; }
+
+/* Governor three-lens stackable toggles (Signed / Ordered / Board-approved) */
+.pdxv3-exec-toggles.pdxv3-gov-toggles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 520px) {
+  .pdxv3-exec-toggles.pdxv3-gov-toggles {
+    grid-template-columns: 1fr;
+  }
+  .pdxv3-lens-wrap .pdxv3-exec-row .pdxv3-exec-toggles.pdxv3-gov-toggles button.pdxv3-lens-btn {
+    justify-content: space-between;
+    padding: 7px 10px;
+  }
+  .pdxv3-exec-row .pdxv3-exec-toggles.pdxv3-gov-toggles button.pdxv3-lens-btn::after {
+    display: none;
+  }
+  .pdxv3-exec-row .pdxv3-exec-toggles.pdxv3-gov-toggles .ct {
+    flex-basis: 100%;
+    text-align: left;
+  }
+}

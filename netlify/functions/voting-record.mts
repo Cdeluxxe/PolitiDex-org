@@ -1639,6 +1639,7 @@ async function getMemberImpacts(politicianId: string): Promise<Response> {
     committee_vote: "Committee vote",
     gov_signed: "Signed",
     gov_vetoed: "Vetoed",
+    board_approved: "Board-approved",
     statement: "On-record statement",
   };
   const actionByMeasure = new Map<number, string>();

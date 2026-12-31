@@ -51,6 +51,42 @@
     } catch (e) {}
     return execOnly(pid);
   }
+  function governorLenses(pid) {
+    try {
+      var VR = window.PDXVotingRecord;
+      return !!(VR && typeof VR.usesGovernorLenses === 'function' && VR.usesGovernorLenses(pid));
+    } catch (e) { return false; }
+  }
+  function boardApprovalFactor() {
+    if (typeof window.BOARD_APPROVAL_WEIGHT === 'number') return window.BOARD_APPROVAL_WEIGHT;
+    try {
+      if (window.PDXVotingRecord && typeof window.PDXVotingRecord.BOARD_APPROVAL_WEIGHT === 'number') {
+        return window.PDXVotingRecord.BOARD_APPROVAL_WEIGHT;
+      }
+    } catch (e) {}
+    return 0.5;
+  }
+  function governorInfoHtml() {
+    var bw = boardApprovalFactor();
+    var text = 'Governors put policy into motion three ways: bills they signed or vetoed from the legislature, orders they issued themselves (executive orders, emergency declarations, proclamations), and approvals by state boards where official records show the governor appointed a majority of sitting members (each counted at ' + bw + '× a signed bill). Toggle any slice on its own or stack them together.';
+    return '<span class="pdxv3-execinfo" data-pdxv3-execinfo="1">' +
+      '<button type="button" class="pdxv3-execinfo-btn" data-pdxv3-execinfo-btn="1" aria-expanded="false"' +
+        ' aria-controls="pdxv3-execinfo-pop" aria-describedby="pdxv3-execinfo-pop" aria-label="How these three governor lenses work">' +
+        '<span aria-hidden="true">ⓘ</span></button>' +
+      '<span class="pdxv3-execinfo-pop" id="pdxv3-execinfo-pop" role="tooltip" data-pdxv3-execinfo-pop="1">' + esc(text) + '</span>' +
+    '</span>';
+  }
+  function governorShowingSummary(flags) {
+    var parts = [], desc = [];
+    var bw = boardApprovalFactor();
+    if (flags.signed) { parts.push('Signed'); desc.push('bills signed or vetoed'); }
+    if (flags.ordered) { parts.push('Ordered'); desc.push('executive orders, emergency declarations, and proclamations'); }
+    if (flags.board) { parts.push('Board-approved'); desc.push('governor-majority board approvals (each counted at ' + bw + '× a signed bill)'); }
+    return {
+      title: parts.length === 3 ? 'All 3 stacked (Signed + Ordered + Board-approved)' : parts.join(' + '),
+      body: 'Scoring ' + desc.join(', plus ') + '. Tap any toggle to view it alone or stack it with the others.'
+    };
+  }
   function executiveBody(pid) {
     var office = '';
     try { var p = (window.CMP_DATA && window.CMP_DATA[pid]) || {}; office = String(p.office || p.title || ''); } catch (e) {}
@@ -139,6 +175,17 @@
       return 'all';
     }
     var lc = lensCounts(pid);
+    if (governorLenses(pid) && lc) {
+      var VR = window.PDXVotingRecord;
+      var gf = VR && typeof VR.governorLensFlags === 'function' ? VR.governorLensFlags(lens) : { signed: true, ordered: true, board: true };
+      var activeCount = (gf.signed ? (lc.signed || 0) : 0) + (gf.ordered ? (lc.ordered || 0) : 0) + (gf.board ? (lc.board || 0) : 0);
+      if (activeCount === 0 && lc.all > 0) {
+        var fb = lc.signed > 0 ? 'bundled' : 'all';
+        try { window.PDXVotingRecord.setBillFocusLens(fb); } catch (e) {}
+        return fb;
+      }
+      return lens;
+    }
     if (lc && ((lens === 'focused' && !lc.focused) || (lens === 'bundled' && !lc.bundled))) {
       try { window.PDXVotingRecord.setBillFocusLens('all'); } catch (e) {}
       return 'all';
@@ -203,6 +250,45 @@
     var lc = lensCounts(pid);
     noteDeckRotation(lens);
     if (!lc || !lc.all) return '';
+    if (governorLenses(pid)) {
+      var VRg = window.PDXVotingRecord;
+      var govSnap = null;
+      try { govSnap = window.PDXBranchFair.lensScores(pid); } catch (e) {}
+      var flags = VRg && typeof VRg.governorLensFlags === 'function'
+        ? VRg.governorLensFlags(lens)
+        : { signed: true, ordered: false, board: false };
+      var bw = boardApprovalFactor();
+      var slices = [
+        { key: 'signed',  lensId: 'bundled',     label: 'Signed',         n: lc.signed || 0,
+          tip: 'Bills the state legislature sent to this governor, which they signed or vetoed.' },
+        { key: 'ordered', lensId: 'gov_ordered', label: 'Ordered',        n: lc.ordered || 0,
+          tip: 'Actions the governor ordered themselves: executive orders, emergency declarations, and proclamations.' },
+        { key: 'board',   lensId: 'gov_board',   label: 'Board-approved', n: lc.board || 0,
+          subFactor: bw + '×',
+          tip: 'Approvals by state boards where official records show the governor appointed a majority of sitting members (each counted at ' + bw + '× a signed bill).' }
+      ];
+      var govButtons = slices.map(function (sl) {
+        var entry = govSnap && govSnap[sl.lensId];
+        var empty = !sl.n;
+        var pct = !empty && entry && typeof entry.pct === 'number' ? (Math.round(entry.pct * 10) / 10) + '%' : '—';
+        var active = !empty && !!flags[sl.key];
+        return '<button type="button" class="pdxv3-lens-btn' + (active ? ' is-active' : '') + (empty ? ' is-empty' : '') + '"' +
+          ' data-pdxv3-lens="' + sl.lensId + '" data-pdxv3-gov-toggle="' + sl.key + '" data-pdxv3-exec-toggle="1" data-deck-score="' + esc(pct) + '"' +
+          ' aria-pressed="' + (active ? 'true' : 'false') + '" title="' + esc(sl.tip) + '"' +
+          (empty ? ' disabled aria-disabled="true"' : '') + '>' +
+          '<span class="lb">' + esc(sl.label) + '</span>' +
+          '<span class="pdxv3-deck-pct">' + esc(pct) + '</span>' +
+          '<span class="ct">' + sl.n + ' ' + (sl.n === 1 ? 'action' : 'actions') + (sl.subFactor ? ' · ' + esc(sl.subFactor) : '') + '</span>' +
+          lensChecksHtml(pid, sl.lensId, empty, true) + '</button>';
+      }).join('');
+      var shown = governorShowingSummary(flags);
+      var activeKey = VRg && typeof VRg.governorLensFromFlags === 'function' ? VRg.governorLensFromFlags(flags) : lens;
+      return '<div class="pdxv3-lens-wrap" data-pdxv3-exec-lenses="1" data-pdxv3-gov-lenses="1">' +
+        '<div class="pdxv3-lens-top"><span class="pdxv3-lens-k">Filter by action type — view alone or stack</span>' + governorInfoHtml() + '</div>' +
+        '<div class="pdxv3-exec-row"><div class="pdxv3-exec-toggles pdxv3-gov-toggles" role="group" aria-label="Filter governor Word vs Action by action type (stackable)">' + govButtons + '</div></div>' +
+        '<p class="pdxv3-lens-note"><span class="showing">Showing:</span> <b>' + esc(shown.title) + ':</b> ' + esc(shown.body) +
+        lensEarlyHtml(pid, activeKey, true, false) + '</p></div>';
+    }
     if (executiveLenses(pid)) {
       var exSnap = null;
       try { exSnap = window.PDXBranchFair.lensScores(pid); } catch (e) {}
@@ -1560,6 +1646,31 @@
     // The header box itself carries data-pdxv3-lens for styling; only the pills switch lenses.
     if (lb && lb.classList && lb.classList.contains && lb.classList.contains('pdxv3-hm')) return;
     if (!lb || lb.disabled || lb.getAttribute('aria-disabled') === 'true') return;
+    var govSlice = lb.getAttribute('data-pdxv3-gov-toggle');
+    if (govSlice && window.PDXVotingRecord && typeof window.PDXVotingRecord.governorLensFlags === 'function' &&
+        typeof window.PDXVotingRecord.governorLensFromFlags === 'function' &&
+        typeof window.PDXVotingRecord.setBillFocusLens === 'function') {
+      ev.preventDefault();
+      lensChosenByUser = true;
+      markFirstTipSeen();
+      var gcur = activeLens();
+      var gflags = window.PDXVotingRecord.governorLensFlags(gcur);
+      var nextFlags = { signed: !!gflags.signed, ordered: !!gflags.ordered, board: !!gflags.board };
+      // Only consider slices that actually have actions so we never land on an empty set.
+      var glc = lensCounts(profilePid()) || {};
+      if (!(glc.signed > 0)) nextFlags.signed = false;
+      if (!(glc.ordered > 0)) nextFlags.ordered = false;
+      if (!(glc.board > 0)) nextFlags.board = false;
+      nextFlags[govSlice] = !nextFlags[govSlice];
+      // Prevent turning off the last remaining active toggle.
+      if (!nextFlags.signed && !nextFlags.ordered && !nextFlags.board) {
+        nextFlags[govSlice] = true;
+      }
+      var nextGovLens = window.PDXVotingRecord.governorLensFromFlags(nextFlags);
+      var govChanged = window.PDXVotingRecord.setBillFocusLens(nextGovLens);
+      if (!govChanged) { try { mountHeader(); } catch (e) {} }
+      return;
+    }
     var lens = lb.getAttribute('data-pdxv3-lens');
     if (window.PDXVotingRecord && typeof window.PDXVotingRecord.setBillFocusLens === 'function') {
       ev.preventDefault();

@@ -458,6 +458,12 @@
       return !!(VR && typeof VR.usesExecutiveLenses === 'function' && VR.usesExecutiveLenses(pid));
     } catch (e) { return false; }
   }
+  function governorLenses(pid) {
+    try {
+      var VR = root.PDXVotingRecord;
+      return !!(VR && typeof VR.usesGovernorLenses === 'function' && VR.usesGovernorLenses(pid));
+    } catch (e) { return false; }
+  }
   function combineLensScore(pid, out) {
     var pooled = out.all;
     // Executive All Actions is one score over every action in the whole record.
@@ -486,62 +492,71 @@
     return Object.assign({}, pooled || {}, { pct: pct, exactPct: exact, word: word || '' });
   }
 
+  function scoreEntryForLens(pid, l) {
+    var r = readForLens(pid, l);
+    if (!r) return { pct: null, exactPct: null, topicEqualPct: null, slotCount: 0, word: '' };
+    var te = topicEqualScore(r);
+    // Headline badge = the ramped topic score, so the badge and the topic
+    // breakdown are the same arithmetic. The engine's own figure is only a
+    // fallback when the topic score cannot be built. A read the engine did
+    // not publish (and that has no limited-record figure) stays unpublished.
+    var published = typeof r.pct === 'number' ? r.pct
+      : (r.limited && typeof r.limited.pct === 'number' ? r.limited.pct : null);
+    var pct = published;
+    if (published !== null && typeof te.pct === 'number') pct = te.pct;
+    // For single-slice governor lenses (Ordered / Board-approved) that may test
+    // fewer than the full-profile floor of topics, still surface the topic-equal
+    // score when at least 1 topic is tested so the toggle shows its honest read.
+    if (pct === null && /^gov_/.test(l) && typeof te.pct === 'number' && te.slotCount > 0) {
+      pct = te.pct;
+      published = te.pct;
+    }
+    var word = (r.verdict && r.verdict.label) || '';
+    if (typeof pct === 'number' && published !== null &&
+        (!word || /backed up|backs it up|mixed record|mostly contradicts|says one thing|limited|too few/i.test(word))) {
+      if (typeof root._pdxHeadlineVerdict === 'function') {
+        var hvDiff = root._pdxHeadlineVerdict(pct);
+        if (hvDiff) word = hvDiff.label;
+      } else {
+        word = Math.round(pct) >= 85 ? 'Backed up' : Math.round(pct) >= 70 ? 'Mostly backs it up' : Math.round(pct) >= 50 ? 'Mixed record' : Math.round(pct) >= 30 ? 'Mostly contradicts' : 'Says one thing, does another';
+      }
+    } else if (r.publishable && typeof r.pct === 'number' && pct === r.pct &&
+        typeof root._pdxHeadlineVerdict === 'function') {
+      var hv = root._pdxHeadlineVerdict(pct);
+      if (hv) word = hv.label;
+    }
+    return {
+      pct: typeof pct === 'number' ? pct : null,
+      exactPct: published !== null && typeof te.pct === 'number' && typeof te.exactPct === 'number' ? te.exactPct : (typeof pct === 'number' ? pct : null),
+      topicEqualPct: te.pct,
+      slotCount: te.slotCount || (r.tested ? r.tested.length : 0),
+      word: word
+    };
+  }
+
+  var GOV_EXTRA_LENSES = ['gov_ordered', 'gov_board', 'gov_signed_ordered', 'gov_signed_board', 'gov_ordered_board'];
+
   function lensScores(pid) {
-    // Executives show only All Actions and Bills Signed or Vetoed, but the
-    // Focused read is still computed so lens readers (and the flip-weight
-    // check on every lens) keep a Focused figure. The executive UI never lists it.
+    // Executives show only All Actions and Bills Signed or Vetoed (and governors
+    // show three stackable lenses: Signed, Ordered, Board-approved), while the
+    // Focused read is still computed for legacy callers.
     var lenses = ['focused', 'all', 'bundled'];
     var out = { focused: null, all: null, bundled: null, dropDelta: null };
     for (var i = 0; i < lenses.length; i++) {
       var l = lenses[i];
-      var r = readForLens(pid, l);
-      if (!r) {
-        out[l] = { pct: null, slotCount: 0, word: '' };
-        continue;
-      }
-      var te = topicEqualScore(r);
-      // Headline badge = the ramped topic score, so the badge and the topic
-      // breakdown are the same arithmetic. The engine's own figure is only a
-      // fallback when the topic score cannot be built. A read the engine did
-      // not publish (and that has no limited-record figure) stays unpublished.
-      var published = typeof r.pct === 'number' ? r.pct
-        : (r.limited && typeof r.limited.pct === 'number' ? r.limited.pct : null);
-      var pct = published;
-      if (published !== null && typeof te.pct === 'number') pct = te.pct;
-      var word = (r.verdict && r.verdict.label) || '';
-      // The verdict word follows the printed figure on the five-tier ladder:
-      // 85–100 Backed up, 70–84 Mostly backs it up, 50–69 Mixed record,
-      // 30–49 Mostly contradicts, 0–29 Says one thing, does another.
-      // When the printed ramped figure differs from the figure read() published
-      // (or its limited-record figure), recompute the word from the printed
-      // figure unless the lens already carries a non-verdict word.
-      if (typeof pct === 'number' && published !== null && pct !== published &&
-          (!word || /backed up|backs it up|mixed record|mostly contradicts|says one thing/i.test(word))) {
-        if (typeof root._pdxHeadlineVerdict === 'function') {
-          var hvDiff = root._pdxHeadlineVerdict(pct);
-          if (hvDiff) word = hvDiff.label;
-        } else {
-          word = Math.round(pct) >= 85 ? 'Backed up' : Math.round(pct) >= 70 ? 'Mostly backs it up' : Math.round(pct) >= 50 ? 'Mixed record' : Math.round(pct) >= 30 ? 'Mostly contradicts' : 'Says one thing, does another';
-        }
-      } else if (r.publishable && typeof r.pct === 'number' && pct === r.pct &&
-          typeof root._pdxHeadlineVerdict === 'function') {
-        // A lens that prints the figure read() published gets the five-tier
-        // headline word for that figure. A limited record keeps its own word.
-        var hv = root._pdxHeadlineVerdict(pct);
-        if (hv) word = hv.label;
-      }
-      out[l] = {
-        pct: typeof pct === 'number' ? pct : null,
-        exactPct: published !== null && typeof te.pct === 'number' && typeof te.exactPct === 'number' ? te.exactPct : (typeof pct === 'number' ? pct : null),
-        topicEqualPct: te.pct,
-        slotCount: te.slotCount || (r.tested ? r.tested.length : 0),
-        word: word
-      };
+      out[l] = scoreEntryForLens(pid, l);
     }
     out.all = combineLensScore(pid, out);
     if (executiveLenses(pid)) {
       out.executive = true;
       out.dropDelta = null;
+      if (governorLenses(pid)) {
+        out.governor = true;
+        for (var gi = 0; gi < GOV_EXTRA_LENSES.length; gi++) {
+          var gl = GOV_EXTRA_LENSES[gi];
+          out[gl] = scoreEntryForLens(pid, gl);
+        }
+      }
     } else if (out.focused && out.focused.pct !== null && out.all && out.all.pct !== null) {
       out.dropDelta = Math.round(out.focused.pct - out.all.pct);
     }
@@ -806,6 +821,8 @@
     computeBranchBenchmark: computeBranchBenchmark,
     branchBenchmark: branchBenchmark,
     classifyBranchForBenchmark: classifyBranchForBenchmark,
+    BOARD_APPROVAL_WEIGHT: (typeof root.BOARD_APPROVAL_WEIGHT === 'number' ? root.BOARD_APPROVAL_WEIGHT : 0.5),
+    governorLenses: governorLenses,
     lensScores: lensScores,
     executiveCompareHtml: executiveCompareHtml,
     comparisonRead: comparisonRead,

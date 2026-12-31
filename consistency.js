@@ -340,7 +340,7 @@
   // fix. Widening this to "not floor" would quietly rewrite both. And the keys are
   // READ OFF the act table rather than re-normalised from an actionType slug here,
   // so stance-helpers.js stays the one place those two names live.
-  var _EXEC_ACTS = { gov_signed: 1, gov_vetoed: 1 };
+  var _EXEC_ACTS = { gov_signed: 1, gov_vetoed: 1, board_approved: 1 };
   function _isExecAct(item) {
     var f = window._pdxActClass;
     if (typeof f !== 'function' || !item) return false;

@@ -755,6 +755,18 @@
       this._execProfileCache[key] = { raw: raw, len: raw.length, value: value };
       return value;
     },
+    BOARD_APPROVAL_WEIGHT: (typeof window !== 'undefined' && typeof window.BOARD_APPROVAL_WEIGHT === 'number') ? window.BOARD_APPROVAL_WEIGHT : 0.5,
+    usesGovernorLenses: function (id) {
+      if (!id) return false;
+      var key = canonPid(id);
+      var p = null;
+      try { p = (window.CMP_DATA && (window.CMP_DATA[key] || window.CMP_DATA[id])) ||
+                  (window.PROFILES && (window.PROFILES[key] || window.PROFILES[id])) || null; } catch (e) {}
+      var office = p ? String(p.office || p.title || '').toLowerCase().trim() : '';
+      if (!office) return false;
+      if (/vice[ -]president|lieutenant|lt\.?\s*governor|senate|house|board|council|commission|judge|justice|candidate|nominee|representative|congress|legislat/.test(office)) return false;
+      return /\bgovernor\b/.test(office);
+    },
     isBillDecision: function (r) {
       if (!r || r.kind === 'vote') return false;
       var vals = [r.actionClass, r.actionType, r.action, r.position, r.measureType === 'veto' ? 'veto' : ''];
@@ -762,6 +774,66 @@
         if (/^(signed|vetoed|gov_signed|gov_vetoed|signed_law|vetoed_law|line_item_vetoed|veto)$/.test(String(vals[i] || '').toLowerCase().trim())) return true;
       }
       return false;
+    },
+    isBoardApproval: function (r) {
+      if (!r || r.kind === 'vote') return false;
+      if (typeof window !== 'undefined' && typeof window._pdxIsBoardApproval === 'function') {
+        return window._pdxIsBoardApproval(r);
+      }
+      var t = String(r.actionType || r.action || r.position || '').trim().toLowerCase().replace(/[\s-]+/g, '_');
+      if (t === 'board_approved') return true;
+      var mt = String(r.measureType || '').trim().toLowerCase().replace(/[\s-]+/g, '_');
+      return mt === 'board_approval';
+    },
+    isGovernorOrder: function (r) {
+      if (!r || r.kind === 'vote') return false;
+      if (this.isBillDecision(r) || this.isBoardApproval(r)) return false;
+      return rwIsExecItem(r);
+    },
+    _VALID_GOV_LENSES: {
+      gov_ordered: 1, gov_board: 1,
+      gov_signed_ordered: 1, gov_signed_board: 1, gov_ordered_board: 1
+    },
+    governorLensFlags: function (lens) {
+      var l = String(lens || 'all');
+      if (l === 'bundled' || l === 'gov_signed') return { signed: true, ordered: false, board: false };
+      if (l === 'gov_ordered') return { signed: false, ordered: true, board: false };
+      if (l === 'gov_board') return { signed: false, ordered: false, board: true };
+      if (l === 'gov_signed_ordered') return { signed: true, ordered: true, board: false };
+      if (l === 'gov_signed_board') return { signed: true, ordered: false, board: true };
+      if (l === 'gov_ordered_board') return { signed: false, ordered: true, board: true };
+      return { signed: true, ordered: true, board: true };
+    },
+    governorLensFromFlags: function (f) {
+      if (!f) return 'bundled';
+      var s = !!f.signed, o = !!f.ordered, b = !!f.board;
+      if (s && o && b) return 'all';
+      if (s && o && !b) return 'gov_signed_ordered';
+      if (s && !o && b) return 'gov_signed_board';
+      if (!s && o && b) return 'gov_ordered_board';
+      if (s && !o && !b) return 'bundled';
+      if (!s && o && !b) return 'gov_ordered';
+      if (!s && !o && b) return 'gov_board';
+      return 'bundled';
+    },
+    governorLensCounts: function (id) {
+      var key = canonPid(id);
+      var raw = this._records[key];
+      if (!raw || !raw.length) return null;
+      var bmap = this._breadthFor(key, raw);
+      var signed = 0, ordered = 0, board = 0, all = 0;
+      for (var i = 0; i < raw.length; i++) {
+        var r = raw[i];
+        if (!r) continue;
+        var entry = bmap[this._measureKey(r)];
+        var n = Math.max(this._distinctIssueCount(r), entry ? entry.count : 0);
+        if (n < 1) continue;
+        all++;
+        if (this.isBillDecision(r)) signed++;
+        else if (this.isBoardApproval(r)) board++;
+        else if (this.isGovernorOrder(r)) ordered++;
+      }
+      return { total: raw.length, all: all, signed: signed, ordered: ordered, board: board };
     },
     execActionLens: function (id, a) {
       if (!a) return '';
@@ -822,19 +894,36 @@
         }
       }
       if (this.usesExecutiveLenses(id)) {
-        var bills = 0;
+        var bills = 0, govOrdered = 0, govBoard = 0;
+        var isGov = this.usesGovernorLenses(id);
         for (var j = 0; j < raw.length; j++) {
           var er = raw[j], ee = er && bmap[this._measureKey(er)];
           var en = Math.max(this._distinctIssueCount(er), ee ? ee.count : 0);
-          if (en >= 1 && this.isBillDecision(er)) bills++;
+          if (en < 1) continue;
+          if (this.isBillDecision(er)) bills++;
+          else if (isGov && this.isBoardApproval(er)) govBoard++;
+          else if (isGov && this.isGovernorOrder(er)) govOrdered++;
         }
         // A legacy Focused selection opens the executive All Actions view.
-        return { total: raw.length, all: all, focused: all, bundled: bills, executive: true };
+        var res = { total: raw.length, all: all, focused: all, bundled: bills, executive: true };
+        if (isGov) {
+          res.governor = true;
+          res.signed = bills;
+          res.ordered = govOrdered;
+          res.board = govBoard;
+        }
+        return res;
       }
       return { total: raw.length, all: all, focused: focused, bundled: bundled };
     },
+    _normalizeLens: function (lens) {
+      if (lens === 'focused' || lens === 'bundled' || lens === 'all') return lens;
+      if (lens === 'gov_signed') return 'bundled';
+      if (lens && this._VALID_GOV_LENSES[lens]) return lens;
+      return 'all';
+    },
     setBillFocusLens: function (lens) {
-      var next = (lens === 'focused' || lens === 'bundled') ? lens : 'all';
+      var next = this._normalizeLens(lens);
       if (this._billFocusLens === next) return false;
       this._billFocusLens = next;
       this._lensFilteredCache = {};
@@ -848,7 +937,7 @@
     },
     withBillFocusLens: function (lens, fn) {
       var prev = this._billFocusLens || 'all';
-      var next = (lens === 'focused' || lens === 'bundled') ? lens : 'all';
+      var next = this._normalizeLens(lens);
       if (next === prev) return fn();
       this._billFocusLens = next;
       this._lensFilteredCache = {};
@@ -871,6 +960,25 @@
       if (lens === 'all') return raw;
       if (this.usesExecutiveLenses(id)) {
         if (lens === 'focused') return raw;
+        if (this.usesGovernorLenses(id)) {
+          var gf = this.governorLensFlags(lens);
+          if (gf.signed && gf.ordered && gf.board) return raw;
+          var gck = key + '|gov|' + lens;
+          if (this._lensFilteredCache[gck]) return this._lensFilteredCache[gck];
+          var gb = this._breadthFor(key, raw), govOut = [];
+          for (var gi = 0; gi < raw.length; gi++) {
+            var gitem = raw[gi];
+            if (!gitem) continue;
+            var ge = gb[this._measureKey(gitem)];
+            if (Math.max(this._distinctIssueCount(gitem), ge ? ge.count : 0) < 1) continue;
+            var match = (gf.signed && this.isBillDecision(gitem)) ||
+                        (gf.board && this.isBoardApproval(gitem)) ||
+                        (gf.ordered && this.isGovernorOrder(gitem));
+            if (match) govOut.push(gitem);
+          }
+          this._lensFilteredCache[gck] = govOut;
+          return govOut;
+        }
         var eck = key + '|executive-bills';
         if (this._lensFilteredCache[eck]) return this._lensFilteredCache[eck];
         var eb = this._breadthFor(key, raw), billsOut = [];
@@ -1267,7 +1375,7 @@
   // a cold open on a president or governor does not flash vote wording.
   var RW_BALLOTS = { yea: 1, nay: 1, aye: 1, no: 1, yes: 1, present: 1,
     not_voting: 1, notvoting: 1, 'not voting': 1, abstain: 1, absent: 1, excused: 1 };
-  var RW_EXEC_POS = { signed: 1, issued: 1, vetoed: 1, gov_signed: 1, gov_vetoed: 1,
+  var RW_EXEC_POS = { signed: 1, issued: 1, vetoed: 1, gov_signed: 1, gov_vetoed: 1, board_approved: 1,
     revoked: 1, rescinded: 1, signed_law: 1, vetoed_law: 1, line_item_vetoed: 1 };
   var RW_EXEC_MT = { executive_order: 1, proclamation: 1, memorandum: 1,
     presidential_memorandum: 1, veto: 1, executive: 1, signing: 1, directive: 1 };

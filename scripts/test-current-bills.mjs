@@ -414,7 +414,7 @@ section("the tree");
       .filter((n) => !(f === "20270101001012_vr_key_sweep_batch2.sql" && n === "S. 195"))
       // PR #2040 adds Cox's signatures to H.B. 76 and H.B. 507, maps H.B. 507's water
       // provisions statewide, and adds section citations. Only these files and bills pass.
-      .filter((n) => !(["20270101001125_vr_utah_cox_missing_signed_bills.sql", "20270101001127_vr_utah_cox_section_citations.sql"].includes(f) && (n === "H.B. 76" || n === "H.B. 507")));
+      .filter((n) => !(["20270101001140_vr_utah_cox_missing_signed_bills.sql", "20270101001142_vr_utah_cox_section_citations.sql"].includes(f) && (n === "H.B. 76" || n === "H.B. 507")));
     ok(named.length === 0, `${f} sorts after this one and names its measures: ${named.join(", ")}`);
   }
   for (const f of LATER) {
