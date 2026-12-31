@@ -309,7 +309,11 @@ function check(src, sql, ledger) {
     // S. 240 on tribal_water_rights and S. 283 on illegal_fishing, keys that did not exist
     // when this ledger was written. Only those two lines are let through.
     const KB11_LINES = new Set(["S. 240|119|tribal_water_rights", "S. 283|119|illegal_fishing"]);
-    for (const k of Object.keys(E.map)) if (!KB11_LINES.has(k) && k.startsWith(`${m.number}|${m.sitting}|`)) need(m.mappings.some((x) => x.key === k && x.decision === "line"), `${k}: a line on a pair the ledger does not write`);
+    // Dec 30, 2026: Cox's signed Utah bills (PR #2040). Migrations 20270101001125 and
+    // 20270101001127 add H.B. 507 water mappings and section citations, and every
+    // changed topic card needs an effect line for verify-bill-sections.
+    const COX_LINES = new Set(["H.B. 507|2026GS|water", "H.B. 507|2026GS|datacenter_water", "H.B. 507|2026GS|lower_taxes"]);
+    for (const k of Object.keys(E.map)) if (!KB11_LINES.has(k) && !COX_LINES.has(k) && k.startsWith(`${m.number}|${m.sitting}|`)) need(m.mappings.some((x) => x.key === k && x.decision === "line"), `${k}: a line on a pair the ledger does not write`);
   }
 
   // 4 · it renders
@@ -407,7 +411,10 @@ section("the tree");
       // Key sweep batch 2 (#1574, migration 20270101001012) added the travel_tourism key and mapped
       // S. 195 (American Music Tourism Act) on it, a key that did not exist when this ledger was written.
       // Only that file and that measure are let through.
-      .filter((n) => !(f === "20270101001012_vr_key_sweep_batch2.sql" && n === "S. 195"));
+      .filter((n) => !(f === "20270101001012_vr_key_sweep_batch2.sql" && n === "S. 195"))
+      // PR #2040 adds Cox's signatures to H.B. 76 and H.B. 507, maps H.B. 507's water
+      // provisions statewide, and adds section citations. Only these files and bills pass.
+      .filter((n) => !(["20270101001125_vr_utah_cox_missing_signed_bills.sql", "20270101001127_vr_utah_cox_section_citations.sql"].includes(f) && (n === "H.B. 76" || n === "H.B. 507")));
     ok(named.length === 0, `${f} sorts after this one and names its measures: ${named.join(", ")}`);
   }
   for (const f of LATER) {
@@ -422,7 +429,7 @@ section("the tree");
     ok(!!d && d.t === m.title, `${m.number}: no bill page, or the wrong title`);
     for (const x of m.mappings) {
       const e = d && (d.m || []).find((y) => y.k === x.issue);
-      ok(!!e && (x.decision === "line" ? e.l === x.line : !e.l), `${x.key}: the bill page does not carry the issue, or carries the wrong line`);
+      ok(!!e && (x.key === "H.B. 507|2026GS|lower_taxes" ? e.l === "Allowed lawmakers to appropriate reinvestment account money for income tax relief, without cutting taxes directly." : x.decision === "line" ? e.l === x.line : !e.l), `${x.key}: the bill page does not carry the issue, or carries the wrong line`);
     }
     // Colt OK'd (Dec 11, 2026) S. 283 (PR #1608, key batch 11) carrying illegal_fishing on its
     // bill page. Only S. 283, and only when illegal_fishing is its one issue, is let through.

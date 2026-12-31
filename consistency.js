@@ -22026,48 +22026,6 @@
       'Required OMB to report yearly on projects not funded by direct spending that are over 5 years late or $1 billion or more over cost estimate.',
     'H.R. 5345|119|social_security':
       'Required Social Security to give anyone whose Social Security number was misused a single point of contact until the case is resolved.',
-    'S.B. 132|2025GS|datacenter_power':
-      'Required large load customers to pay the incremental costs of the power facilities built to serve them.',
-    'S.B. 132|2025GS|datacenter_growth':
-      'Created a separate process for utilities and private generators to supply large load customers.',
-    'H.B. 507|2026GS|water':
-      'Barred a property-tax incentive for new commercial development that would use more than 200,000 gallons of potable water a day.',
-    'H.B. 507|2026GS|datacenter_water':
-      'Barred a property-tax recruitment incentive for new development, including large water users, above 200,000 gallons of potable water a day.',
-    'H.B. 507|2026GS|lower_taxes':
-      'Barred local tax-increment incentives to large load data centers, with exceptions, and allowed a county energy excise tax.',
-    'H.B. 247|2026GS|great_salt_lake':
-      'Sent brine shrimp royalty money toward leasing water for the Great Salt Lake or protecting the lake brine shrimp.',
-    'H.B. 247|2026GS|water':
-      'Directed part of the brine shrimp royalty to leasing a water right for water to be deposited into the Great Salt Lake.',
-    'H.B. 296|2026GS|great_salt_lake':
-      'Let a water provider count water committed to uses on the Great Salt Lake in its conservation plan.',
-    'H.B. 296|2026GS|water':
-      'Let a water provider count water committed to uses on the Great Salt Lake in its conservation plan.',
-    'H.B. 410|2026GS|great_salt_lake':
-      'Created the Great Salt Lake Preservation Program and directed the lake commissioner to help lease water for the lake.',
-    'H.B. 410|2026GS|water':
-      'Set up leasing so water can be delivered to the Great Salt Lake and kept that program money from lapsing.',
-    'S.B. 252|2026GS|water':
-      'Required state agencies to cut outdoor water use, repair irrigation, and use low-water turf when replacing lawn.',
-    'S.B. 46|2026GS|water':
-      'Required state agencies to cut outdoor water use and required new state facilities to use water wise landscaping.',
-    'H.B. 187|2026GS|water':
-      'Blocked certain instream-flow applications in the lower Colorado River basin and shielded some district rights from forfeiture.',
-    'H.B. 348|2026GS|water':
-      'Set the process for dedicating water to an instream flow or to use on sovereign lands.',
-    'H.B. 1001|2025S1|great_salt_lake':
-      'Changed how the state manages the Great Salt Lake causeway berm that keeps Gilbert Bay salinity in its target range.',
-    'H.B. 1001|2025S1|water':
-      'Changed management of the Great Salt Lake berm used to keep Gilbert Bay salinity within target ranges.',
-    'H.B. 446|2025GS|great_salt_lake':
-      'Updated Great Salt Lake Commissioner duties and berm rules used to manage lake levels and salinity.',
-    'H.B. 453|2024GS|great_salt_lake':
-      'Tightened water limits on mineral extraction from the Great Salt Lake and directed saved water toward the lake.',
-    'H.B. 491|2023GS|great_salt_lake':
-      'Created the Great Salt Lake commissioner to coordinate lake-level recovery and water conservation.',
-    'H.B. 349|2023GS|great_salt_lake':
-      'Blocked water reuse projects that would diminish flows to the Great Salt Lake unless narrow exceptions are met.',
     'H.B. 76|2026GS|datacenter_water':
       'Required operators of new large data centers to report water withdrawals before construction and yearly, and the state to publish them.',
     'H.B. 76|2026GS|water':
@@ -22196,16 +22154,6 @@
     // (migration 20270101001031). No score, weight or key is read from here.
     'H.R. 9340|119|datacenter_power':
       "Would have states consider making data centers of 100 megawatts or more pay the full cost of grid upgrades built for them.",
-    // S. 5848 (Dec 2026): technical changes to Public Law 119-155, passed both chambers and
-    // presented to the President Dec. 18, 2026; not yet law. Display only.
-    'S. 5848|119|datacenter_power':
-      "Would keep data centers paying for their own power, while excluding internet, cable and phone providers (Section 1(h), 1(i)).",
-    'S. 5848|119|cost_living':
-      "Would keep data centers paying for their own power and grid upgrades, sparing household electric bills (Section 1(i)).",
-    'S. 5848|119|gov_transparency':
-      "Would make federal permits and approvals under the affordability and jobs law public (Section 1(f)(2)).",
-    'S. 5848|119|infrastructure':
-      "Would require landowner notice, land restoration and public meetings for new or upgraded power lines (Section 1(g)).",
     'H.R. 8033|119|datacenter_power':
       "Would make data centers over 50 megawatts pay the full cost of the grid and power plants built for them, not other customers.",
     'H.R. 8241|119|datacenter_power':
@@ -22824,6 +22772,59 @@
       'Provides about $2.4 billion for highway infrastructure programs in fiscal year 2026.',
     'H.R. 7148|119|transit':
       'Funds formula grants for local transit and provides $1.7 billion for grants to build and expand transit lines.',
+    // COX UTAH WATER AND DATA CENTERS SLICE 1 (v668). Additional signed Utah bills, and S. 5848.
+    'S.B. 132|2025GS|datacenter_power':
+      'Required large load customers to pay the incremental costs of the power facilities built to serve them.',
+    'S.B. 132|2025GS|datacenter_growth':
+      'Created a separate process for utilities and private generators to supply large load customers.',
+    'H.B. 507|2026GS|water':
+      'Barred a property-tax incentive for new commercial development that would use more than 200,000 gallons of potable water a day.',
+    'H.B. 507|2026GS|datacenter_water':
+      'Barred a property-tax recruitment incentive for new development, including large water users, above 200,000 gallons of potable water a day.',
+    'H.B. 507|2026GS|lower_taxes':
+      'Allowed lawmakers to appropriate reinvestment account money for income tax relief, without cutting taxes directly.',
+    'H.B. 247|2026GS|great_salt_lake':
+      'Sent brine shrimp royalty money toward leasing water for the Great Salt Lake or protecting the lake brine shrimp.',
+    'H.B. 247|2026GS|water':
+      'Directed part of the brine shrimp royalty to leasing a water right for water to be deposited into the Great Salt Lake.',
+    'H.B. 296|2026GS|great_salt_lake':
+      'Let a water provider count water committed to uses on the Great Salt Lake in its conservation plan.',
+    'H.B. 296|2026GS|water':
+      'Let a water provider count water committed to uses on the Great Salt Lake in its conservation plan.',
+    'H.B. 410|2026GS|great_salt_lake':
+      'Created the Great Salt Lake Preservation Program and directed the lake commissioner to help lease water for the lake.',
+    'H.B. 410|2026GS|water':
+      'Set up leasing so water can be delivered to the Great Salt Lake and kept that program money from lapsing.',
+    'S.B. 252|2026GS|water':
+      'Required state agencies to cut outdoor water use, repair irrigation, and use low-water turf when replacing lawn.',
+    'S.B. 46|2026GS|water':
+      'Required state agencies to cut outdoor water use and required new state facilities to use water wise landscaping.',
+    'H.B. 187|2026GS|water':
+      'Blocked certain instream-flow applications in the lower Colorado River basin and shielded some district rights from forfeiture.',
+    'H.B. 348|2026GS|water':
+      'Set the process for dedicating water to an instream flow or to use on sovereign lands.',
+    'H.B. 1001|2025S1|great_salt_lake':
+      'Changed how the state manages the Great Salt Lake causeway berm that keeps Gilbert Bay salinity in its target range.',
+    'H.B. 1001|2025S1|water':
+      'Changed management of the Great Salt Lake berm used to keep Gilbert Bay salinity within target ranges.',
+    'H.B. 446|2025GS|great_salt_lake':
+      'Updated Great Salt Lake Commissioner duties and berm rules used to manage lake levels and salinity.',
+    'H.B. 453|2024GS|great_salt_lake':
+      'Tightened water limits on mineral extraction from the Great Salt Lake and directed saved water toward the lake.',
+    'H.B. 491|2023GS|great_salt_lake':
+      'Created the Great Salt Lake commissioner to coordinate lake-level recovery and water conservation.',
+    'H.B. 349|2023GS|great_salt_lake':
+      'Blocked water reuse projects that would diminish flows to the Great Salt Lake unless narrow exceptions are met.',
+    // S. 5848 (Dec 2026): technical changes to Public Law 119-155, passed both chambers and
+    // presented to the President Dec. 18, 2026; not yet law. Display only.
+    'S. 5848|119|datacenter_power':
+      "Would keep data centers paying for their own power, while excluding internet, cable and phone providers (Section 1(h), 1(i)).",
+    'S. 5848|119|cost_living':
+      "Would keep data centers paying for their own power and grid upgrades, sparing household electric bills (Section 1(i)).",
+    'S. 5848|119|gov_transparency':
+      "Would make federal permits and approvals under the affordability and jobs law public (Section 1(f)(2)).",
+    'S. 5848|119|infrastructure':
+      "Would require landowner notice, land restoration and public meetings for new or upgraded power lines (Section 1(g)).",
   };
   var _DOS_EFFECT_METHOD = /\b(?:precedent|mirror|discriminator|primary row|secondary row|vocabulary (?:carries|has) no|coded|chip|mapped|filed as|weighted)\b/i;
   // THE KEY IS THE MEASURE'S OWN IDENTITY: number, sitting, issue. The sitting is
