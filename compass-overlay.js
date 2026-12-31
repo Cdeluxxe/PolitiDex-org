@@ -5783,6 +5783,8 @@
   var guidedAnswerObserver = null;
   var guidedAnswerResizeHandler = null;
   var guidedAnswerActiveEl = null;
+  var guidedAnswerReplyText = '';
+  var guidedAnswerSpeakActive = false;
 
   function clearGuidedAnswerTimers() {
     for (var i = 0; i < guidedAnswerTimers.length; i++) clearTimeout(guidedAnswerTimers[i]);
@@ -5927,26 +5929,79 @@
     return true;
   }
 
+
+  // Profile pages scroll inside #modal-body (the window itself does not move),
+  // and late sections keep changing the layout for several seconds. Scroll the
+  // element's own scroll container so the target lands in view, then keep it
+  // there while the page settles.
+  function guidedScrollContainer(el) {
+    var n = el && el.parentNode;
+    while (n && n.nodeType === 1 && n !== doc.body && n !== doc.documentElement) {
+      var oy = '';
+      try { oy = root.getComputedStyle(n).overflowY; } catch (e) {}
+      if (/(auto|scroll|overlay)/.test(oy) && n.scrollHeight > n.clientHeight + 4) return n;
+      n = n.parentNode;
+    }
+    return null;
+  }
+
+  function scrollGuidedTargetIntoView(el) {
+    if (!el || !el.getBoundingClientRect) return;
+    programmaticScrollUntil = Date.now() + 1200;
+    var behavior = prefersReducedMotion() ? 'auto' : 'smooth';
+    var box = guidedScrollContainer(el);
+    try {
+      if (box) {
+        var br = box.getBoundingClientRect();
+        var er = el.getBoundingClientRect();
+        var offset = el.offsetHeight > box.clientHeight * 0.7 ? 72 : Math.max(72, (box.clientHeight - er.height) / 2);
+        var top = box.scrollTop + (er.top - br.top) - offset;
+        box.scrollTo({ top: Math.max(0, top), behavior: behavior });
+      } else {
+        var r = el.getBoundingClientRect();
+        var vh = root.innerHeight || 768;
+        var off = r.height > vh * 0.7 ? 80 : Math.max(80, (vh - r.height) / 2);
+        root.scrollTo({ top: Math.max(0, (root.pageYOffset || 0) + r.top - off), behavior: behavior });
+      }
+    } catch (e) {
+      try { el.scrollIntoView({ block: 'center' }); } catch (e2) {}
+    }
+  }
+
+  function guidedTargetInView(el) {
+    if (!el || !el.getBoundingClientRect) return false;
+    var r = el.getBoundingClientRect();
+    var box = guidedScrollContainer(el);
+    var top = 0, bottom = root.innerHeight || 768;
+    if (box) { var br = box.getBoundingClientRect(); top = br.top; bottom = br.bottom; }
+    return r.bottom > top + 40 && r.top < bottom - 40 && r.top >= top - 4;
+  }
+
   function pointGuidedElement(el, label, caption, stepIndex) {
     if (!el || !visible(el)) return false;
     guidedAnswerActiveEl = el;
     try { handsFreeOpenAncestors(el); } catch (e) {}
-    programmaticScrollUntil = Date.now() + 1000;
     highlightTarget(el, label || describeTarget(el));
+    scrollGuidedTargetIntoView(el);
     try { dockBeside(el); aimNeedleAt(el); } catch (e) {}
     placeGuidedPointerAt(el, label, stepIndex);
-    // Re-sync pointer & needle after smooth scroll settles.
+    // Keep the target in view while late sections load and shift the layout,
+    // and restore the highlight if the page re-rendered the section.
+    var settleUntil = Date.now() + 9000;
     var resync = function () {
-      if (guidedAnswerActiveEl === el && visible(el)) {
-        placeGuidedPointerAt(el, label, stepIndex);
-        try { aimNeedleAt(el); } catch (e) {}
-      }
+      if (guidedAnswerActiveEl !== el) return;
+      if (!doc.contains(el)) return;
+      if (Date.now() < settleUntil && !guidedTargetInView(el)) scrollGuidedTargetIntoView(el);
+      if (!el.classList.contains('pdx-co-highlight')) el.classList.add('pdx-co-highlight');
+      placeGuidedPointerAt(el, label, stepIndex);
+      try { aimNeedleAt(el); } catch (e) {}
+      if (Date.now() < settleUntil) guidedAnswerTimers.push(setTimeout(resync, 450));
     };
-    guidedAnswerTimers.push(setTimeout(resync, prefersReducedMotion() ? 40 : 420));
-    guidedAnswerTimers.push(setTimeout(resync, prefersReducedMotion() ? 120 : 880));
-    if (caption) {
-      if (typeof setTopStripLine === 'function') setTopStripLine(caption);
-      setGlimpse(caption, 'reply', 0);
+    guidedAnswerTimers.push(setTimeout(resync, prefersReducedMotion() ? 60 : 420));
+    var shown = (!guidedAnswerSpeakActive && guidedAnswerReplyText) ? guidedAnswerReplyText : caption;
+    if (shown) {
+      if (typeof setTopStripLine === 'function') setTopStripLine(caption || shown);
+      setGlimpse(shown, 'reply', 0);
     }
     return true;
   }
@@ -6029,6 +6084,8 @@
 
     var steps = plan.steps;
     var speakActive = Boolean(spoken && !voiceMuted());
+    guidedAnswerSpeakActive = speakActive;
+    guidedAnswerReplyText = String(reply || '').trim();
 
     function runStep(idx) {
       if (runId !== guidedAnswerRunId) return;
