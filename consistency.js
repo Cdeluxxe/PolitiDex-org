@@ -22773,6 +22773,14 @@
     'H.R. 7148|119|transit':
       'Funds formula grants for local transit and provides $1.7 billion for grants to build and expand transit lines.',
     // COX UTAH WATER AND DATA CENTERS SLICE 1 (v668). Additional signed Utah bills, and S. 5848.
+    'H.B. 63|2026GS|water':
+      'Limited new livestock watering claims to historical use and barred any increase in beneficial use.',
+    'H.B. 251|2026GS|water':
+      'Recognized historical livestock ponds under 20 acre-feet, and let others rebut the claim if it impairs a water right.',
+    'H.B. 47|2025GS|water':
+      'Kept livestock water idled by grazing cuts reserved for livestock, and barred older rights from being impaired.',
+    'H.B. 295|2024GS|water':
+      'Required a water right before produced water can be put to a consumptive use, and protected fresh water.',
     'H.B. 223|2021GS|energy_production':
       'Created income tax credits for systems that produce hydrogen.',
     'H.B. 388|2021GS|energy_production':

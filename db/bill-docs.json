@@ -59332,6 +59332,22 @@
    ],
    "rs": "https://le.utah.gov/~2024/bills/static/HB0289.html"
   },
+  "2024GS|H.B. 295": {
+   "s": "2024GS",
+   "n": "H.B. 295",
+   "c": "utah house",
+   "t": "Produced Water Amendments",
+   "m": [
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Required a water right before produced water can be put to a consumptive use, and protected fresh water.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2024/bills/static/HB0295.html#:~:text=SEC.%203.",
+     "r": "Sec. 3"
+    }
+   ]
+  },
   "2024GS|H.B. 303": {
    "s": "2024GS",
    "n": "H.B. 303",
@@ -64302,6 +64318,22 @@
     }
    ],
    "rs": "https://le.utah.gov/~2025/bills/static/HB0041.html"
+  },
+  "2025GS|H.B. 47": {
+   "s": "2025GS",
+   "n": "H.B. 47",
+   "c": "utah house",
+   "t": "Public Lands Watering Rights Amendments",
+   "m": [
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Kept livestock water idled by grazing cuts reserved for livestock, and barred older rights from being impaired.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2025/bills/static/HB0047.html#:~:text=SEC.%202.",
+     "r": "Sec. 2"
+    }
+   ]
   },
   "2025GS|H.B. 67": {
    "s": "2025GS",
@@ -74101,6 +74133,22 @@
    ],
    "rs": "https://le.utah.gov/~2026/bills/static/HB0060.html"
   },
+  "2026GS|H.B. 63": {
+   "s": "2026GS",
+   "n": "H.B. 63",
+   "c": "utah house",
+   "t": "Livestock Watering Amendments",
+   "m": [
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Limited new livestock watering claims to historical use and barred any increase in beneficial use.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2026/bills/static/HB0063.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    }
+   ]
+  },
   "2026GS|H.B. 76": {
    "s": "2026GS",
    "n": "H.B. 76",
@@ -74470,6 +74518,22 @@
     }
    ],
    "rs": "https://le.utah.gov/~2026GS/bills/static/HB0247.html"
+  },
+  "2026GS|H.B. 251": {
+   "s": "2026GS",
+   "n": "H.B. 251",
+   "c": "utah house",
+   "t": "Diligence Claims Water Amendments",
+   "m": [
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Recognized historical livestock ponds under 20 acre-feet, and let others rebut the claim if it impairs a water right.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2026/bills/static/HB0251.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    }
+   ]
   },
   "2026GS|H.B. 296": {
    "s": "2026GS",
