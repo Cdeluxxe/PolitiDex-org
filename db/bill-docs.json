@@ -47420,7 +47420,59 @@
      "u": "https://le.utah.gov/~2022/bills/static/HB0410.html#:~:text=SEC.%204.",
      "r": "Sec. 4"
     }
-   ]
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "house",
+    "d": "2022-02-16"
+   },
+   "su": {
+    "s": 1
+   },
+   "h": [
+    {
+     "d": "2022-02-16",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2022-02-18",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Amendment Recommendation"
+    },
+    {
+     "d": "2022-02-23",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2022-02-24",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2022-03-01",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Favorable Recommendation"
+    },
+    {
+     "d": "2022-03-02",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension"
+    },
+    {
+     "d": "2022-03-04",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2022-03-21",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2022/bills/static/HB0410.html"
   },
   "2022GS|H.B. 429": {
    "s": "2022GS",
@@ -47444,7 +47496,59 @@
      "u": "https://le.utah.gov/~2022/bills/static/HB0429.html#:~:text=SEC.%202.",
      "r": "Sec. 2"
     }
-   ]
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "house",
+    "d": "2022-02-17"
+   },
+   "su": {
+    "s": 1
+   },
+   "h": [
+    {
+     "d": "2022-02-17",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2022-02-23",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Amendment Recommendation"
+    },
+    {
+     "d": "2022-02-24",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2022-02-25",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2022-03-01",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Favorable Recommendation"
+    },
+    {
+     "d": "2022-03-02",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension"
+    },
+    {
+     "d": "2022-03-15",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2022-03-21",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2022/bills/static/HB0429.html"
   },
   "2023GS|H.B. 27": {
    "s": "2023GS",
@@ -52945,7 +53049,8 @@
      "k": "water",
      "l": "Sent specified Great Salt Lake mineral royalties to an account used to manage the lake water levels.",
      "d": "s",
-     "u": "https://le.utah.gov/~2023/bills/hbillenr/HB0513.htm"
+     "u": "https://le.utah.gov/~2023/bills/static/HB0513.html#:~:text=SEC.%202.",
+     "r": "Sec. 2"
     }
    ],
    "st": "enacted",
@@ -53727,7 +53832,69 @@
      "u": "https://le.utah.gov/~2023/bills/static/SB0076.html#:~:text=SEC.%202.",
      "r": "Sec. 2"
     }
-   ]
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "senate",
+    "d": "2023-01-17"
+   },
+   "sp": {
+    "s": [
+     "ssandall"
+    ],
+    "f": [
+     "snider_h5"
+    ]
+   },
+   "h": [
+    {
+     "d": "2023-01-17",
+     "a": "Introduced in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2023-01-19",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Favorable Recommendation"
+    },
+    {
+     "d": "2023-02-01",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 3rd reading"
+    },
+    {
+     "d": "2023-02-01",
+     "a": "Received in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2023-02-07",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Favorable Recommendation"
+    },
+    {
+     "d": "2023-02-28",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2023-03-01",
+     "a": "Both chambers agreed to one text",
+     "x": "Senate/ concurs with House amendment"
+    },
+    {
+     "d": "2023-03-13",
+     "a": "Sent to the Governor",
+     "x": "Senate/ to Governor"
+    },
+    {
+     "d": "2023-03-14",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2023/bills/static/SB0076.html"
   },
   "2023GS|S.B. 88": {
    "s": "2023GS",
@@ -68283,7 +68450,64 @@
      "u": "https://le.utah.gov/~2025/bills/static/HB0520.html#:~:text=SEC.%205.",
      "r": "Sec. 5"
     }
-   ]
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "house",
+    "d": "2025-02-18"
+   },
+   "sp": {
+    "s": [
+     "snider_h5"
+    ],
+    "f": [
+     "brammer_s21"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-02-18",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2025-02-26",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Substitute Recommendation (11-0-3)"
+    },
+    {
+     "d": "2025-03-03",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading (70-0-5)"
+    },
+    {
+     "d": "2025-03-04",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2025-03-06",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension (24-2-3)"
+    },
+    {
+     "d": "2025-03-06",
+     "a": "Both chambers agreed to one text",
+     "x": "House/ concurs with Senate amendment (69-0-6)"
+    },
+    {
+     "d": "2025-03-13",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2025-03-24",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2025/bills/static/HB0520.html"
   },
   "2025GS|H.B. 528": {
    "s": "2025GS",
