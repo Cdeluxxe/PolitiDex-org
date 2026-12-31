@@ -143,6 +143,27 @@
       "actionClass": "directive",
       "warrantPattern": "^https://www\\.justice\\.gov/pardon/media/\\d+/dl(\\?inline)?$",
       "listUrl": "https://www.justice.gov/pardon/clemency-grants-president-donald-j-trump-2025-present"
+    },
+    "whitehouseTemporarySources": {
+      "_why": "December 2026. A temporary, narrow exception for four December 30, 2026 presidential documents that the Federal Register and the Daily Compilation had not published. Each URL is admitted only for its own action and class, and only while that action carries no Federal Register citation. Once the Federal Register publishes an action, swap that action to the Federal Register citation and remove its White House URL from this list. This does not add whitehouse.gov to primaryHosts or to a class's sourceHosts.",
+      "approved": {
+        "https://www.whitehouse.gov/presidential-actions/2026/12/to-take-certain-actions-under-the-african-growth-and-opportunity-act-and-for-other-purposes/": {
+          "documentId": "Proclamation, December 30, 2026, African Growth and Opportunity Act",
+          "actionClass": "directive"
+        },
+        "https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/": {
+          "documentId": "Proclamation, December 30, 2026, Copper Imports",
+          "actionClass": "directive"
+        },
+        "https://www.whitehouse.gov/presidential-actions/2026/12/addressing-threats-to-the-united-states-posed-by-the-situation-in-somalia/": {
+          "documentId": "Executive Order, December 30, 2026, Somalia",
+          "actionClass": "executive_order"
+        },
+        "https://www.whitehouse.gov/presidential-actions/2026/12/joint-declaration-by-the-shield-of-the-americas-on-cuba/": {
+          "documentId": "Joint Declaration, December 30, 2026, Shield of the Americas on Cuba",
+          "actionClass": "directive"
+        }
+      }
     }
   }
 }

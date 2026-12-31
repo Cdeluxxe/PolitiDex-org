@@ -15,7 +15,7 @@
   ],
   "_shape": "Exactly the shape actionsFor() / standingOf() in exec-record.js already read: actionClass, documentId, title, actedAt, term, sourceUrl, sourceLabel, issues[{issueKey, direction, isPrimary, plain, rationale}], status[{status, effectiveAt, authority, sourceLabel, sourceUrl, basis, note}]. `plain` and `rationale` are two different jobs on the same mapping and neither substitutes for the other. `rationale` is the CURATION record: it quotes the sections relied on and can run to a paragraph, because its reader is whoever audits the mapping. `plain` is the DISPLAY line: one tight sentence, two at most, in normal English, saying what the instrument did and how that touches THIS issue and no other. Two rules make `plain` different in kind from a shortened rationale. First, it is written from the FIGURE'S ACT, not from the document — for a blocking class the act and the document point opposite ways, so a veto's `plain` describes the veto and matches the direction issueDirection() reports, while `rationale` and `direction` still describe the measure. Second, where the link is secondary or narrow it says so in the sentence rather than borrowing the primary mapping's force. A mapping with no honest `plain` renders with no explanation line at all; the renderer never falls back to printing the rationale in its place. Nothing here is a new vocabulary — every actionClass is a key of db/exec-action-types.json#actionClasses, every direction is a key of #issueDirections, every status is a token of db/exec-summary-keys.json#buckets.actions, and every issueKey is in db/issue-keys.json.",
   "_sourcingRules": {
-    "sourceOfRecord": "Per db/exec-action-types.json: congress.gov for signed legislation, federalregister.gov for orders, and govinfo.gov's Daily Compilation of Presidential Documents for a memorandum or letter the Federal Register does not publish (wave 13). whitehouse.gov appears nowhere in this file, not even as a secondary link — every action here had a primary citation available, so no secondary was needed. Wave 32 (December 2026) adds one narrow exception, defined in sourceRule.reportedActionSources: for military action the President directed, a War Powers letter printed as a House document on govinfo.gov, or an individually approved post from Trump's own account announcing the strike.",
+    "sourceOfRecord": "Per db/exec-action-types.json: congress.gov for signed legislation, federalregister.gov for orders, and govinfo.gov's Daily Compilation of Presidential Documents for a memorandum or letter the Federal Register does not publish (wave 13). whitehouse.gov appears nowhere in this file, not even as a secondary link — every action here had a primary citation available, so no secondary was needed. Wave 32 (December 2026) adds one narrow exception, defined in sourceRule.reportedActionSources: for military action the President directed, a War Powers letter printed as a House document on govinfo.gov, or an individually approved post from Trump's own account announcing the strike. Wave 41 (December 2026) adds a temporary narrow exception, defined in sourceRule.whitehouseTemporarySources, for four individually listed December 30, 2026 presidential documents published by the White House. Swap those citations to the Federal Register once it publishes them.",
     "standingCitation": "Every status entry carries its own source_url and source_label, and a `basis` naming what kind of document establishes it. An action with no citable standing gets NO status entry rather than an assumed one; exec-record.js routes it to unstatedStanding and discloses it as 'with no confirmed standing on file'.",
     "basisValues": {
       "enacted_law_published": "The standing is established by the enrolled text as published by GPO — the law exists and nothing in the file repeals it. Claims enactment and publication; claims nothing about litigation.",
@@ -26,7 +26,8 @@
       "congressional_action_record": "Wave 7, and the basis that exists because a veto's standing is a question no other basis answers. The four earlier bases all ask what happened to a document AFTER it took effect — was it revoked, did it lapse, did a court reach it. A veto is the opposite kind of object: the question is whether the measure it blocked ever took effect at all, and the only record that settles that is the chamber's own subsequent action on the same measure under Article I, section 7. The row is established by the legislative action history for that measure as published by Congress, naming the date the veto was received, the chamber that attempted the override and the result of that attempt. It is narrow in exactly the way register_disposition is narrow: it says whether the measure became law and says nothing about any challenge to the veto or to anything the veto preserved. WAVE 9 EXTENDS IT, and it is the only basis that may support `overridden`: where the same records show the measure WAS passed over the objections of the President in both chambers, the same source that establishes a failed override establishes a successful one, and the enrolled text published by GPO carries both reconsideration resolutions and the approval date.",
       "published_dcpd": "September 2026, and the ONLY basis that may support the `published_dcpd` standing. The standing is established by the document's own package in GPO's Daily Compilation of Presidential Documents, read in this pass: its DCPD number, its title and the date the compilation carries for it. It exists because a national security presidential memorandum or a letter to Congress is not published in the Federal Register, so none of the other bases can reach it, and filing it as `in_force` would borrow a register disposition that does not exist. It claims exactly one thing: the document was officially published. It is not an executive-order disposition, it says nothing about whether anything later revoked, superseded or overtook the document, and it says nothing about any challenge to it. Honoured only on an action whose own source of record is that DCPD package and which carries no Federal Register citation; never for a speech, a remarks transcript or a pool report.",
       "reported_action": "Wave 32. The standing rests on the President's own report of a military action he directed, in a House document or an individually approved post. It records that the action was reported and claims nothing about whether operations continue or about any challenge.",
-      "clemency_record": "December 2026. The standing is established by the signed clemency warrant published by the Office of the Pardon Attorney at the Department of Justice, an official executive-branch record, for a presidential pardon or commutation that is not published in the Federal Register or the Daily Compilation. It says the grant stands as signed and says nothing about any challenge to it. Every entry using this basis states that limit in its note."
+      "clemency_record": "December 2026. The standing is established by the signed clemency warrant published by the Office of the Pardon Attorney at the Department of Justice, an official executive-branch record, for a presidential pardon or commutation that is not published in the Federal Register or the Daily Compilation. It says the grant stands as signed and says nothing about any challenge to it. Every entry using this basis states that limit in its note.",
+      "whitehouse_published": "December 2026. A temporary basis for the individually listed presidential documents published on whitehouse.gov before the Federal Register publishes them. It says only that the President issued the document and the White House published it. Replace with the Federal Register citation once published."
     }
   },
   "_whyNoScore": "There is no score field anywhere in this file and no count that could become one. See exec-record.js's header: the set of orders a president could have signed is unbounded and self-chosen, so any ratio computed over these rows would divide by a number we picked.",
@@ -37878,6 +37879,139 @@
           }
         ],
         "_issuesNote": "Left unmapped: designation of Brazil as a Major Non-NATO Ally; diplomatic designation with no canonical issue clearly touched."
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation, December 30, 2026, African Growth and Opportunity Act",
+        "title": "To Take Certain Actions Under the African Growth and Opportunity Act and for Other Purposes",
+        "actedAt": "2026-12-30",
+        "publishedAt": "2026-12-30",
+        "term": "47",
+        "sourceUrl": "https://www.whitehouse.gov/presidential-actions/2026/12/to-take-certain-actions-under-the-african-growth-and-opportunity-act-and-for-other-purposes/",
+        "sourceLabel": "The White House — Proclamation of December 30, 2026, To Take Certain Actions Under the African Growth and Opportunity Act and for Other Purposes",
+        "_citationNote": "Temporary citation: read from the White House text because no Federal Register citation or document number was published as of December 31, 2026. Once the Federal Register publishes this action, swap this citation with the Federal Register citation and published document number in a forward migration, and update the seed and generated data to match.",
+        "issues": [],
+        "unmappedSummary": "Extends duty-free trade under Congress's extension of the African Growth and Opportunity Act, as well as duty-free trade with Haiti, through December 31, 2028; ends duty-free preferences for Rwanda and South Africa starting January 1, 2027, reversing their designation under Proclamation 7350; and extends duty-free quotas for certain Israeli agricultural products through December 31, 2027.",
+        "_issuesNote": "Left unmapped: routine trade-preference proclamation under the African Growth and Opportunity Act, matching Proclamations 9974, 10128 and 11030. It mainly implements Congress's extension of duty-free trade, and the removal of Rwanda and South Africa runs in the opposite direction from that extension.",
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-12-30",
+            "authority": "Issued by the President and published by the White House",
+            "basis": "whitehouse_published",
+            "sourceLabel": "The White House — Proclamation of December 30, 2026, To Take Certain Actions Under the African Growth and Opportunity Act and for Other Purposes",
+            "sourceUrl": "https://www.whitehouse.gov/presidential-actions/2026/12/to-take-certain-actions-under-the-african-growth-and-opportunity-act-and-for-other-purposes/",
+            "note": "Signed and published by the White House on December 30, 2026. The change for Rwanda and South Africa takes effect January 1, 2027. The Federal Register had not published it when this record was added. This describes the signed document and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation, December 30, 2026, Copper Imports",
+        "title": "Further Strengthening Actions Taken to Adjust Imports of Copper into the United States",
+        "actedAt": "2026-12-30",
+        "publishedAt": "2026-12-30",
+        "term": "47",
+        "sourceUrl": "https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/",
+        "sourceLabel": "The White House — Proclamation of December 30, 2026, Further Strengthening Actions Taken to Adjust Imports of Copper into the United States",
+        "_citationNote": "Temporary citation: read from the White House text because no Federal Register citation or document number was published as of December 31, 2026. Once the Federal Register publishes this action, swap this citation with the Federal Register citation and published document number in a forward migration, and update the seed and generated data to match.",
+        "issues": [
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Adds a 15 percent tariff on imported refined copper starting January 1, 2027, rising to 30 percent on January 1, 2028, expanding the copper tariffs first set by Proclamation 10962 to boost U.S. refining.",
+            "rationale": "Clauses 1 and 2 impose additional duties of 15 percent from January 1, 2027 and 30 percent from January 1, 2028 on refined copper imports. Paragraphs 1 through 5 describe the earlier duties under Proclamation 10962, as modified by Proclamations 11021 and 11032, and the goal of increasing domestic copper refinery production."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Makes imported refined copper more expensive, starting with a 15 percent tariff in January 2027 and 30 percent in January 2028, to protect American copper producers and reduce reliance on foreign supply.",
+            "rationale": "Paragraph 4 records the finding that U.S. copper refinery production must increase more quickly to reduce reliance on imports. Clauses 1 and 2 add the refined-copper duties on top of other applicable duties, and clause 12 requires importers to report where covered copper was smelted and cast."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Raises import costs for businesses that buy foreign refined copper by adding a 15 percent tariff in 2027 and a 30 percent tariff in 2028, with tariff refunds allowed only for limited copper products from certain trading partners.",
+            "rationale": "Clauses 1 and 2 impose duties in addition to other duties on refined copper. Clauses 9 and 10 limit manufacturing drawback to qualifying copper products from listed trade agreement partners, which leaves importers outside those limited cases paying the full additional duty."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-12-30",
+            "authority": "Issued by the President and published by the White House",
+            "basis": "whitehouse_published",
+            "sourceLabel": "The White House — Proclamation of December 30, 2026, Further Strengthening Actions Taken to Adjust Imports of Copper into the United States",
+            "sourceUrl": "https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/",
+            "note": "Signed and published by the White House on December 30, 2026. The 15 percent tariff takes effect January 1, 2027, and the 30 percent tariff takes effect January 1, 2028. The Federal Register had not published it when this record was added. This describes the signed document and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order, December 30, 2026, Somalia",
+        "title": "Addressing Threats to the United States Posed by the Situation in Somalia",
+        "actedAt": "2026-12-30",
+        "publishedAt": "2026-12-30",
+        "term": "47",
+        "sourceUrl": "https://www.whitehouse.gov/presidential-actions/2026/12/addressing-threats-to-the-united-states-posed-by-the-situation-in-somalia/",
+        "sourceLabel": "The White House — Executive Order of December 30, 2026, Addressing Threats to the United States Posed by the Situation in Somalia",
+        "_citationNote": "Temporary citation: read from the White House text because no Federal Register citation or document number was published as of December 31, 2026. Once the Federal Register publishes this action, swap this citation with the Federal Register citation and published document number in a forward migration, and update the seed and generated data to match.",
+        "issues": [
+          {
+            "issueKey": "remittance_restrictions",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Bans sending money to Somalia from or through the United States, adding to the narrower sanctions of Executive Orders 13536 and 13620, with exceptions for U.S. government business and for aid and trade approved by the Treasury Department.",
+            "rationale": "Section 2(a) prohibits any payment or transfer of funds, directly or indirectly, to Somalia from or through the United States, or by a U.S. person. Section 2(b) exempts official U.S. government business and humanitarian assistance or commercial activities authorized by the Treasury Secretary in consultation with the Secretary of State."
+          },
+          {
+            "issueKey": "counterterrorism",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Cuts off money transfers to Somalia to stop funds reaching al-Shabaab, while keeping the existing sanctions on people and groups involved in Somalia's conflict.",
+            "rationale": "Section 1 describes funds from remittances and foreign aid reaching al-Shabaab, a designated Foreign Terrorist Organization. Section 2 prohibits payments and transfers to Somalia, subject to listed exceptions, and section 6 keeps the earlier measures under Executive Orders 13536 and 13620 in place."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-12-30",
+            "authority": "Issued by the President and published by the White House",
+            "basis": "whitehouse_published",
+            "sourceLabel": "The White House — Executive Order of December 30, 2026, Addressing Threats to the United States Posed by the Situation in Somalia",
+            "sourceUrl": "https://www.whitehouse.gov/presidential-actions/2026/12/addressing-threats-to-the-united-states-posed-by-the-situation-in-somalia/",
+            "note": "Signed and published by the White House on December 30, 2026. The Federal Register had not published it when this record was added. This describes the signed document and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Joint Declaration, December 30, 2026, Shield of the Americas on Cuba",
+        "title": "Joint Declaration by the Shield of the Americas on Cuba",
+        "actedAt": "2026-12-30",
+        "publishedAt": "2026-12-30",
+        "term": "47",
+        "sourceUrl": "https://www.whitehouse.gov/presidential-actions/2026/12/joint-declaration-by-the-shield-of-the-americas-on-cuba/",
+        "sourceLabel": "The White House — Joint Declaration by the Shield of the Americas on Cuba, December 30, 2026",
+        "_citationNote": "Temporary citation to the White House text of the joint declaration. If this declaration is published in the Federal Register or the Daily Compilation of Presidential Documents, swap this citation with that official publication in a forward migration, and update the seed and generated data to match.",
+        "issues": [],
+        "unmappedSummary": "Expresses concern about reported drone and missile development in Cuba and calls on Cuba's government to avoid escalating violence against its own people or the participating countries. It changes no U.S. policy.",
+        "_issuesNote": "Left unmapped: the joint declaration expresses shared concern and calls on Cuba's government to refrain from escalating violence. It imposes no sanctions, directs no agency, and changes no U.S. policy.",
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-12-30",
+            "authority": "Issued jointly by the participating heads of state and published by the White House",
+            "basis": "whitehouse_published",
+            "sourceLabel": "The White House — Joint Declaration by the Shield of the Americas on Cuba, December 30, 2026",
+            "sourceUrl": "https://www.whitehouse.gov/presidential-actions/2026/12/joint-declaration-by-the-shield-of-the-americas-on-cuba/",
+            "note": "Issued and published by the White House on December 30, 2026. The declaration expresses concern and calls on Cuba's government to avoid escalating violence; it changes no U.S. policy. This describes the published declaration and is not a statement about any challenge to it."
+          }
+        ]
       }
     ]
   },

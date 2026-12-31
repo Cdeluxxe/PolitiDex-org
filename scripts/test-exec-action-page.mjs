@@ -71,6 +71,11 @@ for (const { pid, a } of seeded) {
   ok((a.issues || []).every((m) => html.includes('href="/i/' + m.issueKey + '"')), s + ": every issue key chipped to /i/<key>");
   ok((a.issues || []).every((m) => html.includes('data-pdx-exec-stance-link="' + m.issueKey + '" href="/p/' + pid + "?topic=" + m.issueKey + '#stances"')), s + ": stance card link per issue");
   ok(html.includes('data-pdx-exec-person href="/p/' + pid + '"'), s + ": links to the president's profile");
+  if (a.publishedAt && !a.frCitation && (a.sourceUrl || "").startsWith("https://www.whitehouse.gov/presidential-actions/")) {
+    ok(html.includes("Published by the White House"), s + ": history names the White House publication");
+    ok(!html.includes("Published in the Federal Register"), s + ": history does not claim Federal Register publication");
+  }
+  if (a.unmappedSummary) ok(html.includes(P.esc(a.unmappedSummary)), s + ": unmapped action description printed");
   ok(!a.sourceUrl || html.includes('data-pdx-exec-source href="' + P.esc(a.sourceUrl) + '"'), s + ": official source link");
   ok(html.includes('<link rel="canonical" href="https://politidex.fyi/exec/' + s + '" />'), s + ": canonical");
   ok(html.includes('<meta property="og:url" content="https://politidex.fyi/exec/' + s + '" />'), s + ": og:url");

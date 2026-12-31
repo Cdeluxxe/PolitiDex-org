@@ -142,6 +142,8 @@ const MIGRATION_RELS = [
   "netlify/database/migrations/20270101001128_seed_exec_actions_wave39_trump_action_leads_group3.sql",
   // Wave 40: Trump action leads, batch 1, group 4 (Federal Register documents).
   "netlify/database/migrations/20270101001129_seed_exec_actions_wave40_trump_action_leads_group4.sql",
+  // Wave 41: four December 30, 2026 actions, temporarily cited to the White House.
+  "netlify/database/migrations/20270101001137_seed_exec_actions_wave41_trump_dec30_2026.sql",
   // Not a wave: the forward migration that gives wave 13's two DCPD-only
   // documents their published_dcpd standing. Standing rows only.
   "netlify/database/migrations/20261108000000_vr_exec_dcpd_publication_standing.sql"
@@ -204,6 +206,18 @@ const REPORTED = TYPES.sourceRule.reportedActionSources;
 const CLEMENCY = TYPES.sourceRule.clemencyRecordSources || null;
 const clemencyOk = (a, u) => !!CLEMENCY && a.actionClass === CLEMENCY.actionClass &&
   new RegExp(CLEMENCY.warrantPattern).test(u);
+// December 2026: temporary exception for four exact White House pages only.
+// Each page is bound to one action and its class. Remove an entry after swapping
+// that action to its Federal Register citation.
+const WHITEHOUSE = TYPES.sourceRule.whitehouseTemporarySources || null;
+const whitehouseOk = (a, u) => {
+  if (!WHITEHOUSE || !Object.hasOwn(WHITEHOUSE.approved, u)) return false;
+  const approved = WHITEHOUSE.approved[u];
+  return a.sourceUrl === u && a.documentId === approved.documentId &&
+    a.actionClass === approved.actionClass &&
+    !a.frCitation && !a.frDocumentNumber && !a.executiveOrderNumber;
+};
+const whitehouseUrls = new Set(WHITEHOUSE ? Object.keys(WHITEHOUSE.approved) : []);
 const reportedOk = (a, u) => a.actionClass === REPORTED.actionClass && u === a.sourceUrl &&
   (a.status || []).some((s) => s.status === "reported_action") &&
   (new RegExp(REPORTED.houseDocumentPattern).test(u) || REPORTED.approvedPosts.includes(u));
@@ -265,7 +279,7 @@ section("1 · shape and vocabulary");
 // Raised from 732 to 736 for the four wave 32 military strikes (December 2026).
 // Raised from 736 to 737 for the wave 33 Iran war letter (December 2026).
 // Raised from 738 to 748 for the ten wave 35 signed laws (December 2026).
-ok(ACTIONS.length === 904, `the seed carries nine hundred four actions — 5 from wave 1, 1 from wave 2, 11 from wave 3, 10 from wave 4, 9 from wave 5, 4 from wave 6, 8 from wave 7, 8 from wave 8, 1 from wave 9, 5 from wave 10, 15 from wave 11, 3 from wave 12, 3 from wave 13, 5 from wave 14, 1 from wave 15, 1 from wave 16, 8 from wave 17, 31 from wave 18, 1 from wave 19 EO 14387, 30 from wave 19 batch 2, 38 from wave 20 batch 3, 38 from wave 21 batch 4, 38 from wave 22 batch 5, 38 from wave 23 batch 6, 38 from wave 24 batch 7, 28 from wave 25 batch 8, 40 from wave 26 Term 1 batch 1, 40 from wave 27 Term 1 batch 2, 40 from wave 28 Term 1 batch 3, 40 from wave 29 Term 1 batch 4, 26 from wave 30 Term 1 batch 5, 168 from wave 31 Trump proclamations and memoranda, 4 from wave 32 military strikes, 1 from wave 33, 1 from wave 34 (got ${ACTIONS.length})`);
+ok(ACTIONS.length === 908, `the seed carries nine hundred eight actions — 5 from wave 1, 1 from wave 2, 11 from wave 3, 10 from wave 4, 9 from wave 5, 4 from wave 6, 8 from wave 7, 8 from wave 8, 1 from wave 9, 5 from wave 10, 15 from wave 11, 3 from wave 12, 3 from wave 13, 5 from wave 14, 1 from wave 15, 1 from wave 16, 8 from wave 17, 31 from wave 18, 1 from wave 19 EO 14387, 30 from wave 19 batch 2, 38 from wave 20 batch 3, 38 from wave 21 batch 4, 38 from wave 22 batch 5, 38 from wave 23 batch 6, 38 from wave 24 batch 7, 28 from wave 25 batch 8, 40 from wave 26 Term 1 batch 1, 40 from wave 27 Term 1 batch 2, 40 from wave 28 Term 1 batch 3, 40 from wave 29 Term 1 batch 4, 26 from wave 30 Term 1 batch 5, 168 from wave 31 Trump proclamations and memoranda, 4 from wave 32 military strikes, 1 from wave 33, 1 from wave 34 (got ${ACTIONS.length})`);
 
 /* TERM SCOPE IS REAL, and this is the assertion that keeps it real.
    This line used to read `a.term === EX.currentTerm("trump")`, which was true of
@@ -316,7 +330,12 @@ for (const a of ACTIONS) {
 
   // Class-specific identity. An order without its Federal Register citation, or a
   // law without its bill identity, cannot be resolved back to a document.
-  if (a.actionClass === "executive_order") {
+  if (a.actionClass === "executive_order" && whitehouseOk(a, a.sourceUrl)) {
+    // The signed order is on file before the Federal Register publishes its number.
+    ok(!a.executiveOrderNumber && !a.frCitation && !a.frDocumentNumber,
+      id + ": an order temporarily cited to the White House carries no invented Federal Register identity");
+    ok(Date.parse(a.publishedAt) >= Date.parse(a.actedAt), id + ": publishedAt is not before actedAt");
+  } else if (a.actionClass === "executive_order") {
     ok(Number.isInteger(a.executiveOrderNumber), `${id}: carries an EO number`);
     ok(/^\d+ FR \d+$/.test(a.frCitation || ""), `${id}: carries an FR citation (${a.frCitation})`);
     ok(/^\d{4}-\d{5}$/.test(a.frDocumentNumber || ""), `${id}: carries an FR document number`);
@@ -377,14 +396,34 @@ section("2 · source quality");
 // documentation.
 const urlsIn = (text) => new Set(text.match(/https?:\/\/[^\s"')]+/g) || []);
 const SEED_URLS = urlsIn(SEED_TEXT);
-ok(![...SEED_URLS].some((u) => /whitehouse\.gov/i.test(u)), "no whitehouse.gov URL anywhere in the seed");
-ok(![...urlsIn(SQL)].some((u) => /whitehouse\.gov/i.test(u)), "no whitehouse.gov URL anywhere in the migration");
+const TEMPORARY_WHITEHOUSE_URLS = [
+  "https://www.whitehouse.gov/presidential-actions/2026/12/to-take-certain-actions-under-the-african-growth-and-opportunity-act-and-for-other-purposes/",
+  "https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/",
+  "https://www.whitehouse.gov/presidential-actions/2026/12/addressing-threats-to-the-united-states-posed-by-the-situation-in-somalia/",
+  "https://www.whitehouse.gov/presidential-actions/2026/12/joint-declaration-by-the-shield-of-the-americas-on-cuba/"
+];
+const disallowedWhitehouse = (u) => /whitehouse[.]gov/i.test(u) &&
+  !(whitehouseUrls.has(u) && TEMPORARY_WHITEHOUSE_URLS.includes(u));
+ok([...whitehouseUrls].every((u) => TEMPORARY_WHITEHOUSE_URLS.includes(u)), "only the four listed White House pages have a temporary exception");
+ok(![...SEED_URLS].some(disallowedWhitehouse), "no whitehouse.gov URL in the seed except the four temporary citations");
+ok(![...urlsIn(SQL)].some(disallowedWhitehouse), "no whitehouse.gov URL in the migration except the four temporary citations");
+for (const a of ACTIONS.filter((x) => /whitehouse[.]gov/i.test(x.sourceUrl))) {
+  ok(whitehouseOk(a, a.sourceUrl), a.documentId + ": White House citation belongs to this action");
+  ok(/Federal Register/.test(a._citationNote || "") && /swap/i.test(a._citationNote || ""),
+    a.documentId + ": temporary White House citation carries a note to swap it");
+  ok(!whitehouseOk(a, "https://www.whitehouse.gov/presidential-actions/2026/12/another-action/"),
+    a.documentId + ": another White House page is not admitted");
+  ok(!whitehouseOk({ ...a, frCitation: "91 FR 1" }, a.sourceUrl),
+    a.documentId + ": White House citation is not admitted alongside a Federal Register citation");
+  for (const u of whitehouseUrls) if (u !== a.sourceUrl)
+    ok(!whitehouseOk(a, u), a.documentId + ": another action's White House page is not admitted");
+}
 ok(!SEED_TEXT.includes("%"), "no percent sign anywhere in the seed — the no-score rule is structural");
 
 for (const a of ACTIONS) {
   const id = a.documentId;
   ok(EX.sourceOk(a.sourceUrl), `${id}: sourceUrl passes the shipped sourceOk gate`);
-  ok(PRIMARY_HOSTS.includes(hostOf(a.sourceUrl)) || reportedOk(a, a.sourceUrl) || clemencyOk(a, a.sourceUrl), `${id}: sourceUrl host "${hostOf(a.sourceUrl)}" is a primary host`);
+  ok(PRIMARY_HOSTS.includes(hostOf(a.sourceUrl)) || reportedOk(a, a.sourceUrl) || clemencyOk(a, a.sourceUrl) || whitehouseOk(a, a.sourceUrl), `${id}: sourceUrl host "${hostOf(a.sourceUrl)}" is a primary host`);
   ok(!!(a.sourceLabel || "").trim(), `${id}: carries a sourceLabel`);
   for (const re of REJECTED) ok(!re.test(a.sourceUrl), `${id}: sourceUrl is not a ${re.source} match`);
 
@@ -392,7 +431,7 @@ for (const a of ACTIONS) {
   // Register, or an order cited to congress.gov, would pass every generic check
   // above while citing the wrong kind of document entirely.
   const expected = TYPES.actionClasses[a.actionClass].sourceHosts;
-  ok(expected.includes(hostOf(a.sourceUrl)) || reportedOk(a, a.sourceUrl) || clemencyOk(a, a.sourceUrl),
+  ok(expected.includes(hostOf(a.sourceUrl)) || reportedOk(a, a.sourceUrl) || clemencyOk(a, a.sourceUrl) || whitehouseOk(a, a.sourceUrl),
     `${id}: cited to the source of record for a ${a.actionClass} (${expected.join(" / ")})`);
 
   // ── STANDING ─────────────────────────────────────────────────────────────
@@ -411,7 +450,7 @@ for (const a of ACTIONS) {
     seenStatusKeys.add(s.status + s.effectiveAt);
 
     ok(EX.sourceOk(s.sourceUrl), `${at}: standing sourceUrl passes the shipped gate`);
-    ok(PRIMARY_HOSTS.includes(hostOf(s.sourceUrl)) || reportedOk(a, s.sourceUrl) || clemencyOk(a, s.sourceUrl), `${at}: standing cited to a primary host (${hostOf(s.sourceUrl)})`);
+    ok(PRIMARY_HOSTS.includes(hostOf(s.sourceUrl)) || reportedOk(a, s.sourceUrl) || clemencyOk(a, s.sourceUrl) || whitehouseOk(a, s.sourceUrl), `${at}: standing cited to a primary host (${hostOf(s.sourceUrl)})`);
     ok(!!(s.sourceLabel || "").trim(), `${at}: standing carries a sourceLabel`);
     // "Never 'a court' — an unnamed authority is not a citation."
     ok((s.authority || "").trim().length > 8, `${at}: standing names its authority`);
@@ -769,8 +808,8 @@ if (sum && sumAll) {
 
   ok(sum.score === null, "summary score is null");
   // Directives raised from 196 to 200 for the four wave 32 military strikes.
-  ok(C.signed_law === 21 && C.executive_order === 518 && C.directive === 358 && C.vetoed_law === 7,
-    `class split is 21 laws + 518 orders + 203 directives + 7 vetoes (got ${C.signed_law}+${C.executive_order}+${C.directive}+${C.vetoed_law})`);
+  ok(C.signed_law === 21 && C.executive_order === 519 && C.directive === 361 && C.vetoed_law === 7,
+    `class split is 21 laws + 519 orders + 361 directives + 7 vetoes (got ${C.signed_law}+${C.executive_order}+${C.directive}+${C.vetoed_law})`);
   // The veto class existed in the vocabulary for six waves with no row using it.
   // Pinned so a later edit cannot quietly empty it again: an unexercised class is a
   // pipeline nobody has proven works.
@@ -895,7 +934,7 @@ if (sum && sumAll) {
   // Guard under the governor, so that mapping was removed and the hole reopens. 38 + 1 = 39 after merging #2030.
   // Wave 33: EO 14216 only ordered recommendations, so ivf_access has no action. 39 + 1 = 40.
   // Wave 35: signed laws now cover child_care, child_tax_credit, farm_programs, health_rural, medicare, no_tax_on_tips, snap_benefits and taiwan_support. 40 - 8 = 32.
-  const NO_ACTION_FOUND_KEYS = ["ivf_access", "guard_authority", "corporate_tax_rate", "counter_extremism", "counterterrorism", "daca_dreamers", "debt_ceiling", "election_security", "estate_tax", "fed_independence", "foreign_election_interference", "government_shutdowns", "guantanamo_detention", "healthcare_market", "interrogation_policy", "long_term_care", "mail_voting", "nato_commitment", "originalist_judges", "paid_leave", "power_of_purse", "proof_of_citizenship", "remittance_restrictions", "scotus_reform", "section_230", "senate_filibuster", "social_security", "stock_trading_ban", "syria_policy", "teacher_tenure", "term_limits", "wealth_inequality_tax_fairness"];
+  const NO_ACTION_FOUND_KEYS = ["ivf_access", "guard_authority", "corporate_tax_rate", "counter_extremism", "daca_dreamers", "debt_ceiling", "election_security", "estate_tax", "fed_independence", "foreign_election_interference", "government_shutdowns", "guantanamo_detention", "healthcare_market", "interrogation_policy", "long_term_care", "mail_voting", "nato_commitment", "originalist_judges", "paid_leave", "power_of_purse", "proof_of_citizenship", "scotus_reform", "section_230", "senate_filibuster", "social_security", "stock_trading_ban", "syria_policy", "teacher_tenure", "term_limits", "wealth_inequality_tax_fairness"];
   const noActionFoundKeys = Object.keys(ctx.window._polPositionMap("trump", ctx.window.CMP_DATA.trump) || {})
     .filter((k) => EX.issue("trump", k).token === "said_not_done").sort();
   ok(A.noActionFound === NO_ACTION_FOUND_KEYS.length &&

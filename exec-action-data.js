@@ -37434,6 +37434,133 @@
             "note": "Signed July 31, 2019 and published August 19, 2019 at 84 FR 43035. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
           }
         ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation, December 30, 2026, African Growth and Opportunity Act",
+        "title": "To Take Certain Actions Under the African Growth and Opportunity Act and for Other Purposes",
+        "actedAt": "2026-12-30",
+        "publishedAt": "2026-12-30",
+        "term": "47",
+        "sourceUrl": "https://www.whitehouse.gov/presidential-actions/2026/12/to-take-certain-actions-under-the-african-growth-and-opportunity-act-and-for-other-purposes/",
+        "sourceLabel": "The White House — Proclamation of December 30, 2026, To Take Certain Actions Under the African Growth and Opportunity Act and for Other Purposes",
+        "issues": [],
+        "unmappedSummary": "Extends duty-free trade under Congress's extension of the African Growth and Opportunity Act, as well as duty-free trade with Haiti, through December 31, 2028; ends duty-free preferences for Rwanda and South Africa starting January 1, 2027, reversing their designation under Proclamation 7350; and extends duty-free quotas for certain Israeli agricultural products through December 31, 2027.",
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-12-30",
+            "authority": "Issued by the President and published by the White House",
+            "basis": "whitehouse_published",
+            "sourceLabel": "The White House — Proclamation of December 30, 2026, To Take Certain Actions Under the African Growth and Opportunity Act and for Other Purposes",
+            "sourceUrl": "https://www.whitehouse.gov/presidential-actions/2026/12/to-take-certain-actions-under-the-african-growth-and-opportunity-act-and-for-other-purposes/",
+            "note": "Signed and published by the White House on December 30, 2026. The change for Rwanda and South Africa takes effect January 1, 2027. The Federal Register had not published it when this record was added. This describes the signed document and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation, December 30, 2026, Copper Imports",
+        "title": "Further Strengthening Actions Taken to Adjust Imports of Copper into the United States",
+        "actedAt": "2026-12-30",
+        "publishedAt": "2026-12-30",
+        "term": "47",
+        "sourceUrl": "https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/",
+        "sourceLabel": "The White House — Proclamation of December 30, 2026, Further Strengthening Actions Taken to Adjust Imports of Copper into the United States",
+        "issues": [
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Adds a 15 percent tariff on imported refined copper starting January 1, 2027, rising to 30 percent on January 1, 2028, expanding the copper tariffs first set by Proclamation 10962 to boost U.S. refining.",
+            "rationale": "Clauses 1 and 2 impose additional duties of 15 percent from January 1, 2027 and 30 percent from January 1, 2028 on refined copper imports. Paragraphs 1 through 5 describe the earlier duties under Proclamation 10962, as modified by Proclamations 11021 and 11032, and the goal of increasing domestic copper refinery production."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Makes imported refined copper more expensive, starting with a 15 percent tariff in January 2027 and 30 percent in January 2028, to protect American copper producers and reduce reliance on foreign supply.",
+            "rationale": "Paragraph 4 records the finding that U.S. copper refinery production must increase more quickly to reduce reliance on imports. Clauses 1 and 2 add the refined-copper duties on top of other applicable duties, and clause 12 requires importers to report where covered copper was smelted and cast."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Raises import costs for businesses that buy foreign refined copper by adding a 15 percent tariff in 2027 and a 30 percent tariff in 2028, with tariff refunds allowed only for limited copper products from certain trading partners.",
+            "rationale": "Clauses 1 and 2 impose duties in addition to other duties on refined copper. Clauses 9 and 10 limit manufacturing drawback to qualifying copper products from listed trade agreement partners, which leaves importers outside those limited cases paying the full additional duty."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-12-30",
+            "authority": "Issued by the President and published by the White House",
+            "basis": "whitehouse_published",
+            "sourceLabel": "The White House — Proclamation of December 30, 2026, Further Strengthening Actions Taken to Adjust Imports of Copper into the United States",
+            "sourceUrl": "https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/",
+            "note": "Signed and published by the White House on December 30, 2026. The 15 percent tariff takes effect January 1, 2027, and the 30 percent tariff takes effect January 1, 2028. The Federal Register had not published it when this record was added. This describes the signed document and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order, December 30, 2026, Somalia",
+        "title": "Addressing Threats to the United States Posed by the Situation in Somalia",
+        "actedAt": "2026-12-30",
+        "publishedAt": "2026-12-30",
+        "term": "47",
+        "sourceUrl": "https://www.whitehouse.gov/presidential-actions/2026/12/addressing-threats-to-the-united-states-posed-by-the-situation-in-somalia/",
+        "sourceLabel": "The White House — Executive Order of December 30, 2026, Addressing Threats to the United States Posed by the Situation in Somalia",
+        "issues": [
+          {
+            "issueKey": "remittance_restrictions",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Bans sending money to Somalia from or through the United States, adding to the narrower sanctions of Executive Orders 13536 and 13620, with exceptions for U.S. government business and for aid and trade approved by the Treasury Department.",
+            "rationale": "Section 2(a) prohibits any payment or transfer of funds, directly or indirectly, to Somalia from or through the United States, or by a U.S. person. Section 2(b) exempts official U.S. government business and humanitarian assistance or commercial activities authorized by the Treasury Secretary in consultation with the Secretary of State."
+          },
+          {
+            "issueKey": "counterterrorism",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Cuts off money transfers to Somalia to stop funds reaching al-Shabaab, while keeping the existing sanctions on people and groups involved in Somalia's conflict.",
+            "rationale": "Section 1 describes funds from remittances and foreign aid reaching al-Shabaab, a designated Foreign Terrorist Organization. Section 2 prohibits payments and transfers to Somalia, subject to listed exceptions, and section 6 keeps the earlier measures under Executive Orders 13536 and 13620 in place."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-12-30",
+            "authority": "Issued by the President and published by the White House",
+            "basis": "whitehouse_published",
+            "sourceLabel": "The White House — Executive Order of December 30, 2026, Addressing Threats to the United States Posed by the Situation in Somalia",
+            "sourceUrl": "https://www.whitehouse.gov/presidential-actions/2026/12/addressing-threats-to-the-united-states-posed-by-the-situation-in-somalia/",
+            "note": "Signed and published by the White House on December 30, 2026. The Federal Register had not published it when this record was added. This describes the signed document and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Joint Declaration, December 30, 2026, Shield of the Americas on Cuba",
+        "title": "Joint Declaration by the Shield of the Americas on Cuba",
+        "actedAt": "2026-12-30",
+        "publishedAt": "2026-12-30",
+        "term": "47",
+        "sourceUrl": "https://www.whitehouse.gov/presidential-actions/2026/12/joint-declaration-by-the-shield-of-the-americas-on-cuba/",
+        "sourceLabel": "The White House — Joint Declaration by the Shield of the Americas on Cuba, December 30, 2026",
+        "issues": [],
+        "unmappedSummary": "Expresses concern about reported drone and missile development in Cuba and calls on Cuba's government to avoid escalating violence against its own people or the participating countries. It changes no U.S. policy.",
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-12-30",
+            "authority": "Issued jointly by the participating heads of state and published by the White House",
+            "basis": "whitehouse_published",
+            "sourceLabel": "The White House — Joint Declaration by the Shield of the Americas on Cuba, December 30, 2026",
+            "sourceUrl": "https://www.whitehouse.gov/presidential-actions/2026/12/joint-declaration-by-the-shield-of-the-americas-on-cuba/",
+            "note": "Issued and published by the White House on December 30, 2026. The declaration expresses concern and calls on Cuba's government to avoid escalating violence; it changes no U.S. policy. This describes the published declaration and is not a statement about any challenge to it."
+          }
+        ]
       }
     ]
   };
