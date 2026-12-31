@@ -457,7 +457,8 @@ await test("5.2 Direct answer to a person_topic question also logs missing_stanc
   await new Promise((r) => setTimeout(r, 15));
   assert.equal(res.direct_answer, true);
   assert.equal(res.direct_answer_kind, "person_stance");
-  assert.equal(res.stage_directions?.navigate?.route ?? null, null);
+  assert.equal(res.stage_directions?.navigate?.route ?? null, "/p/aaron_bean");
+  assert.ok(res.stage_directions?.guided_answer?.steps?.length);
   assert.equal(res.demand_gap, undefined);
   assert.match(String(res.reply || ""), /\]\(\/p\/aaron_bean\?topic=cannabis_reform#stances\)/);
   assert.equal(res.site_knowledge?.gap_kind, "missing_stance");

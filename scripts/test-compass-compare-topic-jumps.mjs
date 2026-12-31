@@ -91,7 +91,8 @@ for (const q of ["compare two reps", "Let me compare two reps", "Compare the bil
 const TIER_RE = /\d+% \((?:Backed up|Mostly backs it up|Mixed record|Mostly contradicts|Says one thing, does another)\)|not yet tested/;
 function directAnswerProblem(a, linkRe) {
   const reply = String(a.reply || "");
-  if (a.route) return "navigated to " + a.route;
+  if (!a.route || !/^\/p\/[a-z0-9_]+$/.test(a.route)) return "expected guided /p/<pid> route (no ?topic=), got " + a.route;
+  if (!a.r?.stage_directions?.guided_answer?.steps?.length) return "missing guided_answer steps";
   if (a.ai) return "fell through to the model";
   if (a.r?.direct_answer !== true) return "not a direct answer";
   if (/^Opening /.test(reply)) return "reply is an opening line";

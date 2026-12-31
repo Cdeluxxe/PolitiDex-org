@@ -18,6 +18,7 @@
 // not navigation requests and return null so the normal Compass Q&A answers.
 
 import SHARE_INDEX from "../../db/share-index.json" with { type: "json" };
+import JUDICIAL_ROSTER from "./compass-judicial-roster.json" with { type: "json" };
 import { COMPASS_BILL_ROWS } from "./compass-entity-bills.mjs";
 import { resolveCompassRouteGapNavigation, verifyCompassRouteGapRoute } from "./compass-route-gaps.mjs";
 import { resolveCompassInpageNavigation, verifyCompassInpageRoute } from "./compass-inpage-actions.mjs";
@@ -121,6 +122,7 @@ function officeFlags(office) {
     governor: /governor/.test(o),
     president: /president/.test(o) && !/vice/.test(o),
     vicePresident: /vice president/.test(o),
+    judge: /\b(?:judge|justice|magistrate|court)\b/.test(o),
     candidate,
     former,
     sitting: !candidate && !former,
@@ -163,6 +165,39 @@ export function buildCompassEntityIndex(opts = {}) {
       // "J.D. Vance" tokenizes to j d vance; its initials key is "jd vance".
       initials: initialsKey(tokens),
       flags: officeFlags(row.o),
+    };
+    people.push(p);
+    personRoutes.add(p.route);
+    bySlug.set(pid, p);
+  }
+  const judicial = (opts.judicialRoster || JUDICIAL_ROSTER)?.judges || {};
+  for (const [pid, row] of Object.entries(judicial)) {
+    if (!PID_RE.test(pid) || bySlug.has(pid) || !row || typeof row.name !== "string" || !row.name.trim()) continue;
+    const tokens = nameTokens(row.name);
+    if (!tokens.length) continue;
+    const office = [row.courtLabel, row.role].filter(Boolean).join(" · ");
+    const state = String(row.state || "Utah").trim();
+    const p = {
+      pid,
+      route: "/p/" + pid,
+      name: row.name.trim(),
+      office,
+      state,
+      stateText: normalizeEntityText(state),
+      tokens,
+      full: tokens.join(" "),
+      last: tokens[tokens.length - 1],
+      first: tokens[0],
+      initials: initialsKey(tokens),
+      branch: "judicial",
+      hasScore: false,
+      court: row.court || "",
+      courtLabel: row.courtLabel || "",
+      role: row.role || "Judge",
+      district: row.district ?? null,
+      appointedBy: row.appointedBy || null,
+      appointedWhen: row.appointedWhen || null,
+      flags: { ...officeFlags(office), judge: true, former: Boolean(row.former), sitting: !row.former },
     };
     people.push(p);
     personRoutes.add(p.route);
@@ -534,7 +569,7 @@ export function detectCompassEntityNavIntent(text) {
       // Bare "Sen. Mike Lee" / "Bernie Sanders profile": only a title + name or
       // an explicit "profile" suffix counts; a bare name alone stays with Q&A.
       const bare = /^(.+?)\s+profile(?:\s+page)?$/.exec(norm);
-      const titled = /^(?:sen|senator|rep|representative|congressman|congresswoman|gov|governor|president|vice president)\s+[a-z]/.test(norm);
+      const titled = /^(?:sen|senator|rep|representative|congressman|congresswoman|gov|governor|president|vice president|judge|justice)\s+[a-z]/.test(norm);
       if (bare) { target = bare[1]; verb = "profile"; }
       else if (titled) { target = norm; verb = "title"; }
       else { target = ""; }
@@ -637,6 +672,7 @@ function extractQualifiers(target) {
     [/\b(?:governor|gov)\b/, "governor"],
     [/\b(?:senator|sen|senators)\b/, "senator"],
     [/\b(?:representative|rep|congressman|congresswoman|congressmember)\b/, "representative"],
+    [/\b(?:judge|justice|chief justice)\b/, "judge"],
   ];
   for (const [re, key] of titleRes) {
     if (re.test(t)) { q.title = key; t = t.replace(re, " "); break; }
@@ -669,6 +705,7 @@ function matchesTitle(p, title) {
   if (title === "governor") return f.governor;
   if (title === "president") return f.president;
   if (title === "vicePresident") return f.vicePresident;
+  if (title === "judge") return Boolean(f.judge);
   return true;
 }
 const STATE_CODE_OF = Object.fromEntries(Object.entries(STATE_ABBR).map(([ab, name]) => [name, ab]));

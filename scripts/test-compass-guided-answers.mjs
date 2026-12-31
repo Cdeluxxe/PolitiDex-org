@@ -1,0 +1,182 @@
+#!/usr/bin/env node
+// ─────────────────────────────────────────────────────────────────────────────
+// Compass guided navigation while answering — unit & integration tests
+// ─────────────────────────────────────────────────────────────────────────────
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import * as core from "../netlify/lib/stance-guide-agent-core.mjs";
+import * as ga from "../netlify/lib/compass-guided-answers.mjs";
+import * as er from "../netlify/lib/compass-entity-resolver.mjs";
+
+const ROOT = path.resolve(import.meta.dirname, "..");
+const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
+
+let passed = 0;
+async function test(name, fn) {
+  await fn();
+  passed++;
+  console.log("  ✓ " + name);
+}
+
+const deps = {
+  issueKeys: [],
+  frictionLogging: false,
+  callThinkingModel: async () => JSON.stringify({ reply: "Here is the answer." }),
+};
+
+console.log("Compass guided navigation tests:");
+
+await test("Ted Cruz AIPAC question navigates to /p/cruz (no ?topic=) and points at section.pdx-afec", async () => {
+  const res = await core.handleAgentRequest({ mode: "turn", message: "Has Ted Cruz taken AIPAC money?" }, deps);
+  assert.equal(res.direct_answer_kind, "aipac_person");
+  assert.equal(res.stage_directions?.navigate?.route, "/p/cruz");
+  assert.ok(!res.stage_directions.navigate.route.includes("?topic="));
+  const plan = res.stage_directions?.guided_answer;
+  assert.ok(plan && plan.route === "/p/cruz");
+  assert.ok(plan.steps.length >= 1);
+  assert.equal(plan.steps[0].selectors[0], "section.pdx-afec");
+  assert.ok(plan.steps[0].waitMs >= 10000, "waits for late-loading money section");
+  assert.ok(plan.steps[0].fallbackSelectors.includes("#pdx-money-glance"));
+  assert.ok(/\?\s*$/.test(res.reply), "ends with a natural follow-up question");
+});
+
+await test("Politician with no AIPAC filings states it plainly and points at closest Money section", async () => {
+  const res = await core.handleAgentRequest({ mode: "turn", message: "Has Bernie Sanders taken AIPAC money?" }, deps);
+  assert.equal(res.direct_answer_kind, "aipac_person");
+  assert.equal(res.stage_directions?.navigate?.route, "/p/sanders");
+  const plan = res.stage_directions?.guided_answer;
+  assert.ok(plan && plan.steps.length >= 1);
+  assert.ok(plan.steps[0].selectors.includes("#pdx-money-glance") || plan.steps[0].selectors.includes("#pdxsec-funding"));
+  assert.ok(/no AIPAC/i.test(plan.steps[0].caption));
+  assert.ok(plan.steps[0].fallbackSelectors.length >= 1);
+});
+
+await test("Legislative stance question navigates to /p/<pid> (no ?topic=) with stance + WvA steps", async () => {
+  const res = await core.handleAgentRequest({ mode: "turn", message: "Where does Bernie Sanders stand on healthcare?" }, deps);
+  assert.equal(res.direct_answer_kind, "person_stance");
+  assert.equal(res.stage_directions?.navigate?.route, "/p/sanders");
+  assert.ok(!res.stage_directions.navigate.route.includes("?topic="));
+  const plan = res.stage_directions?.guided_answer;
+  assert.ok(plan && plan.steps.length >= 2);
+  assert.equal(plan.steps[0].section, "stance-topic");
+  assert.equal(plan.steps[1].section, "word-vs-action");
+  assert.ok(/\?\s*$/.test(res.reply));
+});
+
+await test("Executive stance question navigates to /p/trump (no ?topic=) with guided steps", async () => {
+  const res = await core.handleAgentRequest({ mode: "turn", message: "Where does Donald Trump stand on tariffs?" }, deps);
+  assert.equal(res.direct_answer_kind, "person_stance");
+  assert.equal(res.stage_directions?.navigate?.route, "/p/trump");
+  assert.ok(!res.stage_directions.navigate.route.includes("?topic="));
+  assert.ok(res.stage_directions?.guided_answer?.steps?.length >= 1);
+  assert.ok(/\?\s*$/.test(res.reply));
+});
+
+await test("Judicial roster resolves Judge Aaron Flater to /p/aaron_flater with no scores and judicial steps", async () => {
+  assert.equal(er.verifyCompassDetailRoute("/p/aaron_flater"), "/p/aaron_flater");
+  const res = await core.handleAgentRequest({ mode: "turn", message: "Tell me about Judge Aaron Flater" }, deps);
+  assert.equal(res.direct_answer_kind, "person_judicial");
+  assert.equal(res.stage_directions?.navigate?.route, "/p/aaron_flater");
+  assert.ok(/no Word vs Action scores/i.test(res.reply));
+  const plan = res.stage_directions?.guided_answer;
+  assert.ok(plan && plan.kind === "person_judicial");
+  assert.ok(plan.steps[0].selectors.includes("#pdxjf-retention"));
+  assert.ok(plan.steps[1].selectors.includes("#pdxjf-jpec"));
+  assert.ok(/\?\s*$/.test(res.reply));
+});
+
+await test("Bill answer attaches guided plan pointing at #pdx-bill-doc and votes", async () => {
+  const res = await core.handleAgentRequest(
+    { mode: "turn", message: "Summarize H.R. 8035 for me" },
+    {
+      ...deps,
+      callThinkingModel: async () => JSON.stringify({
+          reply: "H.R. 8035 is the Ukraine Security Supplemental Appropriations Act. See [H.R. 8035](/b/118/H.R.%208035).",
+        }),
+    }
+  );
+  assert.equal(res.stage_directions?.navigate?.route, "/b/118/H.R.%208035");
+  const plan = res.stage_directions?.guided_answer;
+  assert.ok(plan && plan.kind === "bill");
+  assert.ok(plan.steps[0].selectors.some((s) => s.includes("#pdx-bill-doc")));
+  assert.ok(/\?\s*$/.test(res.reply));
+});
+
+await test("Issue answer attaches guided plan pointing at #pdx-issue-file-head and ledger", async () => {
+  const res = await core.handleAgentRequest(
+    { mode: "turn", message: "Explain the healthcare issue on PolitiDex" },
+    {
+      ...deps,
+      callThinkingModel: async () => JSON.stringify({
+          reply: "Here is the Healthcare overview on PolitiDex: [Healthcare Issue File](/i/healthcare).",
+        }),
+    }
+  );
+  assert.equal(res.stage_directions?.navigate?.route, "/i/healthcare");
+  const plan = res.stage_directions?.guided_answer;
+  assert.ok(plan && plan.kind === "issue");
+  assert.ok(plan.steps[0].selectors.includes("#pdx-issue-file-head"));
+  assert.ok(plan.steps[1].selectors.includes("#pdx-issue-file-ledger"));
+});
+
+await test("Evidence Locker answer attaches guided plan pointing at #evidence-locker", async () => {
+  const res = await core.handleAgentRequest(
+    { mode: "turn", message: "Where are the receipts in the Evidence Locker?" },
+    {
+      ...deps,
+      callThinkingModel: async () => JSON.stringify({
+          reply: "Every primary-source receipt is stored in the Evidence Locker.",
+        }),
+    }
+  );
+  assert.equal(res.stage_directions?.navigate?.route, "/evidence");
+  const plan = res.stage_directions?.guided_answer;
+  assert.ok(plan && plan.kind === "evidence");
+  assert.ok(plan.steps[0].selectors.includes("#evidence-locker"));
+});
+
+await test("Same-page follow-up on /p/cruz keeps pointing at the requested section", async () => {
+  const res = await core.handleAgentRequest(
+    { mode: "turn", message: "What about his voting record?", page_manifest: { path: "/p/cruz" } },
+    {
+      ...deps,
+      callThinkingModel: async () => JSON.stringify({ reply: "Here is his roll-call voting record on PolitiDex." }),
+    }
+  );
+  const plan = res.stage_directions?.guided_answer;
+  assert.ok(plan && plan.route === "/p/cruz");
+  assert.equal(plan.steps[0].section, "voting-record");
+  assert.ok(plan.steps[0].selectors.includes("#pdxsec-voting"));
+});
+
+await test("validateGuidedAnswer strips ?topic= and rejects off-origin or unsafe selectors", async () => {
+  assert.equal(ga.stripTopicQueryForGuidedRoute("/p/cruz?topic=immigration#stances"), "/p/cruz");
+  assert.equal(ga.validateGuidedAnswer({ route: "https://evil.com/p/cruz", steps: [{ selectors: ["#x"] }] }), null);
+  const ok = ga.validateGuidedAnswer({
+    route: "/p/cruz?topic=taxes#stances",
+    label: "Ted Cruz",
+    steps: [{ selectors: ["section.pdx-afec", "javascript:alert(1)"], fallbackSelectors: ["#pdx-money-glance"] }],
+  });
+  assert.equal(ok.route, "/p/cruz");
+  assert.deepEqual(ok.steps[0].selectors, ["section.pdx-afec"]);
+});
+
+await test("Client overlay reuses existing helpers and handles persistence, late load, missing element & reduced motion", async () => {
+  const js = read("compass-overlay.js");
+  assert.ok(js.includes("GUIDED_ANSWER_KEY = 'pdx_compass_guided_answer_v1'"));
+  assert.ok(js.includes("setTimeout(resumeGuidedAnswer, 320);"));
+  assert.ok(js.includes("collapseCompassPanelForPageNav()"));
+  assert.ok(js.includes("dismissBlockingWelcomeForPageNav()"));
+  assert.ok(js.includes("handsFreeResolveElement("));
+  assert.ok(js.includes("handsFreeOpenAncestors("));
+  assert.ok(js.includes("ensurePointerEl()"));
+  assert.ok(js.includes("dockBeside(el)"));
+  assert.ok(js.includes("aimNeedleAt(el)"));
+  assert.ok(js.includes("MutationObserver"));
+  assert.ok(js.includes("prefersReducedMotion()"));
+  const css = read("compass-overlay.css");
+  assert.ok(css.includes("/* Guided answer pointer mobile & reduced-motion polish */"));
+});
+
+console.log("\n" + passed + " passed, 0 failed");

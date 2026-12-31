@@ -10,7 +10,8 @@
 // when the AI allowance is used up.
 // ─────────────────────────────────────────────────────────────────────────────
 import { resolveCompassSiteKnowledge, detectSiteKnowledgeQuery, lookupPoliticianStanceCards } from "./compass-site-knowledge.mjs";
-import { isCompassStanceQuestion, compassPersonTopicRoute } from "./compass-entity-resolver.mjs";
+import { isCompassStanceQuestion, compassPersonTopicRoute, resolveCompassPerson } from "./compass-entity-resolver.mjs";
+import { buildPersonStanceGuidedPlan, buildJudicialGuidedPlan } from "./compass-guided-answers.mjs";
 import SOURCE_LABELS from "./compass-source-labels.json" with { type: "json" };
 import { buildCompassAipacAnswerTurn } from "./compass-aipac-answers.mjs";
 
@@ -170,6 +171,31 @@ export async function buildCompassDirectAnswerTurn(text, opts = {}) {
     const aipac = buildCompassAipacAnswerTurn(raw);
     if (aipac) return aipac;
   } catch {}
+  // Judicial profile questions (judges intentionally have no Word vs Action scores).
+  try {
+    const jQuery = raw
+      .replace(/^\s*(?:tell me about|who is|what about|what is|how is|explain|show me|check)\s+/i, "")
+      .replace(/\b(?:word vs\.? action|score|scores|retention|evaluation|jpec|record|stances?|positions?|profile|page)\b/gi, " ")
+      .replace(/[?'".,!]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    const jr = jQuery ? resolveCompassPerson(jQuery) : null;
+    if (jr && jr.status === "one" && jr.person && jr.person.branch === "judicial") {
+      const j = jr.person;
+      const plan = buildJudicialGuidedPlan({ person: j });
+      const bits = [
+        j.name + " serves as " + (j.role || "Judge") + " on the " + (j.courtLabel || "Utah court") + (j.district ? " (District " + j.district + ")" : "") + ".",
+      ];
+      if (j.appointedBy) bits.push("Appointed by " + j.appointedBy + (j.appointedWhen ? " (" + j.appointedWhen + ")" : "") + ".");
+      bits.push("Judicial profiles on PolitiDex intentionally show no Word vs Action scores or party labels — they track retention status, official JPEC evaluations, and seat history.");
+      bits.push("Full file: [" + j.name + "](" + j.route + ").");
+      if (plan && plan.followup) bits.push(plan.followup);
+      return baseTurn(bits.join(" "), {
+        direct_answer_kind: "person_judicial",
+        stage_directions: plan ? { navigate: { route: plan.route, label: plan.label }, guided_answer: plan } : null,
+      });
+    }
+  } catch {}
   const plainLookup = isCompassPlainRecordLookup(raw);
   if (!isCompassStanceQuestion(raw) && !plainLookup) return null;
   if (/\b(compare|versus|vs\.?)\b/i.test(raw)) return null;
@@ -253,7 +279,17 @@ export async function buildCompassDirectAnswerTurn(text, opts = {}) {
     }
   }
   parts.push("Full record: [" + linkLabel + "](" + route + ").");
+  const guidedPlan = buildPersonStanceGuidedPlan({
+    person: { pid: p.id, name: p.name, route: p.route },
+    topic: k.topic ? { issueKey: leadKeyForRoute || k.topic.issueKey, issueLabel: askedForLink || k.topic.issueLabel } : null,
+    hasWva: Boolean(k.topicWva || (k.wvaSummary && k.wvaSummary.hasVerdict) || relatedScored.length),
+  });
+  if (guidedPlan && guidedPlan.followup) parts.push(guidedPlan.followup);
   return baseTurn(parts.join(parts.some((x) => x.startsWith("•") || x.endsWith(":")) ? "\n" : " "), {
+    stage_directions: guidedPlan ? {
+      navigate: { route: guidedPlan.route, label: guidedPlan.label },
+      guided_answer: guidedPlan,
+    } : null,
     active_topic_key: k.topic ? k.topic.issueKey : null,
     direct_answer_kind: "person_stance",
     site_knowledge: {

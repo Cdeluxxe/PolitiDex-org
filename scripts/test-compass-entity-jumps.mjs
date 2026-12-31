@@ -33,7 +33,8 @@ const index = resolver.defaultCompassEntityIndex();
 // ── 1. Index vs repo data ──────────────────────────────────────────────────
 console.log("Entity index vs repo data");
 const peopleCount = Object.keys(share.people || {}).length;
-check("indexes every profiled official in db/share-index.json (" + peopleCount + ")", index.people.length === peopleCount && peopleCount > 9000, index.people.length + " vs " + peopleCount);
+const judgeCount = Object.keys(JSON.parse(read("netlify/lib/compass-judicial-roster.json")).judges || {}).length;
+check("indexes every profiled official in db/share-index.json (" + peopleCount + ") plus the judicial roster (" + judgeCount + ")", index.people.length === peopleCount + judgeCount && peopleCount > 9000 && judgeCount > 0, index.people.length + " vs " + (peopleCount + judgeCount));
 globalThis.window = {};
 (0, eval)(read("bill-search-index.js"));
 const searchRows = (globalThis.window.PDX_BILL_SEARCH || []).map((r) => r.slice(0, 3));
@@ -141,7 +142,7 @@ for (const q of [
   const q = "Where does Bernie Sanders stand on healthcare?";
   const a = await ask(q);
   const reply = String(a.r?.reply || "");
-  const answered = !a.route && !a.ai && a.r?.direct_answer === true && /Bernie Sanders on health ?care: \S/.test(reply) &&
+  const answered = a.route === "/p/sanders" && !a.route.includes("?topic=") && Boolean(a.r?.stage_directions?.guided_answer?.steps?.length) && !a.ai && a.r?.direct_answer === true && /Bernie Sanders on health ?care: \S/.test(reply) &&
     /Word vs Action/.test(reply) && /\d+% \(|not yet tested/.test(reply) && /\]\(\/p\/sanders\?topic=healthcare#stances\)/.test(reply);
   check(JSON.stringify(q) + " is answered in chat with his stance, the score and a link to /p/sanders?topic=healthcare#stances", answered, JSON.stringify({ ai: a.ai, route: a.route, reply }));
 }

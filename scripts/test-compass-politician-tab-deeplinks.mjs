@@ -170,7 +170,7 @@ for (const q of [
   const q = "Where does Bernie Sanders stand on healthcare?";
   const a = await ask(q);
   const reply = String(a.r?.reply || "");
-  const answered = !a.route && !a.ai && a.r?.direct_answer === true && /Bernie Sanders on health ?care: \S/.test(reply) &&
+  const answered = a.route === "/p/sanders" && Boolean(a.r?.stage_directions?.guided_answer?.steps?.length) && !a.ai && a.r?.direct_answer === true && /Bernie Sanders on health ?care: \S/.test(reply) &&
     /Word vs Action/.test(reply) && /\d+% \(|not yet tested/.test(reply) && /\]\(\/p\/sanders\?topic=healthcare#stances\)/.test(reply);
   check(JSON.stringify(q) + " is answered in chat with his stance, the score and a link to /p/sanders?topic=healthcare#stances", answered, JSON.stringify({ ai: a.ai, route: a.route, reply }));
 }
@@ -184,7 +184,7 @@ for (const [q, link] of [
   const a = await ask(q);
   const reply = String(a.reply || "");
   const links = [...reply.matchAll(/\]\((\/p\/[^)\s]+)\)/g)].map((m) => m[1]);
-  const answered = !a.route && !a.ai && a.r?.direct_answer === true && /Word vs Action/.test(reply) &&
+  const answered = /^\/p\/[a-z0-9_]+$/.test(a.route || "") && Boolean(a.r?.stage_directions?.guided_answer?.steps?.length) && !a.ai && a.r?.direct_answer === true && /Word vs Action/.test(reply) &&
     (/\d+% \(/.test(reply) || /not yet tested/.test(reply)) && links.some((l) => link.test(l));
   check(JSON.stringify(q) + " is answered in chat with the record, the score and a profile link", answered, JSON.stringify({ ai: a.ai, route: a.route, reply }));
 }

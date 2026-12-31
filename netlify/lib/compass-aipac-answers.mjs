@@ -12,6 +12,7 @@
 import DIRECT from "./compass-aipac-direct.json" with { type: "json" };
 import UDP from "./compass-aipac-udp.json" with { type: "json" };
 import { resolveCompassPerson } from "./compass-entity-resolver.mjs";
+import { buildAipacGuidedPlan } from "./compass-guided-answers.mjs";
 
 const AIPAC_PAC_URL = "https://www.fec.gov/data/committee/C00797670/";
 const NORPAC_URL = "https://www.fec.gov/data/committee/C00247403/";
@@ -19,7 +20,7 @@ const UDP_URL = "https://www.fec.gov/data/committee/C00799031/";
 
 const money = (n) => "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
 
-function turn(reply, kind) {
+function turn(reply, kind, extra = {}) {
   return {
     mode: "frontier",
     interrupted: false,
@@ -33,6 +34,7 @@ function turn(reply, kind) {
     saved: false,
     direct_answer: true,
     direct_answer_kind: kind,
+    ...extra,
   };
 }
 
@@ -169,7 +171,16 @@ export function buildCompassAipacAnswerTurn(text) {
   if (/\b(?:money|funds?|funding|donat|contribut|taken|received|backed|spent|spend|support(?:ed)? by)\b/i.test(raw)) {
     const person = personFromQuestion(raw);
     if (!person) return turn("I can look up FEC records for AIPAC PAC, NORPAC and United Democracy Project by politician. Name the person, for example \"Has Ted Cruz taken AIPAC money?\"", "aipac_person_missing");
-    return turn(personAnswer(person), "aipac_person");
+    const direct = directLines(person.pid);
+    const udp = udpLines(person.pid);
+    const plan = buildAipacGuidedPlan({ person, hasFilings: direct.length > 0 || udp.length > 0, directCount: direct.length, udpCount: udp.length });
+    const reply = personAnswer(person) + (plan && plan.followup ? "\n\n" + plan.followup : "");
+    return turn(reply, "aipac_person", plan ? {
+      stage_directions: {
+        navigate: { route: plan.route, label: plan.label },
+        guided_answer: plan,
+      },
+    } : {});
   }
   if (/\bwhat\b/i.test(raw)) return turn(aipacExplainer(), "aipac_explainer");
   return null;

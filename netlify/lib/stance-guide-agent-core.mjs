@@ -47,6 +47,7 @@ import { COMPASS_BILL_ROWS } from "./compass-entity-bills.mjs";
 import { evaluateGuestTaste, buildGuestCapResponse, guestTasteMeta, COMPASS_USAGE_TIERS } from "./compass-guest-cap.mjs";
 import { resolveCompassSiteKnowledge } from "./compass-site-knowledge.mjs";
 import { buildCompassDirectAnswerTurn } from "./compass-direct-answers.mjs";
+import { validateGuidedAnswer, attachCompassGuidedAnswer } from "./compass-guided-answers.mjs";
 import { enrichVoteNavigationTurn } from "./compass-site-knowledge-p2.mjs";
 import { recordDemandGap } from "./compass-demand-gaps.mjs";
 import { logCompassFriction } from "./compass-friction-gaps.mjs";
@@ -299,6 +300,15 @@ export function validateStageDirections(raw, entityIndex = null) {
       steps.push(step);
     }
     if (steps.length) out.walkthrough = steps;
+  }
+
+  if (raw.guided_answer !== undefined && raw.guided_answer !== null) {
+    const ga = validateGuidedAnswer(raw.guided_answer, (p) => {
+      const site = resolveCompassSiteRoute(p);
+      if (!site) return null;
+      return verifyCompassDetailRoute(site, entityIndex || defaultCompassEntityIndex()) || null;
+    });
+    if (ga) out.guided_answer = ga;
   }
 
   return Object.keys(out).length ? out : null;
@@ -1342,6 +1352,15 @@ export async function handleAgentRequest(body, deps) {
         },
         { store: deps && deps.frictionGapStore }
       ), deps);
+    }
+  } catch {}
+  try {
+    if (String(body?.mode || "turn").toLowerCase() !== "interrupt") {
+      result = attachCompassGuidedAnswer(result, {
+        text: String((result && result.transcript) || body?.message || ""),
+        pageManifest: body && body.page_manifest,
+        entityIndex: (deps && deps.entityIndex) || null,
+      });
     }
   } catch {}
   return result;

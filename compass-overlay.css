@@ -3045,3 +3045,16 @@ body.pdx-district-map-open #pdx-compass-topstrip {
   text-underline-offset: 3px;
   cursor: pointer;
 }
+
+/* Guided answer pointer mobile & reduced-motion polish */
+@media (max-width: 480px) {
+  .pdx-co-pointer-pill {
+    max-width: min(210px, calc(100vw - 88px));
+    font-size: 0.72rem;
+    padding: 0.24rem 0.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pdx-co-pointer, .pdx-co-pointer-icon { transition: none !important; animation: none !important; }
+  .pdx-co-pointer.is-tapping .pdx-co-pointer-ripple { animation: none !important; }
+}

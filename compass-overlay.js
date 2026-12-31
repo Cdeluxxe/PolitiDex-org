@@ -1262,12 +1262,12 @@
     // Shared history with the Eye: remember what the visitor asked Compass, and
     // open the reply with what they were just looking at or searching.
     if (!restoringChat && role === 'user') {
-      try { if (window.PDXSharedHistory) window.PDXSharedHistory.record({ kind: 'compass', label: String(text).slice(0, 140) }); } catch (e) {}
+      try { if (root.PDXSharedHistory) root.PDXSharedHistory.record({ kind: 'compass', label: String(text).slice(0, 140) }); } catch (e) {}
     }
     if (!restoringChat && role === 'compass' && sharedHistoryContextPending) {
       sharedHistoryContextPending = false;
       try {
-        var ctxLine = window.PDXSharedHistory ? window.PDXSharedHistory.contextLine() : '';
+        var ctxLine = root.PDXSharedHistory ? root.PDXSharedHistory.contextLine() : '';
         if (ctxLine && String(text).indexOf(ctxLine) !== 0) text = ctxLine + '\n' + text;
       } catch (e) {}
     }
@@ -1291,7 +1291,7 @@
   var restoringChat = false;
   var sharedHistoryContextPending = false;
   (function loadSharedHistory() {
-    if (window.PDXSharedHistory || doc.getElementById('pdx-shared-history-js')) return;
+    if (root.PDXSharedHistory || typeof doc.createElement !== 'function' || doc.getElementById('pdx-shared-history-js')) return;
     var sc = doc.createElement('script');
     sc.id = 'pdx-shared-history-js';
     sc.src = '/pdx-shared-history.js';
@@ -1763,6 +1763,7 @@
     return "You're here: " + l + '.';
   }
   function speakCarriedReplyOnArrival() {
+    if (ui && ui.root && ui.root.getAttribute('data-compass-guided') === 'active') return;
     var o = null;
     try {
       var st = ss();
@@ -2117,16 +2118,27 @@
       rememberGuidedTurn('', res.visitor_location);
       renderVisitorReps(res.visitor_location);
     }
+    var guidedPlan = (res.stage_directions && res.stage_directions.guided_answer) || pendingGuidedAnswer || null;
+    if (guidedPlan) {
+      pendingGuidedAnswer = null;
+      if (pendingGuidedAnswerTimer) { clearTimeout(pendingGuidedAnswerTimer); pendingGuidedAnswerTimer = null; }
+    }
     if (res.reply) {
       appendMessage('compass', res.reply);
       if (keepCompact) setGlimpse('Compass: ' + res.reply, 'reply');
       try { blinkEye(); } catch (e) {}
-      speak(res.reply, spoken ? afterSpokenReply : null);
-      if (!spoken) afterSpokenReply();
+      if (!guidedPlan) {
+        speak(res.reply, spoken ? afterSpokenReply : null);
+        if (!spoken) afterSpokenReply();
+      }
     } else {
       setState('idle');
     }
-    if (res.client_stage && res.stage_directions) { try { executeStageDirections(res.stage_directions); } catch (e) {} }
+    if (guidedPlan) {
+      try { executeGuidedAnswer(guidedPlan, { reply: res.reply || '', spoken: !!spoken }); } catch (e) {}
+    } else if (res.client_stage && res.stage_directions) {
+      try { executeStageDirections(res.stage_directions); } catch (e) {}
+    }
     stripFalseOpenedClaimInLog(res);
     renderParked(res.suggested_topics);
     if (keepCompact && ui && ui.chat.hidden === false) {
@@ -5635,6 +5647,7 @@
 
   // Arrival on the target page (or same-page landing).
   function resumeCompassPageNav() {
+    if ((ui && ui.root && ui.root.getAttribute('data-compass-guided') === 'active') || readGuidedAnswerHandoff(false)) return;
     var o = readCompassPageNavHandoff(false);
     if (!o) return;
     if (pageNavPath(o.path) !== pageNavPath(root.location && root.location.pathname)) return; // belongs to another page
@@ -5754,8 +5767,375 @@
     if (!spoken) setState('idle');
   }
 
+
+  /* ══ Guided Answer Navigation + Synced Pointing ═════════════════════════════
+     Reuses collapseCompassPanelForPageNav, dismissBlockingWelcomeForPageNav,
+     scheduleCompassPageNavigation, handsFreeResolveElement, handsFreeOpenAncestors,
+     ensurePointerEl, dockBeside, aimNeedleAt, highlightTarget, setTopStripLine
+     and setGlimpse so Compass navigates to the right PolitiDex page and points
+     at the proof in sync with the answer (both voice and silent text mode). */
+  var GUIDED_ANSWER_KEY = 'pdx_compass_guided_answer_v1';
+  var GUIDED_ANSWER_TTL_MS = 90000;
+  var pendingGuidedAnswer = null;
+  var pendingGuidedAnswerTimer = null;
+  var guidedAnswerRunId = 0;
+  var guidedAnswerTimers = [];
+  var guidedAnswerObserver = null;
+  var guidedAnswerResizeHandler = null;
+  var guidedAnswerActiveEl = null;
+
+  function clearGuidedAnswerTimers() {
+    for (var i = 0; i < guidedAnswerTimers.length; i++) clearTimeout(guidedAnswerTimers[i]);
+    guidedAnswerTimers = [];
+    if (guidedAnswerObserver) {
+      try { guidedAnswerObserver.disconnect(); } catch (e) {}
+      guidedAnswerObserver = null;
+    }
+  }
+
+  function stopGuidedAnswer() {
+    guidedAnswerRunId++;
+    clearGuidedAnswerTimers();
+    guidedAnswerActiveEl = null;
+    if (guidedAnswerResizeHandler) {
+      try { root.removeEventListener('scroll', guidedAnswerResizeHandler, true); } catch (e) {}
+      try { root.removeEventListener('resize', guidedAnswerResizeHandler); } catch (e) {}
+      guidedAnswerResizeHandler = null;
+    }
+    if (ui && ui.root) ui.root.removeAttribute('data-compass-guided');
+    if (pointerEl && pointerEl.getAttribute('data-guided-active') === 'true') {
+      pointerEl.classList.remove('is-visible');
+      pointerEl.classList.remove('is-tapping');
+      pointerEl.removeAttribute('data-guided-active');
+      pointerEl.removeAttribute('data-guided-step');
+    }
+  }
+
+  function writeGuidedAnswerHandoff(plan, reply, spoken) {
+    try {
+      var st = ss();
+      if (!st || !plan || !plan.route) return;
+      st.setItem(GUIDED_ANSWER_KEY, JSON.stringify({
+        plan: plan,
+        path: pageNavPath(splitCompassRoute(plan.route).path),
+        reply: String(reply || ''),
+        spoken: !!spoken,
+        at: Date.now()
+      }));
+    } catch (e) {}
+  }
+
+  function readGuidedAnswerHandoff(consume) {
+    try {
+      var st = ss();
+      if (!st) return null;
+      var raw = st.getItem(GUIDED_ANSWER_KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || !o.plan || !o.at || (Date.now() - o.at > GUIDED_ANSWER_TTL_MS)) {
+        st.removeItem(GUIDED_ANSWER_KEY);
+        return null;
+      }
+      if (consume) st.removeItem(GUIDED_ANSWER_KEY);
+      return o;
+    } catch (e) { return null; }
+  }
+
+  function guidedResolveVisible(el) {
+    if (!el) return null;
+    if (visible(el)) return el;
+    try {
+      var next = el.nextElementSibling;
+      if (next && visible(next)) return next;
+      var par = el.parentNode;
+      if (par && par.nodeType === 1 && visible(par)) return par;
+    } catch (e) {}
+    return null;
+  }
+
+  function guidedResolveSelectors(selectors, step) {
+    if (Array.isArray(selectors)) {
+      for (var i = 0; i < selectors.length; i++) {
+        var sel = selectors[i];
+        if (!sel) continue;
+        try {
+          if (sel.charAt(0) === '#' && root._pdxRevealTarget && !doc.getElementById(sel.slice(1))) {
+            root._pdxRevealTarget(sel.slice(1));
+          }
+          var found = doc.querySelector(sel);
+          if (found) {
+            try { handsFreeOpenAncestors(found); } catch (e) {}
+            var vis = guidedResolveVisible(found);
+            if (vis) return vis;
+          }
+        } catch (e) {}
+      }
+    }
+    if (step && (step.section || step.topic)) {
+      try {
+        var hf = handsFreeResolveElement({
+          section: step.section || '',
+          topic: step.topic || '',
+          topicPhrase: step.topicPhrase || '',
+          label: step.label || ''
+        });
+        if (hf) {
+          try { handsFreeOpenAncestors(hf); } catch (e) {}
+          var visHf = guidedResolveVisible(hf);
+          if (visHf) return visHf;
+        }
+      } catch (e) {}
+    }
+    return null;
+  }
+
+  function placeGuidedPointerAt(el, label, stepIndex) {
+    if (!el || !visible(el)) {
+      if (pointerEl && pointerEl.getAttribute('data-guided-active') === 'true') {
+        pointerEl.classList.remove('is-visible');
+      }
+      return false;
+    }
+    var ptr = ensurePointerEl();
+    var r = el.getBoundingClientRect();
+    var vw = root.innerWidth || 1024;
+    var vh = root.innerHeight || 768;
+    // Point near the leading top-left of the target, clamped safely inside viewport (works at 390px).
+    var px = Math.max(12, Math.min(vw - 44, Math.round(r.left + Math.min(28, Math.max(8, r.width * 0.12)))));
+    var py = Math.max(58, Math.min(vh - 76, Math.round(r.top + Math.min(24, Math.max(6, r.height * 0.12)))));
+    ptr.style.left = px + 'px';
+    ptr.style.top = py + 'px';
+    if (pointerPillEl) {
+      pointerPillEl.textContent = label || '';
+      // Keep the pill inside 390px viewports when pointer is near the right edge.
+      if (px > vw - 180) {
+        pointerPillEl.style.left = 'auto';
+        pointerPillEl.style.right = '28px';
+      } else {
+        pointerPillEl.style.left = '28px';
+        pointerPillEl.style.right = 'auto';
+      }
+    }
+    ptr.setAttribute('data-guided-active', 'true');
+    ptr.setAttribute('data-guided-step', String(stepIndex));
+    ptr.classList.add('is-visible');
+    if (!prefersReducedMotion()) {
+      ptr.classList.remove('is-tapping');
+      void ptr.offsetWidth;
+      ptr.classList.add('is-tapping');
+    }
+    return true;
+  }
+
+  function pointGuidedElement(el, label, caption, stepIndex) {
+    if (!el || !visible(el)) return false;
+    guidedAnswerActiveEl = el;
+    try { handsFreeOpenAncestors(el); } catch (e) {}
+    programmaticScrollUntil = Date.now() + 1000;
+    highlightTarget(el, label || describeTarget(el));
+    try { dockBeside(el); aimNeedleAt(el); } catch (e) {}
+    placeGuidedPointerAt(el, label, stepIndex);
+    // Re-sync pointer & needle after smooth scroll settles.
+    var resync = function () {
+      if (guidedAnswerActiveEl === el && visible(el)) {
+        placeGuidedPointerAt(el, label, stepIndex);
+        try { aimNeedleAt(el); } catch (e) {}
+      }
+    };
+    guidedAnswerTimers.push(setTimeout(resync, prefersReducedMotion() ? 40 : 420));
+    guidedAnswerTimers.push(setTimeout(resync, prefersReducedMotion() ? 120 : 880));
+    if (caption) {
+      if (typeof setTopStripLine === 'function') setTopStripLine(caption);
+      setGlimpse(caption, 'reply', 0);
+    }
+    return true;
+  }
+
+  function waitForGuidedTarget(step, runId, onFound) {
+    var immediate = guidedResolveSelectors(step.selectors, step);
+    if (immediate) { onFound(immediate, false); return; }
+
+    var waitMs = (typeof step.waitMs === 'number' && step.waitMs >= 0) ? Math.min(15000, step.waitMs) : 6000;
+    var started = Date.now();
+    var previewedFallback = false;
+    var finished = false;
+
+    function finish(el, isFallback) {
+      if (finished || runId !== guidedAnswerRunId) return;
+      finished = true;
+      if (guidedAnswerObserver) {
+        try { guidedAnswerObserver.disconnect(); } catch (e) {}
+        guidedAnswerObserver = null;
+      }
+      onFound(el, isFallback);
+    }
+
+    function check() {
+      if (finished || runId !== guidedAnswerRunId) return;
+      var el = guidedResolveSelectors(step.selectors, step);
+      if (el) { finish(el, false); return; }
+
+      var elapsed = Date.now() - started;
+      // While waiting on late-loading sections (like FEC money), show the closest real
+      // parent section after 1.2s so Compass is never idle or pointing at nothing.
+      if (!previewedFallback && elapsed >= 1200 && step.fallbackSelectors && step.fallbackSelectors.length) {
+        var pre = guidedResolveSelectors(step.fallbackSelectors, null);
+        if (pre) {
+          previewedFallback = true;
+          pointGuidedElement(pre, step.label, 'Loading ' + (step.label || 'section') + '…', 0);
+        }
+      }
+      if (elapsed >= waitMs) {
+        var fb = guidedResolveSelectors(step.fallbackSelectors || ['#modal-body', 'main'], null);
+        finish(fb || null, true);
+        return;
+      }
+      guidedAnswerTimers.push(setTimeout(check, 220));
+    }
+
+    try {
+      if (typeof MutationObserver === 'function' && doc.body) {
+        guidedAnswerObserver = new MutationObserver(function () {
+          if (finished || runId !== guidedAnswerRunId) return;
+          var el = guidedResolveSelectors(step.selectors, step);
+          if (el) finish(el, false);
+        });
+        guidedAnswerObserver.observe(doc.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'hidden', 'class', 'open'] });
+      }
+    } catch (e) {}
+
+    guidedAnswerTimers.push(setTimeout(check, 180));
+  }
+
+  function runGuidedAnswerPlan(plan, reply, spoken) {
+    if (!plan || !Array.isArray(plan.steps) || !plan.steps.length) return false;
+    stopGuidedAnswer();
+    var runId = guidedAnswerRunId;
+    if (ui && ui.root) ui.root.setAttribute('data-compass-guided', 'active');
+
+    dismissBlockingWelcomeForPageNav();
+    collapseCompassPanelForPageNav();
+
+    // Keep pointer & needle locked to the highlighted element on scroll/resize.
+    guidedAnswerResizeHandler = function () {
+      if (runId !== guidedAnswerRunId || !guidedAnswerActiveEl) return;
+      if (visible(guidedAnswerActiveEl)) {
+        placeGuidedPointerAt(guidedAnswerActiveEl, pointerPillEl ? pointerPillEl.textContent : '', Number(pointerEl && pointerEl.getAttribute('data-guided-step')) || 0);
+        try { aimNeedleAt(guidedAnswerActiveEl); } catch (e) {}
+      }
+    };
+    try { root.addEventListener('scroll', guidedAnswerResizeHandler, true); } catch (e) {}
+    try { root.addEventListener('resize', guidedAnswerResizeHandler); } catch (e) {}
+
+    var steps = plan.steps;
+    var speakActive = Boolean(spoken && !voiceMuted());
+
+    function runStep(idx) {
+      if (runId !== guidedAnswerRunId) return;
+      if (idx >= steps.length) {
+        if (plan.followup) {
+          if (typeof setTopStripLine === 'function') setTopStripLine(plan.followup);
+          setGlimpse(plan.followup, 'reply', 0);
+          if (speakActive) speak(plan.followup, afterSpokenReply);
+        } else if (speakActive) {
+          afterSpokenReply();
+        }
+        return;
+      }
+
+      var step = steps[idx];
+      waitForGuidedTarget(step, runId, function (el, usedFallback) {
+        if (runId !== guidedAnswerRunId) return;
+        var caption = usedFallback
+          ? (step.missingNote || ('That section isn\'t on file here — showing ' + (el ? describeTarget(el) : 'this page') + ' instead.'))
+          : (step.caption || step.label);
+        var pillLabel = usedFallback ? (el ? describeTarget(el) : step.label) : step.label;
+
+        if (el && visible(el)) {
+          pointGuidedElement(el, pillLabel, caption, idx);
+        } else {
+          // Never point at nothing: hide pointer and state plainly in the caption strip.
+          if (pointerEl) pointerEl.classList.remove('is-visible');
+          if (typeof setTopStripLine === 'function') setTopStripLine(caption);
+          setGlimpse(caption, 'reply', 0);
+        }
+
+        var nextFn = function () {
+          if (runId !== guidedAnswerRunId) return;
+          runStep(idx + 1);
+        };
+
+        if (speakActive && caption) {
+          speak(caption, function () {
+            guidedAnswerTimers.push(setTimeout(nextFn, 450));
+          });
+        } else {
+          // Text mode (mic & speech off): pace steps cleanly so each highlight is readable.
+          var paceMs = idx === steps.length - 1 ? 3200 : (prefersReducedMotion() ? 2400 : 3000);
+          guidedAnswerTimers.push(setTimeout(nextFn, paceMs));
+        }
+      });
+    }
+
+    // If voice is active and the full reply is richer than a single step caption,
+    // step 0 starts immediately and narrates each step in sync with the pointer.
+    runStep(0);
+    return true;
+  }
+
+  function executeGuidedAnswer(plan, opts) {
+    opts = opts || {};
+    if (!plan || !plan.route || !Array.isArray(plan.steps) || !plan.steps.length) return false;
+    var href = safeCompassNavHref(plan.route);
+    if (!href) return false;
+    var samePage = compassNavIsCurrent(href) || pageNavPath(splitCompassRoute(href).path) === pageNavPath(root.location && root.location.pathname);
+
+    dismissBlockingWelcomeForPageNav();
+    collapseCompassPanelForPageNav();
+
+    if (samePage) {
+      return runGuidedAnswerPlan(plan, opts.reply || '', !!opts.spoken);
+    }
+
+    writeGuidedAnswerHandoff(plan, opts.reply || '', !!opts.spoken);
+    try { if (ss()) ss().setItem(PAGE_NAV_KEY + '_collapsed', '1'); } catch (e) {}
+    if (typeof setTopStripLine === 'function') setTopStripLine('Taking you to ' + (plan.label || plan.route) + '…');
+    scheduleCompassPageNavigation(href, { spoken: false });
+    return true;
+  }
+
+  function resumeGuidedAnswer() {
+    var o = readGuidedAnswerHandoff(false);
+    if (!o || !o.plan) return false;
+    if (pageNavPath(o.path) !== pageNavPath(root.location && root.location.pathname)) return false;
+    readGuidedAnswerHandoff(true);
+    pageNavArrived = true;
+    dismissBlockingWelcomeForPageNav();
+    collapseCompassPanelForPageNav();
+    [600, 1500, 3000].forEach(function (ms) {
+      setTimeout(function () {
+        dismissBlockingWelcomeForPageNav();
+        if (ui && ui.chat && !ui.chat.hidden && compassPageNavWantsCollapsed()) collapseCompassPanelForPageNav();
+      }, ms);
+    });
+    runGuidedAnswerPlan(o.plan, o.reply || '', !!o.spoken);
+    return true;
+  }
+
   function executeStageDirections(dirs) {
     if (!dirs || typeof dirs !== 'object') return false;
+    if (dirs.guided_answer && dirs.guided_answer.route && Array.isArray(dirs.guided_answer.steps) && dirs.guided_answer.steps.length) {
+      pendingGuidedAnswer = dirs.guided_answer;
+      if (pendingGuidedAnswerTimer) clearTimeout(pendingGuidedAnswerTimer);
+      pendingGuidedAnswerTimer = setTimeout(function () {
+        if (pendingGuidedAnswer) {
+          var ga = pendingGuidedAnswer;
+          pendingGuidedAnswer = null;
+          executeGuidedAnswer(ga, { reply: '', spoken: !!lastInputWasVoice });
+        }
+      }, 120);
+      return true;
+    }
     applyCompassPageNavDirections(dirs);
     try {
       var pendNav = dirs.navigate || dirs.open_tab;
@@ -7173,6 +7553,7 @@
     try { ensureDockControls(); placeDockControls(); setTimeout(placeDockControls, 250); } catch (e) {}
     setTimeout(resumeAcrossPages, 400);
     setTimeout(resumeCompassInpageAction, 450);
+    setTimeout(resumeGuidedAnswer, 320);
     setTimeout(resumeCompassPageNav, 350);
     setTimeout(resumeGuidedWalkthrough, 480);
     setTimeout(resumeHandsFreeCursor, 650);
@@ -9586,6 +9967,10 @@
     executeCompassInpageAction: executeCompassInpageAction,
     resumeCompassInpageAction: resumeCompassInpageAction,
     resumeCompassPageNav: resumeCompassPageNav,
+    executeGuidedAnswer: executeGuidedAnswer,
+    resumeGuidedAnswer: resumeGuidedAnswer,
+    stopGuidedAnswer: stopGuidedAnswer,
+    GUIDED_ANSWER_KEY: GUIDED_ANSWER_KEY,
     detectClientPageNavFallback: detectClientPageNavFallback,
     inferCompassPageNav: inferCompassPageNav,
     COMPASS_INPAGE_ACTIONS: COMPASS_INPAGE_ACTIONS,
