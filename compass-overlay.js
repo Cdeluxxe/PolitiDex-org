@@ -3706,6 +3706,8 @@
 
   function dockBeside(el) {
     if (!ui || !el || introActive) return;
+    // Delayed highlight callbacks must leave a returned guided emblem docked.
+    if (typeof emblemDismissed !== 'undefined' && emblemDismissed && ui.root.getAttribute('data-compass-guided')) return;
     if (readSettings().roamingMode === 'dock') return;
     if (prefersReducedMotion()) {
       // Reduced motion: stay in the corner, just aim the needle & apply instant crisp lock-on.
@@ -4446,7 +4448,8 @@
 
   function clearHighlight() {
     clearPointAndTeach();
-    if (!emblemOut) undock();
+    // Let an in-progress return animation finish instead of snapping home.
+    if (!emblemOut && !emblemReturnTimer) undock();
     if (highlightEl) { highlightEl.classList.remove('pdx-co-highlight'); highlightEl.classList.remove('pdx-co-spotlight'); highlightEl = null; }
     if (pillEl && pillEl.parentNode) pillEl.parentNode.removeChild(pillEl);
     pillEl = null;
@@ -4710,6 +4713,16 @@
     emblemOut = false;
     emblemPointEl = null;
     dockTarget = null;
+    // Once home starts, layout tracking and scroll/resize handlers must not
+    // launch the emblem again. A new guided answer or tour resets this.
+    // Closing the first-visit Welcome card during an active answer also calls
+    // this function; that early return must not stop the active answer.
+    if (ui.root.getAttribute('data-compass-guided') === 'done' || emblemDismissed) {
+      emblemDismissed = true;
+      if (stopGuidedPointTracking) { stopGuidedPointTracking(); stopGuidedPointTracking = null; }
+      guidedPointSeq++;
+      guidedAnswerUserScrolledAt = Date.now();
+    }
     clearFocusEasing();
     setNeedle(0);
     ui.root.removeAttribute('data-compass-pointing');
@@ -6175,6 +6188,12 @@
 
   function pointGuidedElement(el, label, caption, stepIndex) {
     if (!el || !visible(el)) return false;
+    // The visitor took over: keep showing the answer without moving the page
+    // or launching the emblem again.
+    if (emblemDismissed) {
+      if (caption && typeof setTopStripLine === 'function') setTopStripLine(caption);
+      return false;
+    }
     if (stopGuidedPointTracking) { stopGuidedPointTracking(); stopGuidedPointTracking = null; }
     var seq = ++guidedPointSeq;
     var runId = guidedAnswerRunId;
@@ -6210,7 +6229,7 @@
     }
     stopGuidedPointTracking = cleanup;
 
-    function live() { return !stopped && seq === guidedPointSeq && runId === guidedAnswerRunId; }
+    function live() { return !stopped && !emblemDismissed && seq === guidedPointSeq && runId === guidedAnswerRunId; }
 
     function schedule() {
       if (!live() || frame) return;
@@ -6386,7 +6405,7 @@
 
     // Keep pointer & needle locked to the highlighted element on scroll/resize.
     guidedAnswerResizeHandler = function () {
-      if (runId !== guidedAnswerRunId || !guidedAnswerActiveEl) return;
+      if (runId !== guidedAnswerRunId || !guidedAnswerActiveEl || emblemDismissed || !emblemOut) return;
       if (visible(guidedAnswerActiveEl)) {
         placeGuidedPointerAt(guidedAnswerActiveEl, '', 0);
         try { aimNeedleAt(guidedAnswerActiveEl); } catch (e) {}
@@ -7372,7 +7391,7 @@
     try { if (dockCtlEl) placeDockControls(); } catch (e) {}
     clearHeroTimers();
     clearTourSpots();
-    if (emblemOut) returnPointingEmblemHome();
+    if (emblemOut && !guidedAnswerRunning()) returnPointingEmblemHome();
     if (ui) ui.root.removeAttribute('data-hero-intro');
     var el = heroEl;
     heroEl = null;

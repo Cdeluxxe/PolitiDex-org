@@ -305,7 +305,7 @@ await test("Emblem points beside targets, moves target to target, and floats hom
       dockTarget: null,
       dockScrollY: 0,
       programmaticScrollUntil: 0,
-      stopGuidedPointTracking: null,
+      stopGuidedPointTracking: null, guidedPointSeq: 0, guidedAnswerUserScrolledAt: 0,
       prefersReducedMotion: () => reduced,
       aimNeedleAt() {},
       setNeedle() {},
@@ -402,10 +402,147 @@ await test("Emblem points beside targets, moves target to target, and floats hom
     assert.equal(env.api.isOut(), false, "typing returns the emblem home");
   }
 
-  // Clearing a highlight between steps must not send the emblem home.
-  assert.ok(/function clearHighlight\(\) \{\s*clearPointAndTeach\(\);\s*if \(!emblemOut\) undock\(\);/.test(js));
-  // The answer finishing schedules the idle return.
-  assert.ok(js.includes("scheduleEmblemIdleReturn();"));
+});
+
+
+await test("Full guided answer returns home after idle and stays home despite layout tracking", async () => {
+  const vm = await import("node:vm");
+  const js = read("compass-overlay.js");
+  const slice = (start, end) => {
+    const a = js.indexOf(start), b = js.indexOf(end, a + start.length);
+    assert.ok(a >= 0 && b > a, start);
+    return js.slice(a, b);
+  };
+  const fn = (name) => {
+    const a = js.indexOf("  function " + name + "(");
+    assert.ok(a >= 0, name);
+    return js.slice(a, js.indexOf("\n  }\n", a) + 4);
+  };
+  const source = [
+    slice("  var EMBLEM_IDLE_RETURN_MS = 7000;", "  function isSafeWalkthroughTapTarget(el) {"),
+    slice("  var GUIDED_ANSWER_KEY =", "  function executeGuidedAnswer("),
+    fn("undock"), fn("clearHighlight"), fn("highlightTarget"), fn("dockBeside"),
+  ].join("\n");
+
+  function env() {
+    let now = 100000;
+    let seq = 0;
+    const timers = new Map();
+    const listeners = [];
+    const rect = (left, top, width, height) => ({ left, top, width, height, right: left + width, bottom: top + height });
+    const classes = () => {
+      const set = new Set();
+      return { add: (...x) => x.forEach(v => set.add(v)), remove: (...x) => x.forEach(v => set.delete(v)), contains: x => set.has(x), toggle() {} };
+    };
+    const element = (r) => ({
+      style: {}, attributes: {}, classList: classes(), nodeType: 1, hidden: false, parentNode: null,
+      getBoundingClientRect: () => r, offsetWidth: r.width, offsetHeight: r.height,
+      setAttribute(k, v) { this.attributes[k] = String(v); },
+      getAttribute(k) { return k in this.attributes ? this.attributes[k] : null; },
+      removeAttribute(k) { delete this.attributes[k]; },
+      contains() { return false; },
+      scrollIntoView() {},
+      addEventListener(t, f) { listeners.push({ owner: "element", t, f }); },
+      removeEventListener() {},
+    });
+    const target = element(rect(300, 300, 600, 160));
+    const target2 = element(rect(300, 480, 600, 120));
+    const wrap = element(rect(1200, 700, 60, 60));
+    const orb = element(rect(1200, 700, 60, 60));
+    const rootEl = element(rect(1200, 700, 60, 60));
+    const body = element(rect(0, 0, 1280, 800));
+    const record = (owner) => ({
+      addEventListener(t, f) { listeners.push({ owner, t, f }); },
+      removeEventListener(t, f) { for (let i = listeners.length - 1; i >= 0; i--) if (listeners[i].owner === owner && listeners[i].t === t && listeners[i].f === f) listeners.splice(i, 1); },
+    });
+    let selected = target;
+    const doc = {
+      ...record("doc"), body, documentElement: element(rect(0, 0, 1280, 800)),
+      contains: () => true,
+      querySelectorAll: () => [],
+      querySelector: () => selected,
+      createElement: () => element(rect(0, 0, 100, 20)),
+      getElementById: () => null,
+    };
+    body.appendChild = () => {};
+    const addTimer = (f, ms = 0) => { const id = ++seq; timers.set(id, { f, at: now + Number(ms || 0) }); return id; };
+    const root = {
+      ...record("root"), innerWidth: 1280, innerHeight: 800, pageYOffset: 0,
+      getComputedStyle: () => ({ display: "block", visibility: "visible", overflowY: "visible" }),
+      requestAnimationFrame: f => addTimer(f, 16),
+      cancelAnimationFrame: id => timers.delete(id),
+      scrollTo() {},
+    };
+    class FakeDate extends Date { static now() { return now; } }
+    FakeDate.now = () => now;
+    const noop = () => {};
+    const ctx = {
+      console, doc, root, Date: FakeDate,
+      ui: { root: rootEl, orbWrap: wrap, orb },
+      setTimeout: addTimer, clearTimeout: id => timers.delete(id),
+      requestAnimationFrame: root.requestAnimationFrame,
+      introActive: false, dockTarget: null, dockScrollY: 0, programmaticScrollUntil: 0,
+      highlightEl: null, pillEl: null, pillTarget: null,
+      prefersReducedMotion: () => false,
+      readSettings: () => ({ roamingMode: "roam" }),
+      visible: el => !!el,
+      handsFreeOpenAncestors: noop, dismissBlockingWelcomeForPageNav: noop, collapseCompassPanelForPageNav: noop,
+      voiceMuted: () => true, setTopStripLine: noop, setGlimpse: noop, speak: noop, afterSpokenReply: noop,
+      aimNeedleAt: noop, setNeedle: noop, clearFocusEasing: noop, triggerScaleFocusEasing: noop,
+      clearPointAndTeach: noop, lookAtElement: noop, blinkEye: noop, placePill: noop,
+      describeTarget: () => "Record",
+    };
+    vm.createContext(ctx);
+    vm.runInContext(source + "\nthis.api={runGuidedAnswerPlan,isOut:()=>emblemOut};", ctx);
+    const advance = (ms) => {
+      const end = now + ms;
+      for (let guard = 0; guard < 10000; guard++) {
+        let next = null;
+        for (const [id, t] of timers) if (t.at <= end && (!next || t.at < next[1].at)) next = [id, t];
+        if (!next) break;
+        now = Math.max(now, next[1].at);
+        timers.delete(next[0]);
+        next[1].f();
+      }
+      now = end;
+    };
+    const fire = (t, ev = {}) => { for (const l of [...listeners]) if (l.t === t && listeners.includes(l)) l.f(ev); };
+    const start = () => {
+      selected = target;
+      ctx.api.runGuidedAnswerPlan({ steps: [{ id: "one", label: "Record", selectors: ["#record"], caption: "Here is the record." }], followup: "Want to see more?" }, "Here is the record.", false);
+    };
+    return { ctx, advance, fire, start, wrap, rootEl, target2, select: e => { selected = e; } };
+  }
+
+  for (const action of ["idle", "wheel", "pointerdown", "keydown"]) {
+    const e = env();
+    e.start();
+    e.advance(500);
+    assert.equal(e.ctx.api.isOut(), true, action + ": emblem flies out");
+    if (action === "idle") {
+      e.advance(2800);
+      assert.equal(e.rootEl.getAttribute("data-compass-guided"), "done");
+      assert.equal(e.ctx.api.isOut(), true, "remains beside target right after the answer");
+      e.advance(5000);
+      assert.equal(e.ctx.api.isOut(), true, "does not return before the idle timeout");
+      e.advance(4000);
+    } else {
+      e.fire(action, action === "keydown" ? { key: "a" } : { target: e.target2 });
+      e.advance(1000);
+    }
+    assert.equal(e.ctx.api.isOut(), false, action + ": emblem returns home");
+    e.fire("scroll", { target: e.ctx.doc });
+    e.fire("resize");
+    e.advance(10000);
+    assert.equal(e.ctx.api.isOut(), false, action + ": tracking must not launch the emblem again");
+    assert.equal(e.rootEl.getAttribute("data-docked"), null, action + ": dock attributes cleared");
+    assert.equal(e.rootEl.getAttribute("data-compass-pointing"), null);
+    assert.equal(e.wrap.style.left, "");
+
+    e.start();
+    e.advance(500);
+    assert.equal(e.ctx.api.isOut(), true, action + ": a new answer flies out again");
+  }
 });
 
 console.log("\n" + passed + " passed, 0 failed");
