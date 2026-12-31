@@ -44131,6 +44131,7 @@
     {
      "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
+     "l": "Would keep data centers paying for their own power, while excluding internet, cable and phone providers (Section 1(h), 1(i)).",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s5848enr/html/BILLS-119s5848enr.htm#:~:text=SEC.%201.",
      "r": "Sec. 1(h)"
@@ -44138,6 +44139,7 @@
     {
      "i": "Rebuild Roads & Bridges",
      "k": "infrastructure",
+     "l": "Would require landowner notice, land restoration and public meetings for new or upgraded power lines (Section 1(g)).",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s5848enr/html/BILLS-119s5848enr.htm#:~:text=SEC.%201.",
      "r": "Sec. 1(g)"
@@ -44145,6 +44147,7 @@
     {
      "i": "Tackle the Cost of Living",
      "k": "cost_living",
+     "l": "Would keep data centers paying for their own power and grid upgrades, sparing household electric bills (Section 1(i)).",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s5848enr/html/BILLS-119s5848enr.htm#:~:text=SEC.%201.",
      "r": "Sec. 1(h)"
@@ -44152,6 +44155,7 @@
     {
      "i": "Transparency & Anti-Corruption",
      "k": "gov_transparency",
+     "l": "Would make federal permits and approvals under the affordability and jobs law public (Section 1(f)(2)).",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s5848enr/html/BILLS-119s5848enr.htm#:~:text=SEC.%201.",
      "r": "Sec. 1(f)"

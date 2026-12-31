@@ -22157,13 +22157,13 @@
     // S. 5848 (Dec 2026): technical changes to Public Law 119-155, passed both chambers and
     // presented to the President Dec. 18, 2026; not yet law. Display only.
     'S. 5848|119|datacenter_power':
-      "Sec. 1(h) and 1(i): would keep the rule that data centers pay the full cost of the power built for them, and make clear that internet, cable and phone providers are not treated as data centers.",
+      "Would keep data centers paying for their own power, while excluding internet, cable and phone providers (Section 1(h), 1(i)).",
     'S. 5848|119|cost_living':
-      "Sec. 1(i): would keep the cost of power and grid upgrades built for data centers off household electric bills, while making clear internet, cable and phone providers are not covered.",
+      "Would keep data centers paying for their own power and grid upgrades, sparing household electric bills (Section 1(i)).",
     'S. 5848|119|gov_transparency':
-      "Sec. 1(f)(2): would require federal permits and approvals under the affordability and jobs law to be made public.",
+      "Would make federal permits and approvals under the affordability and jobs law public (Section 1(f)(2)).",
     'S. 5848|119|infrastructure':
-      "Sec. 1(g): would add landowner notice, land restoration and public meeting rules to federal permits for new or upgraded power lines.",
+      "Would require landowner notice, land restoration and public meetings for new or upgraded power lines (Section 1(g)).",
     'H.R. 8033|119|datacenter_power':
       "Would make data centers over 50 megawatts pay the full cost of the grid and power plants built for them, not other customers.",
     'H.R. 8241|119|datacenter_power':
