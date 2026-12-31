@@ -34263,6 +34263,1004 @@
             "note": "Signed April 15, 2026 and published April 20, 2026 at 91 FR 21237. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
           }
         ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 21241",
+        "title": "Authorizing Enbridge Pipelines (Southern Lights) L.L.C. To Operate and Maintain Existing Pipeline Facilities at Pembina County, North Dakota, at the International Boundary Between the United States and Canada",
+        "actedAt": "2026-04-15",
+        "publishedAt": "2026-04-20",
+        "term": "47",
+        "frCitation": "91 FR 21241",
+        "frDocumentNumber": "2026-07731",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/04/20/2026-07731/authorizing-enbridge-pipelines-southern-lights-llc-to-operate-and-maintain-existing-pipeline",
+        "sourceLabel": "Federal Register — Presidential Memorandum of April 15, 2026, 91 FR 21241",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-04-20",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 21241 document record, 91 FR 21241",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/04/20/2026-07731/authorizing-enbridge-pipelines-southern-lights-llc-to-operate-and-maintain-existing-pipeline",
+            "note": "Signed April 15, 2026 and published April 20, 2026 at 91 FR 21241. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 22429",
+        "title": "Eligibility of the Board of Peace To Receive Defense Articles and Defense Services Under the Foreign Assistance Act of 1961 and the Arms Export Control Act",
+        "actedAt": "2026-04-08",
+        "publishedAt": "2026-04-24",
+        "term": "47",
+        "frCitation": "91 FR 22429",
+        "frDocumentNumber": "2026-08126",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/04/24/2026-08126/eligibility-of-the-board-of-peace-to-receive-defense-articles-and-defense-services-under-the-foreign",
+        "sourceLabel": "Federal Register — Presidential Memorandum of April 8, 2026, 91 FR 22429",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-04-24",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 22429 document record, 91 FR 22429",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/04/24/2026-08126/eligibility-of-the-board-of-peace-to-receive-defense-articles-and-defense-services-under-the-foreign",
+            "note": "Signed April 8, 2026 and published April 24, 2026 at 91 FR 22429. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 18273",
+        "title": "Sequestration Order for Fiscal Year 2027 Pursuant to Section 251A of the Balanced Budget and Emergency Deficit Control Act, as Amended",
+        "actedAt": "2026-04-03",
+        "publishedAt": "2026-04-09",
+        "term": "47",
+        "frCitation": "91 FR 18273",
+        "frDocumentNumber": "2026-06962",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/04/09/2026-06962/sequestration-order-for-fiscal-year-2027-pursuant-to-section-251a-of-the-balanced-budget-and",
+        "sourceLabel": "Federal Register — Presidential Memorandum of April 3, 2026, 91 FR 18273",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-04-09",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 18273 document record, 91 FR 18273",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/04/09/2026-06962/sequestration-order-for-fiscal-year-2027-pursuant-to-section-251a-of-the-balanced-budget-and",
+            "note": "Signed April 3, 2026 and published April 9, 2026 at 91 FR 18273. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 3019",
+        "title": "Presidential Determination on Designation of the Republic of Peru as a Major Non-NATO Ally",
+        "actedAt": "2026-01-14",
+        "publishedAt": "2026-01-23",
+        "term": "47",
+        "frCitation": "91 FR 3019",
+        "frDocumentNumber": "2026-01422",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/01/23/2026-01422/presidential-determination-on-designation-of-the-republic-of-peru-as-a-major-non-nato-ally",
+        "sourceLabel": "Federal Register — Presidential Memorandum of January 14, 2026, 91 FR 3019",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-01-23",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 3019 document record, 91 FR 3019",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/01/23/2026-01422/presidential-determination-on-designation-of-the-republic-of-peru-as-a-major-non-nato-ally",
+            "note": "Signed January 14, 2026 and published January 23, 2026 at 91 FR 3019. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 3017",
+        "title": "Presidential Determination on Designation of the Kingdom of Saudi Arabia as a Major Non-NATO Ally",
+        "actedAt": "2026-01-13",
+        "publishedAt": "2026-01-23",
+        "term": "47",
+        "frCitation": "91 FR 3017",
+        "frDocumentNumber": "2026-01421",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/01/23/2026-01421/presidential-determination-on-designation-of-the-kingdom-of-saudi-arabia-as-a-major-non-nato-ally",
+        "sourceLabel": "Federal Register — Presidential Memorandum of January 13, 2026, 91 FR 3017",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-01-23",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 3017 document record, 91 FR 3017",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/01/23/2026-01421/presidential-determination-on-designation-of-the-kingdom-of-saudi-arabia-as-a-major-non-nato-ally",
+            "note": "Signed January 13, 2026 and published January 23, 2026 at 91 FR 3017. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 895",
+        "title": "Regarding the Acquisition of Certain Assets of EMCORE Corporation by HieFo Corporation",
+        "actedAt": "2026-01-02",
+        "publishedAt": "2026-01-08",
+        "term": "47",
+        "frCitation": "91 FR 895",
+        "frDocumentNumber": "2026-00248",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/01/08/2026-00248/regarding-the-acquisition-of-certain-assets-of-emcore-corporation-by-hiefo-corporation",
+        "sourceLabel": "Federal Register — Presidential Memorandum of January 2, 2026, 91 FR 895",
+        "issues": [
+          {
+            "issueKey": "china_policy",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Blocked a company controlled by a Chinese citizen from owning the digital chip and wafer design and fabrication business it bought from EMCORE Corporation in 2024, and ordered it to give up those assets, citing national security.",
+            "rationale": "The order prohibits the transaction and HieFo's ownership of any interest in the EMCORE assets, finding credible evidence that HieFo, controlled by a citizen of the People's Republic of China, might take action that threatens to impair national security."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-01-08",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 895 document record, 91 FR 895",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/01/08/2026-00248/regarding-the-acquisition-of-certain-assets-of-emcore-corporation-by-hiefo-corporation",
+            "note": "Signed January 2, 2026 and published January 8, 2026 at 91 FR 895. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 1661",
+        "title": "Delegation of Authority Under Section 614(a)(2) of the Foreign Assistance Act of 1961",
+        "actedAt": "2025-12-26",
+        "publishedAt": "2026-01-14",
+        "term": "47",
+        "frCitation": "91 FR 1661",
+        "frDocumentNumber": "2026-00698",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/01/14/2026-00698/delegation-of-authority-under-section-614a2-of-the-foreign-assistance-act-of-1961",
+        "sourceLabel": "Federal Register — Presidential Memorandum of December 26, 2025, 91 FR 1661",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-01-14",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 1661 document record, 91 FR 1661",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/01/14/2026-00698/delegation-of-authority-under-section-614a2-of-the-foreign-assistance-act-of-1961",
+            "note": "Signed December 26, 2025 and published January 14, 2026 at 91 FR 1661. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 58495",
+        "title": "Authorizing the General Services Administration To Modernize, Expand, and Continue To Operate and Maintain a Pedestrian and Vehicular International Border Crossing at the Lan Luis I Land Port of Entry",
+        "actedAt": "2025-12-10",
+        "publishedAt": "2025-12-16",
+        "term": "47",
+        "frCitation": "90 FR 58495",
+        "frDocumentNumber": "2025-23091",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/12/16/2025-23091/authorizing-the-general-services-administration-to-modernize-expand-and-continue-to-operate-and",
+        "sourceLabel": "Federal Register — Presidential Memorandum of December 10, 2025, 90 FR 58495",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-12-16",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 58495 document record, 90 FR 58495",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/12/16/2025-23091/authorizing-the-general-services-administration-to-modernize-expand-and-continue-to-operate-and",
+            "note": "Signed December 10, 2025 and published December 16, 2025 at 90 FR 58495. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 59713",
+        "title": "Presidential Determination With Respect to the Efforts of Foreign Governments Regarding Trafficking in Persons",
+        "actedAt": "2025-11-21",
+        "publishedAt": "2025-12-19",
+        "term": "47",
+        "frCitation": "90 FR 59713",
+        "frDocumentNumber": "2025-23569",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/12/19/2025-23569/presidential-determination-with-respect-to-the-efforts-of-foreign-governments-regarding-trafficking",
+        "sourceLabel": "Federal Register — Presidential Memorandum of November 21, 2025, 90 FR 59713",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-12-19",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 59713 document record, 90 FR 59713",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/12/19/2025-23569/presidential-determination-with-respect-to-the-efforts-of-foreign-governments-regarding-trafficking",
+            "note": "Signed November 21, 2025 and published December 19, 2025 at 90 FR 59713. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 54223",
+        "title": "Letter From the President to United States Steel Corporation Senior Vice President, General Counsel and Secretary Scot Duncan",
+        "actedAt": "2025-11-20",
+        "publishedAt": "2025-11-25",
+        "term": "47",
+        "frCitation": "90 FR 54223",
+        "frDocumentNumber": "2025-21204",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/11/25/2025-21204/letter-from-the-president-to-united-states-steel-corporation-senior-vice-president-general-counsel",
+        "sourceLabel": "Federal Register — Presidential Memorandum of November 20, 2025, 90 FR 54223",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-11-25",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 54223 document record, 90 FR 54223",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/11/25/2025-21204/letter-from-the-president-to-united-states-steel-corporation-senior-vice-president-general-counsel",
+            "note": "Signed November 20, 2025 and published November 25, 2025 at 90 FR 54223. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 59711",
+        "title": "Delegation of Authority Under Section 208(d)(6) of the Compact of Free Association Amendments Act of 2024",
+        "actedAt": "2025-11-20",
+        "publishedAt": "2025-12-19",
+        "term": "47",
+        "frCitation": "90 FR 59711",
+        "frDocumentNumber": "2025-23568",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/12/19/2025-23568/delegation-of-authority-under-section-208d6-of-the-compact-of-free-association-amendments-act-of",
+        "sourceLabel": "Federal Register — Presidential Memorandum of November 20, 2025, 90 FR 59711",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-12-19",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 59711 document record, 90 FR 59711",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/12/19/2025-23568/delegation-of-authority-under-section-208d6-of-the-compact-of-free-association-amendments-act-of",
+            "note": "Signed November 20, 2025 and published December 19, 2025 at 90 FR 59711. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 59709",
+        "title": "Presidential Determination Pursuant to Section 1245(d)(4)(B) and (C) of the National Defense Authorization Act for Fiscal Year 2012",
+        "actedAt": "2025-11-05",
+        "publishedAt": "2025-12-19",
+        "term": "47",
+        "frCitation": "90 FR 59709",
+        "frDocumentNumber": "2025-23567",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/12/19/2025-23567/presidential-determination-pursuant-to-section-1245d4b-and-c-of-the-national-defense-authorization",
+        "sourceLabel": "Federal Register — Presidential Memorandum of November 5, 2025, 90 FR 59709",
+        "issues": [
+          {
+            "issueKey": "iran_policy",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Found that oil supplies from countries other than Iran are sufficient to allow a significant cut in purchases of Iranian oil, keeping the basis for sanctions on Iran's oil sales in place, as earlier determinations also found.",
+            "rationale": "The determination finds, as earlier determinations also found, that there is a sufficient supply of petroleum and petroleum products from countries other than Iran to permit a significant reduction in the volume purchased from Iran. This sustains pressure on Iran's oil revenue, recorded as advances on iran_policy."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-12-19",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 59709 document record, 90 FR 59709",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/12/19/2025-23567/presidential-determination-pursuant-to-section-1245d4b-and-c-of-the-national-defense-authorization",
+            "note": "Signed November 5, 2025 and published December 19, 2025 at 90 FR 59709. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 48167",
+        "title": "Decision of the President and Statement of Reasons",
+        "actedAt": "2025-10-06",
+        "publishedAt": "2025-10-08",
+        "term": "47",
+        "frCitation": "90 FR 48167",
+        "frDocumentNumber": "2025-19510",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/10/08/2025-19510/decision-of-the-president-and-statement-of-reasons",
+        "sourceLabel": "Federal Register — Presidential Memorandum of October 6, 2025, 90 FR 48167",
+        "issues": [
+          {
+            "issueKey": "permitting_reform",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Approved the Ambler Road project in Alaska on appeal and told federal agencies to promptly issue the authorizations needed to build it.",
+            "rationale": "The decision approves the applicant's appeal under section 1106(a) of ANILCA and the 2016 revised application for the Ambler Road Project, and directs each Federal agency concerned to promptly issue the necessary authorizations."
+          },
+          {
+            "issueKey": "infrastructure",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Approved building the Ambler Road, a transportation system in Alaska, and ordered agencies to issue the permits for it.",
+            "rationale": "The decision approves the application for a transportation system known as the Ambler Road Project."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-10-08",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 48167 document record, 90 FR 48167",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/10/08/2025-19510/decision-of-the-president-and-statement-of-reasons",
+            "note": "Signed October 6, 2025 and published October 8, 2025 at 90 FR 48167. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 49005",
+        "title": "Presidential Determination on Refugee Admissions for Fiscal Year 2026",
+        "actedAt": "2025-09-30",
+        "publishedAt": "2025-10-31",
+        "term": "47",
+        "frCitation": "90 FR 49005",
+        "frDocumentNumber": "2025-19752",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/10/31/2025-19752/presidential-determination-on-refugee-admissions-for-fiscal-year-2026",
+        "sourceLabel": "Federal Register — Presidential Memorandum of September 30, 2025, 90 FR 49005",
+        "issues": [
+          {
+            "issueKey": "immig_legal",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Set the fiscal year 2026 refugee admissions ceiling at up to 7,500, with admissions allocated primarily to Afrikaners from South Africa under Executive Order 14204 and other victims of unjust discrimination.",
+            "rationale": "The determination authorizes the admission of up to 7,500 refugees during fiscal year 2026. Recorded as opposes on immig_legal, matching how the fiscal year 2021 ceiling of up to 15,000 was recorded."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-10-31",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 49005 document record, 90 FR 49005",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/10/31/2025-19752/presidential-determination-on-refugee-admissions-for-fiscal-year-2026",
+            "note": "Signed September 30, 2025 and published October 31, 2025 at 90 FR 49005. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 49007",
+        "title": "Presidential Determination on Transferring the United States Program of Initial Refugee Resettlement",
+        "actedAt": "2025-09-30",
+        "publishedAt": "2025-10-31",
+        "term": "47",
+        "frCitation": "90 FR 49007",
+        "frDocumentNumber": "2025-19753",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/10/31/2025-19753/presidential-determination-on-transferring-the-united-states-program-of-initial-refugee-resettlement",
+        "sourceLabel": "Federal Register — Presidential Memorandum of September 30, 2025, 90 FR 49007",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-10-31",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 49007 document record, 90 FR 49007",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/10/31/2025-19753/presidential-determination-on-transferring-the-united-states-program-of-initial-refugee-resettlement",
+            "note": "Signed September 30, 2025 and published October 31, 2025 at 90 FR 49007. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 47225",
+        "title": "Countering Domestic Terrorism and Organized Political Violence",
+        "actedAt": "2025-09-25",
+        "publishedAt": "2025-09-30",
+        "term": "47",
+        "frCitation": "90 FR 47225",
+        "frDocumentNumber": "2025-19141",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/09/30/2025-19141/countering-domestic-terrorism-and-organized-political-violence",
+        "sourceLabel": "Federal Register — Presidential Memorandum of September 25, 2025, 90 FR 47225",
+        "issues": [
+          {
+            "issueKey": "tough_on_crime",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Ordered federal terrorism task forces to investigate and prosecute groups behind political violence, let the Attorney General recommend designating them as domestic terrorist organizations, and made domestic terrorism a national priority for law enforcement grants.",
+            "rationale": "Section 2 directs the Joint Terrorism Task Forces to investigate, prosecute and disrupt entities engaged in political violence; section 3 allows recommendations for domestic terrorist organization designations; section 4 designates domestic terrorism a national priority area for grant funding."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-09-30",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 47225 document record, 90 FR 47225",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/09/30/2025-19141/countering-domestic-terrorism-and-organized-political-violence",
+            "note": "Signed September 25, 2025 and published September 30, 2025 at 90 FR 47225. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 46317",
+        "title": "Designating Antifa as a Domestic Terrorist Organization",
+        "actedAt": "2025-09-22",
+        "publishedAt": "2025-09-25",
+        "term": "47",
+        "frCitation": "90 FR 46317",
+        "frDocumentNumber": "2025-18709",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/09/25/2025-18709/designating-antifa-as-a-domestic-terrorist-organization",
+        "sourceLabel": "Federal Register — Presidential Memorandum of September 22, 2025, 90 FR 46317",
+        "issues": [
+          {
+            "issueKey": "tough_on_crime",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Designated Antifa a domestic terrorist organization and ordered agencies to use all applicable authorities to investigate, disrupt and dismantle its illegal operations, including prosecutions.",
+            "rationale": "The order designates Antifa as a domestic terrorist organization and directs departments and agencies to investigate, disrupt, and dismantle illegal operations conducted by Antifa, including investigatory and prosecutorial actions."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-09-25",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 46317 document record, 90 FR 46317",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/09/25/2025-18709/designating-antifa-as-a-domestic-terrorist-organization",
+            "note": "Signed September 22, 2025 and published September 25, 2025 at 90 FR 46317. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 44953",
+        "title": "Presidential Determination on Major Drug Transit or Major Illicit Drug Producing Countries for Fiscal Year 2026",
+        "actedAt": "2025-09-08",
+        "publishedAt": "2025-09-17",
+        "term": "47",
+        "frCitation": "90 FR 44953",
+        "frDocumentNumber": "2025-18078",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/09/17/2025-18078/presidential-determination-on-major-drug-transit-or-major-illicit-drug-producing-countries-for",
+        "sourceLabel": "Federal Register — Presidential Memorandum of September 8, 2025, 90 FR 44953",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-09-17",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 44953 document record, 90 FR 44953",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/09/17/2025-18078/presidential-determination-on-major-drug-transit-or-major-illicit-drug-producing-countries-for",
+            "note": "Signed September 8, 2025 and published September 17, 2025 at 90 FR 44953. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 41499",
+        "title": "Authorizing Cameron County, Texas, To Construct, Maintain, and Operate a Pedestrian Border Crossing at the Gateway International Bridge Land Port of Entry",
+        "actedAt": "2025-08-20",
+        "publishedAt": "2025-08-25",
+        "term": "47",
+        "frCitation": "90 FR 41499",
+        "frDocumentNumber": "2025-16320",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/08/25/2025-16320/authorizing-cameron-county-texas-to-construct-maintain-and-operate-a-pedestrian-border-crossing-at",
+        "sourceLabel": "Federal Register — Presidential Memorandum of August 20, 2025, 90 FR 41499",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-08-25",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 41499 document record, 90 FR 41499",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/08/25/2025-16320/authorizing-cameron-county-texas-to-construct-maintain-and-operate-a-pedestrian-border-crossing-at",
+            "note": "Signed August 20, 2025 and published August 25, 2025 at 90 FR 41499. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 40021",
+        "title": "Extension of Waiver of Section 907 of the FREEDOM Support Act with Respect to Assistance to the Government of Azerbaijan",
+        "actedAt": "2025-08-08",
+        "publishedAt": "2025-08-15",
+        "term": "47",
+        "frCitation": "90 FR 40021",
+        "frDocumentNumber": "2025-15682",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/08/15/2025-15682/extension-of-waiver-of-section-907-of-the-freedom-support-act-with-respect-to-assistance-to-the",
+        "sourceLabel": "Federal Register — Presidential Memorandum of August 8, 2025, 90 FR 40021",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-08-15",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 40021 document record, 90 FR 40021",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/08/15/2025-15682/extension-of-waiver-of-section-907-of-the-freedom-support-act-with-respect-to-assistance-to-the",
+            "note": "Signed August 8, 2025 and published August 15, 2025 at 90 FR 40021. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 40023",
+        "title": "Establishing a Trump Route for International Peace and Prosperity Working Group",
+        "actedAt": "2025-08-08",
+        "publishedAt": "2025-08-15",
+        "term": "47",
+        "frCitation": "90 FR 40023",
+        "frDocumentNumber": "2025-15683",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/08/15/2025-15683/establishing-a-trump-route-for-international-peace-and-prosperity-working-group",
+        "sourceLabel": "Federal Register — Presidential Memorandum of August 8, 2025, 90 FR 40023",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-08-15",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 40023 document record, 90 FR 40023",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/08/15/2025-15683/establishing-a-trump-route-for-international-peace-and-prosperity-working-group",
+            "note": "Signed August 8, 2025 and published August 15, 2025 at 90 FR 40023. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 40013",
+        "title": "Delegation of Authority Under Section 404 (c) of the Child Soldiers Prevention Act of 2008",
+        "actedAt": "2025-08-04",
+        "publishedAt": "2025-08-15",
+        "term": "47",
+        "frCitation": "90 FR 40013",
+        "frDocumentNumber": "2025-15656",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/08/15/2025-15656/delegation-of-authority-under-section-404-c-of-the-child-soldiers-prevention-act-of-2008",
+        "sourceLabel": "Federal Register — Presidential Memorandum of August 4, 2025, 90 FR 40013",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-08-15",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 40013 document record, 90 FR 40013",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/08/15/2025-15656/delegation-of-authority-under-section-404-c-of-the-child-soldiers-prevention-act-of-2008",
+            "note": "Signed August 4, 2025 and published August 15, 2025 at 90 FR 40013. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 40019",
+        "title": "Presidential Determination and Certification with Respect to the Child Soldiers Prevention Act of 2008",
+        "actedAt": "2025-08-04",
+        "publishedAt": "2025-08-15",
+        "term": "47",
+        "frCitation": "90 FR 40019",
+        "frDocumentNumber": "2025-15680",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/08/15/2025-15680/presidential-determination-and-certification-with-respect-to-the-child-soldiers-prevention-act-of",
+        "sourceLabel": "Federal Register — Presidential Memorandum of August 4, 2025, 90 FR 40019",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-08-15",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 40019 document record, 90 FR 40019",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/08/15/2025-15680/presidential-determination-and-certification-with-respect-to-the-child-soldiers-prevention-act-of",
+            "note": "Signed August 4, 2025 and published August 15, 2025 at 90 FR 40019. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 31125",
+        "title": "Regarding the Acquisition of Jupiter Systems, LLC by Suirui International Co., Limited",
+        "actedAt": "2025-07-08",
+        "publishedAt": "2025-07-11",
+        "term": "47",
+        "frCitation": "90 FR 31125",
+        "frDocumentNumber": "2025-13123",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/07/11/2025-13123/regarding-the-acquisition-of-jupiter-systems-llc-by-suirui-international-co-limited",
+        "sourceLabel": "Federal Register — Presidential Memorandum of July 8, 2025, 90 FR 31125",
+        "issues": [
+          {
+            "issueKey": "china_policy",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Blocked the purchase of Jupiter Systems by Suirui International, a subsidiary of a Chinese company, and ordered the buyers to give up their interest, citing national security.",
+            "rationale": "The order prohibits the transaction and ownership by the purchasers, Suirui Group of China and Suirui International of Hong Kong, of any interest in Jupiter, finding credible evidence the acquisition might threaten national security."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-07-11",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 31125 document record, 90 FR 31125",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/07/11/2025-13123/regarding-the-acquisition-of-jupiter-systems-llc-by-suirui-international-co-limited",
+            "note": "Signed July 8, 2025 and published July 11, 2025 at 90 FR 31125. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 29401",
+        "title": "Authorizing Junction Pipeline Company, LLC To Construct, Connect, Operate, and Maintain Pipeline Facilities at Toole County, Montana, at the International Boundary Between the United States and Canada",
+        "actedAt": "2025-06-30",
+        "publishedAt": "2025-07-03",
+        "term": "47",
+        "frCitation": "90 FR 29401",
+        "frDocumentNumber": "2025-12509",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/07/03/2025-12509/authorizing-junction-pipeline-company-llc-to-construct-connect-operate-and-maintain-pipeline",
+        "sourceLabel": "Federal Register — Presidential Memorandum of June 30, 2025, 90 FR 29401",
+        "issues": [
+          {
+            "issueKey": "energy_production",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Granted Junction Pipeline Company a permit to build and run a new pipeline crossing at the Canadian border in Toole County, Montana, to import crude oil from Canada.",
+            "rationale": "The permit grants permission to construct, connect, operate and maintain pipeline border facilities for the import from Canada of crude oil."
+          },
+          {
+            "issueKey": "permitting_reform",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Approved a cross-border permit for a new oil pipeline crossing in Montana.",
+            "rationale": "A presidential permit is the federal approval required for cross-border pipeline facilities; granting it allows construction of the new crossing."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-07-03",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 29401 document record, 90 FR 29401",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/07/03/2025-12509/authorizing-junction-pipeline-company-llc-to-construct-connect-operate-and-maintain-pipeline",
+            "note": "Signed June 30, 2025 and published July 3, 2025 at 90 FR 29401. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 29405",
+        "title": "Authorizing South Bow (USA) LP To Operate and Maintain Pipeline Facilities at Cavalier County, North Dakota, at the International Boundary Between the United States and Canada",
+        "actedAt": "2025-06-30",
+        "publishedAt": "2025-07-03",
+        "term": "47",
+        "frCitation": "90 FR 29405",
+        "frDocumentNumber": "2025-12510",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/07/03/2025-12510/authorizing-south-bow-usa-lp-to-operate-and-maintain-pipeline-facilities-at-cavalier-county-north",
+        "sourceLabel": "Federal Register — Presidential Memorandum of June 30, 2025, 90 FR 29405",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-07-03",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 29405 document record, 90 FR 29405",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/07/03/2025-12510/authorizing-south-bow-usa-lp-to-operate-and-maintain-pipeline-facilities-at-cavalier-county-north",
+            "note": "Signed June 30, 2025 and published July 3, 2025 at 90 FR 29405. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 29409",
+        "title": "Authorizing Steel Reef US Pipelines LLC To Operate and Maintain Pipeline Facilities at Burke County, North Dakota, at the International Boundary Between the United States and Canada",
+        "actedAt": "2025-06-30",
+        "publishedAt": "2025-07-03",
+        "term": "47",
+        "frCitation": "90 FR 29409",
+        "frDocumentNumber": "2025-12511",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/07/03/2025-12511/authorizing-steel-reef-us-pipelines-llc-to-operate-and-maintain-pipeline-facilities-at-burke-county",
+        "sourceLabel": "Federal Register — Presidential Memorandum of June 30, 2025, 90 FR 29409",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-07-03",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 29409 document record, 90 FR 29409",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/07/03/2025-12511/authorizing-steel-reef-us-pipelines-llc-to-operate-and-maintain-pipeline-facilities-at-burke-county",
+            "note": "Signed June 30, 2025 and published July 3, 2025 at 90 FR 29409. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 27435",
+        "title": "Presidential Permit Authorizing the City of Eagle Pass, Texas, To Expand and Continue To Maintain and Operate a Vehicular and Pedestrian Border Crossing at the Camino Real International Bridge Land Port of Entry",
+        "actedAt": "2025-06-20",
+        "publishedAt": "2025-06-26",
+        "term": "47",
+        "frCitation": "90 FR 27435",
+        "frDocumentNumber": "2025-11905",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/06/26/2025-11905/presidential-permit-authorizing-the-city-of-eagle-pass-texas-to-expand-and-continue-to-maintain-and",
+        "sourceLabel": "Federal Register — Presidential Memorandum of June 20, 2025, 90 FR 27435",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-06-26",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 27435 document record, 90 FR 27435",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/06/26/2025-11905/presidential-permit-authorizing-the-city-of-eagle-pass-texas-to-expand-and-continue-to-maintain-and",
+            "note": "Signed June 20, 2025 and published June 26, 2025 at 90 FR 27435. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 26185",
+        "title": "Regarding the Proposed Acquisition of United States Steel Corporation by Nippon Steel Corporation",
+        "actedAt": "2025-06-13",
+        "publishedAt": "2025-06-20",
+        "term": "47",
+        "frCitation": "90 FR 26185",
+        "frDocumentNumber": "2025-11372",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/06/20/2025-11372/regarding-the-proposed-acquisition-of-united-states-steel-corporation-by-nippon-steel-corporation",
+        "sourceLabel": "Federal Register — Presidential Memorandum of June 13, 2025, 90 FR 26185",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-06-20",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 26185 document record, 90 FR 26185",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/06/20/2025-11372/regarding-the-proposed-acquisition-of-united-states-steel-corporation-by-nippon-steel-corporation",
+            "note": "Signed June 13, 2025 and published June 20, 2025 at 90 FR 26185. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 26189",
+        "title": "Authorizing the City of Laredo, Texas, To Expand and Continue To Maintain, and Operate a Vehicular Border Crossing at the Laredo-Colombia Solidarity International Bridge Land Port of Entry",
+        "actedAt": "2025-06-13",
+        "publishedAt": "2025-06-20",
+        "term": "47",
+        "frCitation": "90 FR 26189",
+        "frDocumentNumber": "2025-11389",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/06/20/2025-11389/authorizing-the-city-of-laredo-texas-to-expand-and-continue-to-maintain-and-operate-a-vehicular",
+        "sourceLabel": "Federal Register — Presidential Memorandum of June 13, 2025, 90 FR 26189",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-06-20",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 26189 document record, 90 FR 26189",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/06/20/2025-11389/authorizing-the-city-of-laredo-texas-to-expand-and-continue-to-maintain-and-operate-a-vehicular",
+            "note": "Signed June 13, 2025 and published June 20, 2025 at 90 FR 26189. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 26171",
+        "title": "Authorizing Green Corridors, LLC, To Construct, Maintain, and Operate a Commercial Elevated Guideway Border Crossing Near Laredo, Texas, at the International Boundary Between the United States and Mexico",
+        "actedAt": "2025-06-09",
+        "publishedAt": "2025-06-18",
+        "term": "47",
+        "frCitation": "90 FR 26171",
+        "frDocumentNumber": "2025-11354",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/06/18/2025-11354/authorizing-green-corridors-llc-to-construct-maintain-and-operate-a-commercial-elevated-guideway",
+        "sourceLabel": "Federal Register — Presidential Memorandum of June 9, 2025, 90 FR 26171",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-06-18",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 26171 document record, 90 FR 26171",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/06/18/2025-11354/authorizing-green-corridors-llc-to-construct-maintain-and-operate-a-commercial-elevated-guideway",
+            "note": "Signed June 9, 2025 and published June 18, 2025 at 90 FR 26171. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 24045",
+        "title": "Sequestration Order for Fiscal Year 2026 Pursuant to Section 251A of the Balanced Budget and Emergency Deficit Control Act, as Amended",
+        "actedAt": "2025-05-30",
+        "publishedAt": "2025-06-05",
+        "term": "47",
+        "frCitation": "90 FR 24045",
+        "frDocumentNumber": "2025-10392",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/06/05/2025-10392/sequestration-order-for-fiscal-year-2026-pursuant-to-section-251a-of-the-balanced-budget-and",
+        "sourceLabel": "Federal Register — Presidential Memorandum of May 30, 2025, 90 FR 24045",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-06-05",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 24045 document record, 90 FR 24045",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/06/05/2025-10392/sequestration-order-for-fiscal-year-2026-pursuant-to-section-251a-of-the-balanced-budget-and",
+            "note": "Signed May 30, 2025 and published June 5, 2025 at 90 FR 24045. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 23853",
+        "title": "Unified Command Plan Change",
+        "actedAt": "2025-05-23",
+        "publishedAt": "2025-06-04",
+        "term": "47",
+        "frCitation": "90 FR 23853",
+        "frDocumentNumber": "2025-10323",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/06/04/2025-10323/unified-command-plan-change",
+        "sourceLabel": "Federal Register — Presidential Memorandum of May 23, 2025, 90 FR 23853",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-06-04",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 23853 document record, 90 FR 23853",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/06/04/2025-10323/unified-command-plan-change",
+            "note": "Signed May 23, 2025 and published June 4, 2025 at 90 FR 23853. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 22835",
+        "title": "Presidential Determination Pursuant to Section 1245(d)(4)(B) and (C) of the National Defense Authorization Act for Fiscal Year 2012",
+        "actedAt": "2025-05-12",
+        "publishedAt": "2025-05-29",
+        "term": "47",
+        "frCitation": "90 FR 22835",
+        "frDocumentNumber": "2025-09872",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/05/29/2025-09872/presidential-determination-pursuant-to-section-1245d4b-and-c-of-the-national-defense-authorization",
+        "sourceLabel": "Federal Register — Presidential Memorandum of May 12, 2025, 90 FR 22835",
+        "issues": [
+          {
+            "issueKey": "iran_policy",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Found that oil supplies from countries other than Iran are sufficient to allow a significant cut in purchases of Iranian oil, keeping the basis for sanctions on Iran's oil sales in place, as earlier determinations also found.",
+            "rationale": "The determination finds, as earlier determinations also found, that there is a sufficient supply of petroleum and petroleum products from countries other than Iran to permit a significant reduction in the volume purchased from Iran. This sustains pressure on Iran's oil revenue, recorded as advances on iran_policy."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-05-29",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 22835 document record, 90 FR 22835",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/05/29/2025-09872/presidential-determination-pursuant-to-section-1245d4b-and-c-of-the-national-defense-authorization",
+            "note": "Signed May 12, 2025 and published May 29, 2025 at 90 FR 22835. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 13045",
+        "title": "Revisions to the 2022 Unified Command Plan",
+        "actedAt": "2025-03-14",
+        "publishedAt": "2025-03-20",
+        "term": "47",
+        "frCitation": "90 FR 13045",
+        "frDocumentNumber": "2025-04869",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/03/20/2025-04869/revisions-to-the-2022-unified-command-plan",
+        "sourceLabel": "Federal Register — Presidential Memorandum of March 14, 2025, 90 FR 13045",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-03-20",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 13045 document record, 90 FR 13045",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/03/20/2025-04869/revisions-to-the-2022-unified-command-plan",
+            "note": "Signed March 14, 2025 and published March 20, 2025 at 90 FR 13045. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 8477",
+        "title": "Memorandum To Resolve the Backlog of Security Clearances for Executive Office of the President Personnel",
+        "actedAt": "2025-01-20",
+        "publishedAt": "2025-01-30",
+        "term": "47",
+        "frCitation": "90 FR 8477",
+        "frDocumentNumber": "2025-02033",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/01/30/2025-02033/memorandum-to-resolve-the-backlog-of-security-clearances-for-executive-office-of-the-president",
+        "sourceLabel": "Federal Register — Presidential Memorandum of January 20, 2025, 90 FR 8477",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-01-30",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 8477 document record, 90 FR 8477",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/01/30/2025-02033/memorandum-to-resolve-the-backlog-of-security-clearances-for-executive-office-of-the-president",
+            "note": "Signed January 20, 2025 and published January 30, 2025 at 90 FR 8477. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 8485",
+        "title": "Promoting Beautiful Federal Civic Architecture",
+        "actedAt": "2025-01-20",
+        "publishedAt": "2025-01-30",
+        "term": "47",
+        "frCitation": "90 FR 8485",
+        "frDocumentNumber": "2025-02037",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/01/30/2025-02037/promoting-beautiful-federal-civic-architecture",
+        "sourceLabel": "Federal Register — Presidential Memorandum of January 20, 2025, 90 FR 8485",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-01-30",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 8485 document record, 90 FR 8485",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/01/30/2025-02037/promoting-beautiful-federal-civic-architecture",
+            "note": "Signed January 20, 2025 and published January 30, 2025 at 90 FR 8485. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 86 FR 29927",
+        "title": "Sequestration Order for Fiscal Year 2022 Pursuant to Section 251A of the Balanced Budget and Emergency Deficit Control Act, as Amended",
+        "actedAt": "2021-05-28",
+        "publishedAt": "2021-06-03",
+        "term": "45",
+        "frCitation": "86 FR 29927",
+        "frDocumentNumber": "2021-11819",
+        "sourceUrl": "https://www.federalregister.gov/documents/2021/06/03/2021-11819/sequestration-order-for-fiscal-year-2022-pursuant-to-section-251a-of-the-balanced-budget-and",
+        "sourceLabel": "Federal Register — Presidential Memorandum of May 28, 2021, 86 FR 29927",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2021-06-03",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 86 FR 29927 document record, 86 FR 29927",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/06/03/2021-11819/sequestration-order-for-fiscal-year-2022-pursuant-to-section-251a-of-the-balanced-budget-and",
+            "note": "Signed May 28, 2021 and published June 3, 2021 at 86 FR 29927. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
       }
     ]
   };
