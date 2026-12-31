@@ -456,7 +456,7 @@
 
     // ── TWO MODES, ONE BOX ────────────────────────────────────────────────
     // WHAT WAS WRONG. One list called "Issues & Hot Topics" held four different
-    // kinds of thing at once: /i/<key> issue files, the thirteen core bundles,
+    // kinds of thing at once: /i/<key> issue files, the fourteen core bundles,
     // Spotlights, and whatever names happened to fuzzy-match. Typed "land pres",
     // a reader asking what the RECORD says about public lands got a wildfire
     // Spotlight first, because a deep local investigation and a formal issue file
@@ -690,7 +690,9 @@
       // The measures lane and the roster arrive outside the epoch's knowledge, so
       // the index key rides with it: a rebuild is exactly when a cached zero has
       // to be re-asked.
-      var ck = id + '||' + ep + '||' + indexKey;
+      var lens = 'all';
+      try { var VR = window.PDXVotingRecord; if (VR && typeof VR.billFocusLens === 'function') lens = VR.billFocusLens() || 'all'; } catch (eL) {}
+      var ck = id + '||' + ep + '||' + indexKey + '||' + lens;
       if (_rdEpoch !== ep) { _rdCache = {}; _rdEpoch = ep; }
       if (_rdCache[ck]) return _rdCache[ck];
       var out = { acts: 0, issues: 0, chars: 0, answered: false };
@@ -972,7 +974,7 @@
     // ── build the search index (people + issues), memoized ────────────
     var index = null, indexKey = '', relCache = {};
     function buildIndex() {
-      // `issues` is Spotlights only now. The thirteen bundles are `families` and
+      // `issues` is Spotlights only now. The fourteen bundles are `families` and
       // the register's own keys are `files`, because the toggle above renders
       // them as three separate answers and one mixed array cannot be ordered
       // three ways at once.
@@ -1105,7 +1107,7 @@
       // ── THE ISSUE FILES, REACHABLE AS THEMSELVES ────────────────────────
       // `lands_preserve` is a published key with a label, a chip and mapped
       // measures, and it had no row in this index at all: the eye only ever
-      // scanned the thirteen bundles, so a query that named a key got whichever
+      // scanned the fourteen bundles, so a query that named a key got whichever
       // bundle's curated keywords happened to contain the word. Every published
       // ISSUE_MAP key is a row here, filed under `file`, and the row's address is
       // the key's own /i/<key>.
@@ -2829,9 +2831,23 @@
     // A bill / measure from the Legislation library. Clicking opens the rich in-app
     // bill detail panel (PDXBills.open → PDXBillDetail), where the omnibus breakdown,
     // sponsors, member actions and related Spotlights live.
-    function billStatusLabel(s) {
-      var M = { introduced: 'Introduced', passed_house: 'Passed House', passed_senate: 'Passed Senate', passed_both: 'Passed both chambers', enacted: 'Enacted', failed: 'Failed', vetoed: 'Vetoed', pending: 'Pending', adopted: 'Adopted', confirmed: 'Confirmed' };
-      return M[s] || '';
+    function plainStatus(st, m) {
+      st = String(st || ''); m = m || {};
+      var num = String(m.number || m.n || ''), type = String(m.measureType || m.type || ''), ch = String(m.chamber || m.c || '').toLowerCase();
+      var sit = String(m.sit || m.sitting || m.congress || m.s || '');
+      if (st === 'vetoed') return (ch && !/^(house|senate|joint|executive)$/.test(ch)) || (sit && !/^\d+$/.test(sit)) ? 'Passed the Legislature, vetoed' : 'Passed Congress, vetoed';
+      if ((st === 'enacted' || st === 'issued') && (ch === 'executive' || /^(executive_order|proclamation|memorandum|directive|executive_action)$/.test(type))) return 'Issued';
+      if (/^[HS]\.?\s*Con\.?\s*Res/i.test(num)) {
+        if (/^(adopted|agreed_to|passed_both|enacted)$/.test(st)) return "Adopted (doesn't go to the president)";
+        if (st === 'passed_house') return 'Passed House';
+        if (st === 'passed_senate') return 'Passed Senate';
+      }
+      if (st === 'agreed_to' || st === 'adopted') return 'Adopted';
+      return '';
+    }
+    function billStatusLabel(s, e) {
+      var M = { introduced: 'Introduced', passed_house: 'Passed House', passed_senate: 'Passed Senate', passed_both: 'Passed both chambers', enacted: 'Enacted', failed: 'Failed', vetoed: 'Passed Congress, vetoed', pending: 'Pending', adopted: 'Adopted', agreed_to: 'Adopted', confirmed: 'Confirmed' };
+      return (e && plainStatus(s, e)) || M[s] || '';
     }
     // The topics a measure is mapped to, as chips rather than as one more clause on
     // the end of the sub line. Read-only labels, not doors: the row itself already
@@ -2884,7 +2900,7 @@
       return '/b/' + encodeURIComponent(String(sitting)) + '/' + encodeURIComponent(String(number));
     }
     function billItem(e, q, terms, idx) {
-      var st = billStatusLabel(e.status);
+      var st = billStatusLabel(e.status, e);
       var badge = st ? '<span class="pdx-eye-tag pdx-eye-tag--src">' + esc(st) + '</span>' : '';
       var meta = billTopicChips(e) + badge + personalBadge(e);
       var shown = e.title;
@@ -3454,7 +3470,7 @@
     // Three things were wrong at once and only one of them was the fuzzy match:
     //   · `lands_preserve` IS a tracked key, with a label, a chip and formal acts
     //     filed against it. It was unreachable as itself, because the issue search
-    //     only scans the thirteen bundles and their member keys and no bundle
+    //     only scans the fourteen bundles and their member keys and no bundle
     //     lists it.
     //   · the ranking that DID answer is the word-vs-action lane. A person with no
     //     stated position on an issue cannot be inconsistent about it, so ordering
@@ -3574,7 +3590,7 @@
       try { m = (typeof D.issueMeasures === 'function' ? (D.issueMeasures(key) || []) : []).length; } catch (e) { m = 0; }
       var lens = keyIsBundle
         ? esc(key) + ' · one of the thirteen' + (inside ? ' · ' + inside + ' keys inside it' : '')
-        : esc(key) + (parent ? ' · inside ' + esc(parent) : ' · in none of the thirteen bundles');
+        : esc(key) + (parent ? ' · inside ' + esc(parent) : ' · in none of the fourteen bundles');
       var say = keyIsBundle
         ? 'A bundle, not a single key. The desk opens its inventory and the keys ' +
           'filed under it; pick one and the record on it is read out — who advanced ' +

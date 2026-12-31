@@ -127,11 +127,82 @@ check("client offline fallback skips Sunlight for EO questions", /if \(isExecOrd
 
 
 console.log("4. One welcome modal at a time + dock controls clear of 'Not right now'");
-check("Compass hello refuses to open while the main PolitiDex welcome is open",
-  /function startHeroIntro\(opts\) \{[\s\S]{0,400}if \(welcomeOpen\(\)\) \{\s*try \{ waitForWelcomeDismissal\(\); \}/.test(js));
-check("first-visit weave no longer starts the Compass hello as Welcome appears",
-  !/onWelcomeShown\(\)[\s\S]{0,400}playWelcomeVoiceIntro\(\);/.test(js) &&
-  /setOverWelcome\(true\);\s*\/\/ Only one welcome at a time[\s\S]{0,300}waitForWelcomeDismissal\(\);/.test(js));
+{
+  const vm = await import("node:vm");
+  const fn = (name) => {
+    const i = js.indexOf("  function " + name + "(");
+    if (i < 0) throw new Error("missing function " + name);
+    return js.slice(i, js.indexOf("\n  }\n", i) + 4);
+  };
+  // Run the real coordination functions against a small stand-in for the page.
+  const make = (opts = {}) => {
+    const log = [];
+    const c = {
+      ui: { root: { getAttribute: () => opts.chat ? "chat" : "idle", setAttribute() {}, removeAttribute() {} } },
+      heroActive: false, heroEl: null, heroLeadWelcome: !!opts.lead, heroNoFollowup: false, heroSkipped: !!opts.skipped,
+      coachOpen: !!opts.coach, hold: false, heroSpeechState: "",
+      readSettings: () => ({ floating: true, welcome: true, defaultMode: "welcome" }),
+      doc: { documentElement: {} },
+      welcomeOpen() { return c.coachOpen; },
+      welcomeDueNow: () => !opts.notDue,
+      markWelcomed() {}, buildHero() { c.heroEl = {}; log.push("hero"); },
+      requestAnimationFrame() {}, ensureDockControls() {}, placeDockControls() {}, lockFirstIntroMic() {},
+      showFollowup() { log.push("followup"); },
+      releaseWelcomeHold() { c.hold = false; log.push("release"); },
+      showAskCompassLink() { log.push("ask"); },
+      welcomeExtrasDone: false,
+      returningAtLoad: !!opts.lapsed,
+      VISIT_KIND: opts.lapsed ? "lapsed" : "first",
+      welcomeCard: () => c.coachOpen ? {} : null,
+      showWelcomeBack() { log.push("welcome back"); },
+    };
+    c.root = { PDXCoach: { _open() { c.coachOpen = true; c.overlap = !!c.heroEl; log.push("welcome"); } } };
+    vm.createContext(c);
+    vm.runInContext(["startHeroIntro", "handOffToWelcome", "dockHero", "welcomeExtras"].map(fn).join("\n"), c);
+    c.clearHeroTimers = () => {}; c.clearTourSpots = () => {}; c.syncDockControls = () => {};
+    c.placeDockControls = () => {}; c.dockCtlEl = null; c.prefersReducedMotion = () => false;
+    return { c, log };
+  };
+  {
+    const { c, log } = make({ coach: true });
+    c.startHeroIntro();
+    check("Compass hello refuses to open while the main PolitiDex welcome is open", !c.heroActive && log.length === 0, JSON.stringify(log));
+  }
+  {
+    const { c, log } = make({ lead: true });
+    c.startHeroIntro();
+    c.dockHero(true);
+    c.handOffToWelcome();
+    check("Compass card closes before it hands off to Welcome",
+      JSON.stringify(log) === JSON.stringify(["hero", "release", "welcome"]) && !c.overlap && !c.heroEl, JSON.stringify(log));
+    c.coachOpen = false;
+    check("closing the first Compass card shows no follow-up greeting", !log.includes("followup"), JSON.stringify(log));
+  }
+  {
+    const { c, log } = make({ notDue: true });
+    c.handOffToWelcome();
+    check("handoff does not reopen Welcome when it is not due", !c.coachOpen, JSON.stringify(log));
+  }
+  {
+    const { c, log } = make({ lapsed: true });
+    c.handOffToWelcome();
+    c.welcomeExtras();
+    check("lapsed visitor gets Welcome back immediately on handoff, only once",
+      JSON.stringify(log) === JSON.stringify(["release", "welcome", "welcome back"]), JSON.stringify(log));
+  }
+  {
+    const { c, log } = make({ skipped: true });
+    c.handOffToWelcome();
+    check("Not right now opens Welcome with the Ask Compass link", JSON.stringify(log) === JSON.stringify(["release", "welcome", "ask"]), JSON.stringify(log));
+  }
+  const decision = fn("maybeFirstVisit");
+  check("first visit starts the Compass card before Welcome",
+    /if \(compassOn && welcomeDue\) doc\.documentElement\.setAttribute\('data-pdx-compass-hold-welcome', 'true'\)/.test(js) &&
+    decision.includes("later(leadWithCompassCard, 350)") && fn("leadWithCompassCard").includes("startHeroIntro()"));
+  check("no second Compass greeting is queued for when Welcome closes",
+    !/function (playIntro|waitForWelcomeDismissal|weaveIntoWelcome|watchWelcomeClose|startIntroIfIdle)\b/.test(js) &&
+    decision.includes("if (welcomed()) return;"));
+}
 check("floating dock mini-controls hidden while the Compass hello is open",
   /var heroShowing = !!\(heroActive && heroEl && !heroEl\.hidden/.test(js) && /!ui.root.hidden && !heroShowing;/.test(js) && !/!inTopStrip && !heroShowing;/.test(js));
 check("dock controls re-placed when the Compass hello opens and closes",

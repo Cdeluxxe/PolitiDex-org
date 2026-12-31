@@ -162,8 +162,8 @@
     }
     .pdx-bill-num {
       margin: 0 0 0.55rem; font-family: 'Barlow Condensed', 'Barlow', sans-serif; font-weight: 700;
-      font-size: clamp(2.1rem, 10.5vw, 3rem); line-height: 1.05; letter-spacing: 0.04em; color: #eef4ff;
-      overflow-wrap: anywhere;
+      font-size: clamp(1.75rem, 7.6vw, 3rem); line-height: 1.08; letter-spacing: 0.04em; color: #eef4ff;
+      overflow-wrap: normal; word-break: normal; hyphens: none;
     }
     .pdx-bill-short + .pdx-bill-num { font-size: clamp(1.7rem, 8.5vw, 2.4rem); color: #c9d8f2; margin-top: 0.1rem; }
     .pdx-bill-doc .pdx-bill-title {
@@ -338,7 +338,7 @@
       border-color: var(--pdx-ic); background: var(--pdx-ic-wash, transparent); color: var(--pdx-ic-ink, #eef4ff);
     }
     .pdx-bill-tag:hover, .pdx-bill-tag:focus-visible { border-color: #9fdbff; outline: none; }
-    /* Also touches, grouped under the 13 core families in family colour order. */
+    /* Also touches, grouped under the 14 core families in family colour order. */
     .pdx-bill-also { align-items: flex-start; }
     .pdx-bill-also-fams { display: flex; flex-direction: column; gap: 0.4rem; flex: 1 1 100%; min-width: 0; width: 100%; }
     .pdx-bill-also-fam {
@@ -714,8 +714,9 @@
     .pdx-bill-head .pdx-bill-num {
       font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
       font-weight: 700; text-align: center;
-      font-size: clamp(2.5rem, 12vw, 3.6rem); letter-spacing: 0.02em; color: #fbf6e6;
+      font-size: clamp(1.75rem, 7.6vw, 3.4rem); letter-spacing: 0.02em; color: #fbf6e6;
       text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+      overflow-wrap: normal; word-break: normal; hyphens: none;
     }
     .pdx-bill-head .pdx-bill-short + .pdx-bill-num { text-align: left; font-family: 'Barlow Condensed', 'Barlow', sans-serif; }
     .pdx-bill-head .pdx-bill-short { text-align: center; }
@@ -1206,14 +1207,16 @@
     .pdx-exec-standing { display:flex; flex-wrap:wrap; gap:.4rem; margin:.5rem 0 0; padding:0; list-style:none; }
     .pdx-exec-standing li { border:1px solid rgba(159,180,212,.3); border-radius:999px; padding:.08rem .6rem; font-size:.82rem; color:#dbe6f7; }
     .pdx-exec-dir { display:inline-block; font-size:.74rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
-      border-radius:999px; padding:.04rem .5rem; margin-left:.35rem; border:1px solid transparent; vertical-align:middle; }
-    .pdx-exec-dir[data-dir="advances"] { color:#bbf7d0; border-color:rgba(74,222,128,.45); background:rgba(74,222,128,.10); }
-    .pdx-exec-dir[data-dir="opposes"] { color:#fecaca; border-color:rgba(248,113,113,.5); background:rgba(248,113,113,.12); }
+      border-radius:999px; padding:.08rem .58rem; margin-left:.35rem; border:1px solid transparent; vertical-align:middle; }
+    .pdx-exec-dir[data-dir="advances"] { color:#d1fae5; border-color:rgba(74,222,128,.65); background:rgba(34,197,94,.24); }
+    .pdx-exec-dir[data-dir="opposes"] { color:#fee2e2; border-color:rgba(248,113,113,.68); background:rgba(239,68,68,.24); }
     .pdx-exec-said { display:inline-block; font-size:.74rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
-      border-radius:999px; padding:.04rem .5rem; margin-left:.35rem; border:1px solid rgba(159,180,212,.35); color:#dbe6f7; }
-    .pdx-exec-said[data-said="support"] { color:#bbf7d0; border-color:rgba(74,222,128,.45); }
-    .pdx-exec-said[data-said="oppose"] { color:#fecaca; border-color:rgba(248,113,113,.5); }
-    .pdx-exec-said[data-said="mixed"] { color:#fde68a; border-color:rgba(245,200,66,.5); }
+      border-radius:999px; padding:.08rem .58rem; margin-left:.35rem; border:1px solid rgba(159,180,212,.45); background:rgba(148,163,184,.18); color:#dbe6f7; vertical-align:middle; }
+    .pdx-exec-said[data-said="support"] { color:#d1fae5; border-color:rgba(74,222,128,.65); background:rgba(34,197,94,.24); }
+    .pdx-exec-said[data-said="oppose"] { color:#fee2e2; border-color:rgba(248,113,113,.68); background:rgba(239,68,68,.24); }
+    .pdx-exec-said[data-said="mixed"] { color:#fef3c7; border-color:rgba(245,200,66,.68); background:rgba(245,158,11,.24); }
+    [data-pdx-exec-stances] li[data-ic="on"] { border-left:3px solid var(--pdx-ic, rgba(159,180,212,.45)); padding-left:.65rem; }
+    [data-pdx-exec-stances] li[data-ic="on"] .pdx-bill-iss-i { background:var(--pdx-ic-soft, rgba(148,163,184,.16)); border:1px solid var(--pdx-ic, rgba(159,180,212,.4)); color:var(--pdx-ic-ink, #e7eefb); border-radius:999px; padding:.08rem .58rem; }
     .pdx-exec-read { font-size:.8rem; color:#9fb4d4; margin-left:.35rem; }
     .pdx-exec-sec h3 { font-size:1rem; margin:.9rem 0 .25rem; color:#dbe6f7; }
     .pdx-exec-sec p { margin:.2rem 0 .5rem; }

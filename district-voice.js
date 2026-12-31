@@ -293,7 +293,6 @@
     'co-house-1': '/district/co-cd-1',
     'co-house-2': '/district/co-cd-2',
     'co-house-3': '/district/co-cd-3',
-    'co-house-4': '/district/co-cd-4',
     'co-house-5': '/district/co-cd-5',
     'co-house-6': '/district/co-cd-6',
     'co-house-7': '/district/co-cd-7',

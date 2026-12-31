@@ -218,18 +218,19 @@ function parseAdvancedAgainst(countStr) {
 
 /**
  * Compute PolitiDex WvA verdict token & label from consistent/contradicts counts.
- * Uses the exact same cutoffs as word-action.js:
- *   >= 95%  -> backed_up ("Backed up")
- *   65-94%  -> mixed ("Mixed")
- *   < 65%   -> contradicted ("Contradicted")
+ * Uses the site-wide five-tier ladder (_pdxHeadlineVerdict in stance-helpers.js):
+ *   85-100 Backed up, 70-84 Mostly backs it up, 50-69 Mixed record,
+ *   30-49 Mostly contradicts, 0-29 Says one thing, does another.
  */
 export function classifyWvaScore(consistent, contradicts) {
   const total = Math.max(0, Number(consistent || 0)) + Math.max(0, Number(contradicts || 0));
   if (total <= 0) return { score: null, token: "untested", label: "Not yet tested" };
   const score = Math.round((Number(consistent || 0) / total) * 100);
-  if (score >= 95) return { score, token: "backed_up", label: "Backed up" };
-  if (score >= 65) return { score, token: "mixed", label: "Mixed" };
-  return { score, token: "contradicted", label: "Contradicted" };
+  if (score >= 85) return { score, token: "backed_up", label: "Backed up" };
+  if (score >= 70) return { score, token: "mostly_backed", label: "Mostly backs it up" };
+  if (score >= 50) return { score, token: "mixed", label: "Mixed record" };
+  if (score >= 30) return { score, token: "mostly_contradicts", label: "Mostly contradicts" };
+  return { score, token: "contradicted", label: "Says one thing, does another" };
 }
 
 // A YEA normally advances the measure. A yea on a motion to RECOMMIT / to COMMIT
@@ -238,7 +239,7 @@ export function classifyWvaScore(consistent, contradicts) {
 // netlify/functions/voting-record.mts and netlify/lib/vr-pack.ts.
 export function compassYeaBlocksMeasure(question) {
   const q = String(question || "").toLowerCase();
-  return q.indexOf("recommit") !== -1 || q.indexOf("to commit") !== -1 || q.indexOf("to table") !== -1;
+  return q.indexOf("recommit") !== -1 || q.indexOf("to commit") !== -1 || q.indexOf("to table") !== -1 || q.indexOf("on the point of order s.j.res. 98") !== -1;
 }
 
 function livePositionAdvances(position) {
@@ -435,9 +436,9 @@ export async function lookupPoliticianWvaSummary(pid, opts = {}) {
 
     totalConsistent += consistent;
     totalContradicts += contradicts;
-    if (cls.token === "backed_up") backedUpCount += 1;
+    if (cls.token === "backed_up" || cls.token === "mostly_backed") backedUpCount += 1;
     else if (cls.token === "mixed") mixedCount += 1;
-    else if (cls.token === "contradicted") contradictedCount += 1;
+    else if (cls.token === "contradicted" || cls.token === "mostly_contradicts") contradictedCount += 1;
 
     testedTopics.push({
       ...meta,
@@ -459,7 +460,7 @@ export async function lookupPoliticianWvaSummary(pid, opts = {}) {
     totalConsistent + totalContradicts > 0
       ? classifyWvaScore(totalConsistent, totalContradicts)
       : testedCount > 0
-        ? { score: null, token: "mixed", label: "Mixed" }
+        ? { score: null, token: "mixed", label: "Mixed record" }
         : { score: null, token: "untested", label: "Not yet tested" };
 
   return {

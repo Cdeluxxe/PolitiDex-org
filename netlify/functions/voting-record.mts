@@ -203,12 +203,16 @@ const PROCEDURAL_TYPES = ["procedural", "motion", "cloture"];
 // this corrects the vote→measure step, not the measure→issue step. Kept byte-identical
 // to yeaBlocksMeasure() in netlify/lib/vr-pack.ts so the live read path and the offline
 // pack agree on every verdict.
+// "On the Point of Order S.J.Res. 98" (Senate roll 119/2/9, Jan 14, 2026): a yea
+// sustained the objection that killed the Venezuela war powers resolution. Scoped to
+// that one roll call, because a yea on other points of order can advance a measure.
 function yeaBlocksMeasure(question: string | null | undefined): boolean {
   const q = String(question || "").toLowerCase();
   return (
     q.indexOf("recommit") !== -1 ||
     q.indexOf("to commit") !== -1 ||
-    q.indexOf("to table") !== -1
+    q.indexOf("to table") !== -1 ||
+    q.indexOf("on the point of order s.j.res. 98") !== -1
   );
 }
 

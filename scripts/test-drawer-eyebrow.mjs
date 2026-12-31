@@ -46,6 +46,12 @@ function boot(get) {
   win.PROFILES = win.CMP_DATA;
   for (const f of FILES) {
     try { vm.runInContext(get(f), ctx, { filename: f }); } catch (e) { win.__err = `${f}: ${e.message}`; }
+    // Dec 29, 2026: the shipped no-side table is empty. Record that, then list
+    // fixture keys in this sandbox so the no-side rule itself stays covered.
+    if (f === "stance-helpers.js" && win._PDX_RD_NO_POLE) {
+      win.__shippedNoPole = Object.keys(win._PDX_RD_NO_POLE);
+      for (const k of ["iran_policy", "ukraine_policy", "yemen_policy"]) win._PDX_RD_NO_POLE[k] = 1;
+    }
   }
   win.PROFILES = win.CMP_DATA;
   for (const [pid, recs] of corpus.byMember) {
@@ -80,7 +86,8 @@ function check(win) {
   if (!CS || typeof CS.dossierFinding !== "function") return { faults: ["dossierFinding not exported"], pass, stats: {} };
   if (win.__err) return { faults: [`boot: ${win.__err}`], pass, stats: {} };
   const NP = win._PDX_RD_NO_POLE || {};
-  ok(NP.iran_policy && NP.ukraine_policy && NP.yemen_policy, "the three country keys left _RD_NO_POLE");
+  ok(win.__shippedNoPole && !["iran_policy", "ukraine_policy", "yemen_policy"].some((k) => win.__shippedNoPole.includes(k)),
+    "a country key is back in the shipped _RD_NO_POLE (they gained sides on Dec 29, 2026)");
 
   const drawerFind = (pid, k) => findLine(CS.gapViewHtml(pid, k) || "");
 

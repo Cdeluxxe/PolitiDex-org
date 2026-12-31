@@ -384,10 +384,90 @@ function readCorrection(stmt, local) {
   return readKeyCorrection(stmt, local);
 }
 
+// A joined delete of named (measure, issue) pairs, as written by the executive
+// action corrections (20270101001080, 20270101001082). Every pair is read on its
+// own. Any other shape stays unresolved rather than deleting more than the SQL.
+function readJoinedDelete(stmt) {
+  const no = { kind: "unresolved", why: "a measure scope this reader does not model" };
+  const head = /^\s*DELETE\s+FROM\s+vr_measure_issues\s+(\w+)\s+USING\s+vr_measures\s+(\w+)\s+WHERE\s+([\s\S]*?)\s*$/i.exec(stmt);
+  if (!head) return no;
+  const [, mi, m, body] = head;
+  if (mi.toLowerCase() === m.toLowerCase()) return no;
+  const L = "'(?:[^']|'')*'";
+  const lit = (t) => t.slice(1, -1).replace(/''/g, "'");
+  let rest = body, joined = false;
+  const common = [];
+  const prefix = new RegExp("^\\s*("+mi+"\\.measure_id\\s*=\\s*"+m+"\\.id|"+m+"\\.(?:measure_type|chamber)\\s*=\\s*"+L+")\\s+AND\\s+", "i");
+  while (true) {
+    const p = prefix.exec(rest);
+    if (!p) break;
+    rest = rest.slice(p[0].length);
+    const c = /^\w+\.(\w+)\s*=\s*([\s\S]*)$/i.exec(p[1]);
+    if (c[1].toLowerCase() === "measure_id") { if (joined) return no; joined = true; }
+    else {
+      const f = c[1].toLowerCase() === "measure_type" ? "measureType" : "chamber";
+      const v = lit(c[2]);
+      common.push((r) => r[f] === v);
+    }
+  }
+  if (!joined) return no;
+  const g = /^\s*\(\s*([\s\S]*)\s*\)\s*$/.exec(rest);
+  if (!g) return no;
+  let list = g[1];
+  const item = new RegExp("^\\s*\\(\\s*"+m+"\\.number\\s*=\\s*("+L+")\\s+AND\\s+"+mi+"\\.issue_key\\s*=\\s*("+L+")\\s*\\)", "i");
+  const ops = [];
+  while (true) {
+    const x = item.exec(list);
+    if (!x) return no;
+    list = list.slice(x[0].length);
+    const number = lit(x[1]), from = lit(x[2]);
+    if (!number || !from) return no;
+    ops.push({ kind: "delete", from, scope: { filter: (r) => r.number === number && common.every((c) => c(r)) } });
+    if (!list.trim()) break;
+    const sep = /^\s+OR\s+/i.exec(list);
+    if (!sep) return no;
+    list = list.slice(sep[0].length);
+  }
+  return { kind: "batch", ops };
+}
+
+// An OR list of (measure, issue) deletes, as written by the executive action
+// cleanup 20270101001090. Each pair is read on its own; any other shape falls
+// through to the ordinary reader.
+function readOrListDelete(stmt, local) {
+  const head = /^\s*DELETE\s+FROM\s+vr_measure_issues\s+WHERE\s*(\([\s\S]*)\s*$/i.exec(stmt);
+  if (!head) return null;
+  const L = "'(?:[^']|'')*'";
+  const item = new RegExp("^\\s*\\(\\s*(measure_id\\s+IN\\s*\\(\\s*SELECT\\s+id\\s+FROM\\s+vr_measures\\s+WHERE\\s+(?:" + L + "|[^()'])*\\))\\s+AND\\s+issue_key\\s*(?:=\\s*(" + L + ")|IN\\s*\\(\\s*(" + L + "(?:\\s*,\\s*" + L + ")*)\\s*\\))\\s*\\)", "i");
+  let list = head[1];
+  const ops = [];
+  while (true) {
+    const x = item.exec(list);
+    if (!x) return null;
+    list = list.slice(x[0].length);
+    // The lookup's conditions must all hold together; an OR inside it widens
+    // the delete past the named measure, so the statement stays unresolved.
+    const lookupWhere = /\bWHERE\s+([\s\S]*)$/i.exec(x[1])[1];
+    if (/\bOR\b/i.test(masked(lookupWhere))) return null;
+    for (const key of (x[2] || x[3]).match(new RegExp(L, "g"))) {
+      const op = readKeyCorrection("DELETE FROM vr_measure_issues WHERE " + x[1] + " AND issue_key = " + key, local);
+      if (op.kind !== "delete") return null;
+      ops.push(op);
+    }
+    if (!list.trim()) break;
+    const sep = /^\s+OR\s+/i.exec(list);
+    if (!sep) return null;
+    list = list.slice(sep[0].length);
+  }
+  return { kind: "batch", ops };
+}
+
 function readKeyCorrection(stmt, local) {
   const mk = masked(stmt);
   const dep = depths(mk);
   const isDelete = /^\s*DELETE\b/i.test(mk);
+  if (isDelete) { const many = readOrListDelete(stmt, local); if (many) return many; }
+  if (/^\s*DELETE\s+FROM\s+vr_measure_issues\s+\w+\s+USING\b/i.test(mk)) return readJoinedDelete(stmt);
   const whereAt = topLevel(stmt, mk, dep, /\bWHERE\b/, 0, mk.length, 0);
   const wFrom = whereAt ? whereAt.index : mk.length;
   let to = null;
@@ -654,7 +734,8 @@ export function measureAddresses(ROOT, opts = {}) {
     const pending = src.includes("vr_measure_issues") ? corrections(src) : [];
     const flush = (upTo) => {
       while (pending.length && pending[0].pos < upTo) {
-        const { op } = pending.shift();
+        const { op, pos } = pending.shift();
+        if (op.kind === "batch") { pending.unshift(...op.ops.map((o) => ({ op: o, pos }))); continue; }
         if (op.kind === "skip") continue;
         if (op.kind === "unresolved") { stats.unresolvedCorrections.push({ file, why: op.why }); continue; }
         let targets;

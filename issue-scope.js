@@ -123,22 +123,26 @@
     iran_policy: {
       inn: 'Measures whose own text names Iran as the subject: hostilities and strikes against Iran, sanctions on Iran, the nuclear agreement, and war-powers resolutions directed at hostilities with Iran.',
       out: 'A war-powers resolution about another theatre, or naming none, even though it sits on the same chips (Congress and War Powers, Diplomacy & Restraint, Peace Through Strength). Also out: an Israel measure that names Iran only as an adversary, which stays on Support for Israel.',
-      note: 'Added in September 2026 alongside the restraint, war powers and defense topics, not in place of them, so every action here still counts on those topics too. The name is a country, so it does not by itself say which side a vote is on.'
+      note: 'Added in September 2026 alongside the restraint, war powers and defense topics, not in place of them, so every action here still counts on those topics too. Since December 2026 the name states the side this topic measures.',
+      pole: 'Supports = sanctions, pressure or military action against Iran’s government. Opposes = ease sanctions and pressure on Iran, engage with it, or end U.S. hostilities against it.'
     },
     ukraine_policy: {
-      inn: 'Measures whose own text names Ukraine as the subject: security assistance and supplemental appropriations for Ukraine, bars on that assistance, and war-powers or executive acts directed at Ukraine.',
+      inn: 'Measures whose own text names Ukraine as the subject: security assistance and supplemental appropriations for Ukraine, bars on that assistance, and executive acts that tighten or ease pressure on Russia over Ukraine.',
       out: 'A defense bill or appropriation that carries a Ukraine line among many others, and the Israel supplemental offered as the alternative to the Ukraine package. Those keep their Peace Through Strength, Strategic Engagement and Diplomacy & Restraint readings and get no Ukraine row.',
-      note: 'Added in September 2026 alongside Congress and War Powers, Diplomacy & Restraint, Peace Through Strength and Iran, not in place of any of them. The name is a country, so it does not by itself say which side a vote is on.'
+      note: 'Added in September 2026 alongside Congress and War Powers, Diplomacy & Restraint, Peace Through Strength and Iran, not in place of any of them. Since December 2026 the name states the side this topic measures.',
+      pole: 'Supports = aid to Ukraine and sanctions on Russia. Opposes = cut or block aid to Ukraine, or ease pressure on Russia.'
     },
     yemen_policy: {
-      inn: 'Measures whose own text names Yemen as the subject: hostilities in Yemen and war-powers resolutions directed at them.',
+      inn: 'Measures whose own text names Yemen as the subject: military action and pressure against the Houthis, hostilities in Yemen, and war-powers resolutions directed at them.',
       out: 'A war-powers resolution about another theatre, or naming none, even though it sits on the same chips. The Iran war-powers resolution (S.J. Res. 68) stays on Iran.',
-      note: 'Added in September 2026 alongside Congress and War Powers, Diplomacy & Restraint, Peace Through Strength and Iran, not in place of any of them. The name is a country, so it does not by itself say which side a vote is on.'
+      note: 'Added in September 2026 alongside Congress and War Powers, Diplomacy & Restraint, Peace Through Strength and Iran, not in place of any of them. Since December 2026 the name states the side this topic measures.',
+      pole: 'Supports = U.S. military action and pressure against the Houthis. Opposes = end or oppose U.S. military action and pressure against the Houthis.'
     },
     venezuela_policy: {
-      inn: 'Acts whose own text names Venezuela as the subject: war-powers resolutions directed at hostilities within or against Venezuela, duties on countries that import Venezuelan oil, and the custody of Venezuelan oil revenue.',
+      inn: 'Acts whose own text names Venezuela as the subject: war-powers resolutions directed at hostilities within or against Venezuela, sanctions on the government and its institutions, and duties on countries that import Venezuelan oil.',
       out: 'A war-powers resolution naming no theatre, a cartel proclamation covering the whole hemisphere, and a defense or appropriations bill that carries a Venezuela line among many. Those keep their Congress and War Powers, Diplomacy & Restraint and Peace Through Strength readings and get no Venezuela row.',
-      note: 'Added in October 2026 alongside Congress and War Powers, Diplomacy & Restraint, Peace Through Strength, America First and Tariffs & Trade Authority, not in place of any of them. The name is a country, so it does not by itself say which side a vote is on.'
+      note: 'Added in October 2026 alongside Congress and War Powers, Diplomacy & Restraint, Peace Through Strength, America First and Congress Controls Tariffs, not in place of any of them. Since December 2026 the name states the side this topic measures.',
+      pole: 'Supports = sanctions, pressure or military action against Venezuela’s government and its institutions, including the state oil company PDVSA, the central bank, the military and state officials, not only Maduro personally. Opposes = ease sanctions and pressure, or end U.S. military action, against Venezuela’s government and its institutions.'
     },
     election_security: {
       inn: 'Safeguards on who votes and how ballots are handled: eligibility verification (documentary proof of citizenship, ID), voter-roll maintenance, ballot chain-of-custody and handling rules, post-election audits and audit conditions on election funding, and enforcement against fraud or non-citizen voting.',
@@ -169,13 +173,15 @@
     },
     states_federal_power: {
       inn: 'The preemption question only: when federal and state authority reach the same subject, whose rule governs. State AI and privacy laws, the California vehicle waiver, a state bank charter, state insurance and hemp rules, western water, who runs the schools.',
-      out: 'Whether a state may sue or enforce against the federal government (States Suing Washington) and who commands the Guard or may direct state officers (Who Commands the National Guard). Both were filed here and both are separate questions — a member can want the state’s rule to govern and still oppose giving state attorneys general a new cause of action. Also out: transferring federal LAND decisions to states and counties, which has its own key.',
-      note: 'Narrowed in August 2026 to one question: whether federal law overrides state law. It used to answer three different questions at once. The title names a direction on purpose, because a neutral “draw a clear line” wording would read as agreement with something both sides of the question support.'
+      out: 'Whether a state may sue or enforce against the federal government (States Suing Washington) and who commands the Guard or may direct state officers (Keep the National Guard Under the Governor). Both were filed here and both are separate questions — a member can want the state’s rule to govern and still oppose giving state attorneys general a new cause of action. Also out: transferring federal LAND decisions to states and counties, which has its own key.',
+      note: 'Narrowed in August 2026 to one question: whether federal law overrides state law. It used to answer three different questions at once. The title names a direction on purpose, because a neutral “draw a clear line” wording would read as agreement with something both sides of the question support.',
+      pole: 'Supports = when federal and state rules cover the same subject, the state’s rule stands. Opposes = the federal rule overrides the state’s rule.'
     },
     civil_service_control: {
       inn: 'One mechanism: the legal classification of executive-branch employees — which positions sit in the competitive service, which are excepted from it, and what removal and adverse-action protections attach to them. An instrument that creates, restores, expands or restricts an at-will, excepted or policy-influencing personnel CATEGORY, or changes the civil-service protections attached to one.',
       out: 'Agency reorganisations with no classification core; headcount cuts and reductions in force, which are about how many people work there rather than what protections the ones who remain hold; hiring-process reform, including probationary periods; federal-sector collective bargaining and union time, which are labour relations under a different chapter; and “drain the swamp” rhetoric with no formal mechanism behind it.',
-      note: 'The title names the direction that expands presidential control, such as moving career policy jobs out of the competitive civil service and its removal protections, because a neutral wording would read as agreement with something both sides of the question support.'
+      note: 'The title names the direction that expands presidential control, such as moving career policy jobs out of the competitive civil service and its removal protections, because a neutral wording would read as agreement with something both sides of the question support.',
+      pole: 'Supports = the President and executive leaders get more power to hire, reassign and remove career government employees. Opposes = career government employees keep their civil-service job protections.'
     },
     checks_balances: {
       inn: 'The general posture only — that Congress and the courts remain a real check on executive power, whoever is president.',
@@ -184,7 +190,8 @@
     },
     war_powers: {
       inn: 'Whether a vote of Congress is required before U.S. forces are committed to hostilities — war-powers resolutions, force authorisations, and the privileged resolutions that force the question.',
-      out: 'Whether to intervene at all (Diplomacy & Restraint). Members hold the two independently: several who want the U.S. out of a conflict on the merits also vote against the war-powers resolution, and several institutionalists want the vote taken and would then vote yes.'
+      out: 'Whether to intervene at all (Diplomacy & Restraint). Members hold the two independently: several who want the U.S. out of a conflict on the merits also vote against the war-powers resolution, and several institutionalists want the vote taken and would then vote yes.',
+      pole: 'Advanced = Congress must authorize before U.S. forces are committed to hostilities. Against = the President may commit forces to hostilities without a vote of Congress.'
     },
     judicial_check: {
       inn: 'The reach of a court’s order against the executive branch — nationwide and universal injunctions, contempt, equitable relief, judge-shopping rules.',
@@ -199,11 +206,13 @@
     },
     state_standing: {
       inn: 'Whether states may take the federal government to court over federal enforcement choices that hit them — standing, causes of action, injunctive relief, mandamus.',
-      out: 'Whose rule governs where federal and state law meet (Whose Rule Governs) and who commands the Guard.'
+      out: 'Whose rule governs where federal and state law meet (Let the State’s Rule Stand) and who commands the Guard.',
+      pole: 'Supports = states may sue the federal government over federal enforcement choices that affect them. Opposes = states may not bring those lawsuits.'
     },
     guard_authority: {
       inn: 'Who commands the National Guard — title 32 and title 10 status, federalisation, governor consent, the Insurrection Act, and directing state officers.',
-      out: 'Whose rule governs where federal and state law meet, and whether a state may sue the federal government.'
+      out: 'Whose rule governs where federal and state law meet, and whether a state may sue the federal government.',
+      pole: 'Supports = governors keep command of their National Guard unless the state consents to federal control. Opposes = the President may take command of a state’s National Guard without the governor’s consent.'
     },
     prop_tax: {
       inn: 'Property taxes as a tax-policy question — relief and caps.',
@@ -448,6 +457,76 @@
       pole: 'Advanced = the vote restricted what SNAP can buy or added nutrition rules. Against = it kept SNAP purchases unrestricted or blocked such rules.',
     },
     // Federal Role in Child Care key (Dec 27, 2026), transcribed from the SCOPE / POLARITY comment over the key in issue-map.js.
+    bitcoin_crypto_support: {
+      inn: 'Whether to back Bitcoin and other cryptocurrencies and support their adoption, use and mining in the United States, including a strategic Bitcoin reserve.',
+      out: 'Rules for digital-asset markets, consumer and privacy protections, stablecoins and a government digital dollar (Cryptocurrency Rules & Digital Dollar).',
+      pole: 'Advanced = the vote backed Bitcoin or crypto or supported their adoption. Against = it opposed Bitcoin or crypto or worked against their adoption.',
+    },
+    national_monuments_heritage: {
+      inn: 'National monuments, memorials and statues honoring American history, and the historic names of national landmarks.',
+      out: 'Protection of public lands and national parks (Protect Public Lands) and civics teaching (Civics Education).',
+      pole: 'Advanced = the vote built or funded such monuments or restored historic names. Against = it removed such monuments or dropped historic names.',
+    },
+    teacher_tenure: {
+      inn: 'Tenure protections for public school teachers, and proposals to end tenure or tie pay to merit.',
+      out: 'School funding and teacher pay levels (Invest in Public Schools) and school choice (School Choice).',
+      pole: 'Advanced = the vote kept or strengthened teacher tenure. Against = it ended or weakened teacher tenure.',
+    },
+    chronic_disease_research: {
+      inn: 'Federal efforts to investigate and address the causes of rising chronic illness.',
+      out: 'Food dyes and additives (Food Dyes & Additives), pesticide review (Pesticide Review & Safety Rules) and general FDA oversight (Food Safety & FDA Oversight).',
+      pole: 'Advanced = the vote funded or launched federal chronic disease efforts. Against = it cut or blocked them.',
+    },
+    counterterrorism: {
+      inn: 'Defeating ISIS and other terrorist groups, and stopping their recruiting, including online.',
+      out: 'Overall military strength (Peace Through Strength), strikes on drug cartels (Military Strikes on Cartels) and military detention (Guantanamo Bay Detention).',
+      pole: 'Advanced = the vote acted to defeat those groups or cut off recruiting. Against = it pulled back from those efforts.',
+    },
+    counter_extremism: {
+      inn: 'Federal efforts to identify and counter radical extremist ideology and radicalization inside the United States.',
+      out: 'Military campaigns against terrorist groups abroad (Counterterrorism & ISIS) and surveillance powers (FISA Section 702 Surveillance).',
+      pole: 'Advanced = the vote created or funded such efforts. Against = it ended or blocked them.',
+    },
+    hbcu_funding: {
+      inn: 'Federal funding and support for historically Black colleges and universities.',
+      out: 'College costs and student debt generally (Lower College & Trade Costs).',
+      pole: 'Advanced = the vote kept or increased HBCU funding. Against = it cut HBCU funding.',
+    },
+    guantanamo_detention: {
+      inn: 'Whether the detention center at Guantanamo Bay stays open for terrorism suspects.',
+      out: 'Military campaigns against terrorist groups (Counterterrorism & ISIS) and criminal justice reform (Criminal Justice Reform).',
+      pole: 'Advanced = the vote kept the detention center open. Against = it moved to close it.',
+    },
+    originalist_judges: {
+      inn: 'Appointing judges and justices who interpret the Constitution as originally understood.',
+      out: 'Ethics codes and term limits for Supreme Court justices (Supreme Court Reform).',
+      pole: 'Advanced = the vote appointed or confirmed such judges. Against = it blocked such judges.',
+    },
+    cuba_policy: {
+      inn: 'U.S. pressure on Cuba\'s government, including sanctions and limits on travel and business.',
+      out: 'Policy toward Venezuela (Venezuela) and overall military posture (Peace Through Strength).',
+      pole: 'Advanced = the vote kept or increased pressure on Cuba. Against = it eased pressure or opened relations.',
+    },
+    syria_policy: {
+      inn: 'Protecting Syrian civilians and refugees, including safe zones in the region.',
+      out: 'Refugee and asylum rules at the U.S. border (Remain in Mexico & End Catch and Release) and diplomacy and restraint generally.',
+      pole: 'Advanced = the vote backed safe zones or protection for Syrian civilians. Against = it opposed them.',
+    },
+    interrogation_policy: {
+      inn: 'Whether harsh interrogation methods such as waterboarding may be used on terrorism suspects.',
+      out: 'Detention at Guantanamo Bay (Guantanamo Bay Detention) and counterterrorism campaigns.',
+      pole: 'Advanced = the vote allowed such methods. Against = it banned such methods.',
+    },
+    remittance_restrictions: {
+      inn: 'Restrictions or bans on money transfers sent from the United States to certain foreign countries.',
+      out: 'Deportations (Mass Deportations & Interior Enforcement) and immigrant benefit eligibility.',
+      pole: 'Advanced = the vote restricted or banned such transfers. Against = it kept them unrestricted.',
+    },
+    law_school_accreditation: {
+      inn: 'Who accredits law schools, including the American Bar Association\'s role.',
+      out: 'College costs (Lower College & Trade Costs) and DEI programs (End DEI Programs).',
+      pole: 'Advanced = the vote changed or removed that accreditor role. Against = it kept it.',
+    },
     federal_childcare_role: {
       inn: 'Whether the federal government should fund or provide childcare services at all: the federal role itself, including whether federal help reaches family, relative or stay-at-home care.',
       out: 'Support or opposition to specific subsidized childcare programs, child-care costs and access to pre-K and early learning (Affordable Child Care), the child tax credit (Child Tax Credit) and paid family leave (Paid Family & Medical Leave).',
@@ -477,12 +556,19 @@
       if (!e.note) e.note = f.note;
     });
   });
-  // No polarity sentence is stamped onto the data-center or tariff keys, and that
-  // is not an omission. Four of the six are in the record engine's no-pole table —
-  // their titles state a guardrail position, which is a subject rather than a
-  // proposition the engine will take a side on — so read() prints the refusal for
-  // them, and a "pro-safeguard means advanced" line here would promise a direction
-  // the record is required never to publish.
+  // Sides stated on Dec 29, 2026 for keys that left the no-pole table and have
+  // no argued-out scope of their own (their one-line definition stays in DEFS).
+  var SIDES_POLES = {
+    tariffs_authority: 'Supports = Congress must approve or keep control over tariffs. Opposes = the President may set tariffs on his own without new action by Congress.',
+    homeless: 'Supports = fund housing, shelter and treatment services for people experiencing homelessness. Opposes = cut or limit funding for those services.',
+    medical_freedom: 'Supports = protect personal choice over vaccines and limit government medical mandates. Opposes = keep or allow government vaccine and medical mandates.',
+    crypto_cbdc: 'Supports = back private cryptocurrency with clear federal rules and block a government digital dollar. Opposes = restrict private cryptocurrency or allow a government digital dollar.',
+    datacenter_water: 'Supports = require data centers to disclose and limit their water use so local supplies are protected. Opposes = let data centers use water without added disclosure or limits.',
+    datacenter_power: 'Supports = make data centers pay for the power and grid upgrades they need so other customers’ bills don’t rise. Opposes = let data centers connect without added rules on who pays.',
+    tariffs_prices: 'Supports = cut, exempt or offset tariffs to hold down prices for households and businesses. Opposes = impose or keep tariffs even when they raise prices.',
+    tariffs_growth: 'Supports = use tariffs to protect American industry and jobs and gain leverage in trade. Opposes = lower or remove tariffs in favor of freer trade.'
+  };
+  Object.keys(SIDES_POLES).forEach(function (k) { (SCOPE[k] || (SCOPE[k] = {})).pole = SIDES_POLES[k]; });
   // The five mechanism keys under Congress-as-a-check state their polarity once,
   // together, in the shipped comment: every one of them is a WHO-DECIDES claim, so a
   // member may hold one way on one and the other way on another without any
@@ -493,8 +579,8 @@
   // written out rather than filtered through noPole() at load time on purpose: this
   // file may be parsed before stance-helpers.js publishes its table, and a
   // load-order-dependent stamp is a bug that only shows up in one script order.
-  // war_powers, state_standing and guard_authority sit in that table and get the
-  // refusal instead — read() enforces that precedence whatever is stamped here.
+  // war_powers, state_standing and guard_authority left that table on Dec 29, 2026
+  // and carry their own poles — read() enforces that precedence whatever is stamped here.
   ['judicial_check', 'power_of_purse', 'congress_oversight']
     .forEach(function (k) { if (SCOPE[k] && !SCOPE[k].pole) SCOPE[k].pole = MECH_POLE; });
 
@@ -604,7 +690,8 @@
     // More keys pass (Dec 2026): the 26 keys added to the register.
     medicare: "Whether Medicare benefits and eligibility for seniors and people with disabilities should be protected from cuts or privatization.",
     medicaid: "Whether Medicaid and CHIP funding and eligibility for low-income families, children, seniors and people with disabilities should be kept or widened.",
-    aca_subsidies: "Whether to extend the enhanced premium tax credits that lower the monthly cost of Affordable Care Act marketplace plans.",
+    aca_subsidies: "Whether to extend the enhanced Affordable Care Act premium tax credits for eligible households buying marketplace plans; Treasury pays the credit straight to the household’s insurer to lower the monthly premium, not to doctors.",
+    insurer_subsidy_distortion: "Whether federal premium subsidies paid straight to health insurers prop up or inflate premiums and distort the insurance market, and should be curbed or replaced.",
     ivf_access: "Whether in vitro fertilization (IVF) and other fertility treatment should be legally protected and easier to afford.",
     minimum_wage: "Whether to raise the federal or state minimum wage, including the minimum for tipped workers.",
     union_rights: "Whether workers’ rights to form unions and bargain collectively should be protected or widened.",
@@ -703,6 +790,20 @@
     snap_nutrition_rules: "Whether to restrict what SNAP benefits can buy, such as sugary drinks and other unhealthy items.",
     housing_long_term_mortgages: "Whether to offer 50-year and other very long-term home mortgages.",
     pharma_liability: "Whether to end or narrow federal lawsuit shields for pharmaceutical, vaccine and medical-product manufacturers so injured patients can sue in court.",
+    law_school_accreditation: "Whether to change who accredits law schools, including removing the American Bar Association's role as the accreditor.",
+    remittance_restrictions: "Whether to restrict or ban money transfers (remittances) sent from the United States to certain foreign countries.",
+    interrogation_policy: "Whether the United States should allow harsh interrogation methods, such as waterboarding, for terrorism suspects.",
+    syria_policy: "Whether to protect Syrian civilians, including by building safe zones for refugees in the region, and how far the United States should be involved in Syria.",
+    cuba_policy: "Whether to keep pressure on Cuba's government, including sanctions and limits on travel and business, and reverse openings toward it.",
+    originalist_judges: "Whether to appoint federal judges and Supreme Court justices who interpret the Constitution as originally understood, such as justices in the mold of Antonin Scalia.",
+    guantanamo_detention: "Whether to keep the detention center at U.S. Naval Station Guantanamo Bay open for terrorism suspects.",
+    hbcu_funding: "Whether to keep and increase federal funding and support for historically Black colleges and universities (HBCUs).",
+    counter_extremism: "Whether the federal government should identify and counter radical extremist ideology and radicalization inside the United States, including commissions that explain extremist beliefs and expose networks that support radicalization.",
+    counterterrorism: "Whether to defeat ISIS and other terrorist groups, including plans, international coalitions and efforts to stop terrorists from using the internet to recruit.",
+    chronic_disease_research: "Whether the federal government should investigate and address the causes of rising chronic illness, including chronic childhood illness, autism, autoimmune disorders and obesity.",
+    teacher_tenure: "Whether public school teachers should keep tenure protections, or tenure should be ended so schools can remove low-performing teachers and reward good ones with merit pay.",
+    national_monuments_heritage: "Whether to honor American history with national monuments, memorials and statues, such as a National Garden of American Heroes, and to keep or restore historic names of national landmarks, such as Mount McKinley.",
+    bitcoin_crypto_support: "Whether to back Bitcoin and other cryptocurrencies and support their adoption, use and mining in the United States, including a strategic Bitcoin reserve. Rules for digital-asset markets and a government digital dollar stay on Cryptocurrency Rules & Digital Dollar.",
     bail_reform: "Whether to end or limit cash bail so release depends on risk, not money.",
     civil_asset_forfeiture: "Whether to end or restrict police taking property without a criminal conviction.",
     private_prisons: "Whether to end federal contracts with private prisons and detention centers.",
@@ -1097,6 +1198,33 @@
     return { ok: !bad.length, problems: bad, keys: Object.keys(SCOPE).length };
   }
 
+  // ── PLAIN-LANGUAGE DIRECTION PHRASES, PER KEY ─────────────────────────────
+  // A bare "Supports" or "Opposes" can confuse: on Epstein Files Transparency,
+  // "Opposes" reads as opposing the files themselves. A key listed here gets a
+  // plain phrase for each direction instead, on its stance timeline and wherever
+  // the timeline shows a direction. Add a key here to extend the pattern.
+  var DIRECTION_PHRASES = {
+    bitcoin_crypto_support: { support: 'Backs Bitcoin and crypto', oppose: 'Against Bitcoin and crypto' },
+    national_monuments_heritage: { support: 'Backs monuments and historic names honoring American history', oppose: 'Against monuments and historic names honoring American history' },
+    teacher_tenure: { support: 'Supports keeping teacher tenure', oppose: 'Supports ending teacher tenure' },
+    chronic_disease_research: { support: 'Backs federal efforts on chronic disease', oppose: 'Against federal efforts on chronic disease' },
+    counterterrorism: { support: 'Backs defeating ISIS and terrorist groups', oppose: 'Against campaigns to defeat ISIS and terrorist groups' },
+    counter_extremism: { support: 'Backs efforts to counter radical extremism', oppose: 'Against efforts to counter radical extremism' },
+    hbcu_funding: { support: 'Backs funding for HBCUs', oppose: 'Against funding for HBCUs' },
+    guantanamo_detention: { support: 'Supports keeping Guantanamo open', oppose: 'Supports closing Guantanamo' },
+    originalist_judges: { support: 'Backs appointing originalist judges', oppose: 'Against appointing originalist judges' },
+    cuba_policy: { support: 'Backs pressure on Cuba\'s government', oppose: 'Backs easing pressure on Cuba' },
+    syria_policy: { support: 'Backs safe zones for Syrian refugees', oppose: 'Against safe zones for Syrian refugees' },
+    interrogation_policy: { support: 'Backs harsh interrogation such as waterboarding', oppose: 'Against harsh interrogation such as waterboarding' },
+    remittance_restrictions: { support: 'Backs restricting money transfers abroad', oppose: 'Against restricting money transfers abroad' },
+    law_school_accreditation: { support: 'Backs changing law school accreditation', oppose: 'Supports keeping current law school accreditation' },
+    epstein_files_transparency: { support: 'Wants the files released', oppose: 'Against forcing the files out' }
+  };
+  function directionPhrase(key, direction) {
+    var e = key && DIRECTION_PHRASES[key];
+    return (e && e[direction]) || '';
+  }
+
   window.PDXIssueScope = {
     // `cardHtml` is published for the same reason pdx-learn.js publishes its markup
     // primitives: the copy in it is the deliverable, and a test that can only reach
@@ -1105,7 +1233,7 @@
       var r = read(key);
       return r ? cardHtml(r) : '';
     }, open: open, close: close,
-    SCOPE: SCOPE, DEFS: DEFS, NO_DEF: NO_DEF, BILLS_DOOR: BILLS_DOOR,
+    SCOPE: SCOPE, DEFS: DEFS, DIRECTION_PHRASES: DIRECTION_PHRASES, directionPhrase: directionPhrase, NO_DEF: NO_DEF, BILLS_DOOR: BILLS_DOOR,
     POLE_DEFAULT: POLE_DEFAULT, POLE_BALANCE: POLE_BALANCE, POLE_NONE: POLE_NONE,
     selfTest: selfTest
   };

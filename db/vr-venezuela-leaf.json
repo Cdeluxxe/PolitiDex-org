@@ -5,8 +5,7 @@
  "mapped": [
   "S.J.Res. 90|119",
   "S.J.Res. 98|119",
-  "Executive Order 14245",
-  "Executive Order 14373"
+  "Executive Order 14245"
  ],
  "excluded": [
   {
@@ -16,9 +15,13 @@
   {
    "act": "Proclamation 11015",
    "why": "A proclamation against cartel organizations across the whole Western Hemisphere; Venezuela is not its subject."
+  },
+  {
+   "act": "Executive Order 14373",
+   "why": "Unmapped in December 2026 (migration 20270101001117) when the key took a side: holding Venezuelan oil revenue in Treasury custody has no clear direction on pressure against Venezuela’s government."
   }
  ],
- "lines": 4,
+ "lines": 3,
  "rows": [
   {
    "table": "_DOS_EFFECT",
@@ -28,7 +31,7 @@
    "term": "Venezuela",
    "source": {
     "field": "rationale",
-    "text": "Venezuela is the resolution's own subject: its operative section directs removal of U.S. forces from hostilities within or against Venezuela that Congress has not authorized. Filed here alongside its restraint, war-powers and defense rows, not in place of them; no side is read on this key.",
+    "text": "Venezuela is the resolution's own subject: its operative section directs removal of U.S. forces from hostilities within or against Venezuela that Congress has not authorized. Filed here alongside its restraint, war-powers and defense rows, not in place of them.",
     "at": "db/vr-issue-seed.json"
    }
   },
@@ -36,11 +39,11 @@
    "table": "_DOS_EFFECT",
    "key": "S.J.Res. 98|119|venezuela_policy",
    "act": "S.J.Res. 98|119",
-   "line": "Would order U.S. forces out of hostilities against Venezuela that Congress has not authorized; the Senate voted 52-47 to discharge it.",
+   "line": "Would have ordered U.S. forces out of unauthorized hostilities against Venezuela; the Senate voted 52-47 to discharge it, then blocked it.",
    "term": "Venezuela",
    "source": {
     "field": "rationale",
-    "text": "Venezuela is the resolution's own subject: its operative section directs removal of U.S. forces from hostilities within or against Venezuela that Congress has not authorized. Filed here alongside its restraint, war-powers and defense rows, not in place of them; no side is read on this key.",
+    "text": "Venezuela is the resolution's own subject: its operative section directs removal of U.S. forces from hostilities within or against Venezuela that Congress has not authorized. Filed here alongside its restraint, war-powers and defense rows, not in place of them.",
     "at": "db/vr-issue-seed.json"
    }
   },
@@ -53,18 +56,6 @@
    "source": {
     "field": "plain",
     "text": "Authorized a 25 percent duty on goods from any country found to import Venezuelan oil, directly or indirectly.",
-    "at": "db/exec-action-seed.json"
-   }
-  },
-  {
-   "table": "_DOS_EXEC_EFFECT",
-   "key": "Executive Order 14373|venezuela_policy",
-   "act": "Executive Order 14373",
-   "line": "Voided any court attachment of Venezuelan oil revenue held by the United States and kept it in Treasury custody for Venezuela’s government.",
-   "term": "Treasury custody",
-   "source": {
-    "field": "plain",
-    "text": "Declared a national emergency over Venezuelan oil revenue held by the United States, voided any court attachment of it and held it in Treasury custody for the Government of Venezuela.",
     "at": "db/exec-action-seed.json"
    }
   }

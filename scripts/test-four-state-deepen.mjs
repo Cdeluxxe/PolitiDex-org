@@ -159,7 +159,7 @@ for (const [code, name] of FOUR) {
   }
   console.log(`      ${name}: ${legB.length} legislative boards, 0 skipped`);
 }
-eq(SKIPPED.filter((s) => inFour(s.seat)).map((s) => s.seat).join(","), "", "the four states' skip list");
+eq(SKIPPED.filter((s) => inFour(s.seat)).map((s) => s.seat).join(","), "co-house-4", "the four states' skip list");
 for (const [name, ch] of Object.entries(REC.vacant)) for (const v of Object.values(ch)) eq(v.length, 0, `${name}: the record names a vacancy`);
 // The two seats Open States had not caught up with are named from the chamber's own list.
 eq(BY.get("co-statehouse-32").member, "Maria Gonzalez", "Colorado House 32: the appointee is not seated");
@@ -174,6 +174,14 @@ const HOUSE = { "me-house-1": "chellie_pingree", "me-house-2": "jared_golden", "
   "co-house-4": "boebert", "mn-house-2": "angie_craig", "mn-house-5": "omar", "mn-house-6": "emmer" };
 for (const [seat, pid] of Object.entries(HOUSE)) {
   const b = BY.get(seat);
+  // Lauren Boebert resigned Dec. 21, 2026 (Congressional Record H8155).
+  // CO-4 is vacant, so its board is closed, as for every vacant seat.
+  if (seat === "co-house-4") {
+    eq(b, undefined, "co-house-4: vacant seat has no board");
+    eq(RO[pid].office, "Former U.S. Representative", "boebert: former representative");
+    eq(RO[pid].termEnd, "2026-12-21", "boebert: term ended");
+    continue;
+  }
   if (!ok(b, `${seat}: no board`)) continue;
   eq(b.joinPid, pid, `${seat}: held by someone else`);
   eq(isEveryBoardSeat(b.seat), true, `${seat}: takes a voice`);
@@ -189,7 +197,7 @@ has(R("district-me-cd-1.html"), "_pdxUsHouseSeat('Maine', 1)", "ME-1's document 
 has(R("district-me-cd-2.html"), "_pdxUsHouseSeat('Maine', 2)", "ME-2's document does not ask the U.S. House join");
 for (const [code] of FOUR) {
   const fed = PLAN.filter((b) => b.federal && b.chamber === "house" && b.seat.startsWith(code + "-"));
-  eq(SKIPPED.filter((s) => s.seat.startsWith(code + "-house-")).length, 0, `${code}: a U.S. House seat is still skipped`);
+  eq(SKIPPED.filter((s) => s.seat.startsWith(code + "-house-") && s.seat !== "co-house-4").length, 0, `${code}: a U.S. House seat is still skipped`);
   for (const b of fed) if (!HOUSE[b.seat]) eq(R(b.doc), BASE(b.doc), `${b.seat}: federal document moved`);
 }
 

@@ -270,7 +270,6 @@ const BOARD_SEATS: Record<string, 1> = {
   "co-house-1": 1,
   "co-house-2": 1,
   "co-house-3": 1,
-  "co-house-4": 1,
   "co-house-5": 1,
   "co-house-6": 1,
   "co-house-7": 1,

@@ -593,11 +593,8 @@ const voteNarration = (issueKey, extra = {}) => ({
   // Mounted on its own verdict stage, ahead of the pledge number.
   const mount = PROFILES.indexOf('PDXWordAction.sectionHtml(id, p)');
   must(mount !== -1, 'profiles-full.js no longer mounts PDXWordAction.sectionHtml');
-  const score = PROFILES.indexOf('id="pdxsec-score"');
-  must(score !== -1, 'profiles-full.js no longer mounts the #pdxsec-score anchor');
-  ok(PROFILES.indexOf('PDXWordAction.sectionHtml(id, p)') !== -1 && read('word-action.js').includes('statementsHtml(pid)'),
-    'Word vs Action is mounted after the Promise Follow-Through block — the primary read has to\n' +
-    '    come first, or the profile still opens on the pledge-only number');
+  ok(!PROFILES.includes('id="pdxsec-score"') && !read('word-action.js').includes('statementsHtml'),
+    'the retired pledge tracker is mounted again');
   // It used to open the record stage. It now IS a stage: the primary read is the
   // site's answer, not the header of one system among several. Either way it must
   // not be inside a drawer, which is what the dw: check below is for.
@@ -626,55 +623,8 @@ const voteNarration = (issueKey, extra = {}) => ({
     '    has to reach the rail too, or a blank section sits behind a confident pill');
 }
 {
-  // The old Promise Follow-Through presentation: demoted, not degraded.
-  const ft = PROFILES.slice(PROFILES.indexOf('window._renderFollowThrough = function'),
-                            PROFILES.indexOf('window.pdxFilterPromises = function'));
-  must(ft.length > 1500, 'profiles-full.js no longer defines _renderFollowThrough');
-  // The block has no big number to label any more: the pledge PERCENTAGE is
-  // retired (PolitiDex publishes one integrity rate, and it is this section's).
-  // What must survive is the lane's identity and its counts.
-  // The lane's identity must survive the demotion — but as what the lane IS, not
-  // as the name of the retired 🤝 Promise Receipts product. A drawer eyebrow that
-  // re-mints the peer product is the product coming back one label at a time.
-  ok(/Pledge ledger/.test(ft), 'the pledge block lost its canonical lane name');
-  ok(!/Promise Receipts/.test(ft), 'the pledge block names the retired 🤝 Promise Receipts product again');
-  ok(!/%'/.test(ft.replace(/width:\s*100%/g, '')) && !/m\.rate/.test(ft),
-    'the pledge block publishes a percentage again — the pledge lane is a tier of this\n' +
-    '    score, and a tier with its own rate is a rival score');
-  ok(/_pdxPromiseInfo/.test(ft), 'the pledge block lost its ⓘ methodology explainer');
-  // The three count chips are now emitted by a shared countChip() helper rather
-  // than written out three times, so the jump attribute is built from `kind` and
-  // no literal data-jump="kept" survives in the source. Both halves are checked:
-  // the helper is still called for each kind, and it still emits the jump hook —
-  // otherwise a chip could be present as dead decoration with no filter behind it.
-  ok(/data-jump="' \+ kind \+ '"/.test(ft),
-    'the pledge block chips no longer carry a data-jump hook, so tapping a count filters\n' +
-    '    nothing');
-  for (const chip of ['kept', 'broken', 'pending']) {
-    ok(new RegExp(`countChip\\('${chip}'`).test(ft), `the pledge block lost its ${chip} filter chip`);
-  }
-  // …and the helper has to be able to render a NON-interactive chip, because a
-  // counts-only record has no itemized list below for a filter to jump to and a
-  // chip that filters nothing is a dead button.
-  ok(/interactive/.test(ft),
-    'the pledge block chips are unconditionally interactive again — on a record with no\n' +
-    '    itemized promises[] they become buttons that filter an empty list');
-  ok(/m\.kept/.test(ft) && /m\.broken/.test(ft) && /m\.pending/.test(ft),
-    'the pledge block lost the kept / broken / pending counts — with the rate retired they\n' +
-    '    are the entire finding');
-  ok(!/font-size:2\.5rem/.test(ft),
-    'the pledge rate is still rendered at hero scale — under one standard it is a supporting\n' +
-    '    figure, and two hero numbers on one screen read as two competing scores');
-  ok(/Word vs Action/.test(ft),
-    'the demoted block never says where its number now sits, so it just looks smaller for no reason');
-  ok(/pledge tier/i.test(ft),
-    'the demoted block does not identify itself as the pledge tier of the unified read');
-  ok(/_pdxNavJump\(\\?'pdxsec-wordaction\\?'\)/.test(ft),
-    'the demoted pledge block has no way back to the score it feeds — the primary section lists it\n' +
-    '    as an input, so the trip has to work in both directions');
-  ok(/pdx-ft-primary/.test(WA_CSS) && /min-height:\s*2\.75rem/.test(
-       WA_CSS.slice(WA_CSS.indexOf('.pdx-ft-primary {'), WA_CSS.indexOf('.pdx-ft-primary:hover'))),
-    'the pledge block\'s link up to the primary score is unstyled or under 44px tall');
+  // The separate pledge tracker is retired (December 2026).
+  ok(!/window\._renderFollowThrough|window\.pdxFilterPromises/.test(PROFILES), 'the retired pledge block is back');
 }
 {
   // Async honesty: the section renders synchronously and re-renders on warm.
@@ -843,8 +793,7 @@ const voteNarration = (issueKey, extra = {}) => ({
   const none = build();
   eq(none.WA.heroRead('p1', { name: 'Empty' }).word, 0, 'an empty profile reports word on file');
   const trackHtml = none.WA.heroHtml('p1', { name: 'Empty' }, { trackingLabel: 'Tracking 4', trackingNote: 'Early term' });
-  ok(/Tracking 4/.test(trackHtml) && /⏳/.test(trackHtml),
-    'with no word on file the hero drops the promise tracker\'s own tracking state instead of showing it');
+  ok(!/Tracking 4/.test(trackHtml) && /Monitoring/.test(trackHtml), 'the hero shows the retired promise tracker state');
   ok(!/\d+%/.test(none.WA.heroHtml('p1', { name: 'Empty', kept: 9, broken: 1 })),
     'a profile with promise counts but no documented word still printed a percentage in the hero');
   ok(/Monitoring/.test(none.WA.heroHtml('p1', { name: 'Empty' })),
@@ -938,7 +887,6 @@ const voteNarration = (issueKey, extra = {}) => ({
   const html = b.WA.feedsHtml('p1', person);
   ok(/What feeds this score/.test(html), 'the panel lost its heading');
   for (const [label, target] of [
-    ['Pledges kept and broken', 'pdxsec-score'],
     ['Stated positions', 'pdxsec-positions'],
     ['Signature issues', 'pdxsec-positions'],
     ['Official Record', 'pdxsec-official-record']
@@ -949,8 +897,7 @@ const voteNarration = (issueKey, extra = {}) => ({
   }
   ok(!/counting 3×|counted 2×|counted 1×|lightest word/.test(html) && (html.match(/counts the same/g) || []).length >= 1,
     'the panel ranks the tiers, or no longer says tracked promises count the same as every other item');
-  ok(/35 resolved/.test(html),
-    'the pledge row does not report the aggregate for a record with counts but no itemized pledges');
+  ok(!/35 resolved|Pledges kept and broken/.test(html), 'the panel lists the retired pledge tracker');
   const cov = b.WA.read('p1', person).coverage;
   ok(html.includes(cov.tested + ' of ' + cov.scorable + ' tested'),
     `the Official Record row does not report the read's own coverage (${cov.tested} of ${cov.scorable}) —\n` +

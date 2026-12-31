@@ -533,7 +533,22 @@ for (const gone of ["PDXFinanceLane.letterheadChipMount(id)", "PDXFinanceLane.we
   ok(!PFF.includes(gone), `the letterhead no longer mounts ${gone}`);
 }
 ok(PFF.indexOf("PDXMoneyGlance.chipMount(id)") < PFF.indexOf("PDXAipac.trackerChipMount(id)"), "the FEC chip sits before the AIPAC Tracker chip");
-ok(PFF.indexOf("PDXAipac.trackerChipMount(id)") < PFF.indexOf('<span class="profile-party">'), "the AIPAC Tracker chip sits in the pill row, before the party");
+{
+    // Person pages intentionally show no party label. Check containment in the
+    // identity block and its pill row, rather than relying on a party pill.
+    const identityStart = PFF.indexOf('<div class="profile-hero-id">');
+    const rowStart = identityStart < 0 ? -1 : PFF.indexOf('<div class="profile-meta">', identityStart);
+    const rowEnd = rowStart < 0 ? -1 : PFF.indexOf('</div>', rowStart);
+    const identityEnd = rowEnd < 0 ? -1 : PFF.indexOf('</div>', rowEnd + 6);
+    const mgAt = PFF.indexOf('PDXMoneyGlance.chipMount(id)');
+    const atAt = PFF.indexOf('PDXAipac.trackerChipMount(id)');
+    const nameAt = identityStart < 0 ? -1 : PFF.indexOf('<h2 class="profile-name">', identityStart);
+    ok(identityStart >= 0 && nameAt > identityStart && rowStart > nameAt && rowEnd > rowStart && identityEnd > rowEnd
+      && PFF.slice(rowEnd + 6, identityEnd).trim() === ''
+      && mgAt > rowStart && mgAt < rowEnd && atAt > mgAt && atAt < rowEnd,
+      "the AIPAC Tracker chip sits in the pill row, after the FEC chip");
+    ok(!/class="[^"\n]*\bprofile-party\b/.test(PFF), "the person page shows no party label (site rule)");
+  }
 
 // The Money stage: glance first, every old block under Full breakdown.
 const win = makeSandbox();

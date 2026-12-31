@@ -46,7 +46,6 @@
     var _items = null;       // flattened evidence items (built once full docs load)
     var _itemsByUid = {};    // uid → item, for the detail modal
     var _itemsByKey = {};    // stableKey → item, for re-linking saved evidence
-    var _promsByPol = {};    // politician id → [{ title, detail, verdict, issueKey, issueLabel }]
     var _loading = false;
     var _loaded = false;
     var _relevantSet = null; // Set of politician IDs considered "relevant" to the current user (saved team + reps + ballot); built lazily by _getRelevantPids()
@@ -1199,31 +1198,12 @@
       var uid = 0;
       _itemsByUid = {};
       _itemsByKey = {};
-      _promsByPol = {};
       _roster().forEach(function (id) {
         var rec = (window.PROFILES && window.PROFILES[id]) ||
                   ((typeof CMP_DATA !== 'undefined') ? CMP_DATA[id] : null) || {};
         var name = rec.name || id;
         var office = rec.office || '';
         var district = rec.district || rec.state || '';
-        // Collect this member's tracked promises so the detail modal can show the
-        // Promises they've made on the same issue as a given piece of evidence.
-        if (Array.isArray(rec.promises)) {
-          var pseen = {};
-          rec.promises.forEach(function (pr) {
-            if (!pr || !pr.title) return;
-            var pk = String(pr.title).toLowerCase().replace(/\s+/g, ' ').trim().slice(0, 90);
-            if (pseen[pk]) return; pseen[pk] = 1;
-            var pik = pr.issueKey || '';
-            (_promsByPol[id] || (_promsByPol[id] = [])).push({
-              title: pr.title,
-              detail: pr.detail || '',
-              verdict: (pr.verdict === 'kept' || pr.verdict === 'broken') ? pr.verdict : 'pending',
-              issueKey: pik,
-              issueLabel: (pik && imap[pik] && imap[pik].label) ? imap[pik].label : ''
-            });
-          });
-        }
         var sources = [];
         if (Array.isArray(rec.spotlight)) sources = sources.concat(rec.spotlight);
         if (Array.isArray(SD[id])) sources = sources.concat(SD[id]);
@@ -1695,7 +1675,7 @@
         pols[it.id] = it.name;
         types[it.typeKey] = (types[it.typeKey] || 0) + 1;
       });
-      // Core Topic dropdown — canonical 13 Core National Issues in canonical
+      // Core Topic dropdown — canonical 14 Core National Issues in canonical
       // PDXIssueColors order using "core:<key>" values (already handled by
       // _matches()), falling back to legacy broad categories only if core data
       // is unavailable. Each option carries a live count so a visitor can see
@@ -2896,10 +2876,6 @@
     // and their other evidence on that issue.
     var _lastFocus = null;
 
-    function _verdictLabel(v) {
-      return v === 'kept' ? 'Kept' : v === 'broken' ? 'Broken' : 'Pending';
-    }
-
     function _relRowHtml(o) {
       var rt = EL_TYPES[o.typeKey] || EL_TYPES.statement;
       return '<button type="button" class="el-rel" data-rel-uid="' + _esc(o.uid) + '">' +
@@ -2912,28 +2888,11 @@
       '</button>';
     }
 
-    function _promRowHtml(p) {
-      var v = (p.verdict === 'kept' || p.verdict === 'broken') ? p.verdict : 'pending';
-      return '<div class="el-prom">' +
-        '<span class="el-prom-dot ' + v + '" aria-hidden="true"></span>' +
-        '<div class="el-prom-body">' +
-          '<div class="el-prom-row">' +
-            '<span class="el-prom-title">' + _esc(p.title) + '</span>' +
-            '<span class="el-prom-verdict ' + v + '">' + _verdictLabel(v) + '</span>' +
-          '</div>' +
-          (p.detail ? '<div class="el-prom-detail">' + _esc(String(p.detail).replace(/<[^>]*>/g, '')) + '</div>' : '') +
-        '</div>' +
-      '</div>';
-    }
-
-    // The "Connected on this issue" block: Promises + other evidence the same
+    // The "Connected on this issue" block: other evidence the same
     // member has on the same issueKey as the open item.
     function _connectedHtml(it) {
       var first = (it.name || '').split(' ').slice(-1)[0] || it.name;
       var hasIssue = !!it.issueKey;
-      var proms = (hasIssue && _promsByPol[it.id])
-        ? _promsByPol[it.id].filter(function (p) { return p.issueKey === it.issueKey; })
-        : [];
       var related = (hasIssue && _items)
         ? _items.filter(function (o) { return o.uid !== it.uid && o.id === it.id && o.issueKey === it.issueKey; })
         : [];
@@ -2941,25 +2900,21 @@
       var head = '<div class="el-connected-title">🔗 Connected on this issue</div>';
       var sub;
       if (hasIssue) {
-        sub = '<div class="el-connected-sub">Other Promises and evidence from <strong>' + _esc(first) +
+        sub = '<div class="el-connected-sub">Other evidence from <strong>' + _esc(first) +
           '</strong> on <strong>' + _esc(it.issueLabel) + '</strong>.</div>';
       } else {
         sub = '<div class="el-connected-sub">This item isn’t tagged to a specific issue yet.</div>';
       }
 
       var body = '';
-      if (proms.length) {
-        body += '<div class="el-subhead">Promises on this issue <span class="el-subcount">' + proms.length + '</span></div>';
-        body += proms.map(_promRowHtml).join('');
-      }
       if (related.length) {
         body += '<div class="el-subhead">More evidence on this issue <span class="el-subcount">' + related.length + '</span></div>';
         body += related.map(_relRowHtml).join('');
       }
-      if (!proms.length && !related.length) {
+      if (!related.length) {
         body += '<div class="el-connected-empty">' + (hasIssue
-          ? 'No other Promises or evidence from ' + _esc(first) + ' on this issue yet — this is the only item so far.'
-          : 'No connected Promises or evidence to show for this item yet.') + '</div>';
+          ? 'No other evidence from ' + _esc(first) + ' on this issue yet — this is the only item so far.'
+          : 'No connected evidence to show for this item yet.') + '</div>';
       }
 
       // People's Mandate tie — if this issue is one citizens are actively voting

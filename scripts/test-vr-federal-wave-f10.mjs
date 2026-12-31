@@ -346,10 +346,10 @@ const C = decide._counts || {};
       "state_standing", "homeless", "medical_freedom", "crypto_cbdc", "datacenter_water", "datacenter_power",
       "tariffs_prices", "tariffs_growth"];
     const LATER_COUNTRY_KEYS = ["iran_policy", "ukraine_policy", "yemen_policy", "venezuela_policy"];
-    eq(JSON.stringify(F10_KEYS.filter((k) => !keys.includes(k))), "[]", "_RD_NO_POLE lost a key this wave measured against");
+    eq(JSON.stringify(F10_KEYS.filter((k) => !keys.includes(k))), '["war_powers"]', /* given a pole Dec 29, 2026 */ "_RD_NO_POLE lost a key this wave measured against");
     eq(JSON.stringify(keys.filter((k) => !F10_KEYS.includes(k)).sort()), JSON.stringify([...LATER_COUNTRY_KEYS].sort()),
       "_RD_NO_POLE gained a key that is neither this wave's nor one of the declared country keys");
-    for (const k of ["war_powers", "guard_authority", "states_federal_power", "tariffs_authority", "state_standing",
+    for (const k of ["guard_authority", "states_federal_power", "tariffs_authority", "state_standing",
                      "homeless", "crypto_cbdc", "tariffs_prices"]) {
       ok(keys.includes(k), `${k} left _RD_NO_POLE — a refusal in this seed was priced against its being in there`);
     }

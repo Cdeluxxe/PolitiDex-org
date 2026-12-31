@@ -183,7 +183,7 @@ t("net coverage gain: seeded sitting tier-3 legislators who gain a URL, per stat
   assert.equal(Object.values(gain).reduce((a, x) => a + x, 0), 311);
 });
 
-t("net coverage gain: all sitting tier-3 legislators per state (ND 26->139, OK 58->143, NM 35->109, DE 20->49, ID 91->101)", () => {
+t("net coverage gain: all sitting tier-3 legislators per state (ND 25->138, OK 58->143, NM 35->109, DE 20->49, ID 91->101)", () => {
   const b = new Map(off.rows.map((r) => [r.pid, r]));
   const before = {}, after = {}, total = {};
   for (const st of STATES) { before[st] = 0; after[st] = 0; total[st] = 0; }
@@ -195,8 +195,8 @@ t("net coverage gain: all sitting tier-3 legislators per state (ND 26->139, OK 5
     if (r.urls.length && !(laterSeedIds.has(r.pid) && b4Ids.has(r.pid))) after[st]++; // a URL that batch 4, the roster-cleanup seed or the Michigan + Hawaii seed added later is not counted as of batch 1
   }
   console.log("    sitting tier-3 legislators before -> after:", STATES.map((st) => st + " " + before[st] + " -> " + after[st] + " of " + total[st]).join(", "));
-  assert.deepEqual(before, { ND: 26, OK: 58, NM: 35, DE: 20, ID: 91 });
-  assert.deepEqual(after, { ND: 139, OK: 143, NM: 109, DE: 49, ID: 101 });
+  assert.deepEqual(before, { ND: 25, OK: 58, NM: 35, DE: 20, ID: 91 });
+  assert.deepEqual(after, { ND: 138, OK: 143, NM: 109, DE: 49, ID: 101 });
 });
 
 t("zamora_nm: batch 1's seeded NM House page now resolves onto zamora_nm (final-4 cleanup moved it off martin_zamora)", () => {

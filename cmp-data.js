@@ -174,6 +174,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Higher Education"
   ]
  },
+// Indiana Lieutenant Governor (December 2026)
+ "micah_beckwith": {
+  "name": "Micah Beckwith",
+  "photo": "https://www.in.gov/dA/ec7de489d4/LG-Headshot-26.jpg",
+  "office": "Lieutenant Governor",
+  "state": "Indiana",
+  "party": "R",
+  "score": 53,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
 // National — state Secretaries of State (SoS wave 2, July 2026)
  "shirley_weber": {
   "name": "Shirley Weber",
@@ -10622,14 +10636,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   ],
   "termEnd": "2026-12-31"
  },
+ // Identity-only office correction, Dec 2026. Lauren Boebert announced her
+ // immediate resignation from the United States Congress on the House floor on
+ // Dec. 21, 2026. Source: Congressional Record, Vol. 172, No. 196, Dec. 21,
+ // 2026, House, Page H8155, "MY RESIGNATION FROM THE UNITED STATES CONGRESS":
+ // "Today, after much prayer and reflection and with a grateful heart, I am
+ // announcing immediately my resignation from the United States Congress."
+ // https://www.govinfo.gov/content/pkg/CREC-2026-12-21/html/CREC-2026-12-21-pt1-PgH8155.htm
+ // Same move as jimmy_gomez: not a merge and not a deletion. Only identity
+ // fields move; score, issue chips, stances and votes are untouched.
  "boebert": {
   "name": "Lauren Boebert",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/B000825.jpg",
-  "office": "U.S. Representative",
+  "office": "Former U.S. Representative",
   "state": "Colorado",
-  "district": "CO-4",
   "party": "R",
   "termStart": "2021-01",
+  "termEnd": "2026-12-21",
   "score": 54,
   "kept": 16,
   "broken": 12,
@@ -56632,9 +56655,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // Identity-only office correction, Dec 2026. The North Dakota Legislative
+ // Branch biography for Jared Hendrix records "Deceased December 13, 2026"
+ // (https://ndlegis.gov/biography/jared-hendrix). The District 10 page lists
+ // him as "Deceased 12/13/2026" and names no successor
+ // (https://ndlegis.gov/districts/2025-2032/district-10). Gov. Kelly Armstrong
+ // issued a statement on the passing of Rep. Jared Hendrix on Dec. 13, 2026
+ // (https://www.governor.nd.gov/news/armstrong-issues-statement-passing-rep-jared-hendrix-flags-fly-half-staff-day-interment).
+ // Same move as other identity-only corrections: not a merge and not a
+ // deletion. Only identity fields move; score, issue chips, stances and votes
+ // are untouched. No successor is seated here because the official roster
+ // names none.
  "hendrix_nd": {
-  "name": "Jared Hendrix", "office": "North Dakota State Representative",
-  "state": "North Dakota", "district": "District 10", "position": 1, "candidate": false,
+  "name": "Jared Hendrix", "office": "Former North Dakota State Representative",
+  "state": "North Dakota", "district": "District 10", "position": 1, "candidate": false, "termEnd": "2026-12-13",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -68113,9 +68147,12 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // MD-5 · Democratic
+ // Sitting Maryland State Delegate (HD 23); the display office stays the candidacy row. heldOffice / heldDistrict
+ // name the seat held (as for the Louisiana crossovers in #1907), so the State record finds them.
  "adrian_boafo": {
   "name": "Adrian Boafo", "office": "U.S. House Candidate (MD-5)",
   "state": "Maryland", "district": "5",
+  "heldOffice": "Maryland State Delegate", "heldDistrict": "HD 23",
   "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
@@ -70526,9 +70563,12 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  },
  // Oregon — https://secure.sos.state.or.us/orestar/XcelCFSearch?ut=2&srtOrder=asc&by=BALLOT_NAME&cfDisqualifiedCandidates=false&cfSearchButtonName=currentElection
  // U.S. Senate · Republican
+ // Sitting Oregon State Senator (SD 1); the display office stays the candidacy row. heldOffice / heldDistrict
+ // name the seat held (as for the Louisiana crossovers in #1907), so the State record finds them.
  "david_smith": {
   "name": "David Brock Smith", "office": "U.S. Senate Candidate",
   "state": "Oregon",
+  "heldOffice": "Oregon State Senator", "heldDistrict": "SD 1",
   "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
@@ -70542,9 +70582,12 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // Governor · Republican, Libertarian
+ // Sitting Oregon State Senator (SD 26); the display office stays the candidacy row. heldOffice / heldDistrict
+ // name the seat held (as for the Louisiana crossovers in #1907), so the State record finds them.
  "christine_drazan": {
   "name": "Christine Drazan", "office": "Governor Candidate",
   "state": "Oregon",
+  "heldOffice": "Oregon State Senator", "heldDistrict": "SD 26",
   "party": "R", "partyFiled": "Republican, Libertarian", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
@@ -70731,9 +70774,12 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // Governor · Democratic
+ // Sitting South Carolina State Representative (HD 52); the display office stays the candidacy row. heldOffice / heldDistrict
+ // name the seat held (as for the Louisiana crossovers in #1907), so the State record finds them.
  "jermaine_johnson": {
   "name": "Jermaine Johnson", "office": "Governor Candidate",
   "state": "South Carolina",
+  "heldOffice": "South Carolina State Representative", "heldDistrict": "HD 52",
   "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
@@ -70851,9 +70897,12 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // SC-5 · Republican
+ // Sitting South Carolina State Senator (SD 5); the display office stays the candidacy row. heldOffice / heldDistrict
+ // name the seat held (as for the Louisiana crossovers in #1907), so the State record finds them.
  "wes_climer": {
   "name": "Wes Climer", "office": "U.S. House Candidate (SC-5)",
   "state": "South Carolina", "district": "5",
+  "heldOffice": "South Carolina State Senator", "heldDistrict": "SD 5",
   "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []

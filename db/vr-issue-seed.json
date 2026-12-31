@@ -265,8 +265,8 @@
         },
         {
           "issueKey": "iran_policy",
-          "supportMeaning": "yea_supports",
-          "rationale": "Iran is the resolution's own subject: it directs removal of U.S. forces from hostilities against Iran that Congress has not authorized. Filed here alongside its restraint, war-powers and defense rows, not in place of them; no side is read on this key.",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Iran is the resolution's own subject: it directs removal of U.S. forces from hostilities against Iran that Congress has not authorized. Filed here alongside its restraint, war-powers and defense rows, not in place of them.",
           "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/59"
         }
       ]
@@ -798,8 +798,8 @@
         },
         {
           "issueKey": "iran_policy",
-          "supportMeaning": "yea_supports",
-          "rationale": "Iran is the resolution's own subject: it directs the President under section 5(c) of the War Powers Resolution to remove U.S. forces from hostilities with Iran. Filed here alongside its restraint row, not in place of it; no side is read on this key.",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Iran is the resolution's own subject: it directs the President under section 5(c) of the War Powers Resolution to remove U.S. forces from hostilities with Iran. Filed here alongside its restraint row, not in place of it.",
           "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/89"
         }
       ]
@@ -2165,7 +2165,7 @@
         {
           "issueKey": "ukraine_policy",
           "supportMeaning": "yea_supports",
-          "rationale": "Ukraine is the subject of the package's Division B, the Ukraine Security Supplemental Appropriations Act, 2024, which became law through this vehicle. Filed here alongside its existing rows, not in place of them; weighted below H.R. 8035 because four other divisions ride with it. No side is read on this key.",
+          "rationale": "Ukraine is the subject of the package's Division B, the Ukraine Security Supplemental Appropriations Act, 2024, which became law through this vehicle. Filed here alongside its existing rows, not in place of them; weighted below H.R. 8035 because four other divisions ride with it.",
           "sourceUrl": "https://www.congress.gov/bill/118th-congress/house-bill/815"
         },
         {
@@ -2238,7 +2238,7 @@
         {
           "issueKey": "ukraine_policy",
           "supportMeaning": "yea_supports",
-          "rationale": "Ukraine is the bill's own subject: supplemental appropriations to respond to the situation in Ukraine, including the Ukraine Security Assistance Initiative and replacement of defense articles already provided to Ukraine. Filed here alongside its alliance, America First and restraint rows, not in place of them; no side is read on this key.",
+          "rationale": "Ukraine is the bill's own subject: supplemental appropriations to respond to the situation in Ukraine, including the Ukraine Security Assistance Initiative and replacement of defense articles already provided to Ukraine. Filed here alongside its alliance, America First and restraint rows, not in place of them.",
           "sourceUrl": "https://www.congress.gov/bill/118th-congress/house-bill/8035"
         },
         {
@@ -3975,8 +3975,8 @@
         },
         {
           "issueKey": "venezuela_policy",
-          "supportMeaning": "yea_supports",
-          "rationale": "Venezuela is the resolution's own subject: its operative section directs removal of U.S. forces from hostilities within or against Venezuela that Congress has not authorized. Filed here alongside its restraint, war-powers and defense rows, not in place of them; no side is read on this key.",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Venezuela is the resolution's own subject: its operative section directs removal of U.S. forces from hostilities within or against Venezuela that Congress has not authorized. Filed here alongside its restraint, war-powers and defense rows, not in place of them.",
           "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/90"
         }
       ]
@@ -4009,8 +4009,8 @@
         },
         {
           "issueKey": "venezuela_policy",
-          "supportMeaning": "yea_supports",
-          "rationale": "Venezuela is the resolution's own subject: its operative section directs removal of U.S. forces from hostilities within or against Venezuela that Congress has not authorized. Filed here alongside its restraint, war-powers and defense rows, not in place of them; no side is read on this key.",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Venezuela is the resolution's own subject: its operative section directs removal of U.S. forces from hostilities within or against Venezuela that Congress has not authorized. Filed here alongside its restraint, war-powers and defense rows, not in place of them.",
           "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/98"
         }
       ]
@@ -4043,8 +4043,8 @@
         },
         {
           "issueKey": "iran_policy",
-          "supportMeaning": "yea_supports",
-          "rationale": "Iran is the resolution's own subject: its operative section directs removal of U.S. forces from hostilities within or against Iran that Congress has not authorized. Filed here alongside its existing rows, not in place of them; no side is read on this key.",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Iran is the resolution's own subject: its operative section directs removal of U.S. forces from hostilities within or against Iran that Congress has not authorized. Filed here alongside its existing rows, not in place of them.",
           "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/104"
         }
       ]
@@ -4077,8 +4077,8 @@
         },
         {
           "issueKey": "iran_policy",
-          "supportMeaning": "yea_supports",
-          "rationale": "Iran is the resolution's own subject: its operative section directs removal of U.S. forces from hostilities within or against Iran that Congress has not authorized. Filed here alongside its existing rows, not in place of them; no side is read on this key.",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Iran is the resolution's own subject: its operative section directs removal of U.S. forces from hostilities within or against Iran that Congress has not authorized. Filed here alongside its existing rows, not in place of them.",
           "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/184"
         }
       ]
@@ -4111,8 +4111,8 @@
         },
         {
           "issueKey": "iran_policy",
-          "supportMeaning": "yea_supports",
-          "rationale": "Iran is the resolution's own subject: its operative section directs removal of U.S. forces from hostilities within or against Iran that Congress has not authorized. Filed here alongside its existing rows, not in place of them; no side is read on this key.",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Iran is the resolution's own subject: its operative section directs removal of U.S. forces from hostilities within or against Iran that Congress has not authorized. Filed here alongside its existing rows, not in place of them.",
           "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/163"
         }
       ]
@@ -4145,8 +4145,8 @@
         },
         {
           "issueKey": "iran_policy",
-          "supportMeaning": "yea_supports",
-          "rationale": "Iran is the resolution's own subject: its operative section directs removal of U.S. forces from hostilities within or against Iran that Congress has not authorized. Filed here alongside its existing rows, not in place of them; no side is read on this key.",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Iran is the resolution's own subject: its operative section directs removal of U.S. forces from hostilities within or against Iran that Congress has not authorized. Filed here alongside its existing rows, not in place of them.",
           "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/185"
         }
       ]
@@ -12034,7 +12034,7 @@
         },
         {
           "issueKey": "iran_policy",
-          "supportMeaning": "yea_supports",
+          "supportMeaning": "yea_opposes",
           "rationale": "Same one idea read on Iran policy: Iran is the resolution's own subject. Same side as H.Con.Res. 89.",
           "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/86/text"
         },
@@ -12235,7 +12235,7 @@
         {
           "issueKey": "ukraine_policy",
           "supportMeaning": "yea_supports",
-          "rationale": "Ukraine is the bill's own subject: the Ukraine Support Act authorizes support for Ukraine and sanctions on Russia. Filed here alongside its ukraine_aid row, not in place of it, as existing ukraine_policy rows do; no side is read on this key.",
+          "rationale": "Ukraine is the bill's own subject: the Ukraine Support Act authorizes support for Ukraine and sanctions on Russia. Filed here alongside its ukraine_aid row, not in place of it, as existing ukraine_policy rows do.",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr2913eh/html/BILLS-119hr2913eh.htm"
         }
       ]
@@ -12758,7 +12758,7 @@
         },
         {
           "issueKey": "iran_policy",
-          "supportMeaning": "yea_supports",
+          "supportMeaning": "yea_opposes",
           "rationale": "CRS summary: sets congressional limits on U.S. military hostilities with Iran under the War Powers Resolution.",
           "sourceUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hconres/BILLSTATUS-119hconres93.xml"
         }

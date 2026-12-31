@@ -136,9 +136,13 @@ const oStance = ord(/\.pdxgap-hmeta>\.pdxgap-stance\{order:(\d+)/);
 const oQp = ord(/\.pdxgap-body>\.pdxgap-qp\{order:(\d+)/);
 const oRec = ord(/\.pdxgap-body>\[data-pdxgap-sec="record"\]\{order:(\d+)/);
 const oShare = ord(/\.pdxgap-sheet \.pdxgap-sharefoot\{order:(\d+)/);
-ok(oBrand < oId && oId < oBranch && oBranch <= oTitle && oTitle < oVerdict && oVerdict <= oTally,
-  `hero order is wordmark → identity → branch pill → issue → verdict → voting cue (got ${[oBrand, oId, oBranch, oTitle, oVerdict, oTally]})`);
-ok(oTally < oStance && oStance === oQp, `stated stance is paired with Quick proof after the hero (got stance ${oStance}, qp ${oQp})`);
+const oSentence = ord(/\.pdxgap-body>\[data-pdxgap-sec="sentence"\]\{order:(\d+)/);
+ok(oBrand < oId && oId < oBranch && oBranch <= oTitle,
+  `hero order is wordmark → identity → branch pill → issue (got ${[oBrand, oId, oBranch, oTitle]})`);
+// Dec 28, 2026 (Colt): state the issue, then right underneath what they say, then Words vs. action.
+ok(oTitle < oSentence && oSentence < oStance && oStance < oVerdict && oVerdict <= oTally,
+  `reading order is issue → issue sentence → stated stance → Words vs. action verdict → voting cue (got ${[oTitle, oSentence, oStance, oVerdict, oTally]})`);
+ok(oStance === oQp, `stated stance is paired with Quick proof (got stance ${oStance}, qp ${oQp})`);
 ok(/\.pdxgap-hmeta>\.pdxgap-stance\{order:\d+;grid-column:1;/.test(css) && /\.pdxgap-body>\.pdxgap-qp\{order:\d+;grid-column:2;/.test(css),
   "stated stance sits in column 1 beside Quick proof in column 2");
 ok(oQp < oRec && oRec < oShare, `formal record / measures follow the stance + proof pair, share last (got ${[oQp, oRec, oShare]})`);
@@ -146,7 +150,7 @@ ok(!/pdxgap-party\{[\s\S]{0,400}?display:(inline|flex)/.test(css), "redesign doe
 
 // ── 3 · source guards ──────────────────────────────────────────────────────
 ok(/No party chip \(site rule\)/.test(cs), "_gapSubHtml still documents the no-party-chip site rule");
-ok(/_gapBranchPillHtml\(issueKey\) \+\s*\n\s*_issueTitleHtml\(/.test(cs), "branch pill is rendered directly before the issue title");
+ok(/_gapBranchPillHtml\(issueKey, pid, lbl\) \+\s*\n\s*_issueTitleHtml\(/.test(cs), "branch pill is rendered directly before the issue title");
 
 if (failures.length) {
   console.error(`✗ issue share-card redesign: ${failures.length} failure(s), ${passed} passed`);

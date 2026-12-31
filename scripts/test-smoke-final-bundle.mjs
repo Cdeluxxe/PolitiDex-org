@@ -43,8 +43,8 @@ check('Item 1b: compact-wva-v3.css hides .pdxv3-body until .is-expanded is toggl
   assert.match(v3Css, /\.pdxv3-sum-pct\s*\{/);
 });
 
-check('Item 1c: stance-tree.js renders "13 core topics — pick a topic to dive into" header above branches', () => {
-  assert.match(treeJs, /13 core topics — pick a topic to dive into/);
+check('Item 1c: stance-tree.js renders "14 core topics — pick a topic to dive into" header above branches', () => {
+  assert.match(treeJs, /14 core topics — pick a topic to dive into/);
   assert.match(treeJs, /class="pdxtree-topics-lead"/);
   assert.match(treeCss, /\.pdxtree-topics-lead\s*\{/);
 });

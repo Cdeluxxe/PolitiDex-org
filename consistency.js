@@ -120,7 +120,7 @@
   // unified signal looks native everywhere it lands.
   var FRAME = { icon: '⚖️', label: 'Say-vs-Do', question: 'Do their actions match their words?' };
   var VERDICTS = {
-    consistent:  { key: 'consistent',  ico: '✓', label: 'Backs it up',                 short: 'Their record backs up what they say.',                              tone: 'good',  color: '#6ee7a0', cls: 'consistent' },
+    consistent:  { key: 'consistent',  ico: '✓', label: 'Backed up',                 short: 'Their record backs up what they say.',                              tone: 'good',  color: '#6ee7a0', cls: 'consistent' },
     contradicts: { key: 'contradicts', ico: '⚠', label: 'Says one thing, does another', short: 'Their voting record runs against what they say.',                           tone: 'bad',   color: '#f89b9b', cls: 'contradicts' },
     mixed:       { key: 'mixed',       ico: '◑', label: 'Mixed record',                short: 'Their record cuts both ways on this.',                              tone: 'warn',  color: '#93c5fd', cls: 'mixed' },
     flag:        { key: 'flag',        ico: '⚑', label: 'Red flag on record',          short: 'A documented red flag on their record.',                            tone: 'bad',   color: '#f89b9b', cls: 'flag' },
@@ -768,7 +768,12 @@
     }
     var docId = String(a.documentId || '');
     add(docId);
-    add(a.title);
+    // The title is deliberately NOT an identifier. A title can be ordinary topic
+    // words ("Hiring Freeze", "Ratepayer Protection Pledge"), and a card whose
+    // source is a different document, such as a campaign speech, often uses those
+    // same words. Matching on the title held the Jan 20, 2025 hiring-freeze memo
+    // out of testing the Oct 22, 2016 Gettysburg hiring-freeze promise. Source
+    // identity is checked separately in execCircular by URL and register number.
     add(a.measureNumber);
     // "Executive Order 14257" is cited in prose as "EO 14257" and, in an evidence
     // line, often as the bare number.
@@ -844,11 +849,50 @@
           if (!s || !s.issueKey || _execSaidCache[s.issueKey]) continue;
           var raw = [s.topic, s.text, s.evidence, s.source && s.source.label, s.source && s.source.url]
             .filter(Boolean).join(' ').toLowerCase();
-          _execSaidCache[s.issueKey] = { plain: raw, squeezed: raw.replace(/[\s.]/g, '') };
+          // The card's own source document, for the source-identity check. Only the
+          // primary source counts: extra entries in `sources` can be supporting
+          // evidence attached later (an executive order that backs the card), and
+          // that does not make the card drawn from that order.
+          var urls = [];
+          if (s.source && s.source.url) urls.push(String(s.source.url));
+          _execSaidCache[s.issueKey] = { plain: raw, squeezed: raw.replace(/[\s.]/g, ''), urls: urls };
         }
       } catch (e) {}
     }
     return _execSaidCache[issueKey] || null;
+  }
+
+  // SOURCE IDENTITY. The card and the action are the same document when they share
+  // a source URL, or when both links carry the same Federal Register document
+  // number or GovInfo package id. Topic or title wording is not source identity.
+  function execDocKeys(url) {
+    var out = [];
+    var u = String(url || '').toLowerCase();
+    if (!u) return out;
+    var fr = /federalregister\.gov\/documents\/\d{4}\/\d{2}\/\d{2}\/(\d{4}-\d{4,6})/.exec(u);
+    if (fr) out.push('fr:' + fr[1]);
+    var gp = /govinfo\.gov\/content\/pkg\/([a-z0-9-]+)/.exec(u);
+    if (gp) out.push('govinfo:' + gp[1]);
+    return out;
+  }
+  function execNormUrl(url) {
+    return String(url || '').trim().toLowerCase().replace(/[#?].*$/, '').replace(/\/+$/, '');
+  }
+  function execSameSource(a, said) {
+    var urls = (said && said.urls) || [];
+    if (!urls.length) return false;
+    var actionUrls = [a.sourceUrl].concat((a.status || []).map(function (st) { return st && st.sourceUrl; })).filter(Boolean);
+    var actionKeys = [];
+    if (a.frDocumentNumber) actionKeys.push('fr:' + String(a.frDocumentNumber).toLowerCase());
+    for (var i = 0; i < actionUrls.length; i++) actionKeys = actionKeys.concat(execDocKeys(actionUrls[i]));
+    for (var j = 0; j < urls.length; j++) {
+      var cu = execNormUrl(urls[j]);
+      if (!cu) continue;
+      for (var k = 0; k < actionUrls.length; k++) if (cu === execNormUrl(actionUrls[k])) return true;
+      var ck = execDocKeys(urls[j]);
+      for (var m = 0; m < ck.length; m++) if (actionKeys.indexOf(ck[m]) !== -1) return true;
+    }
+    return false;
   }
 
   // THE CIRCULARITY GUARD, per action→issue pair. PDXWordAction's third rule is
@@ -870,6 +914,7 @@
       return { circular: true, why: 'declared', note: mapping.circularNote || '' };
     }
     if (!said) return { circular: false };
+    if (execSameSource(a, said)) return { circular: true, why: 'same_source_document' };
     var ids = execIdentifiersCached(a);
     if (execNamesDocument(said.plain, ids)) return { circular: true, why: 'card_names_document' };
     if (execNamesDocument(said.squeezed, execIdentifiersSquashed(a))) {
@@ -894,6 +939,25 @@
         if (all[j] && all[j].issueKey === issueKey) { mapping = all[j]; break; }
       }
       if (!mapping) continue;
+      // Each lens scores only its own actions, including when this curated lane
+      // supplies a topic that has no live records in the selected lens.
+      var lensVR = window.PDXVotingRecord;
+      var lensNow = lensVR && typeof lensVR.billFocusLens === 'function' ? lensVR.billFocusLens() : 'all';
+      if (lensNow === 'focused' && lensVR && typeof lensVR.usesExecutiveLenses === 'function' && lensVR.usesExecutiveLenses(pid)) lensNow = 'all';
+      if (lensNow === 'focused' || lensNow === 'bundled') {
+        var actionLens = '';
+        if (typeof lensVR.execActionLens === 'function') actionLens = lensVR.execActionLens(pid, a);
+        else {
+          var topicKeys = Object.create(null), topicN = 0;
+          for (var ti = 0; ti < all.length; ti++) {
+            var tk = all[ti] && all[ti].issueKey;
+            if (tk && !topicKeys[tk]) { topicKeys[tk] = true; topicN++; }
+          }
+          var maxTopics = lensVR.focusedMaxTopics || 3;
+          actionLens = topicN < 1 ? '' : (topicN <= maxTopics ? 'focused' : 'bundled');
+        }
+        if (actionLens !== lensNow) continue;
+      }
       out.touched++;
       // A held action is still real, sourced record — the surfaces list it with its
       // reason so a thin row says why it is thin. Flattened to the same citation
@@ -1008,6 +1072,13 @@
   // different question with a different answer, and the current-term slice sits
   // directly beside the all-time figure it is compared against. A cache blind to
   // the scope publishes the all-time number under the current-term heading.
+  function _pdxLensTag() {
+    try {
+      var VR = window.PDXVotingRecord;
+      if (VR && typeof VR.billFocusLens === 'function') return VR.billFocusLens() || 'all';
+    } catch (e) {}
+    return 'all';
+  }
   var _erfCache = {}, _erfEpoch = 0;
   function _erfRaw(pid) {
     try { return (window.EXEC_ACTIONS || {})[norm(pid)] || null; } catch (e) { return null; }
@@ -1016,11 +1087,21 @@
     var ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0;
     if (_erfEpoch !== ep) { _erfCache = {}; _erfEpoch = ep; }
     var raw = _erfRaw(pid);
-    var k = norm(pid) + '||' + String(issueKey || '') + '||' + execTermScope().key;
+    var k = norm(pid) + '||' + String(issueKey || '') + '||' + execTermScope().key + '||' + _pdxLensTag();
     var hit = _erfCache[k];
-    if (hit && hit.raw === raw && hit.len === (raw ? raw.length : -1)) return hit.val;
+    var liveVR = window.PDXVotingRecord, live = null;
+    try {
+      if (liveVR && liveVR._records) {
+        live = liveVR._records[norm(pid)] || null;
+      }
+    } catch (e) { live = null; }
+    var liveMax = liveVR ? liveVR.focusedMaxTopics : null;
+    var liveIndex = liveVR && liveVR._execLensIndex ? liveVR._execLensIndex[norm(pid)] : null;
+    if (hit && hit.raw === raw && hit.len === (raw ? raw.length : -1) && hit.live === live &&
+        hit.liveMax === liveMax && (!hit.liveIndex || hit.liveIndex === liveIndex)) return hit.val;
     var v = execRecordsFor(pid, issueKey);
-    _erfCache[k] = { raw: raw, len: (raw ? raw.length : -1), val: v };
+    _erfCache[k] = { raw: raw, len: (raw ? raw.length : -1), val: v, live: live, liveMax: liveMax,
+      liveIndex: liveVR && liveVR._execLensIndex ? liveVR._execLensIndex[norm(pid)] : null };
     return v;
   }
 
@@ -1034,6 +1115,8 @@
     var sum;
     try { sum = window._issueRecordSummary(issueKey, stance, pool.items); } catch (e) { return null; }
     if (!sum) return null;
+    var TL = window.PDXStanceTimeline;
+    if (TL && typeof TL.applyFlip === 'function') sum = TL.applyFlip(pid, issueKey, sum);
     sum.execPool = pool;
     return sum;
   }
@@ -1136,13 +1219,55 @@
   // row prints a count share. Where the two disagree (a procedural vote weighs
   // less than it counts), the verdict follows the printed percentage, so nothing
   // under 95% can read as Backed up. Only a directional token is re-banded.
+  // FIVE-TIER TOPIC BUCKET (Colt, Dec 28 2026). A topic's bucket now follows the
+  // same five-tier ladder as the headline (_pdxHeadlineVerdict), applied to the
+  // topic's actual percentage, and the three buckets group those tiers:
+  //   85–100 Backed up            -> consistent
+  //   70–84  Mostly backs it up   -> consistent
+  //   50–69  Mixed record         -> mixed
+  //   30–49  Mostly contradicts   -> contradicts
+  //    0–29  Says one thing, does another -> contradicts
+  // So 63% is Mixed record (it used to read Contradicted) and 88% is Backed up
+  // (it used to read Mixed). The word itself comes from topicTierLabel().
+  function tierBucket(score) {
+    if (typeof score !== 'number' || !isFinite(score) || typeof window._pdxHeadlineVerdict !== 'function') return null;
+    var h = window._pdxHeadlineVerdict(score);
+    if (!h) return null;
+    if (h.tier === 'backed_up' || h.tier === 'mostly_backed') return 'consistent';
+    if (h.tier === 'mixed') return 'mixed';
+    return 'contradicts';
+  }
+  // The full five-tier descriptor (label, icon, colour) for a directional topic.
+  function topicTierOf(tok, score) {
+    if (tok !== 'consistent' && tok !== 'mixed' && tok !== 'contradicts') return null;
+    if (typeof score !== 'number' || !isFinite(score) || typeof window._pdxHeadlineVerdict !== 'function') return null;
+    return window._pdxHeadlineVerdict(score) || null;
+  }
+  function topicTierLabel(score) {
+    if (typeof score !== 'number' || !isFinite(score) || typeof window._pdxHeadlineVerdict !== 'function') return null;
+    var h = window._pdxHeadlineVerdict(score);
+    return h ? h.label : null;
+  }
   function bandToken(tok, score) {
     if (tok !== 'consistent' && tok !== 'mixed' && tok !== 'contradicts') return tok;
-    if (typeof score !== 'number' || typeof window._pdxMatchBand !== 'function') return tok;
+    if (typeof score !== 'number') return tok;
+    var tb = tierBucket(score);
+    if (tb) return tb;
+    if (typeof window._pdxMatchBand !== 'function') return tok;
     return window._pdxMatchBand(score) || tok;
   }
 
   // ── the core reconciler: ONE verdict for (pid, issueKey) ────────────────────
+  function scopedTierVerdict(scope, token, score) {
+    var base = scopeVerdict(scope, token);
+    var t = topicTierOf(token, score);
+    if (!t) return base;
+    var out = {};
+    for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) out[k] = base[k];
+    out.label = t.label; out.ico = t.ico; out.color = t.color; out.tone = t.tone; out.tier = t.tier;
+    return out;
+  }
+
   function issueVerdict(pid, issueKey) {
     var rec = recordSummary(pid, issueKey);           // voting engine (null = none warm)
     var cur = curatedFor(pid, issueKey);              // curated receipts
@@ -1257,7 +1382,30 @@
   // president casts no votes and a member issues no orders — but the ordering is
   // declared rather than left to chance, because the day a former member becomes
   // president is the day an undeclared precedence starts double-counting.
+  // Lanes 1 and 2 add a documented flip inside their record summaries. This covers
+  // curated formal actions and topics where the flip is the only scored entry.
   function officialIssue(pid, issueKey) {
+    var ov = officialIssueBase(pid, issueKey);
+    var TL = window.PDXStanceTimeline;
+    if (!ov || !TL || typeof TL.flipFor !== 'function') return ov;
+    var f = TL.flipFor(pid, issueKey);
+    if (!f) return ov;
+    ov.flip = f;
+    if ((ov.record && ov.record.flip) || ov.pending) return ov;
+    var act = ov.officialActions || { consistent: 0, contradicts: 0, total: 0 };
+    var fa = TL.applyFlip(pid, issueKey, act);
+    var tok = TL.band(fa.flipScore);
+    ov.token = tok;
+    ov.verdict = laneVerdict('official', tok, ov.lane === 'exec' ? 'exec' : null);
+    ov.score = fa.flipScore;
+    ov.officialActions = fa;
+    ov.contradictions = fa.contradicts;
+    ov.hasStance = true;
+    if (!ov.sources || !ov.sources.length) ov.sources = ['stance-flip'];
+    return ov;
+  }
+
+  function officialIssueBase(pid, issueKey) {
     var rec = recordSummary(pid, issueKey);
     var warm = recordsWarm(pid);
     var stance = positionStance(pid, issueKey);
@@ -1490,6 +1638,10 @@
         // issue is never silently excluded from its own member's number.
         var w = judgedCountOf(v);
         if (!(typeof w === 'number' && w > 0)) w = 1;
+        if (scope === 'official' && v.flip && window.PDXStanceTimeline) {
+          var fr = v.record || v.officialActions;
+          w = (fr && fr.actionJudged > 0 ? fr.actionJudged : 1) * window.PDXStanceTimeline.FLIP_HEADLINE_WEIGHT;
+        }
         wSum += v.score * w; wN += w;
       }
       if (scope === 'saydo' && v.curated) { sdSup += v.curated.consistent || 0; sdCon += v.curated.contradicts || 0; }
@@ -1542,8 +1694,9 @@
     // pooled by evidence volume and held to a higher floor so a whole-profile read
     // never rests on one or two items. The gateway card still shows a verdict chip only.
     var sdScore = (scope === 'saydo') ? saydoScore(sdSup, sdCon, MIN_SAYDO_EVIDENCE + 1) : null;
+    var overallScore = (scope === 'saydo') ? (sdScore ? sdScore.pct : null) : (wN ? Math.round(wSum / wN) : null);
     return {
-      scope: scope, token: token, verdict: scopeVerdict(scope, token),
+      scope: scope, token: token, verdict: scopedTierVerdict(scope, token, overallScore),
       // Official/combined = the vote-based average, WEIGHTED BY JUDGED VOTES so an
       // issue decided by one vote no longer counts as much as one decided by ten.
       // (Say-vs-Do keeps its own pooled public-record integrity % — never blended.)
@@ -3571,9 +3724,10 @@
       // (--pdx-ic / --pdx-ic-wash, lifted onto the sheet by _gapSheetSkinHtml).
       // The visual order is set with CSS only (flex order + a two-column grid),
       // so the DOM order the drawer tests read is unchanged:
-      //   1 hero (wordmark · photo, name, office/state · branch pill + issue ·
-      //     Word vs Action verdict · voting-record cue)
-      //   2 stated stance beside Quick proof
+      //   1 hero (wordmark · photo, name, office/state · branch pill + issue)
+      //   2 the issue in one sentence, then the stated stance beside Quick proof
+      //     (Dec 28, 2026: issue, then what they say, then Words vs. action)
+      //   2b Word vs Action verdict · voting-record cue
       //   3 latest measures / voting record
       //   4 gold "Share this issue" call to action.
       '#pdxc-gap-back .pdxgap-sheet{background:radial-gradient(120% 60% at 50% 0%,var(--pdx-ic-wash,rgba(212,175,55,0.10)),transparent 60%),linear-gradient(180deg,#0d1730 0%,#0a1124 45%,#070b18 100%);' +
@@ -3598,21 +3752,34 @@
       '.pdxgap-branch-dot{width:0.5rem;height:0.5rem;border-radius:50%;background:var(--pdx-ic,#94A3B8);box-shadow:0 0 6px var(--pdx-ic,#94A3B8);}' +
       '.pdxgap-sheet .pdxgap-hrow>.pdxgap-title,.pdxgap-sheet .pdxgap-hrow>.pdxgap-titlerow{order:4;grid-column:1 / -1;margin:0 0 0.45rem;}' +
       '.pdxgap-sheet .pdxgap-title{color:#f8f4e6;}' +
+      // Core topic above, the issue branching off it below (Dec 29, 2026).
+      '.pdxgap-sheet .pdxgap-hrow>.pdxgap-branch.pdxgap-tree{display:flex;justify-self:stretch;margin:0;padding:0;border:0;border-radius:0;background:none;font-size:0.86rem;font-weight:700;letter-spacing:0;text-transform:none;color:#e8eefc;}' +
+      '.pdxgap-tree-core{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0.25rem 0.45rem;min-height:1.75rem;max-width:100%;color:#e8eefc;text-decoration:none;line-height:1.25;}' +
+      '.pdxgap-tree .pdxgap-branch-dot{flex:none;width:0.7rem;height:0.7rem;margin-left:0.15rem;}' +
+      '.pdxgap-tree-name{font-family:"Barlow",system-ui,sans-serif;}' +
+      'a.pdxgap-tree-core:hover .pdxgap-tree-name,a.pdxgap-tree-core:focus-visible .pdxgap-tree-name{text-decoration:underline;}' +
+      'a.pdxgap-tree-core:focus-visible,a.pdxgap-coretag:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:0.3rem;}' +
+      '.pdxgap-coretag{display:inline-flex;align-items:center;gap:0.2rem;padding:0.08rem 0.5rem;border-radius:999px;border:1px solid var(--pdx-ic,#94A3B8);background:var(--pdx-ic-soft,rgba(148,163,184,0.14));color:var(--pdx-ic-ink,#cbd5e1);font-family:"Barlow Condensed",sans-serif;font-size:0.72rem;font-weight:800;letter-spacing:0.07em;line-height:1.25;text-transform:uppercase;text-decoration:none;white-space:nowrap;}' +
+      'a.pdxgap-tree-core:hover .pdxgap-coretag,a.pdxgap-coretag:hover{background:var(--pdx-ic-wash,rgba(148,163,184,0.26));}' +
+      '.pdxgap-sheet .pdxgap-hrow>.pdxgap-branch.pdxgap-tree-self{margin:0 0 0.3rem;padding:0;border:0;background:none;}' +
+      '.pdxgap-sheet .pdxgap-hrow>.pdxgap-tree+.pdxgap-titlerow,.pdxgap-sheet .pdxgap-hrow>.pdxgap-tree+.pdxgap-title{position:relative;margin:0.3rem 0 0.6rem 1.6rem;}' +
+      '.pdxgap-sheet .pdxgap-hrow>.pdxgap-tree+.pdxgap-titlerow::before,.pdxgap-sheet .pdxgap-hrow>.pdxgap-tree+.pdxgap-title::before{content:"";position:absolute;left:calc(-1.1rem - 1px);top:-0.6rem;width:1rem;height:calc(50% + 0.6rem);box-sizing:border-box;border-left:2px solid var(--pdx-ic,#94A3B8);border-bottom:2px solid var(--pdx-ic,#94A3B8);border-bottom-left-radius:0.55rem;pointer-events:none;}' +
+      '.pdxgap-sheet .pdxgap-hrow>.pdxgap-tree+.pdxgap-title::before{left:calc(-1.1rem - 5px);}' +
       '.pdxgap-sheet .pdxgap-title.pdxc-ic{border-left-color:var(--pdx-ic);background:linear-gradient(90deg,var(--pdx-ic-wash,transparent),transparent 70%);}' +
-      '.pdxgap-sheet .pdxgap-hmeta>*:not(.pdxgap-stance):not(.pdxgap-cov){order:5;grid-column:1 / -1;justify-self:start;margin:0 0 0.35rem;}' +
-      '.pdxgap-sheet .pdxgap-h2>.pdxdos-bucket{order:6;}' +
-      '.pdxgap-sheet .pdxgap-h2>.pdxgap-htally{order:7;justify-self:start;margin:0.1rem 0 0.35rem;color:#e6cf86;}' +
-      '.pdxgap-sheet .pdxgap-h2>.pdxgap-note{order:8;}' +
+      '.pdxgap-sheet .pdxgap-hmeta>*:not(.pdxgap-stance):not(.pdxgap-cov){order:10;grid-column:1 / -1;justify-self:start;margin:0 0 0.35rem;}' +
+      '.pdxgap-sheet .pdxgap-h2>.pdxdos-bucket{order:11;}' +
+      '.pdxgap-sheet .pdxgap-h2>.pdxgap-htally{order:12;justify-self:start;margin:0.1rem 0 0.35rem;color:#e6cf86;}' +
+      '.pdxgap-sheet .pdxgap-h2>.pdxgap-note{order:13;}' +
       '.pdxgap-sheet .pdxgap-h2>.pdxgap-hshare{order:1;position:absolute;top:0.45rem;right:2.65rem;grid-column:auto;}' +
       '.pdxgap-sheet .pdxgap-hshare .pdxsa-share-btn.pdxgap-shareico{border-color:rgba(212,175,55,0.5);color:#e6cf86;}' +
-      '.pdxgap-sheet .pdxgap-body>[data-pdxgap-sec="sentence"]{order:9;}' +
+      '.pdxgap-sheet .pdxgap-body>[data-pdxgap-sec="sentence"]{order:5;}' +
       // 2 · stated stance beside Quick proof
-      '.pdxgap-sheet .pdxgap-hmeta>.pdxgap-stance{order:10;grid-column:1;align-self:start;margin:0.35rem 0 0;padding:0.55rem 0.6rem 0.3rem;' +
+      '.pdxgap-sheet .pdxgap-hmeta>.pdxgap-stance{order:6;grid-column:1;align-self:start;margin:0.35rem 0 0;padding:0.55rem 0.6rem 0.3rem;' +
         'border:1px solid rgba(212,175,55,0.3);border-bottom:0;border-radius:0.6rem 0.6rem 0 0;background:rgba(212,175,55,0.06);}' +
-      '.pdxgap-sheet .pdxgap-hmeta>.pdxgap-cov{order:11;grid-column:1;align-self:start;margin:0;padding:0.1rem 0.6rem 0.55rem;' +
+      '.pdxgap-sheet .pdxgap-hmeta>.pdxgap-cov{order:7;grid-column:1;align-self:start;margin:0;padding:0.1rem 0.6rem 0.55rem;' +
         'border:1px solid rgba(212,175,55,0.3);border-top:0;border-radius:0 0 0.6rem 0.6rem;background:rgba(212,175,55,0.06);}' +
-      '.pdxgap-sheet .pdxgap-body>.pdxgap-sig{order:12;grid-column:1;margin-top:0.45rem;}' +
-      '.pdxgap-sheet .pdxgap-body>.pdxgap-qp{order:10;grid-column:2;grid-row:span 3;margin:0.35rem 0 0;border-color:rgba(212,175,55,0.28);background:rgba(10,17,36,0.6);}' +
+      '.pdxgap-sheet .pdxgap-body>.pdxgap-sig{order:8;grid-column:1;margin-top:0.45rem;}' +
+      '.pdxgap-sheet .pdxgap-body>.pdxgap-qp{order:6;grid-column:2;grid-row:span 3;margin:0.35rem 0 0;border-color:rgba(212,175,55,0.28);background:rgba(10,17,36,0.6);}' +
       '.pdxgap-sheet .pdxgap-body:not(:has(>.pdxgap-qp)) .pdxgap-hmeta>.pdxgap-stance,.pdxgap-sheet .pdxgap-body:not(:has(>.pdxgap-qp)) .pdxgap-hmeta>.pdxgap-cov,.pdxgap-sheet .pdxgap-body:not(:has(>.pdxgap-qp))>.pdxgap-sig{grid-column:1 / -1;}' +
       '.pdxgap-sheet .pdxgap-qp-h{color:#e6cf86;}' +
       '.pdxlg-bill-link{display:inline-flex;align-items:center;gap:0.2rem;margin-left:0.35rem;font-size:0.72rem;font-weight:600;color:#93c5fd;text-decoration:none;padding:0.08rem 0.4rem;border-radius:999px;border:1px solid rgba(147,197,253,0.3);background:rgba(96,165,250,0.09);white-space:nowrap;}' +
@@ -3631,7 +3798,7 @@
       '.pdxgap-sheet .pdxgap-sharecta .pdxsa-ico{font-size:1.05rem;}' +
       '@media (max-width:640px){.pdxgap-sheet .pdxgap-body{grid-template-columns:minmax(0,1fr);}' +
         '.pdxgap-sheet .pdxgap-hmeta>.pdxgap-stance,.pdxgap-sheet .pdxgap-hmeta>.pdxgap-cov,.pdxgap-sheet .pdxgap-body>.pdxgap-sig,.pdxgap-sheet .pdxgap-body>.pdxgap-qp{grid-column:1 / -1;grid-row:auto;}' +
-        '.pdxgap-sheet .pdxgap-body>.pdxgap-qp{order:13;}}' +
+        '.pdxgap-sheet .pdxgap-body>.pdxgap-qp{order:14;}}' +
       '}';
     var st = document.createElement('style');
     st.id = 'pdx-consistency-css';
@@ -3658,7 +3825,7 @@
       ? '<span class="pdxc-flag" title="' + v.contradictions + ' contradiction' + (v.contradictions === 1 ? '' : 's') + ' on record">⚑' + v.contradictions + '</span>'
       : '';
     var title = FRAME.label + ' — ' + m.short + (v.sources.length ? ' (' + v.sources.join(' + ') + ')' : '');
-    return '<span class="pdxc-chip pdxc-' + m.cls + '" title="' + esc(title) + '" aria-label="' + esc(FRAME.label + ': ' + m.label) + '">' + frame + body + flag + '</span>';
+    return '<span class="pdxc-chip pdxc-' + m.cls + '"' + (m.tier ? ' style="color:' + esc(m.color) + '"' : '') + ' title="' + esc(title) + '" aria-label="' + esc(FRAME.label + ': ' + m.label) + '">' + frame + body + flag + '</span>';
   }
 
   // Comparison-board dot. Maps the unified token onto the app's existing vrdot
@@ -3702,7 +3869,7 @@
     // that competed with the profile's one primary score a screen above. These cards
     // are doors into the evidence, so they say what the evidence adds up to in words
     // and leave the arithmetic to the sections they open.
-    return '<span class="pdxc-chip pdxc-' + m.cls + '">' + (ov.token === 'pending' ? '<span class="pdxc-spin"></span>' : m.ico + ' ') + esc(m.label) + '</span>';
+    return '<span class="pdxc-chip pdxc-' + m.cls + '"' + (m.tier ? ' style="color:' + esc(m.color) + '"' : '') + '>' + (ov.token === 'pending' ? '<span class="pdxc-spin"></span>' : m.ico + ' ') + esc(m.label) + '</span>';
   }
   // One scope's copy, in the vocabulary of the lane the figure actually acts in.
   // Falls back to the legislative wording for everyone off the executive gate, so
@@ -4414,9 +4581,9 @@
   // row still names its own lane, which is what made the strip redundant prose
   // rather than load-bearing markup.
   var _OR_ROW = {
-    consistent:  { ico: '✓', label: 'Backed it up',   cls: 'consistent' },
-    contradicts: { ico: '⚠', label: 'Contradicts',    cls: 'contradicts' },
-    mixed:       { ico: '◑', label: 'Cuts both ways', cls: 'mixed' },
+    consistent:  { ico: '✓', label: 'Backed up',      cls: 'consistent' },
+    contradicts: { ico: '⚠', label: 'Says one thing, does another', cls: 'contradicts' },
+    mixed:       { ico: '◑', label: 'Mixed record',   cls: 'mixed' },
     limited:     { ico: '…', label: 'Limited',        cls: 'limited' },
     // The 🏛️ wording, which is also the default. On the ✒️ lane _orRowVerdict swaps
     // these two for _LANE_NOUN.exec.none — they are the only labels in this map that
@@ -4679,9 +4846,11 @@
         'nothing to test ' + (total === 1 ? 'it' : 'them') + ' against. ' +
         'That is our coverage, not a verdict.';
     }
+    var rowTier = topicTierOf(token, ov && ov.score);
+    if (rowTier) label = rowTier.label;
     return {
-      key: token, ico: m.ico, label: label,
-      cls: m.cls, why: why, total: total,
+      key: token, ico: rowTier ? rowTier.ico : m.ico, label: label,
+      cls: m.cls, why: why, total: total, color: rowTier ? rowTier.color : null, tier: rowTier ? rowTier.tier : null,
       // Additive. `ledger` is the standing; the two strings ride with it so a caller
       // never has to reach for _LED itself and never has to phrase it again.
       ledger: led, ledgerStatus: _LED.status, ledgerFull: _LED.full,
@@ -4712,7 +4881,7 @@
     }
     var tail = (rv.key === 'limited' && rv.count) ? ' · ' + rv.count : '';
     var tip = rv.why || 'What their formal record shows on this issue, checked against the position they state.';
-    return '<span class="pdxc-chip pdxc-' + rv.cls + ' pdxor-recchip" title="' + escAttr(tip) + '">' +
+    return '<span class="pdxc-chip pdxc-' + rv.cls + ' pdxor-recchip"' + (rv.color ? ' style="color:' + escAttr(rv.color) + '"' : '') + ' title="' + escAttr(tip) + '">' +
       rv.ico + ' Record: ' + esc(rv.label) + esc(tail) + '</span>';
   }
   // "What they say", with an honest fallback. When there is no stated position but
@@ -6282,7 +6451,8 @@
       // ── VERDICT ── one per issue, and `basis` names which record produced it, so a
       // surface can say "tested by the formal record" or "tested by the public record"
       // instead of leaving a reader to guess which engine spoke.
-      verdict: { token: tok, label: v.label, cls: v.cls, ico: v.ico, color: v.color, score: score, basis: basis,
+      verdict: { token: tok, label: ((tok === 'consistent' || tok === 'mixed' || tok === 'contradicts') && topicTierLabel(score)) || v.label, cls: v.cls, ico: (topicTierOf(tok, score) || v).ico, color: (topicTierOf(tok, score) || v).color, score: score, basis: basis,
+        tier: ((tok === 'consistent' || tok === 'mixed' || tok === 'contradicts') && typeof score === 'number' && typeof window._pdxHeadlineVerdict === 'function' && window._pdxHeadlineVerdict(score)) ? window._pdxHeadlineVerdict(score).tier : null,
         strengthTag: (ov.record && ov.record.strengthTag) || '',
         judgedBills: (ov.record && ov.record.judgedBills) || 0 },
       // ── the public record, as an input ──
@@ -6356,7 +6526,7 @@
     // pool lands — which recomputes the rows off data that now exists.
     var ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0;
     if (_rowsEpoch !== ep) { _rowsCache = {}; _rowsEpoch = ep; }
-    var k = norm(pid) + '||' + execTermScope().key + '||' + _rowsExecFp(pid);
+    var k = norm(pid) + '||' + execTermScope().key + '||' + _rowsExecFp(pid) + '||' + _pdxLensTag();
     if (Object.prototype.hasOwnProperty.call(_rowsCache, k)) return _rowsCache[k];
     var v = issuesWithSignal(pid, 'combined').map(function (x) { return issueRow(pid, x); });
     _rowsCache[k] = v;
@@ -6518,7 +6688,7 @@
   function profileCounts(pid, p) {
     var ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0;
     if (_pcEpoch !== ep) { _pcCache = {}; _pcEpoch = ep; }
-    var k = norm(pid) + '||' + execTermScope().key;
+    var k = norm(pid) + '||' + execTermScope().key + '||' + _pdxLensTag();
     if (Object.prototype.hasOwnProperty.call(_pcCache, k)) return _pcCache[k];
     var v = _profileCountsBuild(pid, p);
     if (!v.warming) _pcCache[k] = v;
@@ -6584,8 +6754,8 @@
     // statement, and scopedOverall() still computes the number for the primary read
     // and for the per-issue rows below.
     var overallHtml = (typeof overall.score === 'number')
-      ? overallComp + '<span class="pdxc-chip pdxc-' + om.cls + '">' + om.ico + ' ' + esc(om.label) + '</span>'
-      : '<span class="pdxc-chip pdxc-' + om.cls + '">' + (overall.token === 'pending' ? '<span class="pdxc-spin"></span>' : om.ico + ' ') + esc(om.label) + '</span>';
+      ? overallComp + '<span class="pdxc-chip pdxc-' + om.cls + '"' + (om.tier ? ' style="color:' + esc(om.color) + '"' : '') + '>' + om.ico + ' ' + esc(om.label) + '</span>'
+      : '<span class="pdxc-chip pdxc-' + om.cls + '"' + (om.tier ? ' style="color:' + esc(om.color) + '"' : '') + '>' + (overall.token === 'pending' ? '<span class="pdxc-spin"></span>' : om.ico + ' ') + esc(om.label) + '</span>';
 
     // ── The header, in two lines ───────────────────────────────────────────
     // It used to be six stacked blocks before the first issue row: title, overall
@@ -6673,7 +6843,8 @@
       var grp = byCat[ck];
       var rowArr = grp.items.map(function (s) {
         var v = s.ov.verdict;
-        var pct = (typeof s.ov.score === 'number') ? '<span class="pdxor-pct" style="color:' + v.color + '">' + s.ov.score + '%</span>' : '';
+        var pctTier = topicTierOf(s.ov.token, s.ov.score);
+        var pct = (typeof s.ov.score === 'number') ? '<span class="pdxor-pct" style="color:' + (pctTier ? pctTier.color : v.color) + '">' + s.ov.score + '%</span>' : '';
         // Depth/composition of the record behind that %, immediately after it.
         var comp = _orCompositionHtml(pid, s.key, s.ov);
         // A row whose ENTIRE record is one or two votes shows both up front — those
@@ -6884,7 +7055,7 @@
   // these rows stay exactly as unscored as they were.
   var _ST_GRP = [
     { id: 'tension', tiers: [0], label: 'Tested — and the record pushes back' },
-    { id: 'tested',  tiers: [1], label: 'Tested — and the record backs it up',
+    { id: 'tested',  tiers: [1], label: 'Tested — and the record aligns',
       fold: 'the record backs up' },
     { id: 'held',    tiers: [1], label: 'On the formal record — no stated position yet',
       fold: 'with a formal record and no stated position' },
@@ -7500,6 +7671,8 @@
       if (!VR || typeof VR.billFocusLens !== 'function' || typeof VR.memberRecords !== 'function') return null;
       var lens = VR.billFocusLens() || 'all';
       if (lens !== 'focused' && lens !== 'bundled') return null;
+      var executive = typeof VR.usesExecutiveLenses === 'function' && VR.usesExecutiveLenses(pid);
+      if (executive && lens === 'focused') return null;
       var recs = VR.memberRecords(pid);
       if (!recs || typeof recs.length !== 'number') return null;
       var keep = { nums: Object.create(null), urls: Object.create(null) };
@@ -7511,11 +7684,13 @@
         var u = _stExecLensKey(rec.source && rec.source.url);
         if (u) keep.urls[u] = 1;
       }
+      if (executive) keep.executive = VR;
       return keep;
     } catch (e) { return null; }
   }
   function _stExecInLens(a, keep) {
     if (!a || !keep) return true;
+    if (keep.executive && !keep.executive.isBillDecision(a)) return false;
     var n = _stExecLensKey(a.documentId);
     if (n && keep.nums[n]) return true;
     var u = _stExecLensKey(a.sourceUrl);
@@ -8170,14 +8345,20 @@
     // the vocabulary is unreachable, so the row still states a result either way.
     var bucket = _dosBucket(r);
     var word = (bucket && bucket.short) ? bucket.short : v.label;
+    // The topic's word is the headline's five-tier word for its own percentage.
+    if (r && r.tested && (tok === 'consistent' || tok === 'mixed' || tok === 'contradicts')) {
+      var tl = topicTierLabel(v.score);
+      if (tl) word = tl;
+    }
     // The metric's NAME travels with the lane that produced it. "Direction match"
     // is ⚖️ Word vs Action's name for formal-record agreement and it is reserved for
     // exactly that; a row the public record decided says so instead of borrowing a
     // name for arithmetic it did not do.
     var metric = pubBasis ? 'Public-record match' : 'Direction match';
     if (r && r.tested && typeof v.score === 'number') {
-      return { state: 'tested', pct: v.score, metric: metric, label: word, ico: v.ico,
-               color: v.color, cls: v.cls, why: '', bucket: bucket,
+      var tt = topicTierOf(tok, v.score);
+      return { state: 'tested', pct: v.score, metric: metric, label: word, ico: (tt || v).ico,
+               color: (tt || v).color, cls: v.cls, why: '', bucket: bucket, tier: tt ? tt.tier : null,
                shape: 'tested', held: _stHeld(r), invite: null,
                strengthTag: v.strengthTag || '', judgedBills: v.judgedBills || 0 };
     }
@@ -8911,7 +9092,7 @@
   function _pubBits(count, against, backs, flags) {
     if (!count) return [PUB_EMPTY];
     var bits = [against + (against === 1 ? ' cuts against' : ' cut against'),
-                backs + (backs === 1 ? ' backs it up' : ' back it up')];
+                backs + (backs === 1 ? ' aligns' : ' align')];
     if (flags) bits.push(flags + ' red flag' + (flags === 1 ? '' : 's'));
     return bits;
   }
@@ -9036,7 +9217,7 @@
     // ── the formal record went one way and the public record went the other ──
     formal_against_public_backs: {
       head: 'Why both of these can be true',
-      lead: 'The formal record cut against this position; the public record backs it up. ' +
+      lead: 'The formal record cut against this position; the public record aligns with this position. ' +
         'Both readings can hold at once — what was said and defended in public is not what the signed instruments did.',
       chip: 'Two records, two readings'
     },
@@ -10151,7 +10332,7 @@
   function baselineRows(pid) {
     var ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0;
     if (_blEpoch !== ep) { _blCache = {}; _blMerged = {}; _blEpoch = ep; }
-    var k = norm(pid) + '||' + execTermScope().key;
+    var k = norm(pid) + '||' + execTermScope().key + '||' + _pdxLensTag();
     if (Object.prototype.hasOwnProperty.call(_blCache, k)) return _blCache[k];
     var out = [];
     try {
@@ -10188,7 +10369,7 @@
   function baselinePositions(pid, p) {
     var ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0;
     if (_blEpoch !== ep) { _blCache = {}; _blMerged = {}; _blEpoch = ep; }
-    var k = norm(pid) + '||' + execTermScope().key + '||' + String((p && p.name) || '');
+    var k = norm(pid) + '||' + execTermScope().key + '||' + String((p && p.name) || '') + '||' + _pdxLensTag();
     if (Object.prototype.hasOwnProperty.call(_blMerged, k)) return _blMerged[k];
     var out = {};
     var stated = {};
@@ -11974,7 +12155,7 @@
   // everything on file, and printing it beside a single item would let one receipt
   // read as the issue's conclusion. The direction word is the item-level claim.
   var _SD_DIR = {
-    consistent:  { word: 'Backs it up',  say: 'runs WITH the position they stated on ' },
+    consistent:  { word: 'Aligns',       say: 'runs WITH the position they stated on ' },
     contradicts: { word: 'Cuts against', say: 'runs AGAINST the position they stated on ' },
     flag:        { word: 'Context only', say: '' }
   };
@@ -12169,7 +12350,7 @@
       '<div class="pdxor-head"><span class="pdxor-title"><span aria-hidden="true">🧾</span> ' +
           LT('saydo', 'Say-vs-Do') + '</span>' +
         LHOWTO('say-vs-do', 'How to read this') +
-        '<span class="pdxor-overall"><span class="pdxc-chip pdxc-' + om.cls + '">' + om.ico + ' ' + esc(om.label) + '</span></span></div>' +
+        '<span class="pdxor-overall"><span class="pdxc-chip pdxc-' + om.cls + '"' + (om.tier ? ' style="color:' + esc(om.color) + '"' : '') + '>' + om.ico + ' ' + esc(om.label) + '</span></span></div>' +
       '<div class="pdxor-q">“Does the full public picture match what they claim?”</div>' +
       '<div class="pdxor-method">Receipts, not a rating: each stance below shows what the public record — statements, coverage, filings, events — does and does not back up, with a per-stance percentage where there are ' + MIN_SAYDO_EVIDENCE + '+ checkable items. None of it is folded into ⚖️ Word vs Action, which is built from formal actions only. ' +
         LT('norecord', 'Why some of these show “—”') + '</div>' +
@@ -12200,13 +12381,13 @@
       var grp = byCat[ck];
       grp.items.sort(function (a, b) { return (rank[a.ov.token] || 9) - (rank[b.ov.token] || 9); });
       var rows = grp.items.map(function (s) {
-        var v = s.ov.verdict;
+        var v = topicTierOf(s.ov.token, s.ov.score) ? scopedTierVerdict('saydo', s.ov.token, s.ov.score) : s.ov.verdict;
         var skin = _icSkin(s.key);
         return '<div class="pdxor-issue' + skin.cls + '" style="' + skin.style + '">' +
             '<div class="pdxor-issue-top">' +
               '<span class="pdxor-issue-lbl">' + _icDot(skin) + esc(_issueLabel(s.key)) + '</span>' +
               _orStanceChip(pid, s.key) +
-              '<span class="pdxc-chip pdxc-' + v.cls + '">' + v.ico + ' ' + esc(v.label) + '</span>' +
+              '<span class="pdxc-chip pdxc-' + v.cls + '"' + (v.tier ? ' style="color:' + esc(v.color) + '"' : '') + '>' + v.ico + ' ' + esc(v.label) + '</span>' +
               _sdPctHtml(s.ov.scoreMeta, v.color, { showDash: true }) +
               _sdCounts(s.ov.curated) +
             '</div>' + _sdEvidenceHtml(s.ov.curated) + _gapLinkHtml(pid, s.key) +
@@ -12674,7 +12855,8 @@
       }
       if (n <= 0) return '';
       var isExec = !!(d.lane === 'exec' || (it.kind && /exec|order|sign|veto/i.test(String(it.kind))));
-      if (n >= 3) {
+      var focusMax = (window.PDXVotingRecord && window.PDXVotingRecord.focusedMaxTopics) || 3;
+      if (n > focusMax) {
         var lbl = isExec ? 'Multi-action' : 'Omnibus';
         var tip = (isExec ? 'Broad multi-action executive measure' : 'Omnibus / multi-issue bill') + ' covering ' + n + ' topics';
         return '<span class="pdxdos-scope-badge is-omnibus" data-pdx-bill-scope="omnibus" title="' + escAttr(tip) + '">🧩 ' + lbl + '</span>';
@@ -13873,9 +14055,9 @@
       more: 'The only resolution in this wave that names no theatre: it reaches any hostilities Congress has not authorized, wherever they are, which makes it the widest withdrawal question on file here. The saving clause preserves defense against an attack under way or imminent, so a yea was not a vote to leave forces exposed. The discharge motion was rejected 48-51 on 2025-10-08 (roll 119/1/555) with one senator not recorded, and a rejected discharge ends the measure — no vote on passage ever came.'
     },
     'S.J.Res. 83|119|war_powers': {
-      did: 'Directed the President to remove United States Armed Forces from any hostilities that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 48-51 on 2025-10-08.',
-      why: 'This chip is inventory rather than a direction: it records that the member voted on a privileged war-powers instrument, and it prints no stance either way. Filed at 70 because the command is the withdrawal of forces rather than a change to the authorization machinery itself.',
-      more: 'What this row adds to a member’s file is that they were present on a question of authorization, not where they stood on it. The instrument reached a vote at all only through the privileged track the War Powers Resolution creates, which is why the committee’s refusal to report it did not settle the matter. Roll 119/1/555, rejected 48-51 on 2025-10-08.'
+      did: 'Would have pulled U.S. forces out of fighting against newly designated terrorist groups, countries where they operate, and drug cartels unless Congress declared war or approved the use of force. Defending against an attack under way or imminent would still be allowed. The Senate voted 48-51 on 2025-10-08 not to bring it out of committee.',
+      why: 'A vote for this resolution backs requiring Congress to approve before U.S. forces fight against newly designated terrorist groups or drug cartels. A vote against it leaves that decision with the President.',
+      more: 'It covered groups designated as terrorists on or after February 20, 2025, the countries where they operate, and non-state groups that traffic illegal drugs. It followed the September 2025 strike on a boat accused of carrying drugs. Military support for law enforcement in authorized anti-drug operations would still have been allowed. Roll 119/1/555, rejected 48-51 on 2025-10-08.'
     },
     'S.J.Res. 83|119|strong_defense': {
       did: 'Directed the President to remove United States Armed Forces from any hostilities that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 48-51 on 2025-10-08.',
@@ -13892,9 +14074,9 @@
       more: 'The first of two Venezuela resolutions here. The discharge motion fell 49-51 on 2025-11-06 (roll 119/1/608) with the full chamber recorded, and because a rejected discharge ends the measure this ballot is the only record of where a senator stood on this text. The second Venezuela resolution reached the floor two months later and its motion carried, so both are mapped: the two rolls do not hold the same set of positions.'
     },
     'S.J.Res. 90|119|war_powers': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Venezuela that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 49-51 on 2025-11-06.',
-      why: 'This chip is inventory rather than a direction: it records that the member voted on a privileged war-powers instrument about Venezuela, and it prints no stance either way. Filed at 70 because the command is the withdrawal of forces rather than a change to the authorization machinery itself.',
-      more: 'Inventory on the widest reading of the wave’s subject: fourteen of these instruments were voted in this Congress and every one of them arrived by discharge, so what the chip records is participation in that pattern. The theatre named in the operative section is Venezuela. Roll 119/1/608, rejected 49-51 on 2025-11-06, with every senator recorded.'
+      did: 'Would have pulled U.S. forces out of fighting in or against Venezuela unless Congress declared war or approved the use of force. Defending against an attack under way or imminent would still be allowed. The Senate voted 49-51 on 2025-11-06 not to bring it out of committee.',
+      why: 'A vote for this resolution backs requiring Congress to approve before U.S. forces fight in or against Venezuela. A vote against it leaves that decision with the President.',
+      more: 'This was the first Senate vote in this Congress on requiring approval for fighting in or against Venezuela. A similar resolution, S.J.Res. 98, came up two months later. Roll 119/1/608, rejected 49-51 on 2025-11-06.'
     },
     'S.J.Res. 90|119|strong_defense': {
       did: 'Directed the President to remove United States Armed Forces from hostilities in or against Venezuela that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 49-51 on 2025-11-06.',
@@ -13907,9 +14089,9 @@
       more: 'The discharge motion carried 52-47 on 2026-01-08 (roll 119/2/5), one of only two in the wave to do so, so the recorded majority on this row sits on the withdrawal side. Nothing became law: no vote on passage followed, and the resolution fell later that month when a point of order against it was sustained. A point of order is a form this ledger does not admit, so the discharge motion stays the only recorded position on the merits.'
     },
     'S.J.Res. 98|119|war_powers': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Venezuela that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, agreed to 52-47 on 2026-01-08.',
-      why: 'This chip is inventory rather than a direction: it records that the member voted on a privileged war-powers instrument about Venezuela, and it prints no stance either way. Filed at 70 because the command is the withdrawal of forces rather than a change to the authorization machinery itself.',
-      more: 'That the motion carried changes nothing about what this row prints, because it prints no direction at all — the chip is inventory whichever way the tally fell. What it does record is the second Venezuela vote of the Congress, taken two months after the first. Roll 119/2/5, agreed to 52-47 on 2026-01-08.'
+      did: 'Would have pulled U.S. forces out of fighting in or against Venezuela unless Congress declared war or approved the use of force. Defending against an attack under way or imminent would still be allowed. The Senate voted 52-47 on 2026-01-08 to bring it out of committee, then blocked it on 2026-01-14 with a procedural objection.',
+      why: 'A vote to advance this resolution backs requiring Congress to approve before U.S. forces fight in or against Venezuela. A vote to stop it leaves that decision with the President.',
+      more: 'The Senate first voted 52-47 on 2026-01-08 to bring it out of committee (roll 119/2/5). On 2026-01-14 the Senate upheld an objection that the resolution did not qualify for the fast-track war powers process, on a 50-50 vote decided by the Vice President’s tie-breaking vote (roll 119/2/9). On that second vote a Yea blocked the resolution, so it is read the opposite way from an ordinary vote.'
     },
     'S.J.Res. 98|119|strong_defense': {
       did: 'Directed the President to remove United States Armed Forces from hostilities in or against Venezuela that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, agreed to 52-47 on 2026-01-08.',
@@ -13922,9 +14104,9 @@
       more: 'The first Iran resolution in this Congress to reach a vote, rejected 47-53 on 2026-03-04 (roll 119/2/46) with every senator recorded. Ten more Iran resolutions were voted after it. Four Iran texts in all are mapped and seven are ingested with no mapping, because the same question asked again is not a second subject — runbook rule 34 admits a repeat only where the roll is the only record of somebody’s position.'
     },
     'S.J.Res. 104|119|war_powers': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 47-53 on 2026-03-04.',
-      why: 'This chip is inventory rather than a direction: it records that the member voted on a privileged war-powers instrument about Iran, and it prints no stance either way. Filed at 70 because the command is the withdrawal of forces rather than a change to the authorization machinery itself.',
-      more: 'Inventory, and on this measure the inventory is the point: the committee was never discharged, so there is no passage roll anywhere in the record and this motion is the whole documentary trace of the question. The theatre named in the operative section is Iran. Roll 119/2/46, rejected 47-53 on 2026-03-04.'
+      did: 'Would have pulled U.S. forces out of fighting in or against Iran unless Congress declared war or approved the use of force. Defending against an attack under way or imminent would still be allowed. The Senate voted 47-53 on 2026-03-04 not to bring it out of committee.',
+      why: 'A vote for this resolution backs requiring Congress to approve before U.S. forces fight in or against Iran. A vote against it leaves that decision with the President.',
+      more: 'Because the Senate would not bring it out of committee, there was no vote on final passage. The resolution used the fast-track process that lets senators force a vote on whether to bring a war powers measure out of committee. Roll 119/2/46, rejected 47-53 on 2026-03-04.'
     },
     'S.J.Res. 104|119|strong_defense': {
       did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 47-53 on 2026-03-04.',
@@ -13937,9 +14119,9 @@
       more: 'Rejected 47-50 on 2026-04-30 (roll 119/2/113) with three senators not recorded — an absence is not a position, so those three files gain nothing from this roll rather than gaining a nay. The operative section names Iran, and the saving clause for an attack under way or imminent is the same one every resolution in the wave carries. A rejected discharge ended the measure.'
     },
     'S.J.Res. 184|119|war_powers': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 47-50 on 2026-04-30.',
-      why: 'This chip is inventory rather than a direction: it records that the member voted on a privileged war-powers instrument about Iran, and it prints no stance either way. Filed at 70 because the command is the withdrawal of forces rather than a change to the authorization machinery itself.',
-      more: 'Inventory, so the row is a record of attendance on the authorization question and prints no stance. This is the third Iran text of the wave to be mapped, and the reason it is mapped rather than withheld is that the set of senators recorded on it is not the set recorded on the others. Roll 119/2/113, rejected 47-50 on 2026-04-30.'
+      did: 'Would have pulled U.S. forces out of fighting in or against Iran unless Congress declared war or approved the use of force. Defending against an attack under way or imminent would still be allowed. The Senate voted 47-50 on 2026-04-30 not to bring it out of committee.',
+      why: 'A vote for this resolution backs requiring Congress to approve before U.S. forces fight in or against Iran. A vote against it leaves that decision with the President.',
+      more: 'This was one of several Senate votes in 2026 on requiring Congress to approve fighting in or against Iran. The resolution used the fast-track process that lets senators force a vote on whether to bring a war powers measure out of committee. Roll 119/2/113, rejected 47-50 on 2026-04-30.'
     },
     'S.J.Res. 184|119|strong_defense': {
       did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 47-50 on 2026-04-30.',
@@ -13952,9 +14134,9 @@
       more: 'Rejected 49-50 on 2026-05-13 (roll 119/2/118), one vote short of discharge and the closest this question came to the floor before it got there. One senator was not recorded. Because the motion failed, the resolution never reached a vote on passage, and this ballot is the only place a senator’s position on the text appears.'
     },
     'S.J.Res. 163|119|war_powers': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 49-50 on 2026-05-13.',
-      why: 'This chip is inventory rather than a direction: it records that the member voted on a privileged war-powers instrument about Iran, and it prints no stance either way. Filed at 70 because the command is the withdrawal of forces rather than a change to the authorization machinery itself.',
-      more: 'Inventory. What it records is that the member was on the floor for the closest of the Iran discharge votes, decided by a single vote with one senator unrecorded. Roll 119/2/118, rejected 49-50 on 2026-05-13.'
+      did: 'Would have pulled U.S. forces out of fighting in or against Iran unless Congress declared war or approved the use of force. Defending against an attack under way or imminent would still be allowed. The Senate voted 49-50 on 2026-05-13 not to bring it out of committee.',
+      why: 'A vote for this resolution backs requiring Congress to approve before U.S. forces fight in or against Iran. A vote against it leaves that decision with the President.',
+      more: 'The Senate turned it down by a single vote, so there was no vote on final passage. The resolution used the fast-track process that lets senators force a vote on whether to bring a war powers measure out of committee. Roll 119/2/118, rejected 49-50 on 2026-05-13.'
     },
     'S.J.Res. 163|119|strong_defense': {
       did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 49-50 on 2026-05-13.',
@@ -13967,9 +14149,9 @@
       more: 'The second and last discharge motion in the wave to carry, agreed to 50-47 on 2026-05-19 (roll 119/2/129) with three senators not recorded. Discharge did not put the resolution on the floor: the Senate then rejected the motion to proceed to it, 47-50, and a motion to proceed is a form this ledger does not admit. So this roll is where the positions live, and the resolution did not pass.'
     },
     'S.J.Res. 185|119|war_powers': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, agreed to 50-47 on 2026-05-19.',
-      why: 'This chip is inventory rather than a direction: it records that the member voted on a privileged war-powers instrument about Iran, and it prints no stance either way. Filed at 70 because the command is the withdrawal of forces rather than a change to the authorization machinery itself.',
-      more: 'Inventory, and unaffected by the fact that the motion carried — the chip prints no direction either way. It records participation in the last of the eleven Iran votes of the Congress. Roll 119/2/129, agreed to 50-47 on 2026-05-19.'
+      did: 'Would have pulled U.S. forces out of fighting in or against Iran unless Congress declared war or approved the use of force. Defending against an attack under way or imminent would still be allowed. The Senate voted 50-47 on 2026-05-19 to bring it out of committee, then voted 47-50 on 2026-06-24 not to take it up.',
+      why: 'A vote for this resolution backs requiring Congress to approve before U.S. forces fight in or against Iran. A vote against it leaves that decision with the President.',
+      more: 'The Senate first voted 50-47 on 2026-05-19 to bring it out of committee (roll 119/2/129). On 2026-06-24 it voted 47-50 against taking the resolution up (roll 119/2/192), so it never reached a vote on final passage.'
     },
     'S.J.Res. 185|119|strong_defense': {
       did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, agreed to 50-47 on 2026-05-19.',
@@ -14002,9 +14184,9 @@
       more: 'Argued from the chip’s headline and pole rather than from its enumeration, because bail is not enumerated and reading it in by keyword is what runbook rule 41 forbids. Detention becomes mandatory for two classes of charge where a judge now assesses risk, and cash conditions release for a third; time in custody before trial is still time in custody. Passed 237-179 on 2025-11-19 (roll 119/1/298).'
     },
     'H.Amdt. 99|119|war_powers': {
-      did: 'Repealed the 2002 authorization for the use of military force against Iraq and the 1991 authorization that preceded it, as an amendment to the annual defense authorization bill. Agreed to 261-167 on 2025-09-10.',
-      why: 'This is the authorization machinery itself rather than one deployment: striking a standing authorization sends the decision to commit forces back to Congress. Primary at 100 because that is the whole of what the amendment does, and like every chip on this key it is inventory rather than a direction and prints no stance.',
-      more: 'Disposed of by a recorded vote on its own text rather than en bloc, which is what makes it an act this ledger can read at all; the parent defense authorization bill’s passage roll is a separate question on a separate subject and is not mapped here. Agreed to 261-167 on 2025-09-10 (roll 119/1/244). It is the only House roll in the wave on this chip, and the only measure anywhere in the wave that reaches the authorization machinery instead of a deployment.'
+      did: 'Repeals the 1991 and 2002 laws that let the President use military force against Iraq, so a new war there would need a fresh vote of Congress. The House added it to its annual defense bill 261-167 on 2025-09-10.',
+      why: 'A vote for this amendment backs returning the decision to use force to Congress. A vote against it keeps those old war authorizations in place.',
+      more: 'The House voted on this amendment by itself, separately from its vote on the full defense bill. Repealing both laws was the only thing this amendment did. Repealing both laws was the only thing this amendment did. Agreed to 261-167 on 2025-09-10 (roll 119/1/244).'
     },
     'H.Amdt. 99|119|restraint': {
       did: 'Struck two standing authorizations for the use of military force — the 2002 Iraq authorization and the 1991 authorization — out of the annual defense authorization bill’s text. Agreed to 261-167 on 2025-09-10.',
@@ -14536,7 +14718,7 @@
     if (_insSprEpoch !== ep) { _insSprCache = {}; _insSprEpoch = ep; }
     var sc = '';
     try { sc = execTermScope().key; } catch (e) { sc = ''; }
-    var k = norm(pid) + '||' + String(issueKey || '') + '||' + sc;
+    var k = norm(pid) + '||' + String(issueKey || '') + '||' + sc + '||' + _pdxLensTag();
     if (Object.prototype.hasOwnProperty.call(_insSprCache, k)) return _insSprCache[k];
     var v = _insSpreadRaw(pid, issueKey, ov);
     _insSprCache[k] = v;
@@ -16078,7 +16260,9 @@
     [/^https:\/\/(?:www\.)?whitehouse\.gov\//i, 'WhiteHouse.gov'],
     [/^https:\/\/[a-z0-9-]+whitehouse\.archives\.gov\//i, 'the White House archive'],
     [/^https:\/\/(?:www\.)?govinfo\.gov\//i, 'GovInfo'],
-    [/^https:\/\/(?:www\.)?congress\.gov\/bill\//i, 'Congress.gov']
+    [/^https:\/\/(?:www\.)?congress\.gov\/bill\//i, 'Congress.gov'],
+    // The one post approved by exec-record.js's reported-action gate.
+    [/^https:\/\/truthsocial\.com\/@realDonaldTrump\/(?:117862674195337436|115782683955516402)$/, 'Truth Social']
   ];
   function _dosOfficialHost(u) {
     var s = String(u == null ? '' : u).trim();
@@ -16119,6 +16303,13 @@
     }
     return null;
   }
+  function _dosSeedPlain(tw, issueKey) {
+    var ms = (tw && tw.issues) || [];
+    for (var i = 0; i < ms.length; i++) {
+      if (ms[i] && ms[i].issueKey === issueKey && typeof ms[i].plain === 'string' && ms[i].plain.trim()) return ms[i].plain.trim();
+    }
+    return '';
+  }
   function _dosExecRecFields(pid, item, issueKey) {
     if (!_dosExecPos(item)) return null;
     var tw = _dosExecTwin(pid, item);
@@ -16137,6 +16328,12 @@
     // whatever line the record lane already carried for it.
     var ln = tw ? _dosExecEffectLine(tw, issueKey) : '';
     if (ln) x.effLine = ln;
+    // THE SEED'S OWN PLAIN SUMMARY FOR THIS ISSUE. The live record read carries the
+    // mapping's rationale but not its curated `plain`, so an executive row built
+    // from it fell through to the document title ("Took executive action on To
+    // provide for reconciliation…"). The seed twin holds that plain sentence.
+    var sp = tw ? _dosSeedPlain(tw, issueKey) : '';
+    if (sp) x.seedPlain = sp;
     return x;
   }
   function _billPanelOn() {
@@ -16322,7 +16519,8 @@
         : (ov.lane === 'exec'
             ? 'No qualifying executive action on this issue is on file yet.'
             : 'No qualifying ' + n.many + ' on this issue are on file yet.');
-      return '<div class="pdxdos-recs" data-pdxdos-empty="1" data-pdxgap-record="empty">' +
+      return ((window.PDXStanceTimeline && ov && ov.flip) ? window.PDXStanceTimeline.flipHtml(pid, issueKey) : '') +
+        '<div class="pdxdos-recs" data-pdxdos-empty="1" data-pdxgap-record="empty">' +
         '<div class="pdxdos-empty">' + esc(empty) + '</div></div>';
     }
     var cov = _dosCoverage(pid, issueKey, ov, items);
@@ -16431,7 +16629,8 @@
     // be asked to stop at it. Same hook shape as the 🧾 column's, an attribute rather
     // than an id, because a dossier is rendered as one HTML string and a duplicated
     // id is a silent scroll to the wrong panel.
-    return '<details class="pdxdos-recs" data-pdxgap-record="items">' +
+    return ((window.PDXStanceTimeline && ov && ov.flip) ? window.PDXStanceTimeline.flipHtml(pid, issueKey) : '') +
+      '<details class="pdxdos-recs" data-pdxgap-record="items">' +
         '<summary><span aria-hidden="true">🏛️</span> ' + esc(sum) +
           ' <span aria-hidden="true">▾</span>' +
           '<span class="pdxdos-recs-list">' + esc(enumTxt) + '</span></summary>' +
@@ -16529,6 +16728,12 @@
     try {
       var WA = window.PDXWordAction;
       if (!WA) return null;
+      var dt = topicTierOf(tok, r.verdict.score);
+      if (dt && typeof WA.outcomeFor === 'function') {
+        var dso = WA.outcomeFor(dt.tier);
+        // Keep the underlying token for callers that group issues by bucket.
+        if (dso) return { token: tok, tier: dt.tier, label: dso.label, short: dso.label, col: dt.color, sub: dso.sub };
+      }
       if (typeof WA.outcomeFor === 'function') return WA.outcomeFor(tok) || null;
       var list = WA.OUTCOMES || [];
       for (var i = 0; i < list.length; i++) if (list[i].token === tok) return list[i];
@@ -16563,7 +16768,7 @@
     var o = _dosBucket(r);
     if (!o) return '';
     var filed = _filedToken(r);
-    if (filed && filed !== o.token) {
+    if (filed && filed !== o.token && filed !== o.tier) {
       try { o = window.PDXWordAction.outcomeFor(filed) || o; } catch (e) {}
     }
     var one = _oneInstrumentVoiceRow(r);
@@ -17026,6 +17231,7 @@
       // Nothing is reworded either way — what prints is always a prefix of what
       // the curator wrote.
       var why = solo ? _dosClipSentences(g.why, 1) : '';
+      if (why && _dosInternalNote(why)) why = '';
       if (why.length > 220) why = why.slice(0, 220).replace(/\s+\S*$/, '') + '…';
       var ttl = g.title && g.title.toLowerCase() !== g.ident.toLowerCase() ? g.title : '';
       if (ttl.length > 78) ttl = ttl.slice(0, 78).replace(/\s+\S*$/, '') + '…';
@@ -17206,8 +17412,10 @@
   // that the measure carried several issues — in three words rather than in a
   // paragraph written to fill the slot. Nothing here is generated, and nothing is
   // scraped: no field is read that the row was not already carrying.
-  function _dosWhySentence(d) {
+  function _dosWhySentence(d, issueKey) {
     var raw = String((d && d.rationale) || '').trim();
+    // An internal mapping note is never shown as the row's explanation.
+    if (raw && _dosInternalNote(raw)) raw = _dosNotePlain(d, issueKey || '', raw);
     if (!raw) {
       var t = String((d && d.title) || '').trim();
       if (t) return /[.!?]$/.test(t) ? t : t + '.';
@@ -17340,12 +17548,219 @@
     if (/res/.test(mt)) return 'resolution';
     return 'bill';
   }
-  function _dosPlainDid(d) {
-    var s = _dosFirstSentence(d && d.plain) || _dosFirstSentence(d && (d.effLine || d.ptrLine));
-    if (s) return s;
-    var t = String((d && d.title) || '').trim();
-    if (t) return 'This was a vote on ' + t.replace(/[.!?]+$/, '') + '.';
+  function _dosExecLead(d) {
+    var it = (d && d.item) || {};
+    var ac = String(it.actionClass || '').toLowerCase();
+    var mt = String(it.measureType || '').toLowerCase();
+    var id = String((d && d.ident) || it.documentId || it.number || '').toLowerCase();
+    if (ac === 'vetoed_law' || (d && d.power && d.power.blocks)) return 'Vetoed ';
+    if (ac === 'signed_law' || /^public law\b/.test(id)) return 'Signed into law: ';
+    if (ac === 'proclamation' || mt === 'proclamation' || /^proclamation\b/.test(id)) return 'Issued a proclamation that addresses ';
+    if (ac === 'directive' || /memorand|directive/.test(mt) || /memorand|directive/.test(id)) return 'Issued a presidential directive on ';
+    if (ac === 'executive_order' || mt === 'executive_order' || /^(?:executive order|eo)\b/.test(id)) return 'Signed an order on ';
+    return 'Took executive action on ';
+  }
+  // A bill's official long title ("To provide for reconciliation pursuant to…",
+  // "An act to…") is legal boilerplate, not a description of what it did on an
+  // issue. It never stands in for the plain summary.
+  var _DOS_BOILER_TITLE = /^(?:to\s|an act\b|a bill\b|an original bill\b|making appropriations\b|providing for\b|joint resolution\b|concurrent resolution\b)|\bto provide for reconciliation\b|\bpursuant to (?:titles?|sections?)\b|\bconcurrent resolution on the budget\b/i;
+  function _dosBoilerTitle(t) { return _DOS_BOILER_TITLE.test(String(t || '').trim()); }
+  // ── INTERNAL MAPPING NOTES NEVER REACH A READER ─────────────────────────────
+  // Some measure_issues rationales are audit trail, not description: the
+  // auto-approver's confidence line, the veto note "The direction recorded here
+  // describes the MEASURE…", and the rider audit's "Rider audit wave…" note.
+  // Where a row has no plain summary or effect line, the Formal Record fell back
+  // to that rationale and printed the note. These helpers recognise such a note
+  // and return the plain outcome instead: the outcome sentences the note itself
+  // carries, else the measure's stored summary, else a short neutral line built
+  // from the bill's own title. The stored rationale is left as it is.
+  // Only the three audit-note openings. Ordinary curated rationales often say
+  // "yea_supports" or "secondary" further in, and those must keep their text.
+  var _DOS_INTERNAL_NOTE = /auto-approved|audit wave|direction recorded here/i;
+  function _dosInternalNote(s) { return _DOS_INTERNAL_NOTE.test(String(s || '')); }
+  // The stored summary of each measure whose mapping note is internal and whose
+  // note carries no plain outcome of its own, written from the summary served by
+  // /api/voting-record/measure-ref/<sitting>/<number>. Keyed number|sitting|issue,
+  // the same key as _DOS_EFFECT. Display only.
+  var _DOS_NOTE_SUMMARY = {
+    'H.R. 1520|119|veterans':
+      'Stopgap funding law that keeps most of the government funded through March 19, 2027, with full-year 2027 funding for military construction and veterans programs.',
+    'H.R. 2140|119|climate_action':
+      'Extends through 2029 an EPA program of grants, rebates and loans for replacing diesel engines or adding pollution controls to them.',
+    'H.R. 5348|119|social_security':
+      'The Social Security Child Protection Act of 2025, which lets Social Security give a new number to a child whose number was compromised.',
+    'H.Res. 1247|119|veterans':
+      'Set the rules for House debate on the Major Richard Star Act, which lets veterans with combat-related disabilities receive their retirement pay and disability compensation at the same time.',
+    'H.R. 131|119|rural_ag':
+      'Reduces payments Arkansas River Valley communities owe the Bureau of Reclamation for the Arkansas Valley Conduit by removing interest payments and extending repayment to 100 years.',
+    'H.R. 131|119|water_storage':
+      'Reduces payments Arkansas River Valley communities owe the Bureau of Reclamation for the Arkansas Valley Conduit by removing interest payments and extending repayment to 100 years.',
+    'H.R. 504|119|disaster_resilience':
+      'Expands the Miccosukee Reserved Area to include the Osceola Camp in Everglades National Park and directs flood protection for structures there, in consultation with the Miccosukee Tribe.',
+    'H.R. 504|119|tribal_consultation':
+      'Expands the Miccosukee Reserved Area to include the Osceola Camp in Everglades National Park and directs flood protection for structures there, in consultation with the Miccosukee Tribe.',
+    'H.R. 7148|119|healthcare':
+      'Full-year 2026 funding law whose Division J, Health Care Extenders, extends health care programs.',
+    'H.R. 815|118|israel_support':
+      'Emergency supplemental funding whose Division A is the Israel Security Supplemental Appropriations Act, 2024.',
+    'S.Amdt. 5813|119|border_security':
+      'Proposed making funds available for timely processing of DACA renewal applications.',
+    'H.B. 364|2023GS|housing':
+      'Modifies provisions relating to affordable housing and services related to affordable housing.',
+    'H.B. 68|2024GS|justice_reform':
+      'Addresses sentencing for a person convicted of distributing illegal drugs in certain circumstances.',
+    'H.B. 273|2024GS|justice_reform':
+      'Modifies provisions on negligently operating a vehicle resulting in death and on who may become an ignition interlock restricted driver.',
+    'S.B. 194|2024GS|tech_balance':
+      'Enacts provisions on age assurance and protecting minors in the Utah Minor Protection in Social Media Act.',
+    'S.B. 208|2024GS|dev_district_finance':
+      'Amends provisions related to housing and transit reinvestment zones.',
+    'S.B. 224|2024GS|enviro_energy':
+      'Modifies planning and cost recovery for certain energy resource decisions and lets a large-scale electric utility set up a Utah fire fund.',
+    'H.B. 562|2025GS|back_police':
+      'Modifies provisions related to law enforcement and criminal justice.',
+    'S.B. 262|2025GS|housing_support':
+      'Amends provisions related to affordable housing.',
+    'S.B. 26|2025GS|housing':
+      'Amends provisions relating to the Housing and Transit Reinvestment Zone Act.',
+    'S.B. 26|2025GS|transit':
+      'Amends provisions relating to the Housing and Transit Reinvestment Zone Act.'
+  };
+  function _dosNoteKey(d, issueKey) {
+    var it = (d && d.item) || null;
+    var k = it ? _dosEffectKey(it, issueKey) : '';
+    if (k) return k;
+    var num = String((it && it.number) || (d && (d.billNum || d.ident)) || '').trim();
+    var sit = String((d && d.billSit) || '').trim();
+    return (num && sit && issueKey) ? num + '|' + sit + '|' + issueKey : '';
+  }
+  function _dosNoteSummary(d, issueKey) {
+    var k = _dosNoteKey(d, issueKey);
+    if (!k) return '';
+    if (_DOS_NOTE_SUMMARY[k]) return _DOS_NOTE_SUMMARY[k];
+    // Same measure, another issue's line is still about this measure only when
+    // the key names the same number and sitting and the bill is single-subject;
+    // otherwise do not borrow it.
     return '';
+  }
+  function _dosCap(s) {
+    s = String(s || '').trim();
+    return s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
+  }
+  function _dosStop(s) {
+    s = String(s || '').trim().replace(/[;,\s]+$/, '');
+    if (!s) return '';
+    return /[.!?…]$/.test(s) ? s : s + '.';
+  }
+  // The plain outcome an internal note carries after its audit wording, or ''.
+  function _dosNoteOutcome(raw) {
+    var r = String(raw || '').replace(/\s+/g, ' ').trim();
+    var out = '';
+    if (/^The direction recorded here describes the \w+/i.test(r)) {
+      out = r.replace(/^The direction recorded here describes the \w+(?:,? not the action taken against it)?\.\s*/i, '');
+      out = out.replace(/[;,]?\s*(?:and )?the record engine inverts[\s\S]*$/i, '');
+      // Drop a leading bill cite ("H.R. 131 reduces…") so the sentence leads with the outcome.
+      out = out.replace(/^(?:H\.R\.|S\.|H\.J\.\s?Res\.|S\.J\.\s?Res\.|H\.Res\.|S\.Res\.)\s*\d+\s+(?=[a-z])/i, '');
+    } else if (/audit wave/i.test(r)) {
+      var m = r.match(/\bprimary;\s*([\s\S]+)$/i);
+      out = m ? m[1] : '';
+      out = out.replace(/[,;]\s*so a (?:yea|nay)\b[\s\S]*$/i, '');
+      out = out.replace(/;\s*(?:this key|the stored text|the spending caps|the act's existing|a \*_balance)[\s\S]*$/i, '');
+      if (/stored text|not a direction|reads the way|carries no pole|no side is read/i.test(out)) out = '';
+    }
+    out = _dosStop(_dosCap(out));
+    if (!out || out.length < 20 || _dosInternalNote(out) || _dosBoilerTitle(out)) return '';
+    if (out.length > 220) out = out.slice(0, 217).replace(/\s+\S*$/, '') + '…';
+    return out;
+  }
+  // A short neutral line from the bill's own title, never the note.
+  function _dosNoteTitleLine(d) {
+    var t = String((d && d.title) || '').replace(/\s+/g, ' ').trim().replace(/[.!?]+$/, '');
+    t = t.replace(/^(?:H\.R\.|S\.|H\.B\.|S\.B\.|H\.J\.Res\.|S\.J\.Res\.|H\.Res\.|S\.Res\.|H\.Amdt\.|S\.Amdt\.)\s*\d+\s*[—–-]\s*/i, '');
+    var name = String((d && (d.billNum || d.ident)) || '').trim();
+    var it = (d && d.item) || {};
+    var signed = /sign/i.test(String(it.actionType || it.position || '')) || /sign/i.test(String((d && d.act) || ''));
+    var noun = _dosPlainNoun(d);
+    if (t && !_dosBoilerTitle(t) && !/^providing for consideration/i.test(t) && !/^(?:H\.R\.|S\.|H\.B\.|S\.B\.)\s*\d+$/i.test(t)) {
+      if (signed) return 'Signed ' + name + ', ' + t + '.';
+      return (name ? name + ', ' : '') + t + '.';
+    }
+    if (!name) return '';
+    return signed ? 'Signed ' + name + '.' : 'This was a vote on ' + name + '.';
+  }
+  function _dosNotePlain(d, issueKey, raw) {
+    var s = _dosNoteOutcome(raw) || _dosNoteSummary(d, issueKey) || _dosNoteTitleLine(d);
+    if (s && _dosInternalNote(s)) s = '';
+    return s;
+  }
+  function _dosRowRationale(d, issueKey) {
+    var m = null;
+    try { m = d && d.item ? _dosMapping(d.item, issueKey || '') : null; } catch (e) { m = null; }
+    return String((m && m.rationale) || (d && d.rationale) || '').replace(/\s+/g, ' ').trim();
+  }
+  // The curator's rationale often opens with the section it was read from
+  // ("sec 20001: Opens the ANWR…"). The sentence after that cite is the outcome.
+  function _dosRationaleOutcome(d) {
+    var m = null;
+    try { m = d && d.item ? _dosMapping(d.item, issueKey || d.issueKey || '') : null; } catch (e) { m = null; }
+    var r = String((m && m.rationale) || (d && d.fineFromMapping ? d.rationale : '') || '').replace(/\s+/g, ' ').trim();
+    if (!r) return '';
+    r = r.replace(/^(?:secs?\.?|sections?|§+)\s*[\w().,\-–\s]{0,30}?:\s+/i, '').trim();
+    // A rationale that opens with its own cite ("Sec. 70201 of Public Law 119-21,
+    // "No tax on tips," creates…", "Title VII, Subtitle B … of Public Law 119-21 cuts…")
+    // leads with the cite, not the outcome. Drop the cite and start at the outcome.
+    var cite = r.match(/^(?:(?:secs?\.?|sections?|titles?|subtitles?|chapters?|divisions?|parts?)\s+[\w()]+(?:\s*,\s*\d+[\w()]*|\s+and\s+\d+[\w()]*)*(?:,?\s+(?:subtitles?|chapters?|parts?)\s+[\w()]+)*(?:\s+of\s+(?:Public Law\s+[\d-]+|the\s+[\w\s]{0,40}?Act))?\s*,?\s*)(?:"([^"]{2,80})",?\s*)?/i);
+    if (cite && cite[0].length < r.length - 20 && /\d/.test(cite[0])) {
+      var rest = r.slice(cite[0].length).trim();
+      if (/^[a-z]/.test(rest)) rest = rest.charAt(0).toUpperCase() + rest.slice(1);
+      if (cite[1]) { var nick = cite[1].replace(/[,\s]+$/, ''); if (!new RegExp(nick.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i').test(rest)) rest = nick.charAt(0).toUpperCase() + nick.slice(1) + ': ' + rest; }
+      if (rest.length >= 20) r = rest;
+    }
+    if (!r || _dosBoilerTitle(r) || /^(?:auto|proposed)\b/i.test(r) || _dosInternalNote(r)) return '';
+    var f = _dosFirstSentence(r);
+    if (f && _dosInternalNote(f)) return '';
+    if (!f || f.length < 20) return '';
+    if (f.length > 220) f = f.slice(0, 217).replace(/\s+\S*$/, '') + '…';
+    return f;
+  }
+  function _dosActLead(d) {
+    var it = (d && d.item) || {};
+    var at = String(it.actionType || it.action || it.position || '').toLowerCase();
+    var cls = String(d && d.execClass || it.actionClass || '').toLowerCase();
+    if (cls === 'vetoed_law' || at === 'vetoed' || (d && d.power && d.power.blocks)) return 'Vetoed';
+    if (cls === 'signed_law' || at === 'signed') return 'Signed';
+    return '';
+  }
+  function _dosPlainDid(d, issueKey) {
+    var s = _dosFirstSentence(d && d.plain) || _dosFirstSentence(d && d.seedPlain) || _dosFirstSentence(d && (d.effLine || d.ptrLine));
+    if (s && _dosInternalNote(s)) s = '';
+    if (s && !_dosBoilerTitle(s) && !/^Took executive action on\b/i.test(s)) return s;
+    var noteRaw = _dosRowRationale(d, issueKey);
+    if (noteRaw && _dosInternalNote(noteRaw)) {
+      var np = _dosNotePlain(d, issueKey, noteRaw);
+      if (np) {
+        var nlead = _dosActLead(d);
+        var nexec = _dosIsExecRow(d) || (d && (d.lane === 'exec' || d.execAct));
+        var nname = String((d && (d.billNum || d.ident)) || '').trim();
+        return (nlead && nexec ? nlead + ' ' + (nname ? nname + ': ' : '') : '') + np;
+      }
+    }
+    var out = _dosRationaleOutcome(d);
+    var t = String((d && d.title) || '').trim().replace(/[.!?]+$/, '');
+    var exec = _dosIsExecRow(d) || (d && (d.lane === 'exec' || d.execAct));
+    var lead = _dosActLead(d);
+    var name = String((d && (d.billNum || d.ident)) || '').trim();
+    if (out) return (lead && exec ? lead + ' ' + (name ? name + ': ' : '') : '') + out;
+    if (exec) {
+      if (lead) return lead + (name ? ' ' + name : ' the bill') + (t && !_dosBoilerTitle(t) ? ', ' + t : '') + '.';
+      if (!t || _dosBoilerTitle(t)) return '';
+      var l = _dosExecLead(d);
+      if (/^Took executive action/.test(l)) l = 'Acted on ';
+      return l + t + '.';
+    }
+    if (!t) return '';
+    if (_dosBoilerTitle(t)) return name ? 'This was a vote on ' + name + '.' : '';
+    return 'This was a vote on ' + t + '.';
   }
   function _dosPlainWhy(d, issueKey) {
     var name = '“' + _dosPlainIssueName(issueKey) + '”';
@@ -17397,7 +17812,7 @@
   }
   function _dosPlainHtml(d, issueKey) {
     if (!d || d.held) return '';
-    var did = _dosPlainDid(d), why = _dosPlainWhy(d, issueKey);
+    var did = _dosPlainDid(d, issueKey), why = _dosPlainWhy(d, issueKey);
     var head = why.side === 'none' ? 'Why this is not counted for or against:' : 'Why this counts as ' + why.side + ':';
     return '<div class="pdxlg-plain" data-pdxlg-plain="1">' +
       (did ? '<div class="pdxlg-plain-did" data-pdxlg-plain-did="1">' + esc(did) + '</div>' : '') +
@@ -17523,7 +17938,7 @@
       // lane stays out: it has no number to door and no act word to print.
       if (!d || d.held || (d.lane !== 'record' && d.lane !== 'exec')) continue;
       var k = _dosActKind(d), dir = _dosActDir(d);
-      t.rows.push({ d: d, i: i, kind: k, dir: dir, vote: _dosActVote(d), why: _dosWhySentence(d) });
+      t.rows.push({ d: d, i: i, kind: k, dir: dir, vote: _dosActVote(d), why: _dosWhySentence(d, issueKey) });
       t.acts++;
       // Direction counts are filled after the loop, one point per bill, so they
       // match the chip (_recordDirectionIndex). Inventory (`acts`) stays every row.
@@ -17620,11 +18035,11 @@
     try { b = _dosBucket(r); } catch (e) { b = null; }
     if (_dosLopsided(t)) {
       return { word: (res.state === 'thin') ? 'Voting record runs one way'
-                 : ((b && b.short) ? b.short : res.label),
+                 : ((res.state === 'tested' && res.label) ? res.label : ((b && b.short) ? b.short : res.label)),
                q: '', ico: res.ico, color: res.color, rule: 'one_way' };
     }
     var word = (res.state === 'thin') ? 'Too thin to call a pattern'
-      : ((b && b.short) ? b.short : res.label);
+      : ((res.state === 'tested' && res.label) ? res.label : ((b && b.short) ? b.short : res.label));
     var noun = (t && t.bill) ? 'bill' : 'measure', q = '';
     if (t && t.same && t.advances && t.opposes) {
       q = (t.acts === 2) ? 'same ' + noun + ', two ways'
@@ -17667,11 +18082,12 @@
     var f = _dosFinding(r, t);
     // Label text only: say this chip is the words-vs-action check. The word
     // itself (Backed up, Mixed, Contradicted) and the colour stay as they were.
-    var wva = /^(Backed up|Mixed|Contradicted)$/.test(f.word);
+    var wva = /^(Backed up|Mostly backs it up|Mixed record|Mixed|Mostly contradicts|Says one thing, does another|Contradicted)$/.test(f.word);
     var findLabel = wva ? ('Words vs. action: ' + f.ico + ' ' + f.word) : (f.ico + ' ' + f.word);
     return '<div class="pdxlg-find" style="--c:' + f.color + '">' +
       '<span>' + esc(findLabel) + '</span>' +
       (f.q ? '<span class="pdxlg-find-q">' + esc('— ' + f.q) + '</span>' : '') +
+      _gapFlipPillHtml(r && r.pid, r && r.key) +
     '</div>';
   }
 
@@ -17712,7 +18128,8 @@
   // body. Iran joined when its drawer took the second-term instruments: a country
   // it is, like the other two, and it sits in _RD_NO_POLE with them. Venezuela
   // joined as a leaf of its own, on the same contract.
-  var _DOS_LEDGER_NO_SIDE = { iran_policy: 1, ukraine_policy: 1, yemen_policy: 1, venezuela_policy: 1 };
+  // Emptied on Dec 29, 2026: all four country keys now state a side.
+  var _DOS_LEDGER_NO_SIDE = {};
   // A TERM IS A FILTER, AND ONLY WHEN THE READER TURNS IT ON. The drawer opens on
   // the whole file — every term — and carries no term word. Where the rows span
   // more than one term, a control under the tally lets the reader narrow the list
@@ -18125,14 +18542,20 @@
         '</tr>';
       out += _xlRowHtml(pid, d, p.i);
       var eff = d.effLine || '';
-      var rsn = _dosOneLineReason(d, issueKey, p.vote && p.vote.word, p.kind && p.kind.word, p.dir);
+      var plainDid = _dosPlainDid(d, issueKey);
+      var rsn = plainDid || _dosOneLineReason(d, issueKey, p.vote && p.vote.word, p.kind && p.kind.word, p.dir);
       out += '<tr class="pdxlg-reasonr" data-pdxlg-reasonr="' + p.i + '">' +
         '<td colspan="5" class="pdxlg-reason" data-pdxlg-reason="1">' + esc(rsn) + '</td></tr>';
-      if (eff) {
+      var effNorm = String(eff).replace(/\s+/g, ' ').trim();
+      var rsnNorm = String(rsn).replace(/\s+/g, ' ').trim();
+      var effAddsDetail = effNorm && rsnNorm.indexOf(effNorm) !== 0 && effNorm.indexOf(rsnNorm.replace(/…$/, '')) !== 0;
+      if (effAddsDetail) {
         out += '<tr class="pdxlg-effr" data-pdxlg-effr="' + p.i + '">' +
           '<td colspan="5" class="pdxlg-eff" data-pdxlg-eff="1">' + esc(eff) + '</td></tr>';
         out += _dosRelRowHtml(pid, issueKey, d, p.i);
-      } else if (d.ptrLine) {
+      } else if (eff) {
+        out += _dosRelRowHtml(pid, issueKey, d, p.i);
+      } else if (d.ptrLine && rsnNorm !== String(d.ptrLine).replace(/\s+/g, ' ').trim()) {
         out += '<tr class="pdxlg-ptrr" data-pdxlg-ptrr="' + p.i + '">' +
           '<td colspan="5" class="pdxlg-ptr" data-pdxlg-ptr="1">' + esc(d.ptrLine) + '</td></tr>';
       }
@@ -18466,11 +18889,11 @@
     // same act's Iran and restraint lines are separate. S.J.Res. 59 is mapped
     // here by a re-key and stores no `did` on this leaf, so it has no line.
     'S.J.Res. 83|119|war_powers':
-      'Would have used the War Powers Resolution to end any U.S. hostilities Congress had not authorized; the Senate refused to discharge it 48-51.',
+      'Would have used the War Powers Resolution to end strikes on new terror groups and cartels; the Senate refused to discharge it 48-51.',
     'S.J.Res. 90|119|war_powers':
       'Would have used the War Powers Resolution to end unauthorized U.S. hostilities against Venezuela; the Senate refused to discharge it 49-51.',
     'S.J.Res. 98|119|war_powers':
-      'Would use the War Powers Resolution to end unauthorized U.S. hostilities against Venezuela; the Senate voted 52-47 to discharge it.',
+      'Would have required authorization for Venezuela hostilities; the Senate voted 52-47 to discharge it, then blocked it.',
     'S.J.Res. 104|119|war_powers':
       'Would have used the War Powers Resolution to end unauthorized U.S. hostilities against Iran; the Senate refused to discharge it 47-53.',
     'S.J.Res. 184|119|war_powers':
@@ -18478,7 +18901,7 @@
     'S.J.Res. 163|119|war_powers':
       'Would have used the War Powers Resolution to end unauthorized U.S. hostilities against Iran; the Senate refused to discharge it 49-50.',
     'S.J.Res. 185|119|war_powers':
-      'Would use the War Powers Resolution to end unauthorized U.S. hostilities against Iran; the Senate voted 50-47 to discharge it.',
+      'Would have required authorization for Iran hostilities; the Senate voted 50-47 to discharge it, then blocked it 47-50.',
     'H.Amdt. 99|119|war_powers':
       'Added repeal of the 2002 and 1991 Iraq war authorizations to the House defense bill; the House agreed to it 261-167.',
     // America First. One line per member-voted act on this leaf whose pair stores
@@ -18540,7 +18963,7 @@
     'S.J.Res. 90|119|strong_defense':
       'Would have pulled U.S. forces from unauthorized Venezuela hostilities, save self-defense; the Senate refused to discharge it 49-51.',
     'S.J.Res. 98|119|strong_defense':
-      'Would pull U.S. forces from unauthorized Venezuela hostilities, save self-defense; the Senate voted 52-47 to discharge it.',
+      'Would have pulled U.S. forces from unauthorized Venezuela hostilities; the Senate voted 52-47 to discharge it, then blocked it.',
     'S.J.Res. 104|119|strong_defense':
       'Would have pulled U.S. forces from unauthorized Iran hostilities, save self-defense; the Senate refused to discharge it 47-53.',
     'S.J.Res. 184|119|strong_defense':
@@ -18621,7 +19044,7 @@
     'S.J.Res. 90|119|restraint':
       'Would have directed an end to U.S. hostilities against Venezuela absent Congress’s approval; the Senate refused to discharge it 49-51.',
     'S.J.Res. 98|119|restraint':
-      'Would direct the President to end U.S. hostilities against Venezuela absent Congress’s approval; the Senate voted 52-47 to discharge it.',
+      'Would have ended U.S. hostilities against Venezuela absent Congress’s approval; the Senate voted 52-47 to discharge it, then blocked it.',
     'S.J.Res. 104|119|restraint':
       'Would have directed the President to end U.S. hostilities against Iran absent Congress’s approval; the Senate refused to discharge it 47-53.',
     'S.J.Res. 184|119|restraint':
@@ -20626,7 +21049,7 @@
     'S.J.Res. 90|119|venezuela_policy':
       'Would have ordered U.S. forces out of hostilities against Venezuela Congress had not authorized; the Senate refused to discharge it 49-51.',
     'S.J.Res. 98|119|venezuela_policy':
-      'Would order U.S. forces out of hostilities against Venezuela that Congress has not authorized; the Senate voted 52-47 to discharge it.',
+      'Would have ordered U.S. forces out of unauthorized hostilities against Venezuela; the Senate voted 52-47 to discharge it, then blocked it.',
     'S.J.Res. 83|119|cartel_strikes':
       "Would have ended U.S. force against drug cartels that Congress had not authorized; the Senate refused to discharge it 48-51.",
     // BLANK ROWS SLICE 6 (v366). The next highest-volume pairs that printed
@@ -20769,7 +21192,7 @@
     'H.Con.Res. 108|119|war_powers':
       'Would have invoked the War Powers Resolution on Lebanon hostilities absent congressional authorization; the House rejected it 189-235.',
     'H.Con.Res. 89|119|war_powers':
-      'Would invoke the War Powers Resolution against hostilities with Iran absent congressional authorization; the House agreed to it 214-208.',
+      'Would end Iran hostilities absent congressional authorization; the House agreed to it 214-208, then the Senate rejected it.',
     'H.Con.Res. 113|119|strong_defense':
       'Would set national defense at $955,085,000,000 in new budget authority for fiscal year 2027; the House agreed to it 216-214.',
     'H.R. 1041|119|veterans':
@@ -22292,6 +22715,63 @@
       'Would make it lawful to bypass access controls, and to provide the tools, to diagnose, maintain or repair digital electronic equipment.',
     'H.R. 11387|119|cybersecurity':
       'Would make it lawful to bypass access controls on digital electronic equipment for good-faith testing or correction of a security flaw.',
+    // COST OF LIVING LAWS SLICE 1 (v667). Lines are from each law's own text on GovInfo and, for H.J.Res. 142, its CRS summary.
+    'H.J.Res. 142|119|tax_middle_class':
+      'Restores Washington, DC income tax deductions for overtime pay, car loan interest and seniors, plus the larger standard deduction.',
+    'H.J.Res. 142|119|child_tax_credit':
+      'Cancels the local law that brought back the Washington, DC child tax credit, so families there lose that credit.',
+    'H.R. 1|119|child_tax_credit':
+      'Makes the expanded child tax credit permanent, raises it from $2,000 to $2,200 per child and ties later increases to inflation.',
+    'H.R. 1815|119|veterans':
+      'Lets the VA pay lenders to stop foreclosure on veterans\' home loans and creates a partial claim program to cover missed payments.',
+    'H.R. 1815|119|homeless':
+      'Raises authorized funding for programs that serve homeless veterans to $344 million a year for fiscal years 2025 and 2026.',
+    'H.R. 1968|119|family_support':
+      'Provides about $7.6 billion for WIC, which helps pregnant women, infants and young children buy nutritious food.',
+    'H.R. 1968|119|housing_support':
+      'Provides about $32 billion for rental vouchers that help low-income tenants pay their rent.',
+    'H.R. 1968|119|medicare':
+      'Extends Medicare telehealth access and extra payments to hospitals that rely heavily on Medicare through September 2025.',
+    'H.R. 1968|119|pandemic_preparedness':
+      'Keeps federal health emergency and medical countermeasure authorities in place through September 30, 2025.',
+    'H.R. 2347|119|permitting_reform':
+      'Puts federal environmental reviews on one shared document and timeline, with lawsuits against approvals limited to 150 days.',
+    'H.R. 2347|119|cost_living':
+      'Keeps the cost of power and grid upgrades built for data centers off the electric bills of households and other customers.',
+    'H.R. 2347|119|datacenter_power':
+      'Requires data center owners and operators to pay the full cost of the electricity and infrastructure needed to serve them.',
+    'H.R. 2347|119|energy_production':
+      'Generally bars federal agencies from revoking or suspending permits for fully approved projects, including energy projects.',
+    'H.R. 2347|119|lands_energy':
+      'Requires geothermal lease sales on federal land every year instead of every two years, with replacement sales if one is cancelled.',
+    'H.R. 2347|119|lands_preserve':
+      'Cuts the usual period for Endangered Species Act consultation on a federal project from 90 days to 60 days.',
+    'H.R. 2347|119|states_federal_power':
+      'Limits when states can deny or attach conditions to water quality approvals for federally permitted projects.',
+    'H.R. 2347|119|judicial_check':
+      'Generally stops courts from cancelling or halting a project approval over a flawed environmental review and sends it back for fixes.',
+    'H.R. 2347|119|infrastructure':
+      'Lets federal regulators issue permits to build or upgrade interstate power lines found necessary in the national interest.',
+    'H.R. 2347|119|enviro_balance':
+      'Raises EPA grants for cleaning up contaminated brownfield sites to $1 million per site and renews the program through 2031.',
+    'H.R. 2347|119|gov_transparency':
+      'Creates an online tracker showing the status of federal environmental reviews and permits for covered projects.',
+    'H.R. 2347|119|disaster_resilience':
+      'Lets smoke from planned burns meant to prevent wildfires be treated as an exceptional event in air quality readings.',
+    'H.R. 2347|119|nuclear_power':
+      'Drops required hearings for uncontested nuclear reactor licenses and lets uranium enrichment plants start building before licensing.',
+    'H.R. 5334|119|tariffs_growth':
+      'Requires tariffs of up to 500% on Russian goods and up to 100% on goods from the biggest buyers of Russian oil and gas.',
+    'H.R. 5334|119|tariffs_prices':
+      'Raises import duties on all goods from covered countries and stacks the new tariff on Russian goods on top of existing duties.',
+    'H.R. 7148|119|housing_support':
+      'Provides about $34.4 billion for rental vouchers, $18.1 billion for subsidized apartments and $1.25 billion for HOME housing grants.',
+    'H.R. 7148|119|cost_living':
+      'Provides about $4 billion to help low-income households pay heating and cooling bills.',
+    'H.R. 7148|119|infrastructure':
+      'Provides about $2.4 billion for highway infrastructure programs in fiscal year 2026.',
+    'H.R. 7148|119|transit':
+      'Funds formula grants for local transit and provides $1.7 billion for grants to build and expand transit lines.',
   };
   var _DOS_EFFECT_METHOD = /\b(?:precedent|mirror|discriminator|primary row|secondary row|vocabulary (?:carries|has) no|coded|chip|mapped|filed as|weighted)\b/i;
   // THE KEY IS THE MEASURE'S OWN IDENTITY: number, sitting, issue. The sitting is
@@ -22842,7 +23322,31 @@
       inner = _orStanceChip(pid, issueKey, _GAP_STANCE_LEAD, pc) +
         (pc ? '<span class="pdx-stance-sep" aria-hidden="true"> · </span>' : '') + statedStanceNoteHtml(s, pc);
     }
-    return '<span class="pdxgap-stance"' + statedStanceAttrs(s) + '>' + inner + '</span>' + covLine;
+    // FLIPPED TOPIC: the stated stance label names both positions with years
+    // ("Was: … (2019), now: … (2024)"), and one short line under it says which
+    // position the score is measured against. Display only; scores unchanged.
+    var flipBasis = '';
+    try {
+      var TLf = window.PDXStanceTimeline;
+      if (TLf && typeof TLf.flipStanceLabel === 'function' && typeof TLf.flipFor === 'function' && TLf.flipFor(pid, issueKey)) {
+        var fl = TLf.flipStanceLabel(pid, issueKey);
+        var sideTxt = esc(s.sideLabel || '');
+        if (fl && sideTxt && inner.indexOf(sideTxt) >= 0) {
+          inner = inner.replace(sideTxt, esc(fl));
+          inner = inner.replace(/class="(pdxor-stance|pdxgap-locker-said|pdx-stance-line)([ "])/, 'class="$1 pdxtl-flip-label$2');
+          if (typeof TLf.flipBasisHtml === 'function') flipBasis = TLf.flipBasisHtml(pid, issueKey) || '';
+          // Directly under the label itself, ahead of the source note.
+          var chipEnd = /<span class="(?:pdxor-stance|pdxgap-locker-said|pdx-stance-line) pdxtl-flip-label[\s\S]*?<\/span>/.exec(inner);
+          if (flipBasis && chipEnd) {
+            var at = chipEnd.index + chipEnd[0].length;
+            inner = inner.slice(0, at) + flipBasis + inner.slice(at);
+            flipBasis = '';
+            var placed = true;
+          }
+        }
+      }
+    } catch (eF) { flipBasis = ''; }
+    return '<span class="pdxgap-stance"' + statedStanceAttrs(s) + '>' + inner + flipBasis + '</span>' + covLine;
   }
   // ── THE DRAWER, AS A SOURCED STORY ──────────────────────────────────────────
   // The drawer runs top to bottom in one order: the header row (issue, stated
@@ -22890,9 +23394,16 @@
   // THE STANCE SIGNAL — what kind of stance the header's position is: a curated
   // card or a pipeline read, and how strong. The same entry the header prints
   // (statedStance), so the two can never disagree. No stance → nothing.
-  function _gapSignalHtml(s) {
+  function _gapSignalHtml(s, pid, issueKey) {
     if (!s) return '';
     var bits = [s.signalLabel];
+    var note = '';
+    try { if (pid && window.PDXStanceTimeline && window.PDXStanceTimeline.positionNote) note = window.PDXStanceTimeline.positionNote(pid, issueKey, s.side); } catch (e) { note = ''; }
+    // On a flipped topic the line under the stated stance already says what the
+    // score is measured against, so the Position line does not repeat it.
+    var flippedHere = false;
+    try { flippedHere = !!(pid && window.PDXStanceTimeline && typeof window.PDXStanceTimeline.flipFor === 'function' && window.PDXStanceTimeline.flipFor(pid, issueKey)); } catch (e3) { flippedHere = false; }
+    if (note && !flippedHere) bits = [note];
     if (s.source === 'pipeline' && s.note) bits.push(s.note);
     return '<div class="pdxgap-sig" data-pdxgap-sec="connections" data-pdxgap-sig="' + escAttr(s.signal) + '">' +
       '<span class="pdxgap-sec-k">Position</span> ' +
@@ -22914,8 +23425,8 @@
   // the formal record's (the record section below prints it), so a spotlight
   // item filed as a vote, or a source that is a roll-call page, is never listed
   // as evidence.
-  var _GAP_VOTE_URL = /clerk\.house\.gov\/(?:Votes|evs)\b|senate\.gov\/legislative\/LIS\/roll_call|congress\.gov\/(?:roll-call-vote|votes)\b|\/roll[-_]?call[-_]?votes?\b/i;
-  var _GAP_VOTE_KIND = /^(?:vote|votes|voting|roll[ _-]?call(?:[ _-]?vote)?|floor[ _-]?vote)$/i;
+  var _GAP_VOTE_URL = /clerk\.house\.gov\/(?:Votes|evs)\b|senate\.gov\/legislative\/LIS\/roll_call|congress\.gov\/(?:roll-call-vote|votes)\b|\/roll[-_]?call[-_]?votes?\b|journals\.(?:house|senate)\.[a-z.]+\/|[\/.](?:hjrnl|sjrnl)\/|\/(?:house|senate)[-_]?journals?\b|\/votes?\/(?:house|senate|roll)/i;
+  var _GAP_VOTE_KIND = /^(?:vote|votes|voting|roll[ _-]?call(?:[ _-]?vote)?|floor[ _-]?vote)$|\brecorded[ _-]?votes?\b|\broll[ _-]?call\b|\b(?:house|senate|legislative) journal\b|\bfloor vote\b/i;
   function _gapIsVoteUrl(u) { return _GAP_VOTE_URL.test(String(u || '')); }
   function _gapIsVoteSource(x) {
     if (!x) return false;
@@ -22926,6 +23437,49 @@
     if (!it) return false;
     if (_GAP_VOTE_KIND.test(String(it.category || '').trim()) || _GAP_VOTE_KIND.test(String(it.sourceType || '').trim())) return true;
     return _gapIsVoteUrl(it.source && it.source.url);
+  }
+
+  // ── STATED SOURCES ARE CLEAR PRIMARY STATEMENTS ────────────────────────────
+  // The "N sources" count and the statement-strength badge read one evidence
+  // set: the politician's own words (own site, own posts, videos of them
+  // speaking, official records). Mentions, votes and secondary pages (news,
+  // Ballotpedia, Wikipedia and other reference sites) are not statements.
+  var _GAP_NEWS_HOSTS = new Set("sltrib.com ksl.com deseret.com deseretnews.com standard.net heraldextra.com hjnews.com lehifreepress.com kuer.org stgeorgeutah.com cachevalleydaily.com utahnewsdispatch.com kpcw.org fox13now.com upr.org thehill.com pbs.org montanafreepress.org vpm.org etvnews.com nebraskaexaminer.com breitbart.com kutv.com cbsnews.com iowapublicradio.org kslnewsradio.com basinnow.com texastribune.org abc4.com northdakotamonitor.com sjrnews.com nhpr.org idahocapitalsun.com cnbc.com nbcnews.com foxnews.com parkrecord.com moabtimes.com southdakotasearchlight.com iowacapitaldispatch.com cnn.com ksltv.com mtpr.org nbcmontana.com wlox.com johnsoncountypost.com suntimes.com sanpetemessenger.com yahoo.com tooeleonline.com grist.org insiderutah.com keloland.com mainepublic.org thegazette.com thenevadaindependent.com nevadacurrent.com arkansasadvocate.com mississippifreepress.org nondoc.com kaxe.org arlnow.com shorthillssentinel.com mississippitoday.org cityandstateny.com rhodeislandcurrent.com eenews.net bridgemi.com newsweek.com time.com politico.com dailymontanan.com eastidahonews.com wusf.org bozemandailychronicle.com cowboystatedaily.com alaskabeacon.com bostonglobe.com floridapolitics.com wttw.com jewishinsider.com michiganadvance.com foreignpolicy.com theintercept.com indianacapitalchronicle.com opb.org vermontpublic.org calmatters.org chalkbeat.org spotlightpa.org politifact.com rollcall.com reuters.com apnews.com axios.com notus.org theepochtimes.com washingtonexaminer.com governing.com abqjournal.com usnews.com penncapital-star.com utahpolicy.com abcnews.go.com floridaphoenix.com cardinalnews.org coloradonewsline.com missouriindependent.com postandcourier.com washingtonpost.com seattletimes.com vtdigger.org pressherald.com bangordailynews.com civilbeat.org staradvertiser.com nytimes.com wsj.com usatoday.com nypost.com latimes.com bloomberg.com businessinsider.com huffpost.com huffingtonpost.com thedailybeast.com vox.com slate.com salon.com theatlantic.com newyorker.com npr.org bbc.com bbc.co.uk theguardian.com washingtontimes.com newsmax.com dailywire.com realclearpolitics.com propublica.org nationalreview.com motherjones.com msnbc.com msn.com forbes.com chicagotribune.com startribune.com inquirer.com post-gazette.com baltimoresun.com miamiherald.com denverpost.com dallasnews.com houstonchronicle.com sfchronicle.com sfgate.com gephardtdaily.com".split(/\s+/));
+  var _GAP_REFERENCE_HOST = /(?:^|\.)(?:wikipedia\.org|wikimedia\.org|wikiwand\.com|ballotpedia\.org|votesmart\.org|opensecrets\.org|followthemoney\.org|influencewatch\.org|politicalgraveyard\.com|ontheissues\.org|govtrack\.us|vote411\.org|ivoterguide\.com|freedomvoterguide\.com|ballotready\.org|britannica\.com|cookpolitical\.com)$/;
+  var _GAP_VIDEO_SOCIAL = /(?:^|\.)(?:youtube\.com|youtu\.be|x\.com|twitter\.com|facebook\.com|instagram\.com|truthsocial\.com|bsky\.app|rumble\.com|vimeo\.com)$/;
+  var _GAP_NEWS_LABEL = /(?:^|[.-])(?:news|tribune|gazette|herald|examiner|dispatch|chronicle)(?:[.-]|$)/i;
+  function _gapHostOf(u) {
+    u = String(u || '');
+    var w = /(?:web\.archive\.org\/web\/[0-9a-z_]+\/|archive\.(?:ph|is|today|li)\/)(https?:\/\/.+)$/i.exec(u);
+    if (w) u = w[1];
+    return ((/^https?:\/\/([^\/?#]+)/i.exec(u) || [])[1] || '').toLowerCase().replace(/^www\d?\./, '');
+  }
+  function _gapIsSecondaryUrl(u, type) {
+    var h = _gapHostOf(u);
+    if (!h) return true;
+    if (_GAP_VIDEO_SOCIAL.test(h)) return false;
+    if (_GAP_REFERENCE_HOST.test(h)) return true;
+    var gov = /(?:^|\.)gov$/.test(h) || /\.gov\./.test(h) || /(?:^|\.)mil$/.test(h);
+    if (gov) return false;
+    if (_GAP_NEWS_HOSTS.has(h)) return true;
+    var parts = h.split('.');
+    for (var i = 1; i < parts.length - 1; i++) if (_GAP_NEWS_HOSTS.has(parts.slice(i).join('.'))) return true;
+    if (_GAP_NEWS_LABEL.test(h)) return true;
+    if (/\b(?:news\s+(?:article|report|story|coverage)|newspaper|quoted\s+in\s+news)\b/i.test(String(type || ''))) return true;
+    return false;
+  }
+  // The day a Locker statement was SAID. `date` is the capture day, never used here.
+  function _gapLockerSaid(it) {
+    var pl = (it && it.pipeline) || {};
+    if (pl.stated_date) return String(pl.stated_date);
+    if (pl.statement_date && pl.statement_date_source !== 'fetch_time') return String(pl.statement_date);
+    if (it && it.statementDate && pl.statement_date_source !== 'fetch_time') return String(it.statementDate);
+    return '';
+  }
+  function _gapIsMention(x) {
+    if (!x || typeof x === 'string') return false;
+    return /^(?:mention|mentioned)$/i.test(String(x.weight || '').trim()) || /^(?:mention|mentioned)$/i.test(String(x.kind || '').trim()) ||
+      /^(?:mention|mentioned)$/i.test(String(x.strength || '').trim());
   }
   // ── A VIDEO ITEM'S LINK AND MOMENT ──────────────────────────────────────────
   // A video statement carries the moment it was said: a `t=` start on its link
@@ -23023,6 +23577,7 @@
             if (Array.isArray(items[id])) _gapLkr[id] = items[id].filter(function (it) { return it && it.issueKey && it.source; });
           });
           _gapRepaintOpen(pid);
+          try { document.dispatchEvent(new CustomEvent('pdx-locker-items', { detail: { pids: ids } })); } catch (eD) {}
         })
         .catch(function () {}));
     } catch (e) { return null; }
@@ -23041,6 +23596,14 @@
   //     and never backs one).
   // One entry per link, in that order. No stance → no evidence, because there is
   // nothing for it to back. [] means the section is omitted.
+  // A stance timeline card can carry the latest direction while the stated side
+  // is the scored anchor (stance-timeline.js). Its sources still belong here.
+  function _gapTimelineCardBacks(pid, issueKey, c, side) {
+    try {
+      var TL = window.PDXStanceTimeline;
+      return !!(c && c.timeline && TL && typeof TL.cardBacksSide === 'function' && TL.cardBacksSide(pid, issueKey, c, side));
+    } catch (e) { return false; }
+  }
   function _gapEvidence(pid, issueKey, s) {
     var out = [], seen = {};
     if (!s || !pid || !issueKey) return out;
@@ -23065,20 +23628,30 @@
           var c = list[i];
           if (!c || c.issueKey !== issueKey) continue;
           var st = c.issueStance || c.pos || 'mixed';
-          if (st === s.side) cards.push(c);
+          if (st === s.side || _gapTimelineCardBacks(pid, issueKey, c, s.side)) cards.push(c);
         }
         cards.forEach(function (c) {
           var srcs = Array.isArray(c.sources) && c.sources.length ? c.sources : (c.source ? [c.source] : []);
           srcs.forEach(function (x) {
             if (!x) return;
-            if (typeof x === 'string') { if (!_gapIsVoteUrl(x)) add(x, '', c.evidence || c.text, 'stance', _gapVideoOf({ source: { url: x } }), ''); return; }
-            if (_gapIsVoteSource(x)) return;
+            if (typeof x === 'string') { if (!_gapIsVoteUrl(x) && !_gapIsSecondaryUrl(x)) add(x, '', c.evidence || c.text, 'stance', _gapVideoOf({ source: { url: x } }), ''); return; }
+            if (_gapIsVoteSource(x) || _gapIsMention(x)) return;
+            if (_gapIsSecondaryUrl(x.url || x.link, x.type || x.label)) return;
             // The locked stance-record schema names the URL `link` and the
             // kind of source `type`; older cards use `url` and `label`.
             add(x.url || x.link, x.label || x.title || x.type,
               x.excerpt || x.summary || x.quote || c.evidence || c.text, 'stance',
               _gapVideoOf({ source: { url: x.url || x.link }, media: x.media, timestamp: x.timestamp }),
               x.date || '');
+            // A source the curator marked as the politician's own words (kind
+            // "statement") is what Quick proof leads with.
+            if (out.length && out[out.length - 1].url === String(x.url || x.link)) {
+              var last = out[out.length - 1];
+              if (x.kind) last.kind = String(x.kind);
+              last.dir = c.issueStance || c.pos || '';
+              if (x.date) last.said = String(x.date).trim();
+              last.quote = String(x.excerpt || x.quote || '');
+            }
           });
         });
       } catch (e) {}
@@ -23118,8 +23691,37 @@
         try { if (L2 && typeof L2.strengthOf === 'function' && it.pipeline && L2.strengthOf(it) === 'mention') return; } catch (e3) {}
         if (pl.strength === 'mention') return;
       }
-      add(it.source.url, it.source.label, pl.excerpt || it.facts || it.headline, 'locker', _gapVideoOf(it), it.date || pl.date || '', pl.stated_date || '');
+      if (_gapIsSecondaryUrl(it.source.url, pl.source_type || '')) return;
+      if (ix < ownItems.length && pl.strength === 'mention') return;
+      add(it.source.url, it.source.label, pl.excerpt || it.facts || it.headline, 'locker', _gapVideoOf(it), it.date || pl.date || '', _gapLockerSaid(it));
+      if (out.length && out[out.length - 1].url === String(it.source.url)) {
+        out[out.length - 1].dir = (pl.position === 'support' || pl.position === 'oppose') ? pl.position : '';
+        out[out.length - 1].quote = String(pl.excerpt || '');
+      }
     });
+    // Pipeline Two supporting evidence on the merged card (only agreeing directions).
+    try {
+      var supportList = (typeof window._resolveStanceList === 'function')
+        ? (window._resolveStanceList(pid, (window.CMP_DATA || {})[pid]) || []) : [];
+      supportList.forEach(function (c) {
+        if (!c || c.issueKey !== issueKey || (c.issueStance || c.pos || 'mixed') !== s.side) return;
+        (Array.isArray(c.sources) ? c.sources : []).forEach(function (x) {
+          if (!x || x.pipelineLabel !== 'pipeline_two' || !_gapHttp(x.url || x.link)) return;
+          if (_gapIsVoteSource(x) || _gapIsMention(x) || _gapIsSecondaryUrl(x.url || x.link, x.type || x.label)) return;
+          var u = String(x.url || x.link);
+          var norm = function (v) { return String(v || '').replace(/^[“"']+|[”"']+$/g, '').replace(/…$/, '').replace(/\s+/g, ' ').trim(); };
+          var quote = norm(x.excerpt), clipped = norm(_gapClip(x.excerpt));
+          if (out.some(function (e) {
+            if (e.url !== u) return false;
+            var shown = norm(e.summary);
+            return shown === quote || shown === clipped;
+          })) return;
+          var item = { url: u, label: String(x.label || 'Source'), summary: _gapClip(x.excerpt), from: 'stance' };
+          if (x.date) item.date = String(x.date);
+          out.push(item);
+        });
+      });
+    } catch (eSupport) {}
     return out;
   }
   // WHEN, IN PLAIN WORDS. A Locker item's `date` is the day it was CAPTURED, not
@@ -23170,6 +23772,36 @@
       out.push(x);
     });
     return out;
+  }
+  // The statement evidence behind one stated position, for the strength badge:
+  // the same filtered list the source count reads, plus dated entries from
+  // every card's own timeline on this person + issue key.
+  function _statementEvidence(pid, issueKey) {
+    var s = null;
+    try { s = statedStance(pid, issueKey); } catch (e) { s = null; }
+    var out = [];
+    if (s) { try { out = (_gapEvidence(pid, issueKey, s) || []).slice(); } catch (e2) { out = []; } }
+    var seen = {};
+    out.forEach(function (x) { if (x && x.url) seen[x.url] = 1; });
+    try {
+      var list = (typeof window._resolveStanceList === 'function')
+        ? (window._resolveStanceList(pid, (window.CMP_DATA || {})[pid]) || []) : [];
+      list.forEach(function (c) {
+        if (!c || c.issueKey !== issueKey || !Array.isArray(c.timeline)) return;
+        c.timeline.forEach(function (e) {
+          if (!e) return;
+          var u = String(e.sourceUrl || e.link || '');
+          if (!_gapHttp(u) || seen[u]) return;
+          if (_gapIsVoteSource({ type: e.sourceType || e.type, url: u }) || _gapIsMention(e)) return;
+          if (_gapIsSecondaryUrl(u, e.sourceType || e.type)) return;
+          if (e.unclear || e.vague || e.joking) return;
+          seen[u] = 1;
+          out.push({ url: u, label: String(e.sourceLabel || e.sourceType || 'Source'), from: 'timeline',
+            said: String(e.date || ''), dir: e.direction || '', quote: String(e.quote || '') });
+        });
+      });
+    } catch (e3) {}
+    return { stated: !!s, side: s ? s.side : null, items: out };
   }
   function _gapEvidenceFor(pid, issueKey, s) {
     return s ? _gapEvidence(pid, issueKey, s) : _gapTopicEvidence(pid, issueKey);
@@ -23237,6 +23869,139 @@
   // reads, sums or scores anything the drawer does not already show; it selects
   // and clips. '' when there is neither evidence nor a vote on file.
   var _GAP_QP_CLIP = 150;
+  // Detect raw floor-procedure / Congressional Record / bill-history jargon that
+  // should never be shown as Quick Proof of what a politician said.
+  var _GAP_QP_PROC_RE = /(?:^Latest Action:\s*|^Became Public Law\b|^Passed (?:the )?(?:Senate|House)\b|^Introduced in the (?:Senate|House)\b|^Referred to the Committee\b|^Reported (?:by|from) the Committee\b|^Motion to (?:reconsider|table|proceed|recommit)\b|\b(?:Senate|House)\s+(?:agreed to|concurred in|passed|rejected|adopted|tabled|invoked cloture)\s+(?:the\s+)?(?:House|Senate|conference|amendment|resolution|bill|H\.|S\.)|\bby Unanimous Consent\b|\bby Voice Vote\b|\bwithout amendment\b|\bpursuant to H\.\s*Res\.\s*\d+|\bS\.\s*Amdt\.\s*\d+\b|\bRecord Vote Number:\s*\d+|\bRoll Call\s*#?\d+\b|\bpassed (?:the )?(?:House|Senate) \d+\s*[–-]\s*\d+)/i;
+  var _GAP_QP_ALLCAPS_HEAD_RE = /^[“"']?[A-Z][A-Z0-9\s'’&,/\-]{10,}:\s+/;
+
+  function _gapQpIsJargon(t) {
+    var s = String(t || '').replace(/\s+/g, ' ').trim();
+    if (!s) return false;
+    return _GAP_QP_PROC_RE.test(s);
+  }
+  function _gapQpCleanSnippet(t) {
+    var s = String(t == null ? '' : t).replace(/\s+/g, ' ').trim();
+    if (!s) return '';
+    // Strip shouting ALL-CAPS press-release lead headers ("INVESTING IN AMERICA'S...: ")
+    if (_GAP_QP_ALLCAPS_HEAD_RE.test(s)) {
+      var hadOpen = /^[“"']/.test(s);
+      s = s.replace(_GAP_QP_ALLCAPS_HEAD_RE, '').trim();
+      if (hadOpen && /[”"']$/.test(s)) s = s.replace(/[”"']$/, '').trim();
+    }
+    if (_gapQpIsJargon(s)) return '';
+    return s;
+  }
+  function _gapQpExtractQuote(raw) {
+    var s = String(raw || '').replace(/\s+/g, ' ').trim();
+    if (!s) return '';
+    // Look for an explicit quoted span inside the stance text ("..." or “...”)
+    var m = /[“"]([^“”"]{18,320})[”"]/.exec(s);
+    if (m && m[1]) {
+      var q = _gapQpCleanSnippet(m[1]);
+      if (q && q.length >= 16) return q;
+    }
+    return '';
+  }
+  // STATEMENT VS ACTION. Quick proof has to prove what the politician SAID. A
+  // source is statement-type when the curator marked it kind "statement", or when
+  // it is a primary source of their own words (remarks, speech, debate, hearing
+  // testimony, interview, their own post, campaign site) and its text is not a
+  // description of an action. Bill records, floor procedure, and releases that
+  // recount what was passed or signed are actions: they belong in the Formal
+  // record, never in the stated-proof slot.
+  var _GAP_QP_ACTION_LABEL = /congress\.gov|clerk|roll call|vote record|bill record|legiscan|legislature|results release|fact sheet|bill status/i;
+  var _GAP_QP_ACTION_TEXT = /^(?:[“"']?[A-Z][A-Z0-9\s'’&,/\-]{10,}:\s*)?(?:passed|signed|vetoed|backed|voted|introduced|sponsored|co-?sponsored|supported the|opposed the|delivered|secured|enacted)\b/i;
+  var _GAP_QP_SAID_LABEL = /remarks|speech|addresses|debate|hearing|testimony|interview|statement|truth social|twitter|\bx post|facebook|campaign|platform|rally|town hall|dcpd|presidential documents|transcript|podcast|press conference/i;
+  function _gapQpIsStatement(x) {
+    if (!x) return false;
+    if (x.kind === 'statement') return true;
+    var lab = String(x.label || '') + ' ' + String(x.type || '');
+    var sum = String(x.summary || '').trim();
+    if (!sum) return false;
+    if (_GAP_QP_ACTION_LABEL.test(lab) || _gapQpIsJargon(sum)) return false;
+    if (_GAP_QP_ACTION_TEXT.test(sum)) return false;
+    if (x.video) return true;
+    if (x.from === 'locker') return true;
+    return _GAP_QP_SAID_LABEL.test(lab);
+  }
+  function _gapQpStatement(ev) {
+    if (!Array.isArray(ev)) return null;
+    if (ev.timelineProof) return ev.timelineProof;
+    for (var i = 0; i < ev.length; i++) if (_gapQpIsStatement(ev[i])) return ev[i];
+    return null;
+  }
+  // With a dated stance timeline, the lead quote is the politician's own
+  // statement that matches the stated side. Reuses the evidence item for that
+  // same source so it is not listed twice. Cards with no timeline are untouched.
+  function _gapQpUseTimeline(pid, issueKey, st, ev) {
+    try {
+      var TL = window.PDXStanceTimeline;
+      if (!st || !TL || typeof TL.proofFor !== 'function') return ev;
+      var p = TL.proofFor(pid, issueKey, st.side);
+      if (!p) return ev;
+      var q = String(p.quote || '').replace(/\s+/g, ' ').trim();
+      if (!q || _gapQpIsJargon(q)) return ev;
+      var hit = null;
+      for (var i = 0; i < ev.length; i++) if (ev[i] && ev[i].url === p.sourceUrl) { hit = ev[i]; break; }
+      var label = p.sourceLabel || p.sourceType || 'Source';
+      var item = { url: p.sourceUrl, label: label, said: p.date, from: 'stance', summary: q, timelineSaid: true,
+        video: (hit && hit.video) || _gapVideoOf({ source: { url: p.sourceUrl }, timestamp: p.timestamp }) };
+      var out = ev.map(function (x) { return x === hit ? item : x; });
+      out.timelineProof = item;
+      // A flipped timeline holds both sides. The short list keeps at most one
+      // more statement on the stated side; every source stays in full details
+      // and in the Evidence section.
+      if (typeof TL.flipFor === 'function' && TL.flipFor(pid, issueKey) && typeof TL.sourcesForSide === 'function') {
+        var backing = TL.sourcesForSide(pid, issueKey, st.side);
+        out.timelineRest = out.filter(function (x) { return x !== item && x && backing[x.url]; }).slice(0, 1);
+      }
+      return out;
+    } catch (e) { return ev; }
+  }
+  // A timeline quote that holds several quoted parts (a question and its answer)
+  // keeps its own quotation marks.
+  function _gapQpQuoted(x, quote) {
+    if (x && x.timelineSaid && x.multiQuote) return esc(quote);
+    return '“' + esc(quote) + '”';
+  }
+  function _gapQpQuoteText(x) {
+    if (x && x.timelineSaid) {
+      var tq = x.summary;
+      var one = /^“([^“”]+)”$/.exec(tq) || /^"([^"]+)"$/.exec(tq);
+      if (one) return one[1].trim();
+      x.multiQuote = /[“”"]/.test(tq);
+      return tq;
+    }
+    var c = _gapQpCleanSnippet(x && x.summary);
+    if (!c) c = String((x && x.summary) || '').replace(/\s+/g, ' ').trim();
+    var q = _gapQpExtractQuote(c) || c;
+    return q.replace(/^[“"']+|[”"']+$/g, '').trim();
+  }
+  function _gapQpSrcHtml(x, cls) {
+    if (!x || !_gapHttp(x.video ? x.video.url : x.url)) return '';
+    return '<div class="' + cls + '" data-pdxgap-qp-said-src="1">' +
+      '<a class="pdxgap-qp-src" href="' + escAttr(x.video ? x.video.url : x.url) + '" target="_blank" rel="noopener noreferrer">' +
+        (x.video ? '▶ ' + esc(x.video.label) : esc(x.label)) + ' ↗</a>' +
+      (x.date || x.said ? ' <span class="pdxgap-qp-date">· ' + esc(x.timelineSaid ? _gapDateText(x) : (x.said || x.date)) + '</span>' : '') +
+    '</div>';
+  }
+  function _gapQpLeadHtml(pid, issueKey, st, ev) {
+    if (!st) return '';
+    var sx = _gapQpStatement(ev);
+    var out = '<div class="pdxgap-qp-lead" data-pdxgap-qp-lead="1">';
+    if (sx) {
+      var quote = _gapQpQuoteText(sx);
+      out += '<blockquote class="pdxgap-qp-quote" data-pdxgap-qp-quote="1" data-pdxgap-qp-statement="1">' + _gapQpQuoted(sx, quote.length > 320 ? _gapQpClip(quote) : quote) + '</blockquote>';
+      out += _gapQpSrcHtml(sx, 'pdxgap-qp-said-cite');
+      out += '</div>';
+      return out;
+    }
+    // No statement-type source on file: say so plainly rather than filling the
+    // slot with an action.
+    out += '<p class="pdxgap-qp-nostate" data-pdxgap-qp-nostatement="1">No quote of their own words is on file yet for this stated position.</p>';
+    out += '</div>';
+    return out;
+  }
   function _gapQpClip(t) {
     t = String(t == null ? '' : t).replace(/\s+/g, ' ').trim();
     if (t.length <= _GAP_QP_CLIP) return t;
@@ -23295,13 +24060,25 @@
         }).join('') + '</ul>' +
       '</section>';
   }
+  // FLIPPED TOPICS. Quick proof opens with the earlier and later positions, and
+  // those two quotes are not repeated anywhere else in the block.
+  function _gapFlipTL(pid, issueKey) {
+    try {
+      var TL = window.PDXStanceTimeline;
+      if (!pid || !issueKey || !TL || typeof TL.flipProofHtml !== 'function' || typeof TL.repeatsFlipQuote !== 'function' || typeof TL.flipFor !== 'function') return null;
+      return TL.flipFor(pid, issueKey) ? TL : null;
+    } catch (e) { return null; }
+  }
   function _gapQuickProofHtml(pid, issueKey, st, t) {
     var ev = [];
+    var flipTL = _gapFlipTL(pid, issueKey);
     try { ev = _gapEvidenceFor(pid, issueKey, st) || []; } catch (e) { ev = []; }
     // Votes are the formal record's: the table under this block lists them, and
     // Quick proof carries only a door down to it — never a vote line of its own.
     var acts = (t && t.acts) || 0;
-    if (!ev.length && !acts) return '';
+    var hasTlProof = false;
+    if (!ev.length && !acts && st) { try { hasTlProof = !!(window.PDXStanceTimeline && window.PDXStanceTimeline.proofFor && window.PDXStanceTimeline.proofFor(pid, issueKey, st.side)); } catch (eT) {} }
+    if (!ev.length && !acts && !hasTlProof && !flipTL) return '';
     // Every non-vote item the Evidence section lists, in the same order. With no
     // stated stance the group is the official statements ON THIS TOPIC, said so;
     // with none at all, one plain line says the votes are all there is.
@@ -23312,21 +24089,55 @@
     var evCount = !evTotal ? '' : (evShown < evTotal
       ? 'Showing ' + evShown + ' of ' + evTotal
       : evTotal + (evTotal === 1 ? ' source' : ' sources'));
-    var evHtml = ev.length
+    // Statement-type sources first, so the list under the stated-proof quote
+    // never opens on an action.
+    if (st && ev.length > 1) {
+      ev = ev.filter(function (x) { return _gapQpIsStatement(x); }).concat(ev.filter(function (x) { return !_gapQpIsStatement(x); }));
+    }
+    ev = _gapQpUseTimeline(pid, issueKey, st, ev);
+    var leadHtml = _gapQpLeadHtml(pid, issueKey, st, ev);
+    var folded = !!(ev.timelineRest && ev.length - 1 > ev.timelineRest.length);
+    var flipLead = '', flipRest = null, flipShown = [];
+    if (flipTL) {
+      try {
+        var fSide = (st && (st.side === 'support' || st.side === 'oppose')) ? st.side : positionStance(pid, issueKey);
+        flipLead = flipTL.flipProofHtml(pid, issueKey, { basis: fSide,
+          countHtml: evCount ? '<span class="pdxgap-qp-count" data-pdxgap-qp-count="' + evShown + '" data-pdxgap-qp-total="' + evTotal + '">· ' + esc(evCount) + '</span>' : '' }) || '';
+        if (flipLead) {
+          var fresh = function (x) { return x && !x.timelineSaid && !flipTL.repeatsFlipQuote(pid, issueKey, x.url, x.summary); };
+          var others = ev.filter(fresh);
+          flipShown = (ev.timelineRest || others.filter(function (x) { return _gapQpIsStatement(x); })).filter(fresh).slice(0, 1);
+          flipRest = others.filter(function (x) { return flipShown.indexOf(x) < 0 || _gapQpClip(_gapQpCleanSnippet(x.summary)) !== _gapQpCleanSnippet(x.summary); });
+        }
+      } catch (eF) { flipLead = ''; flipRest = null; }
+    }
+    var evHtml = flipLead
+      ? '<div class="pdxgap-qp-g" data-pdxgap-qp-g="evidence">' + flipLead +
+          (flipShown.length ? '<ul class="pdxgap-qp-list">' + flipShown.map(function (x) {
+            var clean = _gapQpCleanSnippet(x.summary);
+            return '<li class="pdxgap-qp-ev" data-pdxgap-qp-ev="' + escAttr(x.from) + '"' + (x.video ? ' data-pdxgap-qp-ev-video="1"' : '') + '>' +
+              (clean ? '<span class="pdxgap-qp-sn">' + esc(_gapQpClip(clean)) + '</span> ' : '') +
+              '<a class="pdxgap-qp-src" href="' + escAttr(x.video ? x.video.url : x.url) + '" target="_blank" rel="noopener noreferrer">' +
+                (x.video ? '▶ ' + esc(x.video.label) : esc(x.label)) + ' ↗</a>' +
+              (_gapDateText(x) ? ' <span class="pdxgap-qp-date">· ' + esc(_gapDateText(x)) + '</span>' : '') + '</li>';
+          }).join('') + '</ul>' : '') + '</div>'
+      : ev.length
       ? '<div class="pdxgap-qp-g" data-pdxgap-qp-g="evidence">' +
           '<div class="pdxgap-qp-gh">' + (st ? 'Evidence' : 'On this topic · no stated position found yet') +
             ' <span class="pdxgap-qp-count" data-pdxgap-qp-count="' + evShown + '" data-pdxgap-qp-total="' + evTotal + '">· ' + esc(evCount) + '</span></div>' +
-          '<ul class="pdxgap-qp-list">' + ev.slice(0, evShown).map(function (x) {
-            if (x.summary && _gapQpClip(x.summary) !== String(x.summary).replace(/\s+/g, ' ').trim()) qpClipped = true;
+          leadHtml +
+          '<ul class="pdxgap-qp-list">' + (ev.timelineRest || ev.slice(0, evShown)).filter(function (x) { return !(st && leadHtml && x === _gapQpStatement(ev)); }).map(function (x) {
+            var clean = _gapQpCleanSnippet(x.summary);
+            if (clean && _gapQpClip(clean) !== clean) qpClipped = true;
             return '<li class="pdxgap-qp-ev" data-pdxgap-qp-ev="' + escAttr(x.from) + '"' +
                 (x.video ? ' data-pdxgap-qp-ev-video="1"' : '') + '>' +
-              (x.summary ? '<span class="pdxgap-qp-sn">' + esc(_gapQpClip(x.summary)) + '</span> ' : '') +
+              (clean ? '<span class="pdxgap-qp-sn">' + esc(_gapQpClip(clean)) + '</span> ' : '') +
               '<a class="pdxgap-qp-src" href="' + escAttr(x.video ? x.video.url : x.url) + '" target="_blank" rel="noopener noreferrer">' +
                 (x.video ? '▶ ' + esc(x.video.label) : esc(x.label)) + ' ↗</a>' +
               (_gapDateText(x) ? ' <span class="pdxgap-qp-date">· ' + esc(_gapDateText(x)) + '</span>' : '') + '</li>';
           }).join('') + '</ul>' +
         '</div>'
-      : (st ? '' : '<p class="pdxgap-qp-none" data-pdxgap-qp-none="1">No stated position found yet · voting record only</p>');
+      : (leadHtml ? '<div class="pdxgap-qp-g" data-pdxgap-qp-g="evidence">' + leadHtml + '</div>' : (st ? '' : '<p class="pdxgap-qp-none" data-pdxgap-qp-none="1">No stated position found yet · voting record only</p>'));
     // LATEST MEASURES now sit under the Formal record table (see _gapLatestMeasuresHtml),
     // not inside Quick proof above it.
     var vl = acts ? _gapQpVoteLines(t) : [];
@@ -23353,13 +24164,30 @@
     // clipped, so the quote is on the sheet once.
     var saidFull = _lgOnFor(pid, issueKey) ? _dosSaidHtml(_dosRowFor(pid, issueKey)) : '';
     var fullBody = '';
-    if (qpClipped) {
-      fullBody += '<ul class="pdxgap-qp-list pdxgap-qp-full-list">' + ev.map(function (x) {
+    if (flipLead) {
+      // The card's own summary usually retells both quotes.
+      var fRow = saidFull ? _dosRowFor(pid, issueKey) : null;
+      var fSaid = fRow && fRow.stance ? String(fRow.stance.text || '') : '';
+      if (!fSaid || /^\s*changed (position|stance)/i.test(fSaid) || flipTL.repeatsFlipQuote(pid, issueKey, '', fSaid)) saidFull = '';
+      if (flipRest.length) fullBody += '<ul class="pdxgap-qp-list pdxgap-qp-full-list">' + flipRest.map(function (x) {
         return '<li class="pdxgap-qp-ev" data-pdxgap-qp-full-ev="1">' +
           (x.summary ? '<span class="pdxgap-qp-sn">' + esc(x.summary) + '</span> ' : '') +
           '<a class="pdxgap-qp-src" href="' + escAttr(x.video ? x.video.url : x.url) + '" target="_blank" rel="noopener noreferrer">' +
             (x.video ? '▶ ' + esc(x.video.label) : esc(x.label)) + ' ↗</a></li>';
       }).join('') + '</ul>';
+    } else if (qpClipped || folded) {
+      fullBody += '<ul class="pdxgap-qp-list pdxgap-qp-full-list">' + ev.filter(function (x) { return !x.timelineSaid; }).map(function (x) {
+        return '<li class="pdxgap-qp-ev" data-pdxgap-qp-full-ev="1">' +
+          (x.summary ? '<span class="pdxgap-qp-sn">' + esc(x.summary) + '</span> ' : '') +
+          '<a class="pdxgap-qp-src" href="' + escAttr(x.video ? x.video.url : x.url) + '" target="_blank" rel="noopener noreferrer">' +
+            (x.video ? '▶ ' + esc(x.video.label) : esc(x.label)) + ' ↗</a></li>';
+      }).join('') + '</ul>';
+    }
+    var sxFull = st && !flipLead ? _gapQpStatement(ev) : null;
+    if (sxFull) {
+      fullBody = '<div class="pdxgap-qp-said-full" data-pdxgap-qp-said-full="1"><div class="pdxlg-said-k">In their own words</div>' +
+        '<blockquote class="pdxgap-qp-quote">' + _gapQpQuoted(sxFull, _gapQpQuoteText(sxFull)) + '</blockquote>' +
+        _gapQpSrcHtml(sxFull, 'pdxgap-qp-said-cite') + '</div>' + fullBody;
     }
     fullBody += saidFull;
     var full = fullBody
@@ -23368,10 +24196,24 @@
           '<div class="pdxgap-qp-full-b">' + fullBody + '</div>' +
         '</details>'
       : '';
-    return '<section class="pdxgap-qp" data-pdxgap-qp="1" data-pdxgap-qp-ev-n="' + ev.length + '"' +
+    // Pipeline Two leads with its plain-language summary; the verbatim quote follows as evidence.
+    var p2Summary = '';
+    try {
+      var p2list = (typeof window._resolveStanceList === 'function')
+        ? (window._resolveStanceList(pid, (window.CMP_DATA || {})[pid]) || []) : [];
+      for (var p2i = 0; p2i < p2list.length; p2i++) {
+        var p2c = p2list[p2i];
+        if (p2c && p2c.issueKey === issueKey && p2c.pipelineLabel === 'pipeline_two' && p2c.text &&
+            (!st || !st.side || st.side === (p2c.issueStance || p2c.pos))) {
+          p2Summary = '<p class="pdxgap-qp-p2-summary" data-pdxgap-p2-summary="1" style="margin:0 0 10px;font-weight:600;">' + esc(p2c.text) + '</p>';
+          break;
+        }
+      }
+    } catch (eP2) {}
+    return '<section class="pdxgap-qp" data-pdxgap-qp="1" data-pdxfp-stance="' + escAttr(issueKey) + '" data-pdxgap-qp-ev-n="' + ev.length + '"' +
         ' data-pdxgap-qp-votes-n="' + vl.length + '">' +
         '<div class="pdxgap-qp-h"><span aria-hidden="true">🧾</span> Quick proof</div>' +
-        evHtml +
+        (flipLead ? evHtml + p2Summary : p2Summary + evHtml) +
         full +
         (more.length ? '<div class="pdxgap-qp-foot">' + more.join('') + '</div>' : '') +
       '</section><!--/pdxgap-qp-->';
@@ -23440,7 +24282,7 @@
   // share card is the same branch, in the same colour, as everywhere else on the
   // site. Display only. An unmapped key gets the neutral "Other issue" pill
   // rather than a borrowed branch.
-  function _gapBranchPillHtml(issueKey) {
+  function _gapBranchPillHtml(issueKey, pid, lbl) {
     var IC = window.PDXIssueColors;
     if (!IC || typeof IC.getIssueColor !== 'function' || !issueKey) return '';
     var t = null;
@@ -23448,10 +24290,29 @@
     if (!t || !t.label) return '';
     var style = '';
     try { style = IC.styleFor(issueKey) || ''; } catch (e2) { style = ''; }
-    return '<span class="pdxgap-branch' + (t.mapped ? ' pdxc-ic' : ' pdxgap-branch-other') + '"' +
+    // HIERARCHY. The core topic sits on top with a "Core Topic" tag that opens
+    // its page, and the issue title branches off it below. A sheet that IS the
+    // core topic carries only the tag.
+    var core = !!(t.mapped && t.key);
+    var href = '';
+    if (core) {
+      try {
+        var F = window.PDXIssueFamily;
+        if (F && typeof F.isCore === 'function' && F.isCore(t.key)) href = _issueFileHref(t.key, pid);
+      } catch (e3) { href = ''; }
+    }
+    var bare = function (v) { return String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); };
+    var self = core && issueKey === t.key && (!lbl || bare(lbl) === bare(t.label) || bare(lbl) === bare(t.key));
+    var open = '<span class="pdxgap-branch' + (t.mapped ? ' pdxc-ic' : ' pdxgap-branch-other') + (core ? (self ? ' pdxgap-tree-self' : ' pdxgap-tree') : '') + '"' +
       ' data-pdxgap-branch="' + escAttr(t.key || 'other') + '"' +
-      (style ? ' style="' + style + '"' : '') + '>' +
-      '<span class="pdxgap-branch-dot" aria-hidden="true"></span>' + esc(t.label) + '</span>';
+      (style ? ' style="' + style + '"' : '') + '>';
+    var dot = '<span class="pdxgap-branch-dot" aria-hidden="true"></span>';
+    if (!core) return open + dot + esc(t.label) + '</span>';
+    var link = href ? ' href="' + escAttr(href) + '" data-pdxgap-core="' + escAttr(t.key) + '" title="' + escAttr('Open the core topic ' + t.label) + '"' : '';
+    var tag = 'Core Topic' + (href ? ' <span aria-hidden="true">›</span>' : '');
+    if (self) return open + (href ? '<a class="pdxgap-coretag"' + link + '>' + tag + '</a>' : '<span class="pdxgap-coretag">' + tag + '</span>') + '</span>';
+    var inner = dot + '<span class="pdxgap-tree-name">' + esc(t.label) + '</span><span class="pdxgap-coretag">' + tag + '</span>';
+    return open + (href ? '<a class="pdxgap-tree-core"' + link + '>' + inner + '</a>' : '<span class="pdxgap-tree-core">' + inner + '</span>') + '</span>';
   }
   // The sheet itself (.pdxgap-sheet) sits OUTSIDE the HTML _gapViewHtml returns,
   // and custom properties only inherit downwards. So the card's branch colour
@@ -23469,6 +24330,54 @@
     return '<style data-pdxgap-isc-skin="1">#pdxc-gap-back .pdxgap-sheet{' + style + '}</style>';
   }
 
+  // CHANGED STANCE block and pill for the issue sheet (stance-timeline.js owns
+  // the flip detection and the markup). Display only; scoring is untouched.
+  function _gapFlipPillHtml(pid, issueKey) {
+    try {
+      var TL = window.PDXStanceTimeline;
+      if (!pid || !issueKey || !TL || typeof TL.flipPillHtml !== 'function') return '';
+      return TL.flipPillHtml(pid, issueKey) || '';
+    } catch (e) { return ''; }
+  }
+  function _gapChangedStanceHtml(pid, issueKey, row, t) {
+    try {
+      var TL = window.PDXStanceTimeline;
+      if (!TL || typeof TL.sheetFlipHtml !== 'function' || typeof TL.flipFor !== 'function') return '';
+      var f = TL.flipFor(pid, issueKey);
+      if (!f) return '';
+      var opts = {};
+      // The side the header states and the score is measured against.
+      var st = statedStance(pid, issueKey);
+      var basis = (st && (st.side === 'support' || st.side === 'oppose')) ? st.side : positionStance(pid, issueKey);
+      if (basis === 'support' || basis === 'oppose') opts.basis = basis;
+      if (st && opts.basis === st.side) opts.noteAbove = true;
+      var score = row && row.verdict && typeof row.verdict.score === 'number' ? row.verdict.score : null;
+      if (score === null) { try { var ov = officialIssue(pid, issueKey); if (ov && typeof ov.score === 'number') score = ov.score; } catch (e2) {} }
+      if (typeof score === 'number') opts.score = score;
+      if (t && t.acts > 0 && !_DOS_LEDGER_NO_SIDE[issueKey]) {
+        var adv = Number(t.advances) || 0, opp = Number(t.opposes) || 0;
+        // "For issue" backs a stance that supports the issue; "against issue" backs
+        // one that opposes it. Read against the scored side, not the later position.
+        if (typeof TL.scoredSide === 'function') { opts.advances = adv; opts.opposes = opp; }
+        opts.backs = (opts.basis || f.direction) === 'oppose' ? opp : adv;
+        opts.judged = adv + opp;
+      }
+      if (_gapFlipTL(pid, issueKey)) {
+        opts.compact = true;
+        opts.lead = _GAP_STANCE_LEAD;
+        if (st) {
+          opts.stanceAttrs = statedStanceAttrs(st);
+          // The source is in Quick proof; keep the note only when it adds something.
+          var extra = '';
+          if (st.source !== 'pipeline' && st.note && !(st.url && TL.repeatsFlipQuote(pid, issueKey, st.url, ''))) extra = statedStanceNoteHtml(st, true);
+          else if (st.consistency) extra = _consistencyChip(st.consistency) || '';
+          opts.extraHtml = extra;
+        }
+      }
+      return TL.sheetFlipHtml(pid, issueKey, opts) || '';
+    } catch (e) { return ''; }
+  }
+
   function _gapViewHtml(pid, issueKey) {
     var off = officialIssue(pid, issueKey);
     var say = saydoIssue(pid, issueKey);
@@ -23478,6 +24387,8 @@
     // same entry the person-file "Said" list and Word vs Action print, with the
     // same side, signal and source note. No entry → no stance in this slot.
     var stance = _gapStanceHtml(pid, issueKey);
+    // On a flipped topic the compact Changed stance card carries the stated stance.
+    if (_gapFlipTL(pid, issueKey) && statedStance(pid, issueKey)) stance = '';
     // The row model, resolved once for this whole sheet. Everything the dossier says
     // about the verdict, the depth, the composition and where the issue lands in the
     // profile score is read off this — the sheet computes no opinion of its own.
@@ -23629,12 +24540,13 @@
     // sits after the stance and the record door, never ahead of them.
     var _noSide = false;
     try { _noSide = _lgOn && _dosFinding(_dosRow, _lgT).rule === 'no_side'; } catch (e) { _noSide = false; }
+    if (!_lgOn) _verdictHtml = (_verdictHtml || '') + _gapFlipPillHtml(pid, issueKey);
     var _metaHtml = (stance || '') + _verdictHtml;
     var head =
       '<div class="pdxgap-h pdxgap-h2">' +
         _gapBrandHtml() +
         '<div class="pdxgap-hrow" data-pdxgap-sec="header">' +
-          _gapBranchPillHtml(issueKey) +
+          _gapBranchPillHtml(issueKey, pid, lbl) +
           _issueTitleHtml(issueKey, lbl, _titleAttr, pid) +
           '<div class="pdxgap-meta pdxgap-hmeta"' + (_noSide ? ' data-pdxgap-noside="1"' : '') + '>' + _metaHtml + '</div>' +
         '</div>' +
@@ -23890,7 +24802,13 @@
       // (related-issues.js): every issue the map relates to this one, with a
       // stated line and / or a record line for each, then WHERE THIS CONFLICTS.
       // Read-only; each part is '' when it has nothing to say.
-      _gapSignalHtml(_st) +
+      _gapSignalHtml(_st, pid, issueKey) +
+      // CHANGED STANCE (stance-timeline.js): when this topic holds a flip, the
+      // earlier and later positions and why the verdict carries the flip, right
+      // under the stated stance and before Words vs. action. '' when there is none.
+      _gapChangedStanceHtml(pid, issueKey, _dosRow, _lgT) +
+      // RESULTS PROMISED (stance-timeline.js): outcome checks filed under this topic.
+      (function () { try { var TLrc = window.PDXStanceTimeline; return TLrc && typeof TLrc.resultsHtml === 'function' ? TLrc.resultsHtml(pid, issueKey) : ''; } catch (eRc) { return ''; } })() +
       // THE FORMAL RECORD FIRST — the section header, the tally and the ledger,
       // then Related issues and Evidence below it.
       '<div class="pdxgap-sec-h pdxgap-recsec" data-pdxgap-sec="record">Formal record</div>' +
@@ -24412,7 +25330,7 @@
       row('…', 'When the record is thin', 'We don\'t turn a couple of items into a confident number. Below a small minimum we show “—” or “not enough record yet” instead of a misleading 0% or 100%. A coverage line on each section shows how much of their record we actually have so far.') +
       // The Mixed rule is a real scoring decision and the one most likely to be read
       // as a hedge, so it is written down where a reader can hold us to it.
-      row('◑', 'When a record reads Mixed', 'Mixed is <b>not</b> a shrug and it is not the middle of a scale. It is reserved for a record that genuinely points both ways: either <b>several formal actions on the same issue pull in different directions</b>, or <b>one omnibus action both advances and undercuts</b> the stated position in material ways, with neither side dominant. The cutoffs are fixed: a record is <b>Backed up</b> only when <b>95% or more</b> of it matches what they said, <b>Mixed</b> from <b>65% to under 95%</b>, and <b>Contradicted</b> below <b>65%</b>. Nothing under 95% is ever called Backed up — a law that clearly breaks a stated commitment reads as <b>Says one thing, does another</b>, not as Mixed. And where the record is simply <b>thin or uncertain</b>, it reads as <b>not enough record yet</b>. Mixed is never used to soften a clear break.') +
+      row('◑', 'How the five verdicts read', 'Each topic is scored by the share of its actions that match what they said. The verdict is <b>Backed up</b> at <b>85–100%</b>, <b>Mostly backs it up</b> at <b>70–84%</b>, <b>Mixed record</b> at <b>50–69%</b>, <b>Mostly contradicts</b> at <b>30–49%</b>, and <b>Says one thing, does another</b> at <b>0–29%</b>. A <b>Mixed record</b> is not a shrug: it means the record has actions on both sides. Where the record is <b>thin or uncertain</b>, it reads as <b>not enough record yet</b>.') +
       // The overall % is a real scoring decision a reader can check us on, so it is
       // stated here and not only in the composition line's tooltip.
       row('📊', 'How the overall % is built', 'The overall Official Record % averages the per-issue percentages, <b>weighted by how many judged votes or actions sit behind each issue</b> — so an issue decided by a single vote counts less than one decided by ten. No issue is dropped for being thin: the depth behind every number is shown beside it, and the overall figure tells you what the plain unweighted average would have been whenever the two differ.') +
@@ -24850,6 +25768,29 @@
     // Every surface printing "N of M issues" reads this and no surface counts
     // its own — see the long note over _profileCountsBuild.
     profileCounts: profileCounts,
+    // EARLY RECORD (Dec 28, 2026): under 20 scored stance checks in the active
+    // lens, a plain note beside the score. Same `tested` count the balance scale
+    // prints as "N WORD"; executives are read in the All Actions lens.
+    earlyRecordNote: function (pid, lens) {
+      var n = null;
+      var run = function () {
+        try { var c = profileCounts(pid); if (c && c.tested != null) n = +c.tested || 0; } catch (e) { n = null; }
+      };
+      try {
+        var VR = window.PDXVotingRecord;
+        var exec = VR && typeof VR.usesExecutiveLenses === 'function' && VR.usesExecutiveLenses(pid);
+        if (exec && typeof VR.withBillFocusLens === 'function') VR.withBillFocusLens(lens || 'all', run);
+        else run();
+      } catch (e2) { run(); }
+      if (n === null || !(n > 0) || n >= 20) return '';
+      return 'Early record: only ' + n + ' scored check' + (n === 1 ? '' : 's') + ' so far';
+    },
+    earlyRecordHtml: function (pid, lens) {
+      var t = '';
+      try { t = window.PDXConsistency.earlyRecordNote(pid, lens); } catch (e) { t = ''; }
+      if (!t) return '';
+      return '<span class="pdx-early-note" data-pdx-early-note="' + String(pid).replace(/[^\w-]/g, '') + '">' + t + '</span>';
+    },
     mixedGate: mixedGate,
     rankIssueRows: rankIssueRows,
     ROW_TIER: ROW_TIER,
@@ -24922,6 +25863,7 @@
     // Home record card: the sources behind a stated position, the same list the
     // issue drawer's Evidence section lists (see _gapEvidence). Read-only.
     statedStanceSources: _gapEvidence,
+    statementEvidence: _statementEvidence,
     stanceCoverage: stanceCoverage,
     stanceCoverageChipHtml: stanceCoverageChipHtml,
     stanceCoverageLineHtml: stanceCoverageLineHtml,

@@ -3392,6 +3392,13 @@
   margin-left: auto;
   justify-content: flex-end;
 }
+/* Desktop: the row lays its result strip beside the text (flex-wrap: nowrap),
+   but the strip's flex-basis of 100% took the whole line and squeezed the text
+   column to zero width, so every topic row read one letter per line. Let the
+   strip size to its content there; phones keep the full-width strip below. */
+@media (min-width: 620px) {
+  .pdxwa-oc-row > .pdxwa-oc-res { flex: 0 1 auto; }
+}
 .pdxwa-oc-res .pdxwa-oc-meta {
   font-size: 0.66rem;
   color: #93accf;

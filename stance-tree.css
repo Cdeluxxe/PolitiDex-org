@@ -448,3 +448,26 @@
   text-transform: uppercase;
   color: #9fb4d4;
 }
+
+/* Keep branch names readable; move the summary below when it doesn't fit. */
+@media (min-width: 640px) {
+  .pdxtree-branch > .pdxtree-bface {
+    flex-wrap: wrap;
+    row-gap: .4rem;
+  }
+  .pdxtree .pdxtree-branch > button.pdxtree-bface > span.pdxtree-btitle {
+    flex: 1 1 16rem;
+    min-width: min(16rem, 60%);
+  }
+  .pdxtree-branch > .pdxtree-bface > .pdxtree-bsum {
+    flex: 0 1 auto;
+    max-width: 100%;
+    min-width: 0;
+    align-items: center;
+  }
+}
+
+/* Rolled-up Word vs Action percentage on each core node and the root. */
+.pdxtree-nodepct { flex: 0 0 auto; display: inline-flex; align-items: baseline; gap: .35rem; padding: .14rem .6rem; border: 1px solid; border-radius: 999px; background: rgba(8, 14, 30, .7); font-size: .74rem; font-weight: 600; max-width: 100%; }
+.pdxtree-nodepct b { font-size: .95rem; font-weight: 800; }
+.pdxtree-root { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin: .4rem 0 .7rem; padding: .7rem .9rem; border: 1px solid rgba(148, 163, 184, .3); border-radius: .7rem; background: rgba(148, 163, 184, .08); color: #eaf2ff; font-weight: 750; }

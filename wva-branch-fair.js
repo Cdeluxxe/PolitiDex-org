@@ -40,29 +40,41 @@
     return String(id || '').trim().toLowerCase();
   }
 
+  // THE SLOT VALUE IS THE TOPIC'S ACTUAL MATCH PERCENTAGE (Colt, Dec 28 2026:
+  // "We got rid of that and it should be the actual"). A topic used to be
+  // snapped to its label: consistent 1, mixed 0.5, contradicts 0. Trump's
+  // states_federal_power is 83% matched in Focused but labelled mixed, so it
+  // counted 0.5. Now the slot is the topic's own score: test.score / 100, then
+  // aligned / total, then pct. The label is only the fallback when the topic
+  // carries no numeric score, and it still names the bucket and the word.
+  function bucketFromToken(tk) {
+    if (tk === 'consistent' || tk === 'backed' || tk === 'aligned') return 'consistent';
+    if (tk === 'mixed') return 'mixed';
+    if (tk === 'contradicts' || tk === 'contradicted' || tk === 'opposed') return 'contradicts';
+    return '';
+  }
+  function bucketFromRatio(v) {
+    return v >= 0.8 ? 'consistent' : (v >= 0.4 ? 'mixed' : 'contradicts');
+  }
   function slotValueFromEntry(entry) {
     if (!entry || typeof entry !== 'object') return null;
     var tk = (entry.test && entry.test.token) || entry.token || entry.outcome || '';
     tk = String(tk).toLowerCase();
-    if (tk === 'consistent' || tk === 'backed' || tk === 'aligned') {
-      return { value: 1, bucket: 'consistent' };
+    var bucket = bucketFromToken(tk);
+    var value = null;
+    if (entry.test && typeof entry.test.score === 'number' && isFinite(entry.test.score)) {
+      value = clamp(entry.test.score / 100, 0, 1);
+    } else if (typeof entry.score === 'number' && isFinite(entry.score)) {
+      value = clamp(entry.score / 100, 0, 1);
+    } else if (typeof entry.aligned === 'number' && typeof entry.total === 'number' && entry.total > 0) {
+      value = clamp(entry.aligned / entry.total, 0, 1);
+    } else if (typeof entry.pct === 'number' && isFinite(entry.pct)) {
+      value = clamp(entry.pct / 100, 0, 1);
     }
-    if (tk === 'mixed') {
-      return { value: 0.5, bucket: 'mixed' };
-    }
-    if (tk === 'contradicts' || tk === 'contradicted' || tk === 'opposed') {
-      return { value: 0, bucket: 'contradicts' };
-    }
-    if (typeof entry.aligned === 'number' && typeof entry.total === 'number' && entry.total > 0) {
-      var ratio = clamp(entry.aligned / entry.total, 0, 1);
-      var b = ratio >= 0.8 ? 'consistent' : (ratio >= 0.4 ? 'mixed' : 'contradicts');
-      return { value: ratio, bucket: b };
-    }
-    if (typeof entry.pct === 'number' && isFinite(entry.pct)) {
-      var p = clamp(entry.pct / 100, 0, 1);
-      var pb = p >= 0.8 ? 'consistent' : (p >= 0.4 ? 'mixed' : 'contradicts');
-      return { value: p, bucket: pb };
-    }
+    if (value !== null) return { value: value, bucket: bucket || bucketFromRatio(value) };
+    if (bucket === 'consistent') return { value: 1, bucket: 'consistent' };
+    if (bucket === 'mixed') return { value: 0.5, bucket: 'mixed' };
+    if (bucket === 'contradicts') return { value: 0, bucket: 'contradicts' };
     return null;
   }
 
@@ -145,6 +157,10 @@
       seenKeys[key] = 1;
       var actions = actionCountFromEntry(item);
       var ramp = topicEvidenceRamp(actions);
+      var TL = root.PDXStanceTimeline;
+      if (TL && ((item.test && item.test.flip) || item.flip)) {
+        ramp *= TL.FLIP_HEADLINE_WEIGHT;
+      }
       sum += sv.value * ramp;
       weightSum += ramp;
       if (sv.bucket === 'consistent') consistent++;
@@ -162,6 +178,7 @@
     var slotCount = slots.length;
     return {
       pct: weightSum > 0 ? Math.round(100 * sum / weightSum) : null,
+      exactPct: weightSum > 0 ? 100 * sum / weightSum : null,
       weightedSlots: Math.round(weightSum * 1000) / 1000,
       slotCount: slotCount,
       consistent: consistent,
@@ -421,7 +438,58 @@
   }
 
   // ── 3. MULTI-LENS SCORE SNAPSHOT (Focused vs All Votes vs Bundled) ───────
+  // ── ALL ACTIONS / ALL VOTES: HOW THE COMBINED SCORE IS CHOSEN ─────────────
+  // The one place the combined lens's headline is decided, so switching the rule
+  // is a change here only.
+  //   'pooled': the ramped topic score of the whole record.
+  //   'weighted' (current, Colt approved Dec 28 2026): the action-count-weighted
+  //               average of the Focused and Multi-Topic / Omnibus scores,
+  //               All = (F * nF + M * nM) / (nF + nM), so All always falls
+  //               between the two lens scores. Falls back to pooled when either
+  //               subgroup has no published score.
+  // The pooled score could land outside the two subgroup scores because a topic's
+  // evidence weight is capped at 1.0 once it has 4+ actions: a topic in both
+  // subgroups carries its weight in each of them but only once, capped, in the
+  // pooled score.
+  var ALL_LENS_RULE = 'weighted';
+  function executiveLenses(pid) {
+    try {
+      var VR = root.PDXVotingRecord;
+      return !!(VR && typeof VR.usesExecutiveLenses === 'function' && VR.usesExecutiveLenses(pid));
+    } catch (e) { return false; }
+  }
+  function combineLensScore(pid, out) {
+    var pooled = out.all;
+    // Executive All Actions is one score over every action in the whole record.
+    if (executiveLenses(pid)) return pooled;
+    if (ALL_LENS_RULE !== 'weighted') return pooled;
+    var f = out.focused, b = out.bundled;
+    if (!f || !b || typeof f.pct !== 'number' || typeof b.pct !== 'number') return pooled;
+    var lc = null;
+    try {
+      var VR = root.PDXVotingRecord;
+      lc = VR && typeof VR.billFocusCounts === 'function' ? VR.billFocusCounts(pid) : null;
+    } catch (e) { lc = null; }
+    var nf = lc && lc.focused > 0 ? lc.focused : 0;
+    var nb = lc && lc.bundled > 0 ? lc.bundled : 0;
+    if (!(nf + nb)) return pooled;
+    // Blend the unrounded lens scores and round once, only for display.
+    var fe = typeof f.exactPct === 'number' && isFinite(f.exactPct) ? f.exactPct : f.pct;
+    var be = typeof b.exactPct === 'number' && isFinite(b.exactPct) ? b.exactPct : b.pct;
+    var exact = (fe * nf + be * nb) / (nf + nb);
+    var pct = Math.round(exact + 1e-9);
+    var word = pooled && pooled.word;
+    if (typeof root._pdxHeadlineVerdict === 'function') {
+      var hv = root._pdxHeadlineVerdict(pct);
+      if (hv) word = hv.label;
+    }
+    return Object.assign({}, pooled || {}, { pct: pct, exactPct: exact, word: word || '' });
+  }
+
   function lensScores(pid) {
+    // Executives show only All Actions and Bills Signed or Vetoed, but the
+    // Focused read is still computed so lens readers (and the flip-weight
+    // check on every lens) keep a Focused figure. The executive UI never lists it.
     var lenses = ['focused', 'all', 'bundled'];
     var out = { focused: null, all: null, bundled: null, dropDelta: null };
     for (var i = 0; i < lenses.length; i++) {
@@ -453,7 +521,7 @@
           var hvDiff = root._pdxHeadlineVerdict(pct);
           if (hvDiff) word = hvDiff.label;
         } else {
-          word = pct >= 95 ? 'Backs it up' : (pct >= 65 ? 'Mixed record' : 'Says one thing, does another');
+          word = Math.round(pct) >= 85 ? 'Backed up' : Math.round(pct) >= 70 ? 'Mostly backs it up' : Math.round(pct) >= 50 ? 'Mixed record' : Math.round(pct) >= 30 ? 'Mostly contradicts' : 'Says one thing, does another';
         }
       } else if (r.publishable && typeof r.pct === 'number' && pct === r.pct &&
           typeof root._pdxHeadlineVerdict === 'function') {
@@ -464,14 +532,154 @@
       }
       out[l] = {
         pct: typeof pct === 'number' ? pct : null,
+        exactPct: published !== null && typeof te.pct === 'number' && typeof te.exactPct === 'number' ? te.exactPct : (typeof pct === 'number' ? pct : null),
         topicEqualPct: te.pct,
         slotCount: te.slotCount || (r.tested ? r.tested.length : 0),
         word: word
       };
     }
-    if (out.focused && out.focused.pct !== null && out.all && out.all.pct !== null) {
+    out.all = combineLensScore(pid, out);
+    if (executiveLenses(pid)) {
+      out.executive = true;
+      out.dropDelta = null;
+    } else if (out.focused && out.focused.pct !== null && out.all && out.all.pct !== null) {
       out.dropDelta = Math.round(out.focused.pct - out.all.pct);
     }
+    return out;
+  }
+
+  // The lens a comparison uses (Colt, Dec 29 2026): executives are compared on
+  // Bills Signed or Vetoed, falling back to All Actions only when that lane has
+  // no published score. Everyone else keeps All Votes.
+  function comparisonLens(pid) {
+    try {
+      if (!executiveLenses(pid)) return 'all';
+      var counts = root.PDXVotingRecord.billFocusCounts(pid);
+      if (!counts || !(counts.bundled > 0)) return 'all';
+      var r = readForLens(pid, 'bundled');
+      if (!r || !r.publishable || typeof r.pct !== 'number') return 'all';
+      var e = lensScores(pid).bundled;
+      return e && typeof e.pct === 'number' ? 'bundled' : 'all';
+    } catch (err) { return 'all'; }
+  }
+  // Comparison shows the published score of comparisonLens(pid).
+  function comparisonRead(pid, r) {
+    if (executiveLenses(pid) && comparisonLens(pid) === 'bundled') r = readForLens(pid, 'bundled') || r;
+    if (!r || !r.publishable || typeof r.pct !== 'number' || !r.verdict) return r;
+    if (r.verdict.key === 'flag') return r;
+    try {
+      var VR = root.PDXVotingRecord;
+      if (!VR || typeof VR.billFocusCounts !== 'function' || !VR.billFocusCounts(pid)) return r;
+      var e = lensScores(pid)[comparisonLens(pid)];
+      if (!e || typeof e.pct !== 'number' || !isFinite(e.pct)) return r;
+      var out = Object.assign({}, r, { pct: e.pct });
+      if (typeof root._pdxHeadlineDescriptor === 'function') out.verdict = root._pdxHeadlineDescriptor(r.verdict, e.pct);
+      return out;
+    } catch (err) { return r; }
+  }
+
+  // Compare and tray cells: both executive scores, each read from its own view,
+  // with the default (Bills Signed or Vetoed) first.
+  function executiveCompareHtml(pid) {
+    if (!executiveLenses(pid)) return null;
+    var VR = root.PDXVotingRecord;
+    var counts = null;
+    try { counts = VR.billFocusCounts(pid); } catch (e) {}
+    if (!counts) return null;
+    var ls = lensScores(pid);
+    var escape = function (s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    };
+    var office = '';
+    try { var p = root.CMP_DATA && root.CMP_DATA[pid]; office = p ? String(p.office || p.title || '') : ''; } catch (e2) {}
+    var body = /governor/i.test(office) ? 'the state legislature' : 'Congress';
+    var any = false, lead = comparisonLens(pid);
+    var html = [lead, lead === 'all' ? 'bundled' : 'all'].map(function (id) {
+      var r = null;
+      try { r = readForLens(pid, id); } catch (e3) {}
+      var e = ls[id], big = '—', word = 'Not enough record yet', color = '#9fb4d4';
+      if (counts[id] > 0 && r && r.publishable && e && typeof e.pct === 'number') {
+        any = true;
+        big = e.pct + '%';
+        var h = typeof root._pdxHeadlineVerdict === 'function' ? root._pdxHeadlineVerdict(e.pct) : null;
+        word = h ? h.label : (e.word || '');
+        if (h) color = h.color || color;
+      } else if (counts[id] > 0 && r && r.limited && r.limited.label) {
+        big = r.limited.pct + '%';
+        word = r.limited.label;
+      } else if (id === 'bundled' && !counts[id]) {
+        word = 'No bills on file';
+      }
+      var label = id === 'all' ? 'All Actions' : '<span class="pdx-exec-lbl-long">Bills Signed or Vetoed</span><span class="pdx-exec-lbl-short">Bills only</span>';
+      var explain = id === 'all'
+        ? 'Everything this official did: executive orders, proclamations, memoranda, signed bills, and vetoes.'
+        : 'Only the bills ' + body + ' sent to this official, which they signed or vetoed.';
+      return '<div class="pdx-exec-compare-item" data-pdx-exec-compare="' + id + '"' + (id === lead ? ' data-pdx-exec-default="1"' : '') + ' title="' + escape(explain) + '" style="text-align:center;overflow-wrap:break-word;white-space:normal;">' +
+        '<div class="pdx-exec-compare-lbl" style="font-size:0.7rem;font-weight:600;color:#cbd9ee;">' + (id === 'all' ? escape(label) : label) + '</div>' +
+        '<div class="cmp-score-val" style="font-size:1.15rem;color:' + escape(color) + ';">' + escape(big) + '</div>' +
+        '<div style="font-size:0.65rem;color:' + escape(color) + ';">' + escape(word) + '</div></div>';
+    }).join('');
+    if (!any) return null;
+    return '<div class="pdx-exec-compare" data-pdx-exec-compare-grid="1">' + html + '</div>';
+  }
+
+  // ── TREE ROLL-UPS (Colt, Dec 29 2026) ────────────────────────────────────
+  // The headline's own arithmetic over a subset of topics, on the active lens.
+  // The root is the headline figure itself. Nothing tested means no figure.
+  var _rollMemo = null;
+  function rollupContext(pid) {
+    var VR = root.PDXVotingRecord;
+    var lens = (VR && typeof VR.billFocusLens === 'function' && VR.billFocusLens()) || 'all';
+    var ep = typeof root.PDXDataEpoch === 'function' ? root.PDXDataEpoch() : 0;
+    var now = Date.now();
+    if (_rollMemo && _rollMemo.pid === pid && _rollMemo.lens === lens && _rollMemo.ep === ep && now - _rollMemo.at < 1500) return _rollMemo;
+    var ls = lensScores(pid), reads = {};
+    var get = function (l) { if (!(l in reads)) reads[l] = readForLens(pid, l); return reads[l]; };
+    var lc = null;
+    try { lc = VR && typeof VR.billFocusCounts === 'function' ? VR.billFocusCounts(pid) : null; } catch (e) {}
+    var blend = lens === 'all' && !ls.executive && ls.focused && ls.bundled && typeof ls.focused.pct === 'number' &&
+      typeof ls.bundled.pct === 'number' && lc && ((lc.focused || 0) + (lc.bundled || 0)) > 0;
+    _rollMemo = { pid: pid, lens: lens, ep: ep, at: now, head: ls[lens] || ls.all, get: get, blend: blend ? lc : null };
+    return _rollMemo;
+  }
+  function subsetScore(ctx, lens, pick) {
+    var r = ctx.get(lens);
+    var list = ((r && r.tested) || []).filter(function (it) { return it && it.issueKey && pick(it.issueKey, it); });
+    return topicEqualScore(list);
+  }
+  function groupScoreIn(ctx, pick) {
+    if (!ctx.head || typeof ctx.head.pct !== 'number') return null;
+    var te = subsetScore(ctx, ctx.lens, pick);
+    var pct = te.pct, n = te.slotCount;
+    if (ctx.blend) {
+      var f = subsetScore(ctx, 'focused', pick), b = subsetScore(ctx, 'bundled', pick);
+      var nf = f.pct !== null && ctx.blend.focused > 0 ? ctx.blend.focused : 0;
+      var nb = b.pct !== null && ctx.blend.bundled > 0 ? ctx.blend.bundled : 0;
+      if (nf + nb > 0) {
+        pct = Math.round(((nf ? f.exactPct * nf : 0) + (nb ? b.exactPct * nb : 0)) / (nf + nb) + 1e-9);
+        n = n || Math.max(f.slotCount, b.slotCount);
+      }
+    }
+    return typeof pct === 'number' ? { pct: pct, tested: n } : null;
+  }
+  function groupScore(pid, pick) { return groupScoreIn(rollupContext(pid), pick); }
+  // groupOf(issueKey, item) -> group id. Returns { root, groups }.
+  function treeScores(pid, groupOf) {
+    var ctx = rollupContext(pid);
+    var out = { lens: ctx.lens, root: null, groups: {} };
+    if (!ctx.head || typeof ctx.head.pct !== 'number') return out;
+    out.root = { pct: ctx.head.pct, tested: ctx.head.slotCount };
+    var ids = {};
+    (ctx.blend ? [ctx.lens, 'focused', 'bundled'] : [ctx.lens]).forEach(function (l) {
+      var r = ctx.get(l);
+      ((r && r.tested) || []).forEach(function (it) { if (it && it.issueKey) ids[groupOf(it.issueKey, it)] = 1; });
+    });
+    Object.keys(ids).forEach(function (g) {
+      var s = groupScoreIn(ctx, function (k, it) { return groupOf(k, it) === g; });
+      if (s) out.groups[g] = s;
+    });
     return out;
   }
 
@@ -546,7 +754,9 @@
         var rec = raw[k];
         if (!rec) continue;
         var topicCount = typeof VR.measureTopicCount === 'function' ? VR.measureTopicCount(rec, pid) : 0;
-        if (topicCount < 3) continue;
+        if (executiveLenses(pid)) {
+          if (!VR.isBillDecision(rec)) continue;
+        } else if (topicCount <= ((VR && VR.focusedMaxTopics) || 3)) continue;
         var mk = typeof VR._measureKey === 'function' ? VR._measureKey(rec) : String(rec.number || rec.measureId || k);
         if (seenMeasure[mk]) continue;
         var issueKeys = [];
@@ -588,6 +798,8 @@
     BRANCH_META: BRANCH_META,
     BRANCH_BASELINES: BRANCH_BASELINES,
     topicEqualScore: topicEqualScore,
+    groupScore: groupScore,
+    treeScores: treeScores,
     topicEvidenceRamp: topicEvidenceRamp,
     actionCountFromEntry: actionCountFromEntry,
     classifyBranch: classifyBranch,
@@ -595,6 +807,9 @@
     branchBenchmark: branchBenchmark,
     classifyBranchForBenchmark: classifyBranchForBenchmark,
     lensScores: lensScores,
+    executiveCompareHtml: executiveCompareHtml,
+    comparisonRead: comparisonRead,
+    comparisonLens: comparisonLens,
     topicRamps: topicRamps,
     bundledDropBills: bundledDropBills
   };

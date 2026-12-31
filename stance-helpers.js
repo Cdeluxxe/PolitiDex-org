@@ -211,6 +211,25 @@
         });
         if (n) gained.push(pid);
       });
+      var support = body.supportingEvidence;
+      if (support && typeof support === 'object') {
+        Object.keys(support).forEach(function (pid) {
+          var byKey = support[pid];
+          if (!byKey || typeof byKey !== 'object') return;
+          var mine = Object.prototype.hasOwnProperty.call(_support, pid) ? _support[pid] : (_support[pid] = {});
+          var added = false;
+          Object.keys(byKey).forEach(function (key) {
+            if (!Array.isArray(byKey[key])) return;
+            var list = Object.prototype.hasOwnProperty.call(mine, key) ? mine[key] : (mine[key] = []);
+            byKey[key].forEach(function (e) {
+              if (!e || !e.source) return;
+              if (list.some(function (x) { return x.stance === e.stance && x.source.link === e.source.link && x.source.excerpt === e.source.excerpt; })) return;
+              list.push(e); added = true;
+            });
+          });
+          if (added && gained.indexOf(pid) === -1) gained.push(pid);
+        });
+      }
       if (gained.length) _epoch++;
       return gained;
     }
@@ -228,17 +247,72 @@
       return null;
     }
     var _mergeCache = {}, _mergeEpoch = 0;
+    var _support = {}; // Pipeline Two supporting quotes: pid → issue key → [{ stance, source }]
+    function _supportFor(id, p) {
+      var ids = [];
+      var add = function (x) { if (x && ids.indexOf(x) === -1) ids.push(x); };
+      add(id);
+      try { add(window.PDXCanonicalPid(id)); } catch (e) {}
+      if (id && STANCE_ALIASES[id]) add(STANCE_ALIASES[id]);
+      try { if (typeof window.PDXProfilePid === 'function') add(window.PDXProfilePid(id)); } catch (e) {}
+      if (p && p.name) add(_stanceSlug(p.name));
+      var out = null;
+      ids.forEach(function (x) {
+        var byKey = Object.prototype.hasOwnProperty.call(_support, x) ? _support[x] : null;
+        if (!byKey) return;
+        out = out || {};
+        Object.keys(byKey).forEach(function (k) { out[k] = (out[k] || []).concat(byKey[k]); });
+      });
+      return out;
+    }
+    function _supportUrl(s) { return typeof s === 'string' ? s : (s && (s.url || s.link)) || ''; }
+    function _withSupporting(list, support) {
+      if (!list || !support) return list;
+      var changed = false;
+      var out = list.map(function (c) {
+        if (!c || !c.issueKey || !Object.prototype.hasOwnProperty.call(support, c.issueKey)) return c;
+        var dir = c.issueStance || c.pos;
+        var sources = Array.isArray(c.sources) ? c.sources.slice() : [];
+        var added = false;
+        support[c.issueKey].forEach(function (entry) {
+          if (!entry || !entry.source || entry.stance !== dir) return;
+          var src = entry.source;
+          if (!/^https?:\/\//.test(String(src.link || src.url || '')) || !src.excerpt) return;
+          if (!sources.length && c.source) {
+            var primary = c.source;
+            sources.push(typeof primary === 'string'
+              ? { label: 'Source', link: primary, url: primary, excerpt: String(c.text || '') }
+              : primary);
+          }
+          // The same hearing can already be in the evidence under its own link.
+          var url = _supportUrl(src);
+          if (sources.some(function (s) { return _supportUrl(s) === url && (typeof s === 'string' || s.excerpt === src.excerpt); })) return;
+          sources.push(src);
+          added = true;
+        });
+        if (!added) return c;
+        var copy = {};
+        for (var k in c) if (Object.prototype.hasOwnProperty.call(c, k)) copy[k] = c[k];
+        copy.sources = sources;
+        changed = true;
+        return copy;
+      });
+      return changed ? out : list;
+    }
     function _resolveStanceListMerged(id, p) {
       var curated = _resolveStanceList(id, p);
       var pipe = _pipelineFor(id, p);
-      if (!pipe) return curated;
+      var support = _supportFor(id, p);
+      if (!pipe && !support) return curated;
       if (_mergeEpoch !== _epoch) { _mergeCache = {}; _mergeEpoch = _epoch; }
-      var mk = String(id == null ? '' : id) + '||' + String((p && p.name) || '');
+      var mk = String(id == null ? '' : id) + '||' + String((p && p.name) || '') + '||' + _pdxLensTag();
       if (Object.prototype.hasOwnProperty.call(_mergeCache, mk) && _mergeCache[mk].c === curated) return _mergeCache[mk].v;
       var taken = {};
       (curated || []).forEach(function (s) { if (s && s.issueKey) taken[s.issueKey] = 1; });
-      var fill = pipe.filter(function (c) { return !taken[c.issueKey]; });
+      var fill = (pipe || []).filter(function (c) { return !taken[c.issueKey]; });
       var v = fill.length ? (curated || []).concat(fill) : curated;
+      // Supporting quotes enrich a copy; the curated card's own content stays as it is.
+      v = _withSupporting(v, support);
       _mergeCache[mk] = { c: curated, v: v };
       return v;
     }
@@ -258,6 +332,39 @@
       // event does not travel up to window, so it is announced there too.
       try { window.dispatchEvent(new CustomEvent('pdx-stated-positions', { detail: detail })); } catch (e) {}
     }
+    // A person file (/p/<pid>) shows one person, and opening another person is a
+    // new document, so it asks only for that person's cards (?pid=, plus the
+    // alias and canonical forms _pipelineFor reads) instead of every
+    // politician's ~18k cards. The server applies the same evidence gate.
+    function _pipelineUrl() {
+      try {
+        if (!_isPersonFile()) return PIPELINE_ENDPOINT;
+        var m = /^\/p\/([A-Za-z0-9_]+)\/?$/.exec(String(window.location.pathname || ''));
+        if (!m) return PIPELINE_ENDPOINT;
+        var id = m[1];
+        var ids = [];
+        var add = function (x) { if (x && typeof x === 'string' && ids.indexOf(x) === -1) ids.push(x); };
+        add(id);
+        try { add(window.PDXCanonicalPid(id)); } catch (e) {}
+        if (STANCE_ALIASES[id]) add(STANCE_ALIASES[id]);
+        // Cards can be filed under a spelling that aliases TO this id.
+        Object.keys(STANCE_ALIASES).forEach(function (k) { if (STANCE_ALIASES[k] === id || ids.indexOf(STANCE_ALIASES[k]) !== -1) add(k); });
+        try { if (typeof window.PDXProfilePid === 'function') add(window.PDXProfilePid(id)); } catch (e) {}
+        try {
+          var A = window.PDX_PROFILE_ALIAS;
+          if (A && typeof A === 'object') {
+            if (typeof A[id] === 'string') add(A[id]);
+            var canon = ids.slice();
+            Object.keys(A).forEach(function (k) { if (canon.indexOf(A[k]) !== -1) add(k); });
+          }
+        } catch (e) {}
+        try {
+          var d = (window.CMP_DATA && window.CMP_DATA[id]) || (window.PROFILES && window.PROFILES[id]) || null;
+          if (d && d.name) add(_stanceSlug(d.name));
+        } catch (e) {}
+        return PIPELINE_ENDPOINT + '?pid=' + ids.map(encodeURIComponent).join(',');
+      } catch (e) { return PIPELINE_ENDPOINT; }
+    }
     function _loadPipeline() {
       if (_pipeLoading) return _pipeLoading;
       if (typeof fetch !== 'function') {
@@ -265,10 +372,10 @@
         _settlePipeline([]);
         return _pipeLoading;
       }
-      _pipeLoading = fetch(PIPELINE_ENDPOINT, { headers: { accept: 'application/json' } })
+      _pipeLoading = fetch(_pipelineUrl(), { headers: { accept: 'application/json' } })
         .then(function (res) { return res && res.ok ? res.json() : null; })
         .then(function (body) {
-          var gained = (body && body.count) ? _ingestPipeline(body) : [];
+          var gained = (body && (body.count || body.supportingEvidence)) ? _ingestPipeline(body) : [];
           if (gained.length) _onPipeline(gained);
           _settlePipeline(gained);
           return gained;
@@ -285,7 +392,7 @@
         if (!cur || typeof window.openModal !== 'function') return;
         var d = (window.CMP_DATA && window.CMP_DATA[cur]) || (window.PROFILES && window.PROFILES[cur]) || null;
         var mine = _pipelineFor(cur, d);
-        if (!mine) return;
+        if (!mine && !_supportFor(cur, d)) return;
         var F = window._pdxFullIds;
         if (F && typeof F.has === 'function' && !F.has(cur)) return; // the full document repaints when it lands
         var body = document.getElementById('modal-body'), top = body ? body.scrollTop : 0;
@@ -409,13 +516,20 @@
     // in the app reads `pm[issueKey].stance` and nothing writes — and the shared
     // reference is what makes the memo worth having.
     var _pmCache = {}, _pmEpoch = 0;
+    function _pdxLensTag() {
+      try {
+        var VR = window.PDXVotingRecord;
+        if (VR && typeof VR.billFocusLens === 'function') return VR.billFocusLens() || 'all';
+      } catch (e) {}
+      return 'all';
+    }
     function _polPositionMapMemo(id, p) {
       var ep = _epoch;
       if (_pmEpoch !== ep) { _pmCache = {}; _pmEpoch = ep; }
       // The name is part of the key: _resolveStanceList falls back to a slug of the
       // display name, so the same id with a different profile can resolve a
       // different list. Cheap to include, and it removes the one way this could lie.
-      var k = String(id == null ? '' : id) + '||' + String((p && p.name) || '');
+      var k = String(id == null ? '' : id) + '||' + String((p && p.name) || '') + '||' + _pdxLensTag();
       if (Object.prototype.hasOwnProperty.call(_pmCache, k)) return _pmCache[k];
       var v = _polPositionMap(id, p);
       _pmCache[k] = v;
@@ -804,8 +918,8 @@
 
 
     var _RECORD_SUMMARY_LABEL = {
-      consistent:  'Backs it up',
-      contradicts: 'Says one thing, votes another',
+      consistent:  'Backed up',
+      contradicts: 'Says one thing, does another',
       mixed:       'Mixed record',
       no_position: 'No clear position in votes',
       no_stance:   'No stated stance',
@@ -1060,6 +1174,9 @@
       return o;
     }
     window._pdxHeadlineVerdict = _pdxHeadlineVerdict;
+    // One shared list of the five Word vs Action tier words, so no surface restates them.
+    window._PDX_WVA_TIER_LABELS = _HEADLINE_TIERS.map(function (t) { return t.label; });
+    window._pdxWvaTierLabel = function (pct) { var h = _pdxHeadlineVerdict(pct); return h ? h.label : ''; };
     window._pdxHeadlineDescriptor = _pdxHeadlineDescriptor;
     window._PDX_MATCH_BACKED_MIN = _MATCH_BACKED_MIN;
     window._PDX_MATCH_MIXED_MIN = _MATCH_MIXED_MIN;
@@ -1609,24 +1726,11 @@
     // against the heading the reader just read. That is why there is no second
     // gloss table here — a duplicate would be a second place for the polarity of
     // an issue to be stated, and therefore a place for it to disagree.
+    // EMPTIED ON DEC 29, 2026. The sixteen keys that sat here (and war_powers
+    // before them) now each carry a directional title in ISSUE_MAP and a stated
+    // Supports / Opposes pole in issue-scope.js. The table stays so a key added
+    // without a side can be listed again; word-action.js never scores a listed key.
     var _RD_NO_POLE = {
-      guard_authority: 1,      // 🪖 Who Commands the National Guard
-      states_federal_power: 1, // 🗺 Whose Rule Governs: State or Federal
-      war_powers: 1,           // ⚔️ Congress and War Powers
-      tariffs_authority: 1,    // ⚖️ Tariffs & Trade Authority
-      civil_service_control: 1,// 🗂 Control of the Civil Service
-      state_standing: 1,       // 🗽 States Suing Washington
-      homeless: 1,             // 🏕 Homelessness Policy
-      medical_freedom: 1,      // 🩺 Medical Freedom
-      crypto_cbdc: 1,          // 🪙 Cryptocurrency Rules & Digital Dollar
-      datacenter_water: 1,     // 💧 Data Centers & Water
-      datacenter_power: 1,     // ⚡ Data Centers, Power & Ratepayers
-      tariffs_prices: 1,       // 💵 Tariffs & Household Prices
-      tariffs_growth: 1,       // 🏭 Tariffs & American Industry
-      iran_policy: 1,          // 🇮🇷 Iran — a country, not a proposition
-      ukraine_policy: 1,       // 🇺🇦 Ukraine — a country, not a proposition
-      yemen_policy: 1,         // 🇾🇪 Yemen — a country, not a proposition
-      venezuela_policy: 1      // 🇻🇪 Venezuela — a country, not a proposition
     };
 
     // Why this issue may not be characterised, or null when it may.
@@ -3400,32 +3504,8 @@
           detail: s.detail, issueKey: s.issueKey };
         if (!b.position.provenance && s.provenance === 'pipeline') b.position.provenance = 'pipeline';
       });
-      // Promises. The shared issueKey was patched onto the bundled static roster
-      // (CMP_DATA), so a record opened from there is tagged directly. A record
-      // loaded live from Firestore may carry the same promises WITHOUT an issueKey,
-      // so fall back to the roster's title→issueKey map to recover the link rather
-      // than dropping the promise from the evidence view.
-      if (p && Array.isArray(p.promises)) {
-        var _promKeyByTitle = {};
-        try {
-          var _roster = (typeof CMP_DATA !== 'undefined' && CMP_DATA[id] && Array.isArray(CMP_DATA[id].promises))
-            ? CMP_DATA[id].promises : null;
-          if (_roster) _roster.forEach(function(rp) {
-            if (rp && rp.title && rp.issueKey) _promKeyByTitle[String(rp.title).trim().toLowerCase()] = rp.issueKey;
-          });
-        } catch (e) {}
-        p.promises.forEach(function(pr) {
-          if (!pr) return;
-          var ik = pr.issueKey || _promKeyByTitle[String(pr.title || '').trim().toLowerCase()];
-          if (!ik) return;
-          var b = bucket(ik);
-          b.promises.push({ title: pr.title, verdict: pr.verdict, detail: pr.detail, sources: pr.sources });
-          var v = String(pr.verdict || '').toLowerCase();
-          if (v === 'kept') b.counts.promisesKept++;
-          else if (v === 'broken') b.counts.promisesBroken++;
-          else b.counts.promisesPending++;
-        });
-      }
+      // THE PLEDGE TRACKER IS RETIRED (December 2026). This map only feeds display, so
+      // kept / broken / pending items no longer join it. The data stays on the record.
       // Spotlight items — drawn from BOTH the curated news layer (SPOTLIGHT_DATA)
       // and the integrity layer (ACCT_SPOTLIGHT), each resolved through the
       // browse↔CMP_DATA alias (the same _slKey logic _slComputeDrivers uses) so the
@@ -4629,5 +4709,558 @@
       return '<div class="pdx-stance-connect">' + chips.join('') + '</div>';
     } catch (e) { return ''; }
   };
+
+  // ── PDXYourReps — the visitor's own representatives, for list ordering ─────
+  // A read-only answer to "is this person one of the visitor's own reps?", used
+  // by the /i/<topic> ledger bands (door1-workspace.js) and the /stances
+  // Supported / Opposed / Mixed groups (stance-library.js) to float those reps
+  // to the top of each list with a small "Your Rep" badge.
+  //
+  // It lives here because stance-helpers.js is already loaded, before both of
+  // those modules, on /i/* and /stances — no new script tag on either shell.
+  //
+  // SOURCES, all the visitor's own saved records, read and never written:
+  //   • politidex_home_base.slots   the saved Home Team ({ raceKey: pid })
+  //   • politidex_my_team           the saved ballot map ({ raceKey: pid })
+  //   • politidex_voter_location    the saved location, ONLY when the visitor
+  //       chose it (the same rule voter-hub-location.js applies): its
+  //       resolved memo (house / statesenate / statehouse pids, valid only
+  //       while its sig matches the location) plus state / district matching
+  //       against CMP_DATA for the seats the memo does not name.
+  // Person ids are compared through the alias tables (a built-in copy of
+  // ACCT_ALIAS, PDX_PROFILE_ALIAS and the retired-id map, plus those tables
+  // themselves when the page loads them) so one person saved under one id
+  // is recognised under another.
+  (function () {
+    var ALIASES = {
+      "susan_collins": "collins", "kennedy_rfk": "rfkjr", "cullimore_s19": "kcullimore", "calbrecht": "carl_albrecht",
+      "derek_brown": "derek_brown_ut", "mccay_s11": "dmccay", "harper_s16": "wharper", "teuscher_h44": "jteuscher",
+      "eliason_h45": "seliason", "ivory_h39": "kivory", "lisonbee_h14": "klisonbee", "tclancy": "tyler_clancy",
+      "dhawkins": "jon_hawkins", "mmckell": "mckell_s25", "csnider": "snider_h5", "trevor_lee": "tlee",
+      "escamilla": "lescamilla", "romero": "aromero", "stephanie_gricius": "gricius_h50", "jake_fitisemanu": "fitisemanu_h30",
+      "vickers": "evickers", "schultz": "mschultz", "weiler": "tweiler", "mccay": "mccay_s11",
+      "cullimore": "kcullimore", "stevenson": "jstevenson", "millner": "amillner", "sandall_s": "ssandall",
+      "blouin": "blouin_s13", "grover": "kgrover", "mckell": "mckell_s25", "val_peterson": "valpeterson_h56",
+      "eliason": "eliason_h45", "teuscher": "teuscher_h44", "hollins": "hollins_h24", "ray_ward": "rward",
+      "raymond_ward": "rward", "cal_roberts": "calvin_roberts", "clint_okerlund": "clinton_okerlund", "jen_dailey_provost": "jennifer_dailey_provost",
+      "jen_plumb": "jennifer_plumb", "jim_dunnigan": "james_dunnigan", "norm_thurston": "nthurston", "francisco_aguilar": "cisco_aguilar",
+      "gil_cisneros": "gilbert_cisneros", "herb_conaway": "herbert_conaway", "lou_correa": "j_correa", "nelida_pou": "nellie_pou",
+      "suzanne_lee": "susie_lee", "snider": "snider_h5", "lisonbee": "lisonbee_h14", "ken_ivory": "ivory_h39",
+      "brady_brammer": "brammer_s21", "katy_hall": "hall_h11", "rosie_rivera_slco": "rosie_rivera", "mike_smith_utco": "mike_smith_sheriff",
+      "mhogan": "michelle_kaufusi", "dwatts": "monica_zoltanski_sandy", "rwood": "troy_walker_draper", "evan_vickers": "evickers",
+      "mike_mckell": "mckell_s25", "mike_schultz": "mschultz", "steve_eliason": "eliason_h45", "karen_kwan": "kwan_s12",
+      "daniel_mccay": "mccay_s11", "ariel_defay": "defay_h15", "celeste_maloy": "maloy", "wayne_harper": "harper_s16",
+      "keith_grover": "kgrover", "kirk_cullimore": "kcullimore", "mike_kohler": "kohler_h59", "rosie_rivera": "rosie_rivera_slco",
+      "sandra_hollins": "hollins_h24", "angela_romero": "aromero", "karianne_lisonbee": "lisonbee_h14", "jordan_teuscher": "teuscher_h44",
+      "ann_millner": "amillner", "kivory": "ivory_h39", "wharper": "harper_s16", "seliason": "eliason_h45",
+      "klisonbee": "lisonbee_h14", "dmccay": "mccay_s11", "jteuscher": "teuscher_h44", "bridger_bolinder": "bolinder_h68",
+      "casey_snider": "snider_h5", "cory_maloy": "cory_maloy_h52", "curt_bramble": "cbramble", "don_ipson": "dipson",
+      "jerry_stevenson": "jstevenson", "jill_koford": "koford_h10", "luz_escamilla": "lescamilla", "matthew_gwynn": "gwynn_h6",
+      "nate_blouin": "blouin_s13", "phil_lyman": "lyman", "scott_chew": "chew_h68", "scott_sandall": "ssandall",
+      "stephen_l_whyte": "whyte_h63", "stuart_adams": "sadams", "tiara_auxier": "auxier_h4", "todd_weiler": "tweiler",
+      "troy_shelley": "shelley_h66", "chris_todd": "todd_tn", "dave_mccormick": "mccormick", "david_cannon": "cannon_id",
+      "doug_smith": "smith_ny", "frank_burns": "burns_pa", "jason_barrett": "barrett_ms", "mark_johnson": "mark_johnson_mn",
+      "mike_lee": "lee", "mike_smith": "mike_smith_sheriff", "chase_blasi": "chase_blasi_ks", "dinah_sykes": "dinah_sykes_ks",
+    };
+    var STATES = {
+      AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado',
+      CT: 'Connecticut', DE: 'Delaware', DC: 'District of Columbia', FL: 'Florida', GA: 'Georgia',
+      HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', IA: 'Iowa', KS: 'Kansas',
+      KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine', MD: 'Maryland', MA: 'Massachusetts',
+      MI: 'Michigan', MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri', MT: 'Montana',
+      NE: 'Nebraska', NV: 'Nevada', NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico',
+      NY: 'New York', NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio', OK: 'Oklahoma',
+      OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina',
+      SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VT: 'Vermont',
+      VA: 'Virginia', WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming'
+    };
+    var STATE_NAMES = Object.keys(STATES).map(function (k) { return STATES[k]; })
+      .sort(function (a, b) { return b.length - a.length; });
+
+    function readJson(key) {
+      try {
+        var st = window.PDXStore;
+        if (st && typeof st.read === 'function') {
+          var v = st.read(key, null);
+          if (v != null) return typeof v === 'string' ? JSON.parse(v) : v;
+        }
+      } catch (e) {}
+      try {
+        var s = window.localStorage && window.localStorage.getItem(key);
+        return s ? JSON.parse(s) : null;
+      } catch (e2) { return null; }
+    }
+    function digits(v) { return String(v == null ? '' : v).replace(/[^0-9]/g, ''); }
+    function num(v) { var d = digits(v); return d ? String(parseInt(d, 10)) : ''; }
+
+    // Alias groups: every id that names the same person shares one root.
+    var _aliasSig = '';
+    var _aliasRoot = null;
+    function aliasRoot() {
+      var maps = [ALIASES, window.ACCT_ALIAS, window.PDX_PROFILE_ALIAS];
+      var sig = maps.map(function (m) { return m && typeof m === 'object' ? Object.keys(m).length : 0; }).join(',');
+      if (_aliasRoot && sig === _aliasSig) return _aliasRoot;
+      var parent = {};
+      function find(x) { while (parent[x] && parent[x] !== x) x = parent[x]; return x; }
+      maps.forEach(function (m) {
+        if (!m || typeof m !== 'object') return;
+        Object.keys(m).forEach(function (a) {
+          var b = m[a];
+          if (typeof b !== 'string' || !a || !b) return;
+          if (!parent[a]) parent[a] = a;
+          if (!parent[b]) parent[b] = b;
+          var ra = find(a), rb = find(b);
+          if (ra !== rb) parent[ra] = rb;
+        });
+      });
+      var root = {};
+      Object.keys(parent).forEach(function (k) { root[k] = find(k); });
+      _aliasRoot = root; _aliasSig = sig;
+      return root;
+    }
+    function canon(pid) {
+      pid = String(pid == null ? '' : pid);
+      var r = aliasRoot();
+      return r[pid] || pid;
+    }
+
+    function stateName(raw) {
+      var s = String(raw || '').trim();
+      if (!s) return '';
+      if (STATES[s.toUpperCase()]) return STATES[s.toUpperCase()];
+      var low = s.toLowerCase();
+      for (var i = 0; i < STATE_NAMES.length; i++) {
+        if (low === STATE_NAMES[i].toLowerCase()) return STATE_NAMES[i];
+      }
+      return '';
+    }
+    // The state a CMP_DATA record belongs to, from its state (and district) text.
+    function recState(d) {
+      var txt = ' ' + String(d.state || '') + ' ' + String(d.district || '') + ' ';
+      var m = txt.match(/^\s*([A-Z]{2})\b/);
+      if (m && STATES[m[1]]) return STATES[m[1]];
+      for (var i = 0; i < STATE_NAMES.length; i++) {
+        var re = new RegExp('(^|[^A-Za-z])' + STATE_NAMES[i] + '(?=$|[^A-Za-z])', 'i');
+        if (re.test(txt)) return STATE_NAMES[i];
+      }
+      m = txt.match(/\b([A-Z]{2})-(?:\d|AL\b)/);
+      if (m && STATES[m[1]]) return STATES[m[1]];
+      return '';
+    }
+    // 'AL' for an at-large seat, a district token like '2' or '13A', or ''.
+    function recDistrict(d) {
+      var fields = [String(d.district || ''), String(d.state || '')];
+      for (var i = 0; i < fields.length; i++) {
+        if (/-AL\b|at[- ]large/i.test(fields[i])) return 'AL';
+      }
+      for (var j = 0; j < fields.length; j++) {
+        var f = fields[j];
+        if (!f) continue;
+        var m = f.match(/\b(?:HD|SD|AD|LD)\s*0*(\d+\s*[A-Za-z]?)\b/i) ||
+                f.match(/\bdistrict\s*0*(\d+\s*[A-Za-z]?)\b/i) ||
+                f.match(/\b[A-Z]{2}-0*(\d+)\b/) ||
+                f.match(/\b0*(\d+)(?:st|nd|rd|th)\b/i) ||
+                f.match(/^\s*0*(\d+\s*[A-Za-z]?)\s*$/) ||
+                f.match(/-0*(\d+)\b/);
+        if (m) {
+          var t = m[1].replace(/\s+/g, '').toUpperCase();
+          var mm = t.match(/^(\d+)([A-Z]?)$/);
+          return mm ? String(parseInt(mm[1], 10)) + mm[2] : t;
+        }
+      }
+      return '';
+    }
+    function wantToken(v) {
+      var t = String(v == null ? '' : v).trim().toUpperCase().replace(/[^0-9A-Z]/g, '');
+      var m = t.match(/^0*(\d+)([A-Z]?)$/);
+      return m ? String(parseInt(m[1], 10)) + m[2] : '';
+    }
+
+    function locChosen(p) {
+      if (!p || typeof p !== 'object') return false;
+      if (p.src === 'set') return true;
+      if (p.src) return false;
+      var city = String(p.city || '').trim(), county = String(p.county || '').trim();
+      return !!(String(p.district || '').trim() || String(p.stateHouseDistrict || '').trim() ||
+        String(p.stateSenateDistrict || '').trim() || p.mapSelected ||
+        (city && city.toLowerCase() !== county.toLowerCase()));
+    }
+
+    function addPid(set, v) {
+      if (v == null) return;
+      if (typeof v === 'object') v = v.pid || v.id || '';
+      v = String(v || '').trim();
+      if (v) set[canon(v)] = 1;
+    }
+    function addSlots(set, obj) {
+      if (!obj || typeof obj !== 'object') return;
+      Object.keys(obj).forEach(function (k) { addPid(set, obj[k]); });
+    }
+
+    // The current answer, recomputed on every call from storage (cheap: a few
+    // JSON parses), so a location saved in another tab is never stale here.
+    function resolve() {
+      var ids = {};
+      var hb = readJson('politidex_home_base');
+      if (hb && typeof hb === 'object') addSlots(ids, hb.slots);
+      var team = readJson('politidex_my_team');
+      if (team && typeof team === 'object' && !Array.isArray(team)) addSlots(ids, team);
+      else if (Array.isArray(team)) team.forEach(function (p) { addPid(ids, p); });
+
+      var loc = null;
+      var saved = readJson('politidex_voter_location');
+      if (saved && typeof saved === 'object' && String(saved.state || '').trim() && locChosen(saved)) loc = saved;
+
+      var seat = { state: '', house: '', statesenate: '', statehouse: '' };
+      if (loc) {
+        seat.state = stateName(loc.state);
+        seat.house = wantToken(loc.district);
+        seat.statehouse = wantToken(loc.stateHouseDistrict);
+        seat.statesenate = wantToken(loc.stateSenateDistrict);
+        var r = loc.resolved;
+        if (r && typeof r === 'object') {
+          var sig = [String(seat.state || loc.state || ''), String(loc.city || ''), String(loc.county || ''),
+                     String(loc.district || '')].join('|').toLowerCase();
+          // voter-hub signs with the location's own state string.
+          var sigRaw = [String(loc.state || ''), String(loc.city || ''), String(loc.county || ''),
+                        String(loc.district || '')].join('|').toLowerCase();
+          if (String(r.sig || '') === sigRaw || String(r.sig || '') === sig) {
+            ['house', 'statesenate', 'statehouse'].forEach(function (k) {
+              var e = r[k];
+              if (!e || typeof e !== 'object') return;
+              if (e.pid) addPid(ids, e.pid);
+              var dt = wantToken(e.d);
+              if (dt && !seat[k]) seat[k] = dt;
+            });
+          }
+        }
+      }
+      var any = Object.keys(ids).length > 0 || !!seat.state;
+      return { ids: ids, seat: seat, any: any };
+    }
+
+    function record(pid) {
+      var C = window.CMP_DATA;
+      if (C && C[pid]) return C[pid];
+      var P = window.PROFILES;
+      if (P && P[pid]) return P[pid];
+      // Try alias siblings.
+      var root = aliasRoot();
+      var want = root[pid];
+      if (want) {
+        var keys = Object.keys(root);
+        for (var i = 0; i < keys.length; i++) {
+          if (root[keys[i]] !== want) continue;
+          if (C && C[keys[i]]) return C[keys[i]];
+          if (P && P[keys[i]]) return P[keys[i]];
+        }
+      }
+      return null;
+    }
+
+    function seatKind(office) {
+      // Some documents decorate the office with a leading emoji ("🦅 Governor",
+      // "🏛 U.S. Senator"), so drop anything before the first letter first.
+      var o = String(office || '').toLowerCase().replace(/^[^a-z]+/, '');
+      if (!o) return '';
+      if (/\bcandidate\b|\bformer\b|\bnominee\b|\bretired\b/.test(o)) return '';
+      if (/u\.?s\.? senator|united states senator/.test(o) || (/senator/.test(o) && !/state/.test(o) && /u\.?s\.?\b/.test(o))) return 'ussenate';
+      if (/^governor\b/.test(o.trim())) return 'governor';
+      if (/state senator|state senate/.test(o)) return 'statesenate';
+      if (/state representative|state assembly|state house|house delegate|assembly member|state delegate|general assembly/.test(o)) return 'statehouse';
+      if (/u\.?s\.? representative|u\.?s\.? house|congressman|congresswoman/.test(o)) return 'house';
+      return '';
+    }
+
+    function isRep(pid, R) {
+      if (!pid) return false;
+      R = R || resolve();
+      if (!R.any) return false;
+      if (R.ids[canon(pid)]) return true;
+      var seat = R.seat;
+      if (!seat.state) return false;
+      var d = record(String(pid));
+      if (!d) return false;
+      var kind = seatKind(d.office);
+      if (!kind) return false;
+      if (recState(d) !== seat.state) return false;
+      if (kind === 'ussenate' || kind === 'governor') return true;
+      var want = seat[kind];
+      if (!want) return false;
+      var got = recDistrict(d);
+      if (got === 'AL') return kind === 'house';
+      return !!got && got === want;
+    }
+
+    function prioritize(list, idOf) {
+      if (!Array.isArray(list) || list.length < 2) return list;
+      var R = resolve();
+      if (!R.any) return list;
+      idOf = idOf || function (x) { return x && (x.pid || x.id); };
+      var mine = [], rest = [];
+      list.forEach(function (x) { (isRep(idOf(x), R) ? mine : rest).push(x); });
+      if (!mine.length || !rest.length) return list;
+      return mine.concat(rest);
+    }
+
+    var BADGE = '<span class="pdx-your-rep" data-pdx-your-rep="1" title="One of your own representatives">Your Rep</span>';
+    function badge(pid) { return isRep(pid) ? BADGE : ''; }
+
+    window.PDXYourReps = {
+      isRep: function (pid) { return isRep(pid); },
+      prioritize: prioritize,
+      badge: badge,
+      hasAny: function () { return resolve().any; },
+      _resolve: resolve,
+      BADGE: BADGE
+    };
+  })();
+
+  // ── PDXCompactOffice — one clean subtitle for a compact list row ──────────
+  // The roster spells the same seat several ways, and the subtitle joins
+  // office · district · state, so a seat can repeat its state or district and
+  // carry a long area description:
+  //   "U.S. Representative · Colorado's 4th Congressional District (CO-04) · Colorado · CO-04 (Eastern Plains)"
+  //   "U.S. Representative — Pennsylvania (PA-10) · PA-10 · Pennsylvania"
+  // A compact row prints the seat once: role · ST-NN · State for the U.S. House,
+  // role · State for U.S. senators and governors, and role · District N · State
+  // for state legislators. Leadership titles (House Majority Leader, House
+  // Freedom Caucus Chair) are the role and are kept. Local offices and anything
+  // unrecognized are returned as written. Display only: filters keep reading
+  // the raw string.
+  (function () {
+    var ABBR = {
+      Alabama:'AL', Alaska:'AK', Arizona:'AZ', Arkansas:'AR', California:'CA', Colorado:'CO', Connecticut:'CT',
+      Delaware:'DE', 'District of Columbia':'DC', Florida:'FL', Georgia:'GA', Hawaii:'HI', Idaho:'ID', Illinois:'IL',
+      Indiana:'IN', Iowa:'IA', Kansas:'KS', Kentucky:'KY', Louisiana:'LA', Maine:'ME', Maryland:'MD',
+      Massachusetts:'MA', Michigan:'MI', Minnesota:'MN', Mississippi:'MS', Missouri:'MO', Montana:'MT', Nebraska:'NE',
+      Nevada:'NV', 'New Hampshire':'NH', 'New Jersey':'NJ', 'New Mexico':'NM', 'New York':'NY', 'North Carolina':'NC',
+      'North Dakota':'ND', Ohio:'OH', Oklahoma:'OK', Oregon:'OR', Pennsylvania:'PA', 'Rhode Island':'RI',
+      'South Carolina':'SC', 'South Dakota':'SD', Tennessee:'TN', Texas:'TX', Utah:'UT', Vermont:'VT', Virginia:'VA',
+      Washington:'WA', 'West Virginia':'WV', Wisconsin:'WI', Wyoming:'WY'
+    };
+    var CODES = { UT:'Utah', US:'U.S.' };
+    var NAMES = Object.keys(ABBR).sort(function (a, b) { return b.length - a.length; });
+    var BY_ABBR = {};
+    NAMES.forEach(function (n) { BY_ABBR[ABBR[n]] = n; });
+
+    function clean(s) {
+      return String(s == null ? '' : s).replace(/^[^A-Za-z0-9]+/, '').replace(/\s+/g, ' ').trim();
+    }
+    function wholeState(p) {
+      var t = String(p || '').trim();
+      for (var i = 0; i < NAMES.length; i++) if (t.toLowerCase() === NAMES[i].toLowerCase()) return NAMES[i];
+      return '';
+    }
+    function stateWordIn(text) {
+      var t = ' ' + String(text).replace(/[’']/g, "'").replace(/[^A-Za-z' ]+/g, ' ') + ' ';
+      for (var i = 0; i < NAMES.length; i++) {
+        if (new RegExp(' ' + NAMES[i] + "(?='s | |$)", 'i').test(t)) return NAMES[i];
+      }
+      return '';
+    }
+    function pad(n) { n = String(parseInt(n, 10)); return n.length < 2 ? '0' + n : n; }
+    function splitParts(s) {
+      return s.split(/\s*·\s*|\s+[—–]\s+|\s+-\s+/).map(function (p) { return p.trim(); }).filter(Boolean);
+    }
+
+    // Candidate and nominee spellings that repeat the seat or the state:
+    //   "U.S. Senate — 2026 Republican Nominee (Georgia) · Georgia — U.S. Senate · Georgia"
+    //   "Utah State Senate — 2026 Candidate (Senate District 4) · Senate District 4 · Utah"
+    //   "Candidate, Utah House District 12 (2026) · 12 · Utah"
+    // Each becomes the race once, plus the district when there is one, plus the state once.
+    function candidateCompact(orig) {
+      var s = clean(orig);
+      if (!/\b(candidates?|nominee)\b/i.test(s)) return null;
+      // Only when being a candidate or nominee is what the row says the person is.
+      // "Davis County Commissioner (candidate, Utah House District 16)" is a commissioner.
+      var headPart = s.split(/\s*·\s*|\s*;\s*|\s+\(/)[0];
+      if (!/\b(candidates?|nominee)\b/i.test(headPart)) return null;
+      var former = /^former\b/i.test(s);
+      if (/;/.test(s)) return null;
+      var year = (s.match(/\b(20\d\d)\b/) || [])[1] || '';
+      var withdrawn = /\bwithdrawn\b/i.test(s);
+      var state = '';
+      var parts = s.split(/\s*·\s*/);
+      for (var i = parts.length - 1; i >= 0 && !state; i--) state = wholeState(parts[i]);
+      if (!state) {
+        for (var n = 0; n < NAMES.length && !state; n++) {
+          if (new RegExp('\\b' + NAMES[n] + '\\b').test(s.replace(/County/g, ''))) state = NAMES[n];
+        }
+      }
+      var yr = (former ? 'Former ' : '') + (year ? year + ' ' : '');
+      var wd = withdrawn ? ' (withdrawn)' : '';
+      if (/\bU\.?S\.?\s+Senate\b/i.test(s) && !/\bstate\b/i.test(s)) {
+        var kind = /\bnominee\b/i.test(s) ? 'Nominee' : 'Candidate';
+        return yr + 'U.S. Senate ' + kind + wd + (state ? ' · ' + state : '');
+      }
+      if ((/\bU\.?S\.?\s+House\b/i.test(s) || /\bcongressional\s+candidate\b/i.test(s)) && !/\bstate\b/i.test(s)) {
+        var kindH = /\bnominee\b/i.test(s) ? 'Nominee' : 'Candidate';
+        var code = s.match(/\b([A-Z]{2})-(\d{1,2}|AL)\b/);
+        var num = '';
+        if (code) num = /^al$/i.test(code[2]) ? 'AL' : pad(code[2]);
+        else {
+          var m = s.match(/\b(\d{1,2})(?:st|nd|rd|th)\s+(?:congressional\s+)?district\b/i) || s.match(/\bdistrict\s+(\d{1,2})\b/i);
+          if (m) num = pad(m[1]);
+          else if (/\bat[-\s]?large\b/i.test(s)) num = 'AL';
+        }
+        if (!state && code && BY_ABBR[code[1]]) state = BY_ABBR[code[1]];
+        var out = [yr + 'U.S. House ' + kindH + wd];
+        if (state && num) out.push(ABBR[state] + '-' + num);
+        if (state) out.push(state);
+        return out.join(' · ');
+      }
+      var leg = s.match(/\b(?:(Utah|UT|[A-Z][a-z]+)\s+)?(?:State\s+)?(House(?:\s+of\s+Representatives)?|Senate)\b/i);
+      var isStateLegCand = /\b(utah|state)\b/i.test(s) && /\b(house|senate)\b/i.test(s) && !/\bU\.?S\.?\b/.test(s);
+      if (isStateLegCand && leg) {
+        var chamber = /senate/i.test(leg[2]) ? 'State Senate' : 'State House';
+        var stName = state || 'Utah';
+        var dm = s.match(/\b(?:house\s+|senate\s+)?district\s+(\d{1,3}[A-Za-z]?)\b/i) || s.match(/\bdist\.\s*(\d{1,3})\b/i);
+        var dn = dm ? dm[1] : '';
+        if (!dn) {
+          var named = s.match(/\bdistrict\s+([A-Za-z][A-Za-z0-9\- ]*?)\s*(?:\(|\)|·|$)/i);
+          if (named && !/^(district)$/i.test(named[1].trim())) dn = named[1].trim();
+        }
+        if (!dn) {
+          var letter = parts.slice(1).map(function (p) { return p.trim(); }).find(function (p) { return /^[A-Z]$/.test(p); });
+          if (letter) dn = letter;
+        }
+        if (!dn) {
+          var tailNum = parts.slice(1).map(function (p) { return p.trim(); }).find(function (p) { return /^\d{1,3}[A-Za-z]?$/.test(p); });
+          if (tailNum) dn = tailNum;
+        }
+        var kindS = /\bnominee\b/i.test(s) ? 'Nominee' : 'Candidate';
+        var o = [yr + stName + ' ' + chamber + ' ' + kindS + wd];
+        if (dn) o.push('District ' + dn);
+        o.push(stName);
+        return o.join(' · ');
+      }
+      // Local candidate / nominee rows the branches above leave alone: drop a
+      // trailing state the row already names, and a repeated office phrase.
+      var lp = orig.split(/\s*·\s*/).map(function (p) { return p.trim(); }).filter(Boolean);
+      if (lp.length > 1) {
+        var last = wholeState(lp[lp.length - 1]);
+        var earlier = lp.slice(0, -1).join(' · ');
+        if (last && new RegExp(',\\s*' + last + '\\b').test(earlier)) lp = lp.slice(0, -1);
+        var office = clean(lp[0]).replace(/^candidate\s*[—–-]\s*/i, '').trim().toLowerCase();
+        if (office && lp.length > 1 && lp[1].toLowerCase().indexOf(office) === 0 && /^[^A-Za-z]*candidate\b/i.test(lp[0])) {
+          lp = ['Candidate for ' + clean(lp[0]).replace(/^candidate\s*[—–-]\s*/i, '')].concat(lp.slice(1));
+        }
+        var joined = lp.join(' · ');
+        if (joined !== orig.trim()) return joined;
+      }
+      return null;
+    }
+
+    function compact(raw) {
+      var orig = String(raw == null ? '' : raw);
+      var s = clean(orig);
+      if (!s) return orig;
+      var cand = candidateCompact(orig);
+      if (cand) return cand;
+      var lead = orig.slice(0, orig.indexOf(s.charAt(0)) >= 0 ? orig.indexOf(s.charAt(0)) : 0);
+      // Parentheticals: a district code or district name is kept as its own part,
+      // a party note stays, an area description is dropped.
+      var party = '';
+      s = s.replace(/\s*\(([^()]*)\)/g, function (_, inner) {
+        inner = inner.trim();
+        if (/^(independent|republican|democrat|democratic|libertarian|gop)$/i.test(inner)) { party = inner; return ''; }
+        if (/^[A-Za-z]{2}-(\d{1,2}|AL)$/i.test(inner) || /^district\b/i.test(inner) ||
+            /^\d{1,2}(st|nd|rd|th)\s+(congressional\s+)?district$/i.test(inner) || /^at[-\s]?large$/i.test(inner)) {
+          return ' · ' + inner.replace(/^district\s+/i, function (m) { return m; }) + ' · ';
+        }
+        return ' ';
+      }).replace(/\s+/g, ' ').replace(/( · )+/g, ' · ').replace(/^ · | · $/g, '').trim();
+      var parts = splitParts(s);
+      if (!parts.length) return orig;
+      var role = parts[0];
+      var tail = parts.slice(1);
+
+      var stateLeg = /\b(state|assembly)\b/i.test(role) && /\b(representative|senator|delegate|assembly\s*member|assemblymember)\b/i.test(role) ||
+        /^(former\s+)?UT\s+State\s+(Representative|Senator)$/i.test(role) ||
+        /\bstate\s+(house|senate)\b.*\bcandidate\b/i.test(role) || /\bassembly\s+candidate\b/i.test(role);
+      var usHouseCand = /\bU\.?S\.?\s+House\s+Candidate\b/i.test(role);
+      var usHouse = !stateLeg && !usHouseCand && !/\bcandidate\b/i.test(role) && (
+        /\bU\.?S\.?\s+Representative\b/i.test(role) || /\bCongress(man|woman|member)\b/i.test(role) ||
+        /^(former\s+)?(house|speaker of the (u\.?s\.?\s+)?house)\b/i.test(role) || /\bU\.?S\.?\s+House\b/i.test(role));
+      var usSen = /\bU\.?S\.?\s+Senator\b/i.test(role) || /\bU\.?S\.?\s+Senate\s+Candidate\b/i.test(role);
+      var gov = /^(former\s+)?governor$/i.test(role);
+
+      // State: a part that is exactly a state name wins; otherwise read the text.
+      var state = '';
+      for (var i = tail.length - 1; i >= 0 && !state; i--) {
+        // Only the final part can be the bare state; an earlier part that happens
+        // to be a state name ("Vermont State Senator · Washington · Vermont") is a district.
+        if (stateLeg && i !== tail.length - 1) continue;
+        var w = wholeState(tail[i].split(/\s*·\s*/)[0]);
+        if (w) state = w;
+        else {
+          var head = tail[i].split(/\s+/)[0];
+          if (wholeState(tail[i].replace(/\s+(·.*)?$/, ''))) state = wholeState(tail[i]);
+        }
+      }
+      if (!state) {
+        for (var j = 0; j < tail.length && !state; j++) {
+          var m0 = tail[j].match(/^([A-Za-z .]+?)\s*·/);
+          if (wholeState(tail[j])) state = wholeState(tail[j]);
+        }
+      }
+      var all = s;
+      var codeM = all.match(/\b([A-Z]{2})-(\d{1,2}|AL)\b/);
+      if (!state && codeM && BY_ABBR[codeM[1]]) state = BY_ABBR[codeM[1]];
+      if (!state && (usHouse || usSen || gov)) state = stateWordIn(tail.join(' · '));
+      if (!state && stateLeg) {
+        var rm = role.match(/^(?:Former\s+)?([A-Za-z ]+?)\s+State\b/) || role.match(/^(?:Former\s+)?([A-Za-z ]+?)\s+Assembly/);
+        if (rm && wholeState(rm[1])) state = wholeState(rm[1]);
+        if (!state && /^(Former\s+)?UT\s+State/i.test(role)) state = 'Utah';
+      }
+
+      if (usHouse || usHouseCand) {
+        var num = '';
+        if (codeM) num = /^al$/i.test(codeM[2]) ? 'AL' : pad(codeM[2]);
+        if (!num) {
+          var m = all.match(/\b(\d{1,2})(?:st|nd|rd|th)\s+(?:congressional\s+)?district\b/i) ||
+                  all.match(/\bdistrict\s+(\d{1,2})\b/i);
+          if (m) num = pad(m[1]);
+          else if (/\bat[-\s]?large\b/i.test(all)) num = 'AL';
+          else {
+            for (var k = 0; k < tail.length && !num; k++) if (/^\d{1,2}$/.test(tail[k])) num = pad(tail[k]);
+          }
+        }
+        var ab = state ? ABBR[state] : '';
+        var out = [role];
+        if (ab && num) out.push(ab + '-' + num);
+        else if (num) out.push(num === 'AL' ? 'At-Large' : 'District ' + parseInt(num, 10));
+        if (state) out.push(state);
+        return out.join(' · ');
+      }
+      if (usSen || gov) {
+        var o1 = role + (party ? ' (' + party + ')' : '');
+        return (state ? o1 + ' · ' + state : o1);
+      }
+      if (stateLeg) {
+        var o2 = [role], seen = [];
+        tail.forEach(function (p) {
+          if (wholeState(p) && (p === tail[tail.length - 1] || wholeState(p) === state)) return;
+        var q = p.replace(/^UT\s+(?=District\b)/i, '');
+          // "District 12, Position B" → keep; bare "12" repeats "(District 12)".
+          if (/^\d{1,3}[A-Za-z]?$/.test(q)) {
+            if (seen.some(function (e) { return /district/i.test(e); })) return;
+            q = 'District ' + q;
+          }
+          var key = q.toLowerCase();
+          if (seen.indexOf(key) >= 0) return;
+          if (seen.some(function (e) { return e.replace(/^district\s+/, '') === key || key.replace(/^district\s+/, '') === e; })) return;
+          seen.push(q.replace(/^district\s+/i, 'District '));
+          seen[seen.length - 1] = key;
+          o2.push(q);
+        });
+        if (state) o2.push(state);
+        return o2.join(' · ');
+      }
+      return orig;
+    }
+    (typeof window !== 'undefined' ? window : globalThis).PDXCompactOffice = compact;
+  })();
 
 })();

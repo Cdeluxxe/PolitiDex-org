@@ -170,7 +170,7 @@ const MEMBER_LANE = (l) => l === "member";
 const PROCEDURAL_TYPES = ["procedural", "motion"];
 const yeaBlocksMeasure = (qs) => {
   const s = String(qs || "").toLowerCase();
-  return s.indexOf("recommit") !== -1 || s.indexOf("to commit") !== -1 || s.indexOf("to table") !== -1;
+  return s.indexOf("recommit") !== -1 || s.indexOf("to commit") !== -1 || s.indexOf("to table") !== -1 || s.indexOf("on the point of order s.j.res. 98") !== -1;
 };
 const byMember = new Map();
 const push = (pid, it) => { const l = byMember.get(pid) || []; l.push(it); byMember.set(pid, l); };

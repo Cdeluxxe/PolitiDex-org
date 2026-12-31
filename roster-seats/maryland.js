@@ -7,6 +7,7 @@
   'use strict';
   var T = window.PDX_SEAT_ROSTER = window.PDX_SEAT_ROSTER || {};
   var rows = {
+    "adrian_boafo": {"name":"Adrian Boafo","office":"Maryland State Delegate","state":"Maryland","district":"HD 23","party":"D"},
     "alsobrooks": {"name":"Angela Alsobrooks","office":"U.S. Senator","state":"Maryland","party":"D"},
     "andy_harris": {"name":"Andy Harris","office":"House Freedom Caucus Chair","state":"Maryland","district":"MD-1","party":"R"},
     "april_mcclain_delaney": {"name":"April McClain Delaney","office":"U.S. Representative","state":"Maryland · MD-06","party":"D"},

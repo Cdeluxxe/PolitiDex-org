@@ -204,6 +204,10 @@ export function buildBillSectionTree(sectionRows, issueRows = [], palette = {}, 
   return roots;
 }
 
+// iran_hostilities (end unauthorized hostilities) sits under iran_policy
+// (pressure on Iran) for browsing only; their directions are opposite.
+const OPPOSITE_PARENT = { iran_hostilities: "iran_policy" };
+
 /**
  * Compute issue-tree rollup points under either lens (ZERO bill weights):
  *   - per_provision: every non-removed (billSectionId, issueKey, direction) counts 1
@@ -245,7 +249,11 @@ export function computeIssueRollup(rows, nodeRows, options = {}) {
     if (measureId == null || billSectionId == null || !issueKey || !direction) continue;
     if (!byKey.has(issueKey)) continue;
 
-    const targets = includeDescendants ? getAncestorKeys(byKey, issueKey) : [issueKey];
+    let targets = includeDescendants ? getAncestorKeys(byKey, issueKey) : [issueKey];
+    // A child whose direction runs opposite to its browse parent keeps its own
+    // points and still counts on the core branch, but never on that parent.
+    const skip = OPPOSITE_PARENT[issueKey];
+    if (skip) targets = targets.filter((t) => t !== skip);
     for (const targetKey of targets) {
       const bucket = ensure(targetKey);
       if (direction === "supports") {

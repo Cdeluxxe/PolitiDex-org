@@ -25,8 +25,8 @@
   "db/own-campaign-hosts.json"
  ],
  "summary": {
-  "politicians": 199,
-  "pages": 260,
+  "politicians": 211,
+  "pages": 281,
   "shared_hosts": 0,
   "shared_urls": 2,
   "own_hosts": 2
@@ -198,15 +198,6 @@
     ]
    }
   ],
-  "aric_nesbitt": [
-   {
-    "url": "https://misenategop.com/senators/nesbitt/",
-    "label": "MI Senate Republicans",
-    "keys": [
-     "lower_taxes"
-    ]
-   }
-  ],
   "ayden_scott": [
    {
     "url": "https://aydenscott4congress.com/Stances-On-Issues/",
@@ -217,6 +208,36 @@
      "gov_balance",
      "energy_production",
      "immig_balance"
+    ]
+   }
+  ],
+  "barker_mt": [
+   {
+    "url": "https://bradbarker.com/positions-legislation/",
+    "label": "bradbarker.com — Positions & Legislation, read 2026-12-29",
+    "keys": [
+     "school_choice",
+     "prop_tax"
+    ]
+   },
+   {
+    "url": "https://bradbarker.com/what-brad-believes/",
+    "label": "bradbarker.com — What Brad Believes, read 2026-12-29",
+    "keys": [
+     "gun_rights",
+     "repro_balance"
+    ]
+   }
+  ],
+  "baum_mt": [
+   {
+    "url": "https://baumformontana.com/about/",
+    "label": "baumformontana.com — About Denise Baum, read 2026-12-29",
+    "keys": [
+     "medicaid",
+     "public_schools",
+     "health_mental",
+     "lands_preserve"
     ]
    }
   ],
@@ -329,6 +350,24 @@
     ]
    }
   ],
+  "bogner_mt": [
+   {
+    "url": "https://kennethbogner.com/",
+    "label": "kennethbogner.com — read 2026-12-30",
+    "keys": [
+     "medical_freedom",
+     "edu_parental"
+    ]
+   },
+   {
+    "url": "https://kennethbogner.com/about",
+    "label": "kennethbogner.com — read 2026-12-30",
+    "keys": [
+     "election_integrity",
+     "privacy_rights"
+    ]
+   }
+  ],
   "brent_reinke": [
    {
     "url": "https://reinkeforidaho.com/",
@@ -376,6 +415,16 @@
      "climate_action",
      "econ_workers",
      "public_schools"
+    ]
+   }
+  ],
+  "buttrey_mt": [
+   {
+    "url": "https://buttrey4montana.com/",
+    "label": "buttrey4montana.com — campaign home page, read 2026-12-29",
+    "keys": [
+     "veterans",
+     "gov_waste"
     ]
    }
   ],
@@ -578,6 +627,20 @@
     ]
    }
   ],
+  "close_mt": [
+   {
+    "url": "https://brianclose4montana.net/",
+    "label": "brianclose4montana.net — read 2026-12-30",
+    "keys": [
+     "pro_choice",
+     "lgbtq_rights",
+     "child_care",
+     "medicaid",
+     "public_schools",
+     "prop_tax"
+    ]
+   }
+  ],
   "connie_casha": [
    {
     "url": "https://conniecasha4tndistrict-49.com/issues.html",
@@ -662,6 +725,24 @@
     ]
    }
   ],
+  "daniel_zolnikov_mt": [
+   {
+    "url": "https://danielzolnikov.com/about-daniel",
+    "label": "danielzolnikov.com — About Daniel, read 2026-12-29",
+    "keys": [
+     "gun_rights"
+    ]
+   },
+   {
+    "url": "https://danielzolnikov.com/serving-you",
+    "label": "danielzolnikov.com — Serving You, read 2026-12-29",
+    "keys": [
+     "privacy_rights",
+     "housing_build",
+     "prop_tax"
+    ]
+   }
+  ],
   "dave_bushaw": [
    {
     "url": "https://www.davebushaw.com/platform",
@@ -735,6 +816,24 @@
     ]
    }
   ],
+  "dunwell_mt": [
+   {
+    "url": "https://www.maryanndunwell.com/issues",
+    "label": "maryanndunwell.com — Issues, read 2026-12-29",
+    "keys": [
+     "cost_living",
+     "healthcare",
+     "housing"
+    ]
+   },
+   {
+    "url": "https://www.maryanndunwell.com/meetmaryann",
+    "label": "maryanndunwell.com — Meet Mary Ann, read 2026-12-29",
+    "keys": [
+     "union_rights"
+    ]
+   }
+  ],
   "ed_hershey": [
    {
     "url": "https://chicago.suntimes.com/candidate-questionnaires/ed-hershey-illinois-4th-congressional-district",
@@ -797,6 +896,18 @@
     ]
    }
   ],
+  "ellis_mt": [
+   {
+    "url": "https://janetellis4mt.com/experience-matters/",
+    "label": "janetellis4mt.com — 2025 Legislature, read 2026-12-29",
+    "keys": [
+     "public_schools",
+     "medicaid",
+     "pro_choice",
+     "prop_tax"
+    ]
+   }
+  ],
   "emendenhall": [
    {
     "url": "https://erinmendenhall.com/biography/",
@@ -819,6 +930,18 @@
     ]
    }
   ],
+  "fire_thunder_mt": [
+   {
+    "url": "https://www.firethunderformontana.com/priorities",
+    "label": "firethunderformontana.com — Priorities, read 2026-12-29",
+    "keys": [
+     "housing_support",
+     "prop_tax",
+     "climate_action",
+     "datacenter_growth"
+    ]
+   }
+  ],
   "fitisemanu_h30": [
    {
     "url": "https://voyageutah.com/interview/rising-stars-meet-jake-fitisemanu-of-west-valley-city-utah/",
@@ -829,6 +952,33 @@
     "tags": [
      "Consistency",
      "Notable Actions"
+    ]
+   }
+  ],
+  "fitzpatrick_mt": [
+   {
+    "url": "https://fitzpatrickformt.com/issues",
+    "label": "fitzpatrickformt.com — Issues, read 2026-12-29",
+    "keys": [
+     "gov_regulation",
+     "lower_taxes",
+     "back_police",
+     "lands_keep_public"
+    ]
+   }
+  ],
+  "france_mt": [
+   {
+    "url": "https://tomfranceformontana.com/advocacy/",
+    "label": "tomfranceformontana.com — read 2026-12-30",
+    "keys": [
+     "lands_keep_public",
+     "healthcare",
+     "pro_choice",
+     "climate_action",
+     "housing",
+     "public_schools",
+     "paid_leave"
     ]
    }
   ],
@@ -865,6 +1015,22 @@
      "social_security",
      "property_rights",
      "national_debt"
+    ]
+   }
+  ],
+  "gist_mt": [
+   {
+    "url": "https://stevegistformontana.com/the-issues",
+    "label": "stevegistformontana.com — read 2026-12-30",
+    "keys": [
+     "lands_preserve",
+     "lower_taxes",
+     "states_federal_power",
+     "election_integrity",
+     "repro_balance",
+     "public_schools",
+     "energy_production",
+     "gun_rights"
     ]
    }
   ],
@@ -1022,6 +1188,14 @@
     ]
    },
    {
+    "url": "https://jamestalarico.com/issue/foreign-policy/",
+    "label": "jamestalarico.com — Foreign Policy, read 2026-12-30",
+    "keys": [
+     "iran_hostilities",
+     "ukraine_policy"
+    ]
+   },
+   {
     "url": "https://jamestalarico.com/issue/freedom-family-faith/",
     "label": "jamestalarico.com — campaign issue page, 2026-10-12",
     "keys": [
@@ -1030,11 +1204,11 @@
    },
    {
     "url": "https://jamestalarico.com/issue/health-care/",
-    "label": "jamestalarico.com — campaign issue page, 2026-10-12",
+    "label": "jamestalarico.com — Health Care, read 2026-12-30",
     "keys": [
-     "health_drug_prices",
      "healthcare",
-     "pro_choice"
+     "pro_choice",
+     "health_drug_prices"
     ]
    },
    {
@@ -1050,13 +1224,15 @@
     "url": "https://jamestalarico.com/issue/public-education/",
     "label": "jamestalarico.com — campaign issue page",
     "keys": [
+     "public_schools",
      "school_choice"
     ]
    },
    {
     "url": "https://jamestalarico.com/issue/public-safety-justice/",
-    "label": "jamestalarico.com — campaign issue page, 2026-10-12",
+    "label": "jamestalarico.com — campaign issue page",
     "keys": [
+     "gun_safety",
      "cannabis_reform"
     ]
    },
@@ -1261,15 +1437,6 @@
     ]
    }
   ],
-  "jeremy_moss": [
-   {
-    "url": "https://senatedems.com/moss/",
-    "label": "Michigan Senate Democrats",
-    "keys": [
-     "voting_access"
-    ]
-   }
-  ],
   "jeremy_todd": [
    {
     "url": "https://jeremy-todd.com/issue-1",
@@ -1449,6 +1616,38 @@
      "checks_balances",
      "tariffs_authority",
      "iran_policy"
+    ]
+   }
+  ],
+  "jones_mt": [
+   {
+    "url": "https://votellewjones.com/economic-development",
+    "label": "votellewjones.com — read 2026-12-30",
+    "keys": [
+     "lower_taxes",
+     "gov_regulation"
+    ]
+   },
+   {
+    "url": "https://votellewjones.com/education",
+    "label": "votellewjones.com — read 2026-12-30",
+    "keys": [
+     "public_schools",
+     "trans_athletes"
+    ]
+   },
+   {
+    "url": "https://votellewjones.com/energy",
+    "label": "votellewjones.com — read 2026-12-30",
+    "keys": [
+     "energy_production"
+    ]
+   },
+   {
+    "url": "https://votellewjones.com/rural-health-care",
+    "label": "votellewjones.com — read 2026-12-30",
+    "keys": [
+     "medicaid"
     ]
    }
   ],
@@ -1956,6 +2155,15 @@
     "keys": [
      "national_debt",
      "cut_spending"
+    ]
+   }
+  ],
+  "mike_klimesh_ia": [
+   {
+    "url": "https://iowasenaterepublicans.com/senators/mike-klimesh/",
+    "label": "Iowa Senate Republicans",
+    "keys": [
+     "healthcare_market"
     ]
    }
   ],
@@ -2672,6 +2880,13 @@
     "label": "Trump's Truth — Truth Social post, Mar. 15, 2025",
     "keys": [
      "yemen_policy"
+    ]
+   },
+   {
+    "url": "https://www.trumpstruth.org/statuses/44088",
+    "label": "Trump's Truth — Truth Social post, Dec. 27, 2026",
+    "keys": [
+     "remittance_restrictions"
     ]
    }
   ],

@@ -964,3 +964,30 @@
 .pdxif-touch.is-multi { border-color: rgba(245, 200, 66, 0.45); background: rgba(245, 200, 66, 0.14); color: #fde68a; }
 
 .pdxif-dir.is-neutral { color: #cbd5e1; background: rgba(148, 163, 184, 0.14); border: 1px solid rgba(148, 163, 184, 0.36); text-transform: uppercase; }
+
+/* ── Slim header on scroll (issue-file.js toggles .is-slim) ─────────────────
+   Only the topic name and the close button stay. Everything else in the bar,
+   including blocks other modules add, steps aside until the reader is back up. */
+.pdxif-top { transition: padding 0.18s ease, background-color 0.18s ease; }
+.pdxif-top .pdxif-title { transition: font-size 0.18s ease, margin 0.18s ease; }
+.pdxif-top .pdxif-brand img { transition: width 0.18s ease, height 0.18s ease; }
+.pdxif-top.is-slim { align-items: center; padding-top: 0.35rem; padding-bottom: 0.35rem; gap: 0.5rem; background: rgba(6, 10, 20, 0.96); }
+.pdxif-top.is-slim .pdxif-id { flex: 1 1 auto; }
+.pdxif-top.is-slim .pdxif-id > :not(.pdxif-bar):not(.pdxif-title),
+.pdxif-top.is-slim .pdxif-bar > :not(.pdxif-title),
+.pdxif-top.is-slim .pdxif-title > :not(.pdxif-name) { display: none !important; }
+.pdxif-top.is-slim .pdxif-title { display: block; margin: 0; font-size: 1.05rem; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pdxif-top.is-slim .pdxif-name { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pdxif-top.is-slim .pdxif-brand img { width: 1.5rem; height: 1.5rem; }
+.pdxif-top.is-slim .pdxif-x { width: 2rem; height: 2rem; min-width: 2rem; min-height: 2rem; margin: 0; align-self: center; }
+@media (prefers-reduced-motion: reduce) {
+  .pdxif-top, .pdxif-top .pdxif-title, .pdxif-top .pdxif-brand img { transition: none; }
+}
+
+/* Sub-issue chips near the top of a parent topic. */
+.pdxif-subs { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0.7rem 0 0.2rem; }
+.pdxif-subs-l { font-size: 0.78rem; font-weight: 700; color: #cbd5e1; margin-right: 0.15rem; }
+.pdxif-sub { display: inline-flex; align-items: center; min-height: 2.1rem; padding: 0.25rem 0.7rem; border-radius: 999px; border: 1px solid rgba(96, 165, 250, 0.45); background: rgba(96, 165, 250, 0.12); color: #dbeafe; font-size: 0.8rem; line-height: 1.25; text-decoration: none; }
+.pdxif-sub:hover, .pdxif-sub:focus-visible { color: #9fdbff; border-color: #9fdbff; }
+/* The same children are already listed above, so the tree strip skips them. */
+.pdxif-body:has(.pdxif-subs) .pdx-ist-branches > .pdx-ist-row { display: none; }

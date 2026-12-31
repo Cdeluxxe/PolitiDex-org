@@ -359,7 +359,7 @@
   // choice and not a fact about the record — see the note inside resolveIssue.
   // Does the site actually ship this issue key? ISSUE_MAP is alignment-tool.js's
   // register of every issue key on the site — 121 of them. CORE_NATIONAL_ISSUES is
-  // the THIRTEEN CORES those keys are filed under, and since September 2026 it is
+  // the FOURTEEN CORES those keys are filed under, and since September 2026 it is
   // the whole register rather than a curation of it: every published key has
   // exactly one parent, so `lands_preserve` — a shipped key with a label, a chip
   // and four mapped measures — is a child chip on the Climate, Energy & Land
@@ -1107,6 +1107,19 @@
           billSitOf(it), m && m.rationale);
         if (!s) return;
         if (m && m.viaParent) s.viaParent = m.viaParent;
+        // The measure's own side on this key, off the mapping (never off how
+        // the votes split). Two mappings that disagree read as both sides.
+        var mm = m;
+        try { if (fn(window._pdxIssueMapping)) mm = window._pdxIssueMapping(it, key) || m; } catch (eM) { mm = m; }
+        var mean = mm ? String(mm.supportMeaning || '') : '';
+        if (mean) s.meaning = (s.meaning && s.meaning !== mean) ? 'both_sides' : mean;
+        s.key = key;
+        if (!s.status && it.status) s.status = String(it.status);
+        if (!s.measureType && it.measureType) s.measureType = String(it.measureType);
+        if (!s.chamber && it.chamber) s.chamber = String(it.chamber);
+        if (it.execAction && it.actionClass === 'signed_law') { if (!s.status) s.status = 'enacted'; }
+        else if (it.execAction && it.actionClass === 'vetoed_law') { if (!s.status) s.status = 'vetoed'; }
+        else if (it.execAction) s.exec = true;
         s.seen = true;
         if (it.isProcedural) s.proc = true; else s.subst = true;
         addName(side === true ? s.adv : side === false ? s.opp : s.none, r.name);
@@ -1581,6 +1594,16 @@
   // ── THE LEDGER MODEL ──────────────────────────────────────────────────────
   // Pure apart from the warm-cache reads it delegates. Every integer below is a
   // count of rows this pane prints, so the census and the bands cannot disagree.
+  function sideCount(x, field, word) {
+    if (!x) return 0;
+    var pat = x.pat || null;
+    var v = pat && pat[field] != null ? pat[field] : (x[field] != null ? x[field] : null);
+    if (v != null && isFinite(Number(v))) return Number(v);
+    var t = String(x.counts || (pat && (pat.sideCounts || pat.counts)) || '');
+    var m = t.match(new RegExp('(\\d+)\\s+' + word));
+    return m ? parseInt(m[1], 10) : 0;
+  }
+
   function issueLedger(core, focusKey) {
     var key = focusKey || '';
     var F = fpi();
@@ -1633,6 +1656,11 @@
         tone: rowVia ? 'muted' : (x.tone || 'muted'),
         judged: x.judged || 0,
         held: x.held || 0,
+        // The two sides of the tally the row prints ("2 advanced · 7 against"),
+        // read off the index's own pattern so the within-band order can lead
+        // with the side the band is named for.
+        adv: sideCount(x, 'advances', 'advanced'),
+        opp: sideCount(x, 'opposes', 'against'),
         // THE FIELDS THE FILTER ROW IS A VIEW OF, reads rather than derivations:
         // the chamber is the roster's own classifier, and the act mix is the
         // index's own field. No count, band, order or sentence above this line
@@ -1667,10 +1695,27 @@
     F.LEDGER_BANDS.forEach(function (b) {
       var list = rows.filter(function (r) { return r.band === b.id; });
       list.sort(function (a, c) {
+        // "Advanced it" leads with the most advanced acts; "Cut against it"
+        // leads with the most acts against. Then the share of judged acts on
+        // that side, then the deeper record, then the wider file, then name.
+        var side = b.id === 'advanced' ? 'adv' : (b.id === 'against' ? 'opp' : '');
+        if (side) {
+          if ((a[side] || 0) !== (c[side] || 0)) return (c[side] || 0) - (a[side] || 0);
+          var da = (a.adv || 0) + (a.opp || 0), dc = (c.adv || 0) + (c.opp || 0);
+          var sa = da ? (a[side] || 0) / da : 0, sc = dc ? (c[side] || 0) / dc : 0;
+          if (sa !== sc) return sc - sa;
+        }
         if (a.judged !== c.judged) return c.judged - a.judged;
         if (a.held !== c.held) return c.held - a.held;
         return String(a.name || '').localeCompare(String(c.name || ''));
       });
+      // YOUR REPS FIRST. When the visitor has saved reps or a location, their
+      // own representatives float to the top of this band; the band's own order
+      // is kept within the reps and within everyone else (stable partition).
+      try {
+        var YR = window.PDXYourReps;
+        if (YR && typeof YR.prioritize === 'function') list = YR.prioritize(list, function (r) { return r.pid; });
+      } catch (eYr) {}
       bands.push({ id: b.id, lb: b.lb, note: b.note, tail: !!b.tail, rows: list });
     });
 
@@ -1896,6 +1941,21 @@
     return 'Vote on the broader topic: ' + ((e && e.label) ? e.label : par);
   }
 
+  // The "Your Rep" badge, same quiet pill the bill roll call prints (bd-rel).
+  function yourRepBadge(pid) {
+    try {
+      var YR = window.PDXYourReps;
+      return (YR && typeof YR.badge === 'function') ? (YR.badge(pid) || '') : '';
+    } catch (e) { return ''; }
+  }
+
+  function compactOffice(office) {
+    try {
+      if (typeof window.PDXCompactOffice === 'function') return window.PDXCompactOffice(office) || office;
+    } catch (e) {}
+    return office;
+  }
+
   function ledgerRowHtml(r, key) {
     var chip = '<span class="d1-led-pat is-' + esc(r.tone) + '">' + esc(r.label) +
       (r.tally ? ' <span class="d1-led-t">(' + esc(r.tally) + ')</span>' : '') + '</span>';
@@ -1926,7 +1986,8 @@
       ' data-pdx-led-st="' + esc(stateOfOffice(r.office)) + '">' +
       '<span class="d1-led-hd">' +
         personLink(r.pid, r.name, 'd1-led-a') +
-        (r.office ? '<span class="d1-led-o">' + esc(r.office) + '</span>' : '') +
+        yourRepBadge(r.pid) +
+        (r.office ? '<span class="d1-led-o">' + esc(compactOffice(r.office)) + '</span>' : '') +
       '</span>' + chip +
       (r.viaParent ? '<span class="d1-led-via" data-pdx-led-via="' + esc(r.viaParent) + '">' +
         esc(viaParentWords(r.viaParent)) + '</span>' : '') +
@@ -1950,7 +2011,7 @@
     // ── ONE LIST, PAGED 15 ROWS AT A TIME ───────────────────────────────────
     // Every row is printed into one list, in the band's own order. The bucket
     // tools (search, state) and the pager below decide which of them are on
-    // screen: the first 15 matching rows, then 15 more per tap. Nothing is
+    // screen: the first 15 matching rows, then the whole band on "Show all N". Nothing is
     // re-sorted and nothing is dropped from the document.
     var list = bucketToolsHtml(band) +
       '<ul class="d1-led-people">' + band.rows.map(function (r) {
@@ -1958,7 +2019,7 @@
     }).join('') + '</ul>' +
       '<div class="d1-led-pg" data-d1-pg hidden>' +
         '<span class="d1-led-pgnote" data-d1-pgnote></span>' +
-        '<button type="button" class="d1-led-pgmore" data-d1-pgmore>Show 15 more</button>' +
+        '<button type="button" class="d1-led-pgmore" data-d1-pgmore aria-expanded="false">Show all</button>' +
       '</div>';
     // ── EACH BAND IS A CLOSED DRAWER ─────────────────────────────────────────
     // Once the records land, three open bands print 24 people each, which on a
@@ -2085,13 +2146,15 @@
   var LAW_LABEL = {
     enacted: 'Enacted',
     failed: 'Did not pass',
-    vetoed: 'Vetoed',
+    vetoed: 'Passed Congress, vetoed',
     passed_house: 'Passed House',
     passed_senate: 'Passed Senate',
     passed_both: 'Passed House and Senate',
     pending: 'Pending',
     introduced: 'Introduced',
     adopted: 'Adopted',
+    agreed_to: 'Adopted',
+    issued: 'Issued',
     confirmed: 'Confirmed'
   };
   function billStatusIndex() {
@@ -2112,8 +2175,55 @@
     } catch (e) {}
     return map;
   }
-  function lawOf(status) {
+  function plainStatus(st, m) {
+    st = String(st || ''); m = m || {};
+    var num = String(m.number || m.n || ''), type = String(m.measureType || m.type || ''), ch = String(m.chamber || m.c || '').toLowerCase();
+    var sit = String(m.sit || m.sitting || m.congress || m.s || '');
+    if (st === 'vetoed') return (ch && !/^(house|senate|joint|executive)$/.test(ch)) || (sit && !/^\d+$/.test(sit)) ? 'Passed the Legislature, vetoed' : 'Passed Congress, vetoed';
+    if ((st === 'enacted' || st === 'issued') && (ch === 'executive' || /^(executive_order|proclamation|memorandum|directive|executive_action)$/.test(type))) return 'Issued';
+    if (/^[HS]\.?\s*Con\.?\s*Res/i.test(num)) {
+      if (/^(adopted|agreed_to|passed_both|enacted)$/.test(st)) return "Adopted (doesn't go to the president)";
+      if (st === 'passed_house') return 'Passed House';
+      if (st === 'passed_senate') return 'Passed Senate';
+    }
+    if (st === 'agreed_to' || st === 'adopted') return 'Adopted';
+    return '';
+  }
+  // A concurrent resolution that cleared one chamber and then stalled in the
+  // other says both, off its official history.
+  function stalledConRes(id) {
+    if (!/\|[HS]\.?\s*Con\.?\s*Res/i.test(id)) return '';
+    try {
+      var d = _official && _official.docs && _official.docs[id];
+      var h = d && Array.isArray(d.h) ? d.h : [], won = '', lost = '';
+      h.forEach(function (x) {
+        var a = String((x && x[1]) || ''), p = /^Passed the (House|Senate)\b/i.exec(a), f = /^Failed on the (House|Senate) floor/i.exec(a);
+        if (p) won = p[1];
+        if (f) lost = f[1];
+      });
+      if (!won) return '';
+      return 'Passed ' + won + (lost && lost !== won ? ', failed in ' + lost : ', not in ' + (won === 'House' ? 'Senate' : 'House'));
+    } catch (e) { return ''; }
+  }
+  // An order, proclamation or memorandum the executive issued: not a bill, so
+  // it is neither enacted nor "not enacted" and gets a filter of its own.
+  function isExecAction(st, m) {
+    if (!m || st === 'vetoed') return false;
+    var type = String(m.measureType || ''), ch = String(m.chamber || '').toLowerCase(), num = String(m.number || '');
+    if (m.exec || st === 'issued') return true;
+    if (/^(executive_order|exec_order|proclamation|memorandum|memo|directive|executive_action|executive|exec|notice|determination)$/.test(type)) return true;
+    if (/^(executive order|e\.?o\.? ?\d|proclamation|presidential|memorandum|national security (presidential )?memorandum|nspm|directive)\b/i.test(num)) return true;
+    return ch === 'executive' && !/^(bill|resolution|amendment)$/.test(type);
+  }
+  function lawOf(status, m) {
     var st = String(status || '');
+    if (isExecAction(st, m)) return { group: 'exec', kind: 'issued', label: LAW_LABEL.issued };
+    var plain = m ? plainStatus(st, m) : '';
+    if (plain) return { group: 'not', kind: /^Adopted/.test(plain) ? 'adopted' : st.replace(/[^a-z_]/g, ''), label: plain };
+    if (st === 'failed' && m) {
+      var both = stalledConRes(String(m.sit || '') + '|' + String(m.number || ''));
+      if (both) return { group: 'not', kind: 'failed', label: both };
+    }
     if (st === 'enacted') return { group: 'law', kind: 'enacted', label: LAW_LABEL.enacted };
     if (!st) return { group: 'not', kind: 'unknown', label: 'Not enacted' };
     return { group: 'not', kind: st.replace(/[^a-z_]/g, ''), label: LAW_LABEL[st] || 'Not enacted' };
@@ -2121,12 +2231,13 @@
   function billLawStatus(m) {
     var map = billStatusIndex();
     var k = String((m && m.sit) || '') + '|' + String((m && m.number) || '');
-    return lawOf(map[k] || '');
+    return lawOf(map[k] || (m && m.status) || '', m);
   }
   function lawFilterHtml(led) {
-    var law = 0, not = 0;
+    var law = 0, not = 0, ex = 0;
     (led.measures || []).forEach(function (m) {
-      if (billLawStatus(m).group === 'law') law++; else not++;
+      var g = billLawStatus(m).group;
+      if (g === 'law') law++; else if (g === 'exec') ex++; else not++;
     });
     function tab(id, lb, n) {
       return '<button type="button" class="d1-led-lawtab' + (id === 'all' ? ' is-on' : '') + '"' +
@@ -2142,6 +2253,7 @@
       tab('all', 'All', (led.measures || []).length) +
       tab('law', 'Enacted (In Law)', law) +
       tab('not', 'Not Enacted', not) +
+      (ex ? tab('exec', 'Executive actions', ex) : '') +
     '</div>' +
     // STANCE FILTERS, back beside the law filter. Supported / Opposed / Neutral
     // is the bill's curated reading on THIS topic (the Supports / Opposes /
@@ -2240,11 +2352,27 @@
       ? '1 provision or way this bill touches this topic'
       : (n + ' provisions or ways this bill touches this topic');
   }
-  function stanceOfMeasure(m) {
-    var adv = (m && m.adv && m.adv.length) || 0;
-    var opp = (m && m.opp && m.opp.length) || 0;
-    if (adv > 0 && opp === 0) return 'supported';
-    if (opp > 0 && adv === 0) return 'opposed';
+  // What a Yea on the measure does to this topic, from the mapping's
+  // supportMeaning. A key the stance engine gives no side stays neutral.
+  function stanceOfMeasure(m, key) {
+    if (!m) return 'neutral';
+    var k = String(key || m.key || '');
+    var np = window._PDX_RD_NO_POLE || {};
+    if (np[k] || (/_balance$/.test(k) && k !== 'gov_balance')) return 'neutral';
+    if (m.meaning === 'yea_supports') return 'supported';
+    if (m.meaning === 'yea_opposes') return 'opposed';
+    if (m.meaning) return 'neutral';
+    // Known only from the static index: the same curated reading, as 's' / 'o'.
+    var rows = window.PDX_BILL_SEARCH;
+    if (k && Array.isArray(rows)) {
+      for (var i = 0; i < rows.length; i++) {
+        var r = rows[i];
+        if (r && String(r[1]) === String(m.number || '') && String(r[0] || '') === String(m.sit || '')) {
+          var d = r[6] && r[6][k];
+          return d === 's' ? 'supported' : d === 'o' ? 'opposed' : 'neutral';
+        }
+      }
+    }
     return 'neutral';
   }
   function stanceBadgeHtml(st) {
@@ -2300,8 +2428,10 @@
     var pills = document.querySelectorAll('[data-pdx-law-pill]');
     for (var i = 0; i < pills.length; i++) {
       var p = pills[i];
-      var raw = map[p.getAttribute('data-pdx-law-pill')] || '';
-      var st = lawOf(raw);
+      var pid = String(p.getAttribute('data-pdx-law-pill') || ''), bar = pid.indexOf('|');
+      var raw = map[pid] || p.getAttribute('data-pdx-law-raw') || '';
+      var st = lawOf(raw, { sit: bar >= 0 ? pid.slice(0, bar) : '', number: pid.slice(bar + 1),
+        measureType: p.getAttribute('data-pdx-law-type') || '', exec: p.getAttribute('data-pdx-law-exec') === '1', chamber: p.getAttribute('data-pdx-law-ch') || '' });
       if (raw === 'pending' && pendingIsIntroduced(p.getAttribute('data-pdx-law-pill'))) {
         st = { group: 'not', kind: 'introduced', label: LAW_LABEL.introduced };
       }
@@ -2315,13 +2445,16 @@
   }
   function recountLaw(sec) {
     var cards = sec.querySelectorAll('li.d1-led-b');
-    var law = 0;
-    for (var i = 0; i < cards.length; i++) if (cards[i].getAttribute('data-pdx-law') === 'law') law++;
+    var law = 0, ex = 0;
+    for (var i = 0; i < cards.length; i++) {
+      var g = cards[i].getAttribute('data-pdx-law');
+      if (g === 'law') law++; else if (g === 'exec') ex++;
+    }
     var tabs = sec.querySelectorAll('[data-d1-lawf]');
     for (var t = 0; t < tabs.length; t++) {
       var id = tabs[t].getAttribute('data-d1-lawf');
       var n = tabs[t].querySelector('.d1-led-lawtabn');
-      if (n) n.textContent = String(id === 'all' ? cards.length : id === 'law' ? law : cards.length - law);
+      if (n) n.textContent = String(id === 'all' ? cards.length : id === 'law' ? law : id === 'exec' ? ex : cards.length - law - ex);
     }
     applyLawFilter(sec);
   }
@@ -2329,11 +2462,9 @@
   // or no curated reading (the same rule the old Supports / Opposes / Neutral
   // groups used).
   function stanceOfCard(card) {
-    var d = card.querySelector ? card.querySelector('.pdxif-dir') : null;
-    var id = d ? String(d.getAttribute('data-pdx-dir') || '') : '';
-    if (id === 'supports') return 'supported';
-    if (id === 'opposes') return 'opposed';
-    return 'neutral';
+    var d = card.querySelector ? card.querySelector('[data-pdx-stbadge]') : null;
+    var id = d ? String(d.getAttribute('data-pdx-stbadge') || '') : '';
+    return (id === 'supported' || id === 'opposed') ? id : 'neutral';
   }
   // Would picking this pill (kind 'law' or 'stance', id) hide every bill while
   // the list has bills? Counted the same way applyLawFilter counts: the other
@@ -2354,6 +2485,7 @@
       return true;
     } catch (e) { return false; }
   }
+  var BILL_PAGE = 15;
   function applyLawFilter(sec) {
     var f = sec.getAttribute('data-d1-lawon') || 'all';
     var sf = sec.getAttribute('data-d1-stanceon') || 'all';
@@ -2393,11 +2525,12 @@
     }
     var shown = 0;
     var cards = sec.querySelectorAll('li.d1-led-b');
+    var openAll = sec.getAttribute('data-d1-ball') === '1';
     // Stance counts are taken within the active law filter, and law counts
     // within the active stance filter, so each pill's number is what tapping it
     // would show.
     var sc = { all: 0, supported: 0, opposed: 0, neutral: 0 };
-    var lc = { all: 0, law: 0, not: 0 };
+    var lc = { all: 0, law: 0, not: 0, exec: 0 };
     for (var i = 0; i < cards.length; i++) {
       var card = cards[i];
       var st = stanceOfCard(card);
@@ -2405,10 +2538,18 @@
       var lawOk = f === 'all' || card.getAttribute('data-pdx-law') === f;
       var stOk = sf === 'all' || st === sf;
       if (lawOk) { sc.all++; sc[st]++; }
-      if (stOk) { lc.all++; if (card.getAttribute('data-pdx-law') === 'law') lc.law++; else lc.not++; }
+      if (stOk) { lc.all++; var lg = card.getAttribute('data-pdx-law'); if (lg === 'law') lc.law++; else if (lg === 'exec') lc.exec++; else lc.not++; }
       var ok = lawOk && stOk;
       card.hidden = !ok;
       if (ok) shown++;
+      // Paging only hides; filters and counts above still read the full set.
+      card.classList.toggle('d1-bpg-off', ok && shown > BILL_PAGE && !openAll);
+    }
+    var moreB = sec.querySelector('[data-d1-bmore]');
+    if (moreB) {
+      moreB.hidden = shown <= BILL_PAGE;
+      moreB.textContent = openAll ? 'Show fewer' : 'Show more (' + (shown - BILL_PAGE) + ')';
+      moreB.setAttribute('aria-expanded', openAll ? 'true' : 'false');
     }
     for (var a = 0; a < stabs.length; a++) {
       var sn = stabs[a].querySelector('.d1-led-lawtabn');
@@ -2424,7 +2565,7 @@
     var bands = sec.querySelectorAll('.d1-led-mband');
     for (var b = 0; b < bands.length; b++) {
       var any = false, bc = bands[b].querySelectorAll('li.d1-led-b');
-      for (var j = 0; j < bc.length; j++) if (!bc[j].hidden) any = true;
+      for (var j = 0; j < bc.length; j++) if (!bc[j].hidden && !bc[j].classList.contains('d1-bpg-off')) any = true;
       bands[b].hidden = !any;
     }
     var none = sec.querySelector('[data-d1-lawnone]');
@@ -2516,16 +2657,20 @@
     var more = pg.querySelector('[data-d1-pgmore]');
     var total = 0;
     for (var k = 0; k < rows.length; k++) if (!rows[k].hidden) total++;
-    pg.hidden = total <= PAGE && !q && !st;
+    // 15 rows by default; one tap on "Show all N" opens the whole band, and
+    // the same button reads "Show fewer" to fold it back to 15. N is the
+    // count that matches the band's own search / state filter.
+    var expanded = shown > PAGE && vis > PAGE;
+    pg.hidden = match <= PAGE && !expanded;
     if (note) {
       note.textContent = match
         ? 'Showing ' + vis + ' of ' + match + ((q || st) ? ' matching' : '')
         : 'No politicians match.';
     }
     if (more) {
-      var left = match - vis;
-      more.hidden = left <= 0;
-      more.textContent = 'Show ' + Math.min(PAGE, Math.max(left, 0)) + ' more';
+      more.hidden = match <= PAGE && !expanded;
+      more.textContent = expanded ? 'Show fewer' : ('Show all ' + match);
+      more.setAttribute('aria-expanded', expanded ? 'true' : 'false');
     }
   }
   function applyAllBuckets() {
@@ -2578,12 +2723,24 @@
         ev.preventDefault();
         return;
       }
+      var bmore = t.closest('[data-d1-bmore]');
+      if (bmore) {
+        var msec = bmore.closest('.d1-led-meas');
+        if (msec) {
+          var openNow = msec.getAttribute('data-d1-ball') !== '1';
+          msec.setAttribute('data-d1-ball', openNow ? '1' : '0');
+          applyLawFilter(msec);
+          if (!openNow && msec.scrollIntoView) msec.scrollIntoView({ block: 'start' });
+        }
+        ev.preventDefault();
+        return;
+      }
       var more = t.closest('[data-d1-pgmore]');
       if (more) {
         var b = bucketOf(more);
         if (b) {
           var cur = parseInt(b.getAttribute('data-d1-pgshown') || '', 10) || PAGE;
-          b.setAttribute('data-d1-pgshown', String(cur + PAGE));
+          b.setAttribute('data-d1-pgshown', String(cur > PAGE ? PAGE : 1000000));
           applyBucket(b);
         }
         ev.preventDefault();
@@ -2688,10 +2845,14 @@
         // reader about one step rather than about the bill. It now says whether
         // the bill itself became law, off the bill index's own status.
         '<span class="d1-led-law is-' + esc(st.group) + (st.kind ? ' is-' + esc(st.kind) : '') + '"' +
-          ' data-pdx-law-pill="' + esc(bid) + '">' + esc(st.label) + '</span>' +
+          ' data-pdx-law-pill="' + esc(bid) + '"' +
+          (m.status ? ' data-pdx-law-raw="' + esc(m.status) + '"' : '') +
+          (m.exec ? ' data-pdx-law-exec="1"' : '') +
+          (m.measureType ? ' data-pdx-law-type="' + esc(m.measureType) + '"' : '') +
+          (m.chamber ? ' data-pdx-law-ch="' + esc(m.chamber) + '"' : '') + '>' + esc(st.label) + '</span>' +
         (function () {
           var tn = topicTouchCount(_official, bid, led.key || '');
-          var mst = stanceOfMeasure(m);
+          var mst = stanceOfMeasure(m, led.key || '');
           return stanceBadgeHtml(mst) + '<span class="d1-led-touch' + (tn > 1 ? ' is-multi' : '') + '" data-pdx-touch-badge="' + esc(bid) + '" data-pdx-touch-key="' + esc(led.key || '') + '" data-pdx-touch-n="' + tn + '" title="' + esc(touchTitle(tn)) + '">' + esc(touchLabel(tn)) + '</span>';
         }()) +
         // THE WHY-LINE. Under the label it qualifies and above everything the row
@@ -2724,6 +2885,7 @@
       '<p class="d1-led-msub">Every bill on file that touches this topic, with where each one stands.</p>' +
       lawFilterHtml(led) +
       measureBands(led.measures).map(function (b) { return bandOf(b, led.key); }).join('') +
+      '<button type="button" class="d1-led-pgmore d1-led-bmore" data-d1-bmore aria-expanded="false" hidden>Show more</button>' +
       // HOW TO READ THIS PAGE. The explainer that used to sit between the heading and
       // the first card now sits at the bottom, closed. Same words; the page opens on
       // the measures instead of on a paragraph about the badges.
@@ -2932,7 +3094,7 @@
   // ══════════════════════════════════════════════════════════════════════════
   // OPEN ANY TRACKED KEY
   // ══════════════════════════════════════════════════════════════════════════
-  // The shelf stays thirteen cores, because thirteen is what a reader can scan.
+  // The shelf stays fourteen cores, so a reader can scan it.
   // What thirteen chips cannot be is the whole register — 121 keys — so the desk
   // also carries a control that opens ANY tracked key by name. Every published key
   // now also sits under exactly one core (see the parent table in
@@ -3039,7 +3201,7 @@
   }
 
   // ── THE SUB-KEY SHELF ─────────────────────────────────────────────────────
-  // A bundle is thirteen curated groups of keys, and the ledger reads ONE key: a
+  // A bundle is fourteen curated groups of keys, and the ledger reads ONE key: a
   // person's formal record on `housing` and on `tariffs_china` are two different
   // records and merging them into a bundle-level band would be a characterisation
   // nothing in the engine produced. So a bundle prints its member keys and the

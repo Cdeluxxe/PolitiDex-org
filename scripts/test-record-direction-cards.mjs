@@ -37,7 +37,9 @@ import vm from "node:vm";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const FILES = ["stance-helpers.js", "consistency.js", "say-vs-do.js",
                "voting-record.js", "receipt-cards.js"];
-const SRC_FILES = FILES.map((f) => [f, readFileSync(join(ROOT, f), "utf8")]);
+// The shipped table is empty since Dec 29, 2026; list one fixture key in the sandbox.
+const withNoPole = (f, src) => f === "stance-helpers.js" ? src.replace("var _RD_NO_POLE = {", "var _RD_NO_POLE = {\n      guard_authority: 1,") : src;
+const SRC_FILES = FILES.map((f) => [f, withNoPole(f, readFileSync(join(ROOT, f), "utf8"))]);
 
 // ── Fixtures ─────────────────────────────────────────────────────────────────
 // One member with no stated positions and a deep record, built so that every
@@ -55,7 +57,7 @@ const LABELS = {
   immigration:          "🛬 Immigration Levels",
   gun_rights:           "🔫 Gun Rights",
   rights_safety_balance:"⚖️ Rights + Common-Sense Safety",
-  war_powers:           "⚔️ Congress and War Powers",
+  guard_authority:           "🪖 Who Commands the National Guard",
   healthcare:           "🏥 Health Care",
 };
 
@@ -72,7 +74,7 @@ const LOPSIDED    = "gun_rights";            // 6 judged, 5 procedural / 1 full 
                                              //   a split by the old curator-weight
                                              //   sums, and uncitable either way
 const BALANCE_KEY = "rights_safety_balance"; // suppressed: no pole to advance
-const NO_POLE_KEY = "war_powers";            // suppressed: contested authority
+const NO_POLE_KEY = "guard_authority";            // suppressed: contested authority
 const SPOKEN_KEY  = "healthcare";            // a stated position exists
 
 let seq = 0;

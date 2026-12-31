@@ -23,15 +23,15 @@
     "UT"
   ],
   "summary": {
-    "total": 948,
+    "total": 959,
     "house": 0,
-    "state_legislators": 948,
-    "priority_state_legislators": 656,
-    "remaining_state_legislators": 292,
+    "state_legislators": 959,
+    "priority_state_legislators": 652,
+    "remaining_state_legislators": 307,
     "by_state": {
-      "MT": 146,
-      "ND": 136,
-      "NM": 99,
+      "MT": 132,
+      "ND": 135,
+      "NM": 110,
       "SD": 102,
       "AZ": 84,
       "WY": 89,
@@ -39,39 +39,31 @@
       "ID": 99,
       "NE": 45,
       "NV": 52,
-      "UT": 0
+      "UT": 15
     }
   },
   "queue": [
     "albus_mt",
-    "barker_mt",
-    "baum_mt",
     "beard_mt",
     "bedey_mt",
     "bennett_mt",
-    "bogner_mt",
     "boldman_mt",
     "brewster_mt",
-    "buttrey_mt",
     "byrne_mt",
     "caferro_mt",
     "caleb_hinkle_mt",
     "carter_mt",
     "chip_fitzpatrick_mt",
-    "close_mt",
     "cochran_mt",
     "cohenour_mt",
     "crowe_mt",
     "cuffe_mt",
     "cunningham_mt",
     "curdy_mt",
-    "daniel_zolnikov_mt",
     "darling_mt",
     "demarois_mt",
     "deming_mt",
-    "dunwell_mt",
     "duram_mt",
-    "ellis_mt",
     "elverum_mt",
     "emrich_mt",
     "esp_mt",
@@ -80,17 +72,13 @@
     "falk_mt",
     "fern_mt",
     "fielder_mt",
-    "fire_thunder_mt",
-    "fitzpatrick_mt",
     "fox_mt",
-    "france_mt",
     "fuller_mt",
     "fyant_mt",
     "galt_mt",
     "george_nikolakakos_mt",
     "gillespie_mt",
     "gillette_mt",
-    "gist_mt",
     "glimm_mt",
     "gregg_mt",
     "griffith_mt",
@@ -103,7 +91,6 @@
     "hunter_mt",
     "isaly_mt",
     "john_fitzpatrick_mt",
-    "jones_mt",
     "joy_mt",
     "karlen_mt",
     "kassmier_mt",
@@ -112,7 +99,6 @@
     "kerr_carpenter_mt",
     "klakken_mt",
     "kmetz_mt",
-    "kortum_mt",
     "lammers_mt",
     "laura_smith_mt",
     "lee_mt",
@@ -237,7 +223,6 @@
     "heilman_nd",
     "heinert_nd",
     "henderson_nd",
-    "hendrix_nd",
     "holle_nd",
     "hoverson_nd",
     "ista_nd",
@@ -325,9 +310,11 @@
     "weston_nd",
     "wobbema_nd",
     "wolff_nd",
+    "abby_christine_foster_nm",
     "abeyta_nm",
     "alan_martinez_nm",
     "anaya_nm",
+    "andrea_r_reeb_nm",
     "andrea_romero_nm",
     "andres_romero_nm",
     "anita_gonzales_nm",
@@ -348,7 +335,9 @@
     "chandler_nm",
     "charley_nm",
     "chatfield_nm",
+    "chriselle_verene_martinez_nm",
     "david_gallegos_nm",
+    "david_l_mooney_nm",
     "de_la_cruz_nm",
     "dixon_nm",
     "doreen_gallegos_nm",
@@ -361,6 +350,7 @@
     "gurrola_nm",
     "hall_nm",
     "hamblen_nm",
+    "heather_scott_ellison_nm",
     "henry_nm",
     "herndon_nm",
     "hickey_nm",
@@ -376,6 +366,7 @@
     "joshua_sanchez_nm",
     "lanier_nm",
     "lara_nm",
+    "leanne_gandy_nm",
     "lente_nm",
     "little_nm",
     "lopez_nm",
@@ -399,13 +390,17 @@
     "pinto_nm",
     "pope_nm",
     "ramos_nm",
+    "raul_s_turrieta_nm",
+    "rickie_allen_gonzales_nm",
     "roybal_caballero_nm",
     "rubio_nm",
+    "sarah_boses_nm",
     "sarinana_nm",
     "scott_nm",
     "sedillo_lopez_nm",
     "sena_cortez_nm",
     "serrato_nm",
+    "seth_h_martin_nm",
     "sharer_nm",
     "shendo_nm",
     "silva_nm",
@@ -413,6 +408,7 @@
     "soules_nm",
     "stefanics_nm",
     "steinborn_nm",
+    "stephen_ryan_dodson_nm",
     "szczepanski_nm",
     "thomson_nm",
     "thornton_nm",
@@ -990,27 +986,28 @@
     "steinbeck_nv",
     "taylor_nv",
     "torres_fossett_nv",
-    "yeager_nv"
+    "yeager_nv",
+    "blake_townsend",
+    "bob_j_stevenson_ut",
+    "celeste_johnson",
+    "david_chappell",
+    "drew_howells",
+    "jess_birtcher",
+    "jr_bird",
+    "kim_james",
+    "liz_oates",
+    "michael_finch",
+    "ofa_matagi",
+    "phil_graves",
+    "sheldon_birch",
+    "stephanie_hollist",
+    "zane_woolstenhulme"
   ],
   "house": [],
   "state_legislators": [
     {
       "politician_id": "albus_mt",
       "name": "Eric Albus",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
-      "politician_id": "barker_mt",
-      "name": "Brad Barker",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
-      "politician_id": "baum_mt",
-      "name": "Denise Baum",
       "state": "MT",
       "priority_state": true,
       "office": "Montana State Representative"
@@ -1037,13 +1034,6 @@
       "office": "Montana State Representative"
     },
     {
-      "politician_id": "bogner_mt",
-      "name": "Ken Bogner",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Senator"
-    },
-    {
       "politician_id": "boldman_mt",
       "name": "Ellie Boldman",
       "state": "MT",
@@ -1053,13 +1043,6 @@
     {
       "politician_id": "brewster_mt",
       "name": "Larry Brewster",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
-      "politician_id": "buttrey_mt",
-      "name": "Ed Buttrey",
       "state": "MT",
       "priority_state": true,
       "office": "Montana State Representative"
@@ -1095,13 +1078,6 @@
     {
       "politician_id": "chip_fitzpatrick_mt",
       "name": "Chip Fitzpatrick",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
-      "politician_id": "close_mt",
-      "name": "Brian Close",
       "state": "MT",
       "priority_state": true,
       "office": "Montana State Representative"
@@ -1149,13 +1125,6 @@
       "office": "Montana State Senator"
     },
     {
-      "politician_id": "daniel_zolnikov_mt",
-      "name": "Daniel Zolnikov",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Senator"
-    },
-    {
       "politician_id": "darling_mt",
       "name": "Julie Darling",
       "state": "MT",
@@ -1177,25 +1146,11 @@
       "office": "Montana State Representative"
     },
     {
-      "politician_id": "dunwell_mt",
-      "name": "Mary Ann Dunwell",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Senator"
-    },
-    {
       "politician_id": "duram_mt",
       "name": "Neil Duram",
       "state": "MT",
       "priority_state": true,
       "office": "Montana State Representative"
-    },
-    {
-      "politician_id": "ellis_mt",
-      "name": "Janet Ellis",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Senator"
     },
     {
       "politician_id": "elverum_mt",
@@ -1254,29 +1209,8 @@
       "office": "Montana State Representative"
     },
     {
-      "politician_id": "fire_thunder_mt",
-      "name": "Katie Fire Thunder",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
-      "politician_id": "fitzpatrick_mt",
-      "name": "Steve Fitzpatrick",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
       "politician_id": "fox_mt",
       "name": "Mike Fox",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
-      "politician_id": "france_mt",
-      "name": "Tom France",
       "state": "MT",
       "priority_state": true,
       "office": "Montana State Representative"
@@ -1319,13 +1253,6 @@
     {
       "politician_id": "gillette_mt",
       "name": "Jane Gillette",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
-      "politician_id": "gist_mt",
-      "name": "Steve Gist",
       "state": "MT",
       "priority_state": true,
       "office": "Montana State Representative"
@@ -1415,13 +1342,6 @@
       "office": "Montana State Representative"
     },
     {
-      "politician_id": "jones_mt",
-      "name": "Llew Jones",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
       "politician_id": "joy_mt",
       "name": "Denise Joy",
       "state": "MT",
@@ -1473,13 +1393,6 @@
     {
       "politician_id": "kmetz_mt",
       "name": "Greg Kmetz",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
-      "politician_id": "kortum_mt",
-      "name": "Kelly Kortum",
       "state": "MT",
       "priority_state": true,
       "office": "Montana State Representative"
@@ -2353,13 +2266,6 @@
       "office": "North Dakota State Representative"
     },
     {
-      "politician_id": "hendrix_nd",
-      "name": "Jared Hendrix",
-      "state": "ND",
-      "priority_state": true,
-      "office": "North Dakota State Representative"
-    },
-    {
       "politician_id": "holle_nd",
       "name": "Dawson Holle",
       "state": "ND",
@@ -2969,6 +2875,13 @@
       "office": "North Dakota State Representative"
     },
     {
+      "politician_id": "abby_christine_foster_nm",
+      "name": "Abby Christine Foster",
+      "state": "NM",
+      "priority_state": true,
+      "office": "New Mexico State Representative"
+    },
+    {
       "politician_id": "abeyta_nm",
       "name": "Paulene Abeyta",
       "state": "NM",
@@ -2985,6 +2898,13 @@
     {
       "politician_id": "anaya_nm",
       "name": "Marianna Anaya",
+      "state": "NM",
+      "priority_state": true,
+      "office": "New Mexico State Representative"
+    },
+    {
+      "politician_id": "andrea_r_reeb_nm",
+      "name": "Andrea R Reeb",
       "state": "NM",
       "priority_state": true,
       "office": "New Mexico State Representative"
@@ -3130,11 +3050,25 @@
       "office": "New Mexico State Representative"
     },
     {
+      "politician_id": "chriselle_verene_martinez_nm",
+      "name": "Chriselle Verene Martinez",
+      "state": "NM",
+      "priority_state": true,
+      "office": "New Mexico State Representative"
+    },
+    {
       "politician_id": "david_gallegos_nm",
       "name": "David Gallegos",
       "state": "NM",
       "priority_state": true,
       "office": "New Mexico State Senator"
+    },
+    {
+      "politician_id": "david_l_mooney_nm",
+      "name": "David L Mooney",
+      "state": "NM",
+      "priority_state": true,
+      "office": "New Mexico State Representative"
     },
     {
       "politician_id": "de_la_cruz_nm",
@@ -3219,6 +3153,13 @@
       "state": "NM",
       "priority_state": true,
       "office": "New Mexico State Senator"
+    },
+    {
+      "politician_id": "heather_scott_ellison_nm",
+      "name": "Heather Scott Ellison",
+      "state": "NM",
+      "priority_state": true,
+      "office": "New Mexico State Representative"
     },
     {
       "politician_id": "henry_nm",
@@ -3321,6 +3262,13 @@
     {
       "politician_id": "lara_nm",
       "name": "Ray Lara",
+      "state": "NM",
+      "priority_state": true,
+      "office": "New Mexico State Representative"
+    },
+    {
+      "politician_id": "leanne_gandy_nm",
+      "name": "Leanne Gandy",
       "state": "NM",
       "priority_state": true,
       "office": "New Mexico State Representative"
@@ -3487,6 +3435,20 @@
       "office": "New Mexico State Senator"
     },
     {
+      "politician_id": "raul_s_turrieta_nm",
+      "name": "Raul S Turrieta",
+      "state": "NM",
+      "priority_state": true,
+      "office": "New Mexico State Representative"
+    },
+    {
+      "politician_id": "rickie_allen_gonzales_nm",
+      "name": "Rickie Allen Gonzales II",
+      "state": "NM",
+      "priority_state": true,
+      "office": "New Mexico State Representative"
+    },
+    {
       "politician_id": "roybal_caballero_nm",
       "name": "Pat Roybal Caballero",
       "state": "NM",
@@ -3496,6 +3458,13 @@
     {
       "politician_id": "rubio_nm",
       "name": "Angelica Rubio",
+      "state": "NM",
+      "priority_state": true,
+      "office": "New Mexico State Representative"
+    },
+    {
+      "politician_id": "sarah_boses_nm",
+      "name": "Sarah Boses",
       "state": "NM",
       "priority_state": true,
       "office": "New Mexico State Representative"
@@ -3531,6 +3500,13 @@
     {
       "politician_id": "serrato_nm",
       "name": "Linda Serrato",
+      "state": "NM",
+      "priority_state": true,
+      "office": "New Mexico State Representative"
+    },
+    {
+      "politician_id": "seth_h_martin_nm",
+      "name": "Seth H Martin",
       "state": "NM",
       "priority_state": true,
       "office": "New Mexico State Representative"
@@ -3583,6 +3559,13 @@
       "state": "NM",
       "priority_state": true,
       "office": "New Mexico State Senator"
+    },
+    {
+      "politician_id": "stephen_ryan_dodson_nm",
+      "name": "Stephen Ryan Dodson",
+      "state": "NM",
+      "priority_state": true,
+      "office": "New Mexico State Representative"
     },
     {
       "politician_id": "szczepanski_nm",
@@ -7376,7 +7359,7 @@
       "name": "Danielle Gallant",
       "state": "NV",
       "priority_state": false,
-      "office": "Nevada State Assembly Member"
+      "office": "Nevada State Senator"
     },
     {
       "politician_id": "gonzalez_nv",
@@ -7629,6 +7612,111 @@
       "state": "NV",
       "priority_state": false,
       "office": "Nevada State Assembly Member"
+    },
+    {
+      "politician_id": "blake_townsend",
+      "name": "Blake Townsend",
+      "state": "UT",
+      "priority_state": false,
+      "office": "Utah State Representative"
+    },
+    {
+      "politician_id": "bob_j_stevenson_ut",
+      "name": "Bob J Stevenson",
+      "state": "UT",
+      "priority_state": false,
+      "office": "Utah State Representative"
+    },
+    {
+      "politician_id": "celeste_johnson",
+      "name": "Celeste T. Johnson",
+      "state": "UT",
+      "priority_state": false,
+      "office": "Utah State Representative"
+    },
+    {
+      "politician_id": "david_chappell",
+      "name": "David Chappell",
+      "state": "UT",
+      "priority_state": false,
+      "office": "Utah State Representative"
+    },
+    {
+      "politician_id": "drew_howells",
+      "name": "Drew Howells",
+      "state": "UT",
+      "priority_state": false,
+      "office": "Utah State Representative"
+    },
+    {
+      "politician_id": "jess_birtcher",
+      "name": "Jess Birtcher",
+      "state": "UT",
+      "priority_state": false,
+      "office": "Utah State Representative"
+    },
+    {
+      "politician_id": "jr_bird",
+      "name": "JR Bird",
+      "state": "UT",
+      "priority_state": false,
+      "office": "Utah State Representative"
+    },
+    {
+      "politician_id": "kim_james",
+      "name": "Kim James",
+      "state": "UT",
+      "priority_state": false,
+      "office": "Utah State Representative"
+    },
+    {
+      "politician_id": "liz_oates",
+      "name": "Liz Oates",
+      "state": "UT",
+      "priority_state": false,
+      "office": "Utah State Representative"
+    },
+    {
+      "politician_id": "michael_finch",
+      "name": "Michael E. Finch",
+      "state": "UT",
+      "priority_state": false,
+      "office": "Utah State Representative"
+    },
+    {
+      "politician_id": "ofa_matagi",
+      "name": "Ofa Matagi",
+      "state": "UT",
+      "priority_state": false,
+      "office": "Utah State Representative"
+    },
+    {
+      "politician_id": "phil_graves",
+      "name": "Phil Graves",
+      "state": "UT",
+      "priority_state": false,
+      "office": "Utah State Representative"
+    },
+    {
+      "politician_id": "sheldon_birch",
+      "name": "Sheldon Birch",
+      "state": "UT",
+      "priority_state": false,
+      "office": "Utah State Representative"
+    },
+    {
+      "politician_id": "stephanie_hollist",
+      "name": "Stephanie Hollist",
+      "state": "UT",
+      "priority_state": false,
+      "office": "Utah State Senator"
+    },
+    {
+      "politician_id": "zane_woolstenhulme",
+      "name": "Zane Woolstenhulme",
+      "state": "UT",
+      "priority_state": false,
+      "office": "Utah State Representative"
     }
   ]
 }

@@ -868,8 +868,8 @@
   // library is unchanged while mode === 'library'.
   var BILL_STATUS = {
     introduced: 'Introduced', passed_house: 'Passed House', passed_senate: 'Passed Senate',
-    enacted: 'Enacted', failed: 'Failed', vetoed: 'Vetoed', pending: 'Pending',
-    adopted: 'Adopted', confirmed: 'Confirmed', passed_both: 'Passed both chambers'
+    enacted: 'Enacted', failed: 'Failed', vetoed: 'Passed Congress, vetoed', pending: 'Pending',
+    adopted: 'Adopted', agreed_to: 'Adopted', confirmed: 'Confirmed', passed_both: 'Passed both chambers'
   };
   var _billFilters = { congress: '', chamber: '', status: '', issue: '', category: '', followed: false, phase: '', jurisdiction: '', state: '', session: '', branch: '', statusBucket: '', sub: '' };
   var _billSort = 'recent';   // recent | oldest | number | status
@@ -934,7 +934,21 @@
     return d || String(a.number || '').localeCompare(String(b.number || ''), undefined, { numeric: true });
   }
 
-  function billStatusLabel(s) { return BILL_STATUS[s] || (s ? String(s).replace(/_/g, ' ') : ''); }
+  function plainStatus(st, m) {
+    st = String(st || ''); m = m || {};
+    var num = String(m.number || m.n || ''), type = String(m.measureType || m.type || ''), ch = String(m.chamber || m.c || '').toLowerCase();
+    var sit = String(m.sit || m.sitting || m.congress || m.s || '');
+    if (st === 'vetoed') return (ch && !/^(house|senate|joint|executive)$/.test(ch)) || (sit && !/^\d+$/.test(sit)) ? 'Passed the Legislature, vetoed' : 'Passed Congress, vetoed';
+    if ((st === 'enacted' || st === 'issued') && (ch === 'executive' || /^(executive_order|proclamation|memorandum|directive|executive_action)$/.test(type))) return 'Issued';
+    if (/^[HS]\.?\s*Con\.?\s*Res/i.test(num)) {
+      if (/^(adopted|agreed_to|passed_both|enacted)$/.test(st)) return "Adopted (doesn't go to the president)";
+      if (st === 'passed_house') return 'Passed House';
+      if (st === 'passed_senate') return 'Passed Senate';
+    }
+    if (st === 'agreed_to' || st === 'adopted') return 'Adopted';
+    return '';
+  }
+  function billStatusLabel(s, b) { return (b && plainStatus(s, b)) || BILL_STATUS[s] || (s ? String(s).replace(/_/g, ' ') : ''); }
   function billChamberLabel(c) {
     return c === 'house' ? 'House' : c === 'senate' ? 'Senate' : c === 'joint' ? 'Joint' : c === 'court' ? 'Court' : (c || '');
   }
@@ -943,7 +957,7 @@
   // Group the fine-grained issue keys into a handful of scannable topics, each with
   // an icon. Powers the card category label and the one-tap topic filter. Additive:
   // a key not listed here simply has no category (no chip shown).
-  //   `color` IS NO LONGER THE SOURCE OF THE COLOUR. These thirteen topics are the
+  //   `color` IS NO LONGER THE SOURCE OF THE COLOUR. These fourteen topics are the
   // rollups issue-colors.js declares a parent core issue for, and tintStyle() above
   // takes the colour from there, so the Economy filter is the same amber as
   // /issue/cost_living and a bill letterhead's Economy chip. The hexes below are
@@ -1155,7 +1169,7 @@
     b._hay = [
       b.number || '', b.title || '', b.shortTitle || '', b.summary || '', b.keywords || '',
       b.sponsors || '', sittingLabel(billSittingOf(b)), b.state ? stateName(b.state) : '',
-      billStatusLabel(b.status),
+      billStatusLabel(b.status, b),
       keys.map(issueLabel).join(' '),
       Object.keys(branches).map(branchLabel).join(' ')
     ].join(' ').toLowerCase();
@@ -1177,7 +1191,7 @@
     return false;
   }
 
-  // Canonical branches: the 13 core issues in PDXIssueColors order.
+  // Canonical branches: the 14 core issues in PDXIssueColors order.
   function branchOrder() {
     var IC = G('PDXIssueColors');
     try { if (IC && typeof IC.coreOrder === 'function') return IC.coreOrder(); } catch (e) {}
@@ -1318,7 +1332,7 @@
     var ref = (b.id != null) ? b.id : b.number;
     var href = billHrefOf(b);
     var bucket = billStatusBucket(b.status);
-    var status = b.status ? '<span class="dlib-bill-status dlib-bs-' + esc(b.status) + ' dlib-sb-' + bucket + '">' + esc(billStatusLabel(b.status)) + '</span>' : '';
+    var status = b.status ? '<span class="dlib-bill-status dlib-bs-' + esc(b.status) + ' dlib-sb-' + bucket + '">' + esc(billStatusLabel(b.status, b)) + '</span>' : '';
     var ordered = orderedBillKeys(b);
     var pills = ordered.slice(0, 3).map(function (k) {
       return '<span class="dlib-row-pill"' + tintAttr(k) + '>' + esc(issueLabel(k)) + '</span>';
@@ -1363,7 +1377,7 @@
         return '<a class="dlib-spot-card" href="' + escAttr(href) + '" data-bill="' + escAttr(String(b.id != null ? b.id : b.number)) + '" data-bill-href="' + escAttr(href) + '" data-spot-kind="' + pick.kind + '"' + (k0 ? tintAttr(k0) : '') + '>' +
           badge +
           '<span class="dlib-spot-top"><span class="dlib-row-num">' + esc(b.number) + '</span>' +
-          '<span class="dlib-bill-status dlib-bs-' + esc(b.status) + ' dlib-sb-' + billStatusBucket(b.status) + '">' + esc(billStatusLabel(b.status)) + '</span></span>' +
+          '<span class="dlib-bill-status dlib-bs-' + esc(b.status) + ' dlib-sb-' + billStatusBucket(b.status) + '">' + esc(billStatusLabel(b.status, b)) + '</span></span>' +
           '<span class="dlib-spot-title">' + esc(billShownTitle(b)) + '</span>' +
           '<span class="dlib-row-meta">' + esc(sittingLabel(billSittingOf(b))) + '</span>' +
         '</a>';
@@ -1892,7 +1906,7 @@
   function topicCardHtml(h) {
     var d = TOPIC_DIR[h.dir];
     var sit = /^\d+$/.test(h.sitting) ? h.sitting + 'th Congress' : h.sitting;
-    var meta = [sit, billChamberLabel(h.chamber), billStatusLabel(h.status)]
+    var meta = [sit, billChamberLabel(h.chamber), billStatusLabel(h.status, h)]
       .filter(Boolean).join(' · ');
     return '<li class="dlib-tbill' + (d ? ' is-' + d.id : '') + '"' + (d ? ' data-dir="' + d.id + '"' : '') + '>' +
       (d ? '<span class="dlib-tdir is-' + d.id + '">' + esc(d.word) + '</span>' : '') +
@@ -2117,8 +2131,15 @@
   }
 
   // Plain-English one-line status ("at a glance") — no jargon.
+  function billConRes(b) { return /^[HS]\.?\s*Con\.?\s*Res/i.test(String((b && b.number) || '')); }
   function billGlance(b) {
+    var plain = plainStatus(b.status, b);
+    if (plain === 'Issued') return '✅ Issued';
+    if (b.status === 'vetoed') return '⛔ ' + plain;
+    if (plain) return '🏛️ ' + plain;
     switch (b.status) {
+      case 'passed_both': return '🏛️ Passed both chambers — not yet law';
+      case 'confirmed': return '✅ Confirmed';
       case 'enacted': return '✅ Signed into law';
       case 'passed_house': return '🏛️ Passed the House — not yet law';
       case 'passed_senate': return '🏛️ Passed the Senate — not yet law';
@@ -2137,6 +2158,8 @@
     var topic = cat ? cat.label.toLowerCase() : 'this area';
     if (t === 'mega') return 'Why it matters: a megabill like this rolls many separate decisions into a single vote — one yes or no can affect all ' + n + ' issues it touches at once.';
     if (t === 'omni') return 'Why it matters: this bill bundles ' + n + ' issues, so a vote on it is really a vote on several topics together.';
+    if (plainStatus(b.status, b) === 'Issued') return 'Why it matters: this executive action was issued and bears on ' + topic + ' policy.';
+    if (b.status === 'adopted' || b.status === 'agreed_to') return 'Why it matters: this one was adopted, a marker of where lawmakers stood on ' + topic + '.';
     if (b.status === 'enacted') return 'Why it matters: this one already became law, so it is shaping ' + topic + ' policy now.';
     if (b.status === 'failed' || b.status === 'vetoed') return 'Why it matters: this one did not make it into law — a marker of where lawmakers drew the line on ' + topic + '.';
     return 'Why it matters: a focused bill on ' + topic + ', still working its way through Congress.';
@@ -2146,13 +2169,20 @@
   // bad (red, for failed/vetoed). Compact so it wraps cleanly on phones.
   function billTimelineHtml(b) {
     var s = b.status || 'introduced', nodes;
-    if (s === 'enacted') nodes = [['Introduced', 'done'], ['Passed Congress', 'done'], ['Signed into law', 'done']];
+    var con = billConRes(b), end = con ? 'Adopted' : 'Signed into law', plain = plainStatus(s, b);
+    if (plain === 'Issued') nodes = [['Issued', 'done']];
+    else if (s === 'adopted' || s === 'agreed_to' || (con && /^Adopted/.test(plain))) nodes = con ? [['Introduced', 'done'], ['Passed Congress', 'done'], ['Adopted', 'done']] : [['Introduced', 'done'], ['Adopted', 'done']];
+    else if (s === 'passed_both') nodes = [['Introduced', 'done'], ['Passed both chambers', 'now'], ['Signed into law', 'todo']];
+    else if (s === 'confirmed') nodes = [['Nominated', 'done'], ['Confirmed', 'done']];
+    else if (s === 'vetoed') nodes = [['Introduced', 'done'], [plain.replace(', vetoed', ''), 'done'], ['Vetoed', 'bad']];
+    else if (con && (s === 'passed_house' || s === 'passed_senate')) nodes = [['Introduced', 'done'], [plain, 'now'], [end, 'todo']];
+    else if (s === 'enacted') nodes = [['Introduced', 'done'], ['Passed Congress', 'done'], ['Signed into law', 'done']];
     else if (s === 'passed_house') nodes = [['Introduced', 'done'], ['Passed the House', 'now'], ['Signed into law', 'todo']];
     else if (s === 'passed_senate') nodes = [['Introduced', 'done'], ['Passed the Senate', 'now'], ['Signed into law', 'todo']];
-    else if (s === 'vetoed') nodes = [['Introduced', 'done'], ['Passed Congress', 'done'], ['Vetoed', 'bad']];
     else if (s === 'failed') nodes = [['Introduced', 'done'], ['Failed', 'bad'], ['Signed into law', 'todo']];
     else if (s === 'pending') nodes = [['Introduced', 'done'], ['In committee', 'now'], ['Signed into law', 'todo']];
     else nodes = [['Introduced', 'now'], ['A chamber vote', 'todo'], ['Signed into law', 'todo']];
+    if (con) nodes = nodes.map(function (nd) { return nd[0] === 'Signed into law' ? [end, nd[1]] : nd; });
     var html = nodes.map(function (nd, i) {
       var bar = i > 0 ? '<span class="dlib-tl-bar dlib-tl-' + nodes[i - 1][1] + '"></span>' : '';
       return bar + '<span class="dlib-tl-node dlib-tl-' + nd[1] + '"><span class="dlib-tl-dot" aria-hidden="true"></span>' +
@@ -2180,7 +2210,7 @@
     var followed = billIsFollowed(b);
     var star = '<span class="dlib-bill-follow' + (followed ? ' is-on' : '') + '" data-follow="' + escAttr(String(ref)) + '" role="button" tabindex="0" ' +
       'aria-pressed="' + followed + '" aria-label="' + (followed ? 'Unfollow' : 'Follow') + ' this bill" title="' + (followed ? 'Following — click to unfollow' : 'Follow this bill') + '">' + (followed ? '★' : '☆') + '</span>';
-    var status = b.status ? '<span class="dlib-bill-status dlib-bs-' + esc(b.status) + '">' + esc(billStatusLabel(b.status)) + '</span>' : '';
+    var status = b.status ? '<span class="dlib-bill-status dlib-bs-' + esc(b.status) + '">' + esc(billStatusLabel(b.status, b)) + '</span>' : '';
 
     // Section breakdown: each of the bill's issue categories becomes a chip that jumps
     // to that Issue Spotlight. Chips carry their topic-category color so the bundle

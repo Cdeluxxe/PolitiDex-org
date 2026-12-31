@@ -143,6 +143,15 @@ if (base) {
   // Zero-stance House follow-up (Dec 28, 2026) adds first cards for the remaining sixty zero-card House members on purpose.
   const DAILY_DEC28B = ["kelly_morrison","chris_pappas","chris_smith","herbert_conaway","jefferson_van_drew","lamonica_mciver","nellie_pou","thomas_kean","george_latimer","joseph_morelle","nicole_malliotakis","nydia_velazquez","patrick_ryan","timothy_kennedy","david_taylor","joyce_beatty","marcy_kaptur","max_miller","michael_turner","robert_latta","shontel_brown","troy_balderson","warren_davidson","mark_tedford","maxine_dexter","valerie_hoyle","madeleine_dean","beth_van_duyne","brandon_gill","christian_menefee","henry_cuellar","john_carter","lloyd_doggett","marc_veasey","michael_cloud","pete_sessions","sylvia_garcia","troy_nehls","veronica_escobar","vicente_gonzalez","wesley_hunt","ben_cline","donald_beyer","eugene_vindman","james_walkinshaw","jennifer_kiggans","jennifer_mcclellan","john_mcguire","robert_wittman","becca_balint","dan_newhouse","marilyn_strickland","derrick_van_orden","gwen_moore","scott_fitzgerald","thomas_tiffany","tony_wied","carol_miller","riley_moore","harriet_hageman"];
   for (const k of DAILY_DEC28B) mine.add(k);
+  // Screenshot stance cards (Dec 28, 2026) add primary-source cards and remove Mike Haridopolos's news-only cards on purpose.
+  for (const k of ["melanie_stansbury", "zach_nunn", "cox", "burgum", "warren", "schiff", "luna", "slotkin", "kennedy_john", "murray", "duckworth", "mcclain", "andy_harris", "gabe_evans", "mike_haridopolos", "micah_beckwith", "ben_mcadams"]) mine.add(k);
+  // Zero-stance daily coverage (Dec 29, 2026) adds first cards for these eight Montana legislators on purpose.
+  const DAILY_DEC29 = ["barker_mt","baum_mt","buttrey_mt","daniel_zolnikov_mt","dunwell_mt","ellis_mt","fire_thunder_mt","fitzpatrick_mt"];
+  for (const k of DAILY_DEC29) mine.add(k);
+  // Daily coverage (Dec 30, 2026) adds first cards for Gina Hinojosa and six Montana legislators,
+  // and adds primary-source evidence or new cards for Abdul El-Sayed, Jon Ossoff, and James Talarico.
+  const DAILY_DEC30 = ["gina_hinojosa","gist_mt","france_mt","jones_mt","kortum_mt","close_mt","bogner_mt","abdul_el_sayed","jon_ossoff","james_talarico"];
+  for (const k of DAILY_DEC30) mine.add(k);
   ok(baseKeys.every((k) => mine.has(k) || JSON.stringify(B[k]) === JSON.stringify(S[k])), "every person on origin/main has identical cards");
   // Federal Word vs Action gap backfill Batch 2 (Dec 18, 2026) adds first curated cards on voted topics for these five House members on purpose.
   const FED_WVA_B2 = ["h_griffith", "suzanne_bonamici", "alma_adams", "glenn_grothman", "kweisi_mfume"];

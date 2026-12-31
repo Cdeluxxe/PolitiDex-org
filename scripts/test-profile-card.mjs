@@ -545,8 +545,7 @@ const THIN = thin.lines.join("\n");
      "parity: the caption carries the same breakdown counts as the image");
   ok(/41 mapped vote/.test(cap) && /5 of 8 testable/.test(cap),
      "parity: the caption carries the same coverage as the image");
-  ok(/2 tracked pledges/.test(cap) && /6 stances/.test(cap),
-     "parity: the caption counts pledges as coverage beside stances — how much WORD is on file, with no claim about how it turned out");
+  ok(!/tracked pledge/.test(cap) && /6 stances/.test(cap), "parity: the caption counts stances and no longer counts pledges");
   ok(/politidex\.fyi\/\?p=massie/.test(cap),
      "parity: the caption links the profile, so a reader can check every claim on the image");
   ok(/Check it yourself/.test(cap),
@@ -646,8 +645,7 @@ const THIN = thin.lines.join("\n");
      "proof: the cited cases are the issue labels PDXWordAction returned");
   // A card with agreements and no contradictions must not therefore look flawless.
   const gaps = PC._gapsOf(READS.thick);
-  ok(gaps.length >= 2 && gaps.some((g) => /no matching vote/.test(g.title)) && gaps.some((g) => /still open/.test(g.title)),
-     "proof: the gap list names untested positions AND open pledges, so a clean-looking record still shows what is unproven");
+  ok(gaps.some((g) => /no matching vote/.test(g.title)) && !gaps.some((g) => /still open/.test(g.title)), "proof: the gap list names untested positions and no open pledges");
   ok(gaps.every((g) => !/%/.test(g.title + g.action)),
      "proof: no gap line smuggles a rate back in");
   ok(/held against no one|counts for or against/.test(gaps.map((g) => g.action).join(" ")),
@@ -700,12 +698,8 @@ const THIN = thin.lines.join("\n");
   ok(!/\b6 \b/.test(PL) && !/\b3 broken\b/i.test(PL),
      "one-said: the tally's numbers do not reach the card by another route");
 
-  // The unresolved pledge: named as a gap, held against no one. This is the
-  // "broader evidence layer" an untested pledge belongs to.
-  ok((pl.d.gaps || []).some((g) => /1 tracked pledge still open/.test(g.title)),
-     "one-said: an unresolved pledge is named as a gap rather than counted as an OPEN column");
-  ok(pl.d.gaps.some((g) => /held against no one/i.test(g.action || "")),
-     "one-said: and the gap says outright that it counts against no one");
+  // The pledge tracker is retired: an unresolved pledge is not listed as a gap.
+  ok(!(pl.d.gaps || []).some((g) => /tracked pledge/.test(g.title)), "one-said: an unresolved pledge is not listed as a gap");
 
   // The caption tells the same story, in the same order.
   const cap = PC._caption(pl.d);
@@ -714,8 +708,7 @@ const THIN = thin.lines.join("\n");
      "one-said: the caption carries the pledge as the contradiction, with its sourced outcome");
   ok(!/receipts?\s*:/i.test(cap) && !/\d+\s+kept\b/i.test(cap),
      "one-said: and carries no tally");
-  ok(/2 stances · 2 tracked pledges/.test(cap),
-     "one-said: pledges are still counted as coverage — how much word is on file, which is the one place the word 'pledge' belongs");
+  ok(/2 stances/.test(cap) && !/tracked pledge/.test(cap), "one-said: coverage counts stances, not pledges");
 
   // And the hierarchy is intact: one signal on top, everything else supporting it.
   ok(/DOES WHAT THEY SAY MATCH WHAT THEY DO\?/.test(PL) && /MIXED RECORD/.test(PL.toUpperCase()),

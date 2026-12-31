@@ -56,13 +56,28 @@ check("Hey, I'm Compass.", js.includes("var HELLO = \"Hey, I'm Compass.\";"));
 check("warm self-introduction", js.includes("I'm here to help you find true north on PolitiDex, walk you through records, bills, or issues, and show you around."));
 check("Talk / Type / Just browsing buttons", /> Talk<\/button>/.test(js) && /> Type<\/button>/.test(js) && js.includes(">Just browsing</button>"));
 
-check("Truth bloom element + animation", js.includes("pdx-co-truth-bloom") && css.includes(".pdx-co-truth-bloom.is-bloom"));
-check("Truth lookup falls back to centered TRUTH", js.includes("fallback: true") && css.includes(".pdx-co-truth-bloom.is-fallback"));
-check("intro respects prefers-reduced-motion", /function playIntro\(\)[\s\S]*?prefersReducedMotion\(\)[\s\S]*?showWelcome/.test(js));
-check("intro cancelled by click-away / Escape / Just browsing", js.includes("pointerdown") && /ev\.key !== 'Escape'/.test(js) && js.includes("cancelIntro(true)"));
-check("intro seen flag pdx_compass_intro_seen_v1", js.includes("'pdx_compass_intro_seen_v1'"));
-check("waits for existing Welcome screen (coach + welcome overlay)", js.includes("pdx-first-visit-coach") && js.includes("pdx-welcome-overlay") && js.includes("pdx:coach-dismissed") && js.includes("pdx_coach_seen"));
-check("returning visitor beat ~600ms / after-welcome beat ~400ms", js.includes("RETURNING_MS = 600") && js.includes("AFTER_WELCOME_MS = 400"));
+{
+  const body = (name) => {
+    const i = js.indexOf("function " + name + "(");
+    return i < 0 ? "" : js.slice(i, js.indexOf("\n  }\n", i));
+  };
+  check("Compass card shows the emblem, greeting and both choices",
+    js.includes('pdx-co-hero-emblem') && js.includes("Hey, I&rsquo;m Compass. Welcome to PolitiDex.") &&
+    js.includes("Tap to let Compass introduce PolitiDex") && js.includes("Not right now"));
+  check("old second Compass greeting removed; Compass card replaces the Truth bloom",
+    !js.includes("function playIntro(") && !js.includes("className = 'pdx-co-truth-bloom'") && js.includes("function startHeroIntro("));
+  check("Compass card respects prefers-reduced-motion and closes immediately",
+    /@media \(prefers-reduced-motion: reduce\) \{\s*\.pdx-co-hero, \.pdx-co-followup \{ transition: none !important; \}/.test(css) &&
+    body("dockHero").includes("immediate || prefersReducedMotion()"));
+  check("intro cancelled by click-away / Escape / Just browsing", js.includes("pointerdown") && /ev\.key !== 'Escape'/.test(js) && js.includes("cancelIntro(true)"));
+  check("intro seen flag pdx_compass_intro_seen_v1", js.includes("'pdx_compass_intro_seen_v1'"));
+  check("Compass card goes before the Welcome screen (coach + welcome overlay)",
+    js.includes("pdx-first-visit-coach") && js.includes("pdx-welcome-overlay") && js.includes("pdx_coach_seen") &&
+    body("handOffToWelcome").includes("releaseWelcomeHold()") && body("handOffToWelcome").includes("coach._open('')"));
+  check("returning visitor beat ~600ms; no greeting queued after Welcome closes",
+    js.includes("RETURNING_MS = 600") && !js.includes("AFTER_WELCOME_MS") &&
+    !js.includes("function waitForWelcomeDismissal") && !js.includes("function weaveIntoWelcome"));
+}
 
 check("highlight ring + action pill", css.includes(".pdx-co-highlight") && js.includes("'Showing: ' + label"));
 check("smooth scroll to target", js.includes("scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth'"));
@@ -177,6 +192,47 @@ async function browserChecks() {
   const base = "http://127.0.0.1:" + port;
   let browser;
   const mode = () => document.getElementById("pdx-compass-overlay")?.getAttribute("data-mode");
+  const onboarding = () => {
+    const vis = (e) => {
+      if (!e || e.hidden) return false;
+      const c = getComputedStyle(e), r = e.getBoundingClientRect();
+      return c.display !== "none" && c.visibility !== "hidden" && Number(c.opacity) !== 0 && r.width > 0 && r.height > 0;
+    };
+    const o = document.getElementById("pdx-compass-overlay");
+    const h = document.getElementById("pdx-compass-hero");
+    const c = document.getElementById("pdx-first-visit-coach");
+    return {
+      hero: vis(h), coach: vis(c),
+      greeting: vis(o && o.querySelector(".pdx-co-welcome")) || vis(document.querySelector(".pdx-co-truth-bloom")),
+      followup: vis(document.getElementById("pdx-compass-followup")),
+      tour: document.documentElement.getAttribute("data-pdx-compass-tour") === "active",
+      pills: document.querySelectorAll("#pdx-compass-tourbar [data-tour-pill]").length,
+      mode: o && o.getAttribute("data-mode"),
+      hold: document.documentElement.getAttribute("data-pdx-compass-hold-welcome"),
+      emblem: !!(h && h.querySelector(".pdx-co-hero-emblem svg")),
+      text: h ? h.textContent.replace(/\s+/g, " ").trim() : "",
+      oldButton: c ? [...c.querySelectorAll(".pdx-co-tap-start, button")].filter((b) => b.matches(".pdx-co-tap-start") || /Tap to let Compass introduce PolitiDex/.test(b.textContent)).length : 0,
+      ask: !!(c && c.querySelector(".pdx-co-ask-compass")),
+      seen: localStorage.getItem("pdx_compass_intro_seen_v1"),
+      kind: sessionStorage.getItem("pdx_visit_kind"),
+      monitor: window.__onboarding || null
+    };
+  };
+  const monitor = () => {
+    const m = window.__onboarding = { overlap: false, heroes: 0 };
+    const seen = new WeakSet();
+    const scan = (records) => {
+      for (const r of records) for (const n of r.addedNodes) {
+        if (n.nodeType !== 1) continue;
+        const h = n.id === "pdx-compass-hero" ? n : n.querySelector("#pdx-compass-hero");
+        if (h && !seen.has(h)) { seen.add(h); m.heroes++; }
+      }
+      if (document.getElementById("pdx-compass-hero") && document.getElementById("pdx-first-visit-coach")) m.overlap = true;
+    };
+    new MutationObserver(scan).observe(document, { childList: true, subtree: true });
+  };
+  const J = (x) => JSON.stringify(x);
+  const quiet = (x) => !x.hero && !x.coach && !x.greeting && !x.followup;
   try {
     browser = await chromium.launch({ executablePath: exe, args: ["--no-sandbox"] });
     const coachDone = () => { localStorage.setItem("pdx_coach_seen", JSON.stringify({ v: 3, shows: 0, never: true })); };
@@ -190,18 +246,26 @@ async function browserChecks() {
       const early = await p.evaluate(mode);
       check("returning: orb mounts idle", early === "idle", early);
       await p.waitForTimeout(900);
-      const mid = await p.evaluate(() => ({ mode: document.getElementById("pdx-compass-overlay")?.getAttribute("data-mode"), bloom: document.querySelector(".pdx-co-truth-bloom")?.getAttribute("data-truth-source"), seen: localStorage.getItem("pdx_compass_intro_seen_v1") }));
-      check("returning: Truth intro plays after short beat", mid.mode === "intro" && mid.bloom === "page" && mid.seen === "1", JSON.stringify(mid));
+      await p.waitForFunction(() => {
+        const h = document.getElementById("pdx-compass-hero");
+        return !!h && h.classList.contains("is-in") && Number(getComputedStyle(h).opacity) > 0;
+      }, null, { timeout: 10000 }).catch(() => {});
+      const mid = await p.evaluate(onboarding);
+      check("returning, never met Compass: Compass card shows alone after short beat",
+        mid.hero && mid.emblem && !mid.coach && !mid.greeting && mid.seen === "1" && mid.text.includes("Hey, I’m Compass."), J(mid));
       await p.waitForTimeout(2200);
-      const after = await p.evaluate(() => ({ mode: document.getElementById("pdx-compass-overlay")?.getAttribute("data-mode"), q: document.getElementById("pdx-co-question")?.textContent, intro: !document.querySelector(".pdx-co-intro")?.hidden }));
-      check("returning: intro flows into welcome question", after.mode === "welcome" && after.q === "What's on your mind — a bill, an issue, someone in office?" && after.intro, JSON.stringify(after));
-      await p.click('.pdx-co-welcome [data-co="browse"]');
-      const quiet = await p.evaluate(mode);
-      check("Just browsing → quiet idle orb", quiet === "idle", quiet);
+      const after = await p.evaluate(onboarding);
+      check("returning: Compass card stays alone and does not show the old greeting",
+        after.hero && !after.coach && !after.greeting && !after.followup, J(after));
+      await p.click('#pdx-compass-hero [data-hero="dismiss"]');
+      await p.waitForTimeout(300);
+      const closed = await p.evaluate(onboarding);
+      check("Not right now for a returning visitor → quiet idle orb, no Welcome", closed.mode === "idle" && quiet(closed), J(closed));
+      await p.evaluate(() => sessionStorage.clear());
       await p.reload({ waitUntil: "domcontentloaded" });
       await p.waitForTimeout(2500);
-      const revisit = await p.evaluate(mode);
-      check("later visits stay quiet in the corner", revisit === "idle", revisit);
+      const revisit = await p.evaluate(onboarding);
+      check("later visits stay quiet in the corner", revisit.mode === "idle" && quiet(revisit), J(revisit));
 
       await p.evaluate(() => { const el = document.getElementById("hero-showcase"); if (el) el.hidden = false; });
       const guided = await p.evaluate(async () => {
@@ -220,29 +284,73 @@ async function browserChecks() {
 
     {
       const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      await ctx.addInitScript(monitor);
       const p = await ctx.newPage();
       await p.goto(base + "/index.html", { waitUntil: "domcontentloaded" });
+      await p.waitForSelector("#pdx-compass-hero", { timeout: 15000 });
       await p.waitForTimeout(1800);
-      const dismissHero = await p.$('#pdx-compass-hero [data-hero="dismiss"]');
-      if (dismissHero) { await dismissHero.click(); await p.waitForTimeout(900); }
+      await p.waitForFunction(() => {
+        const h = document.getElementById("pdx-compass-hero");
+        return !!h && h.classList.contains("is-in") && Number(getComputedStyle(h).opacity) > 0;
+      }, null, { timeout: 10000 }).catch(() => {});
+      const first = await p.evaluate(onboarding);
+      check("new visitor: Compass card shows first and holds Welcome", first.hero && first.emblem && !first.coach && !first.greeting && first.hold === "true", J(first));
+      await p.click('#pdx-compass-hero [data-hero="start"]');
+      await p.waitForFunction(() => document.documentElement.getAttribute("data-pdx-compass-tour") === "active" &&
+        document.querySelectorAll("#pdx-compass-tourbar [data-tour-pill]").length === 4, null, { timeout: 10000 }).catch(() => {});
+      const tapped = await p.evaluate(onboarding);
+      check("tapping Compass card closes it, opens Welcome and tours four directions",
+        !tapped.hero && tapped.coach && tapped.hold !== "true" && tapped.tour && tapped.pills === 4, J(tapped));
+      check("Welcome has no Compass start button after the tour begins", tapped.oldButton === 0, J(tapped));
+      await p.click("#pdx-first-visit-coach .pdxfc-x");
+      await p.waitForTimeout(3000);
+      const done = await p.evaluate(onboarding);
+      check("closing Welcome after the tour shows no second Compass greeting", quiet(done) && !done.tour && done.monitor.heroes === 1, J(done));
+      check("tour path: Compass card and Welcome never overlap", done.monitor.overlap === false, J(done));
+      await ctx.close();
+    }
+
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      await ctx.addInitScript(monitor);
+      const p = await ctx.newPage();
+      await p.goto(base + "/index.html", { waitUntil: "domcontentloaded" });
+      await p.waitForSelector("#pdx-compass-hero", { timeout: 15000 });
+      await p.waitForTimeout(500);
+      await p.click('#pdx-compass-hero [data-hero="dismiss"]');
+      await p.waitForTimeout(900);
       const woven = await p.evaluate(() => {
         const o = document.getElementById("pdx-compass-overlay");
         const orb = document.querySelector(".pdx-co-orb");
         const r = orb ? orb.getBoundingClientRect() : null;
         const top = r ? document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) : null;
+        const ask = document.querySelector("#pdx-first-visit-coach .pdx-co-ask-compass");
         return {
           coach: !!document.getElementById("pdx-first-visit-coach"),
           hold: document.documentElement.getAttribute("data-pdx-compass-hold-welcome"),
           over: !!o && o.classList.contains("pdx-co-over-welcome"),
           orbVisible: !!orb && getComputedStyle(orb).display !== "none" && !!r && r.width > 0,
           orbOnTop: !!(top && orb && (top === orb || orb.contains(top))),
-          cue: !!document.querySelector(".pdx-co-hear"),
+          ask: ask ? ask.textContent.trim() : "",
+          askAboveTiles: !!ask && ask.nextElementSibling === document.querySelector("#pdx-first-visit-coach .pdxfc-tiles"),
+          chat: !!(o && o.querySelector(".pdx-co-chat") && !o.querySelector(".pdx-co-chat").hidden),
           intro: document.querySelector("#pdx-first-visit-coach .pdxfc-intro")?.textContent || ""
         };
       });
-      check("new visitor: Welcome opens on its own, not held by Compass", woven.coach && woven.hold !== "true", JSON.stringify(woven));
-      check("new visitor: Compass woven into Welcome and reachable above it", woven.over && woven.orbVisible && woven.orbOnTop, JSON.stringify(woven));
+      const plain = await p.evaluate(onboarding);
+      check("Not right now: plain Welcome opens alone without a tour", woven.coach && woven.hold !== "true" && !plain.hero && !plain.tour && !plain.greeting && !plain.followup, J(plain));
+      check("plain Welcome has no Compass start button", plain.oldButton === 0, J(plain));
+      check("plain Welcome has a small Ask Compass link above the tiles", woven.ask === "Ask Compass" && woven.askAboveTiles, J(woven));
+      check("new visitor: Compass remains reachable above Welcome", woven.over && woven.orbVisible && woven.orbOnTop, J(woven));
       check("Welcome modal mentions Compass", /Compass/.test(woven.intro), woven.intro);
+      await p.evaluate(() => {
+        window.PDXCompassOverlay.replayIntro();
+        return null;
+      });
+      await p.waitForTimeout(400);
+      const guarded = await p.evaluate(onboarding);
+      check("Compass replay cannot open its card over Welcome", guarded.coach && !guarded.hero && !guarded.greeting, J(guarded));
+      await p.evaluate(() => localStorage.setItem("pdx_compass_intro_seen_v1", "1"));
       await p.click(".pdx-co-orb");
       await p.waitForTimeout(500);
       const opened = await p.evaluate(() => ({ mode: document.getElementById("pdx-compass-overlay")?.getAttribute("data-mode"), coach: !!document.getElementById("pdx-first-visit-coach") }));
@@ -251,34 +359,97 @@ async function browserChecks() {
     }
 
     {
-      // Mobile: drawer hides orb, textarea input, compact resting orb, keyboard sizing
-      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-      await ctx.addInitScript(() => { localStorage.setItem("pdx_coach_seen", JSON.stringify({ v: 3, shows: 0, never: true })); localStorage.setItem("pdx_compass_intro_seen_v1", "1"); });
+      // Lapse: returning days are counted from the last visit.
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      await ctx.addInitScript(monitor);
       const p = await ctx.newPage();
-      await p.goto(base + "/index.html", { waitUntil: "domcontentloaded" });
+      await p.goto(base + "/about.html", { waitUntil: "domcontentloaded" });
+      await p.waitForSelector("#pdx-compass-overlay", { state: "attached", timeout: 15000 });
+      const revisit = async (days, never = false, signedIn = false) => {
+        await p.evaluate(({ days, never }) => {
+          sessionStorage.clear();
+          localStorage.setItem("pdx_coach_seen", JSON.stringify({ v: 3, shows: 1, never }));
+          localStorage.setItem("pdx_compass_intro_seen_v1", "1");
+          localStorage.setItem("pdx_last_visit_at", String(Date.now() - days * 86400000));
+        }, { days, never });
+        if (signedIn) {
+          await p.addInitScript(() => {
+            if (sessionStorage.getItem("pdx_test_signed_in") === "1") {
+              Object.defineProperty(window, "PDXAuth", { configurable: true, get: () => ({ state: "in", known: true }), set: () => {} });
+            }
+          });
+          await p.evaluate(() => sessionStorage.setItem("pdx_test_signed_in", "1"));
+        }
+        await p.goto(base + "/index.html", { waitUntil: "domcontentloaded" });
+        await p.waitForTimeout(2000);
+        return p.evaluate(onboarding);
+      };
+      let x = await revisit(29);
+      check("29 days away: returning visitor sees nothing", x.kind === "returning" && quiet(x), J(x));
+      const stamp = await p.evaluate(() => Date.now() - Number(localStorage.getItem("pdx_last_visit_at")));
+      check("returning visit refreshes the last-visit time", stamp >= 0 && stamp < 60000, String(stamp));
+
+      x = await revisit(30.01);
+      await p.waitForFunction(() => {
+        const h = document.getElementById("pdx-compass-hero");
+        return !!h && h.classList.contains("is-in") && Number(getComputedStyle(h).opacity) > 0;
+      }, null, { timeout: 10000 }).catch(() => {});
+      x = await p.evaluate(onboarding);
+      check("30 days away: Compass card returns first and alone", x.kind === "lapsed" && x.hero && !x.coach, J(x));
+      await p.click('#pdx-compass-hero [data-hero="dismiss"]', { timeout: 5000 }).catch(() => {});
+      await p.waitForTimeout(900);
+      x = await p.evaluate(onboarding);
+      check("30 days away: Welcome follows after answering Compass, without overlap", x.coach && !x.hero && !x.monitor.overlap, J(x));
+      await p.click("#pdx-first-visit-coach .pdx-co-ask-compass", { timeout: 5000 }).catch(() => {});
+      await p.waitForTimeout(600);
+      x = await p.evaluate(onboarding);
+      check("Ask Compass closes Welcome and opens the chat", !x.coach && !x.hero && x.mode === "chat", J(x));
+      await p.evaluate(() => sessionStorage.clear());
+      await p.reload({ waitUntil: "domcontentloaded" });
       await p.waitForTimeout(2000);
-      const idle = await p.evaluate(() => { const ov = document.getElementById("pdx-compass-overlay"); const o = document.querySelector(".pdx-co-orb-wrap").getBoundingClientRect(); const s = document.getElementById("pdx-compass-topstrip")?.getBoundingClientRect(); return { surface: ov?.getAttribute("data-surface"), orbW: o.width, stripH: s ? Math.round(s.height) : 0 }; });
-      check("mobile idle docks into unified slim top strip (no duplicate corner orb)", idle.surface === "topstrip" && idle.orbW === 0 && idle.stripH > 0 && idle.stripH <= 28, JSON.stringify(idle));
-      await p.click('#pdx-eye [data-co-bar="ask"]');
-      await p.waitForTimeout(400);
-      const chat = await p.evaluate(() => { const ta = document.getElementById("pdx-co-input"); return { tag: ta.tagName, rows: ta.rows, orb: getComputedStyle(document.querySelector(".pdx-co-orb-wrap")).display, h0: ta.getBoundingClientRect().height }; });
-      check("chat input is a 3-row textarea", chat.tag === "TEXTAREA" && chat.rows === 3, JSON.stringify(chat));
-      check("orb hidden while chat drawer open", chat.orb === "none", JSON.stringify(chat));
-      await p.fill("#pdx-co-input", "Line one of my question about public lands\nline two\nline three\nline four");
-      await p.waitForTimeout(200);
-      const grown = await p.evaluate(() => document.getElementById("pdx-co-input").getBoundingClientRect().height);
-      check("textarea auto-grows as the question grows", grown > chat.h0 + 10, JSON.stringify({ before: chat.h0, after: grown }));
-      const kb = await p.evaluate(async () => {
-        const vv = window.visualViewport;
-        Object.defineProperty(vv, "height", { configurable: true, get: () => 420 });
-        vv.dispatchEvent(new Event("resize"));
-        await new Promise((r) => setTimeout(r, 100));
-        const o = document.getElementById("pdx-compass-overlay");
-        const card = o.querySelector(".pdx-co-chat").getBoundingClientRect();
-        return { vv: o.classList.contains("pdx-co-vv"), bottom: o.style.getPropertyValue("--pdx-co-vv-bottom"), max: o.style.getPropertyValue("--pdx-co-vv-max"), cardBottom: card.bottom, cardTop: card.top };
-      });
-      check("keyboard: drawer anchors flush above keyboard via visualViewport", kb.vv && parseInt(kb.bottom, 10) >= 844 - 420 && parseInt(kb.max, 10) <= 420 && kb.cardTop >= 0, JSON.stringify(kb));
+      x = await p.evaluate(onboarding);
+      check("the lapse welcome appears only once", x.kind === "returning" && quiet(x), J(x));
+
+      x = await revisit(365, true);
+      check("Don't show this again: no Welcome after a year away", !x.coach && !x.hero, J(x));
+      x = await revisit(45, false, true);
+      check("signed-in visitor: no Welcome after a lapse", !x.coach && !x.hero, J(x));
       await ctx.close();
+    }
+
+    {
+      try {
+        // Mobile: drawer hides orb, textarea input, compact resting orb, keyboard sizing
+        const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+        await ctx.addInitScript(() => { localStorage.setItem("pdx_coach_seen", JSON.stringify({ v: 3, shows: 0, never: true })); localStorage.setItem("pdx_compass_intro_seen_v1", "1"); });
+        const p = await ctx.newPage();
+        await p.goto(base + "/index.html", { waitUntil: "domcontentloaded" });
+        await p.waitForTimeout(2000);
+        const idle = await p.evaluate(() => { const ov = document.getElementById("pdx-compass-overlay"); const o = document.querySelector(".pdx-co-orb-wrap").getBoundingClientRect(); const s = document.getElementById("pdx-compass-topstrip")?.getBoundingClientRect(); return { surface: ov?.getAttribute("data-surface"), orbW: o.width, stripH: s ? Math.round(s.height) : 0 }; });
+        check("mobile idle docks into unified slim top strip (no duplicate corner orb)", idle.surface === "topstrip" && idle.orbW === 0 && idle.stripH > 0 && idle.stripH <= 28, JSON.stringify(idle));
+        await p.click('#pdx-eye [data-co-bar="ask"]');
+        await p.waitForTimeout(400);
+        const chat = await p.evaluate(() => { const ta = document.getElementById("pdx-co-input"); return { tag: ta.tagName, rows: ta.rows, orb: getComputedStyle(document.querySelector(".pdx-co-orb-wrap")).display, h0: ta.getBoundingClientRect().height }; });
+        check("chat input is a 3-row textarea", chat.tag === "TEXTAREA" && chat.rows === 3, JSON.stringify(chat));
+        check("orb hidden while chat drawer open", chat.orb === "none", JSON.stringify(chat));
+        await p.fill("#pdx-co-input", "Line one of my question about public lands\nline two\nline three\nline four");
+        await p.waitForTimeout(200);
+        const grown = await p.evaluate(() => document.getElementById("pdx-co-input").getBoundingClientRect().height);
+        check("textarea auto-grows as the question grows", grown > chat.h0 + 10, JSON.stringify({ before: chat.h0, after: grown }));
+        const kb = await p.evaluate(async () => {
+          const vv = window.visualViewport;
+          Object.defineProperty(vv, "height", { configurable: true, get: () => 420 });
+          vv.dispatchEvent(new Event("resize"));
+          await new Promise((r) => setTimeout(r, 100));
+          const o = document.getElementById("pdx-compass-overlay");
+          const card = o.querySelector(".pdx-co-chat").getBoundingClientRect();
+          return { vv: o.classList.contains("pdx-co-vv"), bottom: o.style.getPropertyValue("--pdx-co-vv-bottom"), max: o.style.getPropertyValue("--pdx-co-vv-max"), cardBottom: card.bottom, cardTop: card.top };
+        });
+        check("keyboard: drawer anchors flush above keyboard via visualViewport", kb.vv && parseInt(kb.bottom, 10) >= 844 - 420 && parseInt(kb.max, 10) <= 420 && kb.cardTop >= 0, JSON.stringify(kb));
+        await ctx.close();
+      } catch (e) {
+        check("mobile chat drawer checks ran", false, String(e && e.stack || e));
+      }
     }
 
     {
@@ -311,15 +482,30 @@ async function browserChecks() {
       check("reset saved preferences", reset === null);
       await p.click("#pdx-co-replay-intro");
       await p.waitForTimeout(2200);
-      const replay = await p.evaluate(() => ({ path: location.pathname, mode: document.getElementById("pdx-compass-overlay")?.getAttribute("data-mode") }));
-      check("Replay Truth intro opens homepage and plays intro", (replay.path === "/" || replay.path === "/index.html") && (replay.mode === "intro" || replay.mode === "welcome"), JSON.stringify(replay));
+      await p.waitForFunction(() => {
+        const h = document.getElementById("pdx-compass-hero");
+        return !!h && h.classList.contains("is-in") && Number(getComputedStyle(h).opacity) > 0;
+      }, null, { timeout: 10000 }).catch(() => {});
+      const replay = await p.evaluate(onboarding).then((x) => ({ ...x, path: new URL(p.url()).pathname }));
+      check("Replay opens homepage and shows the Compass card alone", (replay.path === "/" || replay.path === "/index.html") && replay.hero && !replay.coach && !replay.greeting, JSON.stringify(replay));
 
       const p2 = await ctx.newPage();
       await p2.addInitScript(() => { localStorage.setItem("pdx_compass_overlay_settings_v1", JSON.stringify({ reducedMotion: true, largeText: true })); localStorage.removeItem("pdx_compass_intro_seen_v1"); });
       await p2.goto(base + "/about.html", { waitUntil: "domcontentloaded" });
       await p2.waitForTimeout(1800);
-      const rm = await p2.evaluate(() => ({ bloom: !!document.querySelector(".pdx-co-truth-bloom"), mode: document.getElementById("pdx-compass-overlay")?.getAttribute("data-mode"), large: document.getElementById("pdx-compass-overlay")?.classList.contains("pdx-co-large-text") }));
-      check("reduced-motion setting skips Truth bloom; large text applied", !rm.bloom && rm.mode === "welcome" && rm.large, JSON.stringify(rm));
+      const rm = await p.evaluate(onboarding).then(async (x) => ({
+        ...x, ...await p2.evaluate(() => {
+          const h = document.getElementById("pdx-compass-hero");
+          return {
+            bloom: !!document.querySelector(".pdx-co-truth-bloom"),
+            large: document.getElementById("pdx-compass-overlay")?.classList.contains("pdx-co-large-text"),
+            heroPresent: !!h,
+            transition: h ? getComputedStyle(h).transitionDuration : null
+          };
+        })
+      }));
+      check("reduced-motion setting shows the Compass card without animation; large text applied",
+        !rm.bloom && rm.heroPresent && rm.large && !rm.greeting && !rm.coach, JSON.stringify(rm));
       await p2.evaluate(() => window.PDXCompassOverlay.writeSettings({ floating: false }));
       check("floating off hides overlay live", await p2.evaluate(() => document.getElementById("pdx-compass-overlay").hidden));
       await ctx.close();
@@ -369,7 +555,7 @@ check("coin-edge: north still dominant", len(tips.north) >= 1.35 * len(tips.east
 check("drawer hides orb while open", js.includes("pdx-co-drawer-open") && css.includes("#pdx-compass-overlay.pdx-co-drawer-open .pdx-co-orb-wrap"));
 check("visualViewport keyboard sizing wired", js.includes("root.visualViewport") && js.includes("vv.addEventListener('resize', syncDrawerToViewport)") && js.includes("vv.addEventListener('scroll', syncDrawerToViewport)") && css.includes("--pdx-co-vv-bottom"));
 check("auto-growing textarea input", js.includes('rows="3"') && js.includes("function autoGrowInput"));
-check("Welcome + Compass co-op: hold flag + handoff button", js.includes("data-pdx-compass-hold-welcome") && js.includes('data-co="handoff"') && read("first-visit-coach.js").includes("data-pdx-compass-hold-welcome"));
+check("Welcome + Compass co-op: hold flag + automatic handoff", js.includes("data-pdx-compass-hold-welcome") && js.includes("function handOffToWelcome") && read("first-visit-coach.js").includes("data-pdx-compass-hold-welcome"));
 const fnSrc = read("netlify/functions/stance-guide-agent.mts");
 check("stance-guide-agent calls async checkLimits(endpoint, actors)", fnSrc.includes('await checkLimits("stance-guide-agent"') && !/const limit = checkLimits\(\[/.test(fnSrc));
 check("Compass thinking model is one the AI Gateway serves (claude-sonnet-5-5)", read("netlify/lib/stance-guide-agent-core.mjs").includes("DEFAULT_THINK_MODEL = " + String.fromCharCode(34) + "claude-sonnet-5-5"));
@@ -387,7 +573,7 @@ check("drawer lifts above bottom chrome", js.includes("function bottomChromeHeig
 check("roomy composer min-height", /\.pdx-co-input \{ min-height: 72px; \}/.test(css));
 check("keyboard auto-scroll on focus + viewport resize", js.includes("function scrollLogToBottom") && js.includes("ui.input.addEventListener('focus'") && /if \(!ui\.chat\.hidden.*scrollLogToBottom\(\)/.test(js));
 check("header compass watermark", js.includes("pdx-co-head-watermark") && css.includes(".pdx-co-head-watermark") && css.includes("pointer-events: none;\n  z-index: 0;"));
-check("Compass reachable above Welcome", css.includes("pdx-co-over-welcome") && js.includes("function weaveIntoWelcome") && read("first-visit-coach.js").includes("Compass can explain each."));
+check("Compass reachable above Welcome", css.includes("pdx-co-over-welcome") && js.includes("function keepReachableOverWelcome") && js.includes("function showAskCompassLink") && read("first-visit-coach.js").includes("Compass can explain each."));
 check("spoken Compass intro (auto-talk) + first-tap unlock + Tap to mute", js.includes("Hey, I'm Compass. Welcome to PolitiDex.") && js.includes("Tap to mute") && js.includes("armGestureUnlock"));
 try {
   const core = await import("../netlify/lib/stance-guide-agent-core.mjs");

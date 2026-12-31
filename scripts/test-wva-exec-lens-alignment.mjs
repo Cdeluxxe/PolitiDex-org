@@ -114,36 +114,33 @@ console.log("\n── 1 · Trump cost of living: All Actions / Focused / Bundled
 
   const all = read("all");
   eq(all.row.lane, "exec", "cost of living row is on the executive lane");
-  eq(all.rec.label, "Contradicted", "All Actions verdict is Contradicted");
-  eq(all.rec.pct, 63, "All Actions percentage is 63");
-  eq(depthN(all.rec), 16, "All Actions depth is 16 actions");
-  eq(all.rec.counts, "10 advanced · 6 against", "All Actions counts are 10 advanced · 6 against");
-  eq(all.lensRecords, 16, "All Actions lens holds 16 records on cost of living");
+  eq(all.rec.label, "Mostly backs it up", "All Actions uses the five-tier verdict");
+  // Wave 35 added four signed laws on cost of living.
+  eq(all.rec.pct, 75, "All Actions percentage is 75");
+  eq(depthN(all.rec), 28, "All Actions depth is 28 actions");
+  eq(all.rec.counts, "21 advanced · 7 against", "All Actions counts are 21 advanced · 7 against");
+  eq(all.lensRecords, 28, "All Actions lens holds 28 records on cost of living");
 
-  const foc = read("focused");
-  eq(foc.lensRecords, 4, "Focused lens holds 4 records on cost of living");
-  eq(foc.row.verdict.score, 100, "Focused score is 100");
-  eq(foc.rec.label, "Backed up", "Focused verdict is Backed up");
-  eq(foc.rec.pct, 100, "Focused percentage is 100");
-  eq(depthN(foc.rec), 4, "Focused depth is 4 actions, not the unfiltered 16");
-  ok(/\b4\b/.test(foc.rec.depth || ""), "Focused depth text names 4 actions (" + foc.rec.depth + ")");
-  ok(!/advanced · \d+ against/.test(foc.rec.counts || "") || foc.rec.counts === "4 advanced · 0 against",
-    "Focused counts do not carry the unfiltered 10 advanced · 6 against (got: " + foc.rec.counts + ")");
-  ok(/^4 actions? advanced$/.test(foc.rec.counts || "") || foc.rec.counts === "4 advanced · 0 against",
-    "Focused counts read 4 advanced and none against (got: " + foc.rec.counts + ")");
-  ok(foc.rec.tone === "support", "Focused record side reads Supports, not Split (tone: " + foc.rec.tone + ")");
+  const legacy = read("focused");
+  eq(legacy.lensRecords, all.lensRecords, "a legacy Focused selection shows all executive actions");
+  eq(legacy.rec.pct, all.rec.pct, "a legacy Focused selection shows the All Actions score");
+  eq(legacy.rec.counts, all.rec.counts, "a legacy Focused selection shows the All Actions counts");
 
   const bun = read("bundled");
-  eq(bun.lensRecords, 12, "Bundled lens holds 12 records on cost of living");
-  eq(bun.rec.label, "Contradicted", "Bundled verdict is Contradicted");
-  eq(bun.rec.pct, 50, "Bundled percentage is 50");
-  eq(depthN(bun.rec), 12, "Bundled depth is 12 actions, not the unfiltered 16");
-  eq(bun.rec.counts, "6 advanced · 6 against", "Bundled counts are 6 advanced · 6 against");
+  eq(bun.lensRecords || 0, 4, "cost of living has four signed bills");
+  eq(depthN(bun.rec), 4, "the bills view does not borrow executive orders for cost of living");
+  eq(bun.rec.pct, 100, "the bills score reads only those four bills");
+  const none = leafRecord(win, "trump", "institutional_homebuyers");
+  ok(!none || none.pct == null, "a topic without bills has no bills score");
+
+  const ep = leafRecord(win, "trump", "epstein_files_transparency");
+  eq(depthN(ep), 2, "Epstein bills view holds one signing and one veto");
+  eq(ep.counts, "1 advanced · 1 against", "Epstein bills counts match the two bill decisions");
 
   const back = read("all");
-  eq(back.rec.pct, 63, "returning to All Actions restores 63%");
-  eq(depthN(back.rec), 16, "returning to All Actions restores 16 actions");
-  eq(back.rec.counts, "10 advanced · 6 against", "returning to All Actions restores 10 advanced · 6 against");
+  eq(back.rec.pct, 75, "returning to All Actions restores 75%");
+  eq(depthN(back.rec), 28, "returning to All Actions restores 28 actions");
+  eq(back.rec.counts, "21 advanced · 7 against", "returning to All Actions restores 21 advanced · 7 against");
 }
 
 console.log("\n── 2 · every executive card's depth matches its lens-filtered records ──");
@@ -230,7 +227,7 @@ console.log("\n── 5 · legislative profile unaffected ──");
     { kind: "vote", measureId: 9004, measureType: "bill", number: "H.R. 200", title: "Omnibus Package",
       chamber: "house", date: "2026-03-01T12:00:00.000Z", position: "nay", congress: 119, session: 2, rollNumber: 200,
       issues: [{ issueKey: "gun_rights", supportMeaning: "yea_supports" }, { issueKey: "border_security", supportMeaning: "yea_supports" },
-               { issueKey: "deficit_debt", supportMeaning: "yea_supports" }] },
+               { issueKey: "deficit_debt", supportMeaning: "yea_supports" }, { issueKey: "taxes", supportMeaning: "yea_supports" }] },
   ];
   VR.noteMember("massie", items);
   const snap = {};

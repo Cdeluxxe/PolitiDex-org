@@ -320,6 +320,15 @@
       key: 'published_dcpd', ico: '▤', label: 'Published in the Daily Compilation',
       contested: false, cls: 'exec-dcpd',
       short: 'Officially published in the Daily Compilation of Presidential Documents. This records that the document was published; it is not a Federal Register disposition and says nothing about whether it is still in force.'
+    },
+    // REPORTED MILITARY ACTION. Some uses of force are on record only in a House
+    // document printing the President's War Powers letter, or in the President's
+    // own post announcing a strike he directed. This records that the action was
+    // reported there. See reportedActionOk() for the narrow gate.
+    reported_action: {
+      key: 'reported_action', ico: '▤', label: 'Military action reported',
+      contested: false, cls: 'exec-reported',
+      short: 'A military action the President reported in a War Powers letter printed as a House document, or announced in his own post. This records that the action was reported; it is not a Federal Register disposition.'
     }
   };
 
@@ -547,6 +556,20 @@
     if (action.frCitation || action.frDocumentNumber || action.executiveOrderNumber) return false;
     return true;
   }
+  // THE REPORTED-ACTION GATE. Only a directive, only a govinfo.gov House document
+  // (CDOC-…hdoc…) or one of the individually approved posts from Trump's own
+  // account, only when the status cites that same address, and never on a
+  // document with Federal Register standing.
+  var HDOC_URL = /^https:\/\/(www\.)?govinfo\.gov\/content\/pkg\/CDOC-\d{2,3}hdoc\d+\//i;
+  var APPROVED_POSTS = { 'https://truthsocial.com/@realDonaldTrump/117862674195337436': 1, 'https://truthsocial.com/@realDonaldTrump/115782683955516402': 1 };
+  function reportedActionOk(action, s) {
+    if (!action || !s || action.actionClass !== 'directive') return false;
+    var u = String(action.sourceUrl || '').trim();
+    if (u !== String(s.sourceUrl || '').trim()) return false;
+    if (!HDOC_URL.test(u) && APPROVED_POSTS[u] !== 1) return false;
+    if (action.frCitation || action.frDocumentNumber || action.executiveOrderNumber) return false;
+    return true;
+  }
   // Current standing of one action: the LATEST status entry by effectiveAt, matching
   // the vr_exec_action_status read exactly. Every entry must carry its own citation —
   // "struck down" without a ruling is as unpublishable as an unsourced signing.
@@ -558,6 +581,7 @@
       if (!s || !EXEC_STANDING[s.status]) continue;
       if (!sourceOk(s.sourceUrl) || !(s.sourceLabel && String(s.sourceLabel).trim())) continue;
       if (s.status === 'published_dcpd' && !dcpdStandingOk(action, s)) continue;
+      if (s.status === 'reported_action' && !reportedActionOk(action, s)) continue;
       if (!best) { best = s; continue; }
       var a = Date.parse(s.effectiveAt || '') || 0, b = Date.parse(best.effectiveAt || '') || 0;
       if (a >= b) best = s;
@@ -637,7 +661,7 @@
     // `published_dcpd` sits last: it is the weakest positive claim on the list —
     // published, not "nothing has disturbed it" — so any other standing outranks it.
     var order = ['struck_down', 'overridden', 'blocked', 'partly_blocked', 'rescinded',
-                 'challenged_unverified', 'superseded', 'expired', 'in_force', 'published_dcpd'];
+                 'challenged_unverified', 'superseded', 'expired', 'in_force', 'published_dcpd', 'reported_action'];
     for (var k = 0; k < order.length && !res.standing; k++) {
       for (var n = 0; n < res.actions.length; n++) {
         if (res.actions[n].standing === order[k]) { res.standing = EXEC_STANDING[order[k]]; break; }
@@ -738,13 +762,13 @@
 
     var actions = {
       inForce: 0, partlyBlocked: 0, blocked: 0, struckDown: 0, overridden: 0,
-      rescinded: 0, challengedUnverified: 0, superseded: 0, expired: 0, publishedDcpd: 0, total: 0
+      rescinded: 0, challengedUnverified: 0, superseded: 0, expired: 0, publishedDcpd: 0, reportedAction: 0, total: 0
     };
     var STATUS_BUCKET = {
       in_force: 'inForce', partly_blocked: 'partlyBlocked', blocked: 'blocked',
       struck_down: 'struckDown', overridden: 'overridden', rescinded: 'rescinded',
       challenged_unverified: 'challengedUnverified',
-      superseded: 'superseded', expired: 'expired', published_dcpd: 'publishedDcpd'
+      superseded: 'superseded', expired: 'expired', published_dcpd: 'publishedDcpd', reported_action: 'reportedAction'
     };
     var byClass = { signed_law: 0, vetoed_law: 0, executive_order: 0, directive: 0 };
     var unstated = 0;
@@ -784,7 +808,7 @@
     var aSum = issues.aligned + issues.against + issues.bothWays + issues.noActionFound + issues.noStance;
     var bSum = actions.inForce + actions.partlyBlocked + actions.blocked + actions.struckDown +
                actions.overridden + actions.rescinded + actions.challengedUnverified +
-               actions.superseded + actions.expired + actions.publishedDcpd;
+               actions.superseded + actions.expired + actions.publishedDcpd + actions.reportedAction;
     var cSum = byClass.signed_law + byClass.vetoed_law + byClass.executive_order + byClass.directive;
     if (aSum !== issues.total) return null;
     if (bSum !== actions.total) return null;
@@ -863,6 +887,7 @@
     if (sum.actions.superseded)    st.push(sum.actions.superseded + ' superseded by later action');
     if (sum.actions.expired)       st.push(sum.actions.expired + ' lapsed or expired');
     if (sum.actions.publishedDcpd) st.push(sum.actions.publishedDcpd + ' published in the Daily Compilation');
+    if (sum.actions.reportedAction) st.push(sum.actions.reportedAction + ' reported as military action');
     if (st.length) out += ' Standing: ' + st.join(', ') + '.';
     if (sum.unstatedStanding) {
       out += ' ' + sum.unstatedStanding + ' with no confirmed standing on file.';

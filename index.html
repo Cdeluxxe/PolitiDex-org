@@ -1843,6 +1843,8 @@
         // National Lt. Gov wave 1 — Lieutenant Governors: MI · PA · CA · MN · GA · MS · OK · OH (July 2026)
         'garlin_gilchrist', 'austin_davis', 'eleni_kounalakis', 'peggy_flanagan',
         'burt_jones', 'delbert_hosemann', 'matt_pinnell', 'jim_tressel',
+        // Indiana Lieutenant Governor (December 2026)
+        'micah_beckwith',
         // Complete Chellie Pingree — farm-bill amendment author (July 2026)
         'chellie_pingree',
         // Voting Record depth pass — the 20 sitting U.S. House members wired into
@@ -5985,18 +5987,18 @@ window.PDXLazy = (function () {
       <a class="pdx-hs-crawl-a" href="/p/hegseth" data-pdx-person-link="hegseth">Pete Hegseth</a>
       <a class="pdx-hs-crawl-a" href="/p/jon_ossoff" data-pdx-person-link="jon_ossoff">Jon Ossoff</a>
       <a class="pdx-hs-crawl-a" href="/p/vivek_ramaswamy" data-pdx-person-link="vivek_ramaswamy">Vivek Ramaswamy</a>
+      <a class="pdx-hs-crawl-a" href="/p/gina_hinojosa" data-pdx-person-link="gina_hinojosa">Gina Hinojosa</a>
+      <a class="pdx-hs-crawl-a" href="/p/rubio" data-pdx-person-link="rubio">Marco Rubio</a>
       <a class="pdx-hs-crawl-a" href="/p/haley_stevens" data-pdx-person-link="haley_stevens">Haley Stevens</a>
       <a class="pdx-hs-crawl-a" href="/p/vance" data-pdx-person-link="vance">J.D. Vance</a>
       <a class="pdx-hs-crawl-a" href="/p/zohran_mamdani" data-pdx-person-link="zohran_mamdani">Zohran Mamdani</a>
       <a class="pdx-hs-crawl-a" href="/p/donalds" data-pdx-person-link="donalds">Byron Donalds</a>
       <a class="pdx-hs-crawl-a" href="/p/aoc" data-pdx-person-link="aoc">Alexandria Ocasio-Cortez</a>
-      <a class="pdx-hs-crawl-a" href="/p/rubio" data-pdx-person-link="rubio">Marco Rubio</a>
-      <a class="pdx-hs-crawl-a" href="/p/jeffries" data-pdx-person-link="jeffries">Hakeem Jeffries</a>
       <a class="pdx-hs-crawl-a" href="/p/kennedy_john" data-pdx-person-link="kennedy_john">John Kennedy</a>
-      <a class="pdx-hs-crawl-a" href="/p/schumer" data-pdx-person-link="schumer">Chuck Schumer</a>
-      <a class="pdx-hs-crawl-a" href="/p/mcconnell" data-pdx-person-link="mcconnell">Mitch McConnell</a>
-      <a class="pdx-hs-crawl-a" href="/p/van_hollen" data-pdx-person-link="van_hollen">Chris Van Hollen</a>
+      <a class="pdx-hs-crawl-a" href="/p/jeffries" data-pdx-person-link="jeffries">Hakeem Jeffries</a>
       <a class="pdx-hs-crawl-a" href="/p/massie" data-pdx-person-link="massie">Thomas Massie</a>
+      <a class="pdx-hs-crawl-a" href="/p/schumer" data-pdx-person-link="schumer">Chuck Schumer</a>
+      <a class="pdx-hs-crawl-a" href="/p/mike_johnson" data-pdx-person-link="mike_johnson">Mike Johnson</a>
     </p>
     <!-- pdx:hero-crawl:end -->
 
@@ -6235,32 +6237,6 @@ window.PDXLazy = (function () {
     // every lookup is guarded, so a missing dataset just leaves the honest
     // fallback text already in the markup.
     window._renderPulseBar = function () {
-      var setVal = function (id, txt) {
-        var el = document.getElementById(id);
-        if (el && txt) el.textContent = txt;
-      };
-
-      // Deepest pledge ledger: the official with the most RESOLVED promises on
-      // file among those who actually have a record (so brand-new candidates with
-      // no record never get crowned). This used to crown the highest Promise %
-      // and print it as "Name · 92%" — a rate with no denominator, on the busiest
-      // surface on the site. It ranks by how much evidence exists now, not by how
-      // flattering the ratio is. (The #pulse-top-performer slot is currently
-      // absent from the markup, so setVal is a no-op; the path is kept honest
-      // rather than left holding a retired number for whenever it returns.)
-      try {
-        if (typeof PROFILES !== 'undefined' && typeof window._pdxPromiseTally === 'function') {
-          var best = null, bestDepth = 0;
-          Object.keys(PROFILES).forEach(function (id) {
-            var p = PROFILES[id];
-            if (!p || !p.name) return;
-            var t = window._pdxPromiseTally(p);
-            if (!t || !t.resolved) return;
-            if (t.resolved > bestDepth) { bestDepth = t.resolved; best = p; }
-          });
-          if (best) setVal('pulse-top-performer', best.name + ' · ' + bestDepth + ' promises resolved');
-        }
-      } catch (e) {}
 
       // Featured reforms: mirror the People's Mandate cards by rank so the bar
       // always names the reforms actually ranked #1 / #2 on the page, even if
@@ -7126,13 +7102,11 @@ window.PDXLazy = (function () {
         var API = '/api/pdx-digest';
         var PANEL_ID = 'whats-changed-panel';
         var LAST_SEEN_KEY = 'pdx_digest_last_seen';
-        var PROMISE_SNAP_KEY = 'pdx_digest_promise_snap';
         var TEAM_SNAP_KEY = 'pdx_digest_team_snap';
         var LOCAL_PREFS_KEY = 'pdx_digest_prefs_local';
 
         var _digest = null;      // last server digest ({ evidence, community, counts })
         var _prefs = null;       // effective prefs (server when signed in, else local)
-        var _promiseChanges = []; // client-detected [{pid,title,to}]
         var _teamChanges = [];    // client-detected [pid,...]
         var _loading = false, _loaded = false, _open = false;
         // Once the reader dismisses the compact notice or the full sheet,
@@ -7209,47 +7183,7 @@ window.PDXLazy = (function () {
           return out;
         }
 
-        // ── client-side change detection (promises + team) ─────────────────
-        // Promise-status and team-membership live in static/local data, so the
-        // server can't see them change. We snapshot a baseline the first time and
-        // diff against it on every render; the baseline only advances when the
-        // user marks the digest seen, so unseen changes persist across reloads.
-        // Nested map { pid: { promiseTitle: verdict } } — avoids any delimiter
-        // ambiguity between politician ids and free-text promise titles.
-        function currentPromiseMap(pids) {
-          var map = {};
-          pids.forEach(function (pid) {
-            var d = polRec(pid); if (!d || !Array.isArray(d.promises)) return;
-            d.promises.forEach(function (p) {
-              if (p && p.title && p.verdict) { (map[pid] = map[pid] || {})[p.title] = String(p.verdict); }
-            });
-          });
-          return map;
-        }
-        function detectPromiseChanges(pids) {
-          var cur = currentPromiseMap(pids);
-          var base = readJSON(PROMISE_SNAP_KEY, null);
-          // Do not seed an empty snapshot on a first boot before interests have
-          // loaded — that would later paint every promise as "new" and inflate
-          // the bell. Wait until we have people, then baseline and return none.
-          if (base === null || typeof base !== 'object') {
-            if (pids.length) writeJSON(PROMISE_SNAP_KEY, cur);
-            return [];
-          }
-          var out = [];
-          for (var pid in cur) {
-            if (!Object.prototype.hasOwnProperty.call(cur, pid)) continue;
-            var basePol = (base[pid] && typeof base[pid] === 'object') ? base[pid] : {};
-            var curPol = cur[pid];
-            for (var title in curPol) {
-              if (!Object.prototype.hasOwnProperty.call(curPol, title)) continue;
-              if (basePol[title] !== curPol[title]) {
-                out.push({ pid: pid, title: title, to: curPol[title], isNew: !(title in basePol) });
-              }
-            }
-          }
-          return out;
-        }
+        // ── client-side change detection (team) ─────────────────────────────
         function detectTeamChanges(pids) {
           var base = readJSON(TEAM_SNAP_KEY, null);
           if (base === null || !Array.isArray(base)) {
@@ -7298,7 +7232,6 @@ window.PDXLazy = (function () {
           _loading = true;
           seedLastSeenIfNeeded();
           var pids = interestPids(), issues = interestIssues();
-          _promiseChanges = detectPromiseChanges(pids);
           _teamChanges = detectTeamChanges(pids);
           var body = { politicianIds: pids, issueKeys: issues };
           // Always send a local watermark when we have one, including the
@@ -7321,7 +7254,6 @@ window.PDXLazy = (function () {
           var p = effectivePrefs();
           var ev = (p.topicEvidence && _digest) ? _digest.evidence.length : 0;
           var co = (p.topicCommunity && _digest) ? _digest.community.length : 0;
-          var pr = p.topicPromises ? _promiseChanges.length : 0;
           var tm = p.topicTeam ? _teamChanges.length : 0;
           // `!== false` rather than truthy: prefs stored before this group existed
           // have no topicRecord key, and the default for it is on.
@@ -7334,7 +7266,7 @@ window.PDXLazy = (function () {
               return recordCatOn(p, r.category || RECORD_CAT[r.kind] || 'act');
             }).length;
           }
-          return { evidence: ev, community: co, promises: pr, team: tm, record: rc, total: ev + co + pr + tm + rc };
+          return { evidence: ev, community: co, team: tm, record: rc, total: ev + co + tm + rc };
         }
         var _badgeCleared = false; // opening the sheet marks it seen; keep items visible, badge at 0
         function updateBadge() {
@@ -7435,10 +7367,6 @@ window.PDXLazy = (function () {
           if (/Senator|Senate/i.test(off)) return 'U.S. Senate';
           return off;
         }
-        function verdictLabel(v) {
-          return ({ kept: 'Now kept', broken: 'Now broken', in_progress: 'In progress', stalled: 'Stalled', compromised: 'Compromised' })[v] || ('Updated · ' + v);
-        }
-        function verdictChipCls(v) { return v === 'kept' ? 'wc-chip--kept' : (v === 'broken' ? 'wc-chip--broken' : 'wc-chip--neutral'); }
 
         function render() {
           var host = panel(); if (!host) return;
@@ -7455,7 +7383,7 @@ window.PDXLazy = (function () {
             '<div style="min-width:0;">' +
               '<div class="wc-eyebrow"><span class="wc-eyebrow-dot"></span>Your Digest · Since you were last here</div>' +
               '<h2 class="wc-title">What\'s <b>Changed</b></h2>' +
-              '<p class="wc-sub">Updates on the politicians and issues you follow — record changes, new evidence, promise status and community discussion, gathered in one calm place.</p>' +
+              '<p class="wc-sub">Updates on the politicians and issues you follow — record changes, new evidence and community discussion, gathered in one calm place.</p>' +
             '</div>' + tools + '</div>';
 
           var body;
@@ -7463,7 +7391,7 @@ window.PDXLazy = (function () {
           if (!pids.length && !interestIssues().length) {
             body = '<div class="wc-empty"><div class="wc-empty-ico">🧭</div>' +
               '<div class="wc-empty-t">Follow people and issues to see what changes</div>' +
-              '<div class="wc-empty-d">Add politicians to your ballot and save the issues you care about — this digest will then quietly track new evidence, promise updates and discussion about them.</div>' +
+              '<div class="wc-empty-d">Add politicians to your ballot and save the issues you care about — this digest will then quietly track new evidence and discussion about them.</div>' +
               '<div style="margin-top:14px;"><button type="button" class="wc-btn wc-btn--gold" data-wc="go" data-href="my-politicians">⭐ Work my ballot</button></div></div>';
           } else if (c.total === 0) {
             body = '<div class="wc-empty"><div class="wc-empty-ico">✓</div>' +
@@ -7519,19 +7447,6 @@ window.PDXLazy = (function () {
                   items.map(recordRow).join('');
               });
               if (rrows) groups += group('On The Record', '📜', rshown, rrows);
-            }
-            // Promise updates (client)
-            if (p.topicPromises && _promiseChanges.length) {
-              var prows = _promiseChanges.slice(0, 8).map(function (ch) {
-                return itemRow({
-                  cls: ch.to === 'broken' ? 'is-broken' : (ch.to === 'kept' ? 'is-kept' : ''),
-                  ico: ch.to === 'broken' ? '⚠️' : (ch.to === 'kept' ? '✅' : '🎯'),
-                  k: polName(ch.pid), title: ch.title,
-                  chips: [{ cls: verdictChipCls(ch.to), label: verdictLabel(ch.to) }],
-                  data: { wc: 'profile', pid: ch.pid }
-                });
-              }).join('');
-              groups += group('Promise Updates', '🎯', _promiseChanges.length, prows);
             }
             // New evidence (server)
             if (p.topicEvidence && _digest && _digest.evidence.length) {
@@ -7622,7 +7537,6 @@ window.PDXLazy = (function () {
             toggleRow('followCoverage', 'New coverage', 'A measure on an issue you follow was added to the archive. What the site holds is more than it held before.') +
             '<div class="wc-sect">Other topics</div>' +
             toggleRow('topicEvidence', 'New evidence', 'Fresh community evidence on the issues you follow.') +
-            toggleRow('topicPromises', 'Promise status changes', 'When a tracked politician keeps or breaks a promise.') +
             toggleRow('topicCommunity', 'Community discussion', 'New threads and comments about your people and issues.') +
             toggleRow('topicTeam', 'Team changes', 'When your saved team or ballot changes.') +
             '<button type="button" class="wc-save" data-wc="save">Save preferences</button>' +
@@ -7665,12 +7579,11 @@ window.PDXLazy = (function () {
           var now = Date.now();
           var keep = !!(opts && opts.keepVisible);
           writeJSON(LAST_SEEN_KEY, now);
-          // Advance the client baselines so seen promise/team changes clear.
-          writeJSON(PROMISE_SNAP_KEY, currentPromiseMap(interestPids()));
+          // Advance the client baselines so seen team changes clear.
           writeJSON(TEAM_SNAP_KEY, interestPids());
           _badgeCleared = true;
           if (!keep) {
-            _promiseChanges = []; _teamChanges = [];
+            _teamChanges = [];
             if (_digest) { _digest.evidence = []; _digest.community = []; _digest.record = []; if (_digest.counts) _digest.counts = { evidence: 0, community: 0, record: 0, total: 0 }; }
           }
           if (signedIn()) { api('/seen', { method: 'POST' }).catch(function () {}); }
@@ -9585,6 +9498,7 @@ window.PDXLazy = (function () {
   <!-- State Senate wave 16 (depth: IL & PA committee chairs & notables). -->
   <script defer fetchpriority="low" src="/state-senate-stances-w16.js"></script>
   <script defer src="/stance-helpers.js"></script>
+  <script defer src="/stance-timeline.js"></script>
   <!-- In-context education (window.PDXLearn). Must run BEFORE every surface that
        calls PDXLearn.term() / .numberHtml() / .howto() while building its markup —
        voting-record.js, consistency.js, hr1-showcase.js. It computes nothing and
@@ -10074,6 +9988,7 @@ window.PDXLazy = (function () {
        calls sectionHtml() and profile-connect.js calls dotsHtml(), and both only
        run when a visitor opens a profile, long after these defer scripts have. -->
   <script defer src="/word-action.js"></script>
+  <script defer src="/bill-fine-print.js"></script>
   <!-- 🗂️ THE RECORD CARD (window.PDXRecordCard) — the Phase 5 share primitive: one
        person, or one person on one issue, as a single object honest enough to
        survive leaving the site. Five fixed blocks in a fixed order — the stated

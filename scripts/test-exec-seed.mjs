@@ -115,6 +115,22 @@ const MIGRATION_RELS = [
   "netlify/database/migrations/20270101001087_seed_exec_actions_wave30_trump_term1_batch5.sql",
   // Wave 31: Trump policy proclamations and memoranda — 168 directives from both terms, 107 proclamations and 61 memoranda.
   "netlify/database/migrations/20270101001088_seed_exec_actions_wave31_trump_proclamations_memos.sql",
+  // EO audit + insurer_subsidy_distortion canonical key & mappings (no weight field).
+  "netlify/database/migrations/20270101001095_insurer_subsidy_distortion_add_mappings.sql",
+  "netlify/database/migrations/20270101001108_rescissions_genius_curated_mapping_parity.sql",
+  // Trump promise ledger: Public Law 119-21 mapped to medicaid and gov_balance as opposing actions.
+  "netlify/database/migrations/20270101001111_trump_ledger_pl119_21_medicaid_budget.sql",
+  // Trump promise ledger: existing executive actions mapped to the new stated-card keys
+  // (national monuments, chronic disease, Guantanamo, HBCUs, Cuba). 1113 is left for the formal-notes fix.
+  "netlify/database/migrations/20270101001114_trump_ledger_exec_action_new_keys.sql",
+  // Wave 32: four Trump military strikes, plus a no_new_wars mapping on the Iran letter.
+  "netlify/database/migrations/20270101001118_seed_exec_actions_wave32_trump_strikes_no_new_wars.sql",
+  // Wave 33: the 2026 Iran war against no_new_wars.
+  "netlify/database/migrations/20270101001119_seed_exec_actions_wave33_iran_war_no_new_wars.sql",
+  // Wave 34: the Nigeria strike against no_new_wars.
+  "netlify/database/migrations/20270101001121_seed_exec_actions_wave34_nigeria_strike_no_new_wars.sql",
+  // Wave 35: ten signed laws on household costs, taxes, tariffs and housing.
+  "netlify/database/migrations/20270101001122_seed_exec_actions_wave35_cost_of_living_laws.sql",
   // Not a wave: the forward migration that gives wave 13's two DCPD-only
   // documents their published_dcpd standing. Standing rows only.
   "netlify/database/migrations/20261108000000_vr_exec_dcpd_publication_standing.sql"
@@ -138,7 +154,10 @@ const REKEY_RELS = [
   "netlify/database/migrations/20261116000000_vr_venezuela_policy_issue_key.sql",
   // Trump flagship: EO 14418 and EO 14419 move from immigration_reform to
   // birthright_citizenship (yea_opposes). Wave 8 is applied and frozen.
-  "netlify/database/migrations/20270101001074_exec_rekey_birthright_eos_14418_14419.sql"
+  "netlify/database/migrations/20270101001074_exec_rekey_birthright_eos_14418_14419.sql",
+  // Trump single-key audit: adds audited issue rows, removes mappings of
+  // routine or unsupported orders, and corrects recorded directions and keys.
+  "netlify/database/migrations/20270101001091_trump_single_key_audit.sql"
 ];
 const REKEY_SQL = REKEY_RELS.map(R).join("\n").replace(/^\s*--.*$/gm, "");
 const SEED_TEXT = R("db/exec-action-seed.json");
@@ -161,6 +180,12 @@ const UNMAPPED_ADMIN_ORDERS = new Set([
   ok(!/"weight"\s*:/.test(clientText), "the generated client action data carries no mapping weight");
 }
 const PRIMARY_HOSTS = TYPES.sourceRule.primaryHosts;
+// Wave 32: a narrow exception for reported military action. Directives only,
+// and only a govinfo.gov House document or an individually approved post.
+const REPORTED = TYPES.sourceRule.reportedActionSources;
+const reportedOk = (a, u) => a.actionClass === REPORTED.actionClass && u === a.sourceUrl &&
+  (a.status || []).some((s) => s.status === "reported_action") &&
+  (new RegExp(REPORTED.houseDocumentPattern).test(u) || REPORTED.approvedPosts.includes(u));
 const REJECTED = TYPES.sourceRule.rejectedUrlPatterns.map((p) => new RegExp(p, "i"));
 const FORBIDDEN = new RegExp(SUMKEYS.forbidden.pattern, SUMKEYS.forbidden.flags);
 const BASES = Object.keys(SEED._sourcingRules.basisValues);
@@ -216,7 +241,10 @@ section("1 · shape and vocabulary");
 // cost_living mappings onto documents already on file. The brief it answers asked for
 // fewer strong items over many weak ones, so if this count grows without a wave note
 // explaining which row went thin, something was padded rather than found.
-ok(ACTIONS.length === 732, `the seed carries seven hundred thirty-two actions — 5 from wave 1, 1 from wave 2, 11 from wave 3, 10 from wave 4, 9 from wave 5, 4 from wave 6, 8 from wave 7, 8 from wave 8, 1 from wave 9, 5 from wave 10, 15 from wave 11, 3 from wave 12, 3 from wave 13, 5 from wave 14, 1 from wave 15, 1 from wave 16, 8 from wave 17, 31 from wave 18, 1 from wave 19 EO 14387, 30 from wave 19 batch 2, 38 from wave 20 batch 3, 38 from wave 21 batch 4, 38 from wave 22 batch 5, 38 from wave 23 batch 6, 38 from wave 24 batch 7, 28 from wave 25 batch 8, 40 from wave 26 Term 1 batch 1, 40 from wave 27 Term 1 batch 2, 40 from wave 28 Term 1 batch 3, 40 from wave 29 Term 1 batch 4, 26 from wave 30 Term 1 batch 5, 168 from wave 31 Trump proclamations and memoranda (got ${ACTIONS.length})`);
+// Raised from 732 to 736 for the four wave 32 military strikes (December 2026).
+// Raised from 736 to 737 for the wave 33 Iran war letter (December 2026).
+// Raised from 738 to 748 for the ten wave 35 signed laws (December 2026).
+ok(ACTIONS.length === 748, `the seed carries seven hundred forty-eight actions — 5 from wave 1, 1 from wave 2, 11 from wave 3, 10 from wave 4, 9 from wave 5, 4 from wave 6, 8 from wave 7, 8 from wave 8, 1 from wave 9, 5 from wave 10, 15 from wave 11, 3 from wave 12, 3 from wave 13, 5 from wave 14, 1 from wave 15, 1 from wave 16, 8 from wave 17, 31 from wave 18, 1 from wave 19 EO 14387, 30 from wave 19 batch 2, 38 from wave 20 batch 3, 38 from wave 21 batch 4, 38 from wave 22 batch 5, 38 from wave 23 batch 6, 38 from wave 24 batch 7, 28 from wave 25 batch 8, 40 from wave 26 Term 1 batch 1, 40 from wave 27 Term 1 batch 2, 40 from wave 28 Term 1 batch 3, 40 from wave 29 Term 1 batch 4, 26 from wave 30 Term 1 batch 5, 168 from wave 31 Trump proclamations and memoranda, 4 from wave 32 military strikes, 1 from wave 33, 1 from wave 34 (got ${ACTIONS.length})`);
 
 /* TERM SCOPE IS REAL, and this is the assertion that keeps it real.
    This line used to read `a.term === EX.currentTerm("trump")`, which was true of
@@ -282,7 +310,7 @@ for (const a of ACTIONS) {
     ok(!!a.measureNumber, `${id}: carries the bill number it was enacted from`);
     ok(Number.isInteger(a.congress), `${id}: carries a congress number`);
     ok(["house", "senate"].includes(a.chamber), `${id}: carries the originating chamber`);
-    ok(/^Public Law \d+-\d+$/.test(a.documentId), `${id}: documentId is a Public Law citation`);
+    ok(/^Public Law \d+-\d+$/.test(a.documentId) || (a.publicLawPending === true && a.documentId === a.measureNumber+" ("+a.congress+"th Congress)"), `${id}: documentId is a Public Law citation`);
   }
 
   // Issue mappings.
@@ -335,7 +363,7 @@ ok(!SEED_TEXT.includes("%"), "no percent sign anywhere in the seed — the no-sc
 for (const a of ACTIONS) {
   const id = a.documentId;
   ok(EX.sourceOk(a.sourceUrl), `${id}: sourceUrl passes the shipped sourceOk gate`);
-  ok(PRIMARY_HOSTS.includes(hostOf(a.sourceUrl)), `${id}: sourceUrl host "${hostOf(a.sourceUrl)}" is a primary host`);
+  ok(PRIMARY_HOSTS.includes(hostOf(a.sourceUrl)) || reportedOk(a, a.sourceUrl), `${id}: sourceUrl host "${hostOf(a.sourceUrl)}" is a primary host`);
   ok(!!(a.sourceLabel || "").trim(), `${id}: carries a sourceLabel`);
   for (const re of REJECTED) ok(!re.test(a.sourceUrl), `${id}: sourceUrl is not a ${re.source} match`);
 
@@ -343,7 +371,7 @@ for (const a of ACTIONS) {
   // Register, or an order cited to congress.gov, would pass every generic check
   // above while citing the wrong kind of document entirely.
   const expected = TYPES.actionClasses[a.actionClass].sourceHosts;
-  ok(expected.includes(hostOf(a.sourceUrl)),
+  ok(expected.includes(hostOf(a.sourceUrl)) || reportedOk(a, a.sourceUrl),
     `${id}: cited to the source of record for a ${a.actionClass} (${expected.join(" / ")})`);
 
   // ── STANDING ─────────────────────────────────────────────────────────────
@@ -362,7 +390,7 @@ for (const a of ACTIONS) {
     seenStatusKeys.add(s.status + s.effectiveAt);
 
     ok(EX.sourceOk(s.sourceUrl), `${at}: standing sourceUrl passes the shipped gate`);
-    ok(PRIMARY_HOSTS.includes(hostOf(s.sourceUrl)), `${at}: standing cited to a primary host (${hostOf(s.sourceUrl)})`);
+    ok(PRIMARY_HOSTS.includes(hostOf(s.sourceUrl)) || reportedOk(a, s.sourceUrl), `${at}: standing cited to a primary host (${hostOf(s.sourceUrl)})`);
     ok(!!(s.sourceLabel || "").trim(), `${at}: standing carries a sourceLabel`);
     // "Never 'a court' — an unnamed authority is not a citation."
     ok((s.authority || "").trim().length > 8, `${at}: standing names its authority`);
@@ -668,9 +696,9 @@ for (const a of ACTIONS) {
 // signed omnibus would read as a clean win in the 🏛️ lane and a mixed one here.
 const hr1 = ACTIONS.find((a) => a.documentId === "Public Law 119-21");
 const hr1Opposes = (hr1.issues || []).filter((m) => m.direction === "opposes").map((m) => m.issueKey);
-ok(hr1Opposes.length === 4, `H.R. 1 carries four opposing mappings (${hr1Opposes.join(", ")})`);
+ok(hr1Opposes.length === 7, `H.R. 1 carries seven opposing mappings (${hr1Opposes.join(", ")})`);
 for (const k of hr1Opposes) {
-  ok(new RegExp(`'${k}',\\s*\\d+,\\s*(?:true|false),\\s*'yea_opposes'`).test(SQL_CODE),
+  ok(new RegExp(`'${k}',\\s*(?:\\d+,\\s*)?(?:true|false),\\s*'yea_opposes'`).test(SQL_CODE),
     `H.R. 1/${k}: recorded as yea_opposes in the migration`);
 }
 // Every source_url the migration writes must still be openable and not an index.
@@ -719,8 +747,9 @@ if (sum && sumAll) {
     `Axis A counts ${SUMKEYS.buckets.issues.unit}s and Axis B counts ${SUMKEYS.buckets.actions.unit}s`);
 
   ok(sum.score === null, "summary score is null");
-  ok(C.signed_law === 11 && C.executive_order === 518 && C.directive === 196 && C.vetoed_law === 7,
-    `class split is 11 laws + 518 orders + 196 directives + 7 vetoes (got ${C.signed_law}+${C.executive_order}+${C.directive}+${C.vetoed_law})`);
+  // Directives raised from 196 to 200 for the four wave 32 military strikes.
+  ok(C.signed_law === 21 && C.executive_order === 518 && C.directive === 202 && C.vetoed_law === 7,
+    `class split is 21 laws + 518 orders + 202 directives + 7 vetoes (got ${C.signed_law}+${C.executive_order}+${C.directive}+${C.vetoed_law})`);
   // The veto class existed in the vocabulary for six waves with no row using it.
   // Pinned so a later edit cannot quietly empty it again: an unexercised class is a
   // pipeline nobody has proven works.
@@ -733,7 +762,8 @@ if (sum && sumAll) {
   // NSPM-2 and the June 23, 2025 War Powers letter — were the exception until the
   // published_dcpd basis gave them one, and they are pinned BY NAME to that token so
   // neither can drift to in_force and no other action can ride in on it.
-  const DCPD_ONLY = ["NSPM-2", "Presidential Letter, DCPD-202500715"];
+  // Wave 32 adds the March 28, 2025 Yemen War Powers letter, also DCPD-only.
+  const DCPD_ONLY = ["NSPM-2", "Presidential Letter, DCPD-202500715", "Presidential Letter, DCPD-202500505"];
   const uncited = ACTIONS.filter((a) => !(a.status || []).length).map((a) => a.documentId).sort();
   ok(uncited.length === 0, `every action has a cited standing (uncited: ${uncited.join(", ") || "none"})`);
   ok(sum.unstatedStanding === 0, `no current-term action lacks a cited standing (uncited ${sum.unstatedStanding})`);
@@ -742,7 +772,7 @@ if (sum && sumAll) {
   const dcpdRows = ACTIONS.filter((a) => (a.status || []).some((s) => s.status === "published_dcpd"))
     .map((a) => a.documentId).sort();
   ok(JSON.stringify(dcpdRows) === JSON.stringify([...DCPD_ONLY].sort()),
-    `only the two DCPD-only documents carry published_dcpd (got ${dcpdRows.join(", ") || "none"})`);
+    `only the three DCPD-only documents carry published_dcpd (got ${dcpdRows.join(", ") || "none"})`);
   for (const a of ACTIONS) {
     for (const s of a.status || []) {
       if (s.status !== "published_dcpd") continue;
@@ -754,6 +784,22 @@ if (sum && sumAll) {
       ok(EX.standingOf(a) === "published_dcpd", `${a.documentId}: the shipped gate honours its published_dcpd standing`);
     }
   }
+  // Wave 32: exactly these three rows use the reported_action exception.
+  const REPORTED_ONLY = ["Presidential Letter, CDOC-119hdoc92","Presidential Letter, CDOC-119hdoc124","Presidential Letter, CDOC-119hdoc139","Presidential Statement, Truth Social 117862674195337436","Presidential Statement, Truth Social 115782683955516402"];
+  const reportedRows = ACTIONS.filter((a) => (a.status || []).some((s) => s.status === "reported_action")).map((a) => a.documentId).sort();
+  ok(JSON.stringify(reportedRows) === JSON.stringify([...REPORTED_ONLY].sort()),
+    `only the five wave 32 to 34 reports carry reported_action (got ${reportedRows.join(", ") || "none"})`);
+  ok(REPORTED.approvedPosts.length === 2 && REPORTED.approvedPosts.every((u) => /^https:\/\/truthsocial\.com\/@realDonaldTrump\/\d+$/.test(u)),
+    "two approved posts, on Trump's own account");
+  for (const a of ACTIONS.filter((a) => REPORTED_ONLY.includes(a.documentId))) {
+    ok(reportedOk(a, a.sourceUrl) && a.status[0].basis === "reported_action", `${a.documentId}: fits the reported-action exception`);
+    ok(EX.standingOf(a) === "reported_action", `${a.documentId}: the shipped gate honours reported_action`);
+    const other = "https://truthsocial.com/@realDonaldTrump/1";
+    ok(EX.standingOf({ ...a, sourceUrl: other, status: [{ ...a.status[0], sourceUrl: other }] }) === null, `${a.documentId}: an unapproved post gets no standing`);
+    ok(EX.standingOf({ ...a, frCitation: "90 FR 1" }) === null, `${a.documentId}: never alongside a Federal Register citation`);
+  }
+  const strikes = ACTIONS.filter((a) => (a.issues || []).some((m) => m.issueKey === "no_new_wars" && m.direction === "opposes"));
+  ok(strikes.length === 7, `seven strikes cut against no_new_wars (got ${strikes.length})`);
   ok(/published in the Daily Compilation/.test(sum.label), "the label names the Daily Compilation standing");
   ok(!/no confirmed standing on file/.test(sum.label), "the label no longer reports uncited documents");
 
@@ -811,7 +857,24 @@ if (sum && sumAll) {
   // Batch 6 (wave 23, thirty-eight second-term executive orders) closes four pinned holes: datacenter_growth, guard_authority, retirement_savings, russia_sanctions. 36 - 4 = 32.
   // Batch 7 (wave 24, thirty-eight second-term executive orders) closes two pinned holes: medicaid, snap_benefits. 32 - 2 = 30.
   // Batch 8 (wave 25, twenty-eight second-term executive orders) closes one pinned hole: food_drug_safety, because EO 14424 directs USDA to modernize meat inspection to focus on core food safety. 30 - 1 = 29.
-  const NO_ACTION_FOUND_KEYS = ["aca_subsidies", "border_wall", "child_tax_credit", "daca_dreamers", "debt_ceiling", "election_security", "farm_programs", "fed_independence", "fisa_surveillance", "gov_balance", "gov_services", "government_shutdowns", "health_price_transparency", "health_rural", "healthcare_market", "long_term_care", "mail_voting", "medicare", "nato_commitment", "no_tax_on_tips", "nuclear_weapons", "proof_of_citizenship", "scotus_reform", "section_230", "senate_filibuster", "social_security", "stock_trading_ban", "taiwan_support"];
+  // Single-key audit (Dec 28, 2026): audited mappings close three pinned holes: border_wall, fisa_surveillance and nuclear_weapons. 29 - 3 = 26.
+  // Trump promise ledger (Dec 28, 2026): the Bitcoin & crypto adoption card adds bitcoin_crypto_support
+  // with no executive action on file, and Public Law 119-21 is now mapped to medicaid and gov_balance,
+  // closing those two holes: 26 + 1 - 2 = 25, pinned by key below.
+  // Trump promise ledger after merging #2021 (Dec 28, 2026): the new stated cards add
+  // keys with no current-term executive action on file. Migration 1114 maps current-term
+  // actions to national_monuments_heritage, chronic_disease_research, hbcu_funding and
+  // cuba_policy, and maps EO 14233, EO 14178, EO 14330 and EO 14405 to
+  // bitcoin_crypto_support, so those are tested. guantanamo_detention stays here because
+  // its only mapped action, EO 13823, is from the first term, and this pin counts
+  // current-term actions only. The true count is 38, pinned by key below.
+  // Sides review (Dec 29, 2026): EO 14339 was the only executive action mapped to
+  // guard_authority. It creates a D.C. Guard unit and a federally organized force
+  // coordinated with adjutants general, which takes no clear side on keeping the
+  // Guard under the governor, so that mapping was removed and the hole reopens. 38 + 1 = 39 after merging #2030.
+  // Wave 33: EO 14216 only ordered recommendations, so ivf_access has no action. 39 + 1 = 40.
+  // Wave 35: signed laws now cover child_care, child_tax_credit, farm_programs, health_rural, medicare, no_tax_on_tips, snap_benefits and taiwan_support. 40 - 8 = 32.
+  const NO_ACTION_FOUND_KEYS = ["ivf_access", "guard_authority", "corporate_tax_rate", "counter_extremism", "counterterrorism", "daca_dreamers", "debt_ceiling", "election_security", "estate_tax", "fed_independence", "foreign_election_interference", "government_shutdowns", "guantanamo_detention", "healthcare_market", "interrogation_policy", "long_term_care", "mail_voting", "nato_commitment", "originalist_judges", "paid_leave", "power_of_purse", "proof_of_citizenship", "remittance_restrictions", "scotus_reform", "section_230", "senate_filibuster", "social_security", "stock_trading_ban", "syria_policy", "teacher_tenure", "term_limits", "wealth_inequality_tax_fairness"];
   const noActionFoundKeys = Object.keys(ctx.window._polPositionMap("trump", ctx.window.CMP_DATA.trump) || {})
     .filter((k) => EX.issue("trump", k).token === "said_not_done").sort();
   ok(A.noActionFound === NO_ACTION_FOUND_KEYS.length &&
@@ -913,10 +976,15 @@ for (const a of ACTIONS) {
   ok(hjMap.direction === "opposes", "H.J. Res. 46's mapping describes the resolution, which cut against border_security");
   ok(EX.issueDirection(hj, hjMap) === "advances", "the veto of it is read as advancing border_security");
   const bsAll = EX.issue("trump", "border_security", { allTerms: true });
-  ok(bsAll.actions.every((x) => x.direction === "advances"),
-    `every border_security action across all terms runs one way (got ${bsAll.actions.map((x) => x.direction).join(",")})`);
-  ok(bsAll.token === "acted_on_it",
-    `border_security does not read as acted-both-ways off documents pointing the same way (got ${bsAll.token})`);
+  // Single-key audit (Dec 28, 2026): the vetoed FY2021 NDAA now carries a
+  // border_security mapping describing the bill (advances). The veto blocked it, so
+  // that one action reads opposes; every other border_security action advances.
+  const bsOpp = bsAll.actions.filter((x) => x.direction !== "advances").map((x) => x.documentId);
+  ok(bsOpp.length === 1 && bsOpp[0] === "H.R. 6395 (116th Congress)",
+    "every border_security action runs one way except the vetoed FY2021 NDAA (got " + (bsOpp.join(",") || "none") + ")");
+  const ndaaBs = bsAll.actions.find((x) => x.documentId === "H.R. 6395 (116th Congress)");
+  ok(!!ndaaBs && ndaaBs.inverted === true && ndaaBs.mappedDirection === "advances" && ndaaBs.direction === "opposes",
+    "the NDAA veto is read against the bill's border_security direction");
   const shown = bsAll.actions.find((x) => x.documentId === "H.J. Res. 46 (116th Congress)");
   ok(shown.inverted === true && shown.mappedDirection === "opposes",
     "the per-issue read shows its work: the mapped direction and the inversion are both carried");

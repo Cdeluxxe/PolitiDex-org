@@ -142,8 +142,13 @@ function cardOf(html, sitting, number) {
 }
 
 {
-  const rows = F._topicRows("datacenter_power", ctx.PDX_BILL_SEARCH);
-  const html = F._topicBills("datacenter_power", ctx.PDX_BILL_SEARCH);
+  // datacenter_power has a stated side since December 2026. The unrated case is
+  // checked on a copy with H.B. 507's direction removed.
+  eq(dirOf(F._topicRows("datacenter_power", ctx.PDX_BILL_SEARCH), "H.B. 507"), "s", "H.B. 507's direction on datacenter_power is in the search index");
+  const IDX = JSON.parse(JSON.stringify(ctx.PDX_BILL_SEARCH));
+  for (const r of IDX) if (r[1] === "H.B. 507" && r[6]) delete r[6].datacenter_power;
+  const rows = F._topicRows("datacenter_power", IDX);
+  const html = F._topicBills("datacenter_power", IDX);
   ok(rows.length >= 2, "datacenter_power has bill pages");
   eq(dirOf(rows, "S. 5653"), "s", "S. 5653's ledger direction on datacenter_power is in the search index");
   eq(dirOf(rows, "H.B. 507"), "", "H.B. 507 has no curated direction on datacenter_power");

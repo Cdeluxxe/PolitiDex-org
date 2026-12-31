@@ -42,7 +42,7 @@ lookup). Every surface reads it through **`window.PDXIssueFamily`**
 Validated by `scripts/define-core-national-issues-jun2026.mjs` and
 `scripts/test-issue-family.mjs`.
 
-## The thirteen core issues (ordered by 2026 salience)
+## The fourteen core issues (ordered by 2026 salience)
 
 | # | Core National Issue | Component `ISSUE_MAP` keys |
 |---|---|---|
@@ -55,10 +55,11 @@ Validated by `scripts/define-core-national-issues-jun2026.mjs` and
 | 7 | **Climate, Energy & Land** | `climate_action`, `enviro_energy`, `enviro_balance`, `lands_energy`, `lands_preserve` ★, `lands_keep_public` ★, `lands_balance` ★, `lands_local` ★, `property_rights` ★, `datacenter_growth`, `datacenter_water`, `datacenter_power`, `disaster_resilience`, `water`, `great_salt_lake`, `water_storage`, `energy_production`, `permitting_reform`, `nuclear_power` ★, `nuclear_waste_storage` ★, `ev_mandates` ★, `offshore_drilling` ★, `building_appliance_efficiency` ★, `tribal_water_rights` ★, `illegal_fishing` ★, `grid_reliability` ★, `air_quality` ★ |
 | 8 | **Crime & Public Safety** | `back_police`, `justice_balance`, `justice_reform`, `cannabis_reform`, `tough_on_crime`, `death_penalty` ★, `police_reform` ★, `bail_reform` ★, `civil_asset_forfeiture` ★, `private_prisons` ★ |
 | 9 | **Election Integrity** | `election_integrity`, `election_security`, `democracy_balance`, `voting_access`, `voter_id`, `proof_of_citizenship` ★, `mail_voting` ★, `electoral_college` ★, `dc_statehood` ★, `dc_home_rule` ★, `puerto_rico_status` ★, `ranked_choice_voting` ★, `foreign_election_interference` ★, `ai_deepfakes_elections` ★ |
-| 10 | **Checks, Balances & Government Reform** | `checks_balances`, `war_powers`, `judicial_check`, `power_of_purse`, `congress_oversight`, `states_federal_power`, `state_standing`, `guard_authority`, `civil_service_control`, `scotus_reform` ★, `term_limits` ★, `stock_trading_ban` ★, `gov_transparency` ★, `campaign_finance` ★, `reform_balance` ★, `congress_pay` ★, `scotus_ethics` ★, `lobbying_revolving_door` ★, `pardon_power` ★, `line_item_veto` ★, `one_subject_rule` ★, `congress_accountability` ★ |
-| 11 | **Education & Parental Rights** | `school_choice`, `edu_balance`, `public_schools`, `edu_college_cost`, `edu_parental`, `school_library_books` ★, `school_safety` ★, `civics_education` ★ |
-| 12 | **Civil Rights, Culture & DEI** | `religious_liberty`, `rights_balance`, `lgbtq_rights`, `free_speech`, `end_dei`, `privacy_rights` ★, `trans_athletes` ★, `same_sex_marriage` ★, `english_official_language` ★, `flag_burning` ★, `fisa_surveillance` ★ |
-| 13 | **Foreign Policy & National Security** | `strong_defense`, `foreign_balance`, `restraint`, `america_first`, `america_first_fp`, `israel_support`, `veterans`, `china_policy` ★, `taiwan_support` ★, `tiktok_ban` ★, `russia_sanctions` ★, `nato_commitment` ★, `usaid_foreign_aid` ★, `cartel_strikes` ★, `cybersecurity` ★, `north_korea_policy` ★, `military_draft` ★, `foreign_farmland_ownership` ★, `military_pay_families` ★, `nuclear_weapons` ★, `military_cyber_ai` ★ |
+| 10 | **Checks, Balances & Government Reform** | `checks_balances`, `war_powers`, `judicial_check`, `power_of_purse`, `congress_oversight`, `states_federal_power`, `state_standing`, `guard_authority`, `civil_service_control`, `scotus_reform` ★, `term_limits` ★, `reform_balance` ★, `congress_pay` ★, `pardon_power` ★, `line_item_veto` ★, `congress_accountability` ★ |
+| 11 | **Transparency & Ethics** | `gov_transparency`, `epstein_files_transparency`, `campaign_finance`, `lobbying_revolving_door`, `stock_trading_ban`, `scotus_ethics`, `one_subject_rule` |
+| 12 | **Education & Parental Rights** | `school_choice`, `edu_balance`, `public_schools`, `edu_college_cost`, `edu_parental`, `school_library_books` ★, `school_safety` ★, `civics_education` ★ |
+| 13 | **Civil Rights, Culture & DEI** | `religious_liberty`, `rights_balance`, `lgbtq_rights`, `free_speech`, `end_dei`, `privacy_rights` ★, `trans_athletes` ★, `same_sex_marriage` ★, `english_official_language` ★, `flag_burning` ★, `fisa_surveillance` ★ |
+| 14 | **Foreign Policy & National Security** | `strong_defense`, `foreign_balance`, `restraint`, `america_first`, `america_first_fp`, `israel_support`, `veterans`, `china_policy` ★, `taiwan_support` ★, `tiktok_ban` ★, `russia_sanctions` ★, `nato_commitment` ★, `usaid_foreign_aid` ★, `cartel_strikes` ★, `cybersecurity` ★, `north_korea_policy` ★, `military_draft` ★, `foreign_farmland_ownership` ★, `military_pay_families` ★, `nuclear_weapons` ★, `military_cyber_ai` ★ |
 
 Added July 2026: the institutional-power pair. These votes — war powers, the power
 of the purse, congressional oversight, nationwide injunctions, National Guard and
@@ -106,7 +107,7 @@ seven suites that pin that file against `HEAD`.
 
 ## Adding a key
 
-A new key must land under exactly one of these thirteen cores, and share its color.
+A new key must land under exactly one of these fourteen cores, and share its color.
 When a new key is justified, when a `parent:` fits better, and the step-by-step
 checklist (both `ISSUE_MAP` copies, the generated lists, the scorer vocabulary, the bill
 re-tag, the Locker re-read rule) are in [`ISSUE_KEYS.md`](ISSUE_KEYS.md). The admin
@@ -115,9 +116,9 @@ re-tag, the Locker re-read rule) are in [`ISSUE_KEYS.md`](ISSUE_KEYS.md). The ad
 ## How it surfaces
 
 - **Evidence Locker → By Politician:** the footprint summary shows an
-  `X/13 core issues` stat and a chip row naming which core national issues a
+  `X/14 core issues` stat and a chip row naming which core national issues a
   politician's record touches.
-- **Door 1, the issue desk:** the thirteen cores are the shelf. Selecting one paints
+- **Door 1, the issue desk:** the fourteen cores are the shelf. Selecting one paints
   a chip for **every** child `childrenOf()` returns, in the order this table declares
   them. Tapping a child commits that exact key and paints its own record ledger — the
   same `rowFor(pid, key)` path the seek box reaches, with no fallback to a cousin key.

@@ -83,6 +83,26 @@ const laterSeededNodes = readdirSync(join(ROOT, MIG_DIR))
     return sql.includes('INSERT INTO "issue_nodes"') ? parseSeededNodes(sql) : [];
   });
 const seededNodes = [...parseSeededNodes(migSql), ...laterSeededNodes];
+// Apply the later move into Transparency & Ethics, as the database does.
+{
+  const movedSql = read(join(MIG_DIR, "20270101001107_transparency_ethics_core.sql"));
+  const byKey = new Map(seededNodes.map((n) => [n.key, n]));
+  for (const stmt of movedSql.split("--> statement-breakpoint")) {
+    const m = stmt.match(/UPDATE "issue_nodes" SET ([\s\S]*?)\s+WHERE "key" = '([^']+)';/);
+    if (!m) continue;
+    const n = byKey.get(m[2]);
+    assert.ok(n, "moved node exists: " + m[2]);
+    for (const col of ["parent_key", "branch_key"]) {
+      const v = m[1].match(new RegExp('"' + col + '" = \'([^\']+)\''));
+      if (v) n[col] = v[1];
+    }
+    for (const col of ["depth", "sort_order"]) {
+      const v = m[1].match(new RegExp('"' + col + '" = (\\d+)'));
+      if (v) n[col] = Number(v[1]);
+    }
+  }
+}
+
 
 console.log("Deep-Root Issue Tree & Bill-Section Mapping tests:");
 
@@ -119,9 +139,9 @@ test("Dec 6 one-side-per-topic constraint enforced in SQL & Drizzle schema", () 
   assert.ok(schemaSection.includes('uniqueIndex("bill_section_issues_section_issue_unique").on(t.billSectionId, t.issueKey)'));
 });
 
-test("all 13 canonical branches seeded in exact CORE_NATIONAL_ISSUES order", () => {
+test("all 14 canonical branches seeded in exact CORE_NATIONAL_ISSUES order", () => {
   const branches = seededNodes.filter((n) => n.is_branch).sort((a, b) => a.sort_order - b.sort_order);
-  assert.equal(branches.length, 13);
+  assert.equal(branches.length, 14);
   assert.deepEqual(
     branches.map((b) => b.key),
     CANONICAL_BRANCHES.map((b) => b.key),
@@ -134,10 +154,10 @@ test("all 13 canonical branches seeded in exact CORE_NATIONAL_ISSUES order", () 
   }
 });
 
-test("all 255 canonical keys from db/issue-keys.json seeded with healthcare & election_integrity collisions handled", () => {
-  assert.equal(seededNodes.length, 266, "13 branches + 255 topics - 2 colliding keys = 266 rows");
+test("all 270 canonical keys from db/issue-keys.json seeded with healthcare & election_integrity collisions handled", () => {
+  assert.equal(seededNodes.length, 282, "14 branches + 270 topics - 2 colliding keys = 282 rows");
   const scorable = seededNodes.filter((n) => n.is_scorable);
-  assert.equal(scorable.length, 255);
+  assert.equal(scorable.length, 270);
   const scorableSet = new Set(scorable.map((n) => n.key));
   for (const k of issueKeysJson.keys) {
     assert.ok(scorableSet.has(k), `Canonical key ${k} missing from issue_nodes seed`);
@@ -199,7 +219,7 @@ test("buildIssueTree preserves canonical order, unlimited depth (0->4), and PDXI
   ];
 
   const { roots, byKey } = buildIssueTree(extended, coreOfJson.palette);
-  assert.equal(roots.length, 13);
+  assert.equal(roots.length, 14);
   assert.deepEqual(
     roots.map((r) => r.key),
     CANONICAL_BRANCHES.map((b) => b.key)

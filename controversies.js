@@ -147,33 +147,6 @@
     };
   }
 
-  function yearOf(date) {
-    var m = String(date || '').match(/(19|20)\d{2}/g);
-    return m ? parseInt(m[m.length - 1], 10) : 0;
-  }
-
-  function fromPromise(id, pr) {
-    var broken = pr.verdict === 'broken';
-    var narrowed = pr.verdict === 'partial' || pr.verdict === 'compromise';
-    var verdict = broken
-      ? { ico: '⚠', label: 'Promise Broken', cls: 'v-contradicts' }
-      : { ico: '◐', label: 'Promise Only Partly Kept', cls: 'v-flag' };
-    var src = (Array.isArray(pr.sources) && pr.sources[0]) ? pr.sources[0] : null;
-    return {
-      kind: 'promise',
-      pid: id,
-      title: pr.title,
-      summary: pr.detail || '',
-      said: null,
-      verdict: verdict,
-      issueKey: pr.issueKey || '',
-      issue: issueMeta(pr.issueKey),
-      date: pr.date || '',
-      source: src,
-      score: (broken ? 500 : 300) + Math.max(0, yearOf(pr.date) - 2000)
-    };
-  }
-
   function fromSection(sec) {
     var body = '';
     if (typeof sec.text === 'string') body = sec.text;
@@ -204,15 +177,7 @@
     var items = [];
     receiptsFor(id).forEach(function (r) { items.push(fromReceipt(r)); });
 
-    if (p && Array.isArray(p.promises)) {
-      p.promises.forEach(function (pr) {
-        if (!pr || !pr.title) return;
-        if (pr.verdict !== 'broken' && pr.verdict !== 'partial' && pr.verdict !== 'compromise') return;
-        if (!Array.isArray(pr.sources) || !pr.sources.length) return; // must be checkable
-        items.push(fromPromise(id, pr));
-      });
-    }
-
+    // THE PLEDGE TRACKER IS RETIRED (December 2026).
     if (p && Array.isArray(p.sections)) {
       p.sections.forEach(function (sec) {
         if (sec && sec.type === 'alert') items.push(fromSection(sec));

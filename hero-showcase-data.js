@@ -33,13 +33,13 @@
         "color": "#60a5fa"
       },
       "_coverage": {
-        "scorable": 6,
-        "word": 6,
+        "scorable": 10,
+        "word": 10,
         "actionIssues": 0
       },
       "_attention": {
         "rank": 1,
-        "views": 6841711
+        "views": 6780444
       }
     },
     {
@@ -51,13 +51,13 @@
         "color": "#f87171"
       },
       "_coverage": {
-        "scorable": 100,
-        "word": 117,
+        "scorable": 157,
+        "word": 172,
         "actionIssues": 0
       },
       "_attention": {
         "rank": 3,
-        "views": 3282784
+        "views": 3239107
       }
     },
     {
@@ -69,13 +69,13 @@
         "color": "#60a5fa"
       },
       "_coverage": {
-        "scorable": 17,
-        "word": 18,
+        "scorable": 19,
+        "word": 20,
         "actionIssues": 0
       },
       "_attention": {
         "rank": 2,
-        "views": 4075354
+        "views": 3997600
       }
     },
     {
@@ -92,8 +92,8 @@
         "actionIssues": 0
       },
       "_attention": {
-        "rank": 11,
-        "views": 1501946
+        "rank": 10,
+        "views": 1516950
       }
     },
     {
@@ -111,7 +111,7 @@
       },
       "_attention": {
         "rank": 4,
-        "views": 2921562
+        "views": 2922970
       }
     },
     {
@@ -129,7 +129,43 @@
       },
       "_attention": {
         "rank": 14,
-        "views": 1409287
+        "views": 1386120
+      }
+    },
+    {
+      "pid": "gina_hinojosa",
+      "name": "Gina Hinojosa",
+      "office": "Governor Candidate · Texas",
+      "party": {
+        "label": "D",
+        "color": "#60a5fa"
+      },
+      "_coverage": {
+        "scorable": 8,
+        "word": 8,
+        "actionIssues": 0
+      },
+      "_attention": {
+        "rank": 5,
+        "views": 2514517
+      }
+    },
+    {
+      "pid": "rubio",
+      "name": "Marco Rubio",
+      "office": "U.S. Secretary of State · Florida",
+      "party": {
+        "label": "R",
+        "color": "#f87171"
+      },
+      "_coverage": {
+        "scorable": 23,
+        "word": 26,
+        "actionIssues": 0
+      },
+      "_attention": {
+        "rank": 18,
+        "views": 1123732
       }
     },
     {
@@ -147,7 +183,7 @@
       },
       "_attention": {
         "rank": 6,
-        "views": 1827272
+        "views": 1838651
       }
     },
     {
@@ -164,8 +200,8 @@
         "actionIssues": 0
       },
       "_attention": {
-        "rank": 18,
-        "views": 1100282
+        "rank": 19,
+        "views": 1111876
       }
     },
     {
@@ -182,8 +218,8 @@
         "actionIssues": 0
       },
       "_attention": {
-        "rank": 7,
-        "views": 1658932
+        "rank": 11,
+        "views": 1514549
       }
     },
     {
@@ -200,8 +236,8 @@
         "actionIssues": 1
       },
       "_attention": {
-        "rank": 22,
-        "views": 956497
+        "rank": 23,
+        "views": 947447
       }
     },
     {
@@ -219,43 +255,7 @@
       },
       "_attention": {
         "rank": 13,
-        "views": 1410519
-      }
-    },
-    {
-      "pid": "rubio",
-      "name": "Marco Rubio",
-      "office": "U.S. Secretary of State · Florida",
-      "party": {
-        "label": "R",
-        "color": "#f87171"
-      },
-      "_coverage": {
-        "scorable": 23,
-        "word": 26,
-        "actionIssues": 0
-      },
-      "_attention": {
-        "rank": 25,
-        "views": 919788
-      }
-    },
-    {
-      "pid": "jeffries",
-      "name": "Hakeem Jeffries",
-      "office": "U.S. House Minority Leader · NY-8 · New York",
-      "party": {
-        "label": "D",
-        "color": "#60a5fa"
-      },
-      "_coverage": {
-        "scorable": 38,
-        "word": 41,
-        "actionIssues": 0
-      },
-      "_attention": {
-        "rank": 15,
-        "views": 1179886
+        "views": 1386571
       }
     },
     {
@@ -267,13 +267,49 @@
         "color": "#f87171"
       },
       "_coverage": {
-        "scorable": 6,
-        "word": 9,
+        "scorable": 8,
+        "word": 11,
         "actionIssues": 0
       },
       "_attention": {
-        "rank": 28,
-        "views": 890284
+        "rank": 27,
+        "views": 883160
+      }
+    },
+    {
+      "pid": "jeffries",
+      "name": "Hakeem Jeffries",
+      "office": "U.S. House Minority Leader · NY-8 · New York",
+      "party": {
+        "label": "D",
+        "color": "#60a5fa"
+      },
+      "_coverage": {
+        "scorable": 57,
+        "word": 60,
+        "actionIssues": 0
+      },
+      "_attention": {
+        "rank": 15,
+        "views": 1197593
+      }
+    },
+    {
+      "pid": "massie",
+      "name": "Thomas Massie",
+      "office": "U.S. Representative · KY-04",
+      "party": {
+        "label": "R",
+        "color": "#f87171"
+      },
+      "_coverage": {
+        "scorable": 115,
+        "word": 129,
+        "actionIssues": 2
+      },
+      "_attention": {
+        "rank": 30,
+        "views": 830875
       }
     },
     {
@@ -291,60 +327,24 @@
       },
       "_attention": {
         "rank": 16,
-        "views": 1172955
+        "views": 1180649
       }
     },
     {
-      "pid": "mcconnell",
-      "name": "Mitch McConnell",
-      "office": "U.S. Senator · Kentucky",
+      "pid": "mike_johnson",
+      "name": "Mike Johnson",
+      "office": "Speaker of the U.S. House · LA-4 · Louisiana",
       "party": {
         "label": "R",
         "color": "#f87171"
       },
       "_coverage": {
-        "scorable": 6,
-        "word": 9,
-        "actionIssues": 0
-      },
-      "_attention": {
-        "rank": 30,
-        "views": 818564
-      }
-    },
-    {
-      "pid": "van_hollen",
-      "name": "Chris Van Hollen",
-      "office": "U.S. Senator · Maryland",
-      "party": {
-        "label": "D",
-        "color": "#60a5fa"
-      },
-      "_coverage": {
-        "scorable": 7,
-        "word": 9,
-        "actionIssues": 0
-      },
-      "_attention": {
-        "rank": 21,
-        "views": 977716
-      }
-    },
-    {
-      "pid": "massie",
-      "name": "Thomas Massie",
-      "office": "U.S. Representative · KY-04",
-      "party": {
-        "label": "R",
-        "color": "#f87171"
-      },
-      "_coverage": {
-        "scorable": 91,
-        "word": 106,
-        "actionIssues": 2
+        "scorable": 69,
+        "word": 76,
+        "actionIssues": 1
       }
     }
   ];
   // Where "Most talked about" comes from (scripts/gen-most-talked-about.mjs).
-  window.PDX_HERO_ATTENTION = {"label":"Wikipedia pageviews, 90 days","start":"20260921","end":"20261219"};
+  window.PDX_HERO_ATTENTION = {"label":"Wikipedia pageviews, 90 days","start":"20261001","end":"20261229"};
 })();

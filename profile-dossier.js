@@ -178,11 +178,6 @@
         (r.videos ? ' <span class="pdxdo-chip-sub">· ' + r.videos + ' 📹</span>' : '') +
         (r.sourced ? ' <span class="pdxdo-chip-sub">· ' + r.sourced + ' cited</span>' : '') + '</span>');
     }
-    if (r.kept || r.broken || r.pending) {
-      chips.push('<span class="pdxdo-chip pdxdo-chip-pr">🤝 ' +
-        [ r.kept ? r.kept + ' kept' : '', r.broken ? r.broken + ' broken' : '', r.pending ? r.pending + ' pending' : '' ]
-          .filter(Boolean).join(' · ') + '</span>');
-    }
     if (!chips.length) return '';
     return '<span class="pdxdo-chips">' + chips.join('') + '</span>';
   }

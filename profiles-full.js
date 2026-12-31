@@ -292,8 +292,8 @@
       function sagVerdict(read, pos) {
         if (!read || read.cls === 'ev-none') return null;
         if (pos === 'mixed')            return { cls:'sag-v-mixed',       ico:'~', label:'Mixed record', line:'shows a mixed record on' };
-        if (read.cls === 'ev-backs')    return { cls:'sag-v-consistent',  ico:'✓', label:'Backs it up',  line:'backs up' };
-        if (read.cls === 'ev-cuts')     return { cls:'sag-v-contradicts', ico:'✗', label:'Contradicts',  line:'cuts against' };
+        if (read.cls === 'ev-backs')    return { cls:'sag-v-consistent',  ico:'✓', label:'Backed up',  line:'backs up' };
+        if (read.cls === 'ev-cuts')     return { cls:'sag-v-contradicts', ico:'✗', label:'Says one thing, does another',  line:'cuts against' };
         if (read.cls === 'ev-mixed')    return { cls:'sag-v-mixed',       ico:'~', label:'Mixed record', line:'shows a mixed record on' };
         if (read.cls === 'ev-progress') return { cls:'sag-v-progress',    ico:'⏳', label:'In progress',  line:'is still delivering on' };
         return null;
@@ -306,8 +306,8 @@
         var read = evRead(e);
         if (read.cls !== 'ev-none') withEv++;
         var evTitle = (read.cls === 'ev-none')
-          ? 'No promises or recorded statements are tied to this position yet'
-          : 'Tap to see the promises and on-record items tied to this position';
+          ? 'No recorded statements are tied to this position yet'
+          : 'Tap to see the on-record items tied to this position';
         // All-Seeing Eye — direct jump to the attached video. Rendered as a
         // prominent gold "Watch Video" pill (span, since the row is a <button>);
         // tapping it opens the clip inline and stops the row's evidence-popover.
@@ -330,14 +330,11 @@
           : (s.source && s.source.label ? '<span class="sag-src">' + esc(s.source.label) + '</span>' : '');
         var c = (e && e.counts) || {};
         var tallyParts = [];
-        if (c.promisesKept)    tallyParts.push('<span class="t-kept">✓ ' + c.promisesKept + ' kept</span>');
-        if (c.promisesBroken)  tallyParts.push('<span class="t-broken">✗ ' + c.promisesBroken + ' broken</span>');
-        if (c.promisesPending) tallyParts.push('<span class="t-pending">⏳ ' + c.promisesPending + ' pending</span>');
         if (c.spotlight)       tallyParts.push('<span>📋 ' + c.spotlight + ' on record</span>');
         var tallyHtml = tallyParts.length ? '<div class="sag-tally">' + tallyParts.join('') + '</div>' : '';
         var vdLineTxt = m2
-          ? '<strong>' + esc(firstNm) + '’s own record ' + m2.line + ' this position.</strong> Weighed from their promises, on-record statements and — where available — roll-call votes.'
-          : 'No promises, statements or recorded votes are tied to this position yet.';
+          ? '<strong>' + esc(firstNm) + '’s own record ' + m2.line + ' this position.</strong> Weighed from their on-record statements and — where available — roll-call votes.'
+          : 'No statements or recorded votes are tied to this position yet.';
         var evLine = (evText || srcHtml)
           ? '<div class="sag-detail-ev">' + evText + (evText && srcHtml ? ' · ' : '') + srcHtml + '</div>'
           : '';
@@ -419,7 +416,7 @@
               mandateCue +
               limited +
               '<div class="sag-list">' + rows + '</div>' +
-              '<p class="sag-foot">Say vs. Do verdict: <b style="color:#6ee7a0;">✓ Backs it up</b> · <b style="color:#fca5a5;">✗ Contradicts</b> · <b style="color:#93c5fd;">~ Mixed</b> · <b style="color:#f5c842;">⏳ In progress</b>. Weighed from ' + esc(first) + '’s own promises, on-record statements and — where available — roll-call votes.</p>' +
+              '<p class="sag-foot">Say vs. Do verdict: <b style="color:#6ee7a0;">✓ Backed up</b> · <b style="color:#bef5d0;">✓ Mostly backs it up</b> · <b style="color:#f5c842;">◑ Mixed record</b> · <b style="color:#fb923c;">⚠ Mostly contradicts</b> · <b style="color:#f87171;">⚠ Says one thing, does another</b> · <b style="color:#9fb4d4;">⏳ In progress</b>. Weighed from ' + esc(first) + '’s own on-record statements and — where available — roll-call votes.</p>' +
               // The way OUT of the summary and into the full record, at the bottom of
               // the summary rather than only inside an expanded row. Without it the
               // section is a dead end on a phone, which is the other half of reading
@@ -468,7 +465,7 @@
         return it && (it.issues || []).some(function(x){ return x && x.issueKey === issue; });
       });
       if (!hits.length) {
-        votesEl.innerHTML = '<span class="sag-votes-empty">No recorded roll-call votes are tied to this issue yet — the receipts above come from promises and on-record statements.</span>';
+        votesEl.innerHTML = '<span class="sag-votes-empty">No recorded roll-call votes are tied to this issue yet — the receipts above come from on-record statements.</span>';
         return;
       }
       hits.sort(function(a, b){ return String(b.date || '').localeCompare(String(a.date || '')); });
@@ -544,8 +541,8 @@
       var esc = window._slEsc || function(s){ return String(s == null ? '' : s); };
       var firstNm = (p && p.name) ? String(p.name).split(' ')[0] : 'This official';
       var VMAP = {
-        consistent:  { cls:'sag-v-consistent',  ico:'✓', label:'Backs it up',  line:'back up' },
-        contradicts: { cls:'sag-v-contradicts', ico:'✗', label:'Contradicts',  line:'cut against' },
+        consistent:  { cls:'sag-v-consistent',  ico:'✓', label:'Backed up',  line:'back up' },
+        contradicts: { cls:'sag-v-contradicts', ico:'✗', label:'Says one thing, does another',  line:'cut against' },
         mixed:       { cls:'sag-v-mixed',       ico:'~', label:'Mixed record', line:'show a mixed record on' }
       };
       for (var k = 0; k < pills.length; k++) {
@@ -555,9 +552,17 @@
         if (!sum || !sum.total) continue;
         var v = VMAP[sum.netVerdict];
         if (!v) continue;
+        // Five-tier word and colour from this issue's own match percentage
+        // (shared ladder window._pdxHeadlineVerdict), when the summary has scores.
+        var sagDen = (sum.consistentScore || 0) + (sum.contradictScore || 0);
+        if (sagDen > 0 && typeof window._pdxHeadlineVerdict === 'function' && /^(consistent|contradicts|mixed)$/.test(sum.netVerdict)) {
+          var sagH = window._pdxHeadlineVerdict(100 * (sum.consistentScore || 0) / sagDen);
+          if (sagH) v = { cls: v.cls, ico: sagH.ico, label: sagH.label, line: v.line, color: sagH.color };
+        }
         var nv = sum.total;
         pill.className = 'sag-verdict ' + v.cls;
         pill.innerHTML = v.ico + ' ' + v.label;
+        if (v.color) pill.style.color = v.color;
         pill.setAttribute('title', 'Say vs. Do — measured against ' + nv + ' recorded vote' + (nv === 1 ? '' : 's') + ' on this issue');
         pill.setAttribute('data-sag-src', 'votes');
         var item = (pill.closest) ? pill.closest('.sag-item') : null;
@@ -604,24 +609,6 @@
       };
       var sm = STANCE_META[s.pos] || STANCE_META.tracking;
 
-      var VERDICT = {
-        kept:       { cls:'kept',       label:'Kept' },
-        broken:     { cls:'broken',     label:'Broken' },
-        compromise: { cls:'compromise', label:'Compromise' },
-        pending:    { cls:'pending',    label:'Pending' }
-      };
-
-      function promRow(pr) {
-        var v = String(pr.verdict || 'pending').toLowerCase();
-        var vm = VERDICT[v] || VERDICT.pending;
-        return '<div class="sag-pop-prom">' +
-            '<span class="sag-pop-prom-dot ' + vm.cls + '" aria-hidden="true"></span>' +
-            '<span class="sag-pop-prom-body">' + esc(pr.title) +
-              '<span class="sag-pop-prom-verdict ' + vm.cls + '">· ' + vm.label + '</span>' +
-            '</span>' +
-          '</div>';
-      }
-
       function spotLinks(it) {
         var links = [];
         var m = it.media || null;
@@ -655,7 +642,6 @@
           '</div>';
       }
 
-      var promises = (e && e.promises) ? e.promises : [];
       var spotlight = (e && e.spotlight) ? e.spotlight : [];
 
       var body = '';
@@ -669,16 +655,12 @@
         body += '<a href="' + esc(s.source.url) + '" target="_blank" rel="noopener" class="sag-pop-link" style="margin-bottom:0.2rem;">🔗 ' + esc(s.source.label || 'Source') + '</a>';
       }
 
-      if (promises.length) {
-        body += '<div class="sag-pop-grouph">🤝 Tracked Promises<span class="sag-pop-groupn">' + promises.length + '</span></div>';
-        body += promises.map(promRow).join('');
-      }
       if (spotlight.length) {
         body += '<div class="sag-pop-grouph">🔦 On Record<span class="sag-pop-groupn">' + spotlight.length + '</span></div>';
         body += spotlight.map(spotRow).join('');
       }
-      if (!promises.length && !spotlight.length) {
-        body += '<div class="sag-pop-empty"><span aria-hidden="true">🔍</span><span>No tracked promise or recorded statement is tied to this position yet. The stance above reflects ' + esc(first) + '’s stated position; connected evidence is added as promises and on-record items are verified and tagged to this issue.</span></div>';
+      if (!spotlight.length) {
+        body += '<div class="sag-pop-empty"><span aria-hidden="true">🔍</span><span>No recorded statement is tied to this position yet. The stance above reflects ' + esc(first) + '’s stated position; connected evidence is added as on-record items are verified and tagged to this issue.</span></div>';
       }
 
       // For sitting Utah legislators the full Connected Evidence section is on
@@ -700,7 +682,7 @@
           'title="' + esc('See the People’s Mandate reform' + (_mItems.length > 1 ? 's' : '') + ' this position connects to') +
           '">📜 See on The People’s Mandate ↗</button>');
       }
-      if ((promises.length || spotlight.length) && s.issueKey &&
+      if (spotlight.length && s.issueKey &&
           typeof window._pdxEvAnchor === 'function') {
         var anchor = window._pdxEvAnchor(id, s.issueKey);
         actions.push('<button type="button" class="sag-pop-jump" onclick="window._pdxCloseStanceEvidence();window._pdxJumpEvidence&&window._pdxJumpEvidence(\'' + anchor + '\');">🧩 See in profile ↓</button>');
@@ -713,7 +695,7 @@
       var jump = actions.length ? '<div class="sag-pop-actions">' + actions.join('') + '</div>' : '';
 
       body += jump;
-      body += '<p class="sag-pop-foot">Built only from ' + esc(first) + '’s own documented position, tracked promises and Spotlight items on this issue — never their party’s record.</p>';
+      body += '<p class="sag-pop-foot">Built only from ' + esc(first) + '’s own documented position and Spotlight items on this issue — never their party’s record.</p>';
 
       var sheet = '<div class="sag-pop" role="dialog" aria-modal="true" aria-label="Evidence for ' + esc(s.topic) + '">' +
           '<div class="sag-pop-head">' +
@@ -1158,7 +1140,7 @@
     var _recordNoun = _isExecOffice ? 'formal actions on the record' : 'voting records';
 
     var note = _derivedCand
-      ? ('As a ' + (_is2026Cand ? '2026 candidate' : 'candidate') + ', ' + _firstName + ' does not yet have a record to score. The priorities above are drawn from their public campaign — PolitiDex logs kept-and-broken promises once they take office.')
+      ? ('As a ' + (_is2026Cand ? '2026 candidate' : 'candidate') + ', ' + _firstName + ' does not yet have a record to score. The priorities above are drawn from their public campaign — PolitiDex checks them against their record once they take office.')
       : (derived
         ? (_formalES
           ? ('The formal record here runs to ' + _formalES + ' ' + _formalNounES + ' of votes and formal actions, listed in full further down. The issues above are the ones tracked on ' + _firstName + '’s profile; what is still missing is a position in their own words for that record to be tested against, and that is our documentation rather than their record.')
@@ -1215,10 +1197,10 @@
         '<div class="stance-limited-note">' +
           '<div class="lr-head">' +
             '<span class="stance-limited-pill">📋 Limited Record</span>' +
-            '<span class="stance-limited-text">PolitiDex tracks only a few promises for ' + _firstName + ' so far, so the pledge tier of ⚖️ Word vs Action is thin. These <strong style="color:#cbd9ec;">' + stances.length + ' sourced position' + (stances.length === 1 ? '' : 's') + '</strong> are the clearest read on where ' + _firstName + ' stands today.' + _lrRef + '</span>' +
+            '<span class="stance-limited-text">PolitiDex has only a limited record for ' + _firstName + ' so far, so the ⚖️ Word vs Action read is thin. These <strong style="color:#cbd9ec;">' + stances.length + ' sourced position' + (stances.length === 1 ? '' : 's') + '</strong> are the clearest read on where ' + _firstName + ' stands today.' + _lrRef + '</span>' +
           '</div>' +
           '<div class="lr-row"><span class="lr-row-label">On record now</span><div class="lr-chips">' + _lrChips.join('') + '</div></div>' +
-          '<div class="lr-row lr-row-building"><span class="lr-row-label">Still being built</span><span class="lr-building-text"><span aria-hidden="true">⏳</span> More of ' + _firstName + '\'s ' + (_isExecOffice ? 'formal actions' : 'voting record') + ', and kept-and-broken promises as commitments play out — added only as each is verified, never invented.</span></div>' +
+          '<div class="lr-row lr-row-building"><span class="lr-row-label">Still being built</span><span class="lr-building-text"><span aria-hidden="true">⏳</span> More of ' + _firstName + '\'s ' + (_isExecOffice ? 'formal actions' : 'voting record') + ', checked against what they have said — added only as each is verified, never invented.</span></div>' +
         '</div>';
     }
     // ── Additional activity — inferred from evidence ──────────────────────────
@@ -1409,14 +1391,12 @@
 
       // Tally the on-record evidence the Locker holds for this official: total
       // items, how many distinct issues they touch, and the video / post mix.
-      var totItems = 0, totVideo = 0, totPost = 0, totProm = 0, issuesWithEv = 0;
+      var totItems = 0, totVideo = 0, totPost = 0, issuesWithEv = 0;
       keys.forEach(function(k) {
         var e = map[k] || {};
         var spot = Array.isArray(e.spotlight) ? e.spotlight : [];
-        var prom = Array.isArray(e.promises) ? e.promises : [];
         if (spot.length) issuesWithEv++;
         totItems += spot.length;
-        totProm += prom.length;
         spot.forEach(function(s) {
           var m = s && s.media;
           if (m && m.type === 'video') totVideo++;
@@ -1441,7 +1421,6 @@
       }
       if (totVideo) chips += chip('<span style="color:#f5c842;">▶</span>', totVideo + ' video' + (totVideo === 1 ? '' : 's'));
       if (totPost)  chips += chip('𝕏', totPost + ' post' + (totPost === 1 ? '' : 's'));
-      if (totProm)  chips += chip('🤝', totProm + ' promise' + (totProm === 1 ? '' : 's'));
       var chipRow = chips ? '<div style="display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:0.4rem;">' + chips + '</div>' : '';
 
       // One clickable banner. Flex layout wraps the CTA below the text on narrow
@@ -1535,12 +1514,6 @@
         oppose:  { cls: 'stance-oppose',  ico: '✗', label: 'Opposes' },
         mixed:   { cls: 'stance-mixed',   ico: '~', label: 'Mixed' }
       };
-      var VERDICT_META = {
-        kept:    { cls: 'kept',    label: 'Kept' },
-        broken:  { cls: 'broken',  label: 'Broken' },
-        pending: { cls: 'pending', label: 'Pending' }
-      };
-
       // One recorded Spotlight item → headline + impact marker + media/source
       // links (video & X with timestamps where available).
       function renderSpot(s) {
@@ -1584,17 +1557,6 @@
           '</div>';
       }
 
-      function renderProm(pr) {
-        var v = String(pr.verdict || 'pending').toLowerCase();
-        var vm = VERDICT_META[v] || VERDICT_META.pending;
-        return '<div class="evd-prom">' +
-            '<span class="evd-prom-dot ' + vm.cls + '" aria-hidden="true"></span>' +
-            '<span>' + esc(pr.title) +
-              '<span class="evd-prom-verdict ' + vm.cls + '">· ' + vm.label + '</span>' +
-            '</span>' +
-          '</div>';
-      }
-
       function renderCard(e) {
         var read = readFor(e);
         var pos = e.position;
@@ -1608,10 +1570,6 @@
         } else {
           stanceLane = '<p class="evd-empty-line">No curated stance written yet — surfaced here so the gap is visible, not hidden.</p>';
         }
-        // Promises lane
-        var promLane = e.promises.length
-          ? e.promises.map(renderProm).join('')
-          : '<p class="evd-empty-line">No promises tagged to this issue yet.</p>';
         // Recorded lane
         var spotLane = e.spotlight.length
           ? e.spotlight.map(renderSpot).join('')
@@ -1648,7 +1606,6 @@
             '</div>' +
             '<div class="evd-lanes">' +
               '<div class="evd-lane"><div class="evd-lane-h">📌 Stated stance</div>' + stanceLane + '</div>' +
-              '<div class="evd-lane"><div class="evd-lane-h">🤝 Promises<span class="evd-lane-n">' + e.promises.length + '</span></div>' + promLane + '</div>' +
               '<div class="evd-lane"><div class="evd-lane-h">🔦 On record<span class="evd-lane-n">' + e.spotlight.length + '</span></div>' + spotLane + '</div>' +
             '</div>' +
             lockerLink +
@@ -1694,23 +1651,21 @@
       });
 
       // Totals for the scannable summary line.
-      var totStance = 0, totProm = 0, totSpot = 0, totMedia = 0, totConnected = 0;
+      var totStance = 0, totSpot = 0, totMedia = 0, totConnected = 0;
       entries.forEach(function(e){
         if (e.position) totStance++;
-        totProm += e.promises.length;
         totSpot += e.spotlight.length;
         totMedia += e.spotlight.filter(function(s){ return s.media && s.media.url; }).length;
-        if (e.promises.length || e.spotlight.length) totConnected++;
+        if (e.spotlight.length) totConnected++;
       });
 
       // Nothing connected anywhere — the Key Issue Stances section already
       // carries the bare positions, so don't add an empty duplicate here.
-      if (!totProm && !totSpot) return '';
+      if (!totSpot) return '';
 
       var sumChips = '';
       sumChips += '<span class="evd-sum-chip"><span class="evd-sum-ico">🧩</span>' + totConnected + ' connected issue' + (totConnected === 1 ? '' : 's') + '</span>';
       if (totStance) sumChips += '<span class="evd-sum-chip"><span class="evd-sum-ico">📌</span>' + totStance + ' stance' + (totStance === 1 ? '' : 's') + '</span>';
-      if (totProm) sumChips += '<span class="evd-sum-chip"><span class="evd-sum-ico">🤝</span>' + totProm + ' promise' + (totProm === 1 ? '' : 's') + '</span>';
       if (totSpot) sumChips += '<span class="evd-sum-chip"><span class="evd-sum-ico">🔦</span>' + totSpot + ' on record</span>';
       if (totMedia) sumChips += '<span class="evd-sum-chip"><span class="evd-sum-ico">▶</span>' + totMedia + ' with video / post</span>';
 
@@ -1750,7 +1705,7 @@
           (sumChips ? '<div class="evd-summary">' + sumChips + '</div>' : '') +
           leadHtml +
           tailBlock +
-          '<p class="evd-foot-note">Built only from ' + esc(first) + '\'s own documented positions, tracked promises and recorded items — never their party\'s record. “On record” links open the original source.</p>' +
+          '<p class="evd-foot-note">Built only from ' + esc(first) + '\'s own documented positions and recorded items — never their party\'s record. “On record” links open the original source.</p>' +
         '</div>';
     } catch (e) {
       if (window.console && console.warn) console.warn('evidence view failed', e);
@@ -1812,10 +1767,8 @@
   // the Connected Evidence cards show).
   function _pdxEvCounts(e) {
     var spot = (e && Array.isArray(e.spotlight)) ? e.spotlight : [];
-    var prom = (e && Array.isArray(e.promises)) ? e.promises : [];
     return {
       spotN:  spot.length,
-      promN:  prom.length,
       videoN: spot.filter(function(s) { return s.media && s.media.type === 'video'; }).length,
       postN:  spot.filter(function(s) { return s.media && s.media.type === 'x_post'; }).length,
       fbN:    spot.filter(function(s) { return s.media && s.media.type === 'facebook'; }).length
@@ -1891,7 +1844,7 @@
   // Evidence card. With on-record items but no openable link, it shows just the
   // jump — honest about thinner evidence. `context` tunes the wording and jump
   // direction for a promise vs a stance.
-  function _pdxEvChip(id, e, context) {
+  function _pdxEvChip(id, e) {
     if (!e || !e.issueKey) return '';
     var c = _pdxEvCounts(e);
     var anchor = window._pdxEvAnchor(id, e.issueKey);
@@ -1900,29 +1853,13 @@
     // Strongest openable proof on this issue — the link the cue leads with.
     var directLink = _pdxDirectMediaLink(_pdxIssueBestMedia(e), stop);
     var col, text, title, arrow;
-    if (context === 'promise') {
-      // A promise links to the recorded statements/actions that back or test it.
-      // The Connected Evidence section sits ABOVE the Promise Tracker, so point up.
-      if (!c.spotN) return '';
-      arrow = ' ↑';
-      if (c.videoN) { col = '245,200,66'; text = 'See ' + c.spotN + ' on record';
-        title = 'Jump to the official video and on-record items tied to this promise’s issue.'; }
-      else if (c.postN) { col = '139,160,190'; text = 'See ' + c.spotN + ' on record';
-        title = 'Jump to the posts and on-record items tied to this promise’s issue.'; }
-      else if (c.fbN) { col = '146,166,232'; text = 'See ' + c.spotN + ' on record';
-        title = 'Jump to the Facebook posts and on-record items tied to this promise’s issue.'; }
-      else { col = '167,139,250'; text = '🔦 See ' + c.spotN + ' on record';
-        title = 'Jump to the recorded statements and actions tied to this promise’s issue.'; }
-    } else {
-      // A stance links to all the promises + on-record items on the same issue.
       // The Connected Evidence section sits just BELOW the stances, so point down.
-      var total = c.promN + c.spotN;
+      var total = c.spotN;
       if (!total) return '';
       arrow = ' ↓';
       text = '🧩 See ' + total + ' connected' + (c.videoN && !directLink ? ' · ▶ video' : '');
       col = '117,150,192';
-      title = 'See the promises and on-record items — video and posts where available — connected to this position.';
-    }
+      title = 'See the on-record items — video and posts where available — connected to this position.';
     var chip = '<button type="button" onclick="' + jump + '" title="' + title + '" ' +
       'style="cursor:pointer;display:inline-flex;align-items:center;gap:0.3rem;font-family:\'Barlow Condensed\',sans-serif;font-weight:700;font-size:0.56rem;letter-spacing:0.06em;text-transform:uppercase;color:rgb(' + col + ');background:rgba(' + col + ',0.1);border:1px solid rgba(' + col + ',0.34);padding:0.14rem 0.55rem;border-radius:999px;line-height:1.3;">' + text + arrow + '</button>';
     // Wrap so the direct link (primary) and the jump (secondary) sit inline and
@@ -1931,25 +1868,6 @@
   }
   // Exposed for _pdxStanceEvidenceLink, which now lives in stance-helpers.js.
   window._pdxEvChip = _pdxEvChip;
-
-  // Resolve the issue bucket a promise belongs to (by its own issueKey, falling
-  // back to a title match the way _issueEvidenceMap does), then render the chip.
-  window._pdxPromiseEvidenceLink = function(id, p, pr) {
-    try {
-      if (!pr) return '';
-      if (typeof window._issueEvidenceMap !== 'function') return '';
-      var map = window._issueEvidenceMap(id, p) || {};
-      var ik = pr.issueKey;
-      if (!ik || !map[ik]) {
-        var t = String(pr.title || '').trim().toLowerCase();
-        for (var k in map) {
-          if ((map[k].promises || []).some(function(x) { return String(x.title || '').trim().toLowerCase() === t; })) { ik = k; break; }
-        }
-      }
-      if (!ik || !map[ik]) return '';
-      return _pdxEvChip(id, map[ik], 'promise');
-    } catch (e) { return ''; }
-  };
 
   <!-- Stance-at-a-Glance rendering helpers moved to stance-helpers.js -->
 
@@ -1988,24 +1906,6 @@
   }
 
   <!-- _pdxItemVideo + _pdxIssueVideo moved to stance-helpers.js -->
-
-  // Same as _pdxIssueVideo, but recovers a promise's issueKey by title the way
-  // _pdxPromiseEvidenceLink does, so a live record whose promise lost its key
-  // still lights up.
-  window._pdxPromiseVideo = function(id, p, pr) {
-    try {
-      if (!pr || typeof window._issueEvidenceMap !== 'function') return null;
-      var map = window._issueEvidenceMap(id, p) || {};
-      var ik = pr.issueKey;
-      if (!ik || !map[ik]) {
-        var t = String(pr.title || '').trim().toLowerCase();
-        for (var k in map) {
-          if ((map[k].promises || []).some(function(x){ return String(x.title || '').trim().toLowerCase() === t; })) { ik = k; break; }
-        }
-      }
-      return (ik && map[ik]) ? window._pdxIssueVideo(id, p, ik) : null;
-    } catch (e) { return null; }
-  };
 
   <!-- _pdxVideoEye moved to stance-helpers.js -->
 
@@ -2388,7 +2288,6 @@
     var counts = [];
     if (t.videos) counts.push('<span class="pdx-evb-chip is-video">' + window._pdxEyeGlyph('pdx-evb-chip-eye') + '<strong>' + t.videos + '</strong> video' + (t.videos === 1 ? '' : 's') + '</span>');
     if (t.posts) counts.push('<span class="pdx-evb-chip">𝕏 ' + t.posts + ' post' + (t.posts === 1 ? '' : 's') + '</span>');
-    if (t.promises) counts.push('<span class="pdx-evb-chip">🤝 ' + t.promises + ' promise' + (t.promises === 1 ? '' : 's') + '</span>');
 
     // Featured-video context — the issue the strongest clip ties to (from cached
     // evidence metadata), or a neutral "Latest floor video" when it carries no tag.
@@ -3104,254 +3003,6 @@
              weighted:(rate !== null && raw !== null && rate !== raw), col:col, verdict:verdict, sub:sub, ico:ico };
   };
 
-  // The PLEDGE TIER of Word vs Action — receipts, not a score.
-  //
-  // WHAT CHANGED. This block used to be the profile's second scoreboard: a
-  // published percentage, a kept/broken split bar drawing that same percentage,
-  // a rate-derived verdict ("Keeps Their Promises" / "Breaks Promises") and a
-  // raw-vs-weighted reconciliation. All of that rated the same politician on a
-  // different axis, in a different colour, a few hundred pixels below the one
-  // read the site actually stands behind. It is gone.
-  //
-  // WHAT SURVIVES. Every receipt: the pledges themselves, their kept / broken /
-  // pending verdicts, the counts, the three filter chips that jump into the
-  // ledger, and the ⓘ explainer. A count is a fact about a countable list. A
-  // rate is a rating — and this site publishes exactly one.
-  //
-  // `published` is still accepted so no caller has to change shape, and so
-  // _ftMeta can still apply its counts-only guard, but nothing here reads it.
-  //
-  // `itemized` remains the honesty guard, and it now controls one thing only:
-  // whether the counts are clickable. With no inspectable pledge list there is
-  // nothing below to filter TO, so the chips render as plain text instead of
-  // dead buttons, and the note says why.
-  window._renderFollowThrough = function(kept, broken, pending, pid, published, itemized){
-    var m = window._ftMeta(kept, broken, pending, published, itemized);
-    if (m.resolved === 0 && m.pending === 0) return '';
-    // ── NO FORMAL RECORD → THIS BLOCK STOPS CLAIMING TO BE EVIDENCE ──────────
-    // Every sentence below used to say the counts were "the receipts behind the
-    // pledge tier of their ⚖️ Word vs Action read", and the block closed with a
-    // button offering to jump to that read. On a file with no formal act there
-    // is no such read published, and the pledge counts were the only numbers on
-    // the page — so a reader met "10 kept · 5 broken" presented as the evidence
-    // behind a verdict that does not exist, standing where the record should
-    // be. That is the leftover outranking the file.
-    //
-    // The counts themselves are not removed: they are on file and they are
-    // real. What is removed is the claim that they feed something, the offer to
-    // go read it, and the eyebrow that borrowed Word vs Action's authority. A
-    // ledger that IS separately sourced — itemized, with per-pledge verdicts
-    // and sources — keeps its own label and says so; a bare set of summary
-    // counts says that too, and the noRate paragraph below already spells out
-    // that there is nothing itemized to check them against.
-    // Demoting takes POSITIVE knowledge that the file is empty. "I could not
-    // find out" is not "there is nothing" — in a runtime where the generated
-    // index never loaded, treating absence as emptiness would quietly demote
-    // this block on every profile in the product, including the ones whose
-    // Word vs Action read is right there above it. So the default is: leave it
-    // exactly as it was.
-    var standsAlone = (function () {
-      try {
-        var FX = window.PDXFormalIndex;
-        if (!FX || typeof FX.has !== 'function') return false;   // cannot tell
-        if (FX.has(pid)) return false;                            // has a record
-        var VR = window.PDXVotingRecord;
-        var recs = (VR && typeof VR.memberRecords === 'function') ? VR.memberRecords(pid) : null;
-        return !(recs && recs.length);                            // live rows beat the count
-      } catch (e) { return false; }
-    })();
-    // With no itemized ledger there is nothing below to filter TO, so the counts
-    // stay as plain, readable counts rather than dead buttons.
-    var interactive = m.itemized;
-    // Opens the pledge-lane explainer used by the cards.
-    var ftClick = ' onclick="event.stopPropagation();window._pdxPromiseInfo(event,' + (pid ? '\'' + pid + '\'' : 'null') + ')"' +
-      ' onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();window._pdxPromiseInfo(event,' + (pid ? '\'' + pid + '\'' : 'null') + ');}"' +
-      ' title="How the pledge ledger works"';
-    function countChip(kind, ico, n, label) {
-      if (!interactive) {
-        return '<span class="vbadge vbadge-' + kind + '">' + ico + ' ' + n + ' ' + label + '</span>';
-      }
-      return '<span class="vbadge vbadge-' + kind + ' vbadge-click" role="button" tabindex="0" aria-pressed="false" data-jump="' + kind + '"' +
-        ' onclick="window._pdxBadgeClick(\'' + kind + '\')" onkeydown="window._pdxBadgeKey(event,\'' + kind + '\')"' +
-        ' title="Show the ' + kind + ' promises">' + ico + ' ' + n + ' ' + label + '</span>';
-    }
-    // The headline is now a COUNT SENTENCE, not a verdict. It states what is on
-    // file and stops — no adjective grading the politician, because the grading
-    // happens once, above, in ⚖️ Word vs Action. The panel is a flat neutral
-    // slate rather than the old green/amber/red frame, since a colour keyed to a
-    // rate is that rate published as paint.
-    var ACC = '#9fb4d4';
-    var head = m.resolved
-      ? m.resolved + ' pledge' + (m.resolved === 1 ? '' : 's') + ' settled' + (m.pending ? ' · ' + m.pending + ' still open' : '')
-      : m.pending + ' pledge' + (m.pending === 1 ? '' : 's') + ' being tracked';
-    var line = m.resolved
-      ? 'On file: <strong style="color:#4ade80;">' + m.kept + ' kept</strong> and <strong style="color:#f87171;">' + m.broken + ' broken</strong>' +
-        (m.pending ? ', with <strong style="color:#cbd9ec;">' + m.pending + '</strong> not yet resolved' : '') + '. ' +
-        (standsAlone
-          ? 'PolitiDex holds no formal act for this file, so none of this has been tested against a vote — these are pledge records only, and not a read on the person.'
-          : 'These are the receipts behind the pledge tier of their ⚖️ Word vs Action read — not a separate grade.')
-      : 'Nothing has resolved yet, so there is nothing to judge here — only pledges to watch.';
-    return '' +
-      '<div class="pdx-ft-block" style="margin-bottom:1.25rem;background:rgba(16,26,46,0.55);border:1px solid rgba(159,180,212,0.2);border-left:3px solid rgba(159,180,212,0.55);border-radius:0.8rem;padding:0.85rem 0.95rem;">' +
-        '<div style="margin-bottom:0.6rem;">' +
-          '<div class="pdx-ft-eyebrow" style="font-family:\'Barlow Condensed\',sans-serif;font-size:0.58rem;letter-spacing:0.11em;text-transform:uppercase;color:#9fb4d4;margin-bottom:0.2rem;">' +
-            (standsAlone
-              ? (m.itemized ? '🤝 Pledge ledger · sourced pledges, on their own' : '🤝 Pledge ledger · summary counts only')
-              : '🤝 Pledge ledger · evidence for the pledge tier of Word vs Action') +
-          '</div>' +
-          '<div class="pdx-ft-verdict" style="display:inline-flex;align-items:center;gap:0.4rem;font-family:\'Bebas Neue\',sans-serif;font-size:1.1rem;letter-spacing:0.04em;color:' + ACC + ';line-height:1.1;">🤝 ' + head + '</div>' +
-          '<p class="pdx-ft-sub" style="font-size:0.7rem;color:#9fb4d4;line-height:1.45;margin:0.3rem 0 0;">' + line + '</p>' +
-        '</div>' +
-        '<div style="display:flex;flex-wrap:wrap;gap:0.45rem;">' +
-          countChip('kept', '✓', m.kept, 'Kept') +
-          countChip('broken', '✗', m.broken, 'Broken') +
-          countChip('pending', '⏳', m.pending, 'Pending') +
-        '</div>' +
-        (interactive
-          ? '<div style="font-family:\'Barlow Condensed\',sans-serif;font-size:0.58rem;letter-spacing:0.06em;text-transform:uppercase;color:#7596c0;margin-top:0.55rem;">👆 Tap a count to filter the promises below · tap again or “All” to reset</div>'
-          : '') +
-        // ONE explanation, on every record. The old code branched here: a
-        // disclosure holding the percentage when the ledger was itemized, and a
-        // "no rate is published" note when it wasn't. Now no record gets a rate,
-        // so both branches collapse into the honest one — which also means a
-        // counts-only record no longer looks like a degraded version of a scored
-        // one. It reads the same, because it now IS the same.
-        '<div class="pdx-ft-noRate">' +
-          '<p class="pdx-ft-noRate-p">' +
-            'No follow-through percentage is published for this lane, on any profile. ' +
-            (m.itemized
-              ? 'Each pledge below is listed with its own verdict and sources, so you can read the record instead of a number derived from it. '
-              : 'The counts above are on file, but the individual pledges behind them are not itemized yet, so there is nothing here to check a number against. ') +
-            (standsAlone
-              ? 'PolitiDex publishes one integrity read — ⚖️ <b style="color:#9fb4d4;">Word vs Action</b> — and it is not published for this file, because there is no formal action on file to test anything against. This block is not standing in for it.'
-              : 'PolitiDex publishes one integrity read — ⚖️ <b style="color:#9fb4d4;">Word vs Action</b> — and kept and broken pledges are part of what feeds it.') +
-          '</p>' +
-          '<button type="button" class="pdx-ft-rate-how pdx-ft-rate-click"' + ftClick + '>ⓘ How does this lane work?</button>' +
-        '</div>' +
-        // Says out loud where these receipts sit. Without it the block just looks
-        // quieter for no stated reason, and a reader who remembers a percentage
-        // here has no way to tell whether it was retired or broke. The link closes
-        // the loop the other way too: the primary section lists this block as an
-        // input, so this block has to be one tap from the read it feeds.
-        // Both of these point at a read that is only above when a formal
-        // record exists. With none on file the paragraph would describe a
-        // weighing that never happened and the button would scroll to a section
-        // that is not on the page, so the block ends on what it actually holds.
-        (standsAlone
-          ? '<p style="font-size:0.66rem;color:#7596c0;line-height:1.5;margin:0.5rem 0 0;border-top:1px solid rgba(159,180,212,0.14);padding-top:0.5rem;">' +
-              'This covers explicit pledges only, and it is the whole of what is on file here — there is no voting record above for it to be weighed against. Read it as a pledge record, not as a record of what they did in office.' +
-            '</p>'
-          : '<p style="font-size:0.66rem;color:#7596c0;line-height:1.5;margin:0.5rem 0 0;border-top:1px solid rgba(159,180,212,0.14);padding-top:0.5rem;">' +
-              'This covers explicit pledges only. The ⚖️ <b style="color:#9fb4d4;">Word vs Action</b> read above weighs these alongside their stated positions and the issues they campaign on — because they should be held to all of it, not just the part phrased as a promise.' +
-            '</p>' +
-            '<button type="button" class="pdx-ft-primary" ' +
-              'onclick="event.stopPropagation();if(window._pdxNavJump){window._pdxNavJump(\'pdxsec-wordaction\');}' +
-              'else{var e=document.getElementById(\'pdxsec-wordaction\');if(e&&e.scrollIntoView)e.scrollIntoView({behavior:\'smooth\',block:\'start\'});}">' +
-              '⚖️ See the Word vs Action read this feeds <span aria-hidden="true">→</span>' +
-            '</button>') +
-      '</div>';
-  };
-
-  // ════════════════════════════════════════════════════════════
-  // PROMISE FILTER — makes the kept / broken / pending counts (and the
-  // Promise Tracker filter tabs) interactive. Clicking a status scrolls
-  // the open profile modal to the Promise Tracker and shows only the
-  // promises with that verdict; "All" restores the full list. Works for
-  // every profile because it operates on whatever the open modal rendered.
-  // ════════════════════════════════════════════════════════════
-  window.pdxFilterPromises = function(verdict, doScroll){
-    verdict = verdict || 'all';
-    // The promise ledger lives inside a deferred drawer, so on a profile whose
-    // drawer has never been opened none of the ids below exist yet. Mount it
-    // first — the old `if (!list) return` would otherwise swallow the filter AND
-    // the scroll, making every hero count chip a dead button until the reader
-    // happened to open the drawer by hand.
-    if (typeof window._pdxRevealTarget === 'function') window._pdxRevealTarget('pdx-promise-list');
-    var list = document.getElementById('pdx-promise-list');
-    if (!list) return;
-    var labels = { all:'statements', kept:'kept statements', broken:'broken statements', pending:'pending statements', partial:'partial statements' };
-
-    // Toggle visibility of each verdict group.
-    var anyShown = false;
-    var groups = list.querySelectorAll('[data-verdict]');
-    for (var i = 0; i < groups.length; i++) {
-      var gv = groups[i].getAttribute('data-verdict');
-      var show = (verdict === 'all' || gv === verdict);
-      groups[i].style.display = show ? '' : 'none';
-      if (show) anyShown = true;
-    }
-
-    // Empty-state message for a status with no tracked promises.
-    var empty = document.getElementById('pdx-promise-empty');
-    if (empty) {
-      empty.textContent = 'No ' + (labels[verdict] || 'statements') + ' checked yet.';
-      empty.style.display = anyShown ? 'none' : '';
-    }
-
-    // Reflect the active state on both the tabs and the hero badges.
-    var tabs = document.querySelectorAll('#pdx-promise-filter .pdx-pfilter-btn');
-    for (var t = 0; t < tabs.length; t++) {
-      var tabActive = tabs[t].getAttribute('data-f') === verdict;
-      tabs[t].classList.toggle('active', tabActive);
-      tabs[t].setAttribute('aria-pressed', tabActive ? 'true' : 'false');
-    }
-    var badges = document.querySelectorAll('[data-jump]');
-    for (var b = 0; b < badges.length; b++) {
-      var badgeActive = badges[b].getAttribute('data-jump') === verdict;
-      badges[b].classList.toggle('vbadge-active', badgeActive);
-      badges[b].setAttribute('aria-pressed', badgeActive ? 'true' : 'false');
-    }
-
-    // Remember the active filter so the hero badges can toggle back to "All".
-    window._pdxActiveFilter = verdict;
-
-    // Active-filter status line: spell out what's showing and offer a one-tap
-    // reset whenever a single status is selected; hidden when viewing all.
-    var status = document.getElementById('pdx-promise-status');
-    if (status) {
-      var statusLabel = document.getElementById('pdx-promise-status-label');
-      if (statusLabel) statusLabel.textContent = labels[verdict] || 'all statements';
-      status.style.display = (verdict === 'all') ? 'none' : '';
-    }
-
-    if (doScroll) {
-      // Via _pdxNavJump rather than scrollIntoView: the statements list lives
-      // inside a closed fold in Word vs Action, and _pdxNavJump opens any fold
-      // between the target and the modal body before it measures. A bare
-      // scrollIntoView would land the reader on a shut lid.
-      if (typeof window._pdxNavJump === 'function') {
-        window._pdxNavJump('pdx-promise-filter');
-      } else {
-        var sec = document.getElementById('pdx-promise-filter');
-        if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior:'smooth', block:'start' });
-      }
-    }
-  };
-
-  // Hero badge click — tapping a status filters to it and scrolls down;
-  // tapping the SAME status again clears the filter back to "All". This gives
-  // the counts an obvious built-in reset in addition to the "All" tab.
-  window._pdxBadgeClick = function(verdict){
-    var next = (window._pdxActiveFilter === verdict) ? 'all' : verdict;
-    window.pdxFilterPromises(next, true);
-  };
-
-  // Keyboard activation (Enter / Space) for the clickable hero badges.
-  window._pdxBadgeKey = function(ev, verdict){
-    if (ev && (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar')) {
-      ev.preventDefault();
-      window._pdxBadgeClick(verdict);
-    }
-  };
-
-  // Filter-tab click — same toggle semantics as the hero counts: tapping the
-  // already-active tab clears back to "All", so every clickable pill (hero
-  // counts and tracker tabs alike) can also undo its own filter.
-  window.pdxToggleFilter = function(f){
-    var next = (window._pdxActiveFilter === f) ? 'all' : f;
-    window.pdxFilterPromises(next);
-  };
-
   // RETIRED — the compact card strip that printed "N% Follow-Through".
   //
   // It had no call sites, and what it existed to print no longer exists: the
@@ -3620,22 +3271,10 @@
       return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c];
     });
   }
-  // The promise tally, off the same list the ledger prints. '' when there is none.
-  window._pdxPromiseTally = function (promises) {
-    if (!Array.isArray(promises) || !promises.length) return '';
-    var n = { kept: 0, broken: 0, partial: 0, pending: 0 };
-    promises.forEach(function (r) { var v = (r && r.verdict) || 'pending'; if (n.hasOwnProperty(v)) n[v]++; });
-    var out = [];
-    if (n.kept) out.push(n.kept + ' kept');
-    if (n.broken) out.push(n.broken + ' broken');
-    if (n.partial) out.push(n.partial + ' partial');
-    if (n.pending) out.push(n.pending + ' pending');
-    return out.join(' · ');
-  };
   // Pure: the guide specs that make it onto this profile, with their values.
   //   find(spec) → { val, color, src } | null  (a chip for this spec, if any)
   //   has(id)    → is that section on the page?
-  window._pdxGuideItems = function (has, find, promises) {
+  window._pdxGuideItems = function (has, find) {
     var out = [];
     _PDX_GUIDE.forEach(function (g) {
       var hit = null;
@@ -4003,7 +3642,6 @@
         if (document.getElementById(tid)) return true;
         return !!(SP && typeof SP.hasTarget === 'function' && SP.hasTarget(tid));
       };
-      var promises = (p && p.promises) || [];
       var panel = mc.querySelector('.pdx-onpage');
       var posEl = null;
       var stEl = null, lastStage = null, stMq = null;
@@ -4068,7 +3706,7 @@
       };
       var paint = function () {
         var find = _pdxHyFinder(mc);
-        items = window._pdxGuideItems(has, find, promises);
+        items = window._pdxGuideItems(has, find);
         var html = window._pdxGuideHtml(items, _pdxHyStatus(mc));
         if (!html) return;
         var wrap = document.createElement('div');
@@ -4139,10 +3777,8 @@
     // with nothing to read. So the chain above the target is opened first, and the
     // scroll offset is measured after that so it reflects the expanded layout.
     var body = document.getElementById('modal-body');
-    // Old links to the retired Promises section land on Word vs Action, where
-    // its items now live as "Statements checked against the record".
-    if (targetId === 'pdxsec-score') targetId = 'pdx-promise-filter';
-    if (targetId === 'pdx-promise-section' || targetId === 'pdxsec-promise-tracker' || targetId === 'promises' || targetId === 'pdxsec-promises') targetId = 'pdxsec-wordaction';
+    // Old links to the retired Promises section land on Word vs Action.
+    if (targetId === 'pdxsec-score' || targetId === 'pdx-promise-filter' || targetId === 'pdx-promise-section' || targetId === 'pdxsec-promise-tracker' || targetId === 'promises' || targetId === 'pdxsec-promises') targetId = 'pdxsec-wordaction';
     // The deepest sections now live inside drawers whose inner markup is held
     // back as a string until first open, so the target may not exist yet. Mount
     // its drawer first: without this the function bails on `!el` and the pill
@@ -4262,9 +3898,6 @@
   window._pdxNavEvidenceCount = function (id, p) {
     var n = 0;
     try {
-      ((p && p.promises) || []).forEach(function (pr) {
-        if (pr && Array.isArray(pr.sources)) n += pr.sources.length;
-      });
       ((p && p.sections) || []).forEach(function (s) {
         if (s && typeof s.sources_count === 'number') n += s.sources_count;
       });
@@ -4362,8 +3995,8 @@
           // 70–84 Mostly backs it up · 50–69 Mixed · 30–49 Mostly contradicts ·
           // <30 Contradicted); the three-way token word is only the fallback.
           var waHv = (typeof wa.pct === 'number' && typeof window._pdxHeadlineVerdict === 'function') ? window._pdxHeadlineVerdict(wa.pct) : null;
-          var waWord = waHv ? ({ backed_up: 'Backed up', mostly_backed: 'Mostly backs it up', mixed: 'Mixed', mostly_contradicts: 'Mostly contradicts', contradicted: 'Contradicted' }[waHv.tier] || '')
-            : ({ consistent: 'Backed up', mixed: 'Mixed', contradicts: 'Contradicted' }[wa.token] || '');
+          var waWord = waHv ? (waHv.label || '')
+            : ({ consistent: 'Backed up', mixed: 'Mixed record', contradicts: 'Says one thing, does another' }[wa.token] || '');
           out.wordaction = {
             value: (wa.pct !== null) ? (wa.pct + '%' + (waWord ? ' · ' + waWord : ''))
               : (waWarm ? _NAV_PEND : (wa.coverage.tested ? 'Not enough on file' : 'Untested')),
@@ -5584,9 +5217,6 @@
       return;
     }
 
-    // Each profile opens with the promise list unfiltered ("All").
-    window._pdxActiveFilter = 'all';
-
     // The pledge ledger, as DATA. `_pdxDisplayScore` is still the guarded
     // accessor for the stored promise figure, and it is still what decides
     // whether a record counts as "resolved" vs "tracking" vs "nothing on file" —
@@ -5605,24 +5235,12 @@
     // any more: colour keyed to a percentage is that percentage published as
     // paint, which is how the old second scoreboard kept leaking back in.
     const scoreNum = window._pdxDisplayScore(p);
-    const pendingCount = typeof p.pending === 'number' ? p.pending : (p.promises ? p.promises.filter(r=>r.verdict==='pending').length : 0);
     // The unresolved side of the ledger. `promiseState` separates a profile that
     // is genuinely tracking promises (none resolved yet) from one with nothing on
     // file — two cases the hero used to render identically. The pledge lane's own
     // denominator and pending note now live in its block rather than under the
     // hero ring, which reports the primary read's denominator instead.
     const promiseState = (typeof window._pdxPromiseState === 'function') ? window._pdxPromiseState(p) : (scoreNum === null ? 'empty' : 'resolved');
-    const trackingNote = (typeof window._pdxTrackingNote === 'function') ? window._pdxTrackingNote(p) : '';
-    const trackedLabel = (typeof window._pdxTrackedCountLabel === 'function') ? window._pdxTrackedCountLabel(p) : '';
-    // Does this record carry an inspectable pledge list, or only summary counts?
-    // No rate is published either way now — this decides whether the pledge
-    // counts are CLICKABLE (there is a ledger below to filter) and whether the
-    // block says "not itemized yet". Resolved once here and passed down so the
-    // hero chip, the header and the receipts block cannot reach different
-    // conclusions about the same record.
-    const pledgeItemized = (typeof window._pdxHasItemizedPledges === 'function')
-      ? window._pdxHasItemizedPledges(p) : true;
-    const countsNote = (typeof window._pdxCountsNote === 'function') ? window._pdxCountsNote(p) : '';
     // THE HEADER'S PLEDGE LEDGER IS GONE. It was built here purely to feed a chip
     // under the score ring; the chip is retired, so the counts are not assembled for
     // the header at all any more. The same figures are still computed where they are
@@ -5657,131 +5275,23 @@
     // INSIDE the ring's percentage; it is named in the score's own feeds list and
     // its ledger lives in the drawers, which is where an input belongs.
     const scoreRing = (window.PDXWordAction && typeof window.PDXWordAction.heroMount === 'function')
-      ? window.PDXWordAction.heroMount(id, p, { trackingLabel: (promiseState === 'tracking' ? trackedLabel : ''), trackingNote: trackingNote })
-      : (promiseState === 'tracking' ? `
-      <div class="profile-score-stack">
-        <div class="flex-shrink-0 w-20 h-20 rounded-2xl flex flex-col items-center justify-center profile-score-tracking">
-          <div style="font-size:1.5rem;line-height:1;">⏳</div>
-          <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.5rem;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:#f5c842;margin-top:0.22rem;text-align:center;">${trackedLabel}</div>
-        </div>
-        <div class="profile-score-track-note">${trackingNote}</div>
-      </div>` : `<div class="flex-shrink-0 w-20 h-20 rounded-2xl flex flex-col items-center justify-center" style="background:rgba(100,116,139,0.15);border:1px solid rgba(100,116,139,0.3);">
+      ? window.PDXWordAction.heroMount(id, p)
+      : `<div class="flex-shrink-0 w-20 h-20 rounded-2xl flex flex-col items-center justify-center" style="background:rgba(100,116,139,0.15);border:1px solid rgba(100,116,139,0.3);">
         <div style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:#9fb4d4;line-height:1;">—</div>
         <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.5rem;letter-spacing:0.1em;text-transform:uppercase;color:#7596c0;">Monitoring</div>
-      </div>`);
+      </div>`;
 
     // Key issues pills
     const _keyIssues = window._pdxKeyIssues(p);
     const issuePills = _keyIssues.map(i => `<span class="issue-pill">${i}</span>`).join('');
 
-    // Promise table rows
-    const verdictMap = {
-      kept:    { badge: '<span class="vbadge vbadge-kept">✓ Kept</span>',       row: '' },
-      broken:  { badge: '<span class="vbadge vbadge-broken">✗ Broken</span>',   row: 'rgba(248,113,113,0.03)' },
-      pending: { badge: '<span class="vbadge vbadge-pending">⏳ Pending</span>', row: 'rgba(245,200,66,0.03)' },
-      partial: { badge: '<span class="vbadge vbadge-partial">~ Partial</span>',  row: 'rgba(96,165,250,0.03)' },
-    };
-    // Group promises by verdict so kept / broken / pending read at a glance
-    // instead of being mixed together — each group gets a colored header,
-    // a count, and a colored left rail for fast scanning.
-    const _pGroups = [
-      { v:'kept',    label:'Kept',    color:'#4ade80', icon:'✓' },
-      { v:'broken',  label:'Broken',  color:'#f87171', icon:'✗' },
-      { v:'partial', label:'Partial', color:'#60a5fa', icon:'~' },
-      { v:'pending', label:'Pending', color:'#f5c842', icon:'⏳' },
-    ];
-    const promiseRows = (p.promises && p.promises.length) ? _pGroups.map(g => {
-      const rows = (p.promises || []).filter(r => (r.verdict || 'pending') === g.v);
-      if (!rows.length) return '';
-      return `<div data-verdict="${g.v}" class="pdx-pl-group" style="--pl:${g.color};">
-        <div class="pdx-pl-gh">
-          <span>${g.icon} ${g.label}</span>
-          <span class="pdx-pl-n">${rows.length}</span>
-        </div>` + rows.map(r => {
-          // Source chips — promises may carry a `sources` array of {url,label}
-          // objects (or bare URL strings). Surfacing them here lets the receipts
-          // show right next to each promise instead of only inside the deep-dive.
-          const _srcs = Array.isArray(r.sources) ? r.sources : [];
-          const _srcHtml = _srcs.length ? '<div style="display:flex;flex-wrap:wrap;gap:0.3rem;margin-top:0.4rem;">' + _srcs.map(s => {
-            const _u = (s && typeof s === 'object') ? s.url : s;
-            if (!_u) return '';
-            let _lbl = (s && typeof s === 'object' && s.label) ? s.label : '';
-            if (!_lbl) { try { _lbl = new URL(_u).hostname.replace(/^www\./, ''); } catch (e) { _lbl = 'Source'; } }
-            return `<a href="${_u}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="dd-source-chip">🔗 ${_lbl}</a>`;
-          }).join('') + '</div>' : '';
-          // Camera-eye + a prominent, direct "Watch Video" pill whenever a
-          // verified floor/committee video is tied to this promise's issue. The
-          // small icon sits by the title; the gold pill below the detail is the
-          // unmissable, ungated one-tap jump to the clip (at its timestamp) — so
-          // video proof on a Promise no longer hides behind the Evidence Locker.
-          const _pVid = (typeof window._pdxPromiseVideo === 'function')
-            ? window._pdxPromiseVideo(id, p, r) : null;
-          const _pEye = (_pVid && typeof window._pdxVideoEye === 'function')
-            ? window._pdxVideoEye(_pVid, {}) : '';
-          const _pWatch = (_pVid && typeof window._pdxWatchPill === 'function')
-            ? '<div style="margin-top:0.45rem;">' + window._pdxWatchPill(_pVid, { label: 'Watch Video' }) + '</div>' : '';
-          // A statement filed under a tracked issue wears that issue's topic colour.
-          let _pTint = '';
-          try { _pTint = (r.issueKey && window.PDXIssueColors && window.PDXIssueColors.tintAttr) ? window.PDXIssueColors.tintAttr(r.issueKey) : ''; } catch (e) { _pTint = ''; }
-          return `<div class="promise-row pdx-pl-row"${_pTint}>
-          <div class="pdx-pl-top"><span class="pdx-pl-title">${r.title}</span>${_pEye}<span class="pdx-pl-v">${(verdictMap[g.v] || {}).badge || ''}</span></div>
-          <div class="pdx-pl-detail">${r.detail}</div>
-          ${_pWatch}
-          ${_srcHtml}
-          ${(typeof window._pdxPromiseImpactHTML === 'function') ? window._pdxPromiseImpactHTML(id, p, r) : ''}
-          ${(typeof window._pdxPromiseEvidenceLink === 'function') ? window._pdxPromiseEvidenceLink(id, p, r) : ''}
-          ${(typeof window._pdxSpotlightEngageHTML === 'function') ? window._pdxSpotlightEngageHTML(window._pdxVoteTargetId('promise', id, r.title), 'this promise') : ((typeof window._pdxVoteControlHTML === 'function') ? window._pdxVoteControlHTML(window._pdxVoteTargetId('promise', id, r.title), 'this promise') : '')}
-        </div>`;
-        }).join('') + `</div>`;
-    }).join('') : '';
-
-    // Filter tabs for the Promise Tracker — "All" plus one tab per verdict
-    // that actually has promises, so the list can be narrowed to a single
-    // status. Mirrors the clickable kept/broken/pending counts in the hero.
-    const promiseFilterBar = (p.promises && p.promises.length) ? (function(){
-      const counts = { all: p.promises.length };
-      _pGroups.forEach(g => { counts[g.v] = (p.promises || []).filter(r => (r.verdict || 'pending') === g.v).length; });
-      const tab = (f, label) => `<button type="button" class="pdx-pfilter-btn${f==='all'?' active':''}" data-f="${f}" aria-pressed="${f==='all'?'true':'false'}" onclick="window.pdxToggleFilter('${f}')">${label} <span class="pdx-pfilter-n">${counts[f]}</span></button>`;
-      let btns = tab('all', 'All');
-      _pGroups.forEach(g => { if (counts[g.v]) btns += tab(g.v, `${g.icon} ${g.label}`); });
-      return `<div id="pdx-promise-filter" class="pdx-pfilter">${btns}</div>`;
-    })() : '';
-
-    // STATEMENTS CHECKED AGAINST THE RECORD
-    // The hand-entered kept / broken / pending items, shown inside Word vs Action
-    // (word-action.js appends this block under the stated-positions list) instead
-    // of as their own Promises section. Same rows, same sources, same verdicts, and
-    // the same data feeding the same number: this only moves where they are read.
-    // One closed fold, so a phone sees one line until it is tapped. The anchors
-    // #pdxsec-score and #pdxsec-record stay here so every old jump still lands.
-    const statementsHtml = (p.promises && p.promises.length) ? (function(){
-      const _n = {};
-      _pGroups.forEach(g => { _n[g.v] = (p.promises || []).filter(r => (r.verdict || 'pending') === g.v).length; });
-      const _tally = _pGroups.filter(g => _n[g.v]).map(g => _n[g.v] + ' ' + g.label.toLowerCase()).join(' \u00b7 ');
-      return `<div class="modal-section pdxwa-stmts" id="pdxsec-statements">
-        <span id="pdxsec-score" class="pdx-nav-anchor" aria-hidden="true"></span>
-        <span id="pdxsec-record" class="pdx-nav-anchor" aria-hidden="true"></span>
-        <!--PDXSP:lid id="wa-stmts" label="Statements checked against the record \u00b7 ${_tally}" defer-->
-        <p class="modal-section-sub">Each statement was checked against the official record and marked kept, broken or still pending, with its source. Kept and broken ones can feed the Word vs Action number above. Pending ones are not counted.</p>
-        ${promiseFilterBar}
-        <div id="pdx-promise-status" class="pdx-pfilter-status" style="display:none;">
-          <span>Showing <b id="pdx-promise-status-label">all statements</b></span>
-          <button type="button" class="pdx-pfilter-reset" onclick="window.pdxFilterPromises('all')">\u21ba Show all statements</button>
-        </div>
-        <div class="pdx-pl-box">
-          <div id="pdx-promise-list">${promiseRows}</div>
-          <div id="pdx-promise-empty" style="display:none;padding:1.1rem;color:#7596c0;font-size:0.8rem;text-align:center;">No statements checked yet.</div>
-        </div>
-        <!--PDXSP:/lid-->
-      </div>`;
-    })() : '';
-    // Word vs Action reads this when it builds its section (and again on a repaint).
-    window._pdxStatements = { pid: id, html: statementsHtml };
+    // THE PLEDGE TRACKER IS RETIRED (December 2026). Word vs Action replaced it, so the
+    // kept / broken / pending list and its tally are no longer shown on any profile.
+    // The stored items stay on the record; only the display is gone.
 
     // Stats summary bar
     const keptCount  = (p.promises||[]).filter(r=>r.verdict==='kept').length;
     const brokenCount = (p.promises||[]).filter(r=>r.verdict==='broken').length;
-    const pendingAct = (p.promises||[]).filter(r=>r.verdict==='pending').length;
 
     // Thin / early-stage profile detection — when a politician has no published
     // score, no resolved promises, and no detailed promise list, the profile
@@ -5880,7 +5390,7 @@
     // offer of a control that is two taps away in the chrome.
     const _thinNext =
       '<div class="ptn-next">' +
-        '<p class="ptn-text" style="margin-top:0;font-size:0.74rem;">No tracked promises yet — but you can still ' +
+        '<p class="ptn-text" style="margin-top:0;font-size:0.74rem;">Little is on file yet — but you can still ' +
           '<strong style="color:#c4b5fd;">compare ' + (p.name ? p.name.split(' ')[0] : 'them') + ' on the issues you care about</strong> with the Alignment Tool, or ' +
           '<strong style="color:#fbbf24;">' + (_onTeamAlready ? 'keep them on your team' : 'add them to your team and check back later') + '</strong> as the record fills in.</p>' +
       '</div>';
@@ -5890,11 +5400,11 @@
         '<div class="ptn-body">' +
           '<div class="ptn-title">' + _thinTitle + '<span class="ptn-pill">◷ Monitoring</span></div>' +
           '<p class="ptn-text">' + (_isChallenger
-            ? ('This politician is running as a ' + (_is2026 ? '2026 challenger' : 'challenger') + ' and does not yet have a legislative voting record in this office, so there is nothing to score yet. We are tracking their stated positions now and will log kept-and-broken promises as the race develops.')
+            ? ('This politician is running as a ' + (_is2026 ? '2026 challenger' : 'challenger') + ' and does not yet have a legislative voting record in this office, so there is nothing to score yet. We are tracking their stated positions now and will add more as the race develops.')
             : _formerHolder
               ? ((_emptyWhyLine || 'This is an archived record, and PolitiDex holds no formal act for it.') + ' Nothing on this page has been tested against a vote, so there is nothing to score — a note about what we hold, not a finding about them.')
               : _reallyEarly
-                ? 'Early in their first term, this official does not yet have enough of a record to score fairly. We are tracking their stated positions now and will log kept-and-broken promises as their record develops.'
+                ? 'Early in their first term, this official does not yet have enough of a record to score fairly. We are tracking their stated positions now and will check them against their record as it develops.'
                 : ((_emptyWhyLine || 'PolitiDex holds no formal act for this file, so none of their word has been tested against a vote yet.') + (_sinceTxt ? (' They have held this office since ' + _sinceTxt + ', so this is a gap in our documentation') : ' This is a gap in our documentation') + ' — not a new officeholder with nothing behind them, and not a finding about them.')) + '</p>' +
           // ↑ NOT ↓. This notice mounts at the FOOT of the verdict stage now, under
           // 🌳 All Issues by Topic — the positions it used to promise "below" are
@@ -5939,42 +5449,6 @@
               <div style="padding:1rem 1rem 0.5rem;">${rows}</div>
             </div>
           </div>`;
-      } else if (sec.type === 'deepdive') {
-        const ddId = 'dd-' + Math.random().toString(36).slice(2,8);
-        const keptRows = (sec.promises || []).filter(r => r.verdict === 'kept');
-        const brokenRows = (sec.promises || []).filter(r => r.verdict === 'broken');
-        const pendingRows = (sec.promises || []).filter(r => r.verdict === 'pending');
-        const renderDDRows = (rows, color, icon) => rows.map(r => `
-          <div class="dd-promise-row">
-            <div style="display:flex;align-items:flex-start;gap:0.6rem;">
-              <div style="flex-shrink:0;margin-top:0.1rem;">
-                <span style="display:inline-flex;align-items:center;gap:0.2rem;background:${color}22;border:1px solid ${color}44;color:${color};font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.55rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.15rem 0.4rem;border-radius:999px;">${icon}</span>
-              </div>
-              <div style="flex:1;min-width:0;">
-                <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.8rem;color:white;margin-bottom:0.15rem;">${r.title}</div>
-                <div style="font-size:0.75rem;color:#9fb4d4;line-height:1.5;margin-bottom:${r.sources && r.sources.length ? '0.4rem' : '0'};">${r.detail}</div>
-                ${r.sources && r.sources.length ? '<div style="display:flex;flex-wrap:wrap;gap:0.3rem;">' + r.sources.map(s => `<a href="${s.url}" target="_blank" rel="noopener" class="dd-source-chip">🔗 ${s.label}</a>`).join('') + '</div>' : ''}
-                ${(typeof window._pdxSpotlightEngageHTML === 'function') ? window._pdxSpotlightEngageHTML(window._pdxVoteTargetId('promise', id, r.title), 'this promise') : ((typeof window._pdxVoteControlHTML === 'function') ? window._pdxVoteControlHTML(window._pdxVoteTargetId('promise', id, r.title), 'this promise') : '')}
-              </div>
-            </div>
-          </div>`).join('');
-        let ddContent = '';
-        if (keptRows.length) ddContent += `<div style="padding:0.4rem 0.875rem 0.1rem;"><div style="font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#4ade80;padding:0.4rem 0 0.3rem;">✓ Kept (${keptRows.length})</div></div>` + renderDDRows(keptRows, '#4ade80', '✓ Kept');
-        if (brokenRows.length) ddContent += `<div style="padding:0.4rem 0.875rem 0.1rem;"><div style="font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#f87171;padding:0.4rem 0 0.3rem;">✗ Broken (${brokenRows.length})</div></div>` + renderDDRows(brokenRows, '#f87171', '✗ Broken');
-        if (pendingRows.length) ddContent += `<div style="padding:0.4rem 0.875rem 0.1rem;"><div style="font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#f5c842;padding:0.4rem 0 0.3rem;">⏳ Pending (${pendingRows.length})</div></div>` + renderDDRows(pendingRows, '#f5c842', '⏳ Pending');
-        extraSections += `
-          <div class="modal-section">
-            <button class="dd-toggle-btn" onclick="toggleDD('${ddId}')" id="btn-${ddId}">
-              <div style="display:flex;align-items:center;gap:0.5rem;">
-                <span style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.1em;color:#9fb4d4;">📂 ${sec.title || 'Deep Dive — Evidence & Sources'}</span>
-                <span style="font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;background:rgba(159,180,212,0.12);border:1px solid rgba(159,180,212,0.2);color:#7596c0;padding:0.1rem 0.4rem;border-radius:999px;">${(sec.promises||[]).length} entries · ${(sec.sources_count||0)} sources</span>
-              </div>
-              <svg class="dd-chevron w-4 h-4 text-steel-400" fill="none" stroke="#7596c0" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </button>
-            <div class="dd-body" id="${ddId}">
-              <div class="dd-inner">${ddContent}</div>
-            </div>
-          </div>`;
       } else if (sec.type === 'info') {
         const borderColor = sec.color === 'gold' ? 'rgba(245,200,66,0.3)' : 'rgba(159,180,212,0.2)';
         const bgColor = sec.color === 'gold' ? 'rgba(245,200,66,0.07)' : 'rgba(30,53,96,0.4)';
@@ -6005,9 +5479,8 @@
     // file maintained this week read "Updated 4mo ago". There is no honest
     // last-change stamp to print in its place, so the claim is gone and the pill
     // states what is tracked instead.
-    const _navActivityHas = !!((p.promises && p.promises.length) || _navEvidenceCount || window._pdxKeyIssues(p).length);
-    const _navActivityVal = (p.promises && p.promises.length) ? (p.promises.length + ' tracked')
-      : (_navEvidenceCount ? (_navEvidenceCount + ' receipts') : 'View');
+    const _navActivityHas = !!(_navEvidenceCount || window._pdxKeyIssues(p).length);
+    const _navActivityVal = (_navEvidenceCount ? (_navEvidenceCount + ' receipts') : 'View');
 
     const _navItems = [];
     // The pushes below are written in reading order, but that is a courtesy to the
@@ -6365,12 +5838,9 @@
         if (_formalKnownEmpty && (promiseState === 'counts' || promiseState === 'tracking')) {
           mon = '⊘ No formal record on file'; monAbsence = true;
         }
-        // 'counts' is a record with a real, closed pledge ledger that simply is not
-        // itemized. It must NOT wear "No voting record yet" — that chip was written
-        // for a profile with nothing on file, and on a member with 27 kept and 8
-        // broken it is plainly false. Say what is actually known.
-        else if (promiseState === 'counts') mon = '🤝 ' + countsNote;
-        else if (promiseState === 'tracking') mon = '⏳ ' + trackingNote;
+        // A record with stored pledge items but no separate tracker any more stays
+        // quiet here: no counts, and no "No voting record yet" claim either.
+        else if (promiseState === 'counts' || promiseState === 'tracking') mon = '';
         else { mon = '◷ No voting record yet'; monAbsence = true; }
         // Two of those four are statements about the formal record and two are
         // statements about the pledge ledger. Only the first pair has to stand down
@@ -6952,7 +6422,7 @@
         _waLockerHold = '';
         var _lk = String(_wa || '').lastIndexOf('<div class="modal-section pdxwa-locker"');
         if (_lk > 0) { _waLockerHold = _wa.slice(_lk); _wa = _wa.slice(0, _lk); }
-        return _wa || statementsHtml;
+        return _wa || '';
       })()}
 
       <!-- 🔗 RELATED ISSUES and ↩️ AGAINST THEIR OWN STATED POSITION used to mount
@@ -7610,11 +7080,7 @@
       <span id="pdxsec-compare" class="pdx-nav-anchor" aria-hidden="true"></span>
       ${(window.PDXStances && typeof window.PDXStances.vsRecordHtml === 'function') ? (function(){ try { var _vs = window.PDXStances.vsRecordHtml(id, { max: 8 }); return _vs ? ('<div class="modal-block pdx-vsrecord-block" style="margin-bottom:1.25rem;">' + _vs + '</div>') : ''; } catch(e){ return ''; } })() : ''}
 
-      <!-- THE PROMISE LEDGER IS NOT A SECTION OR A DRAWER ANY MORE. Its kept, broken
-           and pending items now read as "Statements checked against the record",
-           inside Word vs Action (see statementsHtml above and PDXWordAction.sectionHtml).
-           The receipts panel, the four-way deep dive and the standalone Promises card
-           were dropped with it; nothing about how a verdict counts changed. -->
+      <!-- The separate pledge tracker is retired (December 2026); Word vs Action replaced it. -->
 
       <!--PDXSP:record-->
       <!-- Verify Full Profile with AI — lifted OUT of the promise ledger and onto
@@ -7928,12 +7394,7 @@
         // mayors all landed here. The lane decides the wording once, and the rows
         // themselves are untouched.
         const _vrActionLane = vr.some(function(v){ return /^(signed|exec)/i.test(String(v.vote || '')); });
-        const alignLabel = _vrActionLane
-          // Record vocabulary, matching the Official Record's row chips — never the
-          // promise-grade "Kept / Broken" pair, which is the other product this pass
-          // retired.
-          ? { kept:'✓ Backs it up', broken:'⚠ Contradicts', partial:'◑ Cuts both ways' }
-          : { kept:'✓ Kept', broken:'✗ Broken', partial:'~ Partial' };
+        const alignLabel = { kept:'✓ Backed up', broken:'⚠ Says one thing, does another', partial:'◑ Mixed record' };
         // The badge counts the formal actions actually on file (window.EXEC_ACTIONS,
         // the same pool behind the Word vs Action lens tabs), not the short curated
         // annotated selection below, so "Full Record of Formal Actions" agrees with
@@ -8265,8 +7726,6 @@
         }
 
         var _slDoc     = (p && Array.isArray(p.spotlight)) ? p.spotlight : [];
-        var _slPromos  = (p && Array.isArray(p.promises)) ? p.promises : [];
-        var _slPending = _slPromos.filter(function(r) { return r && r.verdict === 'pending'; });
 
         // 1) Score DRIVERS — the SAME ordered list the Accountability card reads
         //    from (window._slComputeDrivers), so the two sections map one-to-one
@@ -8461,10 +7920,6 @@
           _slPush({ badge:'🗣️ In Their Own Words', accent:'245,200,66',
             headline:'“' + String(p.quote).trim() + '”' });
         }
-        if (_slPending.length) {
-          _slPush({ badge:'⏳ In Progress', accent:'96,165,250', headline:_slPending[0].title, body:_slPending[0].detail,
-            topic:_slIssueTag(_slPending[0].title, _slPending[0].detail) });
-        }
         // Documented positions — prefer the resolved, ISSUE_MAP-keyed stance list
         // so each card carries a 🔗 issue link straight to the same position shown
         // in the Candidate Snapshot and Alignment Tool. Falls back to the raw
@@ -8553,7 +8008,6 @@
       ${(function(){
         function chip(lbl, val, attr){ return '<div class="pdx-activity-chip"><span class="lbl">' + lbl + '</span><span class="val"' + (attr || '') + '>' + val + '</span></div>'; }
         let chips = '';
-        if (p.promises && p.promises.length) chips += chip('Promises tracked', p.promises.length);
         if (_navEvidenceCount) chips += chip('Evidence', _navEvidenceCount);
         if (window._pdxKeyIssues(p).length) chips += chip('Key issues', window._pdxKeyIssues(p).length);
         if (!chips) return '';

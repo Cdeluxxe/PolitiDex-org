@@ -349,7 +349,7 @@
   ]
  },
  "fullChamberRows": {
-  "note": "Every member row printed on each selected official roll-call PDF is stored in the roll's 'members' map in db/md-legislature-votes.json ('S:' or 'H:' plus the normalized printed roll-call name -> Y/N/A, with Not Voting, Excused and Absent stored as A). Maryland roll calls print surnames; '*' vote-change markers are stripped, and printed variants are normalized: Senate 'Mr. President' -> 'Ferguson'; House 'Speaker' -> 'Jones, A.' in 2025 (Speaker Adrienne A. Jones) and 'Pena-Melnyk' in 2026 (Speaker Joseline A. Pena-Melnyk); 2026 House 'Lewis' -> 'Lewis, R.' (Robbyn Lewis); 2026 Senate 'Jackson' -> 'Jackson, C.' (Carl Jackson). The printed names are kept in the top-level 'memberNames' map. Only active profiled Maryland legislators are copied into 'v'. When more Maryland legislators are profiled, their rows can be matched from 'members' without re-downloading."
+  "note": "Every member row printed on each selected official roll-call PDF is stored in the roll's 'members' map in db/md-legislature-votes.json ('S:' or 'H:' plus the normalized printed roll-call name -> Y/N/A, with Not Voting, Excused and Absent stored as A). Maryland roll calls print surnames; '*' vote-change markers are stripped, and printed variants are normalized: Senate 'Mr. President' -> 'Ferguson'; House 'Speaker' -> 'Jones, A.' in 2025 (Speaker Adrienne A. Jones) and 'Pena-Melnyk' in 2026 (Speaker Joseline A. Pena-Melnyk); 2026 House 'Lewis' -> 'Lewis, R.' (Robbyn Lewis); 2026 Senate 'Jackson' -> 'Jackson, C.' (Carl Jackson). The printed names are kept in the top-level 'memberNames' map. Active profiled Maryland legislators and linked crossover candidates are copied into 'v'. When more Maryland legislators are profiled, their rows can be matched from 'members' without re-downloading."
  },
  "candidateProfilesOnRollCalls": [
   {
@@ -363,8 +363,11 @@
    "yes": 16,
    "no": 0,
    "notVoting": 4,
-   "linked": false,
-   "note": "Profiled only as a candidate in cmp-data.js; votes are stored in members but not linked (no heldOffice), pending Colt's decision."
+   "linked": true,
+   "note": "Sitting state legislator profiled as a candidate; linked into 'v' so the profile gets the State record (Colt, Dec 29, 2026).",
+   "heldOffice": "Maryland State Delegate",
+   "heldDistrict": "HD 23",
+   "linkedRollCalls": 20
   }
  ],
  "nonRosterVoters": {

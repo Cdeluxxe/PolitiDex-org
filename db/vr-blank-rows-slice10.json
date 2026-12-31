@@ -44,7 +44,7 @@
    "key": "H.Con.Res. 89|119|war_powers",
    "act": "H.Con.Res. 89|119",
    "issue": "war_powers",
-   "line": "Would invoke the War Powers Resolution against hostilities with Iran absent congressional authorization; the House agreed to it 214-208.",
+   "line": "Would end Iran hostilities absent congressional authorization; the House agreed to it 214-208, then the Senate rejected it.",
    "term": "absent congressional authorization",
    "termIn": "rationale",
    "rationale": "A privileged resolution under section 5(c) of the War Powers Resolution directing the removal of U.S. forces from hostilities with Iran absent congressional authorization; a yea asserts Congress's constitutional war-powers role against unilateral executive military action. Same instrument, and same direction, as the Senate's S.J.Res. 59. Re-keyed from checks_balances in the August 2026 taxonomy split: war powers, injunctions, the purse and oversight were being scored as one number, and a member who holds a war-powers position is entitled to be judged by war-powers votes. Weight 75 preserved.",

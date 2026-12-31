@@ -543,22 +543,15 @@ ok(!/pledge:\s*pledgeLedger/.test(PF),
 //     the score and a reader must be able to audit it — but it lives in the collapsed
 //     drawers, reached from the score's own feeds list, not mounted as a peer lane.
 {
-  // The ledger is no longer a drawer or a section. Its items read as "Statements
-  // checked against the record", one closed fold inside Word vs Action, built once.
-  eq((PF.match(/const statementsHtml =/g) || []).length, 1, "the statements fold is built more than once");
+  // The separate pledge tracker is retired (December 2026).
+  eq((PF.match(/const statementsHtml =/g) || []).length, 0, "the retired statements fold is back");
   ok(!/\{ id: 'promises', stage: 'drawers'/.test(PF), "the promises drawer is back");
   ok(!/id="pdx-promise-section"/.test(PF), "the separate Promises section is back");
   ok(!/_renderFollowThrough\(/.test(BODY), "the pledge-ledger panel is mounted in the profile body again");
-  ok(/id="pdxsec-statements"[\s\S]{0,400}id="pdxsec-score"/.test(PF),
-    "the #pdxsec-score anchor did not travel into the statements fold — the score's feeds list and\n" +
-    "    the controversies jump would both land nowhere");
-  ok(/Statements checked against the record/.test(PF), "the fold lost its name");
-  // The score still names the lane as an input, and still routes to it — but by what
-  // the lane IS, not by the name of the retired peer product. "Promise receipts" in a
-  // methodology list is the product coming back through the back door of an input row.
+  ok(/targetId === 'pdxsec-score'[^\n]*targetId = 'pdxsec-wordaction'/.test(PF), "old #pdxsec-score jumps do not land on Word vs Action");
+  ok(!/label="Statements checked against the record/.test(PF), "the retired statements fold is named again");
   const feeds = WA.feedsHtml ? WA.feedsHtml(PRES, PP) : "";
-  has(feeds, "Pledges kept and broken",
-    "the score's feeds panel no longer names the pledge lane — demoting an input must not hide it");
+  lacks(feeds, "Pledges kept and broken", "the feeds panel names the retired pledge lane");
   lacks(feeds, "Promise receipts",
     "the feeds panel names the retired 🤝 Promise Receipts product again — an input row is allowed\n" +
     "    to name the pledge lane, but not to re-mint it as a second product on the way past");
@@ -829,7 +822,13 @@ section("12 · stances & connections — what they stand for, ranked and connect
         // which surface the reader happened to meet it on.
         const stBucket = WA.outcomeFor(r.verdict.token);
         ok(!!stBucket, `${who}/${r.key}: a tested verdict resolves to no published bucket`);
-        has(chunk, stBucket ? stBucket.short : r.verdict.label,
+        const stScore = r.verdict.score;
+        const stWord = typeof stScore === 'number' && isFinite(stScore)
+          ? (Math.round(stScore) >= 85 ? 'Backed up' : Math.round(stScore) >= 70 ? 'Mostly backs it up' :
+             Math.round(stScore) >= 50 ? 'Mixed record' : Math.round(stScore) >= 30 ? 'Mostly contradicts' :
+             'Says one thing, does another')
+          : (stBucket ? stBucket.short : r.verdict.label);
+        has(chunk, stWord,
           `${who}/${r.key}: the tested row states a % with no verdict beside it`);
         has(chunk, 'class="pdxst-vd"', `${who}/${r.key}: the verdict is not carried on the result line`);
         eq((chunk.match(/data-pdxst-state="tested"/g) || []).length, 1,
@@ -1055,7 +1054,7 @@ section("14 · one verdict VOCABULARY per issue — the Flashpoints boundary");
   // (the hero card, the lightbox, the share card) legitimately keep the full label,
   // and rewriting it there would have been a rename campaign across six files.
   const SVD = R("say-vs-do.js");
-  ok(/label: 'Says One Thing · Does Another'/.test(SVD),
+  ok(/label: 'Says one thing, does another'/.test(SVD),
     "say-vs-do.js's own verdict vocabulary was rewritten — the fix belongs at the Flashpoints boundary,\n" +
     "    because the receipt engine's other consumers are not on the profile scroll");
   ok(/WA_OUTCOME_WORDS/.test(CTV_SRC),
@@ -1367,7 +1366,7 @@ section("16 · the residual copy is gone from the surfaces that render it");
     lacks(m, "Promise Tracker", `${nm} methodology: the retired gateway is named as the sheet's own eyebrow`);
     lacks(m, "Two separate reads", `${nm} methodology: the sheet still promises two integrity reads`);
     lacks(m, "Why two separate scores", `${nm} methodology: the sheet still frames two scores side by side`);
-    has(m, "When a record reads Mixed", `${nm} methodology: the tightened Mixed rule is not written down`);
+    has(m, "How the five verdicts read", `${nm} methodology: the tightened Mixed rule is not written down`);
   }
   // The "How this profile was checked" line promises what every figure traces to.
   // For a president that promise cannot include a roll call.

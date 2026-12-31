@@ -156,7 +156,7 @@
     return '<details class="ig-intro" id="ig-intro"><summary><span class="ig-intro-ico" aria-hidden="true">🧭</span> How PolitiDex issues work' +
       '<span class="ig-intro-sub">families, keys, directions and your own stances</span></summary>' +
       '<div class="ig-intro-grid">' +
-        '<div><b>Families.</b> Every issue belongs to one of 13 core topics, like Economy or Healthcare. Open a core topic below to see its issues, and open an issue’s ▸ arrow to see the narrower issues that branch off it.</div>' +
+        '<div><b>Families.</b> Every issue belongs to one of 14 core topics, like Economy or Healthcare. Open a core topic below to see its issues, and open an issue’s ▸ arrow to see the narrower issues that branch off it.</div>' +
         '<div><b>Keys.</b> Each issue has one short key, like <code>cost_living</code>. Stances, votes and bills are all tied to that key, so the same issue means the same thing everywhere on PolitiDex.</div>' +
         '<div><b>Directions.</b> An issue’s title is its direction. Supporting it, or a vote that advances it, moves toward the title. Opposing it moves away. A few “balance” issues name a middle ground and have no for-or-against.</div>' +
         '<div><b>Get to know an issue.</b> Tap <b>Guide</b> on any issue, or open it, to read what it means, see both sides, set your own stance, or ask Compass to walk you through it.' +

@@ -614,6 +614,7 @@
       items = split.kept;
       this._records[key] = items.slice();
       if (this._breadthCache) delete this._breadthCache[key];
+      if (this._execLensIndex) delete this._execLensIndex[key];
       if (this._lensFilteredCache) this._lensFilteredCache = {};
       // Provenance travels with the rows, so a later payload can be judged against
       // what is actually held rather than against arrival order alone.
@@ -669,12 +670,12 @@
       } catch (e) {}
       return true;
     },
-    // ── BILL-FOCUS LENS (All votes | Focused 1–2 | Bundled 3+) ────────────────
+    // ── BILL-FOCUS LENS (All votes | Focused 1–3 | Bundled 4+) ────────────────
     // Read-time view over a member's kept records by distinct topic breadth per
     // measure. NO WEIGHTS EVER: every distinct issueKey on a measure counts as 1.
     //   · 'all'     (default) — every kept record, identical to unfiltered scoring
     //   · 'focused'           — mapped measures covering 1 or 2 distinct topics
-    //   · 'bundled'           — mapped measures covering 3 or more distinct topics
+    //   · 'bundled'           — mapped measures covering 4 or more distinct topics
     // Switching the lens invalidates derivation caches via PDXDataChanged() and
     // notifies UI surfaces with 'pdx-bill-focus-changed'.
     BILL_FOCUS_LENSES: ['all', 'focused', 'bundled'],
@@ -722,6 +723,86 @@
       var entry = bmap[this._measureKey(r)];
       return entry && entry.count > localN ? entry.count : localN;
     },
+    // THE FOCUSED / MULTI-TOPIC LINE (Colt, Dec 28 2026): a measure mapped to
+    // 1–3 distinct topics is Focused; 4 or more is Multi-Topic / Omnibus.
+    // The one shared constant; other files read PDXVotingRecord.focusedMaxTopics.
+    focusedMaxTopics: 3,
+    // Classify a curated executive action exactly as the lens counts classify its
+    // loaded live record. Fall back to the curated mappings before records load.
+    // Executive profiles (Colt, Dec 28 2026): All Actions, or Bills Signed or Vetoed.
+    // The internal 'bundled' key selects the bill decisions for these profiles.
+    usesExecutiveLenses: function (id) {
+      if (!id) return false;
+      var key = canonPid(id);
+      if (rwEligible(key) || rwEligible(id)) return true;
+      var p = null;
+      try { p = (window.CMP_DATA && (window.CMP_DATA[key] || window.CMP_DATA[id])) ||
+                  (window.PROFILES && (window.PROFILES[key] || window.PROFILES[id])) || null; } catch (e) {}
+      var office = p ? String(p.office || p.title || '').toLowerCase().trim() : '';
+      if (office) {
+        if (/vice[ -]president|lieutenant|lt\.?\s*governor|senate|house|board|council|commission|judge|justice|candidate|nominee|representative|congress|legislat/.test(office)) return false;
+        return /\bpresident\b/.test(office) || /\bgovernor\b/.test(office);
+      }
+      var raw = this._records[key] || [];
+      if (!raw.length) return false;
+      if (!this._execProfileCache) this._execProfileCache = {};
+      var cached = this._execProfileCache[key];
+      if (cached && cached.raw === raw && cached.len === raw.length) return cached.value;
+      var value = true;
+      for (var j = 0; j < raw.length; j++) {
+        if (!rwIsExecItem(raw[j])) { value = false; break; }
+      }
+      this._execProfileCache[key] = { raw: raw, len: raw.length, value: value };
+      return value;
+    },
+    isBillDecision: function (r) {
+      if (!r || r.kind === 'vote') return false;
+      var vals = [r.actionClass, r.actionType, r.action, r.position, r.measureType === 'veto' ? 'veto' : ''];
+      for (var i = 0; i < vals.length; i++) {
+        if (/^(signed|vetoed|gov_signed|gov_vetoed|signed_law|vetoed_law|line_item_vetoed|veto)$/.test(String(vals[i] || '').toLowerCase().trim())) return true;
+      }
+      return false;
+    },
+    execActionLens: function (id, a) {
+      if (!a) return '';
+      var key = canonPid(id);
+      var raw = this._records[key] || null;
+      var n = null;
+      var executive = this.usesExecutiveLenses(id);
+      var found = null;
+      if (raw && raw.length) {
+        if (!this._execLensIndex) this._execLensIndex = {};
+        var idx = this._execLensIndex[key];
+        if (!idx || idx.raw !== raw || idx.len !== raw.length) {
+          idx = { raw: raw, len: raw.length, byNumber: Object.create(null) };
+          for (var i = 0; i < raw.length; i++) {
+            var rn = raw[i] && raw[i].number;
+            if (!rn) continue;
+            rn = String(rn);
+            if (!idx.byNumber[rn]) idx.byNumber[rn] = [];
+            idx.byNumber[rn].push(raw[i]);
+          }
+          this._execLensIndex[key] = idx;
+        }
+        var direct = a.documentId ? idx.byNumber[String(a.documentId)] : null;
+        var list = direct || (a.measureNumber ? idx.byNumber[String(a.measureNumber)] : null) || [];
+        for (var j = 0; j < list.length; j++) {
+          var r = list[j];
+          if (!direct && a.congress != null && r.congress != null && Number(a.congress) !== Number(r.congress)) continue;
+          if (!direct && (a.congress == null || r.congress == null) && a.actedAt && r.date &&
+              String(r.date).slice(0, 10) !== String(a.actedAt).slice(0, 10)) continue;
+          found = r; break;
+        }
+        if (found) n = this.measureTopicCount(found, id);
+      }
+      if (n === null) n = this._distinctIssueCount(a);
+      if (executive) {
+        if (n < 1) return '';;
+        return this.isBillDecision(found || a) ? 'bundled' : 'focused';
+      }
+      if (n < 1) return '';
+      return n <= this.focusedMaxTopics ? 'focused' : 'bundled';
+    },
     billFocusLens: function () { return this._billFocusLens || 'all'; },
     billFocusCounts: function (id) {
       var key = canonPid(id);
@@ -736,9 +817,19 @@
         var b = entry && entry.count > localN ? entry.count : localN;
         if (b >= 1) {
           all++;
-          if (b <= 2) focused++;
+          if (b <= this.focusedMaxTopics) focused++;
           else bundled++;
         }
+      }
+      if (this.usesExecutiveLenses(id)) {
+        var bills = 0;
+        for (var j = 0; j < raw.length; j++) {
+          var er = raw[j], ee = er && bmap[this._measureKey(er)];
+          var en = Math.max(this._distinctIssueCount(er), ee ? ee.count : 0);
+          if (en >= 1 && this.isBillDecision(er)) bills++;
+        }
+        // A legacy Focused selection opens the executive All Actions view.
+        return { total: raw.length, all: all, focused: all, bundled: bills, executive: true };
       }
       return { total: raw.length, all: all, focused: focused, bundled: bundled };
     },
@@ -761,13 +852,15 @@
       if (next === prev) return fn();
       this._billFocusLens = next;
       this._lensFilteredCache = {};
-      try { if (typeof window.PDXDataChanged === 'function') window.PDXDataChanged(); } catch (e) {}
+      // A temporary lens read is not a data change. Bumping the derivation epoch
+      // here threw away every memoized row model twice per lens, and lensScores
+      // reads three lenses, so one headline recomputed the whole profile over and
+      // over. Caches that depend on the lens put the lens in their own key instead.
       try {
         return fn();
       } finally {
         this._billFocusLens = prev;
         this._lensFilteredCache = {};
-        try { if (typeof window.PDXDataChanged === 'function') window.PDXDataChanged(); } catch (e) {}
       }
     },
     memberRecords: function (id) {
@@ -776,6 +869,20 @@
       if (!raw) return null;
       var lens = this._billFocusLens || 'all';
       if (lens === 'all') return raw;
+      if (this.usesExecutiveLenses(id)) {
+        if (lens === 'focused') return raw;
+        var eck = key + '|executive-bills';
+        if (this._lensFilteredCache[eck]) return this._lensFilteredCache[eck];
+        var eb = this._breadthFor(key, raw), billsOut = [];
+        for (var ei = 0; ei < raw.length; ei++) {
+          var item = raw[ei];
+          if (!item || !this.isBillDecision(item)) continue;
+          var be = eb[this._measureKey(item)];
+          if (Math.max(this._distinctIssueCount(item), be ? be.count : 0) >= 1) billsOut.push(item);
+        }
+        this._lensFilteredCache[eck] = billsOut;
+        return billsOut;
+      }
       var ck = key + '|' + lens;
       if (this._lensFilteredCache[ck]) return this._lensFilteredCache[ck];
       var bmap = this._breadthFor(key, raw);
@@ -785,7 +892,7 @@
         var entry = bmap[this._measureKey(r)];
         var localN = this._distinctIssueCount(r);
         var b = entry && entry.count > localN ? entry.count : localN;
-        if (lens === 'focused' ? (b >= 1 && b <= 2) : (b >= 3)) out.push(r);
+        if (lens === 'focused' ? (b >= 1 && b <= this.focusedMaxTopics) : (b > this.focusedMaxTopics)) out.push(r);
       }
       this._lensFilteredCache[ck] = out;
       return out;
@@ -1373,6 +1480,13 @@
   }
   window._vrItemAlignment = itemAlignmentToken;
 
+  // Display the same five-tier word as the Official Record row for this summary.
+  function vrSummaryTier(summary) {
+    if (!summary || ['consistent', 'mixed', 'contradicts'].indexOf(summary.netVerdict) < 0) return null;
+    var judged = (summary.consistent || 0) + (summary.contradicts || 0);
+    if (!judged || typeof window._pdxHeadlineVerdict !== 'function') return null;
+    return window._pdxHeadlineVerdict(Math.round(100 * (summary.consistent || 0) / judged)) || null;
+  }
   function filterItemsByAlignment(items, alignment, positionMap, scopedIssueKey) {
     if (!alignment) return items || [];
     return (items || []).filter(function (it) {
@@ -1587,7 +1701,8 @@
       : '';
 
     var sp = (typeof window._multiIssueSpread === 'function') ? window._multiIssueSpread(brk) : null;
-    var lead = sp ? ('Multi-issue bill · ' + esc(sp.label)) : ('Multi-issue bill · one ' + (ex ? 'action' : 'vote') + ', ' + brk.count + ' issues');
+    var leadNoun = ex ? 'Multi-issue executive action' : 'Multi-issue bill';
+    var lead = sp ? (leadNoun + ' · ' + esc(sp.label)) : (leadNoun + ' · one ' + (ex ? 'action' : 'vote') + ', ' + brk.count + ' issues');
 
     return '<div class="vr-omni">' +
       '<div class="vr-omni-lead">' + lead + '</div>' +
@@ -1814,7 +1929,7 @@
     var n = vrBillTopicCount(item, pid);
     if (n <= 0) return '';
     var ex = rwItemIsExec(item);
-    if (n >= 3) {
+    if (n > ((PDXVotingRecord && PDXVotingRecord.focusedMaxTopics) || 3)) {
       var lbl = ex ? ('Multi-action · ' + n + ' topics') : ('Omnibus · ' + n + ' topics');
       var tip = (ex ? 'Broad multi-topic executive action' : 'Omnibus / multi-action bill') + ' covering ' + n + ' distinct issues.';
       return '<span class="vr-tag vr-omni-tag vr-scope-badge is-omnibus" data-pdx-bill-scope="omnibus" title="' + escAttr(tip) + '">' +
@@ -2178,7 +2293,8 @@
               (summary.netVerdict === 'consistent' ? 'vr-v-consistent'
                 : summary.netVerdict === 'contradicts' ? 'vr-v-contradicts'
                 : summary.netVerdict === 'mixed' ? 'vr-v-mixed' : 'vr-v-neutral') +
-              '">' + esc(summary.label) + '</span>'
+              (vrSummaryTier(summary) ? '" style="color:' + escAttr(vrSummaryTier(summary).color) : '') +
+              '">' + esc(vrSummaryTier(summary) ? vrSummaryTier(summary).label : summary.label) + '</span>'
           : '') +
         depthNote +
         '</div>';
@@ -2300,9 +2416,9 @@
     };
     var alignSel = '<select class="vr-select" data-vr-filter="alignment" aria-label="Alignment">' +
       opt('', 'Any alignment', f.alignment) +
-      opt('consistent', 'Backed it up', f.alignment) +
-      opt('contradicts', 'Contradicted', f.alignment) +
-      opt('mixed', 'Mixed', f.alignment) + '</select>';
+      opt('consistent', 'Backed up', f.alignment) +
+      opt('contradicts', 'Says one thing, does another', f.alignment) +
+      opt('mixed', 'Mixed record', f.alignment) + '</select>';
     var chamberSel = '<select class="vr-select" data-vr-filter="chamber" aria-label="Chamber">' +
       opt('', 'Any chamber', f.chamber) +
       facets.chambers.map(function (c) { return opt(c, titleCase(c), f.chamber); }).join('') + '</select>';
@@ -3446,21 +3562,29 @@
     var n = res.tested.length;
     res.publishable = n >= minItems && res.weight >= minWeight;
     if (res.publishable) {
-      res.pct = typeof WA.directionPct === 'function' ? WA.directionPct(res.counts, n)
-        : Math.round(100 * ((res.counts.consistent || 0) + (res.counts.mixed || 0) / 2) / n);
+      // Average each tested topic's own match percentage (score), not its label.
+      // A topic with no numeric score falls back to its label's value.
+      var sSum = 0, sN = 0;
+      res.tested.forEach(function (t) {
+        var sc = (typeof t.score === 'number' && isFinite(t.score)) ? t.score
+          : (t.token === 'consistent' ? 100 : (t.token === 'mixed' ? 50 : (t.token === 'contradicts' ? 0 : null)));
+        if (sc === null) return;
+        sSum += Math.max(0, Math.min(100, sc)); sN++;
+      });
+      res.pct = sN ? Math.round(sSum / sN) : null;
       res.token = (typeof window._pdxMatchBand === 'function' && window._pdxMatchBand(res.pct)) || null;
     }
     return res;
   }
 
-  var SR_TOKEN_WORD = { consistent: 'Backed up', mixed: 'Mixed', contradicts: 'Contradicted' };
+  var SR_TOKEN_WORD = { consistent: 'Backed up', mixed: 'Mixed record', contradicts: 'Says one thing, does another' };
   // Overall state-record headline word on the five-tier ladder (≥85 Backed up ·
   // 70–84 Mostly backs it up · 50–69 Mixed · 30–49 Mostly contradicts · <30
   // Contradicted). Per-topic words stay SR_TOKEN_WORD.
   function srHeadlineWord(r) {
     if (r && typeof r.pct === 'number' && typeof window._pdxHeadlineVerdict === 'function') {
       var hv = window._pdxHeadlineVerdict(r.pct);
-      if (hv) return { backed_up: 'Backed up', mostly_backed: 'Mostly backs it up', mixed: 'Mixed', mostly_contradicts: 'Mostly contradicts', contradicted: 'Contradicted' }[hv.tier] || '';
+      if (hv) return hv.label || '';
     }
     return (r && r.token && SR_TOKEN_WORD[r.token]) || '';
   }
@@ -3858,9 +3982,11 @@
     var stance = pm[issueKey] ? pm[issueKey].stance : null;
     // No votes of its own: a specific key may borrow its declared parent's votes.
     // See PARENT-ONLY FALLBACK below. Only when there is a stance to test.
-    if (!on.length && stance) on = parentRecords(recs, issueKey);
+    if (!on.length && stance && !ownRecordsAnywhere(pid, issueKey)) on = parentRecords(recs, issueKey);
     if (!on.length) return null;
-    return window._issueRecordSummary(issueKey, stance, on);
+    var sum = window._issueRecordSummary(issueKey, stance, on);
+    var TL = window.PDXStanceTimeline;
+    return TL && typeof TL.applyFlip === 'function' ? TL.applyFlip(pid, issueKey, sum) : sum;
   };
 
   // ── PARENT-ONLY FALLBACK ────────────────────────────────────────────────────
@@ -3871,6 +3997,22 @@
   // other keys in the same core family, and never on top of its own votes.
   // Each borrowed vote keeps its own "what a yes means" tag; only the key it is
   // read under changes. A key with no `parent` behaves exactly as before.
+  // PARENT BORROW IS DECIDED ON THE FULL RECORD. A specific key borrows its
+  // parent's actions only when the person has NO actions of its own on that key
+  // anywhere in the record. The bill-focus lens (Focused 1–3 / Bundled 4+) filters
+  // memberRecords, so asking the filtered list alone let a subgroup borrow parent
+  // actions that the All view, which saw the key's own action, did not count.
+  // Now every lens asks the same question of the unfiltered record.
+  function ownRecordsAnywhere(pid, issueKey) {
+    var raw = PDXVotingRecord._records[canonPid(pid)];
+    if (!raw) return false;
+    for (var i = 0; i < raw.length; i++) {
+      var it = raw[i];
+      if (it && it.issues && it.issues.some(function (m) { return m && m.issueKey === issueKey; })) return true;
+    }
+    return false;
+  }
+
   function parentKeyOf(issueKey) {
     try {
       var M = window.ISSUE_MAP;
@@ -3879,12 +4021,26 @@
       return (par && par !== issueKey && M[par]) ? par : '';
     } catch (e2) { return ''; }
   }
+  function isExecRecordItem(it) {
+    if (!it) return false;
+    var mt = String(it.measureType || '').toLowerCase();
+    var at = String(it.actionType || '').toLowerCase();
+    var ch = String(it.chamber || '').toLowerCase();
+    var num = String(it.number || it.documentId || '').toLowerCase();
+    if (ch === 'executive' || at === 'issued') return true;
+    if (/^(?:executive_order|proclamation|directive|presidential_memorandum|memorandum|signed_law|vetoed_law)$/.test(mt)) return true;
+    if (/^(?:executive order|proclamation|presidential memorandum|memorandum)\b/.test(num)) return true;
+    return false;
+  }
   function parentRecords(recs, issueKey) {
     var par = parentKeyOf(issueKey);
     if (!par) return [];
     var out = [];
     (recs || []).forEach(function (it) {
       if (!it || !it.issues) return;
+      // Executive orders, proclamations, and directives are specific acts: never
+      // borrow broad parent-issue orders onto a narrow child issue they do not touch.
+      if (isExecRecordItem(it)) return;
       var ms = it.issues.filter(function (m) { return m && m.issueKey === par; });
       if (!ms.length) return;
       out.push(Object.assign({}, it, {
@@ -3916,7 +4072,7 @@
     if (!on.length && parentKeyOf(issueKey)) {
       var cmp = window.CMP_DATA && window.CMP_DATA[pid];
       var pm = (window._polPositionMap && cmp) ? (window._polPositionMap(pid, cmp) || {}) : {};
-      if (pm[issueKey] && pm[issueKey].stance) on = parentRecords(recs, issueKey);
+      if (pm[issueKey] && pm[issueKey].stance && !ownRecordsAnywhere(pid, issueKey)) on = parentRecords(recs, issueKey);
     }
     // Newest first, so the proof line quotes the most recent vote on the issue.
     // Undated records sort last rather than being dropped.

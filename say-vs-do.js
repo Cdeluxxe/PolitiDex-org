@@ -115,6 +115,10 @@
   }
   function stanceWord(s) {
     var v = (s && (s.issueStance || s.pos)) || '';
+    if (s && window.PDXIssueScope && typeof window.PDXIssueScope.directionPhrase === 'function') {
+      var plain = window.PDXIssueScope.directionPhrase(s.issueKey, v);
+      if (plain) return plain;
+    }
     if (v === 'support') return 'Supports';
     if (v === 'oppose') return 'Opposes';
     if (v === 'mixed') return 'Mixed on';
@@ -136,15 +140,15 @@
       (tags.indexOf && tags.indexOf('Rhetoric vs Reality') !== -1);
     if (item.impact === 'positive') {
       return hasStance
-        ? { key: 'consistent', cls: 'v-consistent', ico: '✓', label: 'Words Match Actions', rank: 2 }
-        : { key: 'consistent', cls: 'v-consistent', ico: '✓', label: 'Backed It Up', rank: 2 };
+        ? { key: 'consistent', cls: 'v-consistent', ico: '✓', label: 'Backed up', rank: 2 }
+        : { key: 'consistent', cls: 'v-consistent', ico: '✓', label: 'Backed up', rank: 2 };
     }
     // negative
     if (item.category === 'legal') {
       return { key: 'flag', cls: 'v-flag', ico: '⚖', label: 'Legal Red Flag', rank: 3 };
     }
     if (hasStance || isRhetoric) {
-      return { key: 'contradicts', cls: 'v-contradicts', ico: '⚠', label: 'Says One Thing · Does Another', rank: 5 };
+      return { key: 'contradicts', cls: 'v-contradicts', ico: '⚠', label: 'Says one thing, does another', rank: 5 };
     }
     if (item.category === 'transparency') {
       return { key: 'flag', cls: 'v-flag', ico: '🔍', label: 'Transparency Red Flag', rank: 3 };
@@ -2164,7 +2168,7 @@
   // metric's name wearing the receipt layer's clothes, and a reader who met it in
   // a dropdown and then met ⚖️ Word vs Action on the profile had two names for one
   // idea. These are the shared verdict names, shortened — nothing else.
-  var _shortVerdict = { contradicts: 'Contradiction', consistent: 'Backs it up', flag: 'Red flag' };
+  var _shortVerdict = { contradicts: 'Says one thing, does another', consistent: 'Backed up', flag: 'Red flag' };
   function verdictBadge(idOrReceipt) {
     var r = (idOrReceipt && idOrReceipt.verdict) ? idOrReceipt : forPolitician(idOrReceipt);
     if (!r) return '';

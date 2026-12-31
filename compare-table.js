@@ -850,7 +850,7 @@
     // needs a colour ramp, take it from the surface that owns the number it is
     // ramping — don't reintroduce a generic score ramp here.
     const na = `<span class="cmp-na">—</span>`;
-    const colW = Math.max(180, Math.floor(700 / pids.length));
+    const colW = (typeof window !== "undefined" && window.innerWidth <= 600) ? 0 : Math.max(180, Math.floor(700 / pids.length));
 
     // RETIRED: `followThrough(p)` used to turn two summary integers into a
     // percentage — Kept ÷ (Kept + Broken) — for its own compare row. That row is
@@ -913,10 +913,10 @@
         // data and the kept/broken/pending logic are untouched and still published on
         // each profile beside their own disclosure.
         const WA_PHRASE = {
-          consistent:  ['backs it up', 'back it up'],
-          contradicts: ['contradicts', 'contradict'],
-          mixed:       ['mixed record', 'mixed records'],
-          flag:        ['red flag on record', 'red flags on record']
+          consistent:  'Backed up',
+          contradicts: 'Says one thing, does another',
+          mixed:       'Mixed record',
+          flag:        'Red flag on record'
         };
         const waReads = pids.map(pid => {
           const p = sc(pid);
@@ -924,6 +924,8 @@
           try {
             const wa = window.PDXWordAction;
             if (wa && typeof wa.read === 'function') r = wa.read(pid, p);
+            const bf = window.PDXBranchFair;
+            if (bf && typeof bf.comparisonRead === 'function') r = bf.comparisonRead(pid, r);
           } catch (e) {}
           return { name: p.name, r };
         });
@@ -932,15 +934,19 @@
         if (sayable.length) {
           const seen = new Map();
           sayable.forEach(x => {
-            const k = x.r.verdict.key;
-            if (!seen.has(k)) seen.set(k, { v: x.r.verdict, n: 0 });
-            seen.get(k).n++;
+            const v = x.r.verdict;
+            const h = v.key !== 'flag' && typeof x.r.pct === 'number' && typeof window._pdxHeadlineVerdict === 'function'
+              ? window._pdxHeadlineVerdict(x.r.pct) : null;
+            const label = h ? h.label : WA_PHRASE[v.key];
+            if (!seen.has(label)) seen.set(label, { color: h ? h.color : v.color, n: 0 });
+            seen.get(label).n++;
           });
-          const bits = ['consistent', 'mixed', 'contradicts', 'flag']
+          const order = ['Backed up', 'Mostly backs it up', 'Mixed record', 'Mostly contradicts', 'Says one thing, does another', 'Red flag on record'];
+          const bits = order
             .filter(k => seen.has(k))
             .map(k => {
               const e = seen.get(k);
-              return `<span style="color:${e.v.color};">${e.n} ${WA_PHRASE[k][e.n === 1 ? 0 : 1]}</span>`;
+              return '<span style="color:' + e.color + ';">' + e.n + ' ' + k + '</span>';
             })
             .join(' · ');
           const unread = pids.length - sayable.length;
@@ -1065,17 +1071,27 @@
         const wa = window.PDXWordAction;
         if (wa && typeof wa.read === 'function') r = wa.read(pid, p);
       } catch (e) {}
-      const wrap = (big, sub, col) => `<div style="display:flex;flex-direction:column;align-items:center;gap:0.15rem;">
-          <span class="cmp-score-val" style="color:${col};font-size:1.2rem;">${big}</span>
+      try {
+        const executiveBF = window.PDXBranchFair;
+        if (executiveBF && typeof executiveBF.executiveCompareHtml === 'function') {
+          const executiveHtml = executiveBF.executiveCompareHtml(pid);
+          if (executiveHtml) return executiveHtml + _cmpEarlyHtml(pid);
+        }
+        if (executiveBF && typeof executiveBF.comparisonRead === 'function') r = executiveBF.comparisonRead(pid, r);
+      } catch (e) {}
+      const wrap = (big, sub, col) => `<div class="pdx-exec-compare cmp-wa-single" data-pdx-exec-compare-grid="1"><div class="pdx-exec-compare-item">
+          <div class="pdx-exec-compare-lbl" style="font-size:0.7rem;font-weight:600;color:#cbd9ee;">Word vs Action</div>
+          <span class="cmp-score-val" style="color:${col};font-size:1.15rem;">${big}</span>
           <span style="font-family:'Barlow Condensed',sans-serif;font-size:0.58rem;letter-spacing:0.04em;text-transform:uppercase;color:#9fb4d4;">${sub}</span>
-        </div>`;
+          ${(window.PDXStanceTimeline ? window.PDXStanceTimeline.counterHtml(pid) : '')}
+        </div></div>`;
       if (r && r.publishable && typeof r.pct === 'number') {
         const v = r.verdict || {};
         const few = (r.few && r.few.label) ? `<span style="font-family:'Barlow Condensed',sans-serif;font-size:0.56rem;letter-spacing:0.03em;color:#9fb4d4;">${r.few.label}</span>` : '';
-        return wrap(r.pct + '%', (v.ico ? v.ico + ' ' : '') + (v.label || ''), v.color || '#9fb4d4').replace(/<\/div>$/, few + '</div>');
+        return wrap(r.pct + '%', (v.ico ? v.ico + ' ' : '') + (v.label || ''), v.color || '#9fb4d4').replace(/<\/div>$/, few + '</div>') + _cmpEarlyHtml(pid);
       }
       if (r && r.limited && r.limited.label) {
-        return wrap(r.limited.pct + '%', r.limited.label, '#9fb4d4');
+        return wrap(r.limited.pct + '%', r.limited.label, '#9fb4d4') + _cmpEarlyHtml(pid);
       }
       const cov = (r && r.coverage) || null;
       return `<span class="cmp-na">${cov && cov.word > 0 ? 'Not enough record yet' : 'No stated positions yet'}</span>`;
@@ -1313,19 +1329,11 @@
       const _mSolo = issueCmp.issues.filter(i => i.count === 1).length;
       const _mRec = issueCmp.issues.filter(i => i.count === 0).length;
       if (_mShared > 0) {
-        const pct = (n) => (100 * n / _mShared).toFixed(1) + '%';
-        const seg = (n, cls) => n > 0 ? `<div class="seg ${cls}" style="width:${pct(n)}"></div>` : '';
-        const leg = (n, k, lbl) => n > 0 ? `<span><i class="${k}"></i><b>${n}</b> ${lbl}</span>` : '';
+        // One plain sentence instead of the agree / differ / mixed bar (Dec 28, 2026).
+        const nShared = _mShared;
         standBlock += `<tr class="cmp-issue-intro"><td colspan="${nCols}" style="padding:0;border:0;background:transparent;">`
-          + `<div class="cmp-issue-meter-wrap">`
-          + `<div class="cmp-issue-meter">${seg(issueCmp.nDiffer,'seg-differ')}${seg(issueCmp.nPartial,'seg-partial')}${seg(issueCmp.nAgree,'seg-agree')}</div>`
-          + `<div class="cmp-issue-meter-legend">`
-          + leg(issueCmp.nDiffer, 'k-differ', 'differ')
-          + leg(issueCmp.nAgree, 'k-agree', 'agree')
-          + leg(issueCmp.nPartial, 'k-partial', 'mixed')
-          + leg(_mSolo, 'k-solo', 'one side only')
-          + leg(_mRec, 'k-record', 'record only')
-          + `</div></div></td></tr>`;
+          + `<p class="cmp-issue-meter-sentence">On ${nShared} shared issue${nShared === 1 ? '' : 's'}, their stated positions agree on ${issueCmp.nAgree}, differ on ${issueCmp.nDiffer}, and are mixed on ${issueCmp.nPartial}.</p>`
+          + `</td></tr>`;
       }
 
       // 🏛 The formal-record scan strip. Mounted empty and hidden; filled by
@@ -1724,7 +1732,19 @@
     var WA = window.PDXWordAction;
     if (!WA || typeof WA.read !== 'function') return null;
     try {
+      var execVR = window.PDXVotingRecord, execBF = window.PDXBranchFair;
+      if (execVR && typeof execVR.usesExecutiveLenses === 'function' && execVR.usesExecutiveLenses(pid) &&
+          execBF && typeof execBF.lensScores === 'function') {
+        var exLens = typeof execBF.comparisonLens === 'function' ? execBF.comparisonLens(pid) : 'all';
+        var allRead = execVR.withBillFocusLens(exLens, function () { return WA.read(pid, p); });
+        var allScore = execBF.lensScores(pid)[exLens];
+        if (!allRead || !allRead.publishable || !allScore || typeof allScore.pct !== 'number') return null;
+        var allVerdict = typeof window._pdxHeadlineDescriptor === 'function' && allRead.verdict
+          ? window._pdxHeadlineDescriptor(allRead.verdict, allScore.pct) : allRead.verdict;
+        return { pct: allScore.pct, verdict: allVerdict, tested: (allRead.coverage && allRead.coverage.tested) || 0 };
+      }
       var r = WA.read(pid, p);
+      if (execBF && typeof execBF.comparisonRead === 'function') r = execBF.comparisonRead(pid, r);
       if (!r || !r.publishable || r.pct === null || r.pct === undefined) return null;
       return { pct: r.pct, verdict: r.verdict, tested: (r.coverage && r.coverage.tested) || 0 };
     } catch (e) { return null; }
@@ -1741,6 +1761,64 @@
   // untouched and still published on each profile beside their own disclosure.
   function _cmpVerdictIsCandidate(p) {
     return /candidate|nominee/i.test(p.office || '');
+  }
+  // EARLY RECORD (Dec 28, 2026): under 20 scored stance checks in the active
+  // lens, say so next to the score. The count is the same `tested` figure the
+  // balance scale prints as "N WORD" (PDXConsistency.profileCounts), read in the
+  // default lens for executives, which is the lens the compare score uses.
+  function _cmpLens(pid) {
+    try {
+      const BF = window.PDXBranchFair;
+      if (BF && typeof BF.comparisonLens === 'function') return BF.comparisonLens(pid);
+    } catch (e) {}
+    return 'all';
+  }
+  function _cmpScoredChecks(pid) {
+    let n = null;
+    const run = () => {
+      try {
+        const CS = window.PDXConsistency;
+        const c = CS && typeof CS.profileCounts === 'function' ? CS.profileCounts(pid) : null;
+        if (c && c.tested != null) n = +c.tested || 0;
+      } catch (e) {}
+    };
+    try {
+      const VR = window.PDXVotingRecord;
+      if (VR && typeof VR.usesExecutiveLenses === 'function' && VR.usesExecutiveLenses(pid) && typeof VR.withBillFocusLens === 'function') VR.withBillFocusLens(_cmpLens(pid), run);
+      else run();
+    } catch (e) { run(); }
+    if (n === null) {
+      try {
+        const wa = _cmpVerdictWordAction(pid, (typeof CMP_DATA !== 'undefined' && CMP_DATA[pid]) || {});
+        if (wa && wa.tested != null) n = +wa.tested || 0;
+      } catch (e) {}
+    }
+    return n;
+  }
+  function _cmpEarlyNote(pid) {
+    try {
+      const CS = window.PDXConsistency;
+      if (CS && typeof CS.earlyRecordNote === 'function') return CS.earlyRecordNote(pid, _cmpLens(pid)) || '';
+    } catch (e) {}
+    const n = _cmpScoredChecks(pid);
+    if (n === null || !(n > 0) || n >= 20) return '';
+    return 'Early record: only ' + n + ' scored check' + (n === 1 ? '' : 's') + ' so far';
+  }
+  function _cmpEarlyHtml(pid) {
+    const t = _cmpEarlyNote(pid);
+    return t ? '<span class="pdx-early-note cmp-early-cell">' + t + '</span>' : '';
+  }
+  function _cmpIsExecutive(pid) {
+    try {
+      const VR = window.PDXVotingRecord;
+      if (VR && typeof VR.usesExecutiveLenses === 'function' && VR.usesExecutiveLenses(pid)) return true;
+    } catch (e) {}
+    const p = (typeof CMP_DATA !== 'undefined' && CMP_DATA[pid]) || {};
+    return /president|governor/i.test(String(p.office || '')) && !/candidate|nominee/i.test(String(p.office || ''));
+  }
+  function _cmpMixedOfficeKinds(pids) {
+    const kinds = new Set((pids || []).map(pid => _cmpIsExecutive(pid) ? 'exec' : 'leg'));
+    return kinds.size > 1;
   }
   function _cmpRenderVerdict(pids) {
     const el = document.getElementById('cmp-verdict');
@@ -1819,6 +1897,19 @@
       body = `Based on the positions you set, ${standout.short} aligns with you most at <strong>${standout.align}%</strong>${recordBit}. ` +
              togetherBit +
              (close ? ` The runner-up is right behind, so skim the policy rows before you commit.` : '');
+    } else if (_cmpMixedOfficeKinds(pids)) {
+      // Different kinds of office (a president or governor beside legislators):
+      // their records come from different kinds of actions, so no "strongest"
+      // claim. Name each person's score instead (Dec 28, 2026).
+      neutral = true;
+      kicker = 'The Bottom Line · Different kinds of record';
+      lead = `These records come from different kinds of actions`;
+      const scored = recs.filter(r => r.score !== null);
+      const list = scored.map(r => `<strong>${r.short}</strong> <strong>${Math.round(r.score)}%</strong>${_cmpEarlyNote(r.pid) ? ' <span class="cmp-early">(' + _cmpEarlyNote(r.pid) + ')</span>' : ''}`);
+      const joined = list.length > 1 ? list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1] : (list[0] || '');
+      body = `Presidents and governors are scored on the actions they sign, issue and veto; legislators are scored on their votes. Those aren't the same kind of record, so this comparison doesn't name a strongest track record. ` +
+             (joined ? `On <strong>⚖️ Word vs Action</strong>: ${joined}. ` : '') +
+             `<strong>Set the 🎯 Alignment Tool</strong> to see who fits <em style="color:#93c5fd;font-style:normal;">your</em> values.`;
     } else {
       kicker = 'The Bottom Line · Strongest record';
       lead = close
@@ -2763,7 +2854,7 @@
         var pmScoreWrap;
         if(_waR&&_waR.publishable&&_waR.verdict){
           var _wv=_waR.verdict;
-          pmScoreWrap='<div class="pm-card-score-wrap"><div class="pm-card-score" style="color:'+(_wv.color||'#9fb4d4')+';">'+(_wv.ico||'⚖')+'</div><div class="pm-card-score-label">Word vs Action</div><div class="pm-card-score-norec" style="color:'+(_wv.color||'#647a9c')+';">'+_wv.label+'</div></div>';
+          pmScoreWrap='<div class="pm-card-score-wrap"><div class="pm-card-score" style="color:'+(_wv.color||'#9fb4d4')+';">'+(_wv.ico||'⚖')+'</div><div class="pm-card-score-label">Word vs Action</div><div class="pm-card-score-norec" style="color:'+(_wv.color||'#647a9c')+';">'+_wv.label+'</div>'+(window.PDXStanceTimeline?window.PDXStanceTimeline.counterHtml(id):'')+'</div>';
         } else {
           var _waSub=(_waR&&_waR.coverage&&_waR.coverage.word>0)?'Not enough record yet':'No stated positions yet';
           pmScoreWrap='<div class="pm-card-score-wrap"><div class="pm-card-score pm-card-score-na">—</div><div class="pm-card-score-label">Word vs Action</div><div class="pm-card-score-norec">'+_waSub+'</div></div>';
@@ -2890,7 +2981,7 @@
         if (label.querySelector('.pm-info-tip')) return;
         var tip = document.createElement('span');
         tip.className = 'pm-info-tip';
-        tip.innerHTML = '<span class="pm-info-icon">ⓘ</span><span class="pm-tooltip">This is their <strong>⚖️ Word vs Action</strong> read — how often their own record backs up what they have said. Every tracked promise, stated position and campaign issue counts the same. Open their profile to see the full read.</span>';
+        tip.innerHTML = '<span class="pm-info-icon">ⓘ</span><span class="pm-tooltip">This is their <strong>⚖️ Word vs Action</strong> read — how often their own record backs up what they have said. Every stated position and campaign issue counts the same. Open their profile to see the full read.</span>';
         label.appendChild(tip);
       });
     }

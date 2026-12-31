@@ -1835,15 +1835,14 @@
       // until there is something real to show, so it never flashes a placeholder.
       var depthEl = document.getElementById('tracker-depth-line');
       if (depthEl) {
-        var nPositions = 0, nWithPositions = 0, nPromises = 0;
+        var nPositions = 0, nWithPositions = 0;
         allBrowse.forEach(function(id) {
           var d = CMP_DATA[id]; if (!d) return;
           var sCount = (d.stances && typeof d.stances === 'object' && !Array.isArray(d.stances))
             ? Object.keys(d.stances).length : 0;
           if (sCount > 0) { nPositions += sCount; nWithPositions++; }
-          if (Array.isArray(d.promises)) nPromises += d.promises.length;
         });
-        if (nPositions > 0 || nPromises > 0) {
+        if (nPositions > 0) {
           var parts = [];
           if (nPositions > 0) {
             // Express the "profiles with positions" figure as a subset of the full
@@ -1855,9 +1854,6 @@
               : nWithPositions.toLocaleString();
             parts.push('<span style="color:#5eead4;">📍 ' + nPositions.toLocaleString() + '</span> documented issue position' + (nPositions === 1 ? '' : 's') +
               ' across <b style="color:#cbd5e1;">' + profileScope + '</b> profile' + (totalProfiles === 1 ? '' : 's'));
-          }
-          if (nPromises > 0) {
-            parts.push('<span style="color:#f5c842;">📋 ' + nPromises.toLocaleString() + '</span> tracked promise' + (nPromises === 1 ? '' : 's'));
           }
           depthEl.innerHTML = parts.join(' &nbsp;·&nbsp; ');
           depthEl.style.display = '';
@@ -1923,9 +1919,6 @@
       }
       var resolved = k + b, unresolved = pn + pt;
       var pill = function(cls, txt) { return '<span class="pdx-statpill pdx-statpill-' + cls + '">' + txt + '</span>'; };
-      // Outstanding promises, shown only when they exist — never as a zero.
-      var openPills = (pn > 0 ? pill('pending', '⏳ ' + pn + ' Pending') : '')
-                    + (pt > 0 ? pill('partial', '~ ' + pt + ' Partial') : '');
 
       // A candidate who lost at convention or withdrew never took office, so
       // "record starts in office" would be misleading — say so plainly instead,
@@ -1954,12 +1947,8 @@
         return '🌱 Early in term — record being tracked';
       };
 
-      // ── Status-only mode ────────────────────────────────────────────────────
-      // No ratio, no open counts, no zeroes. Just the office-status line, and
-      // only when there is one worth printing. A politician with a real ledger
-      // gets nothing from this row — the rail above already carries the read —
-      // so it returns '' rather than inventing a substitute line for them.
-      if (opts.tally === false) {
+      // THE PLEDGE TRACKER IS RETIRED (December 2026). Only the office-status line
+      // remains, and only when there is one worth printing.
         if (outMsg) return '<div class="pdx-statpills">' + pill('none', outMsg) + '</div>';
         if (resolved > 0 || unresolved > 0) return '';
         var sMsg = '';
@@ -1967,29 +1956,6 @@
         else if (opts.status === 'former') sMsg = '⏳ Former office — record archived';
         else if (opts.status === 'office') sMsg = officeMsg();
         return sMsg ? '<div class="pdx-statpills">' + pill('none', sMsg) + '</div>' : '';
-      }
-
-      if (resolved > 0) {
-        // A resolved record: "0 Broken" is earned information here, so both sides
-        // of the ratio stay put. Outstanding work is appended, not substituted.
-        return '<div class="pdx-statpills">' +
-          pill('kept', '✓ ' + k + ' Kept') +
-          pill('broken', '✗ ' + b + ' Broken') +
-          openPills +
-        '</div>';
-      }
-
-      // Nothing has resolved. Either promises are on file and still open, or the
-      // record is genuinely empty — one or the other, and never a row of zeroes.
-      var msg = '⏳ No voting record yet';
-      if (outMsg) msg = outMsg;
-      // Tracked but unresolved: the counts carry the record, so the neutral pill
-      // only has to state what is missing from it.
-      else if (unresolved > 0) msg = '⊘ None resolved yet';
-      else if (opts.status === 'candidate') msg = opts.year2026 ? '🗳️ 2026 candidate — record starts in office' : '🗳️ Candidate — no voting record yet';
-      else if (opts.status === 'former') msg = '⏳ Former office — record archived';
-      else if (opts.status === 'office') msg = officeMsg();
-      return '<div class="pdx-statpills">' + openPills + pill('none', msg) + '</div>';
     };
 
     // ── Coverage, as supporting evidence under the one read ──────────────────
@@ -2564,7 +2530,7 @@
             (function(){ var tp = (typeof window._pdxTenurePill === 'function') ? window._pdxTenurePill(d) : ''; return tp ? '<div class="pdx-snap-tenure">' + tp + '</div>' : ''; })() +
             '<div class="pdx-snap-badges">' + statusBadge + statusChip + depthBadge + unopposed + party + (opts.badges || '') + '</div>' +
           '</div>' +
-          (opts.hideScore ? '' : scoreBlock) +
+          (opts.hideScore ? '' : scoreBlock + (window.PDXStanceTimeline ? window.PDXStanceTimeline.counterHtml(pid) : '')) +
         '</div>' +
         statusBanner +
         metrics +
@@ -3405,7 +3371,7 @@
             '<span class="pdx-med-sc-desc">' + slot.sub + '</span>' +
           '</button>' +
         '</div>' +
-        '<p class="pdx-med-scores-note">PolitiDex publishes one integrity read — <strong class="pdx-med-note-prom">⚖️ Word vs Action</strong>. Kept and broken pledges are receipts that feed it, not a score of their own.</p>';
+        '<p class="pdx-med-scores-note">PolitiDex publishes one integrity read — <strong class="pdx-med-note-prom">⚖️ Word vs Action</strong>.</p>';
 
       // Evidence banner — the gold All-Seeing Eye + a direct "Watch" jump to the
       // strongest clip + a one-tap "See Evidence" into the pre-filtered Evidence
@@ -5144,13 +5110,6 @@
       }
       var filledPids = [];
       var filledCount = 0;
-      // `totalScore` counts RESOLVED PLEDGES across the team, not points. The stat
-      // tile above it used to average a pledge percentage over the slate, which is
-      // an average of rates with different denominators — a number with no meaning
-      // even before the rate itself was retired. Now the tile states how many
-      // pledge receipts the team's records rest on, which is a fact.
-      var totalScore = 0;
-      var scoredCount = 0;
 
       var slotsByGroup = { federal: [], statewide: [], districts: [], local: [] };
       TEAM_POSITIONS.forEach(function(pos) {
@@ -5159,8 +5118,6 @@
         if (d) {
           filledCount++;
           filledPids.push(pid);
-          var _t = window._pdxPromiseTally(d);
-          totalScore += _t.resolved; if (_t.resolved > 0) scoredCount++;
         }
         var g = (typeof _slotGroup === 'function') ? _slotGroup(pos.key) : 'statewide';
         if (!slotsByGroup[g]) slotsByGroup[g] = [];
@@ -5179,12 +5136,6 @@
       var _counts = _myteamBallotCounts(ballotSelections);
       filledPids = _counts.pids.slice();
       filledCount = _counts.filled;
-      totalScore = 0; scoredCount = 0;
-      filledPids.forEach(function(_p) {
-        var _d = CMP_DATA[_p]; if (!_d) return;
-        var _t2 = window._pdxPromiseTally(_d);
-        totalScore += _t2.resolved; if (_t2.resolved > 0) scoredCount++;
-      });
       // Publish the live seat total so the section-level trackers (the "next step"
       // guide and the Voter Hub "Your Path" spine) read the same number this paint
       // computed instead of re-deriving a static TEAM_POSITIONS.length.
@@ -5279,11 +5230,9 @@
         if (teamEmpty) teamEmpty.style.display = 'none';
         if (teamStats) teamStats.style.display = '';
 
-        var avgEl = document.getElementById('myteam-stat-avg');
         var countEl = document.getElementById('myteam-stat-count');
         var officesEl = document.getElementById('myteam-stat-offices');
         var alignEl = document.getElementById('myteam-stat-align');
-        if (avgEl) avgEl.textContent = totalScore > 0 ? String(totalScore) : '—';
         if (countEl) countEl.textContent = filledCount;
         if (officesEl) officesEl.textContent = filledCount + '/' + _counts.total;
         // Deliberately NOT colour-ramped. A count of receipts is neither good nor
@@ -7485,9 +7434,9 @@
       // answer: this record has resolved pledges on file. The note says that
       // rather than implying a band the filter cannot deliver.
       if (/\b(high(est)?\s*(promise\s*)?score|high\s*accountability|most\s*accountable|keeps?\s*(their\s*)?promises|pledge\s*receipts?|promise\s*records?|reliable|trustworthy)\b/.test(q)) {
-        out.score = 'receipts'; out.notes.push('Has pledge receipts'); strip(/\b(high(est)?\s*(promise\s*)?score|high\s*accountability|most\s*accountable|keeps?\s*(their\s*)?promises|pledge\s*receipts?|promise\s*records?|reliable|trustworthy)\b/);
+        strip(/\b(high(est)?\s*(promise\s*)?score|high\s*accountability|most\s*accountable|keeps?\s*(their\s*)?promises|pledge\s*receipts?|promise\s*records?|reliable|trustworthy)\b/);
       } else if (/\b(low(est)?\s*(promise\s*)?score|broken\s*promises|least\s*accountable)\b/.test(q)) {
-        out.score = 'receipts'; out.notes.push('Has pledge receipts'); strip(/\b(low(est)?\s*(promise\s*)?score|broken\s*promises|least\s*accountable)\b/);
+        strip(/\b(low(est)?\s*(promise\s*)?score|broken\s*promises|least\s*accountable)\b/);
       }
 
       // Officeholder vs candidate status (incl. "open seats" → races with candidates).
@@ -8793,7 +8742,7 @@
             '<span class="rel-sig-lbl">Word vs Action</span>' +
             '<span class="rel-sig-val" style="color:' + (waCol || '#9fb4d4') + ';">' + _relSigEsc(waVal) + '</span>' +
             (waDen ? '<span class="rel-sig-den">' + _relSigEsc(waDen) + '</span>' : '') +
-          '</button>';
+          '</button>' + (window.PDXStanceTimeline ? window.PDXStanceTimeline.counterHtml(pid) : '');
       }
 
       // ── The reader's own issues, same read, narrower scope ──

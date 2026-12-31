@@ -199,14 +199,14 @@ t("every row batch 3 does not seed is unchanged by batch 3; no row loses a URL",
   assert.equal(lost, 0);
 });
 
-t("earlier resolutions are unchanged: batch 1 still resolves 311 rows (310 + zamora_nm since the final-4 cleanup) and batch 2 its 260", () => {
+t("earlier resolutions are unchanged: batch 1 still resolves 306 rows by Open States (311 before the Dec 28 discovery fold gave turner_ok, vincent_nm, walsh_de, williams_de and woods_nm their own campaign or personal sites) and batch 2 its 239 (260 before the same fold gave 21 batch-2 legislators in AZ, WV and IN their own campaign sites)", () => {
   const res = new Map(on.res.filter((x) => x.via === "openstates").map((x) => [x.pid, x.url]));
   for (const src of [b1, b2]) for (const [pid, v] of Object.entries(src.politicians)) if (res.has(pid)) assert.equal(res.get(pid), v.url, pid);
-  assert.equal(on.res.filter((x) => x.via === "openstates" && x.pid in b1.politicians).length, 311);
-  assert.equal(on.res.filter((x) => x.via === "openstates" && x.pid in b2.politicians).length, 260);
+  assert.equal(on.res.filter((x) => x.via === "openstates" && x.pid in b1.politicians).length, 306);
+  assert.equal(on.res.filter((x) => x.via === "openstates" && x.pid in b2.politicians).length, 239);
 });
 
-t("net coverage: sitting tier-3 gap 550 -> 125 (NH 422 -> 0, WV 1 -> 0, AZ 2 -> 0; was 625 -> 200 before the Dec 2026 roster cleanup marked 21 departed gap rows Former, and 604 -> 179 before the Maine 133rd cleanup marked 65 departed Maine gap rows Former; gallant_nv and gorman_de count as gaps until the roster-cleanup seed)", () => {
+t("net coverage: sitting tier-3 gap 549 -> 124 (was 550 -> 125 before the Dec 28 discovery fold gave yolanda_jaramillo_nm her own campaign site; NH 422 -> 0, WV 1 -> 0, AZ 2 -> 0; was 625 -> 200 before the Dec 2026 roster cleanup marked 21 departed gap rows Former, and 604 -> 179 before the Maine 133rd cleanup marked 65 departed Maine gap rows Former; gallant_nv and gorman_de count as gaps until the roster-cleanup seed)", () => {
   const b3Urls = new Map(Object.entries(seed.politicians).map(([p, v]) => [p, v.url]));
   // A URL that batch 4 added later does not count as "had before batch 3".
   const hadBefore = (r) => r.urls.some((u) => u !== b3Urls.get(r.pid) && !(b4Ids.has(r.pid) && u === b4Urls.get(r.pid)));
@@ -221,8 +221,8 @@ t("net coverage: sitting tier-3 gap 550 -> 125 (NH 422 -> 0, WV 1 -> 0, AZ 2 -> 
     if (!r.urls.length || ((seedIds.has(r.pid) || b4Ids.has(r.pid)) && !hadBefore(r))) { before++; per[st].b++; } // rows whose only URL came from batch 4 were gaps before batch 3
   }
   console.log("    gap before -> after:", before, "->", after, JSON.stringify(per));
-  assert.equal(before, 550);
-  assert.equal(after, 125);
+  assert.equal(before, 549);
+  assert.equal(after, 124);
   assert.deepEqual([per.NH.b, per.NH.a, per.WV.b, per.WV.a, per.AZ.b, per.AZ.a], [422, 0, 1, 0, 2, 0]);
 });
 

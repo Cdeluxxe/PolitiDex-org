@@ -2099,6 +2099,15 @@ export const pdxStatedPositions = pgTable(
     // What the quoted text is: 'headline' when it is the page's own headline
     // (shown as a headline, not "They said"); null for the politician's words.
     textKind: text("text_kind"),
+    // Pipeline Two (20270101001089): 'pipeline_two' on rows the automated
+    // intake published; NULL on Evidence Locker promotions (pipeline one).
+    pipelineLabel: text("pipeline_label"),
+    // govinfo_hearing | youtube | x | speech (pipeline two rows only).
+    sourceLane: text("source_lane"),
+    // The verbatim quote, kept for the drawer (text holds the plain summary).
+    quote: text("quote"),
+    // The plain-outcome summary the card leads with.
+    summary: text("summary"),
     promotedAt: timestamp("promoted_at", { withTimezone: true }).defaultNow().notNull(),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
@@ -2423,7 +2432,7 @@ export const pdxLdaLobbying = pgTable(
 // ─────────────────────────────────────────────────────────────────────────────
 // Deep-Root Issue Tree & Bill-Section Mapping (Phase 1)
 // ─────────────────────────────────────────────────────────────────────────────
-// Unlimited-depth hierarchical issue taxonomy rooted in the 13 canonical
+// Unlimited-depth hierarchical issue taxonomy rooted in the 14 canonical
 // CORE_NATIONAL_ISSUES branches and seeded with all 252 canonical keys from
 // db/issue-keys.json. Every node carries branch_key so PDXIssueColors resolves
 // canonically at any depth, and sort_order preserves canonical order.

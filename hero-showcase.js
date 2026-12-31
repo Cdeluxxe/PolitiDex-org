@@ -179,16 +179,21 @@
     try { if (typeof window.PDXDataEpoch === 'function') return window.PDXDataEpoch(); } catch (e) {}
     return 0;
   }
+  function lensTag() {
+    try { var VR = window.PDXVotingRecord; if (VR && typeof VR.billFocusLens === 'function') return VR.billFocusLens() || 'all'; } catch (e) {}
+    return 'all';
+  }
   function liveRead(pid) {
     var ep = dataEpoch();
     if (ep !== readEpoch) { readCache = {}; readEpoch = ep; }
-    if (Object.prototype.hasOwnProperty.call(readCache, pid)) return readCache[pid];
+    var rk = pid + '||' + lensTag();
+    if (Object.prototype.hasOwnProperty.call(readCache, rk)) return readCache[rk];
     var d = null;
     try {
       var pc = PC();
       if (pc && typeof pc.read === 'function') d = pc.read(pid);
     } catch (e) { d = null; }
-    if (d) readCache[pid] = d;
+    if (d) readCache[rk] = d;
     return d;
   }
 
@@ -203,13 +208,14 @@
   function liveFig(pid) {
     var ep = dataEpoch();
     if (ep !== readEpoch) { readCache = {}; figCache = {}; readEpoch = ep; }
-    if (Object.prototype.hasOwnProperty.call(figCache, pid)) return figCache[pid];
+    var fk = pid + '||' + lensTag();
+    if (Object.prototype.hasOwnProperty.call(figCache, fk)) return figCache[fk];
     var f = null;
     try {
       var w = WA();
       if (w && typeof w.figure === 'function') f = w.figure(pid);
     } catch (e) { f = null; }
-    if (f) figCache[pid] = f;
+    if (f) figCache[fk] = f;
     return f;
   }
   function bustReads() { readCache = {}; figCache = {}; }
@@ -417,7 +423,6 @@
     var cov = d && d.coverage;
     if (!cov) return '';
     var bits = [cov.stances + ' stance' + (cov.stances === 1 ? '' : 's')];
-    if (cov.pledges) bits.push(cov.pledges + ' tracked pledge' + (cov.pledges === 1 ? '' : 's'));
     if (cov.votes !== null && cov.votes !== undefined) {
       bits.push(cov.votes + ' mapped vote' + (cov.votes === 1 ? '' : 's') + ' on record');
     }
@@ -447,7 +452,7 @@
       var isMixed = d.lowlightKind === 'mixed';
       one(isMixed ? 'mixed' : 'bad',
           isMixed ? '&#9689;' : '&#9888;',
-          isMixed ? 'Cuts both ways' : 'Record contradicts them',
+          isMixed ? 'Mixed record' : 'Record contradicts them',
           d.lowlights[0]);
     } else if ((d.gaps || []).length) {
       one('gap', '&#8212;', 'Still missing', d.gaps[0]);

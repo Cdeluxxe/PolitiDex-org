@@ -118,10 +118,40 @@
     try {
       if (typeof window._pdxOfficeLine === 'function') {
         var s = window._pdxOfficeLine(p);
-        if (s) return String(s).replace(/^[^\w(]+/, '').replace(/\s*•\s*/g, ' · ').trim();
+        if (s) return dedupeOfficeLine(String(s).replace(/^[^\w(]+/, '').replace(/\s*•\s*/g, ' · ').trim());
       }
     } catch (e) {}
-    return [p.office, p.district, p.state].filter(Boolean).join(' · ');
+    return dedupeOfficeLine([p.office, p.district, p.state].filter(Boolean).join(' · '));
+  }
+
+  // The roster stores a seat twice for some members: office "U.S. Senator — Georgia"
+  // plus district "Georgia — U.S. Senate", and the state again at the end, so the
+  // card read "U.S. Senator — Georgia · Georgia — U.S. Senate · Georgia". Drop a
+  // later "State — Chamber" piece when the line already names that state and that
+  // chamber, drop a later piece identical to an earlier one, and drop a trailing
+  // bare state the line already names. Everything else is printed as before.
+  function dedupeOfficeLine(line) {
+    var parts = String(line || '').split(/\s+·\s+/).map(function (x) { return x.trim(); }).filter(Boolean);
+    if (parts.length < 2) return parts.join(' · ');
+    var chamberOf = function (s) {
+      if (/\bU\.?S\.?\s+Senat(?:e|or)\b/i.test(s)) return 'ussenate';
+      if (/\bU\.?S\.?\s+(?:House|Representative)\b/i.test(s)) return 'ushouse';
+      return '';
+    };
+    var kept = [parts[0]], droppedSeat = false;
+    for (var i = 1; i < parts.length; i++) {
+      var p = parts[i], pl = p.toLowerCase(), before = kept.join(' · ').toLowerCase();
+      if (kept.some(function (k) { return k.toLowerCase() === pl; })) continue;
+      var m = /^(.+?)\s+[—–-]\s+(U\.?S\.?\s+(?:Senate|House))$/i.exec(p);
+      if (m) {
+        var st = m[1].trim().toLowerCase();
+        var ch = /senate/i.test(m[2]) ? 'ussenate' : 'ushouse';
+        if (before.indexOf(st) >= 0 && chamberOf(kept.join(' · ')) === ch) { droppedSeat = true; continue; }
+      }
+      if (droppedSeat && i === parts.length - 1 && new RegExp('(^|[^a-z])' + pl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-z]|$)').test(before)) continue;
+      kept.push(p);
+    }
+    return kept.join(' · ');
   }
 
   // How many roll-call votes are on file, and how many of them are mapped to a
@@ -363,12 +393,6 @@
         action: 'Nothing on the floor has tested ' + (byReason.no_action_yet === 1 ? 'it' : 'them') + ' — so nothing here counts for or against them.'
       });
     }
-    if (byReason.unresolved) {
-      out.push({
-        title: byReason.unresolved + ' tracked pledge' + (byReason.unresolved === 1 ? '' : 's') + ' still open',
-        action: 'Not yet settled either way, so ' + (byReason.unresolved === 1 ? 'it is' : 'they are') + ' held against no one.'
-      });
-    }
     if (byReason.not_issue_linked) {
       out.push({
         title: byReason.not_issue_linked + ' signature issue' + (byReason.not_issue_linked === 1 ? '' : 's') + ' with no issue mapping',
@@ -378,7 +402,7 @@
     if (byReason.spoken_for) {
       out.push({
         title: byReason.spoken_for + ' position' + (byReason.spoken_for === 1 ? '' : 's') + ' already spoken for by a stronger claim',
-        action: 'A tracked pledge on the same issue is carrying the score, so this is not counted twice.'
+        action: 'Another statement on the same issue is carrying the score, so this is not counted twice.'
       });
     }
     if (byReason.record_derived) {
@@ -544,10 +568,13 @@
     if (!pid) return null;
     var ep = epoch();
     if (ep !== _briefEpoch) { _briefMemo = {}; _briefEpoch = ep; }
-    if (Object.prototype.hasOwnProperty.call(_briefMemo, pid)) return _briefMemo[pid];
+    var lens = 'all';
+    try { var VR = window.PDXVotingRecord; if (VR && typeof VR.billFocusLens === 'function') lens = VR.billFocusLens() || 'all'; } catch (eL) {}
+    var bk = pid + '||' + lens;
+    if (Object.prototype.hasOwnProperty.call(_briefMemo, bk)) return _briefMemo[bk];
     var v = null;
     try { v = brief(pid, p); } catch (e) { v = null; }
-    _briefMemo[pid] = v;
+    _briefMemo[bk] = v;
     return v;
   }
   function bust() { _briefMemo = {}; }
@@ -945,6 +972,14 @@
       ctx.font = '800 22px "Barlow Condensed", sans-serif';
       ctx.fillStyle = '#9fb4d4';
       ctx.fillText('DOES WHAT THEY SAY MATCH WHAT THEY DO?', x + 28, by);
+      var shareFlips = window.PDXStanceTimeline ? window.PDXStanceTimeline.flipsFor(d.pid) : [];
+      if (shareFlips.length) {
+        ctx.save();
+        ctx.fillStyle = '#f5c842';
+        ctx.textAlign = 'right';
+        ctx.fillText('Changed stances: ' + shareFlips.length, x + contentW - 28, by);
+        ctx.restore();
+      }
       by += 32;
       ctx.font = '700 52px "Bebas Neue", "Barlow Condensed", sans-serif';
       ctx.fillStyle = accent;
@@ -1013,7 +1048,6 @@
       // already in the breakdown above, pooled with every other tested statement.
       var cov = d.coverage;
       var covBits = [cov.stances + ' stance' + (cov.stances === 1 ? '' : 's')];
-      if (cov.pledges) covBits.push(cov.pledges + ' pledge' + (cov.pledges === 1 ? '' : 's'));
       covBits.push(cov.votes === null ? 'votes still loading'
                                      : cov.votes + ' mapped vote' + (cov.votes === 1 ? '' : 's'));
       covBits.push(cov.tested + ' of ' + cov.scorable + ' testable');
@@ -1133,7 +1167,6 @@
     }
     var cov = d.coverage;
     L.push('Coverage: ' + cov.stances + ' stance' + (cov.stances === 1 ? '' : 's') +
-      (cov.pledges ? ' · ' + cov.pledges + ' tracked pledge' + (cov.pledges === 1 ? '' : 's') : '') +
       (cov.votes === null ? '' : ' · ' + cov.votes + ' mapped vote' + (cov.votes === 1 ? '' : 's') + ' on record') +
       ' · ' + cov.tested + ' of ' + cov.scorable + ' testable');
     // No pledge-receipts line. It was here, and it was the same mistake as the band
@@ -1146,7 +1179,7 @@
       L.push('✓ Record backs them: ' + d.highlights[0].title + (d.highlights[0].action ? ' — ' + d.highlights[0].action : ''));
     }
     if ((d.lowlights || []).length) {
-      L.push((d.lowlightKind === 'mixed' ? '◑ Cuts both ways: ' : '⚠ Record contradicts them: ') +
+      L.push((d.lowlightKind === 'mixed' ? '◑ Mixed record: ' : '⚠ Record contradicts them: ') +
         d.lowlights[0].title + (d.lowlights[0].action ? ' — ' + d.lowlights[0].action : ''));
     } else if ((d.gaps || []).length) {
       L.push('— Still missing: ' + d.gaps[0].title);
@@ -1479,8 +1512,17 @@
     said: function (pid, key) {
       var s = _rcStated(pid, key), lb = s && _rcSide[s.side];
       if (!lb) return '<span class="pdx-hs-said is-none">No stated side</span>';
+      var TL = window.PDXStanceTimeline, inf = TL && TL.info(pid, key);
+      var plain = TL && TL.hasPhrase(key) ? TL.phrase(key, inf && inf.explicit ? inf.current : s.side) : '';
+      var badge = inf ? TL.badgeHtml(inf) : '';
+      // No badge from the timeline (no card of its own): still grade the statement
+      // evidence, so a position with no primary source never reads "Says: Supports".
+      if (!badge && TL && typeof TL.statementStrength === 'function') {
+        var ss = TL.statementStrength(pid, key);
+        if (ss) badge = '<span class="pdxtl-badge pdxtl-badge-' + _rcEsc(ss.key) + '" data-pdxtl-stmt="' + _rcEsc(pid + '|' + key) + '" title="' + _rcEsc(ss.detail) + '">' + _rcEsc(ss.label) + '</span>';
+      }
       return '<span class="pdx-hs-said is-' + _rcEsc(s.side) + '"><span class="pdx-hs-said-k">Says:</span> ' +
-        _rcEsc(s.sideLabel || lb) + '</span>';
+        _rcEsc(plain || s.sideLabel || lb) + badge + '</span>';
     },
     sources: function (pid, key) {
       var n = _rcSrcCount(pid, key);

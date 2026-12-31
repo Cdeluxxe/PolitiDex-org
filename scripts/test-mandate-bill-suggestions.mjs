@@ -164,8 +164,16 @@ const wf = R(".github/workflows/mandate-bill-suggestions.yml");
 ok(/cron:/.test(wf) && /workflow_dispatch/.test(wf), "workflow: weekly and by hand");
 ok(/git add db\/mandate-bill-suggestions\.json\s*$/m.test(wf) && !/git add (?!db\/mandate-bill-suggestions\.json)/.test(wf), "workflow: commits only the suggestions file");
 ok(!/--approve/.test(wf.replace(/#.*$/gm, "")), "workflow: never runs --approve");
-ok(!/secrets\.(?!GITHUB_TOKEN)/.test(wf), "workflow: uses no secret but GITHUB_TOKEN");
-ok(!/NETLIFY|DATABASE|netlify/i.test(wf), "workflow: touches no production data store");
+// The only exception is resetting this automation branch's own preview database.
+const previewResetLines = [
+"          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}",
+"          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}",
+  '          node scripts/reset-automation-preview-db.mjs "$BRANCH"',
+];
+for (const line of previewResetLines) ok(wf.split("\n").filter((l) => l === line).length === 1, "workflow: preview reset line appears once: " + line.trim());
+const withoutPreviewReset = wf.split("\n").filter((l) => !previewResetLines.includes(l)).join("\n");
+ok(!/secrets\.(?!GITHUB_TOKEN)/.test(withoutPreviewReset), "workflow: uses no secret but GITHUB_TOKEN and the preview reset credentials");
+ok(!/NETLIFY|DATABASE|netlify/i.test(withoutPreviewReset), "workflow: touches no production data store");
 ok(/gh pr create/.test(wf) && /gh pr edit/.test(wf) && !/gh pr merge|--auto/.test(wf), "workflow: opens or updates a PR, never merges");
 
 // ── 7 · the committed file and the card words ────────────────────────────────

@@ -141,9 +141,9 @@ test("sc-legislature-votes.json & sc-legislature-audit.json reconcile 40 selecte
     for (const mk of Object.keys(r.members || {})) {
       assert.ok(scVotes.memberNames[mk], "missing memberNames entry for " + mk);
     }
-    // Crossover candidates must NOT be linked in r.v
-    assert.equal(r.v.wes_climer, undefined, "wes_climer must stay unlinked");
-    assert.equal(r.v.jermaine_johnson, undefined, "jermaine_johnson must stay unlinked");
+    // Crossover candidates are linked in r.v
+    assert.equal(r.v.wes_climer, r.members["S:Climer, Wes"], "wes_climer is linked");
+    assert.equal(r.v.jermaine_johnson, r.members["H:Johnson, Jermaine L., Sr."], "jermaine_johnson is linked");
   }
 
   // Verify full chamber coverage in memberNames + both crossover candidates captured
@@ -176,12 +176,10 @@ test("scStateRecordFrom & scAttachStateRecordFrom serve all 4 profiled SC state 
     assert.ok(page.items[0].countsToward.length >= 1);
   }
 
-  // Negative cases: non-SC legislators, SC Governor, and unlinked crossover candidates
+  // Negative cases: non-SC legislators and SC Governor
   const untouched = { kind: "other", total: 0, items: [] };
   assert.strictEqual(scMod.scAttachStateRecordFrom(scVotes, scBills, untouched, "chris_welch", { page: 1, pageSize: 20 }), untouched);
   assert.strictEqual(scMod.scAttachStateRecordFrom(scVotes, scBills, untouched, "robert_stivers", { page: 1, pageSize: 20 }), untouched);
-  assert.strictEqual(scMod.scAttachStateRecordFrom(scVotes, scBills, untouched, "wes_climer", { page: 1, pageSize: 20 }), untouched);
-  assert.strictEqual(scMod.scAttachStateRecordFrom(scVotes, scBills, untouched, "jermaine_johnson", { page: 1, pageSize: 20 }), untouched);
   assert.equal(scMod.scAttachStateRecordFrom(scVotes, scBills, null, "henry_mcmaster", { page: 1, pageSize: 20 }), null);
 });
 

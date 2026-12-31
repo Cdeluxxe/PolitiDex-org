@@ -1,7 +1,7 @@
 # Issue keys — when to add one, and how
 
 An **issue key** is one entry in `ISSUE_MAP`: a label, a one-line position (the
-"chip"), keywords, and a place under exactly one of the 13 core families
+"chip"), keywords, and a place under exactly one of the 14 core families
 (`CORE_NATIONAL_ISSUES.md`). Stances, votes and scores are all tied to a key. A
 key may name **one parent** key (`parent:`) when it is a narrower version of a
 broader one (for example `great_salt_lake` under `water`). The parent must sit in

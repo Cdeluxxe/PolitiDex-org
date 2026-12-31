@@ -784,8 +784,8 @@ const roster = J("db/vr-roster-admitted.json");
   const proc = sh.match(/_RECORD_PROCEDURAL_FACTOR\s*=\s*([\d.]+)/);
   if (ok(!!proc, "the procedural factor literal is not in stance-helpers.js"))
     eq(proc[1], "0.25", "_RECORD_PROCEDURAL_FACTOR moved — fourteen of this wave's rolls are procedural and it is their weight");
-  ok(/_RD_NO_POLE/.test(sh) && /war_powers/.test(sh),
-    "war_powers is no longer in the no-pole table, so eight of this wave's rows would start printing a direction they were mapped without");
+  ok(/_RD_NO_POLE/.test(sh) && !/war_powers:\s*1/.test(sh),
+    "war_powers was given a pole on Dec 29, 2026 (Congress must authorize before forces are committed), so it must stay out of _RD_NO_POLE");
   ok(String(decide.readDisclosure.floorsUntouched || "").includes("_RD_MIN_PRIMARY"),
     "the seed does not list the floors it left alone");
 }
@@ -1052,8 +1052,8 @@ function boot(get, label) {
       if (at === -1) continue;
       const end = map.indexOf("\n    },", at);
       const entry = map.slice(at, end === -1 ? at + 2000 : end);
-      ok(/inventory|no stance|prints no/i.test(entry),
-        `${m.number}/war_powers: the face does not say that this chip prints no direction — war_powers is in _RD_NO_POLE and the row will render without one`);
+      ok(!/inventory|no stance|prints no/i.test(entry) && /Congress/.test(entry),
+        `${m.number}/war_powers: war_powers has a pole now, so the face must say what a vote means for Congress's approval`);
     }
   }
 
