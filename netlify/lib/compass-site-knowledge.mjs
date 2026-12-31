@@ -14,6 +14,7 @@
 //      gap payload for Netlify Blobs (compass-demand-gaps.mjs).
 
 import SHARE_INDEX from "../../db/share-index.json" with { type: "json" };
+import WVA_SCORES from "../../db/compass-wva-scores.json" with { type: "json" };
 import SHARE_STANCES from "../../db/share-stances.json" with { type: "json" };
 import ISSUE_CORE_TABLE from "./issue-core-of.json" with { type: "json" };
 import {
@@ -37,19 +38,8 @@ const LEAF_ORDER_MAP = new Map(Object.keys(CORE_OF).map((k, i) => [k, i]));
 const ISSUE_LABELS = (SHARE_INDEX && SHARE_INDEX.issues) || {};
 const PEOPLE_MAP = (SHARE_INDEX && SHARE_INDEX.people) || {};
 const PERSON_ALIASES = (SHARE_INDEX && SHARE_INDEX.personAliases) || {};
-const PERSON_RECORDS = (SHARE_INDEX && SHARE_INDEX.personRecord) || {};
 const CURATED_STANCES = (SHARE_STANCES && SHARE_STANCES.stances) || {};
 const CURATED_POSITIONS = (SHARE_STANCES && SHARE_STANCES.positions) || {};
-
-// Reverse map: normalized issue label (without leading emoji) -> canonical issueKey
-const LABEL_TO_ISSUE_KEY = (() => {
-  const map = new Map();
-  for (const [k, rawLabel] of Object.entries(ISSUE_LABELS)) {
-    const clean = stripLeadingEmoji(rawLabel).toLowerCase();
-    if (clean && !map.has(clean)) map.set(clean, k);
-  }
-  return map;
-})();
 
 function stripLeadingEmoji(s) {
   return String(s || "")
@@ -202,30 +192,17 @@ export async function lookupPoliticianStanceCards(pid, opts = {}) {
   return sortByCanonicalBranch([...byKey.values()], (c) => c.issueKey);
 }
 
-/**
- * Parse a formal record count string like "5 advanced · 1 against" into numbers.
- */
-function parseAdvancedAgainst(countStr) {
-  const s = String(countStr || "");
-  const adv = s.match(/(\d+)\s+advanced/i);
-  const agn = s.match(/(\d+)\s+against/i);
-  if (!adv && !agn) return null;
-  return {
-    advanced: adv ? Number(adv[1]) : 0,
-    against: agn ? Number(agn[1]) : 0,
-  };
-}
+// ── Word vs Action scores: the generated site-engine file ────────────────────
+// db/compass-wva-scores.json is written by scripts/gen-compass-wva-scores.mjs
+// from the site's own scoring engine, so the figures Compass quotes are the
+// figures the profile prints. Lens keys: executives "bundled" (Bills Signed or
+// Vetoed, the default) and "all" (All Actions); legislators "focused" (Focused
+// bills, the default), "all" (All Votes) and "bundled" (Omnibus bills).
+export const COMPASS_WVA_SCORES = WVA_SCORES;
 
-/**
- * Compute PolitiDex WvA verdict token & label from consistent/contradicts counts.
- * Uses the site-wide five-tier ladder (_pdxHeadlineVerdict in stance-helpers.js):
- *   85-100 Backed up, 70-84 Mostly backs it up, 50-69 Mixed record,
- *   30-49 Mostly contradicts, 0-29 Says one thing, does another.
- */
-export function classifyWvaScore(consistent, contradicts) {
-  const total = Math.max(0, Number(consistent || 0)) + Math.max(0, Number(contradicts || 0));
-  if (total <= 0) return { score: null, token: "untested", label: "Not yet tested" };
-  const score = Math.round((Number(consistent || 0) / total) * 100);
+export function wvaVerdictForPct(pct) {
+  if (typeof pct !== "number" || !Number.isFinite(pct)) return { score: null, token: "untested", label: "Not yet tested" };
+  const score = Math.round(pct);
   if (score >= 85) return { score, token: "backed_up", label: "Backed up" };
   if (score >= 70) return { score, token: "mostly_backed", label: "Mostly backs it up" };
   if (score >= 50) return { score, token: "mixed", label: "Mixed record" };
@@ -233,247 +210,93 @@ export function classifyWvaScore(consistent, contradicts) {
   return { score, token: "contradicted", label: "Says one thing, does another" };
 }
 
-// A YEA normally advances the measure. A yea on a motion to RECOMMIT / to COMMIT
-// sends the bill back to committee and a yea on a motion to TABLE kills it, so
-// those roll calls invert the vote→measure read. Mirrors yeaBlocksMeasure() in
-// netlify/functions/voting-record.mts and netlify/lib/vr-pack.ts.
-export function compassYeaBlocksMeasure(question) {
-  const q = String(question || "").toLowerCase();
-  return q.indexOf("recommit") !== -1 || q.indexOf("to commit") !== -1 || q.indexOf("to table") !== -1 || q.indexOf("on the point of order s.j.res. 98") !== -1;
+export function wvaLensLabel(lens, executive) {
+  const table = (WVA_SCORES && WVA_SCORES.lensLabels) || {};
+  const labels = executive ? table.executive : table.legislator;
+  return (labels && labels[lens]) || lens;
 }
 
-function livePositionAdvances(position) {
-  const s = String(position || "").trim().toLowerCase().replace(/\s+/g, "_");
-  if (["yea", "aye", "yes", "y", "for"].includes(s)) return true;
-  if (["nay", "no", "n"].includes(s)) return false;
-  return null; // present / not voting / unknown: no position
-}
-
-function isPerVoteLiveRow(r) {
-  if (!r || typeof r !== "object") return false;
-  if (r.advanced != null || r.against != null) return false;
-  return r.position != null || Array.isArray(r.issueEffects) || Array.isArray(r.issueKeys) || r.billNumber != null;
+function scoreRow(pid, opts) {
+  const table = opts.wvaScores || (WVA_SCORES && WVA_SCORES.people) || {};
+  return table[pid] || null;
 }
 
 /**
- * Aggregate per-vote live rows (from loadLiveVotingRecord in
- * stance-guide-agent.mts) into [{ issueKey, advanced, against }] per issue.
- * Per vote × issue mapping, same convention as the profile engine:
- *   vote→measure: yea advances, nay blocks; flip on recommit / commit / table.
- *   measure→issue: 'yea_opposes' flips; 'both_sides' carries no direction.
- * Present / not-voting rows are skipped. Duplicate roll calls are counted once.
- * Rows already aggregated ({ issueKey, advanced, against }) pass through.
- */
-export function aggregateLiveVotingRecordRows(rows) {
-  if (!Array.isArray(rows)) return [];
-  const out = [];
-  const byKey = new Map();
-  const seen = new Set();
-  for (const r of rows) {
-    if (!r || typeof r !== "object") continue;
-    if (!isPerVoteLiveRow(r)) {
-      out.push(r);
-      continue;
-    }
-    const vid = [
-      String(r.route || ""),
-      String(r.jurisdiction || ""),
-      String(r.congress ?? ""),
-      String(r.chamber || "").toLowerCase(),
-      String(r.session ?? ""),
-      String(r.rollNumber ?? ""),
-      String(r.billNumber || "").replace(/\s+/g, "").toUpperCase(),
-      String(r.voteDate || "").slice(0, 10),
-      String(r.question || "").toLowerCase(),
-    ].join("|");
-    if (seen.has(vid)) continue;
-    seen.add(vid);
-    let advances = livePositionAdvances(r.position);
-    if (advances === null) continue;
-    if (compassYeaBlocksMeasure(r.question || r.motion)) advances = !advances;
-    const effects =
-      Array.isArray(r.issueEffects) && r.issueEffects.length
-        ? r.issueEffects
-        : Array.isArray(r.issueKeys)
-          ? r.issueKeys.map((k) => ({ issueKey: k, supportMeaning: "yea_supports" }))
-          : [];
-    const meanings = new Map();
-    for (const e of effects) {
-      const ik = String((e && typeof e === "object" ? e.issueKey : e) || "").trim().toLowerCase();
-      if (!ik) continue;
-      const m = String((e && typeof e === "object" && e.supportMeaning) || "yea_supports");
-      if (!meanings.has(ik)) meanings.set(ik, new Set());
-      meanings.get(ik).add(m);
-    }
-    for (const [ik, ms] of meanings) {
-      // Both directions mapped on one key for one bill: no direction on that key.
-      if (ms.has("both_sides") || (ms.has("yea_opposes") && ms.has("yea_supports"))) continue;
-      const supports = ms.has("yea_opposes") ? !advances : advances;
-      let agg = byKey.get(ik);
-      if (!agg) {
-        agg = { issueKey: ik, advanced: 0, against: 0 };
-        byKey.set(ik, agg);
-        out.push(agg);
-      }
-      if (supports) agg.advanced += 1;
-      else agg.against += 1;
-    }
-  }
-  return out;
-}
-
-/**
- * Compute a politician's grounded Word vs Action (WvA) summary by pairing
- * verified stated positions with verified formal legislative records.
- * Never fabricates a score when testedCount === 0.
+ * A politician's Word vs Action summary from db/compass-wva-scores.json:
+ * the default-lens score and verdict, every published lens, per-topic actual
+ * match percentages on the default lens, and stance flips. Never fabricates a
+ * score: a politician with no published lens has hasVerdict false.
  */
 export async function lookupPoliticianWvaSummary(pid, opts = {}) {
   const id = canonicalPid(pid);
-  if (!id) {
-    return {
-      hasVerdict: false,
-      overallScore: null,
-      verdictToken: "untested",
-      verdictLabel: "Not yet tested",
-      testedCount: 0,
-      backedUpCount: 0,
-      mixedCount: 0,
-      contradictedCount: 0,
-      topics: [],
-      formalRecordOnly: [],
-    };
+  const empty = {
+    hasVerdict: false,
+    overallScore: null,
+    verdictToken: "untested",
+    verdictLabel: "Not yet tested",
+    testedCount: 0,
+    backedUpCount: 0,
+    mixedCount: 0,
+    contradictedCount: 0,
+    topics: [],
+    formalRecordOnly: [],
+    executive: false,
+    defaultLens: null,
+    defaultLensLabel: null,
+    lenses: [],
+    flips: [],
+  };
+  if (!id) return empty;
+  const row = scoreRow(id, opts);
+  if (!row) return empty;
+  const executive = !!row.exec;
+  const lenses = [];
+  for (const [lens, v] of Object.entries(row.lenses || {})) {
+    if (!Array.isArray(v) || typeof v[0] !== "number") continue;
+    const cls = wvaVerdictForPct(v[0]);
+    lenses.push({ lens, label: wvaLensLabel(lens, executive), score: cls.score, verdictLabel: cls.label, verdictToken: cls.token, testedCount: v[1] || 0, isDefault: lens === row.def });
   }
-
-  const stanceCards = Array.isArray(opts.stanceCards)
-    ? opts.stanceCards
-    : await lookupPoliticianStanceCards(id, opts);
-  const stanceByKey = new Map(stanceCards.map((c) => [c.issueKey, c]));
-
-  // Formal legislative acts per issueKey: { issueKey, advanced, against, patternLabel }
-  const recordByKey = new Map();
-
-  // 1. Optional live voting-record loader (preferred when present)
-  if (typeof opts.loadLiveVotingRecord === "function") {
-    try {
-      const liveRec = aggregateLiveVotingRecordRows(await opts.loadLiveVotingRecord(id));
-      if (Array.isArray(liveRec)) {
-        for (const r of liveRec) {
-          const ik = String(r?.issueKey || "").trim().toLowerCase();
-          const advanced = Math.max(0, Math.floor(Number(r?.advanced || 0)));
-          const against = Math.max(0, Math.floor(Number(r?.against || 0)));
-          if (!ik || advanced + against <= 0) continue;
-          recordByKey.set(ik, {
-            issueKey: ik,
-            advanced,
-            against,
-            patternLabel: r.patternLabel || null,
-          });
-        }
-      }
-    } catch {
-      // Fall back cleanly to built-in share-index personRecord.
-    }
-  }
-
-  // 2. Built-in verified formal record lines from db/share-index.json personRecord
-  const personRecords = opts.personRecords || PERSON_RECORDS;
-  const builtIn = Array.isArray(personRecords[id]) ? personRecords[id] : [];
-  for (const row of builtIn) {
-    if (!row || !row.i) continue;
-    const cleanLabel = stripLeadingEmoji(row.i).toLowerCase();
-    const ik = LABEL_TO_ISSUE_KEY.get(cleanLabel);
-    if (!ik || recordByKey.has(ik)) continue;
-    const counts = parseAdvancedAgainst(row.c);
-    if (!counts || counts.advanced + counts.against <= 0) continue;
-    recordByKey.set(ik, {
-      issueKey: ik,
-      advanced: counts.advanced,
-      against: counts.against,
-      patternLabel: row.p || null,
-    });
-  }
-
-  const testedTopics = [];
-  const formalRecordOnly = [];
+  const flips = (Array.isArray(row.flips) ? row.flips : []).map((f) => ({
+    issueKey: f[0],
+    issueLabel: canonicalTopicMeta(f[0]).issueLabel,
+    label: f[1] || "",
+    basis: f[2] || "",
+  }));
+  const def = lenses.find((l) => l.isDefault) || null;
+  const topics = [];
   let backedUpCount = 0;
   let mixedCount = 0;
   let contradictedCount = 0;
-  let totalConsistent = 0;
-  let totalContradicts = 0;
-
-  for (const rec of recordByKey.values()) {
-    const meta = canonicalTopicMeta(rec.issueKey);
-    const card = stanceByKey.get(rec.issueKey);
-    if (!card || (card.stance !== "support" && card.stance !== "oppose" && card.stance !== "mixed")) {
-      formalRecordOnly.push({
-        ...meta,
-        advanced: rec.advanced,
-        against: rec.against,
-        patternLabel: rec.patternLabel,
-      });
-      continue;
-    }
-
-    if (card.stance === "mixed") {
-      mixedCount += 1;
-      testedTopics.push({
-        ...meta,
-        stance: "mixed",
-        advanced: rec.advanced,
-        against: rec.against,
-        consistent: null,
-        contradicts: null,
-        score: null,
-        verdictToken: "mixed",
-        verdictLabel: "Mixed stance",
-      });
-      continue;
-    }
-
-    const consistent = card.stance === "support" ? rec.advanced : rec.against;
-    const contradicts = card.stance === "support" ? rec.against : rec.advanced;
-    const cls = classifyWvaScore(consistent, contradicts);
-
-    totalConsistent += consistent;
-    totalContradicts += contradicts;
+  for (const [ik, v] of Object.entries(row.topics || {})) {
+    if (!Array.isArray(v) || typeof v[0] !== "number") continue;
+    const cls = wvaVerdictForPct(v[0]);
     if (cls.token === "backed_up" || cls.token === "mostly_backed") backedUpCount += 1;
     else if (cls.token === "mixed") mixedCount += 1;
-    else if (cls.token === "contradicted" || cls.token === "mostly_contradicts") contradictedCount += 1;
-
-    testedTopics.push({
-      ...meta,
-      stance: card.stance,
-      advanced: rec.advanced,
-      against: rec.against,
-      consistent,
-      contradicts,
+    else contradictedCount += 1;
+    topics.push({
+      ...canonicalTopicMeta(ik),
       score: cls.score,
+      judged: v.length > 1 ? v[1] : null,
       verdictToken: cls.token,
       verdictLabel: cls.label,
     });
   }
-
-  const sortedTopics = sortByCanonicalBranch(testedTopics, (t) => t.issueKey);
-  const sortedRecordOnly = sortByCanonicalBranch(formalRecordOnly, (t) => t.issueKey);
-  const testedCount = sortedTopics.length;
-  const overallCls =
-    totalConsistent + totalContradicts > 0
-      ? classifyWvaScore(totalConsistent, totalContradicts)
-      : testedCount > 0
-        ? { score: null, token: "mixed", label: "Mixed record" }
-        : { score: null, token: "untested", label: "Not yet tested" };
-
   return {
-    hasVerdict: testedCount > 0,
-    overallScore: overallCls.score,
-    verdictToken: overallCls.token,
-    verdictLabel: overallCls.label,
-    testedCount,
+    ...empty,
+    hasVerdict: !!def,
+    overallScore: def ? def.score : null,
+    verdictToken: def ? def.verdictToken : "untested",
+    verdictLabel: def ? def.verdictLabel : "Not yet tested",
+    testedCount: def ? def.testedCount : topics.length,
     backedUpCount,
     mixedCount,
     contradictedCount,
-    topics: sortedTopics,
-    formalRecordOnly: sortedRecordOnly,
+    topics: sortByCanonicalBranch(topics, (t) => t.issueKey),
+    executive,
+    defaultLens: def ? def.lens : null,
+    defaultLensLabel: def ? def.label : null,
+    lenses,
+    flips,
   };
 }
 
@@ -632,23 +455,42 @@ export function siteKnowledgePromptBlock(k) {
     const w = k.wvaSummary;
     const scorePart = w.overallScore != null ? `${w.overallScore}% (${w.verdictLabel})` : w.verdictLabel;
     lines.push(
-      `- Verified Word vs Action Summary: ${scorePart} across ${w.testedCount} tested issue(s) — ${w.backedUpCount} backed up, ${w.mixedCount} mixed, ${w.contradictedCount} contradicted.`
+      `- Verified Word vs Action Score, default lens "${w.defaultLensLabel}" (the lens the profile opens on): ${scorePart} across ${w.testedCount} tested issue(s) — ${w.backedUpCount} backed up, ${w.mixedCount} mixed, ${w.contradictedCount} contradicted.`
     );
+    const others = (w.lenses || []).filter((l) => !l.isDefault);
+    if (others.length) {
+      lines.push(
+        `  Other lens${others.length === 1 ? "" : "es"} (one tap away on the profile): ` +
+          others.map((l) => `${l.label}: ${l.score}% (${l.verdictLabel}) across ${l.testedCount} tested issue(s)`).join("; ") + "."
+      );
+    }
+    lines.push("  Five-tier ladder: 85-100 Backed up, 70-84 Mostly backs it up, 50-69 Mixed record, 30-49 Mostly contradicts, 0-29 Says one thing, does another.");
     if (k.topicWva) {
       const tw = k.topicWva;
       const twScore = tw.score != null ? `${tw.score}% (${tw.verdictLabel})` : tw.verdictLabel;
       lines.push(
-        `  Topic WvA [${tw.issueKey} — ${tw.issueLabel}]: stated=${tw.stance}, formal record=${tw.advanced} advanced / ${tw.against} against -> ${twScore}`
+        `  Topic WvA [${tw.issueKey} — ${tw.issueLabel}], actual match on the default lens: ${twScore}${tw.judged ? ` from ${tw.judged} judged action(s)` : ""}`
       );
     } else if (w.topics.length) {
       const topWva = w.topics
-        .slice(0, 4)
-        .map((t) => `${t.issueLabel}: ${t.verdictLabel}${t.score != null ? ` (${t.score}%)` : ""}`)
+        .slice(0, 6)
+        .map((t) => `${t.issueLabel}: ${t.score}% (${t.verdictLabel})`)
         .join("; ");
-      lines.push(`  Tested issues (canonical branch order): ${topWva}`);
+      lines.push(`  Tested issues, actual match percentage (canonical branch order): ${topWva}`);
     }
   } else if (k.politician) {
     lines.push("- Verified Word vs Action Summary: No tested Word vs Action verdict on file yet (do NOT invent a percentage).");
+  }
+  if (k.politician && k.wvaSummary && Array.isArray(k.wvaSummary.flips)) {
+    const flips = k.wvaSummary.flips;
+    if (flips.length) {
+      lines.push(`- Stance flips on file (${flips.length}):`);
+      for (const f of flips.slice(0, 8)) {
+        lines.push(`  · ${f.issueLabel} [${f.issueKey}]: ${f.label}${f.basis ? ". " + f.basis + "." : ""}`);
+      }
+    } else {
+      lines.push("- Stance flips on file: none recorded for this politician.");
+    }
   }
 
   return lines.join("\n");
