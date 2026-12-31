@@ -33129,6 +33129,1140 @@
             "note": "Signed July 3, 2026 and published by the Office of the Pardon Attorney, which lists the grant under July 3, 2026. The grant is not published in the Federal Register, so this describes the signed warrant and is not a statement about any challenge to it."
           }
         ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 11084",
+        "title": "Granting Pardon to Joe Louis",
+        "actedAt": "2026-12-02",
+        "publishedAt": "2026-12-08",
+        "term": "47",
+        "frCitation": "91 FR 80347",
+        "frDocumentNumber": "2026-24997",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/12/08/2026-24997/granting-pardon-to-joe-louis",
+        "sourceLabel": "Federal Register — Proclamation 11084, 91 FR 80347",
+        "issues": [
+          {
+            "issueKey": "pardon_power",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Granted a posthumous pardon to Joe Louis, the heavyweight boxing champion, so that he is in good standing in the eyes of the Federal Government, a use of the pardon power that cuts against limiting it.",
+            "rationale": "The proclamation grants Joe Louis a pardon so that there may never be any doubt that he was, is, and will be in good standing in the eyes of the American people and the Federal Government. pardon_power is about limiting the pardon power; granting this pardon uses that power, so the action works against limiting it and is recorded as opposes."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-12-08",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 11084 document record, 91 FR 80347",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/12/08/2026-24997/granting-pardon-to-joe-louis",
+            "note": "Signed December 2, 2026 and published December 8, 2026 at 91 FR 80347. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 80343",
+        "title": "Presidential Determination Pursuant to Section 907 of the FREEDOM Support Act",
+        "actedAt": "2026-12-01",
+        "publishedAt": "2026-12-08",
+        "term": "47",
+        "frCitation": "91 FR 80343",
+        "frDocumentNumber": "2026-24970",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/12/08/2026-24970/presidential-determination-pursuant-to-section-907-of-the-freedom-support-act",
+        "sourceLabel": "Federal Register — Presidential Memorandum of December 1, 2026, 91 FR 80343",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-12-08",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 80343 document record, 91 FR 80343",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/12/08/2026-24970/presidential-determination-pursuant-to-section-907-of-the-freedom-support-act",
+            "note": "Signed December 1, 2026 and published December 8, 2026 at 91 FR 80343. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 77735",
+        "title": "Presidential Determination With Respect to the Efforts of Foreign Governments Regarding Trafficking in Persons",
+        "actedAt": "2026-11-20",
+        "publishedAt": "2026-12-02",
+        "term": "47",
+        "frCitation": "91 FR 77735",
+        "frDocumentNumber": "2026-24498",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/12/02/2026-24498/presidential-determination-with-respect-to-the-efforts-of-foreign-governments-regarding-trafficking",
+        "sourceLabel": "Federal Register — Presidential Memorandum of November 20, 2026, 91 FR 77735",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-12-02",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 77735 document record, 91 FR 77735",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/12/02/2026-24498/presidential-determination-with-respect-to-the-efforts-of-foreign-governments-regarding-trafficking",
+            "note": "Signed November 20, 2026 and published December 2, 2026 at 91 FR 77735. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 77763",
+        "title": "Presidential Determination on Eligibility of the Syrian Arab Republic To Receive Defense Articles and Defense Services Under the Foreign Assistance Act of 1961 and the Arms Export Control Act",
+        "actedAt": "2026-11-20",
+        "publishedAt": "2026-12-02",
+        "term": "47",
+        "frCitation": "91 FR 77763",
+        "frDocumentNumber": "2026-24499",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/12/02/2026-24499/presidential-determination-on-eligibility-of-the-syrian-arab-republic-to-receive-defense-articles",
+        "sourceLabel": "Federal Register — Presidential Memorandum of November 20, 2026, 91 FR 77763",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-12-02",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 77763 document record, 91 FR 77763",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/12/02/2026-24499/presidential-determination-on-eligibility-of-the-syrian-arab-republic-to-receive-defense-articles",
+            "note": "Signed November 20, 2026 and published December 2, 2026 at 91 FR 77763. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 73645",
+        "title": "Presidential Determination Concerning Wildfire Suppression Activities in the United States",
+        "actedAt": "2026-11-10",
+        "publishedAt": "2026-11-16",
+        "term": "47",
+        "frCitation": "91 FR 73645",
+        "frDocumentNumber": "2026-23349",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/11/16/2026-23349/presidential-determination-concerning-wildfire-suppression-activities-in-the-united-states",
+        "sourceLabel": "Federal Register — Presidential Memorandum of November 10, 2026, 91 FR 73645",
+        "issues": [
+          {
+            "issueKey": "water",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Exempted federal wildfire fighting, including dropping fire retardant from aircraft, from federal, state and local water pollution control requirements for one year, from November 10, 2026 to November 10, 2027.",
+            "rationale": "Under section 313(a) of the Federal Water Pollution Control Act, the determination exempts firefighting activities conducted by the Forest Service, the Department of the Interior and other agencies, including the aerial use, deployment and discharge of fire retardants, from requirements respecting the control and abatement of water pollution, for one year. Weakening water pollution controls is recorded as opposes on water, as with Executive Order 13778."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-11-16",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 73645 document record, 91 FR 73645",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/11/16/2026-23349/presidential-determination-concerning-wildfire-suppression-activities-in-the-united-states",
+            "note": "Signed November 10, 2026 and published November 16, 2026 at 91 FR 73645. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 69203",
+        "title": "Delegation of Authority Under Section 8335 of the National Defense Authorization Act for Fiscal Year 2026",
+        "actedAt": "2026-10-28",
+        "publishedAt": "2026-11-02",
+        "term": "47",
+        "frCitation": "91 FR 69203",
+        "frDocumentNumber": "2026-22386",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/11/02/2026-22386/delegation-of-authority-under-section-8335-of-the-national-defense-authorization-act-for-fiscal-year",
+        "sourceLabel": "Federal Register — Presidential Memorandum of October 28, 2026, 91 FR 69203",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-11-02",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 69203 document record, 91 FR 69203",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/11/02/2026-22386/delegation-of-authority-under-section-8335-of-the-national-defense-authorization-act-for-fiscal-year",
+            "note": "Signed October 28, 2026 and published November 2, 2026 at 91 FR 69203. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 73425",
+        "title": "Presidential Determination Pursuant to Section 1245(d)(4)(B) and (C) of the National Defense Authorization Act for Fiscal Year 2012",
+        "actedAt": "2026-10-28",
+        "publishedAt": "2026-11-13",
+        "term": "47",
+        "frCitation": "91 FR 73425",
+        "frDocumentNumber": "2026-23233",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/11/13/2026-23233/presidential-determination-pursuant-to-section-1245d4b-and-c-of-the-national-defense-authorization",
+        "sourceLabel": "Federal Register — Presidential Memorandum of October 28, 2026, 91 FR 73425",
+        "issues": [
+          {
+            "issueKey": "iran_policy",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Found that oil supplies from countries other than Iran are sufficient to allow a significant cut in purchases of Iranian oil, keeping the basis for sanctions on Iran's oil sales in place, as earlier determinations also found.",
+            "rationale": "The determination finds, as earlier determinations also found, that there is a sufficient supply of petroleum and petroleum products from countries other than Iran to permit a significant reduction in the volume purchased from Iran. This sustains pressure on Iran's oil revenue, recorded as advances on iran_policy."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-11-13",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 73425 document record, 91 FR 73425",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/11/13/2026-23233/presidential-determination-pursuant-to-section-1245d4b-and-c-of-the-national-defense-authorization",
+            "note": "Signed October 28, 2026 and published November 13, 2026 at 91 FR 73425. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 68011",
+        "title": "Presidential Determination Pursuant to Section 303 of the Defense Production Act of 1950, as Amended, on Domestic Petroleum Production, Refining, and Logistics Capacity",
+        "actedAt": "2026-10-22",
+        "publishedAt": "2026-10-28",
+        "term": "47",
+        "frCitation": "91 FR 68011",
+        "frDocumentNumber": "2026-22052",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/10/28/2026-22052/presidential-determination-pursuant-to-section-303-of-the-defense-production-act-of-1950-as-amended",
+        "sourceLabel": "Federal Register — Presidential Memorandum of October 22, 2026, 91 FR 68011",
+        "issues": [
+          {
+            "issueKey": "energy_production",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Cleared the way for Defense Production Act support to expand domestic oil production, refining and pipelines, storage and terminals, building on the January 2025 national energy emergency declared in Executive Order 14156.",
+            "rationale": "The determination finds domestic petroleum production, refining and logistics capacity essential and that industry cannot provide it in time without Presidential action, allowing purchases, purchase commitments and other support under section 303."
+          },
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Found that resilient domestic oil production, refining and logistics are central to United States defense readiness, because petroleum fuels the Armed Forces.",
+            "rationale": "The determination states that ensuring resilient domestic petroleum production, refining and logistics capacity is central to United States defense readiness, and that without action defense capabilities will remain vulnerable to disruption."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-10-28",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 68011 document record, 91 FR 68011",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/10/28/2026-22052/presidential-determination-pursuant-to-section-303-of-the-defense-production-act-of-1950-as-amended",
+            "note": "Signed October 22, 2026 and published October 28, 2026 at 91 FR 68011. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 65435",
+        "title": "Establishment of a Committee of Inquiry To Investigate Allegations of False Statements by Lisa DeNell Cook",
+        "actedAt": "2026-10-07",
+        "publishedAt": "2026-10-14",
+        "term": "47",
+        "frCitation": "91 FR 65435",
+        "frDocumentNumber": "2026-21061",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/10/14/2026-21061/establishment-of-a-committee-of-inquiry-to-investigate-allegations-of-false-statements-by-lisa",
+        "sourceLabel": "Federal Register — Presidential Memorandum of October 7, 2026, 91 FR 65435",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-10-14",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 65435 document record, 91 FR 65435",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/10/14/2026-21061/establishment-of-a-committee-of-inquiry-to-investigate-allegations-of-false-statements-by-lisa",
+            "note": "Signed October 7, 2026 and published October 14, 2026 at 91 FR 65435. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 63473",
+        "title": "Presidential Determination on the Revocation of Presidential Determinations Related to Lebanon",
+        "actedAt": "2026-09-30",
+        "publishedAt": "2026-10-05",
+        "term": "47",
+        "frCitation": "91 FR 63473",
+        "frDocumentNumber": "2026-20439",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/10/05/2026-20439/presidential-determination-on-the-revocation-of-presidential-determinations-related-to-lebanon",
+        "sourceLabel": "Federal Register — Presidential Memorandum of September 30, 2026, 91 FR 63473",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-10-05",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 63473 document record, 91 FR 63473",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/10/05/2026-20439/presidential-determination-on-the-revocation-of-presidential-determinations-related-to-lebanon",
+            "note": "Signed September 30, 2026 and published October 5, 2026 at 91 FR 63473. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 63119",
+        "title": "Presidential Determination on Refugee Admissions for Fiscal Year 2027",
+        "actedAt": "2026-09-25",
+        "publishedAt": "2026-10-02",
+        "term": "47",
+        "frCitation": "91 FR 63119",
+        "frDocumentNumber": "2026-20318",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/10/02/2026-20318/presidential-determination-on-refugee-admissions-for-fiscal-year-2027",
+        "sourceLabel": "Federal Register — Presidential Memorandum of September 25, 2026, 91 FR 63119",
+        "issues": [
+          {
+            "issueKey": "immig_legal",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Set the fiscal year 2027 refugee admissions ceiling at up to 17,500, with admissions allocated primarily to Afrikaners from South Africa under Executive Order 14204.",
+            "rationale": "The determination authorizes the admission of up to 17,500 refugees during fiscal year 2027, primarily allocated among Afrikaners from South Africa. Recorded as opposes on immig_legal, matching how the fiscal year 2021 ceiling of up to 15,000 was recorded."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-10-02",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 63119 document record, 91 FR 63119",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/10/02/2026-20318/presidential-determination-on-refugee-admissions-for-fiscal-year-2027",
+            "note": "Signed September 25, 2026 and published October 2, 2026 at 91 FR 63119. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 59687",
+        "title": "Presidential Determination on Major Drug Transit or Major Illicit Drug Producing Countries for Fiscal Year 2027",
+        "actedAt": "2026-09-11",
+        "publishedAt": "2026-09-18",
+        "term": "47",
+        "frCitation": "91 FR 59687",
+        "frDocumentNumber": "2026-19251",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/09/18/2026-19251/presidential-determination-on-major-drug-transit-or-major-illicit-drug-producing-countries-for",
+        "sourceLabel": "Federal Register — Presidential Memorandum of September 11, 2026, 91 FR 59687",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-09-18",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 59687 document record, 91 FR 59687",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/09/18/2026-19251/presidential-determination-on-major-drug-transit-or-major-illicit-drug-producing-countries-for",
+            "note": "Signed September 11, 2026 and published September 18, 2026 at 91 FR 59687. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 55231",
+        "title": "Presidential Determination on Provision of Atomic Information to Finland and Sweden",
+        "actedAt": "2026-08-21",
+        "publishedAt": "2026-08-26",
+        "term": "47",
+        "frCitation": "91 FR 55231",
+        "frDocumentNumber": "2026-17477",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/08/26/2026-17477/presidential-determination-on-provision-of-atomic-information-to-finland-and-sweden",
+        "sourceLabel": "Federal Register — Presidential Memorandum of August 21, 2026, 91 FR 55231",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-08-26",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 55231 document record, 91 FR 55231",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/08/26/2026-17477/presidential-determination-on-provision-of-atomic-information-to-finland-and-sweden",
+            "note": "Signed August 21, 2026 and published August 26, 2026 at 91 FR 55231. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 54929",
+        "title": "The National Space Transportation Policy",
+        "actedAt": "2026-08-20",
+        "publishedAt": "2026-08-25",
+        "term": "47",
+        "frCitation": "91 FR 54929",
+        "frDocumentNumber": "2026-17372",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/08/25/2026-17372/the-national-space-transportation-policy",
+        "sourceLabel": "Federal Register — Presidential Memorandum of August 20, 2026, 91 FR 54929",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-08-25",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 54929 document record, 91 FR 54929",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/08/25/2026-17372/the-national-space-transportation-policy",
+            "note": "Signed August 20, 2026 and published August 25, 2026 at 91 FR 54929. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 50465",
+        "title": "Presidential Determination Pursuant to Section 101 of the Defense Production Act of 1950, as Amended, on Recoverable Critical Minerals and Materials",
+        "actedAt": "2026-07-30",
+        "publishedAt": "2026-08-04",
+        "term": "47",
+        "frCitation": "91 FR 50465",
+        "frDocumentNumber": "2026-15859",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/08/04/2026-15859/presidential-determination-pursuant-to-section-101-of-the-defense-production-act-of-1950-as-amended",
+        "sourceLabel": "Federal Register — Presidential Memorandum of July 30, 2026, 91 FR 50465",
+        "issues": [
+          {
+            "issueKey": "lands_energy",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Let the government use Defense Production Act priority authority over recoverable critical minerals and materials, such as battery black mass, used magnets and scrap, to secure domestic supply.",
+            "rationale": "The determination finds recoverable critical minerals and materials essential and directs the Secretary of Commerce to take action under section 101 of the Defense Production Act."
+          },
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Found that America's inadequate supply of critical minerals poses an increasing risk to national defense and security.",
+            "rationale": "Section 1 states that America's inadequate supply of critical minerals and materials poses an increasing risk to national defense and security, and that reliance on imports threatens supply chain disruptions."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-08-04",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 50465 document record, 91 FR 50465",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/08/04/2026-15859/presidential-determination-pursuant-to-section-101-of-the-defense-production-act-of-1950-as-amended",
+            "note": "Signed July 30, 2026 and published August 4, 2026 at 91 FR 50465. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 50467",
+        "title": "Authorizing Cameron County, Texas, To Own, Operate, and Maintain the Brownsville and Matamoros Bridge in Brownsville, Texas",
+        "actedAt": "2026-07-30",
+        "publishedAt": "2026-08-04",
+        "term": "47",
+        "frCitation": "91 FR 50467",
+        "frDocumentNumber": "2026-15860",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/08/04/2026-15860/authorizing-cameron-county-texas-to-own-operate-and-maintain-the-brownsville-and-matamoros-bridge-in",
+        "sourceLabel": "Federal Register — Presidential Memorandum of July 30, 2026, 91 FR 50467",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-08-04",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 50467 document record, 91 FR 50467",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/08/04/2026-15860/authorizing-cameron-county-texas-to-own-operate-and-maintain-the-brownsville-and-matamoros-bridge-in",
+            "note": "Signed July 30, 2026 and published August 4, 2026 at 91 FR 50467. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 47715",
+        "title": "Presidential Determination on the Proposed Agreement for Cooperation Between the Government of the United States of America and the Government of the Kingdom of Saudi Arabia Concerning Peaceful Uses of Nuclear Energy",
+        "actedAt": "2026-07-16",
+        "publishedAt": "2026-07-28",
+        "term": "47",
+        "frCitation": "91 FR 47715",
+        "frDocumentNumber": "2026-15273",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/07/28/2026-15273/presidential-determination-on-the-proposed-agreement-for-cooperation-between-the-government-of-the",
+        "sourceLabel": "Federal Register — Presidential Memorandum of July 16, 2026, 91 FR 47715",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-07-28",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 47715 document record, 91 FR 47715",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/07/28/2026-15273/presidential-determination-on-the-proposed-agreement-for-cooperation-between-the-government-of-the",
+            "note": "Signed July 16, 2026 and published July 28, 2026 at 91 FR 47715. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 40351",
+        "title": "Presidential Determination Concerning the Department of the Air Force's Rehabilitation and Revitalization of the Joint Base Andrews Golf Course",
+        "actedAt": "2026-06-26",
+        "publishedAt": "2026-07-01",
+        "term": "47",
+        "frCitation": "91 FR 40351",
+        "frDocumentNumber": "2026-13408",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/07/01/2026-13408/presidential-determination-concerning-the-department-of-the-air-forces-rehabilitation-and",
+        "sourceLabel": "Federal Register — Presidential Memorandum of June 26, 2026, 91 FR 40351",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-07-01",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 40351 document record, 91 FR 40351",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/07/01/2026-13408/presidential-determination-concerning-the-department-of-the-air-forces-rehabilitation-and",
+            "note": "Signed June 26, 2026 and published July 1, 2026 at 91 FR 40351. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 41519",
+        "title": "Presidential Determination on Assistance to Venezuela Consistent With the Trafficking Victims Protection Act of 2000",
+        "actedAt": "2026-06-26",
+        "publishedAt": "2026-07-06",
+        "term": "47",
+        "frCitation": "91 FR 41519",
+        "frDocumentNumber": "2026-13631",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/07/06/2026-13631/presidential-determination-on-assistance-to-venezuela-consistent-with-the-trafficking-victims",
+        "sourceLabel": "Federal Register — Presidential Memorandum of June 26, 2026, 91 FR 41519",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-07-06",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 41519 document record, 91 FR 41519",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/07/06/2026-13631/presidential-determination-on-assistance-to-venezuela-consistent-with-the-trafficking-victims",
+            "note": "Signed June 26, 2026 and published July 6, 2026 at 91 FR 41519. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 36745",
+        "title": "Presidential Determination and Delegation of Authority Under Section 708 of the Defense Production Act of 1950, as Amended",
+        "actedAt": "2026-06-11",
+        "publishedAt": "2026-06-17",
+        "term": "47",
+        "frCitation": "91 FR 36745",
+        "frDocumentNumber": "2026-12286",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/06/17/2026-12286/presidential-determination-and-delegation-of-authority-under-section-708-of-the-defense-production",
+        "sourceLabel": "Federal Register — Presidential Memorandum of June 11, 2026, 91 FR 36745",
+        "issues": [
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Let the Secretary of War approve voluntary agreements among munitions makers to expand production of munitions, missiles and equipment, citing limited capacity and supply chain bottlenecks.",
+            "rationale": "The determination finds constraints in the munitions industrial base may impair production of munitions, missiles and equipment required for the national defense, and delegates section 708 authority to make voluntary agreements and plans of action."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-06-17",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 36745 document record, 91 FR 36745",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/06/17/2026-12286/presidential-determination-and-delegation-of-authority-under-section-708-of-the-defense-production",
+            "note": "Signed June 11, 2026 and published June 17, 2026 at 91 FR 36745. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 11033",
+        "title": "Granting Pardon to Stephen E. Buyer",
+        "actedAt": "2026-06-04",
+        "publishedAt": "2026-06-10",
+        "term": "47",
+        "frCitation": "91 FR 35365",
+        "frDocumentNumber": "2026-11741",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/06/10/2026-11741/granting-pardon-to-stephen-e-buyer",
+        "sourceLabel": "Federal Register — Proclamation 11033, 91 FR 35365",
+        "issues": [
+          {
+            "issueKey": "pardon_power",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Granted a full, complete and unconditional pardon to Stephen E. Buyer, a former member of Congress, a use of the pardon power that cuts against limiting it.",
+            "rationale": "The proclamation grants a full, complete, and unconditional pardon to Stephen E. Buyer. pardon_power is about limiting the pardon power; granting this pardon uses that power, so the action works against limiting it and is recorded as opposes."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-06-10",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 11033 document record, 91 FR 35365",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/06/10/2026-11741/granting-pardon-to-stephen-e-buyer",
+            "note": "Signed June 4, 2026 and published June 10, 2026 at 91 FR 35365. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 31645",
+        "title": "Emergency Presidential Determination on Refugee Admissions for Fiscal Year 2026",
+        "actedAt": "2026-05-21",
+        "publishedAt": "2026-05-27",
+        "term": "47",
+        "frCitation": "91 FR 31645",
+        "frDocumentNumber": "2026-10598",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/05/27/2026-10598/emergency-presidential-determination-on-refugee-admissions-for-fiscal-year-2026",
+        "sourceLabel": "Federal Register — Presidential Memorandum of May 21, 2026, 91 FR 31645",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-05-27",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 31645 document record, 91 FR 31645",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/05/27/2026-10598/emergency-presidential-determination-on-refugee-admissions-for-fiscal-year-2026",
+            "note": "Signed May 21, 2026 and published May 27, 2026 at 91 FR 31645. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 11030",
+        "title": "To Implement Certain Provisions in the Consolidated Appropriations Act, 2026, and for Other Purposes",
+        "actedAt": "2026-05-19",
+        "publishedAt": "2026-05-22",
+        "term": "47",
+        "frCitation": "91 FR 30469",
+        "frDocumentNumber": "2026-10398",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/05/22/2026-10398/to-implement-certain-provisions-in-the-consolidated-appropriations-act-2026-and-for-other-purposes",
+        "sourceLabel": "Federal Register — Proclamation 11030, 91 FR 30469",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-05-22",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 11030 document record, 91 FR 30469",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/05/22/2026-10398/to-implement-certain-provisions-in-the-consolidated-appropriations-act-2026-and-for-other-purposes",
+            "note": "Signed May 19, 2026 and published May 22, 2026 at 91 FR 30469. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 27177",
+        "title": "Presidential Determination Pursuant to Section 1245(d)(4)(B) and (C) of the National Defense Authorization Act for Fiscal Year 2012",
+        "actedAt": "2026-05-07",
+        "publishedAt": "2026-05-13",
+        "term": "47",
+        "frCitation": "91 FR 27177",
+        "frDocumentNumber": "2026-09624",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/05/13/2026-09624/presidential-determination-pursuant-to-section-1245d4b-and-c-of-the-national-defense-authorization",
+        "sourceLabel": "Federal Register — Presidential Memorandum of May 7, 2026, 91 FR 27177",
+        "issues": [
+          {
+            "issueKey": "iran_policy",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Found that oil supplies from countries other than Iran are sufficient to allow a significant cut in purchases of Iranian oil, keeping the basis for sanctions on Iran's oil sales in place, as earlier determinations also found.",
+            "rationale": "The determination finds, as earlier determinations also found, that there is a sufficient supply of petroleum and petroleum products from countries other than Iran to permit a significant reduction in the volume purchased from Iran. This sustains pressure on Iran's oil revenue, recorded as advances on iran_policy."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-05-13",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 27177 document record, 91 FR 27177",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/05/13/2026-09624/presidential-determination-pursuant-to-section-1245d4b-and-c-of-the-national-defense-authorization",
+            "note": "Signed May 7, 2026 and published May 13, 2026 at 91 FR 27177. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 24333",
+        "title": "Authorizing Bridger Pipeline Expansion LLC To Construct, Connect, Operate, and Maintain Pipeline Facilities at the International Boundary at Phillips County, Montana, Between the United States and Canada",
+        "actedAt": "2026-04-30",
+        "publishedAt": "2026-05-05",
+        "term": "47",
+        "frCitation": "91 FR 24333",
+        "frDocumentNumber": "2026-08909",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/05/05/2026-08909/authorizing-bridger-pipeline-expansion-llc-to-construct-connect-operate-and-maintain-pipeline",
+        "sourceLabel": "Federal Register — Presidential Memorandum of April 30, 2026, 91 FR 24333",
+        "issues": [
+          {
+            "issueKey": "energy_production",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Granted Bridger Pipeline Expansion a permit to build and run a new crude oil pipeline crossing at the Canadian border in Phillips County, Montana.",
+            "rationale": "The permit grants permission to construct, connect, operate and maintain pipeline border facilities for the transport of crude oil and petroleum products between the United States and Canada."
+          },
+          {
+            "issueKey": "permitting_reform",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Approved a cross-border permit for a new crude oil pipeline crossing in Montana.",
+            "rationale": "A presidential permit is the federal approval required for cross-border pipeline facilities; granting it allows construction of the new crossing."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-05-05",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 24333 document record, 91 FR 24333",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/05/05/2026-08909/authorizing-bridger-pipeline-expansion-llc-to-construct-connect-operate-and-maintain-pipeline",
+            "note": "Signed April 30, 2026 and published May 5, 2026 at 91 FR 24333. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 21925",
+        "title": "Presidential Determination Concerning the Air Force's Jet Fighter Training Operations in Idaho, Oregon, and Nevada",
+        "actedAt": "2026-04-20",
+        "publishedAt": "2026-04-23",
+        "term": "47",
+        "frCitation": "91 FR 21925",
+        "frDocumentNumber": "2026-08009",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/04/23/2026-08009/presidential-determination-concerning-the-air-forces-jet-fighter-training-operations-in-idaho-oregon",
+        "sourceLabel": "Federal Register — Presidential Memorandum of April 20, 2026, 91 FR 21925",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-04-23",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 21925 document record, 91 FR 21925",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/04/23/2026-08009/presidential-determination-concerning-the-air-forces-jet-fighter-training-operations-in-idaho-oregon",
+            "note": "Signed April 20, 2026 and published April 23, 2026 at 91 FR 21925. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 21927",
+        "title": "Presidential Determination Pursuant to Section 303 of the Defense Production Act of 1950, as Amended, on Coal Supply Chains and Baseload Power Generation Capacity",
+        "actedAt": "2026-04-20",
+        "publishedAt": "2026-04-23",
+        "term": "47",
+        "frCitation": "91 FR 21927",
+        "frDocumentNumber": "2026-08010",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/04/23/2026-08010/presidential-determination-pursuant-to-section-303-of-the-defense-production-act-of-1950-as-amended",
+        "sourceLabel": "Federal Register — Presidential Memorandum of April 20, 2026, 91 FR 21927",
+        "issues": [
+          {
+            "issueKey": "energy_production",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Cleared the way for Defense Production Act support for coal supply chains and coal-fired baseload power plants, including mining, transport, stockpiles and plant life extensions.",
+            "rationale": "The determination finds coal supply chains and coal-fired baseload power essential and that industry cannot provide it in time without Presidential action, allowing support under section 303 of the Defense Production Act."
+          },
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Found that reliable coal supply chains and baseload power are essential to national defense, including stable electricity for defense installations.",
+            "rationale": "The determination frames the capacity as essential to the national defense."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-04-23",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 21927 document record, 91 FR 21927",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/04/23/2026-08010/presidential-determination-pursuant-to-section-303-of-the-defense-production-act-of-1950-as-amended",
+            "note": "Signed April 20, 2026 and published April 23, 2026 at 91 FR 21927. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 21929",
+        "title": "Presidential Determination Pursuant to Section 303 of the Defense Production Act of 1950, as Amended, on Development, Manufacturing, and Deployment of Large- Scale Energy and Energy Related Infrastructure",
+        "actedAt": "2026-04-20",
+        "publishedAt": "2026-04-23",
+        "term": "47",
+        "frCitation": "91 FR 21929",
+        "frDocumentNumber": "2026-08011",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/04/23/2026-08011/presidential-determination-pursuant-to-section-303-of-the-defense-production-act-of-1950-as-amended",
+        "sourceLabel": "Federal Register — Presidential Memorandum of April 20, 2026, 91 FR 21929",
+        "issues": [
+          {
+            "issueKey": "energy_production",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Cleared the way for Defense Production Act support for developing, manufacturing and deploying large-scale energy and energy-related infrastructure.",
+            "rationale": "The determination finds large-scale energy infrastructure essential and that industry cannot provide it in time without Presidential action, allowing support under section 303 of the Defense Production Act."
+          },
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Found that domestic capability to build large-scale energy infrastructure is essential to national defense.",
+            "rationale": "The determination frames the capacity as essential to the national defense."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-04-23",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 21929 document record, 91 FR 21929",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/04/23/2026-08011/presidential-determination-pursuant-to-section-303-of-the-defense-production-act-of-1950-as-amended",
+            "note": "Signed April 20, 2026 and published April 23, 2026 at 91 FR 21929. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 21933",
+        "title": "Presidential Determination Pursuant to Section 303 of the Defense Production Act of 1950, as Amended, on Domestic Petroleum Production, Refining, and Logistics Capacity",
+        "actedAt": "2026-04-20",
+        "publishedAt": "2026-04-23",
+        "term": "47",
+        "frCitation": "91 FR 21933",
+        "frDocumentNumber": "2026-08016",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/04/23/2026-08016/presidential-determination-pursuant-to-section-303-of-the-defense-production-act-of-1950-as-amended",
+        "sourceLabel": "Federal Register — Presidential Memorandum of April 20, 2026, 91 FR 21933",
+        "issues": [
+          {
+            "issueKey": "energy_production",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Cleared the way for Defense Production Act support to expand domestic oil production, refining and pipelines, storage and terminals, building on the January 2025 national energy emergency declared in Executive Order 14156.",
+            "rationale": "The determination finds domestic oil production, refining and logistics essential and that industry cannot provide it in time without Presidential action, allowing support under section 303 of the Defense Production Act."
+          },
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Found that resilient domestic oil production, refining and logistics are central to United States defense readiness, because petroleum fuels the Armed Forces.",
+            "rationale": "The determination frames the capacity as essential to the national defense."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-04-23",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 21933 document record, 91 FR 21933",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/04/23/2026-08016/presidential-determination-pursuant-to-section-303-of-the-defense-production-act-of-1950-as-amended",
+            "note": "Signed April 20, 2026 and published April 23, 2026 at 91 FR 21933. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 21935",
+        "title": "Presidential Determination Pursuant to Section 303 of the Defense Production Act of 1950, as Amended, on Natural Gas Transmission, Processing, Storage, and Liquefied Natural Gas Capacity",
+        "actedAt": "2026-04-20",
+        "publishedAt": "2026-04-23",
+        "term": "47",
+        "frCitation": "91 FR 21935",
+        "frDocumentNumber": "2026-08017",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/04/23/2026-08017/presidential-determination-pursuant-to-section-303-of-the-defense-production-act-of-1950-as-amended",
+        "sourceLabel": "Federal Register — Presidential Memorandum of April 20, 2026, 91 FR 21935",
+        "issues": [
+          {
+            "issueKey": "energy_production",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Cleared the way for Defense Production Act support for natural gas pipelines, processing, storage and LNG export capacity.",
+            "rationale": "The determination finds natural gas and LNG capacity essential and that industry cannot provide it in time without Presidential action, allowing support under section 303 of the Defense Production Act."
+          },
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Found that sufficient natural gas and LNG capacity is critical to sustaining United States defense operations and allied energy security.",
+            "rationale": "The determination frames the capacity as essential to the national defense."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-04-23",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 21935 document record, 91 FR 21935",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/04/23/2026-08017/presidential-determination-pursuant-to-section-303-of-the-defense-production-act-of-1950-as-amended",
+            "note": "Signed April 20, 2026 and published April 23, 2026 at 91 FR 21935. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 21931",
+        "title": "Presidential Determination Pursuant to Section 303 of the Defense Production Act of 1950, as Amended, on Grid Infrastructure, Equipment, and Supply Chain Capacity",
+        "actedAt": "2026-04-20",
+        "publishedAt": "2026-04-23",
+        "term": "47",
+        "frCitation": "91 FR 21931",
+        "frDocumentNumber": "2026-08013",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/04/23/2026-08013/presidential-determination-pursuant-to-section-303-of-the-defense-production-act-of-1950-as-amended",
+        "sourceLabel": "Federal Register — Presidential Memorandum of April 20, 2026, 91 FR 21931",
+        "issues": [
+          {
+            "issueKey": "energy_production",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Cleared the way for Defense Production Act support for building electric grid infrastructure and its supply chains, including transformers, transmission lines and substations.",
+            "rationale": "The determination finds grid infrastructure and its upstream supply chains essential and limited, allowing support under section 303 of the Defense Production Act."
+          },
+          {
+            "issueKey": "grid_reliability",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Found that America's aging and constrained electric grid poses a growing threat and backed domestic production of transformers, transmission equipment and substations.",
+            "rationale": "The determination states that America's aging and constrained electric grid infrastructure poses an increasing threat, and that capacity to produce transformers, high-voltage transmission components and substations is dangerously limited."
+          },
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Found that the aging and constrained electric grid poses an increasing threat to national defense.",
+            "rationale": "The determination states that America's aging and constrained electric grid infrastructure poses an increasing threat to national defense."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-04-23",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 21931 document record, 91 FR 21931",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/04/23/2026-08013/presidential-determination-pursuant-to-section-303-of-the-defense-production-act-of-1950-as-amended",
+            "note": "Signed April 20, 2026 and published April 23, 2026 at 91 FR 21931. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 21209",
+        "title": "Authorizing Bakken Pipeline Company LP To Construct, Connect, Operate, and Maintain Pipeline Facilities at Burke County, North Dakota, at the International Boundary Between the United States and Canada",
+        "actedAt": "2026-04-15",
+        "publishedAt": "2026-04-20",
+        "term": "47",
+        "frCitation": "91 FR 21209",
+        "frDocumentNumber": "2026-07716",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/04/20/2026-07716/authorizing-bakken-pipeline-company-lp-to-construct-connect-operate-and-maintain-pipeline-facilities",
+        "sourceLabel": "Federal Register — Presidential Memorandum of April 15, 2026, 91 FR 21209",
+        "issues": [
+          {
+            "issueKey": "energy_production",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Granted Bakken Pipeline Company a permit to build and run a new crude oil pipeline crossing at the Canadian border near Portal, North Dakota.",
+            "rationale": "The permit grants permission to construct, connect, operate and maintain pipeline border facilities for the transport of crude oil and petroleum products between the United States and Canada."
+          },
+          {
+            "issueKey": "permitting_reform",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Approved a cross-border permit for a new crude oil pipeline crossing in North Dakota.",
+            "rationale": "A presidential permit is the federal approval required for cross-border pipeline facilities; granting it allows construction of the new crossing."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-04-20",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 21209 document record, 91 FR 21209",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/04/20/2026-07716/authorizing-bakken-pipeline-company-lp-to-construct-connect-operate-and-maintain-pipeline-facilities",
+            "note": "Signed April 15, 2026 and published April 20, 2026 at 91 FR 21209. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 21213",
+        "title": "Authorizing Bakken Pipeline Company LP To Operate and Maintain Existing Pipeline Facilities at Burke County, North Dakota, at the International Boundary Between the United States and Canada",
+        "actedAt": "2026-04-15",
+        "publishedAt": "2026-04-20",
+        "term": "47",
+        "frCitation": "91 FR 21213",
+        "frDocumentNumber": "2026-07717",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/04/20/2026-07717/authorizing-bakken-pipeline-company-lp-to-operate-and-maintain-existing-pipeline-facilities-at-burke",
+        "sourceLabel": "Federal Register — Presidential Memorandum of April 15, 2026, 91 FR 21213",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-04-20",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 21213 document record, 91 FR 21213",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/04/20/2026-07717/authorizing-bakken-pipeline-company-lp-to-operate-and-maintain-existing-pipeline-facilities-at-burke",
+            "note": "Signed April 15, 2026 and published April 20, 2026 at 91 FR 21213. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 21217",
+        "title": "Authorizing Enbridge Energy Company, Inc. To Operate and Maintain Existing Pipeline Facilities at St. Clair County, Michigan, at the International Boundary Between the United States and Canada",
+        "actedAt": "2026-04-15",
+        "publishedAt": "2026-04-20",
+        "term": "47",
+        "frCitation": "91 FR 21217",
+        "frDocumentNumber": "2026-07718",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/04/20/2026-07718/authorizing-enbridge-energy-company-inc-to-operate-and-maintain-existing-pipeline-facilities-at-st",
+        "sourceLabel": "Federal Register — Presidential Memorandum of April 15, 2026, 91 FR 21217",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-04-20",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 21217 document record, 91 FR 21217",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/04/20/2026-07718/authorizing-enbridge-energy-company-inc-to-operate-and-maintain-existing-pipeline-facilities-at-st",
+            "note": "Signed April 15, 2026 and published April 20, 2026 at 91 FR 21217. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 21221",
+        "title": "Authorizing Enbridge Energy, Limited Partnership To Operate and Maintain Existing Pipeline Facilities at Pembina County, North Dakota, at the International Boundary Between the United States and Canada",
+        "actedAt": "2026-04-15",
+        "publishedAt": "2026-04-20",
+        "term": "47",
+        "frCitation": "91 FR 21221",
+        "frDocumentNumber": "2026-07719",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/04/20/2026-07719/authorizing-enbridge-energy-limited-partnership-to-operate-and-maintain-existing-pipeline-facilities",
+        "sourceLabel": "Federal Register — Presidential Memorandum of April 15, 2026, 91 FR 21221",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-04-20",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 21221 document record, 91 FR 21221",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/04/20/2026-07719/authorizing-enbridge-energy-limited-partnership-to-operate-and-maintain-existing-pipeline-facilities",
+            "note": "Signed April 15, 2026 and published April 20, 2026 at 91 FR 21221. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 21225",
+        "title": "Authorizing Enbridge Energy, Limited Partnership To Operate and Maintain Existing Pipeline Facilities at Pembina County, North Dakota, at the International Boundary Between the United States and Canada",
+        "actedAt": "2026-04-15",
+        "publishedAt": "2026-04-20",
+        "term": "47",
+        "frCitation": "91 FR 21225",
+        "frDocumentNumber": "2026-07724",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/04/20/2026-07724/authorizing-enbridge-energy-limited-partnership-to-operate-and-maintain-existing-pipeline-facilities",
+        "sourceLabel": "Federal Register — Presidential Memorandum of April 15, 2026, 91 FR 21225",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-04-20",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 21225 document record, 91 FR 21225",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/04/20/2026-07724/authorizing-enbridge-energy-limited-partnership-to-operate-and-maintain-existing-pipeline-facilities",
+            "note": "Signed April 15, 2026 and published April 20, 2026 at 91 FR 21225. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 21229",
+        "title": "Authorizing Enbridge Energy, Limited Partnership To Operate and Maintain Existing Pipeline Facilities at Pembina County, North Dakota, at the International Boundary Between the United States and Canada",
+        "actedAt": "2026-04-15",
+        "publishedAt": "2026-04-20",
+        "term": "47",
+        "frCitation": "91 FR 21229",
+        "frDocumentNumber": "2026-07725",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/04/20/2026-07725/authorizing-enbridge-energy-limited-partnership-to-operate-and-maintain-existing-pipeline-facilities",
+        "sourceLabel": "Federal Register — Presidential Memorandum of April 15, 2026, 91 FR 21229",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-04-20",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 21229 document record, 91 FR 21229",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/04/20/2026-07725/authorizing-enbridge-energy-limited-partnership-to-operate-and-maintain-existing-pipeline-facilities",
+            "note": "Signed April 15, 2026 and published April 20, 2026 at 91 FR 21229. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 21233",
+        "title": "Authorizing Enbridge Energy, Limited Partnership To Operate and Maintain Three Existing Pipeline Facilities at Pembina County, North Dakota, at the International Boundary Between the United States and Canada",
+        "actedAt": "2026-04-15",
+        "publishedAt": "2026-04-20",
+        "term": "47",
+        "frCitation": "91 FR 21233",
+        "frDocumentNumber": "2026-07729",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/04/20/2026-07729/authorizing-enbridge-energy-limited-partnership-to-operate-and-maintain-three-existing-pipeline",
+        "sourceLabel": "Federal Register — Presidential Memorandum of April 15, 2026, 91 FR 21233",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-04-20",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 21233 document record, 91 FR 21233",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/04/20/2026-07729/authorizing-enbridge-energy-limited-partnership-to-operate-and-maintain-three-existing-pipeline",
+            "note": "Signed April 15, 2026 and published April 20, 2026 at 91 FR 21233. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 21237",
+        "title": "Authorizing Enbridge Energy, Limited Partnership To Operate and Maintain Existing Pipeline Facilities at St. Clair County, Michigan, at the International Boundary Between the United States and Canada",
+        "actedAt": "2026-04-15",
+        "publishedAt": "2026-04-20",
+        "term": "47",
+        "frCitation": "91 FR 21237",
+        "frDocumentNumber": "2026-07730",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/04/20/2026-07730/authorizing-enbridge-energy-limited-partnership-to-operate-and-maintain-existing-pipeline-facilities",
+        "sourceLabel": "Federal Register — Presidential Memorandum of April 15, 2026, 91 FR 21237",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-04-20",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 21237 document record, 91 FR 21237",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/04/20/2026-07730/authorizing-enbridge-energy-limited-partnership-to-operate-and-maintain-existing-pipeline-facilities",
+            "note": "Signed April 15, 2026 and published April 20, 2026 at 91 FR 21237. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
       }
     ]
   };
