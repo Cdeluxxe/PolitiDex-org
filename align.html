@@ -2716,20 +2716,23 @@ window.PDXLazy = (function () {
         <div id="auth-form-wrap" class="space-y-4">
           <!-- Name field (only for Signup) -->
           <div id="auth-field-name" class="hidden">
-            <label class="font-condensed text-xs tracking-widest uppercase text-steel-400 block mb-1.5">Full Name</label>
+            <label for="auth-name" class="font-condensed text-xs tracking-widest uppercase text-steel-400 block mb-1.5">Full Name</label>
             <input id="auth-name" type="text" placeholder="John Doe" class="w-full bg-navy-900/80 border border-white/10 rounded-xl px-4 py-3 text-white text-sm font-body placeholder-steel-500/60 focus:border-steel-400/50 focus:outline-none transition-colors" style="background:rgba(10,15,30,0.7);" />
           </div>
 
           <!-- Email field -->
           <div>
-            <label class="font-condensed text-xs tracking-widest uppercase text-steel-400 block mb-1.5">Email Address</label>
+            <label for="auth-email" class="font-condensed text-xs tracking-widest uppercase text-steel-400 block mb-1.5">Email Address</label>
             <input id="auth-email" type="email" placeholder="you@example.com" class="w-full bg-navy-900/80 border border-white/10 rounded-xl px-4 py-3 text-white text-sm font-body placeholder-steel-500/60 focus:border-steel-400/50 focus:outline-none transition-colors" style="background:rgba(10,15,30,0.7);" />
           </div>
 
           <!-- Password field -->
           <div>
-            <label class="font-condensed text-xs tracking-widest uppercase text-steel-400 block mb-1.5">Password</label>
+            <label for="auth-password" class="font-condensed text-xs tracking-widest uppercase text-steel-400 block mb-1.5">Password</label>
             <input id="auth-password" type="password" placeholder="••••••••" class="w-full bg-navy-900/80 border border-white/10 rounded-xl px-4 py-3 text-white text-sm font-body placeholder-steel-500/60 focus:border-steel-400/50 focus:outline-none transition-colors" style="background:rgba(10,15,30,0.7);" />
+            <div id="auth-forgot-wrap" class="text-right font-condensed text-xs tracking-wider" style="margin-top:4px;">
+              <a id="auth-forgot-link" href="#auth-reset-form" aria-controls="auth-reset-form" onclick="event.preventDefault();openPasswordReset();" class="text-crimson-400 hover:text-crimson-300 font-700 underline" style="display:inline-block;padding:6px 0;text-decoration:underline;">Forgot password?</a>
+            </div>
           </div>
 
           <!-- Submit Button -->
@@ -2766,6 +2769,20 @@ window.PDXLazy = (function () {
             <span id="auth-google-label">Google Sign-In</span>
           </button>
         </div>
+
+        <!-- Password reset -->
+        <form id="auth-reset-form" class="hidden space-y-4" novalidate onsubmit="event.preventDefault();submitPasswordReset();">
+          <p class="text-sm text-steel-300 leading-relaxed">Enter the email address for your account and we'll send you a link to reset your password.</p>
+          <div>
+            <label for="auth-reset-email" class="font-condensed text-xs tracking-widest uppercase text-steel-400 block mb-1.5">Email Address</label>
+            <input id="auth-reset-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" required placeholder="you@example.com" aria-describedby="auth-reset-status" class="w-full bg-navy-900/80 border border-white/10 rounded-xl px-4 py-3 text-white text-sm font-body placeholder-steel-500/60 focus:border-steel-400/50 focus:outline-none transition-colors" style="background:rgba(10,15,30,0.7);" />
+          </div>
+          <p id="auth-reset-status" role="status" aria-live="polite" aria-atomic="true" class="text-sm leading-relaxed" style="color:#e5e9f0;overflow-wrap:anywhere;"></p>
+          <button id="auth-reset-submit" type="submit" class="w-full bg-crimson-600 hover:bg-crimson-500 active:bg-crimson-400 text-white font-condensed font-700 text-xs tracking-widest uppercase py-3 rounded-xl transition-all btn-glow shadow-lg shadow-crimson-600/10">Send Reset Link</button>
+          <div class="text-center text-xs text-steel-400 mt-2 font-condensed tracking-wider">
+            <button id="auth-reset-back" type="button" onclick="backToSignInFromReset()" class="text-crimson-400 hover:text-crimson-300 font-700 underline" style="min-height:36px;padding:6px 4px;">Back to Sign In</button>
+          </div>
+        </form>
       </div>
     </div>
   </div>
