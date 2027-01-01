@@ -296,9 +296,10 @@ section("6 · the five Layton-cluster composer boards are as they were");
   // The five documents' bytes, pinned before any board outside Utah took a voice.
   const DIGEST = {
     // Re-pinned once: "Who Represents Me" names /reps (the three tools left the front page).
+    // Re-pinned again for the January 1, 2027 changeover: HD-16 and SD-7 name the new holders.
     "ut-sd-3": "cc460267d32d28f21360f06e61cac0235959bd85a601e3fac292a5ff56569cdd",
-    "ut-hd-16": "b74e035ac39aa6eb93192ff6a04474a14375639d9d1b32a2d92e1935a1de57e5",
-    "ut-sd-7": "b374663b20989a7a75a195479f238cfe80e5052d5095fe5da2551d17775bf7d6",
+    "ut-hd-16": "53edd81834d0d94cbda04c4313fdc15ad01b4841dc7b7ccfdee1f2e9676759fd",
+    "ut-sd-7": "0a00d71a2d34820d71781cf3a80656a586180ca5e7a0d663115b806cfbe8c72f",
     "ut-hd-15": "d9dac06739cce382481c91a9d647f57703c4938f8a5026787896612ca949b56e",
     "ut-cd-2": "1da940f45895226e74bc5ff22edf801cd766edecc3e678624f3f65baa522e512",
   };

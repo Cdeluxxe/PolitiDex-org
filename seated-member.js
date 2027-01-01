@@ -80,29 +80,29 @@
 
   // COPIED VERBATIM FROM ballot-breakdown.js LINES 2116–2132.
     var KR_STATE_HOUSE_INCUMBENTS = {
-      1:'thomas_peterson', 2:'mike_petersen', 3:'jason_thompson', 4:'auxier_h4', 5:'snider_h5',
-      6:'rob_bishop', 7:'ryan_d_wilcox', 8:'jason_b_kyle', 9:'jake_sawyer', 10:'koford_h10',
-      11:'hall_h11', 12:'mschultz', 13:'karen_m_peterson', 14:'lisonbee_h14', 15:'defay_h15',
-      16:'tlee', 17:'stewart_e_barlow', 18:'paul_a_cutler', 19:'rward', 20:'mballard',
-      21:'hollins_h24', 22:'jennifer_dailey_provost', 23:'hoang_nguyen', 24:'grant_miller', 25:'aromero',
-      26:'matt_macpherson', 27:'anthony_loubet', 28:'nicholeen_p_peck', 29:'bolinder_h68', 30:'fitisemanu_h30',
-      31:'verona_mauga', 32:'sahara_hayes', 33:'doug_owens', 34:'carol_spackman_moss', 35:'rosalba_dominguez',
-      36:'james_dunnigan', 37:'ashlee_matthews', 38:'cheryl_acton', 39:'ivory_h39', 40:'andrew_stoddard',
-      41:'john_arthur', 42:'clinton_okerlund', 43:'eliason_h45', 44:'teuscher_h44', 45:'tracy_miller',
-      46:'calvin_roberts', 47:'mark_strong', 48:'doug_fiefia', 49:'candice_pierucci', 50:'gricius_h50',
+      1:'thomas_peterson', 2:'mike_petersen', 3:'patrick_belmont', 4:'zane_woolstenhulme', 5:'snider_h5',
+      6:'rob_bishop', 7:'ryan_d_wilcox', 8:'kim_james', 9:'angela_choberka', 10:'rosemary_lesser',
+      11:'hall_h11', 12:'mschultz', 13:'erik_r_craythorne', 14:'john_taylor', 15:'defay_h15',
+      16:'bob_j_stevenson_ut', 17:'lili_bitner', 18:'paul_a_cutler', 19:'rward', 20:'phil_graves',
+      21:'stephen_otterstrom', 22:'jennifer_dailey_provost', 23:'hoang_nguyen', 24:'grant_miller', 25:'aromero',
+      26:'michael_finch', 27:'liz_oates', 28:'nicholeen_p_peck', 29:'sheldon_birch', 30:'fitisemanu_h30',
+      31:'verona_mauga', 32:'sahara_hayes', 33:'doug_owens', 34:'julie_jackson', 35:'rosalba_dominguez',
+      36:'blake_townsend', 37:'ashlee_matthews', 38:'sergio_sotelo', 39:'drew_howells', 40:'andrew_stoddard',
+      41:'john_arthur', 42:'iva_williams', 43:'ofa_matagi', 44:'jess_birtcher', 45:'tracy_miller',
+      46:'calvin_roberts', 47:'mark_strong', 48:'jake_hunsaker', 49:'candice_pierucci', 50:'gricius_h50',
       51:'leah_hansen', 52:'cory_maloy_h52', 53:'kay_christofferson', 54:'kristen_chevrier', 55:'jon_hawkins',
-      56:'valpeterson_h56', 57:'nelson_abbott', 58:'david_shallenberger', 59:'kohler_h59', 60:'grant_pace',
-      61:'lisa_shepherd', 62:'nthurston', 63:'whyte_h63', 64:'jackie_larson', 65:'doug_welton',
-      66:'shelley_h66', 67:'christine_watkins', 68:'chew_h68', 69:'logan_monson', 70:'carl_albrecht',
+      56:'valpeterson_h56', 57:'nelson_abbott', 58:'david_shallenberger', 59:'celeste_johnson', 60:'grant_pace',
+      61:'lisa_shepherd', 62:'david_chappell', 63:'whyte_h63', 64:'jackie_larson', 65:'doug_welton',
+      66:'shelley_h66', 67:'jr_bird', 68:'chew_h68', 69:'logan_monson', 70:'carl_albrecht',
       71:'rshipp', 72:'joseph_elison', 73:'colin_w_jack', 74:'r_neil_walter', 75:'walt_brooks'
     };
 
   // COPIED VERBATIM FROM ballot-breakdown.js LINES 2173–2180.
     var KR_STATE_SENATE_INCUMBENTS = {
-      1:'ssandall', 2:'cwilson', 3:'john_johnson', 4:'cmusselman', 5:'amillner',
-      6:'jstevenson', 7:'sadams', 8:'tweiler', 9:'jennifer_plumb', 10:'lescamilla',
-      11:'emily_buss', 12:'kwan_s12', 13:'blouin_s13', 14:'stephanie_pitcher', 15:'kathleen_riebe',
-      16:'harper_s16', 17:'lincoln_fillmore', 18:'mccay_s11', 19:'kcullimore', 20:'rwinterton',
+      1:'ssandall', 2:'cwilson', 3:'john_johnson', 4:'cmusselman', 5:'christina_cj_hernandez',
+      6:'tamara_tran_kaysville', 7:'stephanie_hollist', 8:'tweiler', 9:'jennifer_plumb', 10:'lescamilla',
+      11:'brooks_benson', 12:'kwan_s12', 13:'silvia_catten', 14:'stephanie_pitcher', 15:'kathleen_riebe',
+      16:'harper_s16', 17:'lincoln_fillmore', 18:'doug_fiefia', 19:'shana_anderson', 20:'rwinterton',
       21:'brammer_s21', 22:'heidi_balderree', 23:'kgrover', 24:'kstratton', 25:'mckell_s25',
       26:'dhinkins', 27:'dowens_st', 28:'evickers', 29:'dipson'
     };

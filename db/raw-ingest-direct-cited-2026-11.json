@@ -25,8 +25,8 @@
   "db/own-campaign-hosts.json"
  ],
  "summary": {
-  "politicians": 219,
-  "pages": 291,
+  "politicians": 217,
+  "pages": 289,
   "shared_hosts": 0,
   "shared_urls": 2,
   "own_hosts": 2
@@ -195,15 +195,6 @@
     "label": "Dr. Annie Andrews for Senate — Reproductive Freedom",
     "keys": [
      "pro_choice"
-    ]
-   }
-  ],
-  "aric_nesbitt": [
-   {
-    "url": "https://misenategop.com/senators/nesbitt/",
-    "label": "MI Senate Republicans",
-    "keys": [
-     "lower_taxes"
     ]
    }
   ],
@@ -1483,15 +1474,6 @@
      "national_debt",
      "immigration_reform",
      "econ_workers"
-    ]
-   }
-  ],
-  "jeremy_moss": [
-   {
-    "url": "https://senatedems.com/moss/",
-    "label": "Michigan Senate Democrats",
-    "keys": [
-     "voting_access"
     ]
    }
   ],

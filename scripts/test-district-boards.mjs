@@ -145,15 +145,15 @@ const BOARDS = [
   {
     alias: "ut-hd-16", seat: "ut-statehouse-16", doc: "district-ut-hd-16.html",
     chamber: "statehouse", label: "State House", district: "16",
-    pid: "tlee", join: false,
-    heading: "Utah House District 16", office: "UT State Representative", member: "Trevor Lee",
+    pid: "bob_j_stevenson_ut", join: false,
+    heading: "Utah House District 16", office: "Utah State Representative", member: "Bob J Stevenson",
     county: "Davis County", city: "Layton",
   },
   {
     alias: "ut-sd-7", seat: "ut-statesenate-7", doc: "district-ut-sd-7.html",
     chamber: "statesenate", label: "State Senate", district: "7",
-    pid: "sadams", join: false,
-    heading: "Utah Senate District 7", office: "Utah Senate President", member: "Stuart Adams",
+    pid: "stephanie_hollist", join: false,
+    heading: "Utah Senate District 7", office: "Utah State Senator", member: "Stephanie Hollist",
     county: "Davis County", city: "Layton",
   },
   {
@@ -187,8 +187,8 @@ const BOARDS = [
     // SD-7's "Utah Senate President". Three senators, three spellings.
     alias: "ut-sd-6", seat: "ut-statesenate-6", doc: "district-ut-sd-6.html",
     chamber: "statesenate", label: "State Senate", district: "6",
-    pid: "jstevenson", join: false,
-    heading: "Utah Senate District 6", office: "Utah State Senator", member: "Jerry Stevenson",
+    pid: "tamara_tran_kaysville", join: false,
+    heading: "Utah Senate District 6", office: "Utah State Senator", member: "Tamara Tran",
     county: "Davis County", city: "Layton",
   },
 ];
@@ -908,7 +908,8 @@ has(FN, 'code: "unread" }, 503', "district-board.mts: a failed read is 503 and n
 // ═════════════════════════════════════════════════════════════════════════════
 // 9 · SD-6 BY ITSELF
 // ═════════════════════════════════════════════════════════════════════════════
-section("9 · SD-6 is Jerry Stevenson on District 6, and SD-7 is still Stuart Adams");
+// Jan. 1, 2027 changeover: the expectations below name the members seated on that date.
+section("9 · SD-6 is Tamara Tran on District 6, and SD-7 is still Stephanie Hollist");
 
 const SD6 = BOARDS.filter((b) => b.alias === "ut-sd-6")[0];
 const SD7 = BOARDS.filter((b) => b.alias === "ut-sd-7")[0];
@@ -929,24 +930,28 @@ function sd6Band1Faults(modSrc) {
   const row = ROSTER[M.PID] || {};
   const faults = [];
   if (M.SEAT !== "ut-statesenate-6") faults.push(`seat ${M.SEAT}`);
-  if (M.PID !== "jstevenson") faults.push(`pid ${M.PID}`);
+  if (M.PID !== "tamara_tran_kaysville") faults.push(`pid ${M.PID}`);
   if (!/\bDistrict 6\b/.test(String(row.state || ""))) faults.push(`roster row says ${JSON.stringify(row.state)}`);
-  if (html.indexOf('href="/p/jstevenson"') < 0) faults.push("no link to /p/jstevenson");
-  if (html.indexOf("Jerry Stevenson") < 0) faults.push("Jerry Stevenson is not named");
-  if (html.indexOf(`<p class="pdxdb-seat-office">${ROSTER.jstevenson.office}</p>`) < 0) faults.push("office is not the roster's");
-  for (const t of ["Stuart Adams", "/p/sadams", "Senate President"]) if (html.indexOf(t) >= 0) faults.push(`SD-7's ${t} is on it`);
+  if (html.indexOf('href="/p/tamara_tran_kaysville"') < 0) faults.push("no link to /p/tamara_tran_kaysville");
+  if (html.indexOf("Tamara Tran") < 0) faults.push("Tamara Tran is not named");
+  if (html.indexOf(`<p class="pdxdb-seat-office">${ROSTER.tamara_tran_kaysville.office}</p>`) < 0) faults.push("office is not the roster's");
+  for (const t of ["Stephanie Hollist", "/p/stephanie_hollist", "Senate President"]) if (html.indexOf(t) >= 0) faults.push(`SD-7's ${t} is on it`);
   return faults;
 }
 
 // (a) THE REAL ROW PASSES.
 {
   const faults = sd6Band1Faults(MOD);
-  eq(faults.join("; "), "", "sd-6: band 1 is jstevenson on District 6, as the roster spells it");
+  eq(faults.join("; "), "", "sd-6: band 1 is tamara_tran_kaysville on District 6, as the roster spells it");
   // AND THE PID IS THE ROSTER'S OWN, NOT ONE THIS PASS MADE UP. seated-member.js
   // is the lifted district table /voice reads, and it already names this pid
   // for senate district 6.
-  has(R("seated-member.js"), "6:'jstevenson'", "sd-6: the district table names the same pid for SD-6");
-  eq(ROSTER.jstevenson.state, "UT District 6", "sd-6: the roster row's own district line");
+  has(R("seated-member.js"), "6:'tamara_tran_kaysville'", "sd-6: the district table names the same pid for SD-6");
+  eq(ROSTER.tamara_tran_kaysville.state, "UT District 6", "sd-6: the roster row's own district line");
+  for (const [pid, office] of [["tlee", "Former UT State Representative"], ["sadams", "Former Utah Senate President"], ["jstevenson", "Former Utah State Senator"]]) {
+    eq(ROSTER[pid].office, office, pid + ": former holder after the January 1, 2027 changeover");
+    eq(ROSTER[pid].termEnd, "2026-12-31", pid + ": term ended December 31, 2026");
+  }
 }
 
 // (b) THE MUTATION: SD-7's PID ON THE SD-6 ROW FAILS. If this ever passes, the
@@ -954,23 +959,23 @@ function sd6Band1Faults(modSrc) {
 {
   const rowAt = MOD.indexOf("'ut-statesenate-6': {");
   must(rowAt > 0, "sd-6: district-board.js has no SD-6 row to mutate");
-  const pidAt = MOD.indexOf("pid: 'jstevenson'", rowAt);
+  const pidAt = MOD.indexOf("pid: 'tamara_tran_kaysville'", rowAt);
   must(pidAt > rowAt && pidAt - rowAt < 200, "sd-6: the SD-6 row's pid could not be located");
-  const mutated = MOD.slice(0, pidAt) + "pid: 'sadams'" + MOD.slice(pidAt + "pid: 'jstevenson'".length);
+  const mutated = MOD.slice(0, pidAt) + "pid: 'stephanie_hollist'" + MOD.slice(pidAt + "pid: 'tamara_tran_kaysville'".length);
   const faults = sd6Band1Faults(mutated);
   ok(faults.length > 0, "sd-6 mutation: SD-7's pid on the SD-6 row was not caught");
-  ok(faults.some((f) => f.indexOf("pid sadams") === 0), "sd-6 mutation: …and the pid is what was caught");
-  ok(faults.some((f) => f.indexOf("Stuart Adams") >= 0), "sd-6 mutation: …and Adams's name on SD-6 was caught");
+  ok(faults.some((f) => f.indexOf("pid stephanie_hollist") === 0), "sd-6 mutation: …and the pid is what was caught");
+  ok(faults.some((f) => f.indexOf("Stephanie Hollist") >= 0), "sd-6 mutation: …and Hollist's name on SD-6 was caught");
 }
 
 // (c) SD-7 IS UNTOUCHED BY THIS ROW. Adams on 7, and Stevenson nowhere on it.
 {
   const { M, html } = band1(SD7, false);
-  eq(M.PID, "sadams", "sd-7: band 1 still reads sadams");
-  has(html, "Stuart Adams", "sd-7: band 1 still names Stuart Adams");
-  no(html, "Jerry Stevenson", "sd-7: Stevenson is not on SD-7's band 1");
-  no(html, "/p/jstevenson", "sd-7: …or linked from it");
-  no(R(SD7.doc), "jstevenson", "sd-7: the SD-7 document does not name Stevenson's pid");
+  eq(M.PID, "stephanie_hollist", "sd-7: band 1 still reads stephanie_hollist");
+  has(html, "Stephanie Hollist", "sd-7: band 1 still names Stephanie Hollist");
+  no(html, "Tamara Tran", "sd-7: Stevenson is not on SD-7's band 1");
+  no(html, "/p/tamara_tran_kaysville", "sd-7: …or linked from it");
+  no(R(SD7.doc), "tamara_tran_kaysville", "sd-7: the SD-7 document does not name Stevenson's pid");
   no(R(SD6.doc), "sadams", "sd-6: the SD-6 document does not name Adams's pid");
 }
 

@@ -396,6 +396,43 @@ section("6 · every other state is unchanged");
     const w = {}; w.window = w; vm.runInContext(R(f), vm.createContext(w));
     SEATS[NAMES[code]] = [...new Set(w[`PDX${code[0].toUpperCase()}${code[1]}Ballot`].RACES.map((r) => String(r.district)))];
   }
+  // January 1, 2027: these seats changed hands after the November 2026 election.
+  // The full roster must name every winner. Some winners were first recorded in
+  // later candidate blocks, which this historical comparison deliberately removes.
+  const SEATS_2027 = {
+    "Iowa|statehouse|1": "shawn_olorundami_ia",
+    "Iowa|statehouse|40": "heather_sievers_ia",
+    "Michigan|statesenate|9": "theresa_brooks",
+    "Michigan|statehouse|9": "willie_burton",
+    "Michigan|statehouse|27": "jaime_churches",
+    "Michigan|statesenate|28": "rashida_harrison",
+    "Michigan|statehouse|28": "sherry_berecz",
+    "Michigan|statehouse|44": "jim_haadsma",
+    "Michigan|statehouse|46": "jan_maino",
+    "Michigan|statehouse|55": "alex_hawkins",
+    "Michigan|statehouse|86": "joseph_mcclusky",
+    "Michigan|statehouse|109": "anna_rink",
+    "New Mexico|statehouse|7": "rickie_allen_gonzales_nm",
+    "New York|statesenate|38": "joe_rand",
+    "New York|statehouse|38": "david_orkin_ny",
+    "New York|statesenate|39": "lisa_kaul_ny",
+    "New York|statesenate|43": "devin_r_lander_ny",
+    "New York|statesenate|44": "sarah_rogerson",
+    "New York|statehouse|46": "chris_mccreight",
+    "New York|statehouse|107": "chloe_pierce",
+    "New York|statehouse|143": "ryan_j_taughrin_ny",
+    "North Carolina|statesenate|7": "jessica_bichler",
+    "North Carolina|statehouse|7": "mark_speed_nc",
+    "North Carolina|statesenate|11": "james_d_gailliard_nc",
+    "North Carolina|statehouse|25": "lorenza_wilkins",
+    "North Carolina|statehouse|37": "winn_decker",
+    "North Carolina|statehouse|105": "ken_mccool",
+    "Ohio|statehouse|29": "jonathan_r_bradner_oh",
+    "Ohio|statehouse|17": "megan_coy",
+    "Ohio|statehouse|36": "rose_lounsbury",
+    "Ohio|statehouse|60": "shelby_kimball",
+  };
+  const OMITTED_FROM_REDUCED_ROSTER_2027 = new Set(["alex_hawkins", "anna_rink", "chloe_pierce", "chris_mccreight", "jaime_churches", "jan_maino", "jessica_bichler", "jim_haadsma", "joe_rand", "joseph_mcclusky", "ken_mccool", "lorenza_wilkins", "megan_coy", "rashida_harrison", "rose_lounsbury", "sarah_rogerson", "shelby_kimball", "sherry_berecz", "theresa_brooks", "willie_burton", "winn_decker"]);
   const cmp = (st, sd, hd) => {
     const loc = { state: st, city: "", county: "", district: "1", stateSenateDistrict: sd, stateHouseDistrict: hd, mapSelected: true };
     now._currentVoterLocation = Object.assign({}, loc);
@@ -404,7 +441,25 @@ section("6 · every other state is unchanged");
     if (st === "Washington") return;
     prePass._currentVoterLocation = Object.assign({}, loc);
     nowNoSix._currentVoterLocation = Object.assign({}, loc);
-    eq(JSON.stringify(nowNoSix.pdxRepsForMe().levels), JSON.stringify(prePass.pdxRepsForMe().levels), `${st} seat ${sd}/${hd}: this pass changed the resolver's levels`);
+    const affected2027 = !!SEATS_2027[st + "|statesenate|" + sd] || !!SEATS_2027[st + "|statehouse|" + hd];
+    const expectedLevels = prePass.pdxRepsForMe().levels;
+    if (affected2027) {
+      const fullLevels = now.pdxRepsForMe().levels;
+      for (const level of expectedLevels) {
+        if (level.key !== "statesenate" && level.key !== "statehouse") continue;
+        const seatKey = st + "|" + level.key + "|" + (level.key === "statesenate" ? sd : hd);
+        const winner = SEATS_2027[seatKey];
+        if (!winner) continue;
+        const fullLevel = fullLevels.find((x) => x.key === level.key);
+        eq(fullLevel && fullLevel.pid, winner, seatKey + ": the full roster names the winner seated January 1, 2027");
+        eq(now.CMP_DATA[winner] && now.CMP_DATA[winner].termStart, "2027-01-01", seatKey + ": the winner's term start");
+        const omitted = OMITTED_FROM_REDUCED_ROSTER_2027.has(winner);
+        eq(!!nowNoSix.CMP_DATA[winner], !omitted, seatKey + ": the winner's presence in the reduced historical roster");
+        level.pid = omitted ? null : winner;
+        level.resolved = !omitted;
+      }
+    }
+    eq(JSON.stringify(nowNoSix.pdxRepsForMe().levels), JSON.stringify(expectedLevels), `${st} seat ${sd}/${hd}: this pass changed the resolver's levels`);
   };
   for (const st of STATES) for (const d of SEATS[st] || ["1", "2", "7", "16", "40"]) cmp(st, d, d);
   // Washington itself: every district outside the races reads as HEAD's card did.
