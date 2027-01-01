@@ -1392,15 +1392,7 @@
   to = "/compare.html"
   status = 200
 
-[[redirects]]
-  from = "/compare/:slug/"
-  to = "/compare/:slug"
-  status = 301
-
-[[redirects]]
-  from = "/compare/:slug"
-  to = "/compare/:slug.html"
-  status = 200
+# /compare/<a>-vs-<b> serves compare/<a>-vs-<b>.html through Netlify's pretty URLs.
 
 [[redirects]]
   from = "/courts"

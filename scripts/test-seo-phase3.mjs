@@ -57,7 +57,10 @@ check(() => {
     assert.ok(manifest.includes(u), u + " missing from manifest");
   }
   assert.equal(new Set(manifest).size, manifest.length);
-  assert.ok(toml.includes('from = "/compare/:slug"'));
+  assert.ok(!toml.includes('from = "/compare/:slug/"'), "no self-redirecting comparison rule");
+  assert.ok(!toml.includes('from = "/compare/:slug"'), "unknown comparisons must return 404");
+  for (const u of manifest.filter((x) => x.startsWith("/compare/"))) assert.ok(read(u.slice(1) + ".html").includes("<h1"), u);
+  assert.ok(read("issue-file.js").includes("data-pdx-loading"));
   for (const u of ["/does-my-senator-vote-the-way-they-talk", "/does-my-representative-vote-the-way-they-talk", "/compare"]) {
     assert.ok(toml.includes('from = "' + u + '"'), u + " route");
     assert.ok(read("index.html").includes('href="' + u + '"'), "homepage links " + u);

@@ -1062,7 +1062,22 @@ body:has(.pdx-issue-bar) #pdx-issue-bills[hidden] { display: none; }
 
 @media (max-width: 640px) {
   body:has(.pdx-issue-bar) #pdx-issue-file-head { min-height: 0; }
-  body:has(.pdx-issue-bar) #pdx-issue-file .pdxif-hid { box-sizing: border-box; min-height: 124px; }
+  body:has(.pdx-issue-bar) #pdx-issue-file .pdxif-hid { box-sizing: border-box; min-height: 155px; }
   body:has(.pdx-issue-bar) #pdx-issue-file-ledger { min-height: 362px; box-sizing: border-box; }
   body:has(.pdx-issue-bar) #pdx-issue-bills:not([hidden]):empty { min-height: 661px; }
+}
+
+/* While the record is still arriving, hold the space the finished letterhead
+   takes. The reservation ends with the read, so shorter topic files do not keep
+   an empty block. */
+@media (min-width: 641px) {
+  body:has(.pdx-issue-bar) #pdx-issue-file[data-pdx-loading] #pdx-issue-file-head { min-height: 309px; }
+}
+@media (max-width: 480px) {
+  body:has(.pdx-issue-bar) #pdx-issue-file[data-pdx-loading] #pdx-issue-bills { display: none !important; }
+  body:has(.pdx-issue-bar) #pdx-issue-file[data-pdx-loading] #pdx-issue-file-ledger {
+    min-height: 661px;
+  }
+  body:has(.pdx-issue-bar) #pdx-issue-file .pdxif-hid { min-height: 124px; }
+  body:has(.pdx-issue-bar) #pdx-issue-file[data-pdx-loading] .pdxif-hid { min-height: 155px; }
 }
