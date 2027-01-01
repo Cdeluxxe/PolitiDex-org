@@ -94,8 +94,16 @@
       if (res.status === 401 || res.status === 403) { set('For the curator account only.'); return null; }
       if (!res.ok) { set('Could not load the campaign-pages lane status (HTTP ' + res.status + ').'); return null; }
       return res.json();
-    }).then(function (data) { if (data && box()) set(render(data)); })
-      .catch(function (err) { set('Could not load the campaign-pages lane status — ' + esc(err && err.message || err)); });
+    }).then(function (data) {
+      if (data && box()) {
+        set(render(data));
+        if (root && root.pdxAdminLayout) { root.pdxAdminLayout.report('campaignError', null); root.pdxAdminLayout.report('campaign', data); }
+      } else if (!data && box() && root && root.pdxAdminLayout) root.pdxAdminLayout.report('campaignError', true);
+    })
+      .catch(function (err) {
+        set('Could not load the campaign-pages lane status — ' + esc(err && err.message || err));
+        if (root && root.pdxAdminLayout) root.pdxAdminLayout.report('campaignError', true);
+      });
   }
 
   // Re-run each time the gate mounts the template; the block's Refresh button reloads it too.

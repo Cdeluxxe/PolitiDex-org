@@ -276,12 +276,30 @@
     #admin-room .adm-raw { margin-top:8px; font-size:12px; color:#a9bad3; }
     #admin-room .adm-raw > summary { cursor:pointer; padding:8px 0; color:#f5d77a; }
     #admin-room .adm-raw pre { white-space:pre-wrap; overflow-wrap:anywhere; margin:6px 0; padding:10px; background:#070b16; border-radius:8px; max-height:320px; overflow:auto; }
+    #admin-room #admin-alerts { padding:12px; scroll-margin-top:calc(var(--pdx-chrome) + 12px); }
+    #admin-room .adm-alerts-title { color:#f5d77a; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; margin:0 0 6px; }
+    #admin-room .adm-alert-list { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:minmax(0,1fr); gap:6px; }
+    #admin-room .adm-alert { display:flex; align-items:center; gap:10px; min-height:44px; padding:9px 12px; border:1px solid rgba(234,179,8,.4); border-left:4px solid #eab308; border-radius:10px; background:rgba(66,51,12,.35); color:#e7eefb; text-decoration:none; }
+    #admin-room .adm-alert[data-tone="red"] { border-color:rgba(239,68,68,.45); border-left-color:#ef4444; background:rgba(80,20,30,.4); }
+    #admin-room .adm-alert-text { flex:1; min-width:0; overflow-wrap:anywhere; }
+    #admin-room .adm-alert-text strong { display:block; color:#fff; font-size:14px; line-height:1.3; }
+    #admin-room .adm-alert-text > span { display:block; color:#c2cfe2; font-size:12px; line-height:1.4; margin-top:2px; }
+    #admin-room .adm-alert-go { color:#f5d77a; flex:none; font-size:18px; }
+    #admin-room .adm-alert-ok { margin:0; padding:10px 12px; border:1px solid rgba(34,197,94,.35); border-radius:10px; color:#bbf7d0; font-size:14px; background:rgba(20,83,45,.2); }
+    #admin-room .adm-alert-ok[data-state="loading"] { color:#a9bad3; border-color:rgba(255,255,255,.12); background:transparent; }
+    #admin-room .adm-alert-ok a { color:inherit; text-decoration:underline; }
+    #admin-room #admin-alerts *, #admin-room .adm-fold-body [id] { scroll-margin-top:calc(var(--pdx-chrome) + 12px); }
+    @media (min-width:768px) { #admin-room .adm-alert-list { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (min-width:1152px) { #admin-room #admin-alerts > div, #admin-room #pipeline-two > div { max-width:1152px; } }
   </style>
   <style id="pdx-admin-gate-css">
     html:not(.pdx-admin) #system-summary-section,
     html:not(.pdx-admin) #politician-manager,
     html:not(.pdx-admin) #vr-health,
-    html:not(.pdx-admin) #suggestions { display: none !important; }
+    html:not(.pdx-admin) #suggestions,
+    html:not(.pdx-admin) #admin-alerts,
+    html:not(.pdx-admin) #pipeline-two,
+    html:not(.pdx-admin) #compass-gaps { display: none !important; }
   </style>
 
   <!-- ══ THE FLAG — ONE DECLARATION, READ THROUGH ONE MODULE ══════════════
@@ -476,6 +494,13 @@
        bulk import tool (AI search, paste-a-list, Suggested Discoveries) was
        removed outright, not collapsed or hidden.
        ───────────────────────────────────────────────────────────────────────── -->
+  <section id="admin-alerts" aria-label="Engine alerts" style="display:none;">
+    <div class="max-w-6xl mx-auto">
+      <h2 id="admin-alerts-title" class="adm-alerts-title" hidden></h2>
+      <div id="admin-alerts-body" aria-live="polite"><p class="adm-alert-ok" data-state="loading">Checking engines…</p></div>
+    </div>
+  </section>
+
   <section id="system-summary-section" class="pt-14 md:pt-20 pb-8 border-b border-white/5" style="display:none; background:linear-gradient(180deg,rgba(10,20,50,0.9) 0%,rgba(5,8,20,0.95) 100%);">
     <div class="max-w-6xl mx-auto px-4">
       <!-- ── System summary ─────────────────────────────────
@@ -1202,7 +1227,6 @@
         if (!tpl || !tpl.content || !tpl.parentNode) return;
         tpl.parentNode.insertBefore(tpl.content.cloneNode(true), tpl);
         adminMounted = true;
-        if (window.pdxAdminLayout) window.pdxAdminLayout.init();
       }
 
       function unmountAdminTools() {
@@ -1210,7 +1234,7 @@
         // not leave the tools standing. REMOVED, not re-hidden: hidden admin
         // markup in a non-admin document is the defect, not the remedy.
         if (!adminMounted) return;
-        var ids = ['system-summary-section', 'politician-manager', 'vr-health', 'suggestions', 'compass-gaps', 'pipeline-two'];
+        var ids = ['system-summary-section', 'politician-manager', 'vr-health', 'suggestions', 'compass-gaps', 'pipeline-two', 'admin-alerts'];
         for (var i = 0; i < ids.length; i++) {
           var el = document.getElementById(ids[i]);
           if (el && el.parentNode) el.parentNode.removeChild(el);
@@ -1243,7 +1267,7 @@
         // what paints that list on a first admin load.
         if (allowed) {
           mountAdminTools();
-          var sectionIds = ['system-summary-section', 'politician-manager', 'vr-health', 'suggestions', 'compass-gaps', 'pipeline-two'];
+          var sectionIds = ['system-summary-section', 'politician-manager', 'vr-health', 'suggestions', 'compass-gaps', 'pipeline-two', 'admin-alerts'];
           for (var s = 0; s < sectionIds.length; s++) {
             var section = document.getElementById(sectionIds[s]);
             if (section) section.style.display = '';
@@ -1251,6 +1275,7 @@
           // /admin/suggestions redirects to /admin#suggestions. The section does
           // not exist until this mount, so the browser's own hash scroll found
           // nothing; do it now.
+          if (window.pdxAdminLayout && window.pdxAdminLayout.ready() === false) window.pdxAdminLayout.init();
           loadAdminModules(function () {
             if (typeof window.pmRenderList === 'function') window.pmRenderList();
           });
