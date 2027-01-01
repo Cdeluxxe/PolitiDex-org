@@ -38,6 +38,10 @@ for (const [label, run] of [["typed", typed], ["spoken", spoken]]) {
   let t = await run("What issue does Trump most align with?");
   // Dec 31 videos (item 8): "most aligned" questions go to the Word vs Action card and open the matching tier tab.
   check(label + ": Trump most aligned issue → Word vs Action Backed up tier tab + collapse", nav(t) === "/p/trump#word-vs-action" && t.stage_directions?.action?.id === "person_wva_tier" && t.stage_directions?.action?.value === "backed_up" && pnav(t)?.collapse === true, J(t.stage_directions));
+  for (const q of ["where does Trump contradict himself most?", "Where does Trump contradict himself?"]) {
+    t = await run(q);
+    check(label + ": " + q + " → Word vs Action contradicted tier tab (not manual mode)", t?.fallback_to_manual !== true && nav(t) === "/p/trump#word-vs-action" && t.stage_directions?.action?.id === "person_wva_tier" && t.stage_directions?.action?.value === "contradicted", J({ mode: t?.mode, sd: t.stage_directions, reply: t.reply }));
+  }
   t = await run("What does Massie think about taxes?");
   check(label + ": Massie on taxes is answered in chat with the score and a link to /p/massie?topic=econ_balance#stances",
     nav(t) === "/p/massie" && Boolean(t?.stage_directions?.guided_answer?.steps?.length) && t?.direct_answer === true && /Word vs Action/.test(String(t.reply)) && /\]\(\/p\/massie\?topic=econ_balance#stances\)/.test(String(t.reply)), J({ sd: t.stage_directions, reply: t.reply }));

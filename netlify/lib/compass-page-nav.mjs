@@ -571,7 +571,10 @@ export function resolveCompassWvaTierTurn(text, pageManifest = null, index = def
   const asksBest = /\b(most(ly)?\s+align\w*|align\w*\s+(the\s+)?most|best\s+align\w*|most\s+consistent|backs?\s+(it\s+)?up\s+(the\s+)?most|most\s+backed|strongest)\b/.test(t);
   const asksWorst = /\b(conflicts?|conflicting|contradict\w*|clash\w*|cuts?\s+against|worst|least\s+align\w*|most\s+inconsistent)\b/.test(t);
   if (!asksBest && !asksWorst) return null;
-  if (!/\b(issues?|topics?|record|stances?|word|align\w*)\b/.test(t)) return null;
+  // "Where does Trump contradict himself (most)?" names no issue or topic,
+  // but it asks the same thing: where the record contradicts what they said.
+  const selfContradict = /\bcontradict\w*\s+(himself|herself|themself|themselves)\b/.test(t);
+  if (!selfContradict && !/\b(issues?|topics?|record|stances?|word|align\w*)\b/.test(t)) return null;
 
   const ranked = compassWvaTopicRanking(pid);
   if (!ranked.length) {
@@ -592,6 +595,13 @@ export function resolveCompassWvaTierTurn(text, pageManifest = null, index = def
       possessive(name) + " record backs up " + tierList(best) + " the most, and conflicts most on " + tierList(worst) +
       ", ranked by each topic's actual match percentage on the default lens. Opening the " + worstTier.label + " tab on the Word vs Action card.",
       pid, name, token);
+  }
+  if (selfContradict && !asksBest) {
+    const tier = COMPASS_WVA_TIERS.find((x) => x.token === "contradicted");
+    return tierTurn(
+      possessive(name) + " record conflicts most on " + tierList(worst) + ", the lowest topic match " + (worst.length > 1 ? "percentages" : "percentage") +
+      " on the default lens. Opening the " + tier.label + " tab on the Word vs Action card.",
+      pid, name, "contradicted");
   }
   if (asksWorst) {
     return tierTurn(
