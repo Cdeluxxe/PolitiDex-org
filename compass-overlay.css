@@ -2144,9 +2144,10 @@ html[data-pdx-compass-tour="active"] .pdx-co-glimpse[data-kind="handoff"] { disp
   transition: color 120ms ease;
 }
 .pdx-co-glimpse .pdx-co-kw.is-said { color: #f3f7ff; }
+#pdx-compass-glimpse .pdx-co-kw.is-now,
 .pdx-co-glimpse .pdx-co-kw.is-now {
-  background: rgba(245, 197, 66, 0.18);
-  color: #f5c542;
+  background: rgba(245, 197, 66, 0.18) !important;
+  color: #f5c542 !important;
   font-weight: 700;
   border-radius: 3px;
   padding: 0 2px;
