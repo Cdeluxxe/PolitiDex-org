@@ -37659,3 +37659,16 @@
 # The executive action page reads its shell, exec.html, at runtime.
 [functions."exec-action-page"]
   included_files = ["exec.html"]
+
+# iOS Universal Links and Android App Links verification files.
+[[headers]]
+  for = "/.well-known/apple-app-site-association"
+  [headers.values]
+    Content-Type = "application/json"
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/.well-known/assetlinks.json"
+  [headers.values]
+    Content-Type = "application/json"
+    Cache-Control = "public, max-age=3600"

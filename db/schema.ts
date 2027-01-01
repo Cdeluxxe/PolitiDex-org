@@ -2520,3 +2520,23 @@ export const billSectionIssues = pgTable(
     index("bill_section_issues_section_idx").on(t.billSectionId),
   ]
 );
+
+// Native mobile app push notification tokens (iOS APNs & Android FCM).
+export const pdxPushDevices = pgTable(
+  "pdx_push_devices",
+  {
+    id: serial().primaryKey(),
+    platform: text("platform").notNull(),
+    token: text("token").notNull(),
+    uid: text("uid"),
+    topics: jsonb("topics").$type<string[]>().notNull().default(["ledger_updates", "followed_politicians"]),
+    appVersion: text("app_version").notNull().default("1.0.0"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+    disabledAt: timestamp("disabled_at", { withTimezone: true }),
+  },
+  (t) => [
+    uniqueIndex("pdx_push_devices_platform_token_idx").on(t.platform, t.token),
+    index("pdx_push_devices_uid_idx").on(t.uid),
+  ]
+);

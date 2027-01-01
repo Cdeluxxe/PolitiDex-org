@@ -34,7 +34,7 @@ import { addPwa } from "./pwa-build.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const tag = "build-assets";
-const SKIP_DIRS = new Set(["node_modules", "netlify", "scripts", "db", ".netlify", ".git"]);
+const SKIP_DIRS = new Set(["node_modules", "netlify", "scripts", "db", ".netlify", ".git", "mobile"]);
 const HASHED_RE = /\.[0-9a-f]{10}\.(?:js|css)$/;
 const TAG_RE = /<(?:script|link)\b[^>]*>/gi;
 const ATTR_RE = /(\s(?:src|href)\s*=\s*)(["'])(\/[^"'?#\s]+\.(?:js|css))\2/gi;
