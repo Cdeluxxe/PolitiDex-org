@@ -250,5 +250,41 @@ console.log("── 9 · one headline score everywhere, board explanations ─�
 ok(/governorLenses\(pid\) && \/\^gov_\/\.test\(lens \|\| ''\) \? governorShowingSummary/.test(R("compact-wva-v3.js")), "headline label names the selected governor lens");
 ok(/lkA = 'govSelected'/.test(R("compact-wva-v3.js")), "headline action count uses the selected governor slices");
 
+
+console.log("── 10 · GOEO switch and Cox four-source data additions ──");
+{
+  eq(sb.GOEO_COUNTS_AS_GOVERNOR_APPOINTED, true, "GOEO_COUNTS_AS_GOVERNOR_APPOINTED defaults to true");
+  const goeoItem = {
+    kind: "position", measureId: 990001, measureType: "board_approval",
+    number: "GOEO-2026-VALAR-ATOMICS", title: "GOEO Valar Atomics", chamber: "executive", status: "approved",
+    date: "2026-06-01T00:00:00.000Z", action: "board_approved", actionType: "board_approved", position: "board_approved",
+    supports: true, issues: [{ issueKey: "nuclear_power", supportMeaning: "yea_supports", isPrimary: true }],
+    externalIds: { board: "GOEO Economic Opportunity Board" }
+  };
+  const bwrItem = {
+    kind: "position", measureId: 990002, measureType: "board_approval",
+    number: "BWR-2025-10-RE500", title: "Smithfield Irrigation", chamber: "executive", status: "approved",
+    date: "2025-10-09T00:00:00.000Z", action: "board_approved", actionType: "board_approved", position: "board_approved",
+    supports: true, issues: [{ issueKey: "water", supportMeaning: "yea_supports", isPrimary: true }],
+    externalIds: { board: "Utah Board of Water Resources" }
+  };
+  ok(VR.isBoardApproval(goeoItem), "GOEO item counts as board approval when GOEO_COUNTS_AS_GOVERNOR_APPOINTED is true");
+  ok(VR.isBoardApproval(bwrItem), "BWR item counts as board approval");
+  sb.GOEO_COUNTS_AS_GOVERNOR_APPOINTED = false;
+  ok(!VR.isBoardApproval(goeoItem), "GOEO item is excluded from Board-approved when switch is false");
+  ok(!VR.isGovernorOrder(goeoItem), "excluded GOEO item does not leak into Ordered");
+  ok(VR.isBoardApproval(bwrItem), "BWR item still counts when GOEO switch is false");
+  sb.GOEO_COUNTS_AS_GOVERNOR_APPOINTED = true;
+
+  const migs = readdirSync(join(ROOT, "netlify/database/migrations"));
+  ok(migs.includes("20270101001154_vr_utah_cox_executive_orders.sql"), "Cox executive orders migration exists");
+  ok(migs.includes("20270101001155_vr_utah_cox_missing_vetoes.sql"), "Cox missing vetoes migration exists");
+  ok(migs.includes("20270101001156_vr_utah_cox_goeo_incentives.sql"), "Cox GOEO incentives migration exists");
+  ok(migs.includes("20270101001157_vr_utah_cox_bwr_decisions.sql"), "Cox BWR decisions migration exists");
+  const bwrSql = R("netlify/database/migrations/20270101001157_vr_utah_cox_bwr_decisions.sql");
+  ok(/BWR-2026-08-RE506/.test(bwrSql) && !/BWR-2026-08-RE506[\s\S]{0,1800}'great_salt_lake'/.test(bwrSql), "Moab (Colorado River Basin) is not mapped to great_salt_lake");
+  ok(/BWR-2025-12-RM129[\s\S]{0,3000}'great_salt_lake'/.test(bwrSql), "Weber-Box Elder (GSL Basin) is mapped to great_salt_lake");
+}
+
 console.log("\nResult: " + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
