@@ -1,6 +1,6 @@
 {
   "_generatedBy": "scripts/gen-issue-keys.mjs (from ISSUE_MAP in alignment-tool.js)",
-  "count": 270,
+  "count": 272,
   "keys": [
     "aca_subsidies",
     "ai_content_labels",
@@ -40,6 +40,7 @@
     "congress_oversight",
     "congress_pay",
     "contraception_access",
+    "corporate_bailouts",
     "corporate_tax_rate",
     "cost_living",
     "counter_extremism",
@@ -73,6 +74,7 @@
     "edu_balance",
     "edu_college_cost",
     "edu_parental",
+    "education_dept",
     "election_integrity",
     "election_security",
     "electoral_college",
@@ -666,6 +668,14 @@
       "contraceptive coverage",
       "over-the-counter birth control"
     ],
+    "corporate_bailouts": [
+      "bailout",
+      "bailouts",
+      "taxpayer bailout",
+      "too big to fail",
+      "corporate bailout",
+      "bank bailout"
+    ],
     "corporate_tax_rate": [
       "corporate tax rate",
       "corporate income tax",
@@ -1041,6 +1051,12 @@
       "classroom",
       "what kids are taught",
       "education"
+    ],
+    "education_dept": [
+      "department of education",
+      "education department",
+      "close the department of education",
+      "abolish the department of education"
     ],
     "election_integrity": [
       "election integrity",

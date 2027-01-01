@@ -533,6 +533,10 @@
       // Scrutiny of a programme is NOT coded as a cut — a review bill that reduces no
       // funding line is filed as secondary support.
       public_schools:     { label: '🍎 Invest in Public Schools', chip: 'Raise teacher pay and fund public schools and classrooms', cat: 'edu', lean: 'D', stanceKeys: [], keywords: ['public education','public school','teacher pay','teacher','school funding','education funding','student welfare','classroom'] },
+      // Added Jan 1, 2027 at the owner's request. Overlaps pipeline/new-key-backfill if that branch registers the same key.
+      // SCOPE (education_dept): whether the U.S. Department of Education should continue as a federal department. Support = keep the Department of Education and its federal role. Oppose = close it and return education to the states. School funding stays on public_schools; state versus federal authority generally stays on states_federal_power.
+      // POLARITY: 'support' = keep the Department of Education. 'oppose' = close the Department of Education.
+      education_dept: { label: '🏫 Keep the Department of Education', chip: 'Keep the U.S. Department of Education', cat: 'edu', stanceKeys: [], keywords: ['department of education','education department','close the department of education','abolish the department of education'] },
       // Trump promise ledger key (Dec 28, 2026).
       // SCOPE (teacher_tenure): Whether public school teachers should keep tenure protections, or tenure should be ended so schools can remove low-performing teachers and reward good ones with merit pay.
       // POLARITY: 'support' = keep teacher tenure. 'oppose' = abolish or weaken teacher tenure. No lean.
@@ -824,6 +828,10 @@
       // No `lean`.
       union_rights: { label: '🤝 Union & Bargaining Rights', chip: 'Protect workers’ right to form unions and bargain collectively', cat: 'econ', parent: 'econ_workers', stanceKeys: [], keywords: ['labor union','labor unions','union rights','collective bargaining','pro act','right-to-work','right to work','first contract','card check'] },
       econ_corp_account:  { label: '🏦 Corporate Accountability', chip: 'Use antitrust and anti-price-gouging enforcement to check large corporations', cat: 'econ', lean: 'D', stanceKeys: [], keywords: ['corporate accountability','price gouging','monopoly','antitrust','big corporation','wall street','profiteering','consumer protection','fair competition','executive pay'] },
+      // Added Jan 1, 2027 at the owner's request. Overlaps pipeline/new-key-backfill if that branch registers the same key.
+      // SCOPE (corporate_bailouts): taxpayer rescues of corporations, including bank, auto and later industry bailouts, and proposals to bail out companies if a bubble bursts. Support = oppose taxpayer bailouts. Ordinary spending cuts stay on cut_spending; antitrust stays on econ_corp_account.
+      // POLARITY: 'support' = oppose taxpayer bailouts of corporations. 'oppose' = support providing those bailouts.
+      corporate_bailouts: { label: '🏦 No Taxpayer Bailouts', chip: 'Oppose taxpayer bailouts of corporations', cat: 'econ', stanceKeys: [], keywords: ['bailout','bailouts','taxpayer bailout','too big to fail','corporate bailout','bank bailout'] },
       // More keys pass, batch 2 (Dec 2026); keys only, no position seeded.
       // SCOPE (antitrust_big_tech): competition enforcement aimed at the largest technology platforms —
       // lawsuits, breakups and bills that bar self-preferencing. A narrower key under
@@ -2178,7 +2186,7 @@
     var CORE_NATIONAL_ISSUES = [
       { key: 'economy_cost_of_living', label: '💵 Economy, Cost of Living & Infrastructure',
         blurb: 'Jobs, wages, inflation, taxes on households, housing, the cost of raising children, money and digital assets, the rules the tech and AI industries build under, and the public works — roads, transit, broadband — the rest of it runs on.',
-        keys: ['cost_living','tax_middle_class','prop_tax','econ_growth','econ_smallbiz','econ_trade','econ_balance','econ_workers','econ_corp_account','rural_ag','farm_programs','housing','housing_build','housing_support','housing_first_time','housing_long_term_mortgages','homeless','property_tax','tariffs_china','tariffs_growth','tariffs_prices','tariffs_authority','crypto_cbdc','sound_money','dev_district_finance','child_care','paid_leave','family_support','infrastructure','transit','broadband','tech_innovation','tech_balance','minimum_wage','union_rights','ai_regulation','kids_online_safety','section_230','child_tax_credit','federal_childcare_role','antitrust_big_tech','chips_manufacturing','retirement_savings','no_tax_on_tips','ai_jobs_automation','right_to_repair','noncompete_agreements','gig_worker_rights','institutional_homebuyers','net_neutrality','ai_content_labels','daylight_saving_time','travel_tourism','financial_regulation','bitcoin_crypto_support'] },
+        keys: ['cost_living','tax_middle_class','prop_tax','econ_growth','econ_smallbiz','econ_trade','econ_balance','econ_workers','econ_corp_account','corporate_bailouts','rural_ag','farm_programs','housing','housing_build','housing_support','housing_first_time','housing_long_term_mortgages','homeless','property_tax','tariffs_china','tariffs_growth','tariffs_prices','tariffs_authority','crypto_cbdc','sound_money','dev_district_finance','child_care','paid_leave','family_support','infrastructure','transit','broadband','tech_innovation','tech_balance','minimum_wage','union_rights','ai_regulation','kids_online_safety','section_230','child_tax_credit','federal_childcare_role','antitrust_big_tech','chips_manufacturing','retirement_savings','no_tax_on_tips','ai_jobs_automation','right_to_repair','noncompete_agreements','gig_worker_rights','institutional_homebuyers','net_neutrality','ai_content_labels','daylight_saving_time','travel_tourism','financial_regulation','bitcoin_crypto_support'] },
       { key: 'immigration_border', label: '🛡 Immigration & Border Security',
         blurb: 'Border enforcement, legal immigration, asylum, and fentanyl trafficking.',
         keys: ['border_security','immig_legal','immig_balance','immigration_reform','immig_fentanyl','deportations','birthright_citizenship','daca_dreamers','asylum_rules','h1b_visas','border_wall','sanctuary_cities','e_verify','immigrant_benefits','remittance_restrictions'] },
@@ -2211,7 +2219,7 @@
         keys: ['gov_transparency','epstein_files_transparency','campaign_finance','lobbying_revolving_door','stock_trading_ban','scotus_ethics','one_subject_rule'] },
       { key: 'education_parental', label: '🎓 Education & Parental Rights',
         blurb: 'Public schools, school choice, college and trade costs, and parents’ role in schools.',
-        keys: ['school_choice','edu_balance','public_schools','edu_college_cost','edu_parental','student_debt_college_access','school_library_books','school_safety','civics_education','teacher_tenure','hbcu_funding','law_school_accreditation'] },
+        keys: ['school_choice','edu_balance','public_schools','education_dept','edu_college_cost','edu_parental','student_debt_college_access','school_library_books','school_safety','civics_education','teacher_tenure','hbcu_funding','law_school_accreditation'] },
       { key: 'civil_rights_culture', label: '⚖️ Civil Rights, Culture & DEI',
         blurb: 'Equal treatment and civil rights, religious liberty, free speech, personal privacy and surveillance, and the debate over DEI.',
         keys: ['religious_liberty','rights_balance','lgbtq_rights','free_speech','end_dei','privacy_rights','trans_athletes','same_sex_marriage','english_official_language','flag_burning','fisa_surveillance','national_monuments_heritage'] },
