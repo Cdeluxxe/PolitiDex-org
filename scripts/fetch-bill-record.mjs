@@ -154,7 +154,7 @@ async function utahBill(sitting, number) {
   const j = await getJson(`https://le.utah.gov/data/${sitting}/${code}.json`, `utah-${sitting}-${code}`);
   if (!j) return null;
   const year = sitting.slice(0, 4);
-  const src = `https://le.utah.gov/~${year}/bills/static/${code}.html`;
+  const src = `https://le.utah.gov/~${/S\d+$/i.test(sitting) ? sitting : sitting.slice(0, 4)}/bills/static/${code}.html`;
   const houseOf = (name, fallback) => (/^Sen\./.test(name) ? "S" : /^Rep\./.test(name) ? "H" : fallback || "");
   const sp = [];
   let acts;
@@ -187,17 +187,23 @@ export function recordTargets(root) {
 }
 
 async function one(t) {
-  if (/GS$/i.test(t.sitting)) return utahBill(t.sitting, t.number);
+  if (/^\d{4}(?:GS|S\d+)$/i.test(t.sitting)) return utahBill(t.sitting, t.number);
   return readFederal(t);
 }
 
 if (import.meta.url === url.pathToFileURL(process.argv[1]).href) {
-  if (!KEY) { console.error("CONGRESS_GOV_API_KEY is not set"); process.exit(1); }
   const prior = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, "utf8")).records || {} : {};
   // Never fewer records: every committed record is kept unless this run reads
   // a fresh one for the same measure (keyed by measure, as the scheduled job).
   const records = { ...prior };
   const targets = recordTargets(ROOT).filter((t) => !ONLY || `${t.sitting}|${t.number}` === ONLY);
+
+  // Utah bills are read from le.utah.gov and need no Congress.gov key.
+  // Require the key only when this run will read a federal bill.
+  if (!KEY && targets.some((t) => !/^\d{4}(?:GS|S\d+)$/i.test(t.sitting))) {
+    console.error("CONGRESS_GOV_API_KEY is not set");
+    process.exit(1);
+  }
   const missing = [];
   let i = 0;
   for (const t of targets) {

@@ -526,10 +526,10 @@ cwin._recordDirectionIndex = undefined;
   ok(scored9 > 0, "the fixture actually scores something for the comparison to protect");
   ok(changed9 > 0, "…and the two realms really do differ, so none of the above passed vacuously");
 
-  // ── A truly thin row still gains no direction language ─────────────────────
+  // ── A one-vote row states that vote, without becoming a score ──────────────
   // Same member, same key, same directionless stance, same coverage — one vote
-  // instead of nine. The index has nothing to characterise at that depth, so the
-  // row keeps the sentence that is true of it and gains no clause.
+  // instead of nine. The vote is an early signal (Colt: "1 vote is still a signal,
+  // just not a big tell"); it still characterises no overall pattern and scores nothing.
   const twin = boot();
   {
     const tseed = [dvote(80, DKEY, "yea")];
@@ -538,14 +538,19 @@ cwin._recordDirectionIndex = undefined;
     const trow = twin.PDXConsistency.issueRows(DPID).filter((r) => r.key === DKEY)[0];
     const tres = twin.PDXConsistency.rowResult(trow);
     const tdir = twin._pdxRecordDirection(DPID, DKEY, { noun: { one: "vote", many: "votes" } });
-    eq(tdir.token, "record_thin", "one vote characterises nothing, member coverage or not");
-    eq(tdir.clause, "", "…and offers the row no clause to print");
+    eq(tdir.token, "record_uniform_thin", "one vote is an early signal");
+    eq(tdir.strengthTag, "Early signal", "…tagged as an early signal");
+    eq(tdir.characterised, false, "…and does not characterise an overall pattern");
+    eq(tdir.counted, false, "…and is not a counted deep record");
+    eq(tdir.clause, "it advanced it", "…while stating which way that one vote went");
     eq(tres.state, "thin", "the one-vote control is genuinely in the unscored state");
-    eq(tres.shape, "thin", "…and is still classified as thin, not as held-but-unjudged");
-    has(tres.why, "takes a clear side",
-      "…keeping the sentence that is true of a record this short");
-    ok(!/advanced it|cut against it|ran both ways/.test(tres.why),
-      "…and inventing no direction out of one vote");
+    eq(tres.shape, "unjudged", "…and is held but not judged against their stated position");
+    has(tres.why, "1 vote on file — it advanced it",
+      "…stating the single vote and its direction");
+    has(tres.why, "none of it has been judged against their stated position, so this row isn’t scored",
+      "…and saying plainly that this row is not scored");
+    ok(!/cut against it|ran both ways|strongly|\d+\s*%/i.test(tres.why),
+      "…without inventing a different or stronger direction out of one vote");
     eq(tres.pct, null, "…and still carrying no percentage");
   }
 }

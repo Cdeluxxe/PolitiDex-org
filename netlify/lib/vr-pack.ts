@@ -253,7 +253,25 @@ function measureIdent(externalIds: unknown) {
   // congress.gov before the BILLSTATUS XML: both are citable and both are already
   // on file, but one of them is a page a reader can actually read.
   const billUrl = str(x.congressGovUrl) || str(x.billStatusUrl);
-  if (!session && !readFrom && !readFromUrl && !officialTitle && !billUrl) return null;
+  // Board approvals: only appointment counts and the recorded vote cross the wire.
+  const rawBoard = x.boardRule;
+  let board: { governor: string; governorAppointed: number; sittingVoting: number; vote: string | null; appointeeVotes: { name: string; vote: string }[]; boardApproved: boolean } | null = null;
+  if (rawBoard && typeof rawBoard === 'object' && !Array.isArray(rawBoard)) {
+    const br = rawBoard as Record<string, unknown>;
+    if (typeof br.governor === 'string' && typeof br.governorAppointed === 'number' && typeof br.sittingVoting === 'number') {
+      const av = Array.isArray(br.appointeeVotes) ? br.appointeeVotes : [];
+      board = {
+        governor: br.governor,
+        governorAppointed: br.governorAppointed,
+        sittingVoting: br.sittingVoting,
+        vote: str(br.vote),
+        appointeeVotes: av.filter((v: any) => v && typeof v === 'object' && typeof v.name === 'string' && typeof v.vote === 'string').map((v: any) => ({ name: v.name as string, vote: v.vote as string })),
+        boardApproved: br.boardApproved !== false,
+      };
+    }
+  }
+  if (!session && !readFrom && !readFromUrl && !officialTitle && !billUrl && !board) return null;
+  if (board) return { session, readFrom, readFromUrl, officialTitle, billUrl, board };
   return { session, readFrom, readFromUrl, officialTitle, billUrl };
 }
 

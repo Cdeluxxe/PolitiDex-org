@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Tests for the Oklahoma State record (60th Oklahoma Legislature, 2025–2026):
- *  - Roster audit (roster-seats/oklahoma.js: 47 sitting Senators + 97 sitting Representatives + mark_tedford)
+ *  - Roster audit (roster-seats/oklahoma.js: 48 sitting Senators + 101 sitting Representatives + mark_tedford)
  *  - db/vr-oklahoma-bills.json schema, canonical issue keys, oklegislature.gov URLs, ZERO weights/levels/primary labels
  *  - db/ok-legislature-votes.json exact tally verification & departed member isolation (0 leakage to successors)
  *  - db/ok-legislature-audit.json 30/30 Tier 2 audit (15 House + 15 Senate, >=90% match, passed: true)
@@ -31,11 +31,11 @@ function test(name, fn) {
 
 console.log("Oklahoma State record tests:");
 
-test("roster-seats/oklahoma.js has 47 sitting Senators, 97 sitting Representatives, and mark_tedford", () => {
+test("roster-seats/oklahoma.js has 48 sitting Senators, 101 sitting Representatives, and mark_tedford", () => {
   const sen = Object.entries(rosterRows).filter(([, r]) => r.office === "Oklahoma State Senator");
   const rep = Object.entries(rosterRows).filter(([, r]) => r.office === "Oklahoma State Representative");
-  assert.equal(sen.length, 47);
-  assert.equal(rep.length, 97);
+  assert.equal(sen.length, 48);
+  assert.equal(rep.length, 101);
   assert.ok(rosterRows.hilbert_ok && rosterRows.hilbert_ok.district === "District 29");
   assert.ok(rosterRows.lonnie_paxton && rosterRows.lonnie_paxton.district === "District 23");
   assert.ok(rosterRows.julia_kirt && rosterRows.julia_kirt.district === "District 30");
@@ -68,7 +68,13 @@ test("db/vr-oklahoma-bills.json has 35-50 bills, documented _refused, canonical 
 test("db/ok-legislature-votes.json exact tallies, roster membership, and departed isolation (0 leakage)", () => {
   assert.equal(votes.state, "OK");
   assert.ok(Array.isArray(votes.rolls) && votes.rolls.length >= 80, "expected >=80 rolls");
-  const validIds = new Set(Object.keys(rosterRows));
+  // Members who left after the recorded rolls keep their own ids on those votes, so a voter
+  // may also be a Former Oklahoma legislator in cmp-data.js (roster-seats lists sitting members only).
+  const cmpWin = {};
+  new Function("window", fs.readFileSync(path.join(ROOT, "cmp-data.js"), "utf8"))(cmpWin);
+  const formerOk = (office) => Object.entries(cmpWin.CMP_DATA).filter(([, p]) => p.state === "Oklahoma" && p.office === "Former " + office).map(([id]) => id);
+  const validIds = new Set([...Object.keys(rosterRows),
+    ...formerOk("Oklahoma State Senator"), ...formerOk("Oklahoma State Representative")]);
   let matched = 0, departed = 0;
   for (const r of votes.rolls) {
     assert.ok(r.c === "H" || r.c === "S");

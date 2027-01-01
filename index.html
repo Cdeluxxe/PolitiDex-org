@@ -246,6 +246,7 @@
      /vote/… address the edge resolved) is already converted into the app's own
      hash by the time those modules boot and read location.hash. Existing hash
      links bypass it entirely. -->
+<script src="/official-date.js"></script>
 <script defer src="/share-links.js"></script>
 <script defer src="/bill-title-display.js"></script>
 <script defer src="/cmp-data.js"></script>
@@ -7329,10 +7330,10 @@ window.PDXLazy = (function () {
           if (cat === 'coverage') return p.followCoverage !== false;
           return true;
         }
-        function fmtRecordDate(iso) {
-          var d = new Date(String(iso).slice(0, 10) + 'T00:00:00Z');
+        function fmtRecordDate(iso, record) {
+          var d = new Date(String(iso));
           if (isNaN(d.getTime())) return String(iso).slice(0, 10);
-          return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+          return window.PDXOfficialDate.format(String(iso), record || {}, { month: 'short', day: 'numeric', year: 'numeric' }, undefined);
         }
         // The same id→label transform the email uses (labelForPoliticianId), so
         // a client can swap that derived name for the roster's display name
@@ -7420,7 +7421,7 @@ window.PDXLazy = (function () {
                 else data = { wc: 'url', href: r.sourceUrl || '' };
                 var rec = r.politicianId ? polRec(r.politicianId) : null;
                 var chamber = recordChamber(rec);
-                var kicker = (RECORD_KICKER[r.kind] || 'Record updated') + (r.date ? ' · ' + fmtRecordDate(r.date) : '') + (chamber ? ' · ' + chamber : '');
+                var kicker = (RECORD_KICKER[r.kind] || 'Record updated') + (r.date ? ' · ' + fmtRecordDate(r.date, r) : '') + (chamber ? ' · ' + chamber : '');
                 var title = recordHeadline(r.headline, rec && rec.name ? rec.name : (r.politicianId ? polName(r.politicianId) : ''), r.politicianId);
                 return itemRow({
                   ico: RECORD_ICO[r.kind] || '📜',

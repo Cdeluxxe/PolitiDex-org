@@ -88,7 +88,7 @@ section("1. state read path");
   eq(pg.source, "Open States / Georgia Legislature", "source named for the block");
   eq(pg.items[1].sourceUrl, "https://openstates.org/", "a non-http source URL is replaced, never emitted");
   eq(pg.items[2].sourceUrl, "https://www.legis.ga.gov/api/vote/1", "the stored official source URL is the link");
-  eq(pg.items[2].date, "2025-03-04", "date as a day");
+  eq(pg.items[2].date, "2025-03-04T12:00:00Z", "date retains its timestamp for the shared official-date formatter");
   eq(pg.kind, "state-legislature-votes", "payload says what it is");
   ok(d.calls.raw.length === 2, `one raw read per distinct raw_ref on the page (${d.calls.raw.length})`);
 
@@ -175,7 +175,7 @@ section("4. rendering");
   win.window = win; win.document = doc;
   const ctx = vm.createContext({ window: win, document: doc, console, setTimeout, clearTimeout, Promise, fetch: async () => ({ ok: false }), navigator: {}, history: { replaceState() {} }, location: win.location, sessionStorage: win.sessionStorage, localStorage: win.localStorage });
   let loaded = true;
-  try { vm.runInContext(src, ctx); } catch (e) { loaded = false; console.log("    load error:", e.message); }
+  try { vm.runInContext(read("official-date.js"), ctx); vm.runInContext(src, ctx); } catch (e) { loaded = false; console.log("    load error:", e.message); }
   const S = win.PDXStateVotes;
   ok(loaded && S && typeof S.rowHtml === "function", "voting-record.js exposes PDXStateVotes");
   if (S) {
@@ -202,12 +202,13 @@ section("4. rendering");
     ok(/Votes through Mar 6, 2025/.test(hThrough) && !/Updated/.test(hThrough), "with no ingest stamp, the header still names the newest vote day");
     ok(!/utah-first|equity/i.test(src.slice(src.indexOf("State legislature votes — display only"))), "no banned wording");
     eq(["Georgia State Representative", "New York State Assembly Member", "Virginia State House Delegate", "UT State Representative", "Nebraska State Senator"].map(S.isStateSeat), [true, true, true, true, true], "state legislature offices pass the gate");
-    eq(["U.S. Senator", "U.S. Representative", "Governor of Utah", "Former Georgia State Representative", "Candidate for State Senate", "Mayor of Atlanta"].map(S.isStateSeat), [false, false, false, false, false, false], "federal and other offices do not");
+    eq(["U.S. Senator", "U.S. Representative", "Governor of Utah", "Former U.S. Senator", "Former Governor of Utah", "Former Candidate for State Senate", "Candidate for State Senate", "Mayor of Atlanta"].map(S.isStateSeat), [false, false, false, false, false, false, false, false], "federal and other offices do not");
+    eq(["Former Georgia State Representative", "Former Delaware State Senator", "Former Oklahoma State Senator"].map(S.isStateSeat), [true, true, true], "former state legislators keep their state voting record");
   }
   const blk = src.slice(src.indexOf("State legislature votes — display only"));
   ok(/SV_RETRY_MS\s*=\s*\[700,\s*2000\]/.test(blk) && /r\.status >= 500 \? again\(\)/.test(blk), "a dropped request or a 5xx is retried twice; a 4xx is not");
   ok(!/IntersectionObserver|requestIdleCallback|addEventListener\('(scroll|touchstart|pointerdown|click)'/.test(blk.slice(0, blk.indexOf("window.PDXStateVotes = {"))
-    .replace(/addEventListener\('click', function \(ev\) \{\s*var b = ev\.target/, "")), "hydration needs no IntersectionObserver, idle callback, scroll or touch");
+    .replace(/addEventListener\('click', function \(ev\) \{[\s\S]*?\n        \}\);/, "")), "hydration needs no IntersectionObserver, idle callback, scroll or touch");
   const pf = readFileSync(join(ROOT, "profiles-full.js")).toString("latin1");
   ok(pf.indexOf("window._renderStateVotes(id, p)") > pf.indexOf("officialRecordSectionHtml(id)"), "the block mounts after the Official Record");
   ok(pf.indexOf("window._pdxInitStateVotes()") > pf.indexOf("window._pdxInitVotingRecord();"), "and hydrates after the voting record");

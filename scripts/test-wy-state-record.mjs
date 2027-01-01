@@ -246,6 +246,7 @@ section("4. client score uses the same math and floors; federal profiles do not 
   const ctx = vm.createContext({ window: win, document: doc, console, setTimeout: win.setTimeout, clearTimeout: win.clearTimeout, Promise, fetch: win.fetch, navigator: win.navigator, location: win.location, sessionStorage: win.sessionStorage, localStorage: win.localStorage });
   let loaded = true;
   try {
+    vm.runInContext(read("official-date.js"), ctx, { filename: "official-date.js" });
     vm.runInContext(read("stance-helpers.js"), ctx, { filename: "stance-helpers.js" });
     vm.runInContext(read("word-action.js"), ctx, { filename: "word-action.js" });
     vm.runInContext(read("voting-record.js"), ctx, { filename: "voting-record.js" });

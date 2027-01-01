@@ -520,3 +520,17 @@
     min-width: min(12rem, 70%);
   }
 }
+
+/* ── Data Centers group node (middle layer under Climate & Energy) ───────── */
+.pdxtree-dc { border: 1px solid rgba(46, 204, 113, .28); border-radius: 9px; padding: .25rem .35rem .4rem; background: rgba(46, 204, 113, .04); }
+.pdxtree-dchd { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; color: #d7f5e3; font-size: .74rem; }
+.pdxtree-dcn { font-weight: 600; letter-spacing: 0; text-transform: none; color: #8fa6c6; font-size: .66rem; }
+.pdxtree-dclist { margin: .35rem .1rem 0; font-size: .74rem; }
+.pdxtree-dclist > summary { cursor: pointer; color: #b9d4f2; font-weight: 700; padding: .25rem 0; }
+.pdxtree-dclist ul { list-style: none; margin: .2rem 0 0; padding: 0; display: flex; flex-direction: column; gap: .18rem; }
+.pdxtree-dclist-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .45rem; padding: .22rem .3rem; border-radius: 6px; background: rgba(255,255,255,.025); }
+.pdxtree-dclist-row a { color: #e6eefb; text-decoration: none; flex: 1 1 9rem; min-width: 0; overflow-wrap: anywhere; }
+.pdxtree-dclist-row a:hover, .pdxtree-dclist-row a:focus { text-decoration: underline; }
+.pdxtree-dclist-x { font-size: .6rem; text-transform: uppercase; letter-spacing: .06em; color: #8fa6c6; border: 1px solid rgba(143,166,198,.4); border-radius: 999px; padding: 0 .35rem; }
+.pdxtree-dclist-p { font-weight: 700; margin-left: auto; text-align: right; }
+.pdxtree-dclist-p.is-none { color: #8fa6c6; font-weight: 500; }

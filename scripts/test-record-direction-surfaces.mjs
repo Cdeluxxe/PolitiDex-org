@@ -410,25 +410,37 @@ has(PC.recordDirection.NOTE, "not a stated stance and not a score",
     "shallow split: and the clause states no side counts");
 }
 
-// ── 'thin' ───────────────────────────────────────────────────────────────────
-// A record IS on file. The count is honest; the direction is withheld, and the
-// reason is the token's own words rather than a second sentence invented here.
+// ── Small records: a signal, not a deep pattern ──────────────────────────────
+// Colt: "1 vote is still a signal, just not a big tell". One to three votes say
+// what those votes did, carry a strength tag, and remain neither a stated stance
+// nor a score. A single vote still characterises no overall pattern.
 for (const [key, why] of [[MIXED3, "a 3-vote 2-1 record"], [SOLO, "a single vote"]]) {
   const s = slot("recrep", key);
-  eq(s && s.state, "thin", `thin: ${why} lands in the thin state`);
-  eq(s && s.clause, "", `thin: ${why} states no direction`);
+  const i = idx("recrep", key);
+  const solo = key === SOLO;
+  eq(s && s.state, "speaks", `early signal: ${why} says what its votes did`);
+  eq(s && s.token, solo ? "record_uniform_thin" : "record_split", `early signal: ${why} keeps its small-record token`);
+  eq(s && s.clause, i.clause, `early signal: ${why} prints the index's clause`);
+  eq(s && s.clause, solo ? "it advanced it" : "they ran both ways", `early signal: ${why} states only what those votes did`);
+  eq(s && s.characterised, false, `early signal: ${why} characterises no overall pattern`);
+  eq(s && s.counted, false, `early signal: ${why} is not a counted deep record`);
+  eq(s && s.lead, solo ? "advances" : null, `early signal: ${why} names a leading side only when the votes agree`);
+  eq(i.strengthTag, solo ? "Early signal" : "Light record", `early signal: ${why} is tagged with its limited strength`);
   ok(s.total > 0, `thin: ${why} still reports that something is on file`);
   has(s.text, s.total + " vote", `thin: ${why} prints the count it does have`);
-  // THE TOKEN'S OWN WORDS, READ OFF THE TOKEN. The label was "Too thin to
-  // characterise" and is now "Thin read, not a deep pattern" — a depth read rather
-  // than a blanket refusal, because these same rows carry a Thin chip one click
-  // away. Asserted against _PDX_RD_TOKENS rather than a literal so this pin tests
-  // that the slot quotes the token, which is the property, and not which sentence
-  // the token currently holds.
-  has(s.text.toLowerCase(), THIN_LABEL.toLowerCase(), `thin: ${why} says why in the token's words`);
+  has(s.text.toLowerCase(), i.clause.toLowerCase(), `early signal: ${why} says why in the index's words`);
   ok(!/too thin to characterise/i.test(s.text),
     `thin: ${why} does not print the retired blanket refusal`);
-  eq(s.note, PC.recordDirection.NOTE_THIN, `thin: ${why} carries the too-thin disclosure`);
+  ok(!/\bstrongly\b|\d+\s*%/i.test(s.text), `early signal: ${why} prints neither a strong reading nor a score`);
+  eq(s.note, PC.recordDirection.NOTE, `early signal: ${why} carries the no-stated-position disclosure`);
+}
+// The genuinely thin cell is still retained: below the member coverage floor the
+// direction is withheld and the too-thin disclosure remains.
+{
+  const s = slot("thinrec", UNIFORM_KEY);
+  eq(s && s.state, "thin", "thin: below the coverage floor the slot stays thin");
+  has(s.text.toLowerCase(), THIN_LABEL.toLowerCase(), "thin: …and says why in the token's words");
+  eq(s.note, PC.recordDirection.NOTE_THIN, "thin: …and carries the too-thin disclosure");
 }
 // Suppressions are thin, not empty — the votes exist and are not being hidden,
 // they are being declined. Coverage floor, balance key and no-pole key all land
@@ -458,7 +470,7 @@ for (const [pid, key, reason] of [
 }
 // The three states are three different strings on the face of the cell.
 {
-  const three = [html("recrep", UNIFORM_KEY), html("recrep", MIXED3), html("recrep", NO_REC_KEY)];
+  const three = [html("recrep", UNIFORM_KEY), html("thinrec", UNIFORM_KEY), html("recrep", NO_REC_KEY)];
   ok(new Set(three).size === 3, "states: the three empty states render three different cells");
   has(three[0], "is-speaks", "states: the speaking cell is class-marked");
   has(three[1], "is-thin", "states: the thin cell is class-marked");
@@ -509,6 +521,16 @@ for (const [pid, key, reason] of [
     eq(s.judged, i.judged || 0, `parity: ${key} — with the row's own judged count`);
     eq(s.total, i.total || 0, `parity: ${key} — and the row's own inventory count`);
     if (i.clause) spoke++; else silent++;
+  }
+  // Small records now speak above the coverage floor, so the silent side also
+  // reads the member below that floor.
+  for (const key of Object.keys(LABELS)) {
+    if (silent >= 4) break;
+    const i = idx("thinrec", key);
+    const s = slot("thinrec", key);
+    eq(s.state === "speaks", !!i.clause, `parity: ${key} on a member below the coverage floor — the slot speaks exactly when the row would`);
+    eq(s.token, i.token, `parity: ${key} on a member below the coverage floor — on the row's own token`);
+    if (!i.clause) silent++;
   }
   ok(spoke >= 4, "parity: the comparison covers several speaking issues");
   ok(silent >= 4, "parity: and several the row declines to characterise");

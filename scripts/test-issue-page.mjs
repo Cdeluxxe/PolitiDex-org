@@ -649,7 +649,7 @@ const MUTANTS = [
     (s) => s.replace("return plural(c.measures, 'measure') + ' on file' +",
                      "return Math.round(100 * c.rolls / (c.measures || 1)) + '% voted · ' + plural(c.measures, 'measure') + ' on file' +")],
   ["the empty key loses its scope sentence",
-    (s) => s.split("esc(s.defined ? s.inn : noDef())").join("''")],
+    (s) => s.split("esc(s.defined ? s.inn : (s.def || noDef()))").join("''")],
   ["the gate lets any slug through",
     (s) => s.replace("if (!k || !/^[A-Za-z0-9_-]+$/.test(k)) return false;", "if (!k) return false; return true;")],
 ];

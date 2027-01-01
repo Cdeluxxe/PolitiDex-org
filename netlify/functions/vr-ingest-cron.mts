@@ -65,7 +65,7 @@ async function reconcile(): Promise<any> {
   if (swEnv.VR_RECONCILE_DISABLED === "1") return { skipped: "VR_RECONCILE_DISABLED=1" };
   try {
     const r = await reconcileAndRefresh({ limit: Number(process.env.VR_RECONCILE_LIMIT || 200) });
-    return { rollcalls: r.rollcalls, compared: r.compared, updated: r.updated, protectedByCorrection: r.protectedByCorrection, packsWritten: r.packsWritten, skipped: r.skipped, errors: r.errors.slice(0, 10) };
+    return { rollcalls: r.rollcalls, compared: r.compared, updated: r.updated, protectedByCorrection: r.protectedByCorrection, packsWritten: r.packsWritten, skipped: r.skipped, mappedCatchup: r.mappedCatchup && ("error" in r.mappedCatchup ? r.mappedCatchup : { rollcalls: r.mappedCatchup.rollcalls, inserted: r.mappedCatchup.inserted, totalsUpdated: r.mappedCatchup.totalsUpdated, rolls: r.mappedCatchup.rolls.slice(0, 20), errors: r.mappedCatchup.errors.slice(0, 10) }), errors: r.errors.slice(0, 10) };
   } catch (e: any) {
     return { error: e?.message || String(e) };
   }

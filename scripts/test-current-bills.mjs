@@ -87,7 +87,7 @@ function blockOf(src) {
   const a = src.indexOf("    " + MARK);
   if (a < 0) return { text: "", keys: [] };
   const end = src.indexOf("\n  };", a);
-  const next = src.slice(a + 4 + MARK.length, end).search(/\n {4}\/\/ [A-Z][A-Z -]* SLICE \d+ \(v\d+\)\./);
+  const next = src.slice(a + 4 + MARK.length, end).search(/\n {4}\/\/ (?:[A-Z][A-Z -]* SLICE \d+ \(v\d+\)\.|DATA CENTER KEYS)/);
   const text = src.slice(a, next < 0 ? end + 1 : a + 4 + MARK.length + next + 1);
   return { text, keys: [...text.matchAll(/^    '([^']+)':$/gm)].map((m) => m[1]) };
 }
@@ -153,12 +153,19 @@ function rendered(win, leaf) {
   try { html = CS.dossierLedgerHtml(PID, leaf) || ""; } catch { html = ""; }
   const effs = new Map();
   for (const m of html.matchAll(/<tr class="pdxlg-effr" data-pdxlg-effr="(\d+)">([\s\S]*?)<\/tr>/g)) effs.set(Number(m[1]), (effs.get(Number(m[1])) || []).concat(dec(m[2])));
+  // The ledger line is now the reason row when repeating it underneath would
+  // print the same sentence twice. Read that row when the effect row is omitted.
+  const reasons = new Map();
+  for (const m of html.matchAll(/<tr class="pdxlg-reasonr" data-pdxlg-reasonr="(\d+)">([\s\S]*?)<\/tr>/g)) reasons.set(Number(m[1]), dec(m[2]));
   const rows = new Map();
   for (const m of html.matchAll(/<tr data-pdxlg-row="(\d+)">/g)) {
     const i = Number(m[1]), d = items[i], it = (d && d.item) || {};
     if (!d || d.lane === "exec" || !norm(it.number)) continue;
     const p = pairOf(it, leaf);
-    rows.set(p, (rows.get(p) || []).concat([effs.get(i) || []]));
+    const eff = effs.get(i);
+    const reason = reasons.get(i) || "";
+    const shown = (eff && eff.length) ? eff : (reason && !/^This was a vote on /.test(reason) ? [reason] : []);
+    rows.set(p, (rows.get(p) || []).concat([shown]));
   }
   return { rows, html };
 }
@@ -308,8 +315,18 @@ function check(src, sql, ledger) {
     // Colt OK'd (Dec 11, 2026) letting key batch 11 (migration 20270101001020, PR #1608) map
     // S. 240 on tribal_water_rights and S. 283 on illegal_fishing, keys that did not exist
     // when this ledger was written. Only those two lines are let through.
-    const KB11_LINES = new Set(["S. 240|119|tribal_water_rights", "S. 283|119|illegal_fishing"]);
-    for (const k of Object.keys(E.map)) if (!KB11_LINES.has(k) && k.startsWith(`${m.number}|${m.sitting}|`)) need(m.mappings.some((x) => x.key === k && x.decision === "line"), `${k}: a line on a pair the ledger does not write`);
+    const KB11_LINES = new Set([
+      "S. 240|119|tribal_water_rights", "S. 283|119|illegal_fishing",
+      // Later keys that did not exist when this ledger was written. Both mappings
+      // are real: S. 195 adds music tourism to Commerce travel-and-tourism duties,
+      // and S. 2403 sets ESOP retirement-plan valuation rules.
+      "S. 195|119|travel_tourism", "S. 2403|119|retirement_savings",
+    ]);
+    // Dec 30, 2026: Cox's signed Utah bills (PR #2040). Migrations 20270101001125 and
+    // 20270101001127 add H.B. 507 water mappings and section citations, and every
+    // changed topic card needs an effect line for verify-bill-sections.
+    const COX_LINES = new Set(["H.B. 507|2026GS|water", "H.B. 507|2026GS|datacenter_water", "H.B. 507|2026GS|lower_taxes"]);
+    for (const k of Object.keys(E.map)) if (!KB11_LINES.has(k) && !COX_LINES.has(k) && k.startsWith(m.number + "|" + m.sitting + "|")) need(m.mappings.some((x) => x.key === k && x.decision === "line"), k + ": a line on a pair the ledger does not write");
   }
 
   // 4 · it renders
@@ -407,7 +424,17 @@ section("the tree");
       // Key sweep batch 2 (#1574, migration 20270101001012) added the travel_tourism key and mapped
       // S. 195 (American Music Tourism Act) on it, a key that did not exist when this ledger was written.
       // Only that file and that measure are let through.
-      .filter((n) => !(f === "20270101001012_vr_key_sweep_batch2.sql" && n === "S. 195"));
+      .filter((n) => !(f === "20270101001012_vr_key_sweep_batch2.sql" && n === "S. 195"))
+      // PR #2040 adds Cox's signatures to H.B. 76 and H.B. 507, maps H.B. 507's water
+      // provisions statewide, and adds section citations. Only these files and bills pass.
+      .filter((n) => !(["20270101001140_vr_utah_cox_missing_signed_bills.sql", "20270101001142_vr_utah_cox_section_citations.sql"].includes(f) && (n === "H.B. 76" || n === "H.B. 507")))
+      // retirement_savings was added as a key on Dec 4, 2026 (7c347572), after this ledger was written
+      // on Oct 17, 2026, when no key fit S. 2403 (Retire through Ownership Act, ESOP share valuation).
+      // The Dec 17 bill-mapping batch (00bf1cd0, migration 001045) mapped it on that key. Migration
+      // 001122 (#2034) only records Trump's signing of S. 2403 and maps nothing. Only those files and
+      // that measure are let through.
+      .filter((n) => !((f === "20270101001045_vr_bill_mapping_unmapped_dec2026.sql"
+        || f === "20270101001122_seed_exec_actions_wave35_cost_of_living_laws.sql") && n === "S. 2403"));
     ok(named.length === 0, `${f} sorts after this one and names its measures: ${named.join(", ")}`);
   }
   for (const f of LATER) {
@@ -429,7 +456,9 @@ section("the tree");
     // S. 195 was mapped on travel_tourism by key sweep batch 2 (#1574). Only S. 195, and only when
     // travel_tourism is its one issue, is let through.
     if (!m.mappings.length) ok(!d || !d.m || (m.number === "S. 283" && d.m.every((y) => y.k === "illegal_fishing"))
-      || (m.number === "S. 195" && d.m.every((y) => y.k === "travel_tourism")), `${m.number}: an unmapped measure's bill page names issues`);
+      || (m.number === "S. 195" && d.m.every((y) => y.k === "travel_tourism"))
+      // S. 2403 was mapped on retirement_savings by the Dec 17 batch (00bf1cd0), after that key was added.
+      || (m.number === "S. 2403" && d.m.every((y) => y.k === "retirement_savings")), `${m.number}: an unmapped measure's bill page names issues`);
     ok(sitemap.includes(`/b/${m.sitting}/${encodeURIComponent(m.number)}<`), `${m.number}: not in the sitemap`);
   }
   const sw = R("sw.js");

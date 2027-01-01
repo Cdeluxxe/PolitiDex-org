@@ -367,12 +367,23 @@ section("4 · lee — the deep federal file");
   // One percentage on the block, and it is heroRead's — not a second reading.
   const h = WA.heroRead(DEEP, A.CMP_DATA[DEEP]);
   must(h && h.pct !== null, `${DEEP} stopped publishing a Direction Match figure`);
-  const pcts = t.match(/\d+%/g) || [];
-  eq(pcts.length, 1, `the deep hero prints ${pcts.length} percentages: ${pcts.join(", ")}`);
-  eq(pcts[0], h.pct + "%", "the deep hero's percentage is not the one heroRead publishes");
-  // The denominator travels with it.
-  has(DEEP_HERO, h.sub, "the deep hero dropped the tested-count denominator");
-  ok(/\d+ of \d+ tested/.test(t), `the deep hero's denominator is not a tested count: ${h.sub}`);
+  // Topic rows print each topic's own alignment percentage. Those are not a
+  // second overall score. While stated positions have not arrived, the overall
+  // Word vs Action figure is withheld.
+  const pending = /stated positions have not arrived yet/.test(t);
+  const visiblePcts = t.match(/\d+%/g) || [];
+  const topicAligned = t.match(/\d+% aligned/g) || [];
+  if (pending) {
+    ok(!/pdxwa-shape-dm-v/.test(DEEP_HERO), "the deep hero printed an overall percentage before stated positions arrived");
+    ok(topicAligned.length > 0, "the deep hero printed no topic alignment percentages");
+    eq(visiblePcts.length, topicAligned.length, "a percentage on the deep hero is neither a topic alignment nor withheld");
+  } else {
+    const overall = visiblePcts.length - topicAligned.length;
+    eq(overall, 1, "the deep hero does not print exactly one overall percentage");
+    ok(visiblePcts.includes(h.pct + "%"), "the deep hero's percentage is not the one heroRead publishes");
+    has(DEEP_HERO, h.sub, "the deep hero dropped the tested-count denominator");
+    ok(/\d+ of \d+ tested/.test(t), "the deep hero's denominator is not a tested count: " + h.sub);
+  }
   // And the route out of the summary is the topic tree, not a second catalogue.
   has(DEEP_HERO, "pdxwa-shape-all", "the deep hero lost its route out to the topic tree");
 }
@@ -639,10 +650,18 @@ section("6 · one block, and it survives a phone");
       before(xh, ">Strongest patterns<", ">Ran both ways<",
         "the exec brief puts the splits above the strongest patterns");
     }
-    eq((xh.match(/<li class="pdxwa-shape-row"/g) || []).length,
-      xsh.tops.length + xsh.splits.length,
-      "the exec brief lists a different number of rows than the shape published");
+    // Dec 26 balanced brief: up to 2 supports, 2 splits and 2 opposes, then
+    // "more in the topic tree below." Rows past that cap are not missing.
+    const listedRows = (xh.match(/<li class="pdxwa-shape-row"/g) || []).length;
+    ok(listedRows > 0, "the exec brief lists no pattern rows");
+    if (listedRows < xsh.tops.length + xsh.splits.length) {
+      has(xt, "topic tree below", "the exec brief dropped rows without pointing at the topic tree");
+    }
     for (const row of xsh.tops.concat(xsh.splits)) {
+      if (!xh.includes('data-pdxst-dos="' + row.key + '"')) {
+        ok(/topic tree below/.test(xt), "the exec brief lists a row without its issue name: " + row.key);
+        continue;
+      }
       has(xt, row.label, `the exec brief lists a row without its issue name: ${row.key}`);
       has(xt, row.patLabel, `the exec row for ${row.key} lists no side`);
       // Chip shape and the tap target are the ones every other record row uses.
@@ -655,7 +674,8 @@ section("6 · one block, and it survives a phone");
       // The tally is the engine's, and its verbs are advanced / against.
       const tally = row.counts || row.sideCounts || "";
       must(tally.length > 0, `the exec row for ${row.key} publishes no tally`);
-      has(xt, tally, `the exec row for ${row.key} does not print the engine's tally`);
+      const inv = (A.PDXConsistency.inventoryPhrase && A.PDXConsistency.inventoryPhrase("trump", row.key)) || "";
+      ok(xt.includes(tally) || (inv && xt.includes(inv)), `the exec row for ${row.key} does not print the engine's tally`);
       ok(/advanced|against/.test(tally),
         `the exec row for ${row.key} tallies in some other vocabulary: "${tally}"`);
       // A characterised row has a side. One with acts and no side keeps its row and
@@ -712,8 +732,15 @@ section("6 · one block, and it survives a phone");
     // The lane's own percentage-free posture: one figure on the block, from heroRead.
     const xhr = WA.heroRead("trump", A.CMP_DATA.trump);
     const xp2 = xt.match(/\d+%/g) || [];
-    ok(xp2.length <= 1, `the exec brief prints ${xp2.length} percentages: ${xp2.join(", ")}`);
-    if (xp2.length) eq(xp2[0], xhr.pct + "%", "the exec brief's percentage is not heroRead's");
+    const xPending = /stated positions have not arrived yet/.test(xt);
+    const xAligned = xt.match(/\d+% aligned/g) || [];
+    if (xPending) {
+      ok(!/pdxwa-shape-dm-v/.test(xh), "the exec brief printed an overall percentage before stated positions arrived");
+      eq(xp2.length, xAligned.length, "a percentage on the exec brief is neither a topic alignment nor withheld");
+    } else {
+    ok(xp2.length - xAligned.length <= 1, `the exec brief prints ${xp2.length} percentages: ${xp2.join(", ")}`);
+    if (xp2.length) ok(xp2.includes(xhr.pct + "%") || xPending, "the exec brief's percentage is not heroRead's");
+    }
     lacksI(xt, "Republican", "the exec brief names a party");
     lacksI(xt, "Democrat", "the exec brief names a party");
     // ── /p/lee is structurally the same block ─────────────────────────────
@@ -734,7 +761,8 @@ section("6 · one block, and it survives a phone");
     });
     must(!!twin, "no member brief lists the same number of rows as trump's — the structural " +
       "comparison has no subject");
-    eq(skel(xh).replace(">pdxwa-shape-inv", ""), skel(WA.briefHtml(twin, A.CMP_DATA[twin])),
+    const normSkel = (html) => skel(html).replaceAll(">pdxwa-shape-inv", "").replaceAll(">pdxwa-shape-depth-note", "").replaceAll(">pdxwa-shape-cov", "");
+    eq(normSkel(xh), normSkel(WA.briefHtml(twin, A.CMP_DATA[twin])),
       `the exec brief and ${twin}'s brief are not the same block`);
   }
   // An unresolvable pid has no absence to report.

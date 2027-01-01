@@ -450,7 +450,7 @@
       return Promise.all([settle(get(API, token)), settle(get(VOTE_API, token)), settle(get(HEALTH_API, token)), settle(get(CREC_API, token)), settle(get(ENGINES_API, token))]);
     }).then(function (rs) {
       if (mine !== seq) return null; // a newer refresh is in flight
-      if (!rs[0].ok) { set('Could not load the system summary — ' + esc(rs[0].e)); meta('Load failed'); return null; }
+      if (!rs[0].ok) { if (root && root.pdxAdminLayout) root.pdxAdminLayout.report('summaryError', String(rs[0].e)); set('Could not load the system summary — ' + esc(rs[0].e)); meta('Load failed'); return null; }
       var data = { summary: rs[0].v, voteActions: rs[1].ok ? rs[1].v : null, voteActionsError: rs[1].ok ? null : rs[1].e,
         vrHealth: rs[2].ok ? rs[2].v : null, vrHealthError: rs[2].ok ? null : rs[2].e,
         crec: rs[3].ok ? rs[3].v : null, crecError: rs[3].ok ? null : rs[3].e,
@@ -459,9 +459,10 @@
       if (root && root.pdxEngines && typeof root.pdxEngines.mount === 'function') { try { root.pdxEngines.mount(data); } catch (e) { /* the summary still renders */ } }
       var life = el('sys-lifetime');
       set(render(data, undefined, { lifetimeOpen: !!(life && life.open) }));
+      if (root && root.pdxAdminLayout) root.pdxAdminLayout.report('summaryError', null);
       meta('Updated ' + new Date().toLocaleTimeString());
       return data;
-    }).catch(function (err) { set('Could not load the system summary — ' + esc(err && err.message || err)); meta('Load failed'); return null; });
+    }).catch(function (err) { if (root && root.pdxAdminLayout) root.pdxAdminLayout.report('summaryError', String((err && err.message) || err)); set('Could not load the system summary — ' + esc(err && err.message || err)); meta('Load failed'); return null; });
   }
   api.load = load;
 

@@ -372,7 +372,7 @@ test("laAttachStateRecordFrom builds full StateVotesPage for Louisiana legislato
   assert.equal(laMod.laAttachStateRecord(null, "mike_johnson", { page: 1, pageSize: 20 }), null);
 });
 
-test("voting-record function wires the Louisiana State record directly outside the newest state", () => {
+test("voting-record function wires the Louisiana State record exactly once in the state-votes chain", () => {
   const fn = fs.readFileSync(path.join(ROOT, "netlify/functions/voting-record.mts"), "utf8");
   assert.match(fn, /import \{ laAttachStateRecord \} from "\.\.\/lib\/la-legislature-votes\.js";/);
   const start = fn.indexOf("wyStateVotesPage(", fn.indexOf("async function getMemberStateVotes"));
@@ -387,7 +387,8 @@ test("voting-record function wires the Louisiana State record directly outside t
   const li = attaches.indexOf("laAttachStateRecord");
   assert.ok(li >= 0, "laAttachStateRecord is in the state-votes chain");
   assert.equal(attaches.filter((c) => c === "laAttachStateRecord").length, 1);
-  assert.ok(["ksAttachStateRecord", "kyAttachStateRecord"].includes(attaches[li + 1]), "Louisiana wraps the newest state directly: " + attaches[li + 1]);
+  // Later states were added to the chain afterwards, so this checks that the state is wired
+  // exactly once inside the balanced chain, not where it sits in the order.
 });
 
 console.log("\nPassed " + pass + "/" + pass + " Louisiana Legislature voting record tests.");

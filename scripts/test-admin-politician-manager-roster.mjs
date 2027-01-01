@@ -225,7 +225,7 @@ await t('the real roster loads and paints a capped list with the full count', as
 });
 
 // ═════════════════════ 3 · page order ═════════════════════
-await t('page order is System Summary → Engine Health → Generator Suggestions → Politician Manager', () => {
+await t('page order is Review Queue → Alerts → System Summary → Engine Health → Generator Suggestions → Compass Demand Gaps → Politician Manager', () => {
   const html = readFileSync(path.join(root, 'admin.html'), 'utf8');
   const tpl = html.indexOf('<template id="pdx-admin-tools">'), end = html.indexOf('</template>', tpl);
   const sum = html.indexOf('id="sys-summary"');
@@ -237,7 +237,7 @@ await t('page order is System Summary → Engine Health → Generator Suggestion
   // other section follows the manager inside the template.
   assert.equal(html.indexOf('<section id="database-expansion"'), -1, 'the bulk import section is still on the page');
   const sections = [...html.slice(tpl, end).matchAll(/<section id="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(sections, ['system-summary-section', 'vr-health', 'suggestions', 'politician-manager']);
+  assert.deepEqual(sections, ['pipeline-two', 'admin-alerts', 'system-summary-section', 'vr-health', 'suggestions', 'compass-gaps', 'politician-manager']);
   // Nothing else stands between the summary and Engine Health.
   const between = html.slice(sum, vr);
   assert.ok(!/<section id="/.test(between.slice(between.indexOf('</section>'))), 'a section sits between System Summary and Engine Health');

@@ -172,7 +172,7 @@
       '.vr-scope-badge{font-weight:700;letter-spacing:.02em;}',
       '.vr-scope-badge.is-focused{background:rgba(45,212,191,.13);border-color:rgba(45,212,191,.38);color:#99f6e4;}',
       '.vr-scope-badge.is-omnibus{background:rgba(196,181,253,.14);border-color:rgba(196,181,253,.38);color:#ddd6fe;}',
-      '.vr-stage-pill{display:inline-flex;align-items:center;gap:.24rem;font-size:.67rem;font-weight:700;letter-spacing:.02em;color:#fde68a;background:rgba(245,200,66,.12);border:1px solid rgba(245,200,66,.34);border-radius:999px;padding:.08rem .46rem;white-space:nowrap;}',
+      '.vr-stage-pill{display:inline-flex;align-items:center;gap:.24rem;font-size:.67rem;font-weight:700;letter-spacing:.02em;color:#fde68a;background:rgba(245,200,66,.12);border:1px solid rgba(245,200,66,.34);border-radius:.65rem;padding:.08rem .46rem;white-space:normal;overflow-wrap:normal;word-break:normal;max-width:100%;box-sizing:border-box;flex-shrink:1;}',
       '.vr-bill-cluster{border:1px solid rgba(147,197,253,.2);border-radius:.75rem;padding:.45rem .5rem .35rem;margin-bottom:.55rem;background:rgba(15,23,42,.38);}',
       '.vr-bill-cluster-head{display:flex;align-items:center;justify-content:space-between;gap:.4rem;flex-wrap:wrap;font-size:.71rem;font-weight:700;color:#93c5fd;margin:0 0 .4rem;padding:0 .15rem;}',
       '.vr-bill-cluster-sub{font-weight:500;color:#8fa4c6;font-size:.68rem;}',
@@ -323,6 +323,9 @@
          unevenly or squishing, and give the chip row a stable height so its scroll
          padding never collapses the layout. */
       '@media (max-width:480px){.vr-controls{gap:.4rem;}.vr-controls .vr-select,.vr-controls .vr-date{flex:1 1 8.5rem;min-width:0;}.vr-chips{scrollbar-width:none;}.vr-chips::-webkit-scrollbar{display:none;}}',
+      /* Narrow screens: every branch uses this same record card. Put the verdict badge
+         below the title and let its text wrap inside the card. */
+      '@media (max-width:600px){details.vr-card>summary.vr-card-sum{min-width:0;}details.vr-card>summary.vr-card-sum>.vr-card-sum-row{display:contents;}details.vr-card>summary.vr-card-sum .vr-card-sum-left{order:0;max-width:100%;min-width:0;}details.vr-card>summary.vr-card-sum>.vr-card-sum-title{order:1;white-space:normal;overflow:visible;overflow-wrap:anywhere;}details.vr-card>summary.vr-card-sum>.pdx-board-explanation{order:2;}details.vr-card>summary.vr-card-sum .vr-card-sum-right{order:3;width:100%;max-width:100%;min-width:0;flex:1 1 auto;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;box-sizing:border-box;}details.vr-card>summary.vr-card-sum .vr-card-sum-right .vr-verdict-stack{flex:1 1 0;min-width:0;max-width:100%;align-items:flex-start;text-align:left;overflow-wrap:anywhere;box-sizing:border-box;}details.vr-card>summary.vr-card-sum .vr-card-sum-right .vr-verdict-scope{max-width:100%;overflow-wrap:anywhere;}details.vr-card>summary.vr-card-sum .vr-card-sum-right .vr-verdict,details.vr-card>summary.vr-card-sum .vr-card-sum-right .vr-spread{white-space:normal;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;}details.vr-card>summary.vr-card-sum .vr-card-sum-right .vr-card-chev{margin-left:auto;flex:none;}}',
       /* Respect reduced-motion: no transitions on interactive vr elements */
       '@media (prefers-reduced-motion:reduce){#pdx-voting-record *{transition:none!important;animation:none!important;scroll-behavior:auto!important;}}'
     ].join('');
@@ -379,11 +382,82 @@
     // later attempt re-fetches from scratch.
     _timeoutMs: 12000,
 
+    // An unfiltered first page, keyed only by pageSize. Anything with a filter,
+    // a sort, or a later page is a different read and is not reused here.
+    _plainPageSize: function (qs) {
+      var m = /^\?(?:page=1&)?pageSize=(\d+)$/.exec(String(qs || ''));
+      return m ? Number(m[1]) : null;
+    },
+
+    _reshapeMemberPage: function (data, pageSize) {
+      if (!data || !Array.isArray(data.items)) return data;
+      var srcSize = Number(data.pageSize) || data.items.length;
+      var complete = data.hasMore !== true;
+      if (srcSize < pageSize && !complete) return undefined;
+      var items = data.items.length > pageSize ? data.items.slice(0, pageSize) : data.items.slice();
+      var total = Number(data.total);
+      if (!isFinite(total)) total = data.items.length;
+      var out = {};
+      for (var k in data) if (Object.prototype.hasOwnProperty.call(data, k)) out[k] = data[k];
+      out.items = items;
+      out.page = 1;
+      out.pageSize = pageSize;
+      out.total = total;
+      out.totalPages = Math.max(1, Math.ceil(total / pageSize));
+      out.hasMore = pageSize < total;
+      return out;
+    },
+
+    // One member read can answer another page size of the same unfiltered first
+    // page: a smaller page is the front of a larger one, and a larger page can
+    // be taken from a smaller one only when that smaller one already holds the
+    // whole record.
+    _reuseMemberPage: function (id, qs) {
+      var want = this._plainPageSize(qs);
+      if (!want) return null;
+      var self = this;
+      var best = null, bestSize = 0, smaller = null, smallerSize = 0;
+      this._cache.forEach(function (promise, key) {
+        if (key.indexOf(id + '?') !== 0) return;
+        var otherQs = key.slice(id.length);
+        var size = self._plainPageSize(otherQs);
+        if (!size || otherQs === qs) return;
+        if (size >= want && (best == null || size < bestSize)) { best = promise; bestSize = size; }
+        else if (size < want && size > smallerSize) { smaller = promise; smallerSize = size; }
+      });
+      if (best) {
+        return best.then(function (data) {
+          if (!data) return undefined;
+          return self._reshapeMemberPage(data, want);
+        });
+      }
+      if (smaller) {
+        return smaller.then(function (data) {
+          if (!data) return undefined;
+          return self._reshapeMemberPage(data, want);
+        });
+      }
+      return null;
+    },
+
     fetchMember: function (id, opts) {
       id = canonPid(id);
       var qs = this._query(opts);
       var key = id + qs;
       if (this._cache.has(key)) return this._cache.get(key);
+      var reused = this._skipReuse ? null : this._reuseMemberPage(id, qs);
+      if (reused) {
+        var selfReuse = this;
+        var shared = reused.then(function (data) {
+          if (data !== undefined) return data;
+          selfReuse._cache.delete(key);
+          selfReuse._skipReuse = true;
+          try { return selfReuse.fetchMember(id, opts); }
+          finally { selfReuse._skipReuse = false; }
+        });
+        this._cache.set(key, shared);
+        return shared;
+      }
       var url = API_BASE + '/member/' + encodeURIComponent(id) + qs;
       // Claim this member's row in _records for the live endpoint, at REQUEST
       // time rather than on arrival. The offline pack is a snapshot and can be
@@ -755,6 +829,18 @@
       this._execProfileCache[key] = { raw: raw, len: raw.length, value: value };
       return value;
     },
+    BOARD_APPROVAL_WEIGHT: (typeof window !== 'undefined' && typeof window.BOARD_APPROVAL_WEIGHT === 'number') ? window.BOARD_APPROVAL_WEIGHT : 0.5,
+    usesGovernorLenses: function (id) {
+      if (!id) return false;
+      var key = canonPid(id);
+      var p = null;
+      try { p = (window.CMP_DATA && (window.CMP_DATA[key] || window.CMP_DATA[id])) ||
+                  (window.PROFILES && (window.PROFILES[key] || window.PROFILES[id])) || null; } catch (e) {}
+      var office = p ? String(p.office || p.title || '').toLowerCase().trim() : '';
+      if (!office) return false;
+      if (/vice[ -]president|lieutenant|lt\.?\s*governor|senate|house|board|council|commission|judge|justice|candidate|nominee|representative|congress|legislat/.test(office)) return false;
+      return /\bgovernor\b/.test(office);
+    },
     isBillDecision: function (r) {
       if (!r || r.kind === 'vote') return false;
       var vals = [r.actionClass, r.actionType, r.action, r.position, r.measureType === 'veto' ? 'veto' : ''];
@@ -762,6 +848,140 @@
         if (/^(signed|vetoed|gov_signed|gov_vetoed|signed_law|vetoed_law|line_item_vetoed|veto)$/.test(String(vals[i] || '').toLowerCase().trim())) return true;
       }
       return false;
+    },
+    isExcludedBoardApproval: function (r) {
+      if (!r || r.kind === 'vote') return false;
+      if (typeof window !== 'undefined' && typeof window._pdxIsExcludedBoardApproval === 'function') {
+        return window._pdxIsExcludedBoardApproval(r);
+      }
+      return false;
+    },
+    isBoardApproval: function (r) {
+      if (!r || r.kind === 'vote') return false;
+      if (typeof window !== 'undefined' && typeof window._pdxIsBoardApproval === 'function') {
+        return window._pdxIsBoardApproval(r);
+      }
+      var t = String(r.actionType || r.action || r.position || '').trim().toLowerCase().replace(/[\s-]+/g, '_');
+      if (t === 'board_approved') return true;
+      var mt = String(r.measureType || '').trim().toLowerCase().replace(/[\s-]+/g, '_');
+      return mt === 'board_approval';
+    },
+    isGovernorOrder: function (r) {
+      if (!r || r.kind === 'vote') return false;
+      if (this.isBillDecision(r) || this.isBoardApproval(r) || this.isExcludedBoardApproval(r)) return false;
+      return rwIsExecItem(r);
+    },
+    _VALID_GOV_LENSES: {
+      gov_ordered: 1, gov_board: 1,
+      gov_signed_ordered: 1, gov_signed_board: 1, gov_ordered_board: 1
+    },
+    governorLensFlags: function (lens) {
+      var l = String(lens || 'all');
+      if (l === 'bundled' || l === 'gov_signed') return { signed: true, ordered: false, board: false };
+      if (l === 'gov_ordered') return { signed: false, ordered: true, board: false };
+      if (l === 'gov_board') return { signed: false, ordered: false, board: true };
+      if (l === 'gov_signed_ordered') return { signed: true, ordered: true, board: false };
+      if (l === 'gov_signed_board') return { signed: true, ordered: false, board: true };
+      if (l === 'gov_ordered_board') return { signed: false, ordered: true, board: true };
+      return { signed: true, ordered: true, board: true };
+    },
+    governorLensFromFlags: function (f) {
+      if (!f) return 'bundled';
+      var s = !!f.signed, o = !!f.ordered, b = !!f.board;
+      if (s && o && b) return 'all';
+      if (s && o && !b) return 'gov_signed_ordered';
+      if (s && !o && b) return 'gov_signed_board';
+      if (!s && o && b) return 'gov_ordered_board';
+      if (s && !o && !b) return 'bundled';
+      if (!s && o && !b) return 'gov_ordered';
+      if (!s && !o && b) return 'gov_board';
+      return 'bundled';
+    },
+    // Minority-appointed boards (Colt, Dec 31 2026): when the governor appointed
+    // a majority of a board's sitting voting members, the whole board approval
+    // counts. When the governor appointed only a minority, only the votes of the
+    // governor's own appointees count, taken from official minutes or roll calls:
+    // yes advances the measure, no opposes it, abstain or absent counts nothing.
+    // Input: { governorName, boardName, sittingVoting, governorAppointed,
+    //          appointeeVotes: [{ name, vote }], boardApproved }
+    // Output: { mode, counts, entries: [{ name, vote, advances }], explanation }
+    boardAppointeeRule: function (input) {
+      var o = input || {};
+      var sitting = Number(o.sittingVoting) || 0;
+      var appointed = Number(o.governorAppointed) || 0;
+      var gov = String(o.governorName || 'the governor');
+      var board = String(o.boardName || 'the board');
+      if (!(sitting > 0) || appointed < 0 || appointed > sitting) {
+        return { mode: 'unknown', counts: false, entries: [], explanation: 'Official records do not show how many sitting members of ' + board + ' ' + gov + ' appointed.' };
+      }
+      if (appointed * 2 > sitting) {
+        var approved = o.boardApproved !== false;
+        return {
+          mode: 'majority', counts: approved, entries: [],
+          explanation: gov + ' appointed ' + appointed + ' of ' + sitting + ' voting members of ' + board + ', a majority, so the whole board approval counts toward ' + gov + '\u2019s record.'
+        };
+      }
+      var votes = Array.isArray(o.appointeeVotes) ? o.appointeeVotes : [];
+      var entries = [], yes = 0, no = 0, skipped = 0;
+      for (var i = 0; i < votes.length; i++) {
+        var v = votes[i] || {};
+        var vote = String(v.vote || '').trim().toLowerCase();
+        if (vote === 'yes' || vote === 'aye' || vote === 'yea') { entries.push({ name: v.name || '', vote: 'yes', advances: true }); yes++; }
+        else if (vote === 'no' || vote === 'nay') { entries.push({ name: v.name || '', vote: 'no', advances: false }); no++; }
+        else skipped++;
+      }
+      var recorded = yes + no;
+      var parts = [];
+      if (recorded) {
+        var who = appointed + ' of ' + sitting + ' board members appointed by ' + gov;
+        if (yes && !no) parts.push(who + (appointed === 1 ? ' voted yes' : (yes === appointed ? ' all voted yes' : ': ' + yes + ' voted yes')));
+        else if (no && !yes) parts.push(who + (appointed === 1 ? ' voted no' : (no === appointed ? ' all voted no' : ': ' + no + ' voted no')));
+        else parts.push(who + ': ' + yes + ' voted yes and ' + no + ' voted no');
+      }
+      if (skipped) parts.push(skipped + ' abstained or ' + (skipped === 1 ? 'was' : 'were') + ' absent, which counts as nothing');
+      if (!votes.length) parts.push('No official minutes or roll call shows how ' + gov + '\u2019s appointees voted, so nothing is counted');
+      return {
+        mode: 'minority', counts: recorded > 0, entries: entries,
+        explanation: gov + ' appointed ' + appointed + ' of ' + sitting + ' voting members of ' + board + ', a minority, so only the votes of ' + gov + '\u2019s own appointees count. ' + parts.join('; ') + '.'
+      };
+    },
+    // The plain-language line printed on every board entry on a profile.
+    boardEntryExplanation: function (item) {
+      if (!item) return '';
+      if (item.item && !item.measureIdent) item = item.item;
+      if (!this.isBoardApproval(item)) return '';
+      var b = (item.measureIdent && item.measureIdent.board) || item.board || null;
+      if (!b) return '';
+      var gov = String(b.governor || 'The governor');
+      var appointed = Number(b.governorAppointed);
+      var sitting = Number(b.sittingVoting);
+      var rule = this.boardAppointeeRule({
+        governorName: gov, sittingVoting: sitting, governorAppointed: appointed,
+        appointeeVotes: Array.isArray(b.appointeeVotes) ? b.appointeeVotes : [],
+        boardApproved: b.boardApproved !== false
+      });
+      if (rule.mode !== 'majority') return rule.explanation;
+      var vote = b.vote ? String(b.vote) : (b.boardApproved === false ? 'the board did not approve it' : 'the board approved it');
+      return gov + ' appointed ' + appointed + ' of ' + sitting + ' voting members, a majority; ' + vote + '. The whole board approval counts toward the governor\u2019s record.';
+    },
+    governorLensCounts: function (id) {
+      var key = canonPid(id);
+      var raw = this._records[key];
+      if (!raw || !raw.length) return null;
+      var bmap = this._breadthFor(key, raw);
+      var signed = 0, ordered = 0, board = 0, all = 0;
+      for (var i = 0; i < raw.length; i++) {
+        var r = raw[i];
+        if (!r) continue;
+        var entry = bmap[this._measureKey(r)];
+        var n = Math.max(this._distinctIssueCount(r), entry ? entry.count : 0);
+        if (n < 1) continue;
+        all++;
+        if (this.isBillDecision(r)) signed++;
+        else if (this.isBoardApproval(r)) board++;
+        else if (this.isGovernorOrder(r)) ordered++;
+      }
+      return { total: raw.length, all: all, signed: signed, ordered: ordered, board: board };
     },
     execActionLens: function (id, a) {
       if (!a) return '';
@@ -822,19 +1042,36 @@
         }
       }
       if (this.usesExecutiveLenses(id)) {
-        var bills = 0;
+        var bills = 0, govOrdered = 0, govBoard = 0;
+        var isGov = this.usesGovernorLenses(id);
         for (var j = 0; j < raw.length; j++) {
           var er = raw[j], ee = er && bmap[this._measureKey(er)];
           var en = Math.max(this._distinctIssueCount(er), ee ? ee.count : 0);
-          if (en >= 1 && this.isBillDecision(er)) bills++;
+          if (en < 1) continue;
+          if (this.isBillDecision(er)) bills++;
+          else if (isGov && this.isBoardApproval(er)) govBoard++;
+          else if (isGov && this.isGovernorOrder(er)) govOrdered++;
         }
         // A legacy Focused selection opens the executive All Actions view.
-        return { total: raw.length, all: all, focused: all, bundled: bills, executive: true };
+        var res = { total: raw.length, all: all, focused: all, bundled: bills, executive: true };
+        if (isGov) {
+          res.governor = true;
+          res.signed = bills;
+          res.ordered = govOrdered;
+          res.board = govBoard;
+        }
+        return res;
       }
       return { total: raw.length, all: all, focused: focused, bundled: bundled };
     },
+    _normalizeLens: function (lens) {
+      if (lens === 'focused' || lens === 'bundled' || lens === 'all') return lens;
+      if (lens === 'gov_signed') return 'bundled';
+      if (lens && this._VALID_GOV_LENSES[lens]) return lens;
+      return 'all';
+    },
     setBillFocusLens: function (lens) {
-      var next = (lens === 'focused' || lens === 'bundled') ? lens : 'all';
+      var next = this._normalizeLens(lens);
       if (this._billFocusLens === next) return false;
       this._billFocusLens = next;
       this._lensFilteredCache = {};
@@ -848,7 +1085,7 @@
     },
     withBillFocusLens: function (lens, fn) {
       var prev = this._billFocusLens || 'all';
-      var next = (lens === 'focused' || lens === 'bundled') ? lens : 'all';
+      var next = this._normalizeLens(lens);
       if (next === prev) return fn();
       this._billFocusLens = next;
       this._lensFilteredCache = {};
@@ -868,9 +1105,38 @@
       var raw = this._records[key];
       if (!raw) return null;
       var lens = this._billFocusLens || 'all';
-      if (lens === 'all') return raw;
+      if (lens === 'all') {
+        if (typeof window !== 'undefined' && window.GOEO_COUNTS_AS_GOVERNOR_APPOINTED === false) {
+          return raw.filter(function (x) { return !this.isExcludedBoardApproval(x); }, this);
+        }
+        return raw;
+      }
       if (this.usesExecutiveLenses(id)) {
         if (lens === 'focused') return raw;
+        if (this.usesGovernorLenses(id)) {
+          var gf = this.governorLensFlags(lens);
+          if (gf.signed && gf.ordered && gf.board) {
+            if (typeof window !== 'undefined' && window.GOEO_COUNTS_AS_GOVERNOR_APPOINTED === false) {
+              return raw.filter(function (x) { return !this.isExcludedBoardApproval(x); }, this);
+            }
+            return raw;
+          }
+          var gck = key + '|gov|' + lens;
+          if (this._lensFilteredCache[gck]) return this._lensFilteredCache[gck];
+          var gb = this._breadthFor(key, raw), govOut = [];
+          for (var gi = 0; gi < raw.length; gi++) {
+            var gitem = raw[gi];
+            if (!gitem) continue;
+            var ge = gb[this._measureKey(gitem)];
+            if (Math.max(this._distinctIssueCount(gitem), ge ? ge.count : 0) < 1) continue;
+            var match = (gf.signed && this.isBillDecision(gitem)) ||
+                        (gf.board && this.isBoardApproval(gitem)) ||
+                        (gf.ordered && this.isGovernorOrder(gitem));
+            if (match) govOut.push(gitem);
+          }
+          this._lensFilteredCache[gck] = govOut;
+          return govOut;
+        }
         var eck = key + '|executive-bills';
         if (this._lensFilteredCache[eck]) return this._lensFilteredCache[eck];
         var eb = this._breadthFor(key, raw), billsOut = [];
@@ -1267,7 +1533,7 @@
   // a cold open on a president or governor does not flash vote wording.
   var RW_BALLOTS = { yea: 1, nay: 1, aye: 1, no: 1, yes: 1, present: 1,
     not_voting: 1, notvoting: 1, 'not voting': 1, abstain: 1, absent: 1, excused: 1 };
-  var RW_EXEC_POS = { signed: 1, issued: 1, vetoed: 1, gov_signed: 1, gov_vetoed: 1,
+  var RW_EXEC_POS = { signed: 1, issued: 1, vetoed: 1, gov_signed: 1, gov_vetoed: 1, board_approved: 1,
     revoked: 1, rescinded: 1, signed_law: 1, vetoed_law: 1, line_item_vetoed: 1 };
   var RW_EXEC_MT = { executive_order: 1, proclamation: 1, memorandum: 1,
     presidential_memorandum: 1, veto: 1, executive: 1, signing: 1, directive: 1 };
@@ -1328,12 +1594,13 @@
     var m = (window.ISSUE_MAP && window.ISSUE_MAP[key]) || null;
     return m && m.label ? m.label : key;
   }
-  function fmtDate(iso) {
+  // Calendar dates (bare dates or midnight UTC) stay on their written day.
+  function fmtDate(iso, record) {
     if (!iso) return '';
     var d = new Date(iso);
     if (isNaN(d.getTime())) return '';
     try {
-      return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+      return window.PDXOfficialDate.format(iso, record, { year: 'numeric', month: 'short', day: 'numeric' }, 'en-US');
     } catch (e) { return iso.slice(0, 10); }
   }
   function titleCase(s) {
@@ -1950,17 +2217,22 @@
   function vrVoteStageLabel(item) {
     var a = String((item && item.action) || '').trim();
     if (!a) return item && item.isAmendment ? 'Amendment' : (item && item.isProcedural ? 'Procedural' : 'Roll call');
+    if (/decision of the chair|chair'?s (?:ruling|decision)|appeal.*ruling of the chair/i.test(a)) return 'Decision of the Chair';
+    if (/point of order/i.test(a)) return 'Point of Order';
+    if (/closing portions/i.test(a)) return 'Conference Closing';
     if (/cloture/i.test(a)) return 'Cloture';
     if (/motion to proceed/i.test(a)) return 'Motion to Proceed';
     if (/recommit/i.test(a)) return 'Motion to Recommit';
-    if (/table/i.test(a)) return 'Motion to Table';
+    if (/\bmotion to commit\b/i.test(a)) return 'Motion to Send Back to Committee';
+    if (/motion to waive/i.test(a)) return 'Motion to Waive a Rule';
+    if (/\btable\b|\btabling\b/i.test(a)) return 'Motion to Table';
     if (/conference/i.test(a)) return 'Conference Report';
     if (/veto/i.test(a)) return 'Veto Override';
     if (/concur|agree to.*senate|agree to.*house/i.test(a)) return 'Concurrence';
     if (/on passage|passage of the bill|final passage/i.test(a)) return 'Final Passage';
     if (/amendment/i.test(a) || (item && item.isAmendment)) return 'Amendment';
     if (item && item.kind === 'position') return titleCase(a);
-    return a.length > 28 ? a.slice(0, 26).replace(/\s+\S*$/, '') + '…' : a;
+    return a;
   }
 
   function buildStageMap(items) {
@@ -1989,7 +2261,7 @@
 
   function cardHtml(item, positionMap, stageInfo) {
     var num = item.number ? '<span class="vr-num">' + LNUM(item.number) + '</span>' : '';
-    var date = item.date ? '<span class="vr-date-txt">' + esc(fmtDate(item.date)) + '</span>' : '';
+    var date = item.date ? '<span class="vr-date-txt">' + esc(fmtDate(item.date, item)) + '</span>' : '';
     var vb = verdictBadge(item, positionMap);
     // The badge carries one stance comparison. On a multi-issue bill that is one of
     // several answers, so say which issue it belongs to rather than letting it read
@@ -2115,6 +2387,7 @@
           '<div class="vr-card-sum-right">' + verdictHtml + '<span class="vr-card-chev" aria-hidden="true">▾</span></div>' +
         '</div>' +
         (item.title ? '<div class="vr-card-sum-title">' + esc(item.title) + '</div>' : '') +
+        (PDXVotingRecord.boardEntryExplanation(item) ? '<div class="pdx-board-explanation" data-pdx-board-explanation="1">' + esc(PDXVotingRecord.boardEntryExplanation(item)) + '</div>' : '') +
       '</summary>' +
       '<div class="vr-card-body">' +
         whoHtml +
@@ -3155,9 +3428,9 @@
 
   var SV_FED_OR_OTHER = /\bu\.\s?s\.|\bcongress|\bcandidate\b|\bformer\b|\bgovernor\b|\bmayor\b|attorney general|secretary of|\bjudge\b|\bjustice\b|\bcouncil|\bcommission|\btreasurer\b|\bauditor\b|\bcomptroller\b|\bpresident of the united states\b/i;
   var SV_STATE_SEAT = /\bstate\s+(representative|senator|legislator|assembly|house|senate|delegate)|\bassembly\s?member\b|\bhouse of delegates\b|\b(?:ut|utah)\s+(house|senate)\b|\bsenate president\b|\bspeaker of the [a-z ]*house\b/i;
-  /** True when the office is a seat in a state legislature (the only offices with state floor votes). */
+  /** True when the office is a current or former seat in a state legislature. Leaving office does not remove the member's floor votes. */
   function svIsStateSeat(office) {
-    var o = String(office || '').trim();
+    var o = String(office || '').trim().replace(/^former\s+/i, '');
     if (!o || SV_FED_OR_OTHER.test(o)) return false;
     return SV_STATE_SEAT.test(o);
   }
@@ -3260,9 +3533,9 @@
   }
 
   var SV_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  function svDate(d) {
-    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d || ''));
-    return m ? SV_MONTHS[+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1] : '';
+  function svDate(d, record) {
+    var p = d ? window.PDXOfficialDate.parts(d, record || {}) : null;
+    return p ? SV_MONTHS[p.month - 1] + ' ' + p.day + ', ' + p.year : '';
   }
   function svSafeUrl(u) {
     var s = String(u || '');
@@ -3307,7 +3580,7 @@
     return '<li class="pdx-sv-row" data-vote="' + v + '" data-sv-key="' + escAttr(it.key || '') + '">' +
       '<div class="pdx-sv-top">' + chip +
         (it.bill ? '<span class="pdx-sv-bill">' + esc(it.bill) + '</span>' : '') + kind +
-        (it.date ? '<span class="pdx-sv-date">' + esc(svDate(it.date)) + '</span>' : '') +
+        (it.date ? '<span class="pdx-sv-date">' + esc(svDate(it.date, it)) + '</span>' : '') +
       '</div>' +
       (it.title ? '<div class="pdx-sv-title">' + esc(it.title) + '</div>' : '') +
       svLongTitleHtml(it) +
@@ -3334,8 +3607,8 @@
   }
 
   // Calendar day from YYYY-MM-DD or an ISO stamp, no time-zone shift.
-  function svDay(v) {
-    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(v || ''));
+  function svDay(v, record) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String((record && window.PDXOfficialDate.day(v, record)) || v || ''));
     if (!m) return '';
     var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
     var mon = months[Number(m[2]) - 1];
@@ -3347,7 +3620,7 @@
   function svStampHtml(s) {
     var updated = svDay(s && s.asOf);
     var through = svDay(s && s.through);
-    if (!through && s && s.items && s.items[0]) through = svDay(s.items[0].date);
+    if (!through && s && s.items && s.items[0]) through = svDay(s.items[0].date, s.items[0]);
     var bits = [];
     if (updated) bits.push('Updated ' + updated);
     if (through && through !== updated) bits.push((updated ? 'votes through ' : 'Votes through ') + through);
@@ -3616,7 +3889,7 @@
     return '<li class="pdx-sv-row" data-vote="' + (yes ? 'yes' : 'no') + '" data-sr-key="' + escAttr(v.key || '') + '">' +
       '<div class="pdx-sv-top"><span class="pdx-sv-chip is-' + (yes ? 'yes' : 'no') + '">' + (yes ? 'Yes' : 'No') + '</span>' +
         '<span class="pdx-sv-bill">' + esc(v.bill || '') + '</span><span class="pdx-sv-kind">State vote</span>' +
-        (v.date ? '<span class="pdx-sv-date">' + esc(svDate(v.date)) + '</span>' : '') + '</div>' +
+        (v.date ? '<span class="pdx-sv-date">' + esc(svDate(v.date, v)) + '</span>' : '') + '</div>' +
       (v.title ? '<div class="pdx-sv-title">' + esc(v.title) + '</div>' : '') +
       issues +
       '<div class="pdx-sv-meta"><span>' + esc((v.chamberLabel || '') + ' · ' + (v.motion || '3rd Reading')) + '</span>' +
@@ -3876,7 +4149,7 @@
     var html = '<li class="pdx-sv-row pdx-ba-row" data-vote="other" data-ba-id="' + escAttr(a.id || '') + '">' +
       '<div class="pdx-sv-top">' + chip +
         '<span class="pdx-sv-bill">' + esc(a.action || '') + '</span>' +
-        (a.date ? '<span class="pdx-sv-date">' + esc(svDate(a.date)) + '</span>' : '') +
+        (a.date ? '<span class="pdx-sv-date">' + esc(svDate(a.date, Object.assign({ state: "WY" }, a))) + '</span>' : '') +
       '</div>' +
       (a.item ? '<div class="pdx-sv-title pdx-ba-item">' + esc(a.item) + '</div>' : '') +
       '<div class="pdx-sv-meta">' + (a.body ? '<span>' + esc(a.body) + '</span>' : '') + '</div>';

@@ -64,6 +64,7 @@ const LABELS = {
   immigration:           "🛬 Immigration Levels",
   gun_rights:            "🔫 Gun Rights",
   rights_safety_balance: "⚖️ Rights + Common-Sense Safety",
+  foreign_balance:       "⚖️ Foreign Policy Balance",
   guard_authority:            "🪖 Who Commands the National Guard",
   healthcare:            "🏥 Health Care",
 };
@@ -75,9 +76,10 @@ const BACKED_MOSTLY  = "national_debt";        // says supports · 4 advance, 1 
 const SPLIT_DEEP     = "border_security";      // says supports · 3 / 3, deep split
 const THIN_LEAN      = "gov_regulation";       // says supports · 2 advance — thin
 const MIXED_SAID     = "immigration";          // says "mixed" — no pole to compare
-const NO_PATTERN     = "gun_rights";           // says supports · 3 judged, 2/1 — unread
+const NO_PATTERN     = "gun_rights";           // says supports · only Present votes — unread
 const BALANCE_KEY    = "rights_safety_balance";// no pole on the ISSUE
-const NO_POLE_KEY    = "guard_authority";           // no pole on the ISSUE
+const NO_POLE_KEY    = "foreign_balance";       // another issue with no directional pole
+const NEW_POLE_KEY   = "guard_authority";       // given a pole by #2034 (Dec 29, 2026)
 const UNSPOKEN       = "healthcare";           // a record, nothing ever said
 
 let seq = 0;
@@ -119,8 +121,7 @@ const WR_RECORDS = [
   ...many(3, SPLIT_DEEP, "nay"),
   ...many(2, THIN_LEAN, "yea"),
   ...many(5, MIXED_SAID, "yea"),
-  ...many(2, NO_PATTERN, "yea"),
-  ...many(1, NO_PATTERN, "nay"),
+  ...many(3, NO_PATTERN, "present"),
   ...many(4, BALANCE_KEY, "yea"),
   ...many(5, NO_POLE_KEY, "yea"),
   ...many(5, UNSPOKEN, "yea"),
@@ -218,7 +219,25 @@ const PROFILES = {
   leanrep: { name: "Rep. Lean Member",     office: "U.S. House", district: "TX-13", state: "TX", party: "R" },
   circrep: { name: "Rep. Circular Member", office: "U.S. House", district: "TX-14", state: "TX", party: "D" },
 };
+// Separate member for the records that now speak: a 2–1 record of three votes
+// (Dec 4, 2026) and a topic that was given a pole (#2034).
+PROFILES.signalrep = { name: "Rep. Signal Member", office: "U.S. House", district: "TX-15", state: "TX", party: "R" };
+STANCES.signalrep = [
+  STANCES.wrrep.find((x) => x.issueKey === NO_PATTERN),
+  { ...STANCES.wrrep.find((x) => x.issueKey === NO_POLE_KEY), issueKey: NEW_POLE_KEY },
+  ...STANCES.wrrep.slice(0, 3),
+];
+const SIGNAL_RECORDS = [
+  ...many(2, NO_PATTERN, "yea"),
+  ...many(1, NO_PATTERN, "nay"),
+  ...many(5, NEW_POLE_KEY, "yea"),
+  ...many(5, BACKED_STRONG, "yea"),
+  ...many(5, AGAINST_STRONG, "nay"),
+  ...many(5, BACKED_OPPOSE, "nay"),
+];
+
 const RECORD_STORE = {
+  signalrep: SIGNAL_RECORDS,
   wrrep: WR_RECORDS, fewrep: FEW_RECORDS, leanrep: LEAN_RECORDS, circrep: WR_RECORDS,
 };
 
@@ -339,13 +358,26 @@ eq(shapeOf(SPLIT_DEEP), "split",
 eq(shapeOf(THIN_LEAN), "thin",
   "thin: a 2-vote lean is a row, but its own shape — never backed/against/split");
 eq(shapeOf(NO_PATTERN), "unread",
-  "unread: 3 judged with no readable pattern is neither a match nor a mismatch");
+  "unread: 3 votes with no direction is neither a match nor a mismatch");
 eq(row(MIXED_SAID), null,
   "excluded: a stated position of “mixed” names no side, so there is nothing to compare");
 eq(row(BALANCE_KEY), null,
   "excluded: an issue with no directional pole gets no row at all");
 eq(row(NO_POLE_KEY), null,
-  "excluded: a contested-authority key gets no row at all");
+  "excluded: a second issue with no directional pole gets no row at all");
+{
+  const sr = RC.wordRecordRows("signalrep");
+  const small = sr.find((r) => r.key === NO_PATTERN);
+  const guard = sr.find((r) => r.key === NEW_POLE_KEY);
+  eq(small && small.shape, "split",
+    "early signal: 3 judged votes that ran both ways are compared as a split, as the pattern engine reads them");
+  eq(small && small.judged, 3, "early signal: …with its three votes carried");
+  eq(guard && guard.shape, "backed",
+    "included: a topic given a pole by #2034 is compared on its votes");
+  const st = RC.wordRecordTally("signalrep");
+  eq([st.backed, st.against, st.split, st.compared].join(","), "3,1,1,5",
+    "early signal: the card counts those rows in their own tally columns");
+}
 eq(row(UNSPOKEN), null,
   "excluded: a record with nothing ever said is not a comparison");
 
