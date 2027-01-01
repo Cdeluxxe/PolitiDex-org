@@ -12,14 +12,36 @@ export const OLD_NAME = "20270101001138_create_pdx_shared_history";
 export const NEW_NAME = "20270101001164_create_pdx_shared_history";
 const PREVIEW_BRANCH = "fix/compass-stress-test-dec29";
 
+// Hosted Netlify databases don't use the same tracking columns as the local
+// development database. Match the full migration identifier without depending
+// on a particular column name. This only reads migration metadata.
+export const APPLIED_MIGRATION_SQL = `
+  SELECT EXISTS (
+    SELECT 1
+    FROM netlify.migrations AS m
+    CROSS JOIN LATERAL jsonb_each_text(to_jsonb(m)) AS field
+    WHERE field.value = ANY($1::text[])
+  ) AS applied
+`;
+export function migrationIdentifiers(name) {
+  return [
+    name,
+    name + ".sql",
+    name + "/migration.sql",
+    "netlify/database/migrations/" + name + ".sql",
+    "netlify/database/migrations/" + name + "/migration.sql",
+    name.split("_")[0],
+  ];
+}
+
 async function readApplied(name) {
   const { getDatabase } = await import("@netlify/database");
   const db = getDatabase();
   try {
     const exists = await db.pool.query("SELECT to_regclass('netlify.migrations') AS tracking");
     if (!exists.rows[0]?.tracking) return false;
-    const result = await db.pool.query("SELECT 1 FROM netlify.migrations WHERE name = $1", [name]);
-    return result.rows.length > 0;
+    const result = await db.pool.query(APPLIED_MIGRATION_SQL, [migrationIdentifiers(name)]);
+    return result.rows[0]?.applied === true;
   } finally {
     await db.pool.end();
   }
