@@ -8060,7 +8060,7 @@
       '<p class="pdx-co-hero-line">Hey, I&rsquo;m Compass. Welcome to PolitiDex.</p>' +
       '<p class="pdx-co-hero-sub">I&rsquo;m here to help &mdash; and I can even click buttons and move around the pages for you if you tell me where you want to go.</p>' +
       '<div class="pdx-co-hero-actions">' +
-        '<button type="button" class="pdx-co-tap-start pdx-co-tap-start--hero" data-hero="start"><span aria-hidden="true">&#129517;</span> Tap to let Compass introduce PolitiDex</button>' +
+        '<button type="button" class="pdx-co-tap-start pdx-co-tap-start--hero" data-hero="start"><span aria-hidden="true"><img class="pdx-co-tap-start-emblem" src="/assets/compass-truth-north.png" alt="" aria-hidden="true" width="20" height="20" /></span> Tap to let Compass introduce PolitiDex</button>' +
         '<button type="button" class="pdx-co-hero-dismiss" data-hero="dismiss">Not right now</button>' +
       '</div>';
     el.addEventListener('click', function (ev) {

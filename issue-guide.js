@@ -146,7 +146,7 @@
       // The general "Set your stance" block was removed from the issue detail:
       // the "Adopt this stance / Where do you stand?" card above already sets it.
       '<div class="ig-actions">' +
-        '<button type="button" class="ig-compass" data-ig-compass="' + esc(k) + '">🧭 Ask Compass about this issue</button>' +
+        '<button type="button" class="ig-compass" data-ig-compass="' + esc(k) + '"><img class="ig-compass-emblem" src="/assets/compass-truth-north.png" alt="" aria-hidden="true" width="20" height="20" /> Ask Compass about this issue</button>' +
         '<a class="ig-link" href="/i/' + encodeURIComponent(k) + '">Open the full issue file →</a>' +
       '</div></div>';
   }

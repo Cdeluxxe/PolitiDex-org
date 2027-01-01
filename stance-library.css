@@ -666,6 +666,7 @@
 .ig-link:hover { text-decoration: underline; }
 .ig-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; padding-top: 0.7rem; border-top: 1px solid rgba(159,180,212,0.12); }
 .ig-compass { cursor: pointer; min-height: 40px; padding: 0.45rem 0.85rem; border-radius: 0.65rem; border: 1px solid rgba(241,207,106,0.55); background: rgba(241,207,106,0.12); color: #fff3c4; font: 700 0.88rem/1 'Barlow Condensed', sans-serif; letter-spacing: 0.04em; }
+.ig-compass .ig-compass-emblem { display: inline-block; width: 1.25rem; height: 1.25rem; object-fit: contain; vertical-align: -0.3rem; }
 .ig-compass:hover { background: rgba(241,207,106,0.22); }
 
 .ig-drawer { position: fixed; inset: 0; z-index: 2147483646; }

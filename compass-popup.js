@@ -59,6 +59,7 @@
     '  font: 700 0.78rem/1 "Barlow Condensed", system-ui, sans-serif;',
     '  letter-spacing: 0.14em; text-transform: uppercase; color: #f5d77a;',
     '}',
+    '.pdx-cp-badge-emblem { display: inline-block; width: 1.25rem; height: 1.25rem; object-fit: contain; vertical-align: -0.3rem; }',
     '.pdx-cp-close {',
     '  appearance: none; background: transparent; border: 1px solid rgba(255,255,255,0.18);',
     '  color: #c3d1ea; border-radius: 8px; width: 1.9rem; height: 1.9rem;',
@@ -149,7 +150,7 @@
       '<div class="pdx-cp-avatar" aria-hidden="true">' + PERSON_SILHOUETTE_SVG + '</div>' +
       '<div class="pdx-cp-bubble">' +
         '<div class="pdx-cp-head">' +
-          '<span class="pdx-cp-badge">&#129517; Compass &middot; Moral Compass Guide</span>' +
+          '<span class="pdx-cp-badge"><img class="pdx-cp-badge-emblem" src="/assets/compass-truth-north.png" alt="" aria-hidden="true" width="20" height="20" /> Compass &middot; Moral Compass Guide</span>' +
           '<button type="button" class="pdx-cp-close" aria-label="Dismiss Compass greeting">&times;</button>' +
         '</div>' +
         '<p class="pdx-cp-msg"></p>' +
