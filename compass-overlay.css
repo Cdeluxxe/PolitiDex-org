@@ -3230,3 +3230,35 @@ html.pdx-co-reduced-motion #pdx-compass-overlay[data-compass-pointing="true"] .p
 
 /* Never duplicate the floating karaoke bubble while the top karaoke strip is visible */
 body:has(#pdx-compass-glimpse:not([hidden])) #pdx-compass-karaoke { display: none !important; }
+
+/* ══ Items 3 + 10 (Colt, Dec 31 2026 videos): obvious Minimize, labeled Pause / Resume, ack line ══ */
+#pdx-compass-overlay .pdx-co-minimize {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 40px;
+  padding: 0.45rem 0.95rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  border: 2px solid #f5c542;
+  background: rgba(245, 197, 66, 0.2);
+  color: #fff3c4;
+  border-radius: 10px;
+}
+#pdx-compass-overlay .pdx-co-minimize .pdx-co-minimize-ico { font-size: 1.2rem; line-height: 0.6; }
+#pdx-compass-overlay .pdx-co-playback {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 36px;
+}
+#pdx-compass-overlay .pdx-co-playback .pdx-co-playback-ico,
+#pdx-compass-overlay .pdx-co-playback .pdx-co-playback-ico svg { width: 16px; height: 16px; display: inline-flex; }
+#pdx-compass-overlay .pdx-co-playback.is-paused,
+.pdx-co-dockbtn[data-dock="playback"].is-paused {
+  border-color: rgba(245, 197, 66, 0.9);
+  background: rgba(245, 197, 66, 0.22);
+  color: #fef08a;
+}
+#pdx-compass-overlay .pdx-co-msg-ack { opacity: 0.78; font-style: italic; }

@@ -940,8 +940,9 @@
           '<div class="pdx-co-livebar">' +
             '<span class="pdx-co-status" aria-live="polite">Ready</span>' +
             '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-voice-stop" data-co="voice-stop" hidden>&#9632; Stop voice</button>' +
-            '<button type="button" class="pdx-co-btn pdx-co-btn-sm" data-co="dock-side" title="Minimize Compass — park it quietly on the side edge until clicked" aria-label="Minimize Compass">Minimize</button>' +
-            '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-chat-pause" data-co="pause" aria-pressed="false" aria-label="Disconnect Compass" title="Disconnect Compass"><span class="pdx-co-conn-ico" aria-hidden="true"></span><span class="pdx-co-conn-label">Disconnect</span></button>' +
+            '<button type="button" class="pdx-co-btn pdx-co-minimize" data-co="dock-side" title="Minimize Compass: park it on the side edge until you tap it" aria-label="Minimize Compass"><span class="pdx-co-minimize-ico" aria-hidden="true">&#x2015;</span><span>Minimize</span></button>' +
+            '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-playback" data-co="playback-pause" aria-pressed="false" aria-label="Pause Compass speaking" title="Pause: pause what Compass is saying (tap again to resume)"><span class="pdx-co-playback-ico" aria-hidden="true"></span><span class="pdx-co-playback-label">Pause</span></button>' +
+            '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-chat-pause" data-co="pause" aria-pressed="false" aria-label="End Compass session" title="End session: stop Compass speaking and listening until you start it again"><span class="pdx-co-conn-ico" aria-hidden="true"></span><span class="pdx-co-conn-label">End session</span></button>' +
             '<button type="button" class="pdx-co-settings-link pdx-co-settings-btn" data-co="profile">Compass Profile</button>' +
             '<button type="button" class="pdx-co-gap-trigger" data-co="gap-open" aria-expanded="false" aria-controls="pdx-co-gap-label">Didn&apos;t find what you needed?</button>' +
             '<span class="pdx-co-budget" hidden></span>' +
@@ -1904,7 +1905,22 @@
     });
   }
 
+  // Speak a cap / error line (voice or typed turn) and resume listening after.
+  function speakTurnMessage(line, spoken) {
+    var resume = function () {
+      if (state === 'speaking') setState('idle');
+      if (voiceLoop) { try { afterSpokenReply(); } catch (e) {} }
+    };
+    try { speak(line, resume); } catch (e) { resume(); }
+    void spoken;
+  }
+
   function speak(text, onDone) {
+    if (turnAckState && !turnAckState.done && turnAckState.speaking && !speakAfterAck) {
+      afterTurnAck(function () { speakAfterAck = true; try { speak(text, onDone); } finally { speakAfterAck = false; } });
+      return;
+    }
+    if (turnAckState && turnAckState.done) turnAckState = null;
     var s = readSettings();
     var finished = false;
     function done() { if (finished) return; finished = true; if (typeof onDone === 'function') { try { onDone(); } catch (e) {} } }
@@ -1919,6 +1935,7 @@
   }
 
   var lastSpokenReply = '';
+  var speakAfterAck = false;
   // Browser speechSynthesis only if the Andrew endpoint is unreachable, and
   // only with a recognized male voice (never a female system voice).
   function speakSynthFallback(text, onDone) {
@@ -2154,9 +2171,16 @@
 
   function handleResult(res, spoken) {
     var keepCompact = !!(spoken && inPlaceVoice && ui && ui.chat.hidden);
-    if (!res) { setState('idle'); finishCompassTurnForResult(res); return; }
+    if (!res) {
+      stopTurnAck();
+      setState('idle');
+      if (voiceLoop) { try { afterSpokenReply(); } catch (e) {} }
+      finishCompassTurnForResult(res);
+      return;
+    }
     if (res.transcript) appendMessage('user', res.transcript);
     if (res.interrupted) {
+      stopTurnAck();
       appendMessage('system', 'Stopped and reverted.');
       clearHighlight();
       setState('idle');
@@ -2164,24 +2188,33 @@
       return;
     }
     if (isGuestCapResult(res)) {
+      // Item 1: cut off any acknowledgement and speak the cap message itself,
+      // then go back to listening so the conversation never hangs.
+      stopTurnAck();
+      knownCappedScope = (res.scope === 'account' || res.account_capped === true) ? 'account' : 'guest';
       if (res.reply) appendMessage('compass', res.reply);
       renderGuestCapCard(res);
       setState('idle');
       if (voiceLoop && !micMuted()) { try { syncDockControls(); } catch (e) {} }
+      speakTurnMessage(spokenCapMessage(res), spoken);
       finishCompassTurnForResult(res);
       return;
     }
     if (res.fallback_to_manual || res.mode === 'manual') {
-      appendMessage('compass', "I can't reach my AI side right now, but the full Compass page has every topic ready to browse.");
+      stopTurnAck();
+      var restingLine = "I can't reach my AI side right now, but the full Compass page has every topic ready to browse.";
+      appendMessage('compass', restingLine);
       renderBudget({ mode: 'manual' });
       setState('idle');
       // Compass fix #6: an error / resting reply never mutes a mic the visitor
       // left on; keep the voice conversation listening until they tap mute.
       if (voiceLoop && micMuted()) stopVoiceLoop('Compass AI is resting — voice conversation paused.');
-      else if (voiceLoop) { try { syncDockControls(); } catch (e) {} afterSpokenReply(); }
+      else if (voiceLoop) { try { syncDockControls(); } catch (e) {} }
+      speakTurnMessage(restingLine, spoken);
       finishCompassTurnForResult(res);
       return;
     }
+    knownCappedScope = '';
     if (res.visitor_location && res.visitor_location.zip) {
       rememberGuidedTurn('', res.visitor_location);
       renderVisitorReps(res.visitor_location);
@@ -3057,7 +3090,7 @@
     if (navIntent) { executeClientNavigation(navIntent, false); return; }
     var pnFallback = detectClientPageNavFallback(text);
     setState('thinking');
-    playAckClip();
+    startTurnAck(text);
     var sgReply = buildLocalCompassReply(text);
     var pnOffline = function () {
       if (pnFallback) { runClientPageNavFallback(pnFallback, false); return true; }
@@ -3309,7 +3342,7 @@
     var pnFallback = detectClientPageNavFallback(text);
     setState('thinking');
     setMicUi(voiceLoop ? 'busy' : 'idle');
-    playAckClip();
+    startTurnAck(text);
     var sgReply = buildLocalCompassReply(text);
     var pnOffline = function () {
       if (pnFallback) { runClientPageNavFallback(pnFallback, true); return true; }
@@ -3639,6 +3672,7 @@
         var blob = new Blob(chunks, { type: type });
         lastInputWasVoice = true;
         setState('thinking');
+        startTurnAck('');
         Promise.all([blobToBase64(blob), ensureController()]).then(function (r) {
           var c = r[1];
           if (!c) { handleResult({ fallback_to_manual: true }); return; }
@@ -8115,6 +8149,7 @@
       else if (act === 'browse' || act === 'quiet') { markChatSessionOpen(false); sitBack(); }
       else if (act === 'stop-compass') stopCompassGuide();
       else if (act === 'pause') toggleCompassPauseOnly();
+      else if (act === 'playback-pause') toggleCompassPlaybackPause();
       else if (act === 'mic') {
         // Compass fix #7 modal: the composer mic button is Mic Mute / Unmute.
         // It only mutes/unmutes the visitor's mic and never interrupts Compass.
@@ -8861,8 +8896,6 @@
      karaoke-style caption bubble. */
   var CLIP_BASE = '/assets/compass-audio/';
   var CLIP_VERSION = '?v=andrew-7'; // cache-bust so phones never replay a stale cached clip (andrew-7: Colt-approved "Po-lit-e-Dex" intro + handoff)
-  var ACK_CLIPS = ['ack-1', 'ack-2'];
-  var ackClipIdx = 0;
   var CLIP_TEXT = {
     'intro': "Hey, I'm Compass — welcome to PolitiDex. Tap to let Compass introduce PolitiDex and I'll walk you through the four places to start, or ask me anything.",
     'tour-record': "Explore the Record. Dive into the politicians who represent you, brush up on the bills, and see the legislation and laws that actually govern you.",
@@ -8912,7 +8945,7 @@
     if (preloadedClips) return;
     preloadedClips = true;
     try {
-      Object.keys(CLIP_TEXT).concat(ACK_CLIPS).forEach(function (k) {
+      Object.keys(CLIP_TEXT).forEach(function (k) {
         var a = new root.Audio();
         a.preload = 'auto';
         a.src = CLIP_BASE + k + '.mp3' + CLIP_VERSION;
@@ -9008,6 +9041,19 @@
   function toggleCompassPauseOnly() {
     return toggleCompassConnection();
   }
+
+  /* Item 3 (Colt, Dec 31 2026): a real, labeled Pause / Resume for what Compass
+     is saying. It pauses and resumes playback only; it never ends the session
+     and never changes the mic mute setting. */
+  function toggleCompassPlaybackPause() {
+    if (compassPaused) { resumeCompassPlayback(); syncDockControls(); return true; }
+    var did = pauseCompassPlayback();
+    if (!did && turnAckState && turnAckState.speaking && turnAckState.utter) {
+      try { root.speechSynthesis.pause(); compassPaused = true; did = true; } catch (e) {}
+    }
+    syncDockControls();
+    return did;
+  }
   function toggleCompassConnection() {
     var micWasMuted = micMuted();
     if (!compassDisconnected) {
@@ -9036,17 +9082,142 @@
     return !compassDisconnected;
   }
 
-  /* Play an instant pre-baked Andrew acknowledgment clip ("Got it, pulling that up.")
-     the moment a query submits so there is zero dead air while /api/compass loads. */
-  function playAckClip() {
+  /* ══ Items 1 + 10 (Colt, Dec 31 2026): instant, varied, fitted acknowledgements ══
+     Right after every user turn (voice or typed) Compass says a short local
+     acknowledgement built from what was asked, and shows the same line in the
+     log, so nobody wonders "did it hear me?". The line is spoken with the
+     browser's own male voice so it starts immediately (no network round trip),
+     and the phrasing rotates so it never repeats back to back. When the answer
+     is a guest / account cap or an error, the acknowledgement is cut off and
+     Compass speaks the real cap / error message instead. */
+  var turnAckSeq = 0;
+  var turnAckState = null; // { seq, text, speaking, done, el, waiters: [] }
+  var turnAckRecent = [];
+  var turnAckRotate = 0;
+  var knownCappedScope = '';
+
+  function turnAckName(text) {
+    var raw = String(text || '');
+    var stop = /^(what|which|who|where|when|why|how|show|open|tell|does|do|did|is|are|can|could|would|will|the|a|an|please|hey|compass|ok|okay|and|so|i|me|my|take|go|pull|bring|give|list|find|about|on|in|of|for|to|was|were|has|have|let|lets|see|compare|switch|yes|no)$/i;
+    var m = raw.match(/\b([A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2})\b/g) || [];
+    for (var i = 0; i < m.length; i++) {
+      var words = m[i].split(/\s+/);
+      if (words.every(function (w) { return stop.test(w); })) continue;
+      if (i === 0 && raw.indexOf(m[i]) === 0 && words.length === 1 && !/\b(trump|biden|harris|vance|newsom|cruz|lee|cox|sanders|obama)\b/i.test(m[i])) continue;
+      return m[i];
+    }
+    var lower = raw.toLowerCase().match(/\b(trump|biden|harris|vance|newsom|cruz|mike lee|cox|sanders|obama|desantis|ocasio-cortez|aoc)\b/);
+    if (lower) return lower[1].replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+    return '';
+  }
+
+  function buildTurnAck(text) {
+    var t = String(text || '').toLowerCase();
+    var name = turnAckName(text);
+    var poss = name ? name + (/s$/i.test(name) ? "'" : "'s") : '';
+    var pool;
+    if (/\bgovernors?\b/.test(t) && /\b(list|show|open|which|who|all)\b/.test(t)) {
+      pool = ['Sure, opening the governors list.', 'Okay, pulling up the governors.', 'Got it, let me get the governors list.'];
+    } else if (/\b(open|show|take me|go to|bring up|jump to|navigate)\b/.test(t) && !name) {
+      pool = ['Sure, opening that for you.', 'Okay, let me take you there.', 'Got it, heading there now.'];
+    } else if (name && /\b(record|vote|votes|voted|stance|stances|stand|stands|position|word|action|promise|promised|said|align|conflict|contradict)\b/.test(t)) {
+      pool = ['Good question, let me check ' + poss + ' record on that.', 'Sure, looking at ' + poss + ' record.', 'Okay, checking what ' + name + ' said and did.', 'Let me look through ' + poss + ' record.'];
+    } else if (name) {
+      pool = ['Sure, let me look up ' + name + '.', 'Good question, checking on ' + name + '.', 'Okay, pulling together what I have on ' + name + '.'];
+    } else if (/^(hi|hello|hey)\b/.test(t)) {
+      pool = ['Hey there, one moment.', 'Hi, let me get that for you.'];
+    } else if (/\?$|^(what|which|who|where|when|why|how|does|do|did|is|are|can)\b/.test(t.trim())) {
+      pool = ['Good question, let me check.', 'Sure, let me look into that.', 'Okay, checking that for you.', 'Let me see what the record says.'];
+    } else {
+      pool = ['Sure, one moment.', 'Okay, let me check on that.', 'Got it, give me a second.', 'Alright, looking into that.'];
+    }
+    var pick = '';
+    for (var k = 0; k < pool.length; k++) {
+      var cand = pool[(turnAckRotate + k) % pool.length];
+      if (turnAckRecent.indexOf(cand) === -1) { pick = cand; break; }
+    }
+    if (!pick) pick = pool[turnAckRotate % pool.length];
+    turnAckRotate++;
+    turnAckRecent.push(pick);
+    if (turnAckRecent.length > 3) turnAckRecent.shift();
+    return pick;
+  }
+
+  function turnAckFinish(st) {
+    if (!st || st.done) return;
+    st.done = true;
+    st.speaking = false;
+    var w = st.waiters.splice(0);
+    w.forEach(function (fn) { try { fn(); } catch (e) {} });
+  }
+
+  function stopTurnAck() {
+    var st = turnAckState;
+    if (!st) return;
+    if (st.speaking) {
+      try { var sy = root.speechSynthesis; if (sy && sy.cancel) sy.cancel(); } catch (e) {}
+    }
+    if (st.el && st.el.parentNode) st.el.parentNode.removeChild(st.el);
+    turnAckFinish(st);
+    turnAckState = null;
+  }
+
+  function startTurnAck(text) {
+    stopTurnAck();
+    if (knownCappedScope) return; // capped: the cap message itself answers, no "let me check"
+    var line = buildTurnAck(text);
+    var st = { seq: ++turnAckSeq, text: line, speaking: false, done: false, el: null, waiters: [] };
+    turnAckState = st;
     try {
-      var s = readSettings();
-      if (compassDisconnected || compassPaused || voiceMuted() || !s.voiceAutoSpeak || s.voicePreset === 'text_only') return false;
-      var key = ACK_CLIPS[ackClipIdx % ACK_CLIPS.length];
-      ackClipIdx = (ackClipIdx + 1) % ACK_CLIPS.length;
-      playClip(key, {});
-      return key;
-    } catch (e) { return false; }
+      if (ui && ui.log) {
+        var d = doc.createElement('div');
+        d.className = 'pdx-co-msg pdx-co-msg-compass pdx-co-msg-ack';
+        d.setAttribute('data-compass-ack', '1');
+        d.textContent = line;
+        ui.log.appendChild(d);
+        ui.log.scrollTop = ui.log.scrollHeight;
+        st.el = d;
+      }
+      if (inPlaceVoice && ui && ui.chat && ui.chat.hidden) setGlimpse('Compass: ' + line, 'thinking');
+    } catch (e) {}
+    var s = readSettings();
+    if (compassDisconnected || isCompassMinimizedState() || !s.voiceAutoSpeak || s.voicePreset === 'text_only' || voiceMuted()) { turnAckFinish(st); return; }
+    try {
+      var synth = root.speechSynthesis;
+      if (!synth || typeof root.SpeechSynthesisUtterance !== 'function') { turnAckFinish(st); return; }
+      var mv = pickLockedMaleVoice(listVoices() || []);
+      if (!mv) { turnAckFinish(st); return; }
+      try { if (typeof pauseRecognitionForSpeech === 'function') pauseRecognitionForSpeech(); } catch (eP) {}
+      var u = new root.SpeechSynthesisUtterance(line);
+      u.voice = mv;
+      u.lang = mv.lang || 'en-US';
+      u.rate = 1.05;
+      st.utter = u;
+      st.speaking = true;
+      u.onend = function () { if (turnAckState === st) turnAckFinish(st); };
+      u.onerror = function () { if (turnAckState === st) turnAckFinish(st); };
+      synth.speak(u);
+      setTimeout(function () { if (turnAckState === st) turnAckFinish(st); }, 4000);
+    } catch (e) { turnAckFinish(st); }
+  }
+
+  // Run fn once the acknowledgement has finished speaking, so the real answer
+  // never talks over it. Caps / errors call stopTurnAck() first instead.
+  function afterTurnAck(fn) {
+    var st = turnAckState;
+    if (!st || st.done || !st.speaking) { if (st && st.el) { /* keep the ack line in the log */ } turnAckState = null; fn(); return; }
+    st.waiters.push(function () { if (turnAckState === st) turnAckState = null; fn(); });
+  }
+
+  function spokenCapMessage(res) {
+    var meta = (res && res.guest_cap && typeof res.guest_cap === 'object') ? res.guest_cap
+      : (res && res.account_cap && typeof res.account_cap === 'object') ? res.account_cap : (res || {});
+    var isAccount = !!res && (res.scope === 'account' || res.account_capped === true || meta.scope === 'account');
+    var monthly = meta.period === 'monthly';
+    if (isAccount) {
+      return "You've used " + (monthly ? "this month's" : "today's") + " free account questions. Membership unlocks the full Compass allowance, and everything on PolitiDex stays free to browse.";
+    }
+    return "You've used " + (monthly ? "this month's" : "today's") + " free guest questions. Join the People, it's free, and you can keep talking with me.";
   }
 
   /* Play a scripted clip. cb: { onStart, onEnd(reason), onBlocked, onProgress(frac) } */
@@ -9481,6 +9652,7 @@
     el.innerHTML =
       '<button type="button" class="pdx-co-dockbtn" data-dock="mic" aria-pressed="false"></button>' +
       '<button type="button" class="pdx-co-dockbtn" data-dock="pause" aria-pressed="false"></button>' +
+      '<button type="button" class="pdx-co-dockbtn" data-dock="playback" aria-pressed="false"></button>' +
       '<button type="button" class="pdx-co-dockbtn" data-dock="tuck" aria-pressed="false"></button>';
     ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'mouseup'].forEach(function (type) {
       el.addEventListener(type, function (ev) { ev.stopPropagation(); }, { passive: true });
@@ -9494,6 +9666,7 @@
       if (kind === 'mic') toggleMicMuted();
       else if (kind === 'voice') toggleVoiceMuted();
       else if (kind === 'pause') toggleCompassPauseOnly();
+      else if (kind === 'playback') toggleCompassPlaybackPause();
       else if (kind === 'tuck') setCompassTucked(true);
       keepCompactSurface();
     });
@@ -9553,15 +9726,15 @@
       if (compassDisconnected) {
         p.innerHTML = ICON_LINK_OFF;
         p.setAttribute('aria-pressed', 'true');
-        p.setAttribute('aria-label', 'Connect Compass');
-        p.title = 'Connect Compass';
+        p.setAttribute('aria-label', 'Start Compass session again');
+        p.title = 'Start session: turn Compass speaking and listening back on';
         p.classList.add('is-off');
         p.classList.remove('is-active');
       } else {
         p.innerHTML = ICON_LINK;
         p.setAttribute('aria-pressed', 'false');
-        p.setAttribute('aria-label', 'Disconnect Compass');
-        p.title = 'Disconnect Compass';
+        p.setAttribute('aria-label', 'End Compass session');
+        p.title = 'End session: stop Compass speaking and listening';
         p.classList.remove('is-off');
         p.classList.add('is-active');
       }
@@ -9604,11 +9777,43 @@
         var ico = cp.querySelector('.pdx-co-conn-ico');
         var lab = cp.querySelector('.pdx-co-conn-label');
         if (ico) ico.innerHTML = compassDisconnected ? ICON_LINK_OFF : ICON_LINK;
-        if (lab) lab.textContent = compassDisconnected ? 'Connect' : 'Disconnect';
+        if (lab) lab.textContent = compassDisconnected ? 'Start session' : 'End session';
         cp.setAttribute('aria-pressed', compassDisconnected ? 'true' : 'false');
-        cp.setAttribute('aria-label', compassDisconnected ? 'Connect Compass' : 'Disconnect Compass');
-        cp.title = compassDisconnected ? 'Connect Compass' : 'Disconnect Compass';
+        cp.setAttribute('aria-label', compassDisconnected ? 'Start Compass session again' : 'End Compass session');
+        cp.title = compassDisconnected ? 'Start session: turn Compass speaking and listening back on' : 'End session: stop Compass speaking and listening until you start it again';
         cp.classList.toggle('is-paused', !!compassDisconnected);
+      }
+    }
+    // Real playback Pause / Resume (icon + label), panel and minimized dock.
+    var pbPaused = !!compassPaused;
+    var pbTalking = false;
+    try { pbTalking = isCompassTalkingOrPaused() || !!(turnAckState && turnAckState.speaking); } catch (e) {}
+    var pbLabel = pbPaused ? 'Resume' : 'Pause';
+    var pbAria = pbPaused ? 'Resume Compass speaking' : 'Pause Compass speaking';
+    var pbTitle = pbPaused ? 'Resume: continue what Compass was saying' : 'Pause: pause what Compass is saying (tap again to resume)';
+    if (dockCtlEl) {
+      var pb = dockCtlEl.querySelector('[data-dock="playback"]');
+      if (pb) {
+        pb.innerHTML = pbPaused ? ICON_PLAY : ICON_PAUSE;
+        pb.setAttribute('data-pb', pbPaused ? 'resume' : 'pause');
+        pb.setAttribute('aria-pressed', pbPaused ? 'true' : 'false');
+        pb.setAttribute('aria-label', pbAria);
+        pb.title = pbTitle;
+        pb.classList.toggle('is-paused', pbPaused);
+        pb.classList.toggle('is-idle', !pbTalking);
+      }
+    }
+    if (ui && ui.root) {
+      var cpb = ui.root.querySelector('.pdx-co-playback');
+      if (cpb) {
+        var pi = cpb.querySelector('.pdx-co-playback-ico');
+        var pl = cpb.querySelector('.pdx-co-playback-label');
+        if (pi && pi.getAttribute('data-pb') !== (pbPaused ? 'resume' : 'pause')) { pi.innerHTML = pbPaused ? ICON_PLAY : ICON_PAUSE; pi.setAttribute('data-pb', pbPaused ? 'resume' : 'pause'); }
+        if (pl) pl.textContent = pbLabel;
+        cpb.setAttribute('aria-pressed', pbPaused ? 'true' : 'false');
+        cpb.setAttribute('aria-label', pbAria);
+        cpb.title = pbTitle;
+        cpb.classList.toggle('is-paused', pbPaused);
       }
     }
     if (typeof syncTopBarMuteButtons === 'function') syncTopBarMuteButtons(mm, vm);
@@ -11663,6 +11868,7 @@ function validateCursorAction(raw, verifyPath) {
     var navIntent = detectClientNavigationIntent(text);
     if (navIntent) { executeClientNavigation(navIntent, !!spoken); return; }
     setState('thinking');
+    startTurnAck(text);
     ensureController().then(function (c) {
       if (!c) { handleResult({ fallback_to_manual: true }, !!spoken); return; }
       return c.sendTurn(text).then(function (res) { handleResult(res, !!spoken); });
@@ -12016,6 +12222,7 @@ function billJumpReply(res) {
     var navIntent = detectClientNavigationIntent(text);
     if (navIntent) { executeClientNavigation(navIntent, false); return; }
     setState('thinking');
+    startTurnAck(text);
     ensureController().then(function (c) {
       if (!c) { handleResult({ fallback_to_manual: true }, false); return; }
       return c.sendTurn(text).then(function (res) { handleResult(res, false); });
@@ -12032,6 +12239,7 @@ function billJumpReply(res) {
     var navIntent = detectClientNavigationIntent(text);
     if (navIntent) { executeClientNavigation(navIntent, true); return; }
     setState('thinking');
+    startTurnAck(text);
     ensureController().then(function (c) {
       if (!c) { handleResult({ fallback_to_manual: true }, true); return; }
       return c.sendTurn(text).then(function (res) { handleResult(res, true); });

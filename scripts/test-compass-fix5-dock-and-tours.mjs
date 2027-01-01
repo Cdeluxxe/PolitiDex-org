@@ -365,12 +365,12 @@ try {
     await p.waitForTimeout(700);
     const pausedLater = await snap();
     const disc1 = await p.evaluate(() => { const b = document.querySelector('#pdx-compass-dockctl [data-dock="pause"]'); return { label: b.getAttribute("aria-label"), svg: b.innerHTML, text: b.textContent.trim(), disconnected: window.PDXCompassOverlay.isCompassDisconnected() }; });
-    check("Fix #7 modal: dock Disconnect (link icon) stops Compass speaking and listening, and leaves the mic setting unmuted", on.muted === false && on.loop === true && speaking.audioPaused === false && paused.audioPaused === true && pausedLater.t === paused.t && paused.muted === false && paused.loop === false && disc1.disconnected === true && disc1.label === "Connect Compass" && /svg/.test(disc1.svg) && disc1.text === "", JSON.stringify({ on, speaking, paused, pausedLater, disc1 }));
+    check("Fix #7 modal: dock Disconnect (link icon) stops Compass speaking and listening, and leaves the mic setting unmuted", on.muted === false && on.loop === true && speaking.audioPaused === false && paused.audioPaused === true && pausedLater.t === paused.t && paused.muted === false && paused.loop === false && disc1.disconnected === true && disc1.label === "Start Compass session again" && /svg/.test(disc1.svg) && disc1.text === "", JSON.stringify({ on, speaking, paused, pausedLater, disc1 }));
     await p.click('#pdx-compass-dockctl [data-dock="pause"]');
     await p.waitForTimeout(600);
     const resumed = await snap();
     const conn1 = await p.evaluate(() => { const b = document.querySelector('#pdx-compass-dockctl [data-dock="pause"]'); return { label: b.getAttribute("aria-label"), disconnected: window.PDXCompassOverlay.isCompassDisconnected() }; });
-    check("Fix #7 modal: tapping dock Connect again reconnects Compass and resumes listening because the mic is unmuted", resumed.muted === false && resumed.loop === true && conn1.disconnected === false && conn1.label === "Disconnect Compass", JSON.stringify({ resumed, conn1 }));
+    check("Fix #7 modal: tapping dock Connect again reconnects Compass and resumes listening because the mic is unmuted", resumed.muted === false && resumed.loop === true && conn1.disconnected === false && conn1.label === "End Compass session", JSON.stringify({ resumed, conn1 }));
     await p.waitForTimeout(12000);
     await p.click('#pdx-compass-dockctl [data-dock="pause"]');
     await p.waitForTimeout(400);
@@ -510,7 +510,7 @@ m.writeOnly === null && !m.muteVoiceAnywhere, JSON.stringify(m));
       check("Fix #7 modal: Sunlight chips, 'Sit back / Quiet', 'Stop Compass' and 'Talk' are gone; Minimize stays",
         m.sunlightChips === 0 && !m.sitBack && !m.stopCompass && m.minimize && !m.talkLabel, JSON.stringify(m));
       check("Fix #7 modal: opened modal shows Connect / Disconnect (icon + label) and Mic Mute / Unmute",
-        m.connLabel === "Disconnect" && m.connSvg === 1 && m.connAria === "Disconnect Compass" && /mic$/i.test(m.micLabel || ""), JSON.stringify(m));
+        m.connLabel === "End session" && m.connSvg === 1 && m.connAria === "End Compass session" && /mic$/i.test(m.micLabel || ""), JSON.stringify(m));
 
       // Modal mic mute does not disrupt Compass speaking; modal disconnect stops it
       await p.click('#pdx-compass-dockctl [data-dock="mic"]').catch(() => {});
@@ -526,7 +526,7 @@ m.writeOnly === null && !m.muteVoiceAnywhere, JSON.stringify(m));
       await p.waitForTimeout(400);
       const afterDisc = await p.evaluate(() => { const b = document.querySelector('#pdx-compass-overlay [data-co="pause"]'); return { disconnected: window.PDXCompassOverlay.isCompassDisconnected(), playing: (window.__audios || []).some((a) => a.src && a.src.startsWith("blob:") && !a.paused && !a.ended), label: b.querySelector(".pdx-co-conn-label").textContent, aria: b.getAttribute("aria-label"), muted: window.PDXCompassOverlay.micMuted(), dockAria: document.querySelector('#pdx-compass-dockctl [data-dock="pause"]').getAttribute("aria-label") }; });
       check("Fix #7 modal: modal Disconnect stops Compass, shows 'Connect', syncs the dock icon label, and leaves the mic setting alone",
-        afterDisc.disconnected && !afterDisc.playing && afterDisc.label === "Connect" && afterDisc.aria === "Connect Compass" && afterDisc.dockAria === "Connect Compass" && afterDisc.muted === afterMic.muted, JSON.stringify({ afterMic, afterDisc }));
+        afterDisc.disconnected && !afterDisc.playing && afterDisc.label === "Start session" && afterDisc.aria === "Start Compass session again" && afterDisc.dockAria === "Start Compass session again" && afterDisc.muted === afterMic.muted, JSON.stringify({ afterMic, afterDisc }));
       await p.screenshot({ path: "/tmp/compass-modal-390.png" });
     }
     await ctx.close();
