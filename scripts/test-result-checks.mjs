@@ -72,32 +72,49 @@ test("RESULT_CHECK_WEIGHT is 1, the same as one action", () => {
 });
 test("completed checks are scored in the headline read", () => {
   for (const t of doc.topics) {
+    if (t.pid !== "trump") continue;
     const it = read.tested.find((x) => x.issueKey === t.key);
     assert.ok(it, t.key);
     assert.equal(it.test.judged, t.checkpoints.filter((c) => c.status !== "too_early").length);
   }
   assert.equal(TL.resultTests("lee").length, 0);
 });
+const trumpTopics = doc.topics.filter((t) => t.pid === "trump");
+test("Cox lake check shows the promise and elevation, and is not scored before 2034", () => {
+  const t = topic("result_gsl_4198_2034");
+  assert.equal(t.pid, "cox");
+  assert.equal(t.parent, "great_salt_lake");
+  assert.equal(t.deadline, "2034-12-31");
+  assert.equal(t.promise.sourceUrl, "https://www.youtube.com/watch?v=SIkXDA3DrvA&t=63s");
+  assert.deepEqual(t.checkpoints.map((c) => c.status), ["too_early"]);
+  assert.equal(TL.resultScore("cox", t.key), null);
+  assert.equal(TL.resultTests("cox").length, 0);
+  for (const lens of ["all", "bundled"]) w.PDXVotingRecord.withBillFocusLens(lens, () => {
+    const h = TL.resultsHtml("cox", "great_salt_lake");
+    for (const x of ["Too early", "4,191.1", "4,190.7", "7.3 ft", "GSL-2034-Charter"]) assert.ok(h.includes(x), x);
+    assert.doesNotMatch(h, /Counts \d/);
+  });
+});
 test("result checks count at 1x in every lens, including the default Bills Signed or Vetoed lens", () => {
   assert.equal(TL.RESULT_CHECK_WEIGHT_DEFAULT, undefined);
   assert.equal(TL.resultCheckWeight, undefined);
   w.PDXVotingRecord.withBillFocusLens("all", () => {
     const all = WA.read("trump");
-    for (const t of doc.topics) assert.equal(all.tested.find((x) => x.issueKey === t.key).test.judged, t.checkpoints.filter((c) => c.status !== "too_early").length);
+    for (const t of trumpTopics) assert.equal(all.tested.find((x) => x.issueKey === t.key).test.judged, t.checkpoints.filter((c) => c.status !== "too_early").length);
     assert.match(TL.resultsHtml("trump", "cost_living"), /Counts 1×/);
     assert.doesNotMatch(TL.resultsHtml("trump", "cost_living"), /Counts 2×/);
   });
   assert.deepEqual([TL.FLIP_WEIGHT, TL.FLIP_SCORE_CAP, TL.FLIP_HEADLINE_WEIGHT], [3, 69, 4]);
   w.PDXVotingRecord.withBillFocusLens("bundled", () => {
     const bills = WA.read("trump");
-    for (const t of doc.topics) {
+    for (const t of trumpTopics) {
       const it = bills.tested.find((x) => x.issueKey === t.key);
       assert.ok(it, t.key + " counts on the bills lens");
       assert.equal(it.test.judged, t.checkpoints.filter((c) => c.status !== "too_early").length);
     }
     const without = BF.topicEqualScore(bills.tested.filter((x) => x.kind !== "result-check"));
     const withR = BF.topicEqualScore(bills.tested);
-    assert.equal(withR.slotCount, without.slotCount + doc.topics.length);
+    assert.equal(withR.slotCount, without.slotCount + trumpTopics.length);
     assert.ok(withR.exactPct < without.exactPct);
     assert.equal(BF.lensScores("trump").bundled.pct, withR.pct);
     assert.match(TL.resultsHtml("trump", "cost_living"), /overall, with these results[\s\S]*Counts 1×/);

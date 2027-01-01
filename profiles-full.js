@@ -4362,7 +4362,9 @@
       else {
         var t = Date.parse(s);
         if (!isFinite(t)) return;
-        var dt = new Date(t); y = dt.getFullYear(); mo = dt.getMonth() + 1; d = dt.getDate();
+        var dt = new Date(t);
+        if (window.PDXOfficialDate.isCalendar(s)) { y = dt.getUTCFullYear(); mo = dt.getUTCMonth() + 1; d = dt.getUTCDate(); }
+        else { y = dt.getFullYear(); mo = dt.getMonth() + 1; d = dt.getDate(); }
       }
       if (!y || y < 1900 || y > nowY || mo > 12 || d > 31) return;
       prec = d ? 3 : (mo ? 2 : 1);
@@ -4835,11 +4837,11 @@
   function _vrhiTitleCase(s) {
     return String(s == null ? '' : s).replace(/_/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
   }
-  function _vrhiDate(iso) {
+  function _vrhiDate(iso, record) {
     if (!iso) return '';
     var d = new Date(iso);
     if (isNaN(d.getTime())) return String(iso).slice(0, 10);
-    try { return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }); }
+    try { return window.PDXOfficialDate.format(iso, record, { year: 'numeric', month: 'short', day: 'numeric' }, 'en-US'); }
     catch (e) { return String(iso).slice(0, 10); }
   }
   // Newest first; undated records sort last rather than being dropped.
@@ -4857,7 +4859,7 @@
   };
   function _vrhiCard(it, posMap) {
     var num = it.number ? '<span class="pdx-vrhi-num">' + _pdxEyeEsc(it.number) + '</span>' : '';
-    var when = it.date ? '<span class="pdx-vrhi-date">' + _pdxEyeEsc(_vrhiDate(it.date)) + '</span>' : '';
+    var when = it.date ? '<span class="pdx-vrhi-date">' + _pdxEyeEsc(_vrhiDate(it.date, it)) + '</span>' : '';
     var pos = String(it.position || '').toLowerCase();
     var pill = '';
     if (it.kind === 'position') {

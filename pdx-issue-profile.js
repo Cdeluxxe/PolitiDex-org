@@ -351,9 +351,22 @@
       '<p style="margin:0 0 14px;color:#9fb4d4;font-size:.95rem;line-height:1.5;">' +
       esc(label) + ' is a family of ' + kids.length + ' key' + (kids.length === 1 ? '' : 's') + ', not a single file — its ' +
       'records are the keys filed under it. Tap the one you meant to open its bills and the record on it.</p>' +
-      '<div style="display:flex;flex-wrap:wrap;gap:.6rem;">' + chips + '</div>';
+      '<div data-pdx-family-chips style="display:flex;flex-wrap:wrap;gap:.6rem;">' + chips + '</div>';
     if (crawl && crawl.parentNode) crawl.parentNode.insertBefore(sec, crawl.nextSibling);
     else document.body.appendChild(sec);
+    if (key === 'climate_energy') {
+      try {
+        if (window.PDXIssueFile && fn(window.PDXIssueFile.mountFamilyDc)) window.PDXIssueFile.mountFamilyDc(sec, key);
+        else if (!window.PDXIssueFile) {
+          var dcScript = document.createElement('script');
+          dcScript.src = '/issue-file.js';
+          dcScript.onload = function () {
+            try { if (sec.parentNode && window.PDXIssueFile && fn(window.PDXIssueFile.mountFamilyDc)) window.PDXIssueFile.mountFamilyDc(sec, key); } catch (e) {}
+          };
+          (document.head || document.documentElement).appendChild(dcScript);
+        }
+      } catch (e) {}
+    }
     // Issue Subtopic Tree under the shelf: this family opened, the other cores folded.
     try { loadFamilyTree(key); } catch (e) {}
     // The edge's "See all bills on this topic" points at #pdx-issue-bills, which a

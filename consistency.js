@@ -340,7 +340,7 @@
   // fix. Widening this to "not floor" would quietly rewrite both. And the keys are
   // READ OFF the act table rather than re-normalised from an actionType slug here,
   // so stance-helpers.js stays the one place those two names live.
-  var _EXEC_ACTS = { gov_signed: 1, gov_vetoed: 1 };
+  var _EXEC_ACTS = { gov_signed: 1, gov_vetoed: 1, board_approved: 1 };
   function _isExecAct(item) {
     var f = window._pdxActClass;
     if (typeof f !== 'function' || !item) return false;
@@ -15427,7 +15427,7 @@
       (d.held ? '<span class="pdxdos-rec-vd pdxdos-rec-hold">Not scored</span>'
         : (dir ? '<span class="pdxdos-rec-dir" data-pdxdos-cut="' + dir + '">' + esc(_ledDirShort(dir)) + '</span>' : '')) +
       _dosScopeBadgeHtml(d, pid) +
-      (d.date ? '<span class="pdxdos-rec-st">' + esc(_dosDay(d.date)) + '</span>' : '') +
+      (d.date ? '<span class="pdxdos-rec-st">' + esc(_dosDay(d.date, d)) + '</span>' : '') +
       '</span>' +
       (_eff ? '<span class="pdxdos-rec-eff' + (d.effLine ? '' : ' pdxdos-rec-ptr') + '">' + esc(_eff) + '</span>' : '') +
       '<span class="pdxdos-rec-reason" data-pdxdos-reason="1">' + esc(_dosOneLineReason(d, issueKey, _vw, _kw, dir)) + '</span>';
@@ -15781,8 +15781,9 @@
   // moment, and "2023-02-27T00:00:00.000Z" printed beside a bill number is a
   // timestamp pretending to be a fact. Truncation only — no locale reformatting,
   // because the day is also the string a reader searches the clerk's site with.
-  function _dosDay(v) {
+  function _dosDay(v, record) {
     var s = String(v == null ? '' : v).trim();
+    if (record && s) return window.PDXOfficialDate.day(s, record.item || record) || s;
     var m = s.match(/^(\d{4}-\d{2}-\d{2})/);
     return m ? m[1] : s;
   }
@@ -15984,7 +15985,7 @@
         // the act it was.
         recBits.push(esc(d.act));
       }
-      var day = _dosDay(d.date);
+      var day = _dosDay(d.date, d);
       if (day) recBits.push('on ' + esc(day));
       var rdir = _dosItemDir(d);
       if (rdir) {
@@ -18684,7 +18685,7 @@
   function _dosFoldDate(rows) {
     var days = [], i, d;
     for (i = 0; i < rows.length; i++) {
-      d = _dosDay(rows[i].d && rows[i].d.date) || '';
+      d = _dosDay(rows[i].d && rows[i].d.date, rows[i].d) || '';
       if (d && days.indexOf(d) < 0) days.push(d);
     }
     days.sort();
@@ -18722,7 +18723,7 @@
       var num = _dosDoor('pdxlg-num', d, esc(d.ident || d.billNum || 'Measure'));
       if (!d.docUrl) num += (_billPageDoor(d.billNum, d.billSit, d.ident) || _dosDirectBillLink(d));
       out += '<tr data-pdxlg-row="' + p.i + '"' + sub + '>' +
-          '<td class="pdxlg-d">' + esc(_dosDay(d.date) || '') + '</td>' +
+          '<td class="pdxlg-d">' + esc(_dosDay(d.date, d) || '') + '</td>' +
           '<td>' + num + '</td>' +
           '<td class="pdxlg-k">' + esc(p.kind.word) + '</td>' +
           '<td class="pdxlg-v pdxlg-v-' + p.vote.cls + '">' + esc(p.vote.word) + '</td>' +
@@ -22225,13 +22226,15 @@
     'H.B. 507|2026GS|dev_district_finance':
       'Created regionally significant development zones that capture property tax increment and let their agencies issue bonds.',
     'H.B. 507|2026GS|datacenter_growth':
-      'Barred local tax-increment incentives to large load data centers starting May 6, 2027, with exceptions.',
+      'Barred local tax-increment incentives to large load data centers starting May 6, 2027, with exceptions like giving up to 80% of energy tax.',
     'H.B. 507|2026GS|datacenter_power':
       'Let counties levy an energy excise tax of up to 6% on large load customers and qualifying data centers on unincorporated land.',
     'H.B. 507|2026GS|gov_transparency':
       'Let confidential economic development information, including nondisclosure agreements, be withheld as protected records.',
     'H.B. 507|2026GS|enviro_energy':
       'Narrowed the bar on county and city incentives for baseload power projects outside energy development zones to nuclear projects.',
+    'H.B. 507|2026GS|lower_taxes':
+      'Let counties tax power used by data centers and other huge power users up to 6%, on top of sales tax, giving up to 80% back as incentives.',
     // DATA CENTER KEYS (Dec 2026). New sides on datacenter_water, datacenter_power and datacenter_growth
     // (migration 20270101001023). No score, weight or key is read from here.
     'H.R. 9825|119|datacenter_water':
@@ -22964,6 +22967,203 @@
       'Provides about $2.4 billion for highway infrastructure programs in fiscal year 2026.',
     'H.R. 7148|119|transit':
       'Funds formula grants for local transit and provides $1.7 billion for grants to build and expand transit lines.',
+    // COX UTAH WATER AND DATA CENTERS SLICE 1 (v668). Additional signed Utah bills, and S. 5848.
+    'H.B. 297|2021GS|water':
+      'Created the Colorado River Authority to protect and conserve Utah share of the Colorado River.',
+    'H.B. 473|2026GS|water':
+      'Expanded the Colorado River Authority, whose mission is to protect and conserve Utah river water.',
+    'H.B. 307|2023GS|water':
+      'Created Utah Water Ways to coordinate and promote more careful use of the state water supply.',
+    'H.B. 280|2024GS|water':
+      'Created a water infrastructure fund and a unified plan to rank water infrastructure projects.',
+    'H.B. 150|2023GS|water':
+      'Funded emergency water shortage loans and set water use preferences during shortage emergencies.',
+    'H.B. 311|2025GS|water':
+      'Let the state water agent include facilities and land in water augmentation project negotiations.',
+    'H.B. 433|2024GS|lands_energy':
+      'Allowed designation of brine mining development areas and required a study of brine mining rules.',
+    'H.B. 478|2025GS|lands_energy':
+      'Set state rules for brine production wells and barred local bans on brine mining.',
+    'S.B. 17|2024GS|water':
+      'Extended the Safe Drinking Water Act so state drinking water protections stay in effect.',
+    'H.B. 69|2026GS|water':
+      'Let courts appoint a receiver or require a sale so a public water system meets drinking water rules.',
+    'H.B. 63|2026GS|water':
+      'Limited new livestock watering claims to historical use and barred any increase in beneficial use.',
+    'H.B. 251|2026GS|water':
+      'Recognized historical livestock ponds under 20 acre-feet, and let others rebut the claim if it impairs a water right.',
+    'H.B. 47|2025GS|water':
+      'Kept livestock water idled by grazing cuts reserved for livestock, and barred older rights from being impaired.',
+    'H.B. 295|2024GS|water':
+      'Required a water right before produced water can be put to a consumptive use, and protected fresh water.',
+    'H.B. 223|2021GS|energy_production':
+      'Created income tax credits for systems that produce hydrogen.',
+    'H.B. 388|2021GS|energy_production':
+      'Added pumped storage and hydrogen systems to the state energy policy.',
+    'H.B. 388|2021GS|enviro_energy':
+      'Added pumped storage, hydrogen, and energy reserves to the state energy policy.',
+    'H.B. 389|2023GS|grid_reliability':
+      'Required certain electric utilities to prepare a power delivery quality plan.',
+    'H.B. 425|2023GS|grid_reliability':
+      'Required 180 days notice before shutting down a coal-powered generation facility.',
+    'H.B. 425|2023GS|energy_production':
+      'Required advance notice before a coal-powered generation facility is decommissioned.',
+    'H.B. 426|2023GS|energy_production':
+      'Required a strategic energy plan and created an energy research grant program.',
+    'H.B. 124|2024GS|energy_production':
+      'Updated the high cost infrastructure tax credit for energy infrastructure projects.',
+    'H.B. 410|2024GS|energy_production':
+      'Created the Utah San Rafael Energy Lab and an energy research fund.',
+    'S.B. 214|2024GS|enviro_energy':
+      'Removed the requirement that cities and counties adopt a 100 percent renewable energy goal.',
+    'H.B. 249|2025GS|nuclear_power':
+      'Created a Nuclear Energy Consortium to advance nuclear energy development in Utah.',
+    'H.B. 249|2025GS|energy_production':
+      'Created the Utah Energy Council and electrical energy development zones.',
+    'H.B. 340|2025GS|enviro_energy':
+      'Exempted portable solar generation devices from utility interconnection requirements.',
+    'H.B. 78|2026GS|nuclear_power':
+      'Created a state Nuclear Energy Regulatory Office for nuclear licensing and oversight.',
+    'H.B. 238|2026GS|grid_reliability':
+      'Required state participation in regional transmission organizations used by Utah utilities.',
+    'S.B. 135|2026GS|nuclear_power':
+      'Authorized the state energy office to coordinate nuclear fuel recycling facility development.',
+    'S.B. 135|2026GS|nuclear_waste_storage':
+      'Authorized planning for nuclear fuel recycling facilities in the state.',
+    'S.B. 135|2026GS|datacenter_growth':
+      'Required a review of barriers to co-locating data centers with nuclear power generation.',
+    'H.B. 514|2026GS|energy_production':
+      'Created an energy infrastructure district that can own and operate generation and transmission facilities.',
+    'H.B. 514|2026GS|water':
+      'Let a new energy district acquire water rights for energy facilities, with no limit on depletion.',
+    'H.B. 393|2022GS|water':
+      'Required a study of how cooling power plants and making hydrogen affect the water cycle.',
+    'H.B. 61|2024GS|water':
+      'Added telemetry to state water policy and allowed rules for measuring and accounting for water.',
+    'H.B. 93|2026GS|water':
+      'Created the Goshen Bay Waterfowl Management Area on state land at Utah Lake.',
+    'H.B. 131|2022GS|water':
+      'Created a state watershed restoration initiative and a fund to pay for watershed restoration.',
+    'H.B. 282|2022GS|water':
+      'Stopped certain entities from banning water wise landscaping.',
+    'S.B. 89|2022GS|water':
+      'Required water conservation plans to set conservation goals.',
+    'S.B. 110|2022GS|water':
+      'Required city and county general plans to include a water use and preservation element.',
+    'S.B. 53|2023GS|water':
+      'Treated qualifying aquifer recharge as a beneficial use and protected it from forfeiture.',
+    'S.B. 118|2023GS|water':
+      'Let water conservancy districts get grants to pay incentives for water efficient landscaping.',
+    'S.B. 277|2023GS|water':
+      'Created a grant program to pay for agricultural water optimization.',
+    'H.B. 275|2024GS|water':
+      'Addressed homeowners association rules on water wise landscaping and conservation grants.',
+    'S.B. 18|2024GS|water':
+      'Protected water saved through conservation from being lost for nonuse.',
+    'S.B. 125|2024GS|water':
+      'Updated secondary water metering rules and the caps on metering grants.',
+    'S.B. 242|2024GS|water':
+      'Repealed the law that allowed state land in and around Utah Lake to be disposed of for a restoration proposal.',
+    'H.B. 41|2025GS|water':
+      'Added saved water, watershed monitoring, and water reuse to state water policy.',
+    'H.B. 243|2025GS|water':
+      'Let the agricultural water optimization program fund research and adjusted who can receive its grants.',
+    'H.B. 60|2026GS|great_salt_lake':
+      'Narrowed the review used to reject new water appropriations, including in the Great Salt Lake basin.',
+    'S.B. 199|2021GS|water':
+      'Required secondary water metering steps and a statewide strategy to promote water conservation and efficiency.',
+    'H.B. 33|2022GS|water':
+      'Let water rights be changed so water can stay in a stream or be used on sovereign lands.',
+    'H.B. 37|2022GS|water':
+      'Added aquifer recharge to the state water policy.',
+    'H.B. 121|2022GS|water':
+      'Required water conservation at state facilities and incentives to replace lawn with drought resistant landscaping.',
+    'H.B. 242|2022GS|water':
+      'Required meters on pressurized secondary water and allowed grants to pay for those meters.',
+    'H.B. 177|2022GS|water':
+      'Barred the state engineer from exempting a deep water well from drilling and abandonment rules.',
+    'S.B. 251|2023GS|water':
+      'Allowed secondary-water grants for ditch lining only when that saves more water than metering.',
+    'S.B. 144|2023GS|water':
+      'Allowed water to be moved to a Colorado River reservoir under a drought or conservation program.',
+    'H.B. 60|2026GS|water':
+      'Narrowed the protests and public-welfare grounds for rejecting a new water appropriation.',
+    'H.B. 410|2022GS|great_salt_lake':
+      'Created a $40 million water trust program to keep water flowing to the Great Salt Lake and its wetlands.',
+    'H.B. 410|2022GS|water':
+      'Funded projects that retain or enhance water flows and improve water quantity for the Great Salt Lake.',
+    'H.B. 410|2022GS|lands_preserve':
+      'Funded restoration of upstream habitat, uplands, and wetlands that protect the Great Salt Lake.',
+    'H.B. 429|2022GS|great_salt_lake':
+      'Required a water assessment and water budget for the Great Salt Lake watershed.',
+    'H.B. 429|2022GS|water':
+      'Required the state to measure available water and study stormwater rules that affect the lake water budget.',
+    'H.B. 513|2023GS|great_salt_lake':
+      'Let the state raise the causeway berm to manage salinity when Great Salt Lake levels hit an emergency trigger.',
+    'H.B. 513|2023GS|water':
+      'Sent specified Great Salt Lake mineral royalties to an account used to manage the lake water levels.',
+    'H.B. 513|2023GS|lands_energy':
+      'Clarified royalties on minerals taken from Great Salt Lake brine and sent them toward the lake account.',
+    'H.B. 513|2023GS|lands_preserve':
+      'Directed the causeway berm to be managed to protect the ecosystem of Gilbert Bay.',
+    'H.B. 520|2025GS|great_salt_lake':
+      'Expanded Great Salt Lake Trust Council review of spending on lake water trust projects.',
+    'H.B. 520|2025GS|water':
+      'Kept the lake water trust using grant money to protect wetlands and carry out Great Salt Lake projects.',
+    'S.B. 76|2023GS|water':
+      'Required city and county planners to consider regional water conservation goals in their general plans.',
+    'S.B. 76|2023GS|great_salt_lake':
+      'Required planners to consult the state on how land use and water plans may affect the Great Salt Lake.',
+    'S.B. 132|2025GS|datacenter_power':
+      'Required large load customers to pay the incremental costs of the power facilities built to serve them.',
+    'S.B. 132|2025GS|datacenter_growth':
+      'Created a separate process for utilities and private generators to supply large load customers.',
+    'H.B. 507|2026GS|water':
+      'Barred a property-tax incentive for new commercial development that would use more than 200,000 gallons of potable water a day.',
+    'H.B. 507|2026GS|datacenter_water':
+      'Barred a property-tax recruitment incentive for new development, including large water users, above 200,000 gallons of potable water a day.',
+    'H.B. 247|2026GS|great_salt_lake':
+      'Sent brine shrimp royalty money toward leasing water for the Great Salt Lake or protecting the lake brine shrimp.',
+    'H.B. 247|2026GS|water':
+      'Directed part of the brine shrimp royalty to leasing a water right for water to be deposited into the Great Salt Lake.',
+    'H.B. 296|2026GS|great_salt_lake':
+      'Let a water provider count water committed to uses on the Great Salt Lake in its conservation plan.',
+    'H.B. 296|2026GS|water':
+      'Let a water provider count water committed to uses on the Great Salt Lake in its conservation plan.',
+    'H.B. 410|2026GS|great_salt_lake':
+      'Created the Great Salt Lake Preservation Program and directed the lake commissioner to help lease water for the lake.',
+    'H.B. 410|2026GS|water':
+      'Set up leasing so water can be delivered to the Great Salt Lake and kept that program money from lapsing.',
+    'S.B. 252|2026GS|water':
+      'Required state agencies to cut outdoor water use, repair irrigation, and use low-water turf when replacing lawn.',
+    'S.B. 46|2026GS|water':
+      'Required state agencies to cut outdoor water use and required new state facilities to use water wise landscaping.',
+    'H.B. 187|2026GS|water':
+      'Blocked certain instream-flow applications in the lower Colorado River basin and shielded some district rights from forfeiture.',
+    'H.B. 348|2026GS|water':
+      'Set the process for dedicating water to an instream flow or to use on sovereign lands.',
+    'H.B. 1001|2025S1|great_salt_lake':
+      'Changed how the state manages the Great Salt Lake causeway berm that keeps Gilbert Bay salinity in its target range.',
+    'H.B. 1001|2025S1|water':
+      'Changed management of the Great Salt Lake berm used to keep Gilbert Bay salinity within target ranges.',
+    'H.B. 446|2025GS|great_salt_lake':
+      'Updated Great Salt Lake Commissioner duties and berm rules used to manage lake levels and salinity.',
+    'H.B. 453|2024GS|great_salt_lake':
+      'Tightened water limits on mineral extraction from the Great Salt Lake and directed saved water toward the lake.',
+    'H.B. 491|2023GS|great_salt_lake':
+      'Created the Great Salt Lake commissioner to coordinate lake-level recovery and water conservation.',
+    'H.B. 349|2023GS|great_salt_lake':
+      'Blocked water reuse projects that would diminish flows to the Great Salt Lake unless narrow exceptions are met.',
+    // S. 5848 (Dec 2026): technical changes to Public Law 119-155, passed both chambers and
+    // presented to the President Dec. 18, 2026; not yet law. Display only.
+    'S. 5848|119|datacenter_power':
+      "Would keep data centers paying for their own power, while excluding internet, cable and phone providers (Section 1(h), 1(i)).",
+    'S. 5848|119|cost_living':
+      "Would keep data centers paying for their own power and grid upgrades, sparing household electric bills (Section 1(i)).",
+    'S. 5848|119|gov_transparency':
+      "Would make federal permits and approvals under the affordability and jobs law public (Section 1(f)(2)).",
+    'S. 5848|119|infrastructure':
+      "Would require landowner notice, land restoration and public meetings for new or upgraded power lines (Section 1(g)).",
   };
   var _DOS_EFFECT_METHOD = /\b(?:precedent|mirror|discriminator|primary row|secondary row|vocabulary (?:carries|has) no|coded|chip|mapped|filed as|weighted)\b/i;
   // THE KEY IS THE MEASURE'S OWN IDENTITY: number, sitting, issue. The sitting is
@@ -24231,7 +24431,7 @@
     try { cl = _dosFoldClusters(rows); } catch (e) { return []; }
     var items = cl.map(function (c) {
       var d0 = c.rows[0].d || {}, last = '';
-      c.rows.forEach(function (p) { var dy = _dosDay(p.d && p.d.date) || ''; if (dy > last) last = dy; });
+      c.rows.forEach(function (p) { var dy = _dosDay(p.d && p.d.date, p.d) || ''; if (dy > last) last = dy; });
       var isExec = c.rows.some(function (p) { return (p.kind && p.kind.group === 'exec') || _dosIsExecRow(p.d); });
       var description = '';
       if (isExec) {
@@ -24241,7 +24441,7 @@
       } else {
         description = _dosVoteSummary(c.rows, 'vote').join(' · ');
       }
-      return { last: last, text: [d0.ident || d0.billNum || 'Measure', last, description].filter(Boolean).join(' \u00b7 ') };
+      return { last: last, text: [d0.ident || d0.billNum || 'Measure', last, description].filter(Boolean).join(' · ') };
     });
     items.sort(function (a, b) { return a.last < b.last ? 1 : a.last > b.last ? -1 : 0; });
     return items.slice(0, _GAP_QP_VOTES);

@@ -141,6 +141,16 @@ function stubEl() {
   };
 }
 
+let officialDates;
+function sharedOfficialDates() {
+  if (!officialDates) {
+    const dates = {};
+    dates.window = dates;
+    vm.runInNewContext(readFileSync(new URL("../official-date.js", import.meta.url), "utf8"), dates, { filename: "official-date.js" });
+    officialDates = dates.PDXOfficialDate;
+  }
+  return officialDates;
+}
 export function makeSandbox() {
   const document = {
     readyState: "complete", cookie: "",
@@ -178,6 +188,7 @@ export function makeSandbox() {
   };
   win.window = win;
   win.self = win;
+  win.PDXOfficialDate = sharedOfficialDates();
   return win;
 }
 

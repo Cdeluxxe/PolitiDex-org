@@ -322,7 +322,11 @@ function check(src, sql, ledger) {
       // and S. 2403 sets ESOP retirement-plan valuation rules.
       "S. 195|119|travel_tourism", "S. 2403|119|retirement_savings",
     ]);
-    for (const k of Object.keys(E.map)) if (!KB11_LINES.has(k) && k.startsWith(`${m.number}|${m.sitting}|`)) need(m.mappings.some((x) => x.key === k && x.decision === "line"), `${k}: a line on a pair the ledger does not write`);
+    // Dec 30, 2026: Cox's signed Utah bills (PR #2040). Migrations 20270101001125 and
+    // 20270101001127 add H.B. 507 water mappings and section citations, and every
+    // changed topic card needs an effect line for verify-bill-sections.
+    const COX_LINES = new Set(["H.B. 507|2026GS|water", "H.B. 507|2026GS|datacenter_water", "H.B. 507|2026GS|lower_taxes"]);
+    for (const k of Object.keys(E.map)) if (!KB11_LINES.has(k) && !COX_LINES.has(k) && k.startsWith(m.number + "|" + m.sitting + "|")) need(m.mappings.some((x) => x.key === k && x.decision === "line"), k + ": a line on a pair the ledger does not write");
   }
 
   // 4 · it renders
@@ -421,6 +425,9 @@ section("the tree");
       // S. 195 (American Music Tourism Act) on it, a key that did not exist when this ledger was written.
       // Only that file and that measure are let through.
       .filter((n) => !(f === "20270101001012_vr_key_sweep_batch2.sql" && n === "S. 195"))
+      // PR #2040 adds Cox's signatures to H.B. 76 and H.B. 507, maps H.B. 507's water
+      // provisions statewide, and adds section citations. Only these files and bills pass.
+      .filter((n) => !(["20270101001140_vr_utah_cox_missing_signed_bills.sql", "20270101001142_vr_utah_cox_section_citations.sql"].includes(f) && (n === "H.B. 76" || n === "H.B. 507")))
       // retirement_savings was added as a key on Dec 4, 2026 (7c347572), after this ledger was written
       // on Oct 17, 2026, when no key fit S. 2403 (Retire through Ownership Act, ESOP share valuation).
       // The Dec 17 bill-mapping batch (00bf1cd0, migration 001045) mapped it on that key. Migration
