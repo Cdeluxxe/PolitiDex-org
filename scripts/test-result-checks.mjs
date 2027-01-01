@@ -160,4 +160,64 @@ test("tree markup prints node percentages and child topics", () => {
   const roll = T.rollup("trump");
   for (const g of T.groups("trump")) assert.equal(html.includes('data-pdxtree-nodepct="' + g.key + '"'), !!roll.groups[g.key], g.key);
 });
+test("one quote, two scored checks: manufacturing jobs and factories, each Year 1 average vs January 2025", () => {
+  const keys = ["result_manufacturing_jobs", "result_factory_construction"];
+  assert.equal(doc.topics.filter((t) => t.key === "result_manufacturing_return").length, 0);
+  assert.equal(Object.values(doc.quotes).filter((q) => /roaring back/.test(q.quote)).length, 1);
+  for (const k of keys) {
+    const t = topic(k);
+    assert.equal(t.pid, "trump");
+    assert.equal(t.parent, "tariffs_growth");
+    assert.equal(t.promise, undefined);
+    assert.equal(t.quoteId, "trump_liberation_day_jobs_factories");
+    assert.equal(t.baseline.period, "2025-01");
+    assert.equal(t.rule.type, "above_baseline");
+    const y = t.checkpoints[0];
+    assert.deepEqual([y.start, y.end], ["2025-01-20", "2026-01-19"]);
+    assert.deepEqual([y.firstReading, y.lastReading, y.readings], ["2025-02", "2026-01", 12]);
+    assert.equal(y.status, judge(t.rule, y.average, t.baseline.value) ? "delivered" : "not_delivered");
+    assert.equal(TL.resultScore("trump", k).pct, y.status === "delivered" ? 100 : 0);
+    assert.ok(t.latest && t.latest.period > "2026-01");
+  }
+  assert.equal(topic(keys[0]).seriesInfo.id, "CES3000000001");
+  assert.equal(topic(keys[1]).seriesInfo.id, "C30-total-manufacturing");
+  const q = doc.quotes.trump_liberation_day_jobs_factories;
+  assert.equal(q.date, "2025-04-02");
+  assert.match(q.quote, /Jobs and factories will come roaring back into our country/);
+  assert.match(q.sourceUrl, /govinfo\.gov/);
+  // A rise above the baseline is delivered.
+  const seedT = seed.topics.find((x) => x.key === keys[0]);
+  const up = doc.data.mfg_jobs.map((o) => ({ ...o, value: o.period === "2025-01" ? 100 : 110 }));
+  assert.equal(evaluate(seedT, seed.series, up, doc.asOf).checkpoints[0].status, "delivered");
+});
+test("both checks count at 1x on both lenses, show the shared quote, baseline, Year 1 average, latest and direction", () => {
+  for (const lens of ["bundled", "all"]) w.PDXVotingRecord.withBillFocusLens(lens, () => {
+    const read = WA.read("trump");
+    for (const k of ["result_manufacturing_jobs", "result_factory_construction"]) {
+      const it = read.tested.find((x) => x.issueKey === k);
+      assert.ok(it, lens + " " + k);
+      assert.equal(it.test.judged, 1);
+      assert.match(it.text, /roaring back/);
+    }
+    const h = TL.resultsHtml("trump", "tariffs_growth");
+    for (const x of ["Manufacturing Jobs", "Factories: Manufacturing Construction Spending", "Baseline (Jan. 2025)", "Year 1 average", "Latest (Nov. 2026)", "Latest (Oct. 2026)", "12.673 million jobs", "$237.5 billion a year", "nominal dollars", "data.bls.gov", "census.gov", "Counts 1×", "One quote, two checks"]) assert.ok(h.includes(x), lens + ": " + x);
+    assert.equal(h.split("Jobs and factories will come roaring back into our country").length - 1, 2);
+    assert.match(h, /down|up/);
+    const tree = TL.resultTreeHtml("trump", "tariffs_growth", "");
+    assert.match(tree, /data-pdxrc-kid="result_manufacturing_jobs"/);
+    assert.match(tree, /data-pdxrc-kid="result_factory_construction"/);
+  });
+});
+test("the cost and who paid panel is shown next to the checks and is not scored", () => {
+  const c = doc.context.find((x) => x.parent === "tariffs_growth");
+  assert.equal(c.pid, "trump");
+  assert.deepEqual(c.items.map((i) => i.series || i.label), ["mfg_jobs", "mfg_pay_hourly", "mfg_pay_weekly", "mfg_construction", "steel_ppi", "customs_duties", "IEEPA tariff refunds certified by CBP", "goods_balance", "Who can receive IEEPA refunds"]);
+  const before = JSON.stringify(BF.lensScores("trump"));
+  for (const lens of ["bundled", "all"]) w.PDXVotingRecord.withBillFocusLens(lens, () => {
+    const h = TL.resultsHtml("trump", "tariffs_growth");
+    for (const x of ["What it cost and who paid", "Not scored", "$37.33/hr", "$130.94 billion", "importer of record", "storage.courtlistener.com", "cbp.gov", "WPU1017"]) assert.ok(h.includes(x), lens + ": " + x);
+    assert.equal(WA.read("trump").tested.filter((x) => /context|what_it_cost/i.test(x.issueKey || "")).length, 0);
+  });
+  assert.equal(JSON.stringify(BF.lensScores("trump")), before);
+});
 console.log(passed + " passed");

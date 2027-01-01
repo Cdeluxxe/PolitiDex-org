@@ -1,0 +1,63 @@
+{
+  "_note": "Topics for scripts/gen-lda-lobbying.mjs. Each topic pulls Senate LDA filings (lda.gov API) whose specific-issue text matches search, keeps filings with an activity matching match, and groups clients. Positions are assigned only by the listed rules, which must match the filing text; otherwise 'Position not stated'.",
+  "fromYear": 2025,
+  "toYear": 2026,
+  "topics": [
+    {
+      "key": "tariffs",
+      "title": "Tariff lobbying",
+      "search": "tariff OR tariffs OR \"Section 232\" OR steel OR aluminum OR autos OR automobile OR automobiles",
+      "match": "\\b(tariffs?|section 232|steel|aluminum|autos?|automobiles?)\\b",
+      "issueCode": "TRD",
+      "positions": [
+        {
+          "key": "producers",
+          "label": "Domestic producers and producer groups"
+        },
+        {
+          "key": "importers",
+          "label": "Importers, retailers and users of imports"
+        },
+        {
+          "key": "unclear",
+          "label": "Position not stated"
+        }
+      ],
+      "clientSides": {},
+      "note": "One filing can cover several issues, so each amount is the total spending reported on filings that include tariff lobbying, not tariff-only spending. Groups show the kind of client, not a stated position for or against tariffs, unless the filing text says so."
+    },
+    {
+      "key": "hemp",
+      "title": "Lobbying on hemp, including the federal hemp THC limit",
+      "search": "hemp",
+      "match": "\\bhemp\\b",
+      "issueCode": null,
+      "positions": [
+        {
+          "key": "for_ban",
+          "label": "For the ban or for tighter THC limits"
+        },
+        {
+          "key": "against_or_delay",
+          "label": "Against the ban, or for delaying it"
+        },
+        {
+          "key": "unclear",
+          "label": "Position not stated"
+        }
+      ],
+      "textRules": [
+        {
+          "position": "for_ban",
+          "pattern": "clos(e|ing) the (\"|“)?hemp (\"|”)? ?loophole|closing the loophole for hemp|support.{0,40}(ban|limit).{0,40}hemp"
+        },
+        {
+          "position": "against_or_delay",
+          "pattern": "(oppose|against|delay|repeal).{0,60}(hemp ban|ban on hemp|hemp.{0,20}ban)|delay.{0,40}(effective|implementation)"
+        }
+      ],
+      "clientSides": {},
+      "note": "One filing can cover several issues, so each amount is the total spending reported on filings that mention hemp, not hemp-only spending. A client is placed on a side only where its filing text says so; otherwise it is listed as position not stated."
+    }
+  ]
+}
