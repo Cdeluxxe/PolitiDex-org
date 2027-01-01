@@ -4,14 +4,14 @@
  "summary": {
   "new_politicians": 834,
   "newly_elected": 88,
-  "new_pages": 1802,
-  "new_issue_pairs": 3324,
-  "existing_pages_with_extra_pairs": 151,
-  "existing_extra_pairs": 480,
+  "new_pages": 1812,
+  "new_issue_pairs": 3330,
+  "existing_pages_with_extra_pairs": 153,
+  "existing_extra_pairs": 482,
   "newly_elected_federal_with_pairs": 13,
-  "tier2_pages": 32,
+  "tier2_pages": 30,
   "tier2_by_class": {
-   "congress_gov": 24,
+   "congress_gov": 22,
    "official_gov": 7,
    "youtube_video": 1
   },
@@ -2725,12 +2725,21 @@
     },
     {
      "politician_id": "adrian_smith",
+     "topic": "rural_ag",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-media-press-releases-smith-celebrates-farm-bill-passage",
+     "url": "https://adriansmith.house.gov/media/press-releases/smith-celebrates-farm-bill-passage"
+    },
+    {
+     "politician_id": "adrian_smith",
      "topic": "econ_trade",
      "source_type": "official issue page",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-home",
-     "url": "https://adriansmith.house.gov/"
+     "source_id": "pool-media-columns-strengthening-nebraskas-manufacturing-future",
+     "url": "https://adriansmith.house.gov/media/columns/strengthening-nebraskas-manufacturing-future"
     }
    ]
   },
@@ -3525,7 +3534,18 @@
      "source_id": "pool-news-documentquery-aspx",
      "url": "https://arrington.house.gov/news/documentquery.aspx?DocumentTypeID=2402",
      "issue_pairs": [
-      "gov_balance",
+      "gov_balance"
+     ]
+    },
+    {
+     "politician_id": "arrington",
+     "topic": "lower_taxes",
+     "source_type": "official issue page",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-issues-economy",
+     "url": "https://arrington.house.gov/issues/economy/",
+     "issue_pairs": [
       "energy_production"
      ]
     }
@@ -4991,14 +5011,29 @@
     {
      "politician_id": "bruce_westerman",
      "topic": "lands_balance",
+     "source_type": "official issue page",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-issues-natural-resources",
+     "url": "https://westerman.house.gov/issues/natural-resources"
+    },
+    {
+     "politician_id": "bruce_westerman",
+     "topic": "lands_energy",
+     "source_type": "official issue page",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-media-center-weekly-columns-our-commitment-america",
+     "url": "https://westerman.house.gov/media-center/weekly-columns/our-commitment-america"
+    },
+    {
+     "politician_id": "bruce_westerman",
+     "topic": "permitting_reform",
      "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
      "source_id": "pool-news-documentsingle-aspx",
-     "url": "https://naturalresources.house.gov/news/documentsingle.aspx?DocumentID=416884",
-     "issue_pairs": [
-      "lands_energy"
-     ]
+     "url": "https://naturalresources.house.gov/news/documentsingle.aspx?DocumentID=418297"
     },
     {
      "politician_id": "bruce_westerman",
@@ -9531,8 +9566,8 @@
      "source_type": "official issue page",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-votes-202533",
-     "url": "https://clerk.house.gov/Votes/202533"
+     "source_id": "pool-issues-public-safety",
+     "url": "https://vasquez.house.gov/issues/public-safety"
     },
     {
      "politician_id": "gabe_vasquez",
@@ -9546,11 +9581,11 @@
     {
      "politician_id": "gabe_vasquez",
      "topic": "voting_access",
-     "source_type": "official issue page",
+     "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-votes-2025102",
-     "url": "https://clerk.house.gov/Votes/2025102"
+     "source_id": "pool-media-press-releases-rep-gabe-vasquez-votes-against-anti-vot",
+     "url": "https://vasquez.house.gov/media/press-releases/rep-gabe-vasquez-votes-against-anti-voter-bill-protect-voter-access"
     },
     {
      "politician_id": "gabe_vasquez",
@@ -9985,16 +10020,12 @@
     },
     {
      "politician_id": "glenn_thompson",
-     "topic": "broadband",
+     "topic": "energy_production",
      "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
      "source_id": "pool-media-press-releases",
-     "url": "https://thompson.house.gov/media/press-releases",
-     "issue_pairs": [
-      "energy_production",
-      "edu_balance"
-     ]
+     "url": "https://thompson.house.gov/media/press-releases"
     }
    ]
   },
@@ -10232,11 +10263,11 @@
     {
      "politician_id": "gus_bilirakis",
      "topic": "veterans",
-     "source_type": "official issue page",
+     "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-issues-veterans",
-     "url": "https://bilirakis.house.gov/issues/veterans"
+     "source_id": "pool-media-press-releases-bilirakis-leads-bipartisan-bicameral-ef",
+     "url": "https://bilirakis.house.gov/media/press-releases/bilirakis-leads-bipartisan-bicameral-effort-expand-access-benefits-veterans"
     },
     {
      "politician_id": "gus_bilirakis",
@@ -11103,10 +11134,18 @@
      "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-page",
+     "source_id": "pool-media-press-releases-schakowsky-warren-reintroduce-bicameral",
+     "url": "https://schakowsky.house.gov/media/press-releases/schakowsky-warren-reintroduce-bicameral-affordable-drug-manufacturing-act"
+    },
+    {
+     "politician_id": "jan_schakowsky",
+     "topic": "tech_balance",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-media-press-releases",
      "url": "https://schakowsky.house.gov/media/press-releases",
      "issue_pairs": [
-      "tech_balance",
       "healthcare",
       "social_security"
      ]
@@ -11368,9 +11407,17 @@
      "source_id": "pool-home",
      "url": "https://waysandmeans.house.gov",
      "issue_pairs": [
-      "econ_trade",
-      "rural_ag"
+      "econ_trade"
      ]
+    },
+    {
+     "politician_id": "jason_smith",
+     "topic": "rural_ag",
+     "source_type": "official issue page",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-2024-12-13-fighting-for-our-rural-communities",
+     "url": "https://jasonsmith.house.gov/2024/12/13/fighting-for-our-rural-communities/"
     },
     {
      "politician_id": "jason_smith",
@@ -13334,20 +13381,14 @@
     {
      "politician_id": "josh_brecheen",
      "topic": "border_security",
-     "source_type": "official issue page",
-     "source_class": "curated_page",
-     "source_tier": 1,
-     "source_id": "pool-members-b001317",
-     "url": "https://clerk.house.gov/members/B001317"
-    },
-    {
-     "politician_id": "josh_brecheen",
-     "topic": "america_first_fp",
      "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
      "source_id": "pool-news-documentsingle-aspx",
-     "url": "https://brecheen.house.gov/news/documentsingle.aspx?DocumentID=292"
+     "url": "https://brecheen.house.gov/news/documentsingle.aspx?DocumentID=292",
+     "issue_pairs": [
+      "america_first_fp"
+     ]
     },
     {
      "politician_id": "josh_brecheen",
@@ -13651,20 +13692,20 @@
     {
      "politician_id": "julie_fedorchak",
      "topic": "election_integrity",
-     "source_type": "official issue page",
+     "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-votes-2025102",
-     "url": "https://clerk.house.gov/Votes/2025102"
+     "source_id": "pool-media-press-releases-fedorchak-lee-introduce-save-america-th",
+     "url": "https://fedorchak.house.gov/media/press-releases/fedorchak-lee-introduce-save-america-through-real-id-act-strengthen-election"
     },
     {
      "politician_id": "julie_fedorchak",
      "topic": "pro_life",
-     "source_type": "official issue page",
+     "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-votes-202527",
-     "url": "https://clerk.house.gov/Votes/202527"
+     "source_id": "pool-media-press-releases-fedorchak-votes-pass-two-pro-life-bills",
+     "url": "https://fedorchak.house.gov/media/press-releases/fedorchak-votes-pass-two-pro-life-bills-rallies-250-north-dakota-pro-life"
     },
     {
      "politician_id": "julie_fedorchak",
@@ -13678,11 +13719,11 @@
     {
      "politician_id": "julie_fedorchak",
      "topic": "enviro_energy",
-     "source_type": "official issue page",
+     "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-votes-2026234",
-     "url": "https://clerk.house.gov/Votes/2026234"
+     "source_id": "pool-media-press-releases-fedorchaks-high-capacity-grid-act-advan",
+     "url": "https://fedorchak.house.gov/media/press-releases/fedorchaks-high-capacity-grid-act-advances-out-energy-and-commerce-committee"
     },
     {
      "politician_id": "julie_fedorchak",
@@ -13693,8 +13734,7 @@
      "source_id": "pool-meet-julie",
      "url": "https://fedorchak.house.gov/meet-julie",
      "issue_pairs": [
-      "gov_transparency",
-      "health_rural"
+      "gov_transparency"
      ]
     },
     {
@@ -13708,12 +13748,21 @@
     },
     {
      "politician_id": "julie_fedorchak",
-     "topic": "states_federal_power",
+     "topic": "health_rural",
      "source_type": "official issue page",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-home",
-     "url": "https://fedorchak.house.gov"
+     "source_id": "pool-issues-health",
+     "url": "https://fedorchak.house.gov/issues/health"
+    },
+    {
+     "politician_id": "julie_fedorchak",
+     "topic": "states_federal_power",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-media-press-releases-fedorchak-applauds-committee-passage-bi",
+     "url": "https://fedorchak.house.gov/media/press-releases/fedorchak-applauds-committee-passage-bipartisan-ratepayer-protection-act"
     },
     {
      "politician_id": "julie_fedorchak",
@@ -13727,14 +13776,11 @@
     {
      "politician_id": "julie_fedorchak",
      "topic": "strong_defense",
-     "source_type": "official issue page",
+     "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-issues-national-defense-and-security",
-     "url": "https://fedorchak.house.gov/issues/national-defense-and-security",
-     "issue_pairs": [
-      "israel_support"
-     ]
+     "source_id": "pool-media-press-releases-fedorchak-randall-launch-bipartisan-nuc",
+     "url": "https://fedorchak.house.gov/media/press-releases/fedorchak-randall-launch-bipartisan-nuclear-triad-caucus"
     },
     {
      "politician_id": "julie_fedorchak",
@@ -13744,6 +13790,15 @@
      "source_tier": 1,
      "source_id": "pool-issues-budget-and-economy",
      "url": "https://fedorchak.house.gov/issues/budget-and-economy"
+    },
+    {
+     "politician_id": "julie_fedorchak",
+     "topic": "israel_support",
+     "source_type": "official issue page",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-issues-national-defense-and-security",
+     "url": "https://fedorchak.house.gov/issues/national-defense-and-security"
     }
    ]
   },
@@ -17253,7 +17308,8 @@
      "source_id": "pool-media-press-releases-legislation-preserve-integrity-election",
      "url": "https://guest.house.gov/media/press-releases/legislation-preserve-integrity-elections-add-new-cosponsor-congressman-guest",
      "issue_pairs": [
-      "election_security"
+      "election_security",
+      "election_integrity"
      ]
     },
     {
@@ -17291,15 +17347,6 @@
      "source_tier": 1,
      "source_id": "pool-votes-2025190",
      "url": "https://clerk.house.gov/Votes/2025190"
-    },
-    {
-     "politician_id": "michael_guest",
-     "topic": "election_integrity",
-     "source_type": "official issue page",
-     "source_class": "curated_page",
-     "source_tier": 1,
-     "source_id": "pool-votes-2025102",
-     "url": "https://clerk.house.gov/Votes/2025102"
     },
     {
      "politician_id": "michael_guest",
@@ -17550,12 +17597,12 @@
     },
     {
      "politician_id": "mike_ezell",
-     "topic": "israel_support",
+     "topic": "strong_defense",
      "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
      "source_id": "pool-news-documentsingle-aspx",
-     "url": "https://ezell.house.gov/news/documentsingle.aspx?DocumentID=313"
+     "url": "https://ezell.house.gov/news/documentsingle.aspx?DocumentID=630"
     }
    ]
   },
@@ -17621,6 +17668,15 @@
     },
     {
      "politician_id": "mike_flood",
+     "topic": "housing_build",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-media-press-releases-housing-insurance-chairman-flood-applau",
+     "url": "https://flood.house.gov/media/press-releases/housing-insurance-chairman-flood-applauds-house-passage-updated-21st-century"
+    },
+    {
+     "politician_id": "mike_flood",
      "topic": "national_debt",
      "source_type": "campaign issues page",
      "source_class": "curated_page",
@@ -17630,6 +17686,24 @@
      "issue_pairs": [
       "cut_spending"
      ]
+    },
+    {
+     "politician_id": "mike_flood",
+     "topic": "rural_ag",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-media-press-releases-congressman-flood-house-passage-year-ro",
+     "url": "https://flood.house.gov/media/press-releases/congressman-flood-house-passage-year-round-e-15-supports-farmers-families-and"
+    },
+    {
+     "politician_id": "mike_flood",
+     "topic": "veterans",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-media-press-releases-congressman-flood-announces-package-bil",
+     "url": "https://flood.house.gov/media/press-releases/congressman-flood-announces-package-bills-supporting-our-nations-veterans"
     },
     {
      "politician_id": "mike_flood",
@@ -17648,15 +17722,6 @@
      "source_tier": 1,
      "source_id": "pool-media-press-releases-congressman-flood-america-supports-isra",
      "url": "https://flood.house.gov/media/press-releases/congressman-flood-america-supports-israel-0"
-    },
-    {
-     "politician_id": "mike_flood",
-     "topic": "housing_build",
-     "source_type": "official Congress.gov member page",
-     "source_class": "congress_gov",
-     "source_tier": 2,
-     "source_id": "tier2-member-mike-flood-f000474",
-     "url": "https://www.congress.gov/member/mike-flood/F000474"
     }
    ]
   },
@@ -17771,20 +17836,20 @@
     {
      "politician_id": "mike_levin",
      "topic": "climate_action",
-     "source_type": "official issue page",
+     "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-issues-climate-change-natural-resources-0",
-     "url": "https://levin.house.gov/issues/climate-change-natural-resources-0"
+     "source_id": "pool-media-press-releases-representative-levin-helps-pass-legisla",
+     "url": "https://levin.house.gov/media/press-releases/representative-levin-helps-pass-legislation-increase-federal-funding-california"
     },
     {
      "politician_id": "mike_levin",
      "topic": "healthcare",
-     "source_type": "official issue page",
+     "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-issues-health",
-     "url": "https://levin.house.gov/issues/health"
+     "source_id": "pool-media-press-releases-rep-mike-levin-highlights-congressional",
+     "url": "https://levin.house.gov/media/press-releases/rep-mike-levin-highlights-congressional-efforts-to-lower-health-care-costs-for-millions-of-americans"
     },
     {
      "politician_id": "mike_levin",
@@ -18024,7 +18089,10 @@
      "source_class": "curated_page",
      "source_tier": 1,
      "source_id": "pool-news-documentsingle-aspx",
-     "url": "https://simpson.house.gov/news/documentsingle.aspx?DocumentID=399497"
+     "url": "https://simpson.house.gov/news/documentsingle.aspx?DocumentID=399497",
+     "issue_pairs": [
+      "election_integrity"
+     ]
     },
     {
      "politician_id": "mike_simpson",
@@ -18064,15 +18132,6 @@
      "issue_pairs": [
       "tax_middle_class"
      ]
-    },
-    {
-     "politician_id": "mike_simpson",
-     "topic": "election_integrity",
-     "source_type": "official issue page",
-     "source_class": "curated_page",
-     "source_tier": 1,
-     "source_id": "pool-votes-2025102",
-     "url": "https://clerk.house.gov/Votes/2025102"
     },
     {
      "politician_id": "mike_simpson",
@@ -21302,8 +21361,8 @@
      "source_type": "official issue page",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-votes-202527",
-     "url": "https://clerk.house.gov/Votes/202527"
+     "source_id": "pool-legislation-key-issues-2-abortion",
+     "url": "https://fulcher.house.gov/legislation/key-issues-2/abortion/"
     },
     {
      "politician_id": "russ_fulcher",
@@ -21322,6 +21381,24 @@
      "source_tier": 1,
      "source_id": "pool-committee-and-caucus-memberships",
      "url": "https://fulcher.house.gov/committee-and-caucus-memberships"
+    },
+    {
+     "politician_id": "russ_fulcher",
+     "topic": "lands_local",
+     "source_type": "official issue page",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-legislation-key-issues-2-agriculture",
+     "url": "https://fulcher.house.gov/legislation/key-issues-2/agriculture/"
+    },
+    {
+     "politician_id": "russ_fulcher",
+     "topic": "fisa_surveillance",
+     "source_type": "official issue page",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-legislation-key-issues-2-2nd-amendment-privacy-and-constitut",
+     "url": "https://fulcher.house.gov/legislation/key-issues-2/2nd-amendment-privacy-and-constitutional-rights/"
     }
    ]
   },
@@ -21576,8 +21653,8 @@
      "source_type": "official issue page",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-votes-202535",
-     "url": "https://clerk.house.gov/Votes/202535",
+     "source_id": "pool-issues-unleashing-american-energy",
+     "url": "https://mackenzie.house.gov/issues/unleashing-american-energy",
      "issue_pairs": [
       "enviro_energy"
      ]
@@ -23311,15 +23388,6 @@
     },
     {
      "politician_id": "steven_horsford",
-     "topic": "econ_workers",
-     "source_type": "official issue page",
-     "source_class": "curated_page",
-     "source_tier": 1,
-     "source_id": "pool-home",
-     "url": "https://horsford.house.gov/"
-    },
-    {
-     "politician_id": "steven_horsford",
      "topic": "border_security",
      "source_type": "official issue page",
      "source_class": "curated_page",
@@ -24371,7 +24439,10 @@
      "source_class": "curated_page",
      "source_tier": 1,
      "source_id": "pool-issues-issue",
-     "url": "https://trentkelly.house.gov/issues/issue/?IssueID=14937"
+     "url": "https://trentkelly.house.gov/issues/issue/?IssueID=14937",
+     "issue_pairs": [
+      "gun_rights"
+     ]
     },
     {
      "politician_id": "trent_kelly",
@@ -24434,7 +24505,7 @@
      "source_class": "curated_page",
      "source_tier": 1,
      "source_id": "pool-newsroom-documentsingle-aspx",
-     "url": "https://trentkelly.house.gov/newsroom/documentsingle.aspx?DocumentID=7467"
+     "url": "https://trentkelly.house.gov/newsroom/documentsingle.aspx?DocumentID=9029"
     },
     {
      "politician_id": "trent_kelly",
@@ -24606,6 +24677,24 @@
     },
     {
      "politician_id": "troy_downing",
+     "topic": "enviro_energy",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-media-press-releases-downing-daines-bill-unlock-montana-mini",
+     "url": "https://downing.house.gov/media/press-releases/downing-daines-bill-unlock-montana-mining-signed-law-president-trump"
+    },
+    {
+     "politician_id": "troy_downing",
+     "topic": "water",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-media-press-releases-congressman-downings-bill-extend-fort-p",
+     "url": "https://downing.house.gov/media/press-releases/congressman-downings-bill-extend-fort-peck-rural-water-system-authorization-0"
+    },
+    {
+     "politician_id": "troy_downing",
      "topic": "states_federal_power",
      "source_type": "official issue page",
      "source_class": "curated_page",
@@ -24624,12 +24713,12 @@
     },
     {
      "politician_id": "troy_downing",
-     "topic": "enviro_energy",
-     "source_type": "official Congress.gov measure page",
-     "source_class": "congress_gov",
-     "source_tier": 2,
-     "source_id": "tier2-bill-119th-congress-house-bill-931",
-     "url": "https://www.congress.gov/bill/119th-congress/house-bill/931"
+     "topic": "cut_spending",
+     "source_type": "official issue page",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-issues-education",
+     "url": "https://downing.house.gov/issues/education"
     }
    ]
   },
@@ -25161,11 +25250,8 @@
      "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-media-press-releases",
-     "url": "https://walberg.house.gov/media/press-releases",
-     "issue_pairs": [
-      "edu_college_cost"
-     ]
+     "source_id": "pool-media-press-releases-edworkforcecmte-passes-bills-on-educati",
+     "url": "https://edworkforce.house.gov/media/press-releases/edworkforcecmte-passes-bills-on-education-freedom-accreditation-and-workers-benefits"
     },
     {
      "politician_id": "walberg",
@@ -25996,6 +26082,14 @@
    ],
    "https://boebert.house.gov/issues/oversight-and-accountability": [
     "cut_spending"
+   ]
+  },
+  "tom_cole": {
+   "https://cole.house.gov/issues/healthcare": [
+    "healthcare_market"
+   ],
+   "https://cole.house.gov/media/press-releases/cole-votes-restrict-non-citizens-voting-american-elections": [
+    "election_integrity"
    ]
   },
   "scalise": {
