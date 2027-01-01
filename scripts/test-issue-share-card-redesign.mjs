@@ -107,11 +107,11 @@ for (const [pid, key] of CASES) {
 }
 ok(rendered >= 4, `only ${rendered} drawers rendered`);
 
-// Epstein Files Transparency is Checks & Balances slate.
+// Epstein Files Transparency sits in Transparency & Ethics, whose colour is #A3E635.
 {
   const h = CS.gapViewHtml("merkley", "epstein_files_transparency") || "";
-  ok(/data-pdxgap-branch="checks_and_balances"/.test(h), "epstein_files_transparency: branch is Checks & Balances");
-  ok(/data-pdxgap-isc-skin="1">[^<]*--pdx-ic:#64748B;/.test(h), "epstein_files_transparency: sheet takes the #64748B slate");
+  ok(/data-pdxgap-branch="transparency_ethics"/.test(h), "epstein_files_transparency: branch is Transparency & Ethics");
+  ok(/data-pdxgap-isc-skin="1">[^<]*--pdx-ic:#A3E635;/.test(h), "epstein_files_transparency: sheet takes the #A3E635 Transparency & Ethics colour");
 }
 
 // ── 2 · navy-and-gold styling, branch accent, CSS-only visual order ─────────

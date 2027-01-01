@@ -62,7 +62,10 @@ section("1 · no leftover comment text in issue.html");
   const leak = /-->\s*\n\s*[═─━]{3,}/.test(body);
   ok(!leak, "issue.html body has a leftover ═══ line after a closed comment");
   // Visible body text (comments stripped) must not contain a long unbreakable rule.
-  const visible = body.replace(/<!--[\s\S]*?-->/g, "");
+  // Box-drawing rules inside <script> and <style> comments are not page text.
+  const visible = body.replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/<script\b[\s\S]*?<\/script>/gi, "")
+    .replace(/<style\b[\s\S]*?<\/style>/gi, "");
   ok(!/[═]{8,}/.test(visible), "a long ═ run is still visible in issue.html's body");
   ok(/<script defer src="\/issue-scope\.js">/.test(html) || /src="\/issue-scope\.js"/.test(html),
     "issue.html still loads issue-scope.js");
@@ -93,7 +96,8 @@ for (const k of keys) {
   else missing.push(k);
   const card = S.cardHtml(k) || "";
   if (line) {
-    ok(card.includes(line.slice(0, 40)), `${k}: the ⓘ card does not carry its definition`);
+    const shown = line.slice(0, 40).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    ok(card.includes(shown) || card.includes(line.slice(0, 40)), `${k}: the ⓘ card does not carry its definition`);
     ok(!card.includes(S.NO_DEF), `${k}: the ⓘ card still says the definition is missing`);
   }
 }

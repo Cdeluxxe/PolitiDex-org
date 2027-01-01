@@ -147,7 +147,7 @@ const FPI = A.PDXConsistency.formalPatternIndex;
 // is one builder over the same memoised object the strip and the index use.
 const countsOf = (html) => {
   const out = {};
-  const re = /data-pdxwa-seg="([a-z]+)"[\s\S]{0,900}?pdxwa-tally-n">(\d+)</g;
+  const re = /data-pdxwa-seg="([a-z_]+)"[\s\S]{0,900}?pdxwa-tally-n">(\d+)</g;
   let m;
   while ((m = re.exec(html))) if (!(m[1] in out)) out[m[1]] = Number(m[2]);
   return out;
@@ -214,8 +214,8 @@ section("a deep formal record and no stated word");
   ok(Q_TALLY.length > 200,
     "record-only: the letterhead tally is empty on a member with a deep formal record — this is the bug\n" +
     "    Phase 4 exists to fix, and it is back");
-  ok(Object.keys(Q_COUNTS).length === 5,
-    "record-only: the tally does not print all five counts");
+  ok(Object.keys(Q_COUNTS).length === 7,
+    "record-only: the tally does not print all seven counts (five tiers, limited and record)");
   eq(Q_COUNTS.record, Q_DEPTH.issues,
     "record-only: the tally's record-only count does not equal recordDepth().issues — the letterhead and\n" +
     "    the browse chip are counting different records for the same person");
@@ -224,13 +224,13 @@ section("a deep formal record and no stated word");
   eq(Q_COUNTS.record, Q_SHAPE.issues,
     "record-only: the tally disagrees with the shape hero above it about how many issues are on file");
   // Nothing was tested, so nothing may be reported as tested.
-  for (const tok of ["contradicts", "mixed", "consistent", "limited"]) {
+  for (const tok of ["contradicted", "mostly_contradicts", "mixed", "mostly_backed", "backed_up", "limited"]) {
     eq(Q_COUNTS[tok], 0,
       `record-only: ${tok} is non-zero on a member with no documented word — a said-vs-did verdict was\n` +
       "    issued over a comparison that was never made");
   }
   const total = Object.values(Q_COUNTS).reduce((a, b) => a + b, 0);
-  eq(total, Q_DEPTH.issues, "record-only: the five counts do not add up to the inventory");
+  eq(total, Q_DEPTH.issues, "record-only: the seven counts do not add up to the inventory");
 
   // The in-card surfaces.
   ok(Q_SEC.length > 200, "record-only: the ⚖️ section renders nothing at all");
@@ -238,7 +238,7 @@ section("a deep formal record and no stated word");
   const rp = panelOf(Q_SEC, "record");
   eq((rp.match(/data-pdxwa-issue="/g) || []).length, Q_DEPTH.issues,
     "record-only: the record-only panel does not list one row per issue on file");
-  for (const tok of ["contradicts", "mixed", "consistent", "limited"]) {
+  for (const tok of ["contradicted", "mostly_contradicts", "mixed", "mostly_backed", "backed_up", "limited"]) {
     eq((panelOf(Q_SEC, tok).match(/data-pdxwa-issue="/g) || []).length, 0,
       `record-only: the "${tok}" panel has rows on a member with no documented word`);
   }
@@ -273,11 +273,15 @@ section("prior outcome tokens survive");
   // rows nothing can test yet, so the result buckets are the tested set the
   // percentage is taken over. Every other row stays in the bucket its verdict names.
   const set = WA.sectionIssueSet(WORD);
-  const JUDGED = { contradicts: 1, mixed: 1, consistent: 1 };
+  // The verdict still names the older token (consistent / contradicts), but the
+  // panels are the five-tier ladder: contradicted, mostly_contradicts, mixed,
+  // mostly_backed, backed_up. File the row by its tier when the verdict has one.
+  const JUDGED = { contradicted: 1, mostly_contradicts: 1, mixed: 1, mostly_backed: 1, backed_up: 1, contradicts: 1, consistent: 1 };
   for (const r of said) {
-    if (!WA.outcomeFor(r.verdict.token)) continue;
+    const tier = (r.verdict && (r.verdict.tier || r.verdict.token)) || "";
+    if (!WA.outcomeFor(tier)) continue;
     checked++;
-    const want = (JUDGED[r.verdict.token] && !(set && set.tested[r.key])) ? "limited" : r.verdict.token;
+    const want = (JUDGED[tier] && !(set && set.tested[r.key])) ? "limited" : tier;
     const panel = panelOf(sec, want);
     if (panel.indexOf('data-pdxwa-issue="' + r.key + '"') === -1) wrong.push(r.key + "/" + r.verdict.token);
   }
@@ -374,7 +378,7 @@ section("the All-Seeing Eye");
   lacks(chip, "Record only",
     "the eye: the record-only bucket was promoted into a result chip on the busiest surface in the\n" +
     "    product — it is coverage, and searchBadgeHTML skips secondary buckets for exactly this reason");
-  for (const tok of ["contradicts", "mixed", "consistent", "limited"]) {
+  for (const tok of ["contradicted", "mostly_contradicts", "mixed", "mostly_backed", "backed_up", "limited"]) {
     lacks(chip, 'data-pdxwa-eye="' + tok + '"',
       `the eye: a "${tok}" result chip was published for a member with no documented word`);
   }
@@ -383,7 +387,7 @@ section("the All-Seeing Eye");
     "    the fall-through with it, and the row is back to 'Still documenting' over a deep record");
   // The word-tested member keeps their real result chip.
   const wchip = WA.searchBadgeHTML(WORD);
-  ok(/data-pdxwa-eye="(contradicts|mixed|consistent)"/.test(wchip),
+  ok(/data-pdxwa-eye="(contradicted|mostly_contradicts|mixed|mostly_backed|backed_up)"/.test(wchip),
     "the eye: a member with real word-tested results no longer publishes one");
 }
 

@@ -5728,6 +5728,12 @@
           : 'The roll-call record did not load, so the match cannot be read. That is a loading failure, not an empty file — reload to try again.');
       }
       armBriefDeadline(pid, p);
+      // The formal record can already be painted while the promoted stated
+      // positions are still arriving. That hold must not say the record itself
+      // is still loading.
+      if (!c.warming && briefShaped(pid)) {
+        return gap('Their stated positions have not arrived yet, so the match cannot be read until they do.');
+      }
       return gap(formalHasRecord(pid)
         ? 'Their formal record is on file and still loading — the match cannot be read until it lands.'
         : 'Still loading the roll-call record — the match cannot be read until it lands.');
@@ -6040,7 +6046,12 @@
       (door ? issueFileHtml(key, x.label, owner) : '') +
       // 🧾 The bar's proof control: the same drawer, landing on its Quick proof.
       (door ? proofControlsHtml(key, owner, x.label, 'bar', rowId) : '') +
-      (door ? '<button type="button" class="pdxwa-shape-votes-go" data-pdxwa-jump-votes="' + esc(key) + '" aria-label="' + esc('Jump to votes on ' + (x.label || key)) + '">🗳️ Votes →</button>' : '') +
+      (door ? (function () {
+        var execJump = false;
+        try { execJump = typeof window.PDXRecordWording === 'function' && window.PDXRecordWording(owner) === 'exec'; } catch (eJ) { execJump = false; }
+        var jumpWord = execJump ? 'Actions' : 'Votes';
+        return '<button type="button" class="pdxwa-shape-votes-go" data-pdxwa-jump-votes="' + esc(key) + '" aria-label="' + esc('Jump to ' + jumpWord.toLowerCase() + ' on ' + (x.label || key)) + '">🗳️ ' + jumpWord + ' →</button>';
+      }()) : '') +
       '</li>';
   }
   // ── THE TITLE IS A DOOR, AND HERE THAT DOOR IS A SIBLING ──────────────────

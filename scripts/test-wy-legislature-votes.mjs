@@ -149,6 +149,12 @@ const allowed = new Set([
   "scripts/test-priority-people.mjs",
   // Held-seat / Taliaferro rename assertions, not a scoring path.
   "scripts/test-wy-barlow-held-seat.mjs",
+  // Crawler sources for Wyoming legislators: these modules only mention this
+  // file in comments; they attach legislator pages and never read the roll calls.
+  "netlify/lib/raw-ingest-core.mjs", "netlify/lib/raw-ingest-source-types.mjs",
+  // Crawler-source coverage test: uses only the legislator ids to check that
+  // each legislator has an official member page.
+  "scripts/test-wy-legislator-sources.mjs",
 ]);
 const hits = [];
 const walk = (d) => {
@@ -164,6 +170,17 @@ const walk = (d) => {
 };
 walk("");
 eq(hits, [], "nothing else in the repo reads the Wyoming roll calls (no scoring, Locker, conflict or alignment path)");
+for (const f of ["netlify/lib/raw-ingest-core.mjs", "netlify/lib/raw-ingest-source-types.mjs"]) {
+  const mentions = read(f).split("\n").filter((line) => /wy-legislature-votes/.test(line));
+  ok(mentions.every((line) => /^\s*\/\//.test(line)), f + " only mentions the Wyoming roll calls in comments");
+}
+const sourceUses = read("scripts/test-wy-legislator-sources.mjs").split("\n")
+  .filter((line) => !/^\s*\/\//.test(line) && /\bvotes\b|wy-legislature-votes/.test(line))
+  .map((line) => line.trim());
+eq(sourceUses, [
+  'const votes = JSON.parse(readFileSync(path.join(root, "db/wy-legislature-votes.json"), "utf8"));',
+  'const PIDS = Object.keys(votes.votes || {}).sort();',
+], "the legislator-source test reads only legislator ids, not the votes themselves");
 const vr = read("netlify/functions/voting-record.mts");
 const uses = [...vr.matchAll(/wyStateVotesPage\(/g)].length;
 eq(uses, 1, "voting-record.mts calls it once…");

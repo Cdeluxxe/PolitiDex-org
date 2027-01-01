@@ -805,8 +805,9 @@ section("9 · it ships");
   must(entries.length > 0, "sw.js's prose log no longer has entries this file can find");
   const bodyOf = (i) => SW.slice(entries[i].at, i + 1 < entries.length
     ? entries[i + 1].at : SW.indexOf("const CACHE_VERSION"));
-  const eyeIdx = entries.map((e, i) => i).filter((i) => bodyOf(i).includes("all-seeing-eye.js"))
-    .sort((a, b) => entries[a].v - entries[b].v).pop();
+  // Later notes also name all-seeing-eye.js, including v650, which is about bill
+  // search and does not describe this pass. Read the v151 Find the Record note.
+  const eyeIdx = entries.findIndex((e, i) => e.v === 151 && bodyOf(i).includes("FIND-THE-RECORD RESULTS PANE"));
   must(eyeIdx != null, "no entry in sw.js's log names all-seeing-eye.js — the bump that carried this pass is gone");
   const eyeV = entries[eyeIdx].v;
   const note = bodyOf(eyeIdx);

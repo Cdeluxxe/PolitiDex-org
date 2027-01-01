@@ -34,7 +34,13 @@ new Function("window", rosterSrc)(w);
 const roster = w.PDX_SEAT_ROSTER;
 const deSen = Object.entries(roster).filter(([, r]) => r.office === "Delaware State Senator");
 const deRep = Object.entries(roster).filter(([, r]) => r.office === "Delaware State Representative");
-const validPids = new Set([...deSen.map(([id]) => id), ...deRep.map(([id]) => id)]);
+// Members who left after the recorded rolls keep their own ids on those votes, so a voter
+// may also be a Former Delaware legislator in cmp-data.js (roster-seats lists sitting members only).
+const cmpWin = {};
+new Function("window", fs.readFileSync(path.join(ROOT, "cmp-data.js"), "utf8"))(cmpWin);
+const formerDe = (office) => Object.entries(cmpWin.CMP_DATA).filter(([, p]) => p.state === "Delaware" && p.office === "Former " + office).map(([id]) => id);
+const validPids = new Set([...deSen.map(([id]) => id), ...deRep.map(([id]) => id),
+  ...formerDe("Delaware State Senator"), ...formerDe("Delaware State Representative")]);
 
 test("roster-seats/delaware.js has 21 Senators and 41 Representatives (62/62 sitting)", () => {
   assert.equal(deSen.length, 21, "expected 21 DE Senators, got " + deSen.length);

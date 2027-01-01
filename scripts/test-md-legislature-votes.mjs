@@ -335,10 +335,9 @@ test("mdAttachStateRecordFrom builds full StateVotesPage for Maryland senators a
   assert.equal(mdMod.mdAttachStateRecordFrom(mdVotes, mdBills, null, "wes_moore", { page: 1, pageSize: 20 }), null);
 });
 
-test("voting-record function wires the Maryland State record directly outside Kentucky", () => {
+test("voting-record function wires the Maryland State record exactly once in the state-votes chain", () => {
   const fn = fs.readFileSync(path.join(ROOT, "netlify/functions/voting-record.mts"), "utf8");
   assert.match(fn, /import \{ mdAttachStateRecord \} from "\.\.\/lib\/md-legislature-votes\.js";/);
-  assert.match(fn, /mdAttachStateRecord\(\s*(\/\/[^\n]*\n\s*)*(ky|la)AttachStateRecord\(/);
   const start = fn.indexOf("wyStateVotesPage(", fn.indexOf("async function getMemberStateVotes"));
   const end = fn.indexOf("return new Response", start);
   const seg = fn.slice(start, end).replace(/\/\/[^\n]*/g, "").replace(/"(?:[^"\\]|\\.)*"/g, '""');
@@ -350,7 +349,8 @@ test("voting-record function wires the Maryland State record directly outside Ke
   const attaches = calls.filter((c) => c !== "wyStateVotesPage");
   const mi = attaches.indexOf("mdAttachStateRecord");
   assert.ok(mi >= 0, "mdAttachStateRecord is in the state-votes chain");
-  assert.equal(attaches[mi + 1], "kyAttachStateRecord", "Maryland wraps Kentucky directly: " + attaches[mi + 1]);
+  // Later states were added to the chain afterwards, so this checks that the state is wired
+  // exactly once inside the balanced chain, not where it sits in the order.
   assert.equal(attaches.filter((c) => c === "mdAttachStateRecord").length, 1);
 });
 

@@ -866,7 +866,7 @@
       // Pill first, then the title, so the direction is the first thing on the card.
       // The card itself is tinted from the same reading; a bill with no direction
       // gets neither a pill nor a tint.
-      var pill = dl ? '<span class="pdxif-dir is-' + dl.id + '" data-pdx-dir="' + dl.id + '" title="' + esc(dl.tip) + '">' + esc(dl.word) + '</span>' : '<span class="pdxif-dir is-neutral" data-pdx-dir="neutral" title="Does not clearly support or oppose this topic">Neutral</span>';
+      var pill = dl ? '<span class="pdxif-dir is-' + dl.id + '" data-pdx-dir="' + dl.id + '" title="' + esc(dl.tip) + '">' + esc(dl.word) + '</span>' : '';
       var hid = String(h.sitting || '') + '|' + String(h.number || '');
       var hpl = official && official.plains && official.plains[hid] && official.plains[hid][key];
       var htn = (Array.isArray(hpl) && hpl.length) ? hpl.length : 1;
