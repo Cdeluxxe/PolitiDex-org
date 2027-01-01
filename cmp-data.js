@@ -55520,8 +55520,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "lawson_de": {
-  "name": "Dave Lawson", "office": "Delaware State Senator",
-  "state": "Delaware", "district": "District 15", "candidate": false,
+  "name": "Dave Lawson", "office": "Former Delaware State Senator",
+  "state": "Delaware", "district": "District 15", "candidate": false, "termEnd": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -55592,8 +55592,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "heffernan_de": {
-  "name": "Debra Heffernan", "office": "Delaware State Representative",
-  "state": "Delaware", "district": "District 6", "candidate": false,
+  "name": "Debra Heffernan", "office": "Former Delaware State Representative",
+  "state": "Delaware", "district": "District 6", "candidate": false, "termEnd": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -55724,8 +55724,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "carson_de": {
-  "name": "Bill Carson", "office": "Delaware State Representative",
-  "state": "Delaware", "district": "District 28", "candidate": false,
+  "name": "Bill Carson", "office": "Former Delaware State Representative",
+  "state": "Delaware", "district": "District 28", "candidate": false, "termEnd": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -57959,14 +57959,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "jett_ok": {
-  "name": "Shane Jett", "office": "Oklahoma State Senator",
-  "state": "Oklahoma", "district": "District 17", "candidate": false,
+  "name": "Shane Jett", "office": "Former Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 17", "candidate": false, "termEnd": "2026-11-18",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "jack_stewart_ok": {
-  "name": "Jack Stewart", "office": "Oklahoma State Senator",
-  "state": "Oklahoma", "district": "District 18", "candidate": false,
+  "name": "Jack Stewart", "office": "Former Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 18", "candidate": false, "termEnd": "2026-11-18",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -58007,8 +58007,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "jech_ok": {
-  "name": "Darcy Jech", "office": "Oklahoma State Senator",
-  "state": "Oklahoma", "district": "District 26", "candidate": false,
+  "name": "Darcy Jech", "office": "Former Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 26", "candidate": false, "termEnd": "2026-11-18",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -58043,8 +58043,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "deevers_ok": {
-  "name": "Dusty Deevers", "office": "Oklahoma State Senator",
-  "state": "Oklahoma", "district": "District 32", "candidate": false,
+  "name": "Dusty Deevers", "office": "Former Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 32", "candidate": false, "termEnd": "2026-11-18",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -58055,8 +58055,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "prieto_ok": {
-  "name": "Dana Prieto", "office": "Oklahoma State Senator",
-  "state": "Oklahoma", "district": "District 34", "candidate": false,
+  "name": "Dana Prieto", "office": "Former Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 34", "candidate": false, "termEnd": "2026-11-18",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -58079,8 +58079,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "howard_ok": {
-  "name": "Brent Howard", "office": "Oklahoma State Senator",
-  "state": "Oklahoma", "district": "District 38", "candidate": false,
+  "name": "Brent Howard", "office": "Former Oklahoma State Senator",
+  "state": "Oklahoma", "district": "District 38", "candidate": false, "termEnd": "2026-11-18",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -58145,8 +58145,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "dempsey_ok": {
-  "name": "Eddy Dempsey", "office": "Oklahoma State Representative",
-  "state": "Oklahoma", "district": "District 1", "candidate": false,
+  "name": "Eddy Dempsey", "office": "Former Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 1", "candidate": false, "termEnd": "2026-11-18",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -58193,8 +58193,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "lepak_ok": {
-  "name": "Mark Lepak", "office": "Oklahoma State Representative",
-  "state": "Oklahoma", "district": "District 9", "candidate": false,
+  "name": "Mark Lepak", "office": "Former Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 9", "candidate": false, "termEnd": "2026-11-18",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -58235,8 +58235,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "fetgatter_ok": {
-  "name": "Scott Fetgatter", "office": "Oklahoma State Representative",
-  "state": "Oklahoma", "district": "District 16", "candidate": false,
+  "name": "Scott Fetgatter", "office": "Former Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 16", "candidate": false, "termEnd": "2026-11-18",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -58253,8 +58253,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "humphrey_ok": {
-  "name": "Justin Humphrey", "office": "Oklahoma State Representative",
-  "state": "Oklahoma", "district": "District 19", "candidate": false,
+  "name": "Justin Humphrey", "office": "Former Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 19", "candidate": false, "termEnd": "2026-11-18",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -58295,8 +58295,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "kerbs_ok": {
-  "name": "Dell Kerbs", "office": "Oklahoma State Representative",
-  "state": "Oklahoma", "district": "District 26", "candidate": false,
+  "name": "Dell Kerbs", "office": "Former Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 26", "candidate": false, "termEnd": "2026-11-18",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -58361,14 +58361,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "luttrell_ok": {
-  "name": "Ken Luttrell", "office": "Oklahoma State Representative",
-  "state": "Oklahoma", "district": "District 37", "candidate": false,
+  "name": "Ken Luttrell", "office": "Former Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 37", "candidate": false, "termEnd": "2026-11-18",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "pfeiffer_ok": {
-  "name": "John Pfeiffer", "office": "Oklahoma State Representative",
-  "state": "Oklahoma", "district": "District 38", "candidate": false,
+  "name": "John Pfeiffer", "office": "Former Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 38", "candidate": false, "termEnd": "2026-11-18",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -58379,8 +58379,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "chad_caldwell_ok": {
-  "name": "Chad Caldwell", "office": "Oklahoma State Representative",
-  "state": "Oklahoma", "district": "District 40", "candidate": false,
+  "name": "Chad Caldwell", "office": "Former Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 40", "candidate": false, "termEnd": "2026-11-18",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -58421,8 +58421,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "hill_ok": {
-  "name": "Brian Hill", "office": "Oklahoma State Representative",
-  "state": "Oklahoma", "district": "District 47", "candidate": false,
+  "name": "Brian Hill", "office": "Former Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 47", "candidate": false, "termEnd": "2026-11-18",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -58445,8 +58445,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "boles_ok": {
-  "name": "Brad Boles", "office": "Oklahoma State Representative",
-  "state": "Oklahoma", "district": "District 51", "candidate": false,
+  "name": "Brad Boles", "office": "Former Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 51", "candidate": false, "termEnd": "2026-11-18",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -58463,8 +58463,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "kevin_west_ok": {
-  "name": "Kevin West", "office": "Oklahoma State Representative",
-  "state": "Oklahoma", "district": "District 54", "candidate": false,
+  "name": "Kevin West", "office": "Former Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 54", "candidate": false, "termEnd": "2026-11-18",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -58523,14 +58523,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "worthen_ok": {
-  "name": "Rande Worthen", "office": "Oklahoma State Representative",
-  "state": "Oklahoma", "district": "District 64", "candidate": false,
+  "name": "Rande Worthen", "office": "Former Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 64", "candidate": false, "termEnd": "2026-11-18",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "hasenbeck_ok": {
-  "name": "Toni Hasenbeck", "office": "Oklahoma State Representative",
-  "state": "Oklahoma", "district": "District 65", "candidate": false,
+  "name": "Toni Hasenbeck", "office": "Former Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 65", "candidate": false, "termEnd": "2026-11-18",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -58613,8 +58613,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "osburn_ok": {
-  "name": "Mike Osburn", "office": "Oklahoma State Representative",
-  "state": "Oklahoma", "district": "District 81", "candidate": false,
+  "name": "Mike Osburn", "office": "Former Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 81", "candidate": false, "termEnd": "2026-11-18",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -58625,14 +58625,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "roberts_ok": {
-  "name": "Eric Roberts", "office": "Oklahoma State Representative",
-  "state": "Oklahoma", "district": "District 83", "candidate": false,
+  "name": "Eric Roberts", "office": "Former Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 83", "candidate": false, "termEnd": "2026-11-18",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  "tammy_west_ok": {
-  "name": "Tammy West", "office": "Oklahoma State Representative",
-  "state": "Oklahoma", "district": "District 84", "candidate": false,
+  "name": "Tammy West", "office": "Former Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 84", "candidate": false, "termEnd": "2026-11-18",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -58667,8 +58667,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "kannady_ok": {
-  "name": "Chris Kannady", "office": "Oklahoma State Representative",
-  "state": "Oklahoma", "district": "District 91", "candidate": false,
+  "name": "Chris Kannady", "office": "Former Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 91", "candidate": false, "termEnd": "2026-11-18",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -58691,8 +58691,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "wolfley_ok": {
-  "name": "Max Wolfley", "office": "Oklahoma State Representative",
-  "state": "Oklahoma", "district": "District 95", "candidate": false,
+  "name": "Max Wolfley", "office": "Former Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 95", "candidate": false, "termEnd": "2026-11-18",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -58715,8 +58715,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  "stark_ok": {
-  "name": "Marilyn Stark", "office": "Oklahoma State Representative",
-  "state": "Oklahoma", "district": "District 100", "candidate": false,
+  "name": "Marilyn Stark", "office": "Former Oklahoma State Representative",
+  "state": "Oklahoma", "district": "District 100", "candidate": false, "termEnd": "2026-11-18",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -79493,7 +79493,52 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "pending": 0,
   "icon": "🏛",
   "issues": []
- }
+ },
+ "frisby_de": {"name":"Shay Frisby","office":"Delaware State Senator","state":"Delaware","district":"District 5","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "thompson_de": {"name":"Emily A. Thompson","office":"Delaware State Senator","state":"Delaware","district":"District 15","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "booker_de": {"name":"Michelle H. Booker","office":"Delaware State Representative","state":"Delaware","district":"District 2","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "fletcher_dominguez_de": {"name":"Branden Fletcher-Dominguez","office":"Delaware State Representative","state":"Delaware","district":"District 3","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "lindner_de": {"name":"Gregg Lindner","office":"Delaware State Representative","state":"Delaware","district":"District 4","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "krantz_de": {"name":"Rachel Krantz","office":"Delaware State Representative","state":"Delaware","district":"District 6","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "khan_flowers_de": {"name":"Ayanna Khan-Flowers","office":"Delaware State Representative","state":"Delaware","district":"District 9","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "salaam_de": {"name":"Pamela Salaam","office":"Delaware State Representative","state":"Delaware","district":"District 16","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "redlawsk_de": {"name":"Dave Redlawsk","office":"Delaware State Representative","state":"Delaware","district":"District 23","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "grier_de": {"name":"Tyeisha Grier","office":"Delaware State Representative","state":"Delaware","district":"District 28","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "hudson_de": {"name":"Morgan Hudson","office":"Delaware State Representative","state":"Delaware","district":"District 33","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "norman_de": {"name":"Annie Norman","office":"Delaware State Representative","state":"Delaware","district":"District 34","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "carey_de": {"name":"Carlie Carey","office":"Delaware State Representative","state":"Delaware","district":"District 38","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "atkins_de": {"name":"John Atkins","office":"Delaware State Representative","state":"Delaware","district":"District 41","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "wood_ok": {"name":"Justin Wood","office":"Oklahoma State Senator","state":"Oklahoma","district":"District 17","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "herring_ok": {"name":"Tyler Herring","office":"Oklahoma State Senator","state":"Oklahoma","district":"District 18","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "painter_ok": {"name":"Jon Painter","office":"Oklahoma State Senator","state":"Oklahoma","district":"District 24","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "winegeart_ok": {"name":"Jessica Winegeart","office":"Oklahoma State Senator","state":"Oklahoma","district":"District 26","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "erwin_ok": {"name":"Curtis Erwin","office":"Oklahoma State Senator","state":"Oklahoma","district":"District 32","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "forst_ok": {"name":"Aaron Forst","office":"Oklahoma State Senator","state":"Oklahoma","district":"District 34","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "vernon_ok": {"name":"Rick Vernon","office":"Oklahoma State Senator","state":"Oklahoma","district":"District 38","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "white_ok": {"name":"Chris White","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 1","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "stokes_ok": {"name":"Scotty Stokes","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 9","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "nelson_ok": {"name":"David Nelson","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 16","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "brittingham_ok": {"name":"Michael Brittingham","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 19","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "longest_ok": {"name":"Leah Longest","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 26","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "grace_ok": {"name":"Spencer Grace","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 37","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "bolay_ok": {"name":"Madison Bolay","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 38","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "jordan_ok": {"name":"Kinsley Jordan","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 40","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "toby_thompson_ok": {"name":"Toby Thompson","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 47","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "stevens_ok": {"name":"Cole Stevens","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 51","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "kufahl_ok": {"name":"Heath Kufahl","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 54","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "suttles_ok": {"name":"Kathy Suttles","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 64","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "mitchell_ok": {"name":"Sam Mitchell","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 65","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "dills_ok": {"name":"Sheila Dills","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 69","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "watkins_ok": {"name":"Joe Watkins","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 75","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "gabriel_ok": {"name":"Kristina Gabriel","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 77","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "talley_ok": {"name":"Troy Talley","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 81","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "gau_ok": {"name":"Dalton Gau","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 83","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "perez_ok": {"name":"Jeffrey Perez","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 84","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "branham_ok": {"name":"Chelsey Branham","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 85","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "seda_ok": {"name":"Roberto Seda","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 91","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "malone_ok": {"name":"Tegan Malone","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 95","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "brown_ok": {"name":"Herschel Brown","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 99","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
+ "gilmore_ok": {"name":"Chaunte Gilmore","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 100","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]}
 });
 /* Sitting officeholders who are 2026 nominees for a different office (Oct 2026)
    Each key is the person's existing roster id; the row above it is untouched.
@@ -79687,5 +79732,5 @@ window.CMP_CANDIDACIES = {
  // OH Secretary of State · Democratic
  "russo_oh": { "office": "Secretary of State Candidate", "state": "Ohio", "partyFiled": "Democratic", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // PA-3 · DEMOCRATIC
- "rabb_pa": { "office": "U.S. House Candidate (PA-3)", "state": "Pennsylvania", "district": "3", "partyFiled": "DEMOCRATIC", "candidacyStatus": "active", "nextElection": "2026-11-03" }
+ "rabb_pa": { "office": "U.S. House Candidate (PA-3)", "state": "Pennsylvania", "district": "3", "partyFiled": "DEMOCRATIC", "candidacyStatus": "active", "nextElection": "2026-11-03" },
 };

@@ -15,6 +15,7 @@ import issueKeyFile from "../../db/issue-keys.json" with { type: "json" };
 import curatedPairsFile from "./pipeline-two-curated-pairs.json" with { type: "json" };
 import curatedDirectionsFile from "./pipeline-two-curated-directions.json" with { type: "json" };
 import curatedEvidenceFile from "./pipeline-two-curated-evidence.json" with { type: "json" };
+import curatedCitationsFile from "./pipeline-two-curated-citations.json" with { type: "json" };
 import { createSourceCache, evaluateCard, PIPELINE_TWO, PIPELINE_TWO_VERSION } from "./pipeline-two-gates.mjs";
 
 export const REFERENCE = {
@@ -24,6 +25,7 @@ export const REFERENCE = {
   issueLabels: shareIndex.issues || {},
   curatedPairs: new Set(curatedPairsFile),
   curatedDirections: new Map(curatedPairsFile.map((p, i) => [p, ({ s: "support", o: "oppose", m: "mixed" })[curatedDirectionsFile.directions[i]] || null])),
+  curatedCitations: new Map(Object.entries(curatedCitationsFile).map(([k, list]) => [k, list.map(([sourceUrl, quote]) => ({ sourceUrl, quote }))])),
   curatedEvidence: new Map(curatedPairsFile.map((p, i) => [p, (curatedEvidenceFile[i] || []).map(([stance, quote, sourceUrl, sourceLabel, date]) => ({ stance, quote, sourceUrl, sourceLabel, date }))])),
 };
 

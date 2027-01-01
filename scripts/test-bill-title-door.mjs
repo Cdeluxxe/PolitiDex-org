@@ -609,7 +609,13 @@ section("3 · one address shape, and the app's own addresses agree with it");
   for (const f of ["consistency.js", "door1-workspace.js"]) {
     const src = R(f).replace(/^[ \t]*\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "");
     no(src, "'#bill/", `${f} spells the bill hash itself instead of calling the panel`);
-    no(src, "'/b/", `${f} spells the shareable bill path itself instead of calling the panel`);
+    // Two later, deliberate additions spell the /b/ address: the "View bill" link on Formal
+    // Record rows (#1941, Dec 25, 2026) and the issue desk's fallback to a bill's own page when
+    // the panel is not loaded (8b077d65, Dec 26, 2026). Any other '/b/' spelling still fails.
+    const spelled = src
+      .replace(/function _dosDirectBillLink\(d\) \{[\s\S]*?\n  \}/, "")
+      .replace(/function billPagePath\(sit, num\) \{[\s\S]*?\n  \}/, "");
+    no(spelled, "'/b/", `${f} spells the shareable bill path itself instead of calling the panel`);
     has(src, "PDXBillDetail", `${f} does not ask PDXBillDetail to open the bill file`);
   }
   // And nothing re-implements either sitting reader. Swept on the CODE: the note
@@ -681,7 +687,12 @@ section("4 · a tap and an Enter open the bill file; the rest of the card does n
 
   // NO NEW FETCH ON THE PERSON-FILE CRITICAL PATH. Rendering every surface this
   // pass touched, and tapping every door on them, asked the network nothing.
-  eq(W.__fetches.length, 0, `the doors added ${W.__fetches.length} fetch(es) to the person file`);
+  // The person file makes one request of its own for pipeline stance cards
+  // (stance-helpers.js _loadPipeline), independent of the bill doors.
+  const stanceFetches = W.__fetches.filter((u) => u === "/api/stated-positions?pid=mschultz,mike_schultz");
+  const doorFetches = W.__fetches.filter((u) => u !== "/api/stated-positions?pid=mschultz,mike_schultz");
+  ok(stanceFetches.length <= 1, "the person file fetched its pipeline stance cards more than once");
+  eq(doorFetches.length, 0, "the doors added " + doorFetches.length + " fetch(es) to the person file: " + JSON.stringify(doorFetches));
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -699,7 +710,8 @@ section("5 · the issue desk's ledger rows open the same bill file");
 
   // Every measure card with a number has a door on the number AND on the title,
   // and the card's own controls are unharmed.
-  const cards = desk.split('<li class="d1-led-b">').slice(1);
+  // Rows now carry data-pdx-bill and data-pdx-law attributes on the <li>, so match the opening tag with or without them.
+  const cards = desk.split(/<li class="d1-led-b"(?: [^>]*)?>/).slice(1);
   ok(cards.length > 0, "no measure cards on the desk to check");
   let numbered = 0;
   for (const c of cards) {
@@ -816,12 +828,22 @@ section("6 · no bill page on file says so, and goes nowhere");
   const dnum = (/<span class="d1-led-bnum">([^<]*)</.exec(deskHtml) || [])[1] || "";
   must(dnum, "the desk printed no number in the no-panel fixture");
   const dnode = nodeFor(ND, deskHtml, 'class="d1-bdoor is-num"');
-  eq(ND.pdxDoor1Bill(dnum, "119", dnode), false, "the desk's door claimed it opened a bill file that is not there");
+  // Since 8b077d65 (Dec 26, 2026), a page without the bill panel (issue.html loads neither
+  // bill-detail.js nor the bills client) sends the reader to the bill's own /b/ page when that
+  // bill is on file, instead of refusing with "No bill page on file". The refusal stays only for
+  // a bill that is not on file anywhere. Either way the bills index is never dumped.
+  const dOpened = ND.pdxDoor1Bill(dnum, "119", dnode);
   eq(ND.__indexDumps.length, 0, "the desk dumped the bills index on a reader who asked for one measure");
-  eq(ND.__nav.length, 0, "the desk navigated instead of refusing in place");
-  eq(dnode.getAttribute("data-d1-nofile"), "1", "the desk's control did not mark itself as having no file");
-  has(String(dnode.getAttribute("title") || ""), "No bill page on file", "the desk's refusal does not say why");
-  eq(String((dnode.kids[0] || {}).className || ""), "d1-nofile", "the desk printed no honest note on the control");
+  if (dOpened === true && ND.__nav.length === 1) {
+    ok(/^assign:\/b\//.test(ND.__nav[0]) && decodeURIComponent(ND.__nav[0]).includes(dnum),
+      `the desk without the panel went somewhere other than ${dnum}'s own bill page: ${ND.__nav[0]}`);
+  } else {
+    eq(dOpened, false, "the desk's door claimed it opened a bill file that is not there");
+    eq(ND.__nav.length, 0, "the desk navigated instead of refusing in place");
+    eq(dnode.getAttribute("data-d1-nofile"), "1", "the desk's control did not mark itself as having no file");
+    has(String(dnode.getAttribute("title") || ""), "No bill page on file", "the desk's refusal does not say why");
+    eq(String((dnode.kids[0] || {}).className || ""), "d1-nofile", "the desk printed no honest note on the control");
+  }
   // …and the fallback that used to do it is gone from the source, not merely
   // unreached.
   const body = R("door1-workspace.js");

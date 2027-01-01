@@ -7055,7 +7055,7 @@
   // these rows stay exactly as unscored as they were.
   var _ST_GRP = [
     { id: 'tension', tiers: [0], label: 'Tested — and the record pushes back' },
-    { id: 'tested',  tiers: [1], label: 'Tested — and the record aligns',
+    { id: 'tested',  tiers: [1], label: 'Tested — and the record backs it up',
       fold: 'the record backs up' },
     { id: 'held',    tiers: [1], label: 'On the formal record — no stated position yet',
       fold: 'with a formal record and no stated position' },
@@ -9092,7 +9092,7 @@
   function _pubBits(count, against, backs, flags) {
     if (!count) return [PUB_EMPTY];
     var bits = [against + (against === 1 ? ' cuts against' : ' cut against'),
-                backs + (backs === 1 ? ' aligns' : ' align')];
+                backs + (backs === 1 ? ' backs it up' : ' back it up')];
     if (flags) bits.push(flags + ' red flag' + (flags === 1 ? '' : 's'));
     return bits;
   }
@@ -9217,7 +9217,7 @@
     // ── the formal record went one way and the public record went the other ──
     formal_against_public_backs: {
       head: 'Why both of these can be true',
-      lead: 'The formal record cut against this position; the public record aligns with this position. ' +
+      lead: 'The formal record cut against this position; the public record backs it up. ' +
         'Both readings can hold at once — what was said and defended in public is not what the signed instruments did.',
       chip: 'Two records, two readings'
     },
@@ -12150,13 +12150,13 @@
   // a reader's attention, and it is NOT evidence for or against the stated position
   // — so it says "context only" instead of borrowing either of the other two words.
   //
-  // 'Cuts against' rather than VERDICTS.contradicts.label ('Says one thing, does
+  // 'Contradicts' rather than VERDICTS.contradicts.label ('Says one thing, does
   // another'): that phrase is the verdict on a whole ISSUE, assembled from
   // everything on file, and printing it beside a single item would let one receipt
   // read as the issue's conclusion. The direction word is the item-level claim.
   var _SD_DIR = {
-    consistent:  { word: 'Aligns',       say: 'runs WITH the position they stated on ' },
-    contradicts: { word: 'Cuts against', say: 'runs AGAINST the position they stated on ' },
+    consistent:  { word: 'Backs it up',  say: 'runs WITH the position they stated on ' },
+    contradicts: { word: 'Contradicts',  say: 'runs AGAINST the position they stated on ' },
     flag:        { word: 'Context only', say: '' }
   };
   // Public-record receipts behind a Say-vs-Do stance, as an array of row HTML (each
@@ -14055,7 +14055,7 @@
       more: 'The only resolution in this wave that names no theatre: it reaches any hostilities Congress has not authorized, wherever they are, which makes it the widest withdrawal question on file here. The saving clause preserves defense against an attack under way or imminent, so a yea was not a vote to leave forces exposed. The discharge motion was rejected 48-51 on 2025-10-08 (roll 119/1/555) with one senator not recorded, and a rejected discharge ends the measure — no vote on passage ever came.'
     },
     'S.J.Res. 83|119|war_powers': {
-      did: 'Would have pulled U.S. forces out of fighting against newly designated terrorist groups, countries where they operate, and drug cartels unless Congress declared war or approved the use of force. Defending against an attack under way or imminent would still be allowed. The Senate voted 48-51 on 2025-10-08 not to bring it out of committee.',
+      did: 'Would have pulled U.S. forces out of fighting against newly designated terrorist groups, countries where they operate, and drug cartels unless Congress declared war or approved the use of force, while still allowing defense against an attack under way or imminent. The Senate voted 48-51 on 2025-10-08 not to bring it out of committee.',
       why: 'A vote for this resolution backs requiring Congress to approve before U.S. forces fight against newly designated terrorist groups or drug cartels. A vote against it leaves that decision with the President.',
       more: 'It covered groups designated as terrorists on or after February 20, 2025, the countries where they operate, and non-state groups that traffic illegal drugs. It followed the September 2025 strike on a boat accused of carrying drugs. Military support for law enforcement in authorized anti-drug operations would still have been allowed. Roll 119/1/555, rejected 48-51 on 2025-10-08.'
     },
@@ -14074,7 +14074,7 @@
       more: 'The first of two Venezuela resolutions here. The discharge motion fell 49-51 on 2025-11-06 (roll 119/1/608) with the full chamber recorded, and because a rejected discharge ends the measure this ballot is the only record of where a senator stood on this text. The second Venezuela resolution reached the floor two months later and its motion carried, so both are mapped: the two rolls do not hold the same set of positions.'
     },
     'S.J.Res. 90|119|war_powers': {
-      did: 'Would have pulled U.S. forces out of fighting in or against Venezuela unless Congress declared war or approved the use of force. Defending against an attack under way or imminent would still be allowed. The Senate voted 49-51 on 2025-11-06 not to bring it out of committee.',
+      did: 'Would have pulled U.S. forces out of fighting in or against Venezuela unless Congress declared war or approved the use of force, while still allowing defense against an attack under way or imminent. The Senate voted 49-51 on 2025-11-06 not to bring it out of committee.',
       why: 'A vote for this resolution backs requiring Congress to approve before U.S. forces fight in or against Venezuela. A vote against it leaves that decision with the President.',
       more: 'This was the first Senate vote in this Congress on requiring approval for fighting in or against Venezuela. A similar resolution, S.J.Res. 98, came up two months later. Roll 119/1/608, rejected 49-51 on 2025-11-06.'
     },
@@ -14089,7 +14089,7 @@
       more: 'The discharge motion carried 52-47 on 2026-01-08 (roll 119/2/5), one of only two in the wave to do so, so the recorded majority on this row sits on the withdrawal side. Nothing became law: no vote on passage followed, and the resolution fell later that month when a point of order against it was sustained. A point of order is a form this ledger does not admit, so the discharge motion stays the only recorded position on the merits.'
     },
     'S.J.Res. 98|119|war_powers': {
-      did: 'Would have pulled U.S. forces out of fighting in or against Venezuela unless Congress declared war or approved the use of force. Defending against an attack under way or imminent would still be allowed. The Senate voted 52-47 on 2026-01-08 to bring it out of committee, then blocked it on 2026-01-14 with a procedural objection.',
+      did: 'Would have pulled U.S. forces out of fighting in or against Venezuela unless Congress declared war or approved the use of force, while still allowing defense against an attack under way or imminent. The Senate voted 52-47 on 2026-01-08 to bring it out of committee, then blocked it on 2026-01-14 with a procedural objection.',
       why: 'A vote to advance this resolution backs requiring Congress to approve before U.S. forces fight in or against Venezuela. A vote to stop it leaves that decision with the President.',
       more: 'The Senate first voted 52-47 on 2026-01-08 to bring it out of committee (roll 119/2/5). On 2026-01-14 the Senate upheld an objection that the resolution did not qualify for the fast-track war powers process, on a 50-50 vote decided by the Vice President’s tie-breaking vote (roll 119/2/9). On that second vote a Yea blocked the resolution, so it is read the opposite way from an ordinary vote.'
     },
@@ -14104,7 +14104,7 @@
       more: 'The first Iran resolution in this Congress to reach a vote, rejected 47-53 on 2026-03-04 (roll 119/2/46) with every senator recorded. Ten more Iran resolutions were voted after it. Four Iran texts in all are mapped and seven are ingested with no mapping, because the same question asked again is not a second subject — runbook rule 34 admits a repeat only where the roll is the only record of somebody’s position.'
     },
     'S.J.Res. 104|119|war_powers': {
-      did: 'Would have pulled U.S. forces out of fighting in or against Iran unless Congress declared war or approved the use of force. Defending against an attack under way or imminent would still be allowed. The Senate voted 47-53 on 2026-03-04 not to bring it out of committee.',
+      did: 'Would have pulled U.S. forces out of fighting in or against Iran unless Congress declared war or approved the use of force, while still allowing defense against an attack under way or imminent. The Senate voted 47-53 on 2026-03-04 not to bring it out of committee.',
       why: 'A vote for this resolution backs requiring Congress to approve before U.S. forces fight in or against Iran. A vote against it leaves that decision with the President.',
       more: 'Because the Senate would not bring it out of committee, there was no vote on final passage. The resolution used the fast-track process that lets senators force a vote on whether to bring a war powers measure out of committee. Roll 119/2/46, rejected 47-53 on 2026-03-04.'
     },
@@ -14119,7 +14119,7 @@
       more: 'Rejected 47-50 on 2026-04-30 (roll 119/2/113) with three senators not recorded — an absence is not a position, so those three files gain nothing from this roll rather than gaining a nay. The operative section names Iran, and the saving clause for an attack under way or imminent is the same one every resolution in the wave carries. A rejected discharge ended the measure.'
     },
     'S.J.Res. 184|119|war_powers': {
-      did: 'Would have pulled U.S. forces out of fighting in or against Iran unless Congress declared war or approved the use of force. Defending against an attack under way or imminent would still be allowed. The Senate voted 47-50 on 2026-04-30 not to bring it out of committee.',
+      did: 'Would have pulled U.S. forces out of fighting in or against Iran unless Congress declared war or approved the use of force, while still allowing defense against an attack under way or imminent. The Senate voted 47-50 on 2026-04-30 not to bring it out of committee.',
       why: 'A vote for this resolution backs requiring Congress to approve before U.S. forces fight in or against Iran. A vote against it leaves that decision with the President.',
       more: 'This was one of several Senate votes in 2026 on requiring Congress to approve fighting in or against Iran. The resolution used the fast-track process that lets senators force a vote on whether to bring a war powers measure out of committee. Roll 119/2/113, rejected 47-50 on 2026-04-30.'
     },
@@ -14134,7 +14134,7 @@
       more: 'Rejected 49-50 on 2026-05-13 (roll 119/2/118), one vote short of discharge and the closest this question came to the floor before it got there. One senator was not recorded. Because the motion failed, the resolution never reached a vote on passage, and this ballot is the only place a senator’s position on the text appears.'
     },
     'S.J.Res. 163|119|war_powers': {
-      did: 'Would have pulled U.S. forces out of fighting in or against Iran unless Congress declared war or approved the use of force. Defending against an attack under way or imminent would still be allowed. The Senate voted 49-50 on 2026-05-13 not to bring it out of committee.',
+      did: 'Would have pulled U.S. forces out of fighting in or against Iran unless Congress declared war or approved the use of force, while still allowing defense against an attack under way or imminent. The Senate voted 49-50 on 2026-05-13 not to bring it out of committee.',
       why: 'A vote for this resolution backs requiring Congress to approve before U.S. forces fight in or against Iran. A vote against it leaves that decision with the President.',
       more: 'The Senate turned it down by a single vote, so there was no vote on final passage. The resolution used the fast-track process that lets senators force a vote on whether to bring a war powers measure out of committee. Roll 119/2/118, rejected 49-50 on 2026-05-13.'
     },
@@ -14149,7 +14149,7 @@
       more: 'The second and last discharge motion in the wave to carry, agreed to 50-47 on 2026-05-19 (roll 119/2/129) with three senators not recorded. Discharge did not put the resolution on the floor: the Senate then rejected the motion to proceed to it, 47-50, and a motion to proceed is a form this ledger does not admit. So this roll is where the positions live, and the resolution did not pass.'
     },
     'S.J.Res. 185|119|war_powers': {
-      did: 'Would have pulled U.S. forces out of fighting in or against Iran unless Congress declared war or approved the use of force. Defending against an attack under way or imminent would still be allowed. The Senate voted 50-47 on 2026-05-19 to bring it out of committee, then voted 47-50 on 2026-06-24 not to take it up.',
+      did: 'Would have pulled U.S. forces out of fighting in or against Iran unless Congress declared war or approved the use of force, while still allowing defense against an attack under way or imminent. The Senate voted 50-47 on 2026-05-19 to bring it out of committee, then voted 47-50 on 2026-06-24 not to take it up.',
       why: 'A vote for this resolution backs requiring Congress to approve before U.S. forces fight in or against Iran. A vote against it leaves that decision with the President.',
       more: 'The Senate first voted 50-47 on 2026-05-19 to bring it out of committee (roll 119/2/129). On 2026-06-24 it voted 47-50 against taking the resolution up (roll 119/2/192), so it never reached a vote on final passage.'
     },
@@ -17143,6 +17143,7 @@
           // the case with no second row to compare against and therefore nothing
           // on screen saying why the single act counted on this issue at all.
           why: String((dItem && dItem.rationale) || '').trim(),
+          src: dItem || null,
           // WHERE THIS MEASURE'S OWN SCREEN IS. The roll-up groups by instrument
           // identity, so a measure with three roll calls is one row here and three
           // rows in the list below it. This is the index of the FIRST of those —
@@ -17185,6 +17186,89 @@
     out.more = Math.max(0, rows.length - out.rows.length);
     return out;
   }
+  // One-measure roll-up lines lead with what the provision does on this issue.
+  // Some mapping notes open with a citation or a section title instead:
+  // "Div. I, Sec. 5014. Sec. 5014 extends…". For those, use the stored plain
+  // outcome for this same item and issue, else the note's own outcome sentence
+  // with its opening citation removed. The stored note is left unchanged.
+  var _DOS_DRV_CITED = /^(?:(?:Div|Divs|Division|Divisions|Sec|Secs|Section|Sections|Title|Titles|Subtitle|Subt|Chapter|Ch|Part|Parts|Article|Art)\b\.?\s*(?:\d|[A-Z]\b|[IVXLC]+\b)|§|(?:Public\s+Law|Pub\.\s*L\.)\s*\d|The enrolled text\b)/;
+  var _DOS_DRV_LEAD = /^(?:(?:Div|Divs|Division|Divisions|Sec|Secs|Section|Sections|Title|Titles|Subtitle|Subt|Chapter|Ch|Part|Parts|Article|Art)\b\.?\s*(?:\d[\w().\-–]*|[A-Z](?=\b)|[IVXLC]+\b)|§+\s*\d[\w().\-–]*|(?:Public\s+Law|Pub\.\s*L\.)\s*[\d-]+)/;
+  // Remove a parenthetical citation note, including notes with nested parentheses
+  // such as "(new HAVA Sec. 303A(a)(2))".
+  function _dosDrvDropParen(s) {
+    while (s.charAt(0) === '(') {
+      var depth = 0, end = -1;
+      for (var i = 0; i < s.length; i++) {
+        if (s.charAt(i) === '(') depth++;
+        else if (s.charAt(i) === ')' && --depth === 0) { end = i; break; }
+      }
+      if (end < 0) break;
+      s = s.slice(end + 1).trim();
+    }
+    return s;
+  }
+  function _dosDrvStripCite(s) {
+    s = String(s || '').trim();
+    for (var guard = 0; guard < 12; guard++) {
+      var m = s.match(_DOS_DRV_LEAD);
+      if (!m) break;
+      s = s.slice(m[0].length).trim();
+      // More section numbers in the same citation: "Sec. 104, 114", "Secs. 1 and 2".
+      s = s.replace(/^(?:(?:,|-|–|and|or|through)\s*\d[\w().\-–]*\s*)+/i, '').trim();
+      s = _dosDrvDropParen(s);
+      s = s.replace(/^of\s+(?:Public Law\s+[\d-]+|(?:the\s+)?(?:passed bill|enacted law|enrolled bill)|the\s+[A-Z][^,]{0,50}?Act(?:\s+of\s+\d{4})?)\s*/i, '').trim();
+      s = _dosDrvDropParen(s);
+      if (/^,\s*(?:"[^"]*"|“[^”]*”)[,\s]*/.test(s)) {
+        s = s.replace(/^,\s*(?:"[^"]*"|“[^”]*”)[,\s]*/, '').trim();
+      } else if (/^,\s*the\s+[^,]+,\s*/.test(s)) {
+        s = s.replace(/^,\s*the\s+[^,]+,\s*/, '').trim();
+      }
+      var next = s.replace(/^[,.:;]\s*/, '').trim();
+      if (_DOS_DRV_LEAD.test(next)) s = next;
+      else break;
+    }
+    return s;
+  }
+  function _dosDrvWhy(g) {
+    var first = _dosClipSentences(g.why, 1);
+    if (!first || !_DOS_DRV_CITED.test(first)) return first;
+    var src = g.src || {};
+    var candidates = [src.effLine, src.plain, src.seedPlain];
+    for (var i = 0; i < candidates.length; i++) {
+      var c = String(candidates[i] || '').replace(/\s+/g, ' ').trim();
+      if (!c) continue;
+      // A trailing account of the roll call is not part of the outcome.
+      c = c.replace(/;\s*(?:(?:the\s+)?(?:House|Senate)|signed into law)\b.*$/i, '.').replace(/^\.\./, '.');
+      if (!/[.!?…]$/.test(c)) c += '.';
+      // The roll-up prints no percent sign; where the stored line carries one,
+      // the rationale below gives the same outcome in words.
+      if (c.length >= 24 && c.length <= 220 && c.indexOf('%') < 0 && !_DOS_DRV_CITED.test(c) &&
+          !_dosInternalNote(c) && !_dosBoilerTitle(c)) return c;
+    }
+    var parts = _dosSentences(g.why), kept = [];
+    for (var p = 0; p < parts.length; p++) {
+      var part = parts[p].trim();
+      if (_DOS_DRV_CITED.test(part)) {
+        var rest = _dosDrvStripCite(part);
+        // Nothing left, or only a label in parentheses or a colon-free title:
+        // this sentence was just the citation.
+        if (!rest || /^[,.:;]/.test(rest)) continue;
+        if (rest === part) continue;
+        part = rest.charAt(0).toUpperCase() + rest.slice(1);
+      }
+      kept.push(part);
+      break;
+    }
+    var out = kept.join(' ');
+    // "Adds a section 110B to the National Environmental Policy Act: when a
+    // court…" — the clause after the colon states the actual rule.
+    var codify = out.match(/^(?:Adds|Inserts|Creates)\s+(?:a\s+)?(?:new\s+)?section\s+[\w()]+\s+(?:to|into)\s+[^:]{1,80}:\s+(\S[\s\S]*)$/i);
+    if (codify && codify[1].length >= 24) out = codify[1].charAt(0).toUpperCase() + codify[1].slice(1);
+    if (!out) return '';
+    out = out.replace(/\s*\((?:Secs?\.|Sections?)\s*[^)]*\)/gi, '');
+    return out;
+  }
+
   function _dosDriversHtml(pid, issueKey, ov) {
     var d = _dosDrivers(pid, issueKey, ov);
     // \u2500\u2500 ONE MEASURE IS THE CASE THAT NEEDED THIS MOST \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
@@ -17230,7 +17314,7 @@
       // than the budget is cut on a word boundary and says so with an ellipsis.
       // Nothing is reworded either way — what prints is always a prefix of what
       // the curator wrote.
-      var why = solo ? _dosClipSentences(g.why, 1) : '';
+      var why = solo ? _dosDrvWhy(g) : '';
       if (why && _dosInternalNote(why)) why = '';
       if (why.length > 220) why = why.slice(0, 220).replace(/\s+\S*$/, '') + '…';
       var ttl = g.title && g.title.toLowerCase() !== g.ident.toLowerCase() ? g.title : '';
@@ -17377,9 +17461,24 @@
     }
     var act = String(it.action || (d && d.question) || (d && d.act) || '').trim();
     var at = String(it.actionType || '').toLowerCase();
+    // The clerk's question wins over a stored catch-all 'passage' classification.
+    // These are display labels only; the scoring engine keeps its own rules.
+    if (/decision of the chair|chair'?s (?:ruling|decision)|appeal.*ruling of the chair/i.test(act)) return { word: 'Decision of the Chair', group: 'result', known: true };
+    if (/point of order/i.test(act)) return { word: 'Point of Order', group: 'result', known: true };
+    if (/closing portions/i.test(act)) return { word: 'Conference Closing', group: 'result', known: true };
+    if (/cloture/i.test(act) && at !== 'amendment' && it.isAmendment !== true) return { word: 'Cloture', group: 'result', known: true };
+    if (/\bmotion to table\b|\bon tabling\b/i.test(act)) return { word: 'Motion to Table', group: 'result', known: true };
     if (at === 'amendment' || it.isAmendment === true) return { word: 'Amendment', group: 'change', known: true };
     if (/recommit/i.test(act)) return { word: 'Recommit', group: 'result', known: true };
-    if (/^on motion to commit\b/i.test(act)) return { word: 'Commit', group: 'result', known: true };
+    if (/\bmotion to commit\b/i.test(act)) return { word: 'Commit', group: 'result', known: true };
+    if (/\bmotion to proceed\b/i.test(act)) return { word: 'Motion to Proceed', group: 'result', known: true };
+    if (/\bmotion to waive\b/i.test(act)) return { word: 'Motion to Waive', group: 'result', known: true };
+    if (/\breconsider|\bmotion to refer\b|previous question/i.test(act)) return { word: /reconsider/i.test(act) ? 'Motion to Reconsider' : /previous question/i.test(act) ? 'Previous Question' : 'Motion to Refer', group: 'result', known: true };
+    if (at === 'passage' && /\bon (?:the )?amendment\b|\bon agreeing to (?:the )?amendment\b/i.test(act)) return { word: 'Amendment', group: 'change', known: true };
+    if (at === 'passage' && /\bconcur/i.test(act)) return { word: 'Concurrence', group: 'result', known: true };
+    if (at === 'veto_override') return { word: 'Veto Override', group: 'result', known: true };
+    if (at === 'nomination') return { word: 'Nomination', group: 'result', known: true };
+    if (at === 'motion' || at === 'procedural') return { word: 'Procedural', group: 'result', known: true };
     if (at === 'passage') return { word: 'Passage', group: 'result', known: true };
     if (at === 'concurrence') return { word: 'Concurrence', group: 'result', known: true };
     // Cloture is procedural (Dec 17, 2026) and scores like any motion; the label
@@ -18460,6 +18559,100 @@
     for (var s = 0; s < seen.length; s++) if (names.indexOf(seen[s]) < 0) names.push(seen[s]);
     return names.map(function (w) { return { word: w, n: n[w] }; });
   }
+  // Shared by the grouped ledger and Latest bills & orders. The last final vote
+  // leads; votes on amendments and motions keep their own counts.
+  function _dosFinalKind(p) {
+    var k = p.kind || {}, w = k.word || '';
+    if (k.group === 'change' || k.group === 'exec') return '';
+    if (w === 'Passage' || w === 'Concurrence' || w === 'Veto Override' || w === 'Nomination') return w;
+    if (k.known) return '';
+    if (w && /^(?:on )?(?:final passage|passage|passing)|\bon suspending the rules and passing\b|^on motion to suspend the rules and pass|^on agreeing to (?:the )?(?:conference report|resolution)/i.test(w)) return 'Passage';
+    return '';
+  }
+  function _dosProceduralKind(p) {
+    var k = p.kind || {}, w = k.word || '';
+    return ['Procedural', 'Motion to Proceed', 'Motion to Table', 'Motion to Waive', 'Motion to Reconsider', 'Motion to Refer', 'Previous Question', 'Cloture', 'Recommit', 'Commit', 'Decision of the Chair', 'Point of Order', 'Conference Closing'].indexOf(w) >= 0 ||
+      (!k.known && /\b(?:motion|cloture|previous question)\b/i.test(w));
+  }
+  function _dosVoteSummary(rows, voteNoun) {
+    var exec = voteNoun === 'act' || rows.some(function (p) { return (p.kind && p.kind.group === 'exec') || _dosIsExecRow(p.d); });
+    if (exec) return [_dosKindMix(rows, voteNoun), _dosVoteMix(rows)].filter(Boolean);
+    var finals = [], earlier = [], amendments = [], procedural = [], other = [];
+    var final = null;
+    function order(a, b) {
+      var da = String((a.d && a.d.date) || ''), db = String((b.d && b.d.date) || '');
+      if (da !== db) return da < db ? -1 : 1;
+      var ia = (a.d && a.d.item) || {}, ib = (b.d && b.d.item) || {};
+      return (Number(ia.rollNumber || ia.rollcallId) || 0) - (Number(ib.rollNumber || ib.rollcallId) || 0);
+    }
+    rows.forEach(function (p) {
+      if (_dosFinalKind(p)) finals.push(p);
+      else if (p.kind && p.kind.group === 'change') amendments.push(p);
+      else if (_dosProceduralKind(p)) procedural.push(p);
+      else other.push(p);
+    });
+    finals.sort(order);
+    var overrides = finals.filter(function (p) { return _dosFinalKind(p) === 'Veto Override'; });
+    if (overrides.length) final = overrides[overrides.length - 1];
+    else if (finals.length) final = finals[finals.length - 1];
+    earlier = finals.filter(function (p) { return p !== final; });
+
+    var parts = [];
+    if (final) {
+      var d = final.d || {}, it = d.item || {};
+      var act = String(it.action || d.question || d.act || '');
+      var fk = _dosFinalKind(final);
+      var target = fk === 'Concurrence' ? 'agreeing to the other chamber’s version' :
+        fk === 'Veto Override' ? 'overriding the veto' :
+        fk === 'Nomination' ? 'the nomination' :
+        /conference report/i.test(act) ? 'the conference report' : 'final passage';
+      var v = String((final.vote && final.vote.word) || '');
+      var pos = String(it.position || '').toLowerCase();
+      if (pos === 'not_voting' || pos === 'did_not_vote') v = 'Did not vote';
+      parts.push(v === 'Yea' ? 'Voted yes on ' + target :
+        v === 'Nay' ? 'Voted no on ' + target :
+        v === 'Did not vote' || v === 'Not voting' ? 'Did not vote on ' + target :
+        v === 'Present' ? 'Voted present on ' + target :
+        (v ? v + ' on ' : 'Vote recorded on ') + target);
+    }
+    function count(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+    function add(list, one, many, detail) {
+      if (!list.length) return;
+      var mix = _dosVoteMix(list);
+      parts.push(count(list.length, one, many) + (detail ? ' (' + detail + ')' : '') + (mix ? ': ' + mix : ''));
+    }
+    if (earlier.length) add(earlier, 'earlier final vote', 'earlier final votes', '');
+    add(amendments, 'amendment vote', 'amendment votes', '');
+    var names = {
+      'Recommit': ['motion to recommit', 'motions to recommit'],
+      'Commit': ['motion to send back to committee', 'motions to send back to committee'],
+      'Cloture': ['cloture vote', 'cloture votes'],
+      'Decision of the Chair': ['vote on the chair’s ruling', 'votes on the chair’s rulings'],
+      'Point of Order': ['point of order', 'points of order'],
+      'Conference Closing': ['vote on closing conference portions', 'votes on closing conference portions'],
+      'Motion to Proceed': ['motion to proceed', 'motions to proceed'],
+      'Motion to Table': ['motion to table', 'motions to table'],
+      'Motion to Waive': ['motion to waive a rule', 'motions to waive rules'],
+      'Motion to Reconsider': ['motion to reconsider', 'motions to reconsider'],
+      'Motion to Refer': ['motion to refer', 'motions to refer'],
+      'Previous Question': ['previous question vote', 'previous question votes'],
+      'Procedural': ['other procedural vote', 'other procedural votes']
+    };
+    var pp = _dosCountParts(procedural, function (p) {
+      var w = p.kind.word;
+      return Object.prototype.hasOwnProperty.call(names, w) ? w : 'Procedural';
+    }, null);
+    pp.sort(function (a, b) { return b.n - a.n; });
+    var detail = pp.length === 1 && pp[0].word === 'Procedural' ? '' :
+      pp.map(function (x) { var n = names[x.word]; return pp.length === 1 ? n[x.n === 1 ? 0 : 1] : count(x.n, n[0], n[1]); }).join(', ');
+    add(procedural, 'procedural vote', 'procedural votes', detail);
+    if (other.length) {
+      var labels = _dosCountParts(other, function (p) { return (p.kind && p.kind.word) || ''; }, null)
+        .map(function (x) { return x.word; });
+      add(other, 'other recorded action', 'other recorded actions', labels.length <= 2 ? labels.join(', ') : '');
+    }
+    return parts;
+  }
   function _dosKindMix(rows, voteNoun) {
     var parts = _dosCountParts(rows, function (p) { return p.kind && p.kind.word; }, _DOS_KIND_ORDER);
     var one = voteNoun === 'act' ? 'act' : 'vote';
@@ -18571,16 +18764,15 @@
     var ident = d0.ident || d0.billNum || 'Measure';
     var num = _dosDoor('pdxlg-num', d0, esc(ident));
     if (!d0.docUrl) num += (_billPageDoor(d0.billNum, d0.billSit, d0.ident) || _dosDirectBillLink(d0));
-    var kinds = _dosKindMix(rows, voteNoun);
-    var votes = _dosVoteMix(rows);
+    var summary = _dosVoteSummary(rows, voteNoun);
     var n = rows.length;
     var noun = voteNoun === 'act' ? (n === 1 ? 'act' : 'acts') : (n === 1 ? 'vote' : 'votes');
-    var sum = esc(ident) + (kinds ? ' \u00b7 ' + esc(kinds) : '') + (votes ? ' \u00b7 ' + esc(votes) : '');
-    var aria = ident + (kinds ? ' · ' + kinds : '') + (votes ? ' · ' + votes : '') + '. Show the ' + n + ' ' + noun + '.';
+    var summaryText = summary.join(' · ');
+    var aria = ident + (summaryText ? ' · ' + summaryText : '') + '. Show the ' + n + ' ' + noun + '.';
     return '<tr class="pdxlg-fold-h" data-pdxlg-fold-h="' + escAttr(cluster.key) + '">' +
       '<td class="pdxlg-d">' + esc(_dosFoldDate(rows)) + '</td>' +
       '<td colspan="3"><div class="pdxlg-fold-sum">' + num +
-        (kinds || votes ? '<span class="pdxlg-fold-mix">' + (kinds ? '<span class="pdxlg-fold-ln">' + esc(kinds) + '</span>' : '') + (votes ? '<span class="pdxlg-fold-ln">' + esc(votes) + '</span>' : '') + '</span>' : '') +
+        (summary.length ? '<span class="pdxlg-fold-mix">' + summary.map(function (part) { return '<span class="pdxlg-fold-ln">' + esc(part) + '</span>'; }).join('') + '</span>' : '') +
       '</div></td>' +
       '<td class="pdxlg-c">' + _dosFoldDirHtml(rows, issueKey) +
         '<button type="button" class="pdxlg-fold-tog" data-pdxlg-fold-tog="' + escAttr(cluster.key) + '"' +
@@ -24040,9 +24232,16 @@
     var items = cl.map(function (c) {
       var d0 = c.rows[0].d || {}, last = '';
       c.rows.forEach(function (p) { var dy = _dosDay(p.d && p.d.date) || ''; if (dy > last) last = dy; });
-      var mix = c.rows.length > 1 ? c.rows.length + ' votes' : '1 ' + (c.rows[0].kind && c.rows[0].kind.group === 'exec' ? 'act' : 'vote');
-      var vm = ''; try { vm = _dosVoteMix(c.rows); } catch (e2) { vm = ''; }
-      return { last: last, text: [d0.ident || d0.billNum || 'Measure', last, mix + (vm ? ': ' + vm : '')].filter(Boolean).join(' \u00b7 ') };
+      var isExec = c.rows.some(function (p) { return (p.kind && p.kind.group === 'exec') || _dosIsExecRow(p.d); });
+      var description = '';
+      if (isExec) {
+        var mix = c.rows.length > 1 ? c.rows.length + ' votes' : '1 act';
+        var vm = ''; try { vm = _dosVoteMix(c.rows); } catch (e2) { vm = ''; }
+        description = mix + (vm ? ': ' + vm : '');
+      } else {
+        description = _dosVoteSummary(c.rows, 'vote').join(' · ');
+      }
+      return { last: last, text: [d0.ident || d0.billNum || 'Measure', last, description].filter(Boolean).join(' \u00b7 ') };
     });
     items.sort(function (a, b) { return a.last < b.last ? 1 : a.last > b.last ? -1 : 0; });
     return items.slice(0, _GAP_QP_VOTES);

@@ -25,16 +25,30 @@
     return '<div class="mt-2"><p class="text-xs text-amber-300">Recorded direction conflict</p>' +
       c.existing.map(function (x) { return side('Existing card', x); }).join('') + side('New quote', c.incoming) + '</div>';
   }
+  function setPending(text) {
+    var el = document.getElementById('pipeline-two-count');
+    if (el) el.textContent = text;
+  }
   async function load() {
     var t = await token();
-    if (!t) { root.innerHTML = '<p class="text-steel-300">Sign in as the curator to see the Pipeline Two queue.</p>'; return; }
+    if (!t) { setPending('Count unavailable'); root.innerHTML = '<p class="text-steel-300">Sign in as the curator to see the Pipeline Two queue.</p>'; return; }
     var qs = '?decision=' + encodeURIComponent(state.decision) + (state.lane ? '&lane=' + encodeURIComponent(state.lane) : '') + (state.decision === 'review' ? '&review_status=pending' : '');
     var res = await fetch('/api/admin/pipeline-two' + qs, { headers: { authorization: 'Bearer ' + t } });
-    if (!res.ok) { root.innerHTML = '<p class="text-steel-300">Pipeline Two queue unavailable (' + res.status + ').</p>'; return; }
+    if (!res.ok) { setPending('Count unavailable'); root.innerHTML = '<p class="text-steel-300">Pipeline Two queue unavailable (' + res.status + ').</p>'; return; }
     var body = await res.json();
+    // The API returns totals for every decision and status, beyond the rows shown and whichever filter is open.
+    var pending = 0;
+    if (Array.isArray(body.counts)) {
+      body.counts.forEach(function (c) {
+        if (c && c.decision === 'review' && c.review_status === 'pending' && (!state.lane || c.source_lane === state.lane)) pending += Number(c.n) || 0;
+      });
+    } else if (state.decision === 'review') {
+      pending = (body.rows || []).filter(function (r) { return r.decision === 'review' && r.review_status === 'pending'; }).length;
+    }
+    setPending(pending.toLocaleString('en-US') + ' pending');
     var counts = (body.counts || []).map(function (c) { return esc(c.decision) + ' / ' + esc(c.source_lane) + ': ' + c.n; }).join(' · ');
     var html = '<p class="text-sm text-steel-300 mb-3">' + (counts || 'No Pipeline Two cards yet.') + '</p>';
-    html += '<div class="flex flex-wrap gap-2 mb-4">' + ['review', 'attached', 'published', 'rejected', 'duplicate'].map(function (d) {
+    html += '<div class="flex flex-wrap gap-2 mb-4 adm-queue-filters">' + ['review', 'attached', 'published', 'rejected', 'duplicate'].map(function (d) {
       return '<button data-p2-decision="' + d + '" class="px-3 py-1 rounded border border-white/20 text-sm ' + (state.decision === d ? 'bg-white/20 text-white' : 'text-steel-300') + '">' + d + '</button>';
     }).join('') + '<select data-p2-lane class="bg-navy-900 text-sm text-steel-200 border border-white/20 rounded px-2">' + ['', 'govinfo_hearing', 'youtube', 'x', 'speech'].map(function (l) {
       return '<option value="' + l + '"' + (state.lane === l ? ' selected' : '') + '>' + (l || 'all lanes') + '</option>';
@@ -42,7 +56,7 @@
     if (!body.rows.length) html += '<p class="text-steel-300">Nothing here.</p>';
     body.rows.forEach(function (r) {
       var reasons = Array.isArray(r.reasons) ? r.reasons : [];
-      html += '<div class="border border-white/10 rounded-lg p-4 mb-3">' +
+      html += '<div class="border border-white/10 rounded-lg p-4 mb-3" data-p2-card>' +
         '<div class="flex flex-wrap justify-between gap-2"><strong class="text-white">' + esc(r.politician_id) + ' · ' + esc(r.issue_key) + ' · ' + esc(r.stance) + '</strong>' +
         '<span class="text-xs text-steel-300">pipeline_two · ' + esc(r.source_lane) + ' · ' + esc(r.decision) + ' · ' + esc(r.review_status) + ' · confidence ' + esc(r.confidence) + '</span></div>' +
         '<p class="text-steel-100 mt-2">' + esc(r.summary || '') + '</p>' +
@@ -54,6 +68,28 @@
         '</div>';
     });
     root.innerHTML = html;
+    // Keep the next card ready to review; the rest open with one tap, so the alerts below stay within reach.
+    var list = Array.prototype.slice.call(root.querySelectorAll('[data-p2-card]'));
+    if (list.length > 1) {
+      var more = document.createElement('details');
+      more.className = 'adm-queue-more';
+      more.open = moreOpen();
+      more.innerHTML = '<summary>More cards (' + (list.length - 1) + ')</summary>';
+      root.appendChild(more);
+      list.slice(1).forEach(function (card) { more.appendChild(card); });
+      more.querySelector('summary').addEventListener('click', function () {
+        try { localStorage.setItem('pdx-admin-review-more', more.open ? '0' : '1'); } catch (e) {}
+        expanded = !more.open;
+      });
+    }
+  }
+  var expanded = false;
+  function moreOpen() {
+    try {
+      var v = localStorage.getItem('pdx-admin-review-more');
+      if (v !== null) return v === '1';
+    } catch (e) {}
+    return expanded;
   }
   root.addEventListener('click', async function (ev) {
     var b = ev.target.closest('button');

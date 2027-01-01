@@ -220,11 +220,92 @@
        index.html's head; it is the same three lines minus the
        [data-admin-only] selector, because there is no such element on this
        document and a lock naming nothing is a lock nobody maintains. -->
+  <style id="pdx-admin-layout-css">
+    #admin-room .adm-queue-head { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+    #admin-room #pipeline-two h2 { font-size:22px; line-height:1.2; }
+    #admin-room .adm-count { display:inline-flex; align-items:center; border-radius:999px; padding:3px 10px; background:#f5d77a; color:#0b1424; font-size:13px; font-weight:700; white-space:nowrap; }
+    #admin-room #pipeline-two { padding:12px 0 16px; scroll-margin-top:80px; }
+    #admin-room #pipeline-two-body { overflow-wrap:anywhere; }
+    #admin-room #pipeline-two-body [class~="p-4"] { padding:12px; }
+    #admin-room [id^="admin-fold-"] { scroll-margin-top:calc(var(--pdx-chrome) + 12px); }
+    #admin-room #system-summary-section,
+    #admin-room #vr-health,
+    #admin-room #suggestions,
+    #admin-room #compass-gaps,
+    #admin-room #politician-manager { padding:0 12px !important; background:transparent !important; border:0 !important; }
+    #admin-room #system-summary-section > div,
+    #admin-room #pipeline-two > div { padding-left:0; padding-right:0; }
+    #admin-room #pipeline-two { padding:12px 12px 12px; }
+    #admin-room #system-summary-section .adm-fold { margin-bottom:10px; }
+    #admin-room .adm-fold { max-width:1152px; margin:0 auto 10px; min-width:0; border:1px solid rgba(255,255,255,.12); border-radius:12px; background:#0d1527; }
+    #admin-room .adm-fold > summary { display:flex; align-items:center; gap:12px; min-height:60px; padding:10px 14px; cursor:pointer; list-style:none; border-radius:12px; }
+    #admin-room .adm-fold > summary::-webkit-details-marker { display:none; }
+    #admin-room .adm-fold > summary:focus-visible, #admin-room a:focus-visible { outline:2px solid #f5d77a; outline-offset:2px; }
+    #admin-room .adm-fold-text { display:block; flex:1; min-width:0; }
+    #admin-room .adm-fold-title { display:block; color:#fff; font-size:16px; font-weight:700; line-height:1.3; }
+    #admin-room .adm-fold-summary { display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; color:#a9bad3; font-size:13px; line-height:1.4; margin-top:2px; }
+    #admin-room .adm-chevron { width:9px; height:9px; flex:none; border-right:2px solid #f5d77a; border-bottom:2px solid #f5d77a; transform:rotate(45deg); margin:-4px 4px 0 0; }
+    #admin-room .adm-fold[open] > summary .adm-chevron { transform:rotate(225deg); margin-top:4px; }
+    #admin-room .adm-fold-body { padding:12px; border-top:1px solid rgba(255,255,255,.08); min-width:0; overflow-wrap:anywhere; }
+    #admin-room .adm-fold-body > div.max-w-6xl { padding-left:0; padding-right:0; }
+    #admin-room .adm-fold-body .text-center.mb-8 { text-align:left; margin-bottom:16px; }
+    #admin-room .adm-fold-body .text-center.mb-8 > div:first-child,
+    #admin-room .adm-fold-body .text-center.mb-8 > h2,
+    #admin-room #engines-dashboard > div:first-child > h4,
+    #admin-room #system-summary > div:first-child h4,
+    #admin-room #compass-gaps h2 { display:none; }
+    #admin-room .adm-fold-body .text-center.mb-8 > .mt-5 { margin-top:10px; }
+    @media (max-width:639px) {
+      #admin-room .adm-fold-body .rounded-2xl { padding:12px; }
+    }
+    @media (min-width:1152px) {
+      #admin-room #system-summary-section,
+      #admin-room #vr-health,
+      #admin-room #suggestions,
+      #admin-room #compass-gaps,
+      #admin-room #politician-manager { padding:0 calc((100% - 1152px)/2) !important; }
+      #admin-room #pipeline-two > div { padding:0; }
+    }
+    @media (min-width:768px) {
+      #admin-room .adm-fold-body { padding:20px; }
+      #admin-room .adm-fold-title { font-size:18px; }
+    }
+    #politician-manager { margin-bottom:80px !important; }
+    #admin-room .adm-highlight { outline:2px solid #f5d77a; outline-offset:2px; }
+    #admin-room .adm-raw { margin-top:8px; font-size:12px; color:#a9bad3; }
+    #admin-room .adm-raw > summary { cursor:pointer; padding:8px 0; color:#f5d77a; }
+    #admin-room .adm-raw pre { white-space:pre-wrap; overflow-wrap:anywhere; margin:6px 0; padding:10px; background:#070b16; border-radius:8px; max-height:320px; overflow:auto; }
+    #admin-room #admin-alerts { padding:12px; scroll-margin-top:calc(var(--pdx-chrome) + 12px); }
+    #admin-room .adm-alerts-title { color:#f5d77a; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; margin:0 0 6px; }
+    #admin-room .adm-alert-list { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:minmax(0,1fr); gap:6px; }
+    #admin-room .adm-alert { display:flex; align-items:center; gap:10px; min-height:44px; padding:9px 12px; border:1px solid rgba(234,179,8,.4); border-left:4px solid #eab308; border-radius:10px; background:rgba(66,51,12,.35); color:#e7eefb; text-decoration:none; }
+    #admin-room .adm-alert[data-tone="red"] { border-color:rgba(239,68,68,.45); border-left-color:#ef4444; background:rgba(80,20,30,.4); }
+    #admin-room .adm-alert-text { flex:1; min-width:0; overflow-wrap:anywhere; }
+    #admin-room .adm-alert-text strong { display:block; color:#fff; font-size:14px; line-height:1.3; }
+    #admin-room .adm-alert-text > span { display:block; color:#c2cfe2; font-size:12px; line-height:1.4; margin-top:2px; }
+    #admin-room .adm-alert-go { color:#f5d77a; flex:none; font-size:18px; }
+    #admin-room .adm-alert-ok { margin:0; padding:10px 12px; border:1px solid rgba(34,197,94,.35); border-radius:10px; color:#bbf7d0; font-size:14px; background:rgba(20,83,45,.2); }
+    #admin-room .adm-alert-ok[data-state="loading"] { color:#a9bad3; border-color:rgba(255,255,255,.12); background:transparent; }
+    #admin-room .adm-alert-ok a { color:inherit; text-decoration:underline; }
+    #admin-room #admin-alerts *, #admin-room .adm-fold-body [id] { scroll-margin-top:calc(var(--pdx-chrome) + 12px); }
+    @media (min-width:768px) { #admin-room .adm-alert-list { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (min-width:1152px) { #admin-room #admin-alerts > div, #admin-room #pipeline-two > div { max-width:1152px; } }
+    #admin-room #pipeline-two [data-p2-act="approve"] { background:#047857; color:#fff; }
+    #admin-room #pipeline-two [data-p2-act] { min-height:40px; padding:6px 16px; }
+    #admin-room .adm-queue-more > summary { cursor:pointer; padding:10px 12px; border:1px solid rgba(255,255,255,.12); border-radius:10px; color:#f5d77a; font-size:14px; min-height:44px; }
+    #admin-room .adm-queue-more[open] > summary { margin-bottom:12px; }
+    #admin-room #pipeline-two .adm-queue-filters { gap:4px; margin-bottom:10px; }
+    #admin-room #pipeline-two .adm-queue-filters > * { min-height:34px; padding:3px 8px; font-size:13px; }
+    #admin-room #pipeline-two-body > p:first-child { font-size:12px; }
+  </style>
   <style id="pdx-admin-gate-css">
     html:not(.pdx-admin) #system-summary-section,
     html:not(.pdx-admin) #politician-manager,
     html:not(.pdx-admin) #vr-health,
-    html:not(.pdx-admin) #suggestions { display: none !important; }
+    html:not(.pdx-admin) #suggestions,
+    html:not(.pdx-admin) #admin-alerts,
+    html:not(.pdx-admin) #pipeline-two,
+    html:not(.pdx-admin) #compass-gaps { display: none !important; }
   </style>
 
   <!-- ══ THE FLAG — ONE DECLARATION, READ THROUGH ONE MODULE ══════════════
@@ -398,12 +479,34 @@
        always did, and nothing else on this document reads an id from in here.
        ═════════════════════════════════════════════════════════════════════════ -->
   <template id="pdx-admin-tools">
+  <!-- ADMIN: PIPELINE TWO REVIEW QUEUE
+       Cards the Pipeline Two intake routed to review (borderline confidence,
+       unresolved speaker, summary not good enough, locked ground-truth
+       conflict, issue already covered), plus published / rejected / duplicate
+       lookups, all labeled pipeline_two. Controller: /admin-pipeline-two.js,
+       data: /api/admin/pipeline-two (curator login). -->
+  <section id="pipeline-two" class="py-14 md:py-20 border-b border-white/5" style="display:none; background:linear-gradient(180deg,rgba(10,20,38,0.92) 0%,rgba(5,8,20,0.95) 100%);">
+    <script src="/admin-layout.js"></script>
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="adm-queue-head"><h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Pipeline Two Review Queue</h2> <span id="pipeline-two-count" class="adm-count" aria-live="polite">Loading…</span></div>
+      <div id="pipeline-two-body" class="mt-4"></div>
+    </div>
+    <script src="/admin-pipeline-two.js"></script>
+  </section>
+
   <!-- ═══════════════════════ ADMIN: SYSTEM SUMMARY ═══════════════════════
-       First thing on the page. Admin order: System Summary → Engine Health →
-       Generator Suggestions → Politician Manager, and that is the whole page. The Database Expansion /
+       After the review queue. Admin order: Review Queue → Alerts → Engines → System Summary → Engine Health →
+       Generator Suggestions → Compass Demand Gaps → Politician Manager. The Database Expansion /
        bulk import tool (AI search, paste-a-list, Suggested Discoveries) was
        removed outright, not collapsed or hidden.
        ───────────────────────────────────────────────────────────────────────── -->
+  <section id="admin-alerts" aria-label="Engine alerts" style="display:none;">
+    <div class="max-w-6xl mx-auto">
+      <h2 id="admin-alerts-title" class="adm-alerts-title" hidden></h2>
+      <div id="admin-alerts-body" aria-live="polite"><p class="adm-alert-ok" data-state="loading">Checking engines…</p></div>
+    </div>
+  </section>
+
   <section id="system-summary-section" class="pt-14 md:pt-20 pb-8 border-b border-white/5" style="display:none; background:linear-gradient(180deg,rgba(10,20,50,0.9) 0%,rgba(5,8,20,0.95) 100%);">
     <div class="max-w-6xl mx-auto px-4">
       <!-- ── System summary ─────────────────────────────────
@@ -419,6 +522,9 @@
            right next to its light, plus Run now (safe jobs only), a 24-hour
            "got it", and a What changed list with Undo. /admin-engines.js,
            filled with the System summary's data plus /api/admin/engines. -->
+<details class="adm-fold" id="admin-fold-engines" data-admin-fold="engines">
+<summary><span class="adm-fold-text"><span class="adm-fold-title">Engines</span><span class="adm-fold-summary" data-admin-summary="engines">Loading…</span></span><span class="adm-chevron" aria-hidden="true"></span></summary>
+<div class="adm-fold-body">
       <div id="engines-dashboard" class="bg-navy-800/80 border border-white/10 rounded-2xl p-3 md:p-6 mb-4" style="box-shadow: 0 8px 32px rgba(0,0,0,0.4);">
         <div class="flex items-center justify-between gap-3 flex-wrap mb-3">
           <h4 class="font-condensed text-xs font-700 tracking-widest uppercase text-steel-300">Engines</h4>
@@ -431,6 +537,11 @@
         <div id="engines-dash" class="text-sm text-steel-200 font-body">Loading…</div>
         <script src="/admin-engines.js"></script>
       </div>
+</div>
+</details>
+<details class="adm-fold" id="admin-fold-summary" data-admin-fold="summary">
+<summary><span class="adm-fold-text"><span class="adm-fold-title">System Summary</span><span class="adm-fold-summary" data-admin-summary="summary">Loading…</span></span><span class="adm-chevron" aria-hidden="true"></span></summary>
+<div class="adm-fold-body">
       <div id="system-summary" class="bg-navy-800/80 border border-white/10 rounded-2xl p-4 md:p-6 mb-0" style="box-shadow: 0 8px 32px rgba(0,0,0,0.4);">
         <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
           <div>
@@ -445,6 +556,8 @@
         <div id="sys-summary" class="text-sm text-steel-200 font-body" aria-live="polite">—</div>
         <script src="/admin-system-summary.js"></script>
       </div>
+</div>
+</details>
     </div>
   </section>
 
@@ -457,6 +570,9 @@
        the gate mounts the template.
        ───────────────────────────────────────────────────────────────────────── -->
   <section id="vr-health" class="py-14 md:py-20 border-b border-white/5" style="display:none; background:linear-gradient(180deg,rgba(8,18,28,0.92) 0%,rgba(5,8,20,0.95) 100%);">
+<details class="adm-fold" id="admin-fold-health" data-admin-fold="health">
+<summary><span class="adm-fold-text"><span class="adm-fold-title">Engine Health</span><span class="adm-fold-summary" data-admin-summary="health">Loading…</span></span><span class="adm-chevron" aria-hidden="true"></span></summary>
+<div class="adm-fold-body">
     <div class="max-w-6xl mx-auto px-4">
       <div class="text-center mb-8">
         <div class="inline-flex items-center gap-2 bg-crimson-600/25 border border-crimson-500/50 rounded-full px-4 py-1.5 mb-4" style="box-shadow:0 0 18px rgba(220,38,38,0.35);">
@@ -525,6 +641,8 @@
     <script src="/admin-vr-health.js"></script>
     <script src="/admin-crec-floor.js"></script>
     <script src="/admin-campaign-pages-health.js"></script>
+</div>
+</details>
   </section>
 
   <!-- ═══════════════════ ADMIN: GENERATOR SUGGESTIONS ═══════════════════
@@ -539,6 +657,9 @@
        mounts the template. It holds no allow-list of its own.
        ───────────────────────────────────────────────────────────────────────── -->
   <section id="suggestions" class="py-14 md:py-20 border-b border-white/5" style="display:none; background:linear-gradient(180deg,rgba(14,12,30,0.92) 0%,rgba(5,8,20,0.95) 100%);">
+<details class="adm-fold" id="admin-fold-suggestions" data-admin-fold="suggestions">
+<summary><span class="adm-fold-text"><span class="adm-fold-title">Generator Suggestions</span><span class="adm-fold-summary" data-admin-summary="suggestions">Loading…</span></span><span class="adm-chevron" aria-hidden="true"></span></summary>
+<div class="adm-fold-body">
     <style>
       #suggestions .sg-btn { font: inherit; font-size: 13px; color: #dbe6f6; background: #15233a; border: 1px solid #2a3c5c; border-radius: 999px; padding: 6px 12px; min-height: 36px; cursor: pointer; }
       #suggestions .sg-btn[aria-pressed="true"] { background: #f5d77a; color: #0b1424; border-color: #f5d77a; font-weight: 600; }
@@ -622,6 +743,11 @@
     </div>
     <script src="/admin-suggestions.js"></script>
 
+
+</div>
+</details>
+  </section>
+
   <!-- ── Compass Demand Gaps (Mission 3) ─────────────────────────────────────
        Ranked anonymized demand gaps logged by Compass in Netlify Blobs whenever
        visitors ask for a politician stance card, Word vs Action verdict, or
@@ -629,6 +755,9 @@
        admin template so it exists only for the curator.
        ───────────────────────────────────────────────────────────────────────── -->
   <section id="compass-gaps" class="py-14 md:py-20 border-b border-white/5" style="display:none; background:linear-gradient(180deg,rgba(10,20,38,0.92) 0%,rgba(5,8,20,0.95) 100%);">
+<details class="adm-fold" id="admin-fold-compass" data-admin-fold="compass">
+<summary><span class="adm-fold-text"><span class="adm-fold-title">Compass Demand Gaps</span><span class="adm-fold-summary" data-admin-summary="compass">Loading…</span></span><span class="adm-chevron" aria-hidden="true"></span></summary>
+<div class="adm-fold-body">
     <style>
       #compass-gaps .cg-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 14px 0; }
       #compass-gaps .cg-stat { background: #101d32; border: 1px solid #1f2f4b; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
@@ -691,9 +820,9 @@
       </div>
       <p id="cg-empty" class="text-sm text-slate-400 mt-3" style="display:none;">No demand gaps recorded for this filter yet.</p>
     </div>
-  </section>
-  <script src="/admin-compass-gaps.js"></script>
-
+</div>
+</details>
+    <script src="/admin-compass-gaps.js"></script>
   </section>
 
   <!-- ═══════════════════════ ADMIN: POLITICIAN MANAGER ═══════════════════════
@@ -708,6 +837,9 @@
          writes go straight back to Firestore.
        ───────────────────────────────────────────────────────────────────────── -->
   <section id="politician-manager" class="py-14 md:py-20 border-b border-white/5" style="display:none; background:linear-gradient(180deg,rgba(24,8,14,0.92) 0%,rgba(5,8,20,0.95) 100%);">
+<details class="adm-fold" id="admin-fold-politicians" data-admin-fold="politicians">
+<summary><span class="adm-fold-text"><span class="adm-fold-title">Politician Manager</span><span class="adm-fold-summary" data-admin-summary="politicians">Loading…</span></span><span class="adm-chevron" aria-hidden="true"></span></summary>
+<div class="adm-fold-body">
     <div class="max-w-6xl mx-auto px-4">
 
       <!-- ── Header ────────────────────────────────────────── -->
@@ -1018,22 +1150,10 @@
         </div>
       </div>
     </div>
+</div>
+</details>
   </section>
 
-
-  <!-- ADMIN: PIPELINE TWO REVIEW QUEUE
-       Cards the Pipeline Two intake routed to review (borderline confidence,
-       unresolved speaker, summary not good enough, locked ground-truth
-       conflict, issue already covered), plus published / rejected / duplicate
-       lookups, all labeled pipeline_two. Controller: /admin-pipeline-two.js,
-       data: /api/admin/pipeline-two (curator login). -->
-  <section id="pipeline-two" class="py-14 md:py-20 border-b border-white/5" style="display:none; background:linear-gradient(180deg,rgba(10,20,38,0.92) 0%,rgba(5,8,20,0.95) 100%);">
-    <div class="max-w-6xl mx-auto px-4">
-      <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Pipeline Two Review Queue</h2>
-      <div id="pipeline-two-body" class="mt-4"></div>
-    </div>
-    <script src="/admin-pipeline-two.js"></script>
-  </section>
 
   </template>
 
@@ -1120,11 +1240,12 @@
         // not leave the tools standing. REMOVED, not re-hidden: hidden admin
         // markup in a non-admin document is the defect, not the remedy.
         if (!adminMounted) return;
-        var ids = ['system-summary-section', 'politician-manager', 'vr-health', 'suggestions', 'compass-gaps', 'pipeline-two'];
+        var ids = ['system-summary-section', 'politician-manager', 'vr-health', 'suggestions', 'compass-gaps', 'admin-alerts', 'pipeline-two'];
         for (var i = 0; i < ids.length; i++) {
           var el = document.getElementById(ids[i]);
           if (el && el.parentNode) el.parentNode.removeChild(el);
         }
+        if (window.pdxAdminLayout) window.pdxAdminLayout.reset();
         adminMounted = false;
       }
 
@@ -1152,7 +1273,7 @@
         // what paints that list on a first admin load.
         if (allowed) {
           mountAdminTools();
-          var sectionIds = ['system-summary-section', 'politician-manager', 'vr-health', 'suggestions', 'compass-gaps', 'pipeline-two'];
+          var sectionIds = ['system-summary-section', 'politician-manager', 'vr-health', 'suggestions', 'compass-gaps', 'admin-alerts', 'pipeline-two'];
           for (var s = 0; s < sectionIds.length; s++) {
             var section = document.getElementById(sectionIds[s]);
             if (section) section.style.display = '';
@@ -1160,12 +1281,7 @@
           // /admin/suggestions redirects to /admin#suggestions. The section does
           // not exist until this mount, so the browser's own hash scroll found
           // nothing; do it now.
-          try {
-            if (window.location && window.location.hash === '#suggestions') {
-              var sg = document.getElementById('suggestions');
-              if (sg && sg.scrollIntoView) sg.scrollIntoView();
-            }
-          } catch (e) {}
+          if (window.pdxAdminLayout && window.pdxAdminLayout.ready() === false) window.pdxAdminLayout.init();
           loadAdminModules(function () {
             if (typeof window.pmRenderList === 'function') window.pmRenderList();
           });

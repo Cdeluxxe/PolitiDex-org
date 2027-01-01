@@ -291,7 +291,11 @@ eq(notAbout.length, 0,
 //     finding, never instead of it, and never as a multiplier on it.
 eq(vehicleOnly.length, 0,
   `no stowaway ledger is refused now that every one of them has a finding — ${vehicleOnly.slice(0, 3).map((x) => `${x.pid}/${x.key}`).join(", ")}`);
-must(stowRead.length > 100,
+// Dec 14 2026: vehicle, rider and stowaway reads were removed on purpose.
+// _pdxRecordVehicleStats is gone, so this population is empty by design.
+// If that reader comes back, the sweep still has to be large enough to mean something.
+const vehicleStatsGone = typeof win._pdxRecordVehicleStats !== "function";
+must(stowRead.length > 100 || (vehicleStatsGone && stowRead.length === 0),
   `too few stowaway-only rows read to be worth sweeping (${stowRead.length})`);
 eq(stowRefused.length, 0,
   `no stowaway-only ledger is refused for being one — ${stowRefused.slice(0, 3).join(", ")}`);
@@ -340,7 +344,9 @@ section("5 · the copy widened; nothing entered the score");
 // rendered first.
 {
   let checkedDeferred = 0;
-  for (const pid of [...byMember.keys()].slice(0, 60)) {
+  // Deferred rows are rare now (7 in the corpus) and none of them sit in the
+  // first 60 members, so the wall is checked on every seeded member.
+  for (const pid of [...byMember.keys()]) {
     let sides = {};
     try { sides = (win._alignRecordSideMap(pid) || {}).sides || {}; } catch (e) { sides = {}; }
     const base = Object.create(null);

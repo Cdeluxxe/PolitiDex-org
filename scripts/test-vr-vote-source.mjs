@@ -123,5 +123,41 @@ for (const f of ["netlify/lib/vote-actions-core.ts", "netlify/lib/vote-actions-d
   ok(!/vr-vote-source|vrMemberVotes|vr_member_votes/.test(readFileSync(join(ROOT, f), "utf8")), `${f} does not read or write vr_member_votes (one-way)`);
 }
 
+// 7. mapped-later catch-up: members mapped after their roll calls were stored
+{
+  const map = { A1: "alice", B2: "bob", W9: "aisha_wahab", T9: "mark_tedford" };
+  // Roll 329: Wahab and Tedford voted Yea but were unmapped when it was stored;
+  // Tedford was also missing from the member list, so yea is short by one.
+  const rows329 = [act("house", 2, 329, "A1", "yes"), act("house", 2, 329, "B2", "no"), act("house", 2, 329, "W9", "yes", { party: "D" }), act("house", 2, 329, "T9", "yes")];
+  const p1 = S.planMappedMemberCatchup({ roll: { rollcallId: 1, totals: { yea: 2, nay: 1, present: 0, notVoting: 0 }, storedPids: ["alice", "bob"] }, actions: rows329, memberMap: map });
+  eq(p1.inserts.map((i) => [i.politicianId, i.position]).sort(), [["aisha_wahab", "yea"], ["mark_tedford", "yea"]], "catch-up: both newly mapped members' missing votes are planned");
+  ok(p1.inserts.every((i) => i.rollcallId === 1), "catch-up: inserts target the stored roll call");
+  eq(p1.totals, { yea: 3, nay: 1, present: 0, notVoting: 0 }, "catch-up: short totals are brought up to vote-actions' tally");
+
+  // Roll 300: Wahab was on the member list (totals already count her) but unmapped.
+  const rows300 = [act("house", 2, 300, "A1", "yes"), act("house", 2, 300, "W9", "no", { party: "D" }), act("house", 2, 300, "Z0", "no")];
+  const p2 = S.planMappedMemberCatchup({ roll: { rollcallId: 2, totals: { yea: 1, nay: 2, present: 0, notVoting: 0 }, storedPids: ["alice"] }, actions: rows300, memberMap: map });
+  eq(p2.inserts.map((i) => [i.politicianId, i.position]), [["aisha_wahab", "nay"]], "catch-up: the unmapped member's vote is added; an off-map member is not");
+  eq(p2.totals, null, "catch-up: totals that already match are left alone");
+
+  // Already complete: nothing planned (idempotent).
+  const p3 = S.planMappedMemberCatchup({ roll: { rollcallId: 1, totals: { yea: 3, nay: 1, present: 0, notVoting: 0 }, storedPids: ["alice", "bob", "aisha_wahab", "mark_tedford"] }, actions: rows329, memberMap: map });
+  eq([p3.inserts, p3.totals], [[], null], "catch-up: a filled roll call plans nothing");
+
+  // A partial vote-actions copy never shrinks or rewrites the totals.
+  const p5 = S.planMappedMemberCatchup({ roll: { rollcallId: 3, totals: { yea: 200, nay: 190, present: 0, notVoting: 10 }, storedPids: ["alice"] }, actions: [act("house", 2, 340, "A1", "yes")], memberMap: map });
+  eq(p5.totals, null, "catch-up: a partial vote-actions copy leaves the totals alone");
+
+  // Senate roll calls use the same plan.
+  const p6 = S.planMappedMemberCatchup({ roll: { rollcallId: 4, totals: { yea: 1, nay: 0, present: 0, notVoting: 0 }, storedPids: ["alice"] }, actions: [act("senate", 2, 285, "A1", "yes"), act("senate", 2, 285, "G9", "no", { party: "R" })], memberMap: { ...map, G9: "darline_graham" } });
+  eq(p6.inserts.map((i) => [i.politicianId, i.position]), [["darline_graham", "nay"]], "catch-up: a Senate member mapped later is added the same way");
+
+  const dbSrc = readFileSync(join(ROOT, "netlify/lib/vr-vote-source-db.ts"), "utf8");
+  const rec = readFileSync(join(ROOT, "netlify/lib/vr-reconcile.ts"), "utf8");
+  ok(/catchUpMappedMemberVotes/.test(rec), "the daily reconcile step runs the mapped-later catch-up");
+  ok(/onConflictDoNothing/.test(dbSrc.slice(dbSrc.indexOf("export async function catchUpMappedMemberVotes"))), "catch-up inserts never replace a stored cell");
+  ok(!/aisha_wahab|mark_tedford|W000832|T000493/.test(dbSrc + rec + readFileSync(join(ROOT, "netlify/lib/vr-vote-source.ts"), "utf8")), "catch-up is general: no member is hardcoded");
+}
+
 if (failures.length) { console.error(`✗ ${failures.length} failure(s):\n  ${failures.join("\n  ")}`); process.exit(1); }
 console.log(`✓ test-vr-vote-source: ${passed} checks passed`);

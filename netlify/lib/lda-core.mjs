@@ -50,7 +50,8 @@ const UA = "PolitiDex LDA reader (public records)";
 
 // The cycle: 2025–26 from Jan 1, 2025 through Dec 31, 2026.
 export function cycleOf(ms) {
-  const y = new Date(ms).getUTCFullYear();
+  // Washington's calendar date, not UTC's: see cycleYear in fec-engine-core.mjs.
+  const y = Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric" }).format(new Date(ms)));
   const start = y % 2 ? y : y - 1;
   return { years: [start, start + 1], label: `${start}–${String(start + 1).slice(2)}`, since: `${start}-01-01` };
 }

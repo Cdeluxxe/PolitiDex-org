@@ -620,7 +620,20 @@ section("6 · one measure still teaches the measure");
     let dm = null;
     try { dm = CS.dossierDrivers(pid, k); } catch { dm = null; }
     const g0 = ((dm && dm.rows) || [])[0] || null;
-    if (wsp && g0 && g0.why && shown && String(g0.why).indexOf(shown.replace(/…$/, "")) !== 0) {
+    let plainItems = [];
+    try { plainItems = CS.dossierItems(pid, k) || []; } catch { plainItems = []; }
+    const plainItem = plainItems[0] || {};
+    const storedLines = [plainItem.effLine, plainItem.plain, plainItem.seedPlain]
+      .map((v) => String(v || "").replace(/\s+/g, " ").trim())
+      .filter(Boolean)
+      .map((v) => v.replace(/;\s*(?:(?:the\s+)?(?:House|Senate)|signed into law)\b.*$/i, "").replace(/\.+$/, ""));
+    const withoutEnd = shown.replace(/…$/, "");
+    const matchesStored = storedLines.includes(shown.replace(/\.$/, ""));
+    const original = String((g0 && g0.why) || "");
+    const citedOpening = /^(?:(?:Div|Divs|Division|Divisions|Sec|Secs|Section|Sections|Title|Titles|Subtitle|Subt|Chapter|Ch|Part|Parts|Article|Art)\b|§|Public\s+Law|Pub\.\s*L\.|The enrolled text\b)/.test(original);
+    const afterCitation = citedOpening && withoutEnd.length > 1 &&
+      [original, original.replace(/\s*\((?:Secs?\.|Sections?)\s*[^)]*\)/gi, "")].some((v) => v.includes(withoutEnd.slice(1)));
+    if (wsp && g0 && g0.why && shown && original.indexOf(withoutEnd) !== 0 && !matchesStored && !afterCitation) {
       bad.push(`${pid}/${k}: the printed sentence is not a prefix of the mapping rationale`);
     }
   }

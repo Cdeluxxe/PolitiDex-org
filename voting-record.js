@@ -172,7 +172,7 @@
       '.vr-scope-badge{font-weight:700;letter-spacing:.02em;}',
       '.vr-scope-badge.is-focused{background:rgba(45,212,191,.13);border-color:rgba(45,212,191,.38);color:#99f6e4;}',
       '.vr-scope-badge.is-omnibus{background:rgba(196,181,253,.14);border-color:rgba(196,181,253,.38);color:#ddd6fe;}',
-      '.vr-stage-pill{display:inline-flex;align-items:center;gap:.24rem;font-size:.67rem;font-weight:700;letter-spacing:.02em;color:#fde68a;background:rgba(245,200,66,.12);border:1px solid rgba(245,200,66,.34);border-radius:999px;padding:.08rem .46rem;white-space:nowrap;}',
+      '.vr-stage-pill{display:inline-flex;align-items:center;gap:.24rem;font-size:.67rem;font-weight:700;letter-spacing:.02em;color:#fde68a;background:rgba(245,200,66,.12);border:1px solid rgba(245,200,66,.34);border-radius:.65rem;padding:.08rem .46rem;white-space:normal;overflow-wrap:normal;word-break:normal;max-width:100%;box-sizing:border-box;flex-shrink:1;}',
       '.vr-bill-cluster{border:1px solid rgba(147,197,253,.2);border-radius:.75rem;padding:.45rem .5rem .35rem;margin-bottom:.55rem;background:rgba(15,23,42,.38);}',
       '.vr-bill-cluster-head{display:flex;align-items:center;justify-content:space-between;gap:.4rem;flex-wrap:wrap;font-size:.71rem;font-weight:700;color:#93c5fd;margin:0 0 .4rem;padding:0 .15rem;}',
       '.vr-bill-cluster-sub{font-weight:500;color:#8fa4c6;font-size:.68rem;}',
@@ -379,11 +379,82 @@
     // later attempt re-fetches from scratch.
     _timeoutMs: 12000,
 
+    // An unfiltered first page, keyed only by pageSize. Anything with a filter,
+    // a sort, or a later page is a different read and is not reused here.
+    _plainPageSize: function (qs) {
+      var m = /^\?(?:page=1&)?pageSize=(\d+)$/.exec(String(qs || ''));
+      return m ? Number(m[1]) : null;
+    },
+
+    _reshapeMemberPage: function (data, pageSize) {
+      if (!data || !Array.isArray(data.items)) return data;
+      var srcSize = Number(data.pageSize) || data.items.length;
+      var complete = data.hasMore !== true;
+      if (srcSize < pageSize && !complete) return undefined;
+      var items = data.items.length > pageSize ? data.items.slice(0, pageSize) : data.items.slice();
+      var total = Number(data.total);
+      if (!isFinite(total)) total = data.items.length;
+      var out = {};
+      for (var k in data) if (Object.prototype.hasOwnProperty.call(data, k)) out[k] = data[k];
+      out.items = items;
+      out.page = 1;
+      out.pageSize = pageSize;
+      out.total = total;
+      out.totalPages = Math.max(1, Math.ceil(total / pageSize));
+      out.hasMore = pageSize < total;
+      return out;
+    },
+
+    // One member read can answer another page size of the same unfiltered first
+    // page: a smaller page is the front of a larger one, and a larger page can
+    // be taken from a smaller one only when that smaller one already holds the
+    // whole record.
+    _reuseMemberPage: function (id, qs) {
+      var want = this._plainPageSize(qs);
+      if (!want) return null;
+      var self = this;
+      var best = null, bestSize = 0, smaller = null, smallerSize = 0;
+      this._cache.forEach(function (promise, key) {
+        if (key.indexOf(id + '?') !== 0) return;
+        var otherQs = key.slice(id.length);
+        var size = self._plainPageSize(otherQs);
+        if (!size || otherQs === qs) return;
+        if (size >= want && (best == null || size < bestSize)) { best = promise; bestSize = size; }
+        else if (size < want && size > smallerSize) { smaller = promise; smallerSize = size; }
+      });
+      if (best) {
+        return best.then(function (data) {
+          if (!data) return undefined;
+          return self._reshapeMemberPage(data, want);
+        });
+      }
+      if (smaller) {
+        return smaller.then(function (data) {
+          if (!data) return undefined;
+          return self._reshapeMemberPage(data, want);
+        });
+      }
+      return null;
+    },
+
     fetchMember: function (id, opts) {
       id = canonPid(id);
       var qs = this._query(opts);
       var key = id + qs;
       if (this._cache.has(key)) return this._cache.get(key);
+      var reused = this._skipReuse ? null : this._reuseMemberPage(id, qs);
+      if (reused) {
+        var selfReuse = this;
+        var shared = reused.then(function (data) {
+          if (data !== undefined) return data;
+          selfReuse._cache.delete(key);
+          selfReuse._skipReuse = true;
+          try { return selfReuse.fetchMember(id, opts); }
+          finally { selfReuse._skipReuse = false; }
+        });
+        this._cache.set(key, shared);
+        return shared;
+      }
       var url = API_BASE + '/member/' + encodeURIComponent(id) + qs;
       // Claim this member's row in _records for the live endpoint, at REQUEST
       // time rather than on arrival. The offline pack is a snapshot and can be
@@ -1950,17 +2021,22 @@
   function vrVoteStageLabel(item) {
     var a = String((item && item.action) || '').trim();
     if (!a) return item && item.isAmendment ? 'Amendment' : (item && item.isProcedural ? 'Procedural' : 'Roll call');
+    if (/decision of the chair|chair'?s (?:ruling|decision)|appeal.*ruling of the chair/i.test(a)) return 'Decision of the Chair';
+    if (/point of order/i.test(a)) return 'Point of Order';
+    if (/closing portions/i.test(a)) return 'Conference Closing';
     if (/cloture/i.test(a)) return 'Cloture';
     if (/motion to proceed/i.test(a)) return 'Motion to Proceed';
     if (/recommit/i.test(a)) return 'Motion to Recommit';
-    if (/table/i.test(a)) return 'Motion to Table';
+    if (/\bmotion to commit\b/i.test(a)) return 'Motion to Send Back to Committee';
+    if (/motion to waive/i.test(a)) return 'Motion to Waive a Rule';
+    if (/\btable\b|\btabling\b/i.test(a)) return 'Motion to Table';
     if (/conference/i.test(a)) return 'Conference Report';
     if (/veto/i.test(a)) return 'Veto Override';
     if (/concur|agree to.*senate|agree to.*house/i.test(a)) return 'Concurrence';
     if (/on passage|passage of the bill|final passage/i.test(a)) return 'Final Passage';
     if (/amendment/i.test(a) || (item && item.isAmendment)) return 'Amendment';
     if (item && item.kind === 'position') return titleCase(a);
-    return a.length > 28 ? a.slice(0, 26).replace(/\s+\S*$/, '') + '…' : a;
+    return a;
   }
 
   function buildStageMap(items) {
@@ -3155,9 +3231,9 @@
 
   var SV_FED_OR_OTHER = /\bu\.\s?s\.|\bcongress|\bcandidate\b|\bformer\b|\bgovernor\b|\bmayor\b|attorney general|secretary of|\bjudge\b|\bjustice\b|\bcouncil|\bcommission|\btreasurer\b|\bauditor\b|\bcomptroller\b|\bpresident of the united states\b/i;
   var SV_STATE_SEAT = /\bstate\s+(representative|senator|legislator|assembly|house|senate|delegate)|\bassembly\s?member\b|\bhouse of delegates\b|\b(?:ut|utah)\s+(house|senate)\b|\bsenate president\b|\bspeaker of the [a-z ]*house\b/i;
-  /** True when the office is a seat in a state legislature (the only offices with state floor votes). */
+  /** True when the office is a current or former seat in a state legislature. Leaving office does not remove the member's floor votes. */
   function svIsStateSeat(office) {
-    var o = String(office || '').trim();
+    var o = String(office || '').trim().replace(/^former\s+/i, '');
     if (!o || SV_FED_OR_OTHER.test(o)) return false;
     return SV_STATE_SEAT.test(o);
   }

@@ -62,6 +62,23 @@ for (const [pid, recs] of corpus.byMember) { try { win.PDXVotingRecord.noteMembe
 const WA = win.PDXWordAction;
 const ROSTER = Object.keys(win.CMP_DATA);
 
+// The hero holds its figure until the promoted stated positions settle, and
+// shows "Loading the record…" while that hold is on. A limited record is only
+// labelled after the hold clears, which the page does when pdx-stated-positions
+// or pdx-pipeline-timeout fires. Read the faces after that, not during the hold.
+await new Promise((resolve) => {
+  let done = false;
+  const finish = () => { if (done) return; done = true; resolve(); };
+  try { win.addEventListener("pdx-stated-positions", finish); } catch {}
+  try { win.addEventListener("pdx-pipeline-timeout", finish); } catch {}
+  try { if (typeof WA.pipelineHold === "function") WA.pipelineHold(); } catch {}
+  try {
+    const P = win.PDXPipelineStances;
+    if (!P || typeof P.settled !== "function" || P.settled()) finish();
+  } catch { finish(); }
+  setTimeout(finish, 7000);
+});
+
 console.log("\n   ── 1 · the full read did not move");
 {
   eq(WA.MIN_TESTED_ITEMS, 3, "reported item floor constant");
