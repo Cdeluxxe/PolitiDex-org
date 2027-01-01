@@ -61,8 +61,8 @@
    ]
   },
   "UT": {
-   "members": 113,
-   "house": 81,
+   "members": 114,
+   "house": 82,
    "senate": 32,
    "chambers_with_pages": [
     "house",
@@ -2109,7 +2109,7 @@
      "id": "AUXIET",
      "name": "Rep. Auxier, Tiara",
      "chamber": "house",
-     "session": "2025GS"
+     "session": "2026GS"
     },
     {
      "id": "BALDEH",
@@ -2586,6 +2586,12 @@
      "session": "2024GS"
     },
     {
+     "id": "RAYP",
+     "name": "Rep. Ray, Paul",
+     "chamber": "house",
+     "session": "2021GS"
+    },
+    {
      "id": "RIEBEK",
      "name": "Sen. Riebe, Kathleen A.",
      "chamber": "senate",
@@ -2745,7 +2751,7 @@
      "id": "WILSOCH",
      "name": "Sen. Wilson, Chris H.",
      "chamber": "senate",
-     "session": "2025GS"
+     "session": "2026GS"
     },
     {
      "id": "WINTER",
