@@ -124,7 +124,7 @@ await t("endpoint: cached full, pid, cold pid, pipeline and keys responses prese
       });
       b.onLoad({ filter: /.*/, namespace: "mock" }, (args) => {
         if (args.path === "../lib/stated-positions-core.mjs")
-          return { contents: exportModule("__pdxCoreTest", ["cardsBody","keysBody","unbackedRows","rowAtRisk","rowId"]) };
+          return { contents: exportModule("__pdxCoreTest", ["cardsBody","toCard","keysBody","unbackedRows","rowAtRisk","rowId"]) };
         if (args.path === "../lib/pipeline-two-supporting.mjs")
           return { contents: exportModule("__pdxSupportTest", ["loadSupportingCandidates","selectSupporting","applySupportingEvidence"]) };
         globalThis.__pdxMocks ??= {};
@@ -178,40 +178,65 @@ await t("endpoint: cached full, pid, cold pid, pipeline and keys responses prese
 
     // Preview and production share the site-wide Blob store, but not their data.
     store.clear(); h = load();
+    makeRows[1].issueKey = "another_issue";
     const callDeploy = async (host, deploy, q = "") => {
       const pending = [];
       const res = await h(new Request("https://" + host + "/api/stated-positions" + q), { deploy, waitUntil: (p) => pending.push(p) });
       assert.equal(res.status, 200);
       const body = await res.json();
+      body.testSource = res.headers.get("server-timing");
+      body.testCache = res.headers.get("cache-control");
       await Promise.all(pending);
       return body;
     };
     const prod = { id: "prod1", context: "production" };
     const preview = { id: "preview1", context: "deploy-preview" };
+    const previewHost = "deploy-preview-2062--politidex-org.netlify.app";
+    const previewKey = "deploy-preview/" + previewHost + "/cards-v2";
     const original = makeRows[0].stance;
     makeRows[0].stance = "support";
     await callDeploy("politidex.fyi", prod);
-    const prodSaved = structuredClone(store.get("production/prod1/cards-v2"));
+    // Simulate the production cache written before this change.
+    delete store.get("cards-v2").fingerprints;
+    delete store.get("cards-v2").deployId;
+    const prodSaved = structuredClone(store.get("cards-v2"));
     assert.ok(prodSaved);
+
     makeRows[0].stance = "oppose";
-    const previewHost = "deploy-preview-2062--politidex-org.netlify.app";
-    const cold = await callDeploy(previewHost, preview, "?pid=roger_williams");
+    h = load();
+    const cold = await callDeploy(previewHost, preview);
+    assert.match(cold.testSource, /reconciled/);
     assert.equal(cold.cards.roger_williams[0].issueStance, "oppose");
-    assert.equal(store.get("deploy-preview/preview1/cards-v2").body.cards.roger_williams[0].issueStance, "oppose");
-    assert.ok(store.has("deploy-preview/preview1/rebuild-lock"));
-    assert.ok(!store.has("production/prod1/rebuild-lock"));
-    assert.equal((await callDeploy(previewHost, preview)).cards.roger_williams[0].issueStance, "oppose");
-    assert.equal((await callDeploy("politidex.fyi", prod)).cards.roger_williams[0].issueStance, "support");
-    assert.deepEqual(store.get("production/prod1/cards-v2"), prodSaved);
+    assert.equal(store.get(previewKey).body.cards.roger_williams[0].issueStance, "oppose");
+    assert.deepEqual(store.get("cards-v2"), prodSaved);
+    assert.match((await callDeploy(previewHost, preview)).testSource, /src;desc="snapshot"/);
+
     makeRows[0].stance = "mixed";
-    assert.equal((await callDeploy(previewHost, { id: "preview2", context: "deploy-preview" })).cards.roger_williams[0].issueStance, "mixed");
+    const redeployed = await callDeploy(previewHost, { id: "preview2", context: "deploy-preview" });
+    assert.match(redeployed.testSource, /reconciled/);
+    assert.equal(redeployed.cards.roger_williams[0].issueStance, "mixed");
+    assert.deepEqual(store.get("cards-v2"), prodSaved);
+
+    const anotherPreview = await callDeploy("deploy-preview-2063--politidex-org.netlify.app", { id: "anotherPreview", context: "deploy-preview" }, "?pid=roger_williams");
+    assert.equal(anotherPreview.cards.roger_williams[0].issueStance, "mixed");
+    assert.ok(store.has("deploy-preview/deploy-preview-2063--politidex-org.netlify.app/rebuild-lock"));
+    assert.deepEqual(store.get("cards-v2"), prodSaved);
+
+    // A new production deployment immediately serves the existing production copy.
+    h = load();
+    const nextProd = await callDeploy("politidex.fyi", { id: "prod2", context: "production" });
+    assert.match(nextProd.testSource, /snapshot-stale/);
+    assert.equal(nextProd.cards.roger_williams[0].issueStance, "support");
+    assert.equal(store.get("cards-v2").deployId, "prod2");
+    assert.equal(store.get("cards-v2").body.cards.roger_williams[0].issueStance, "mixed");
+
     h = load();
     const [a, b] = await Promise.all([
-      callDeploy("politidex.fyi", prod),
-      callDeploy(previewHost, preview),
+      callDeploy("politidex.fyi", { id: "prod2", context: "production" }),
+      callDeploy(previewHost, { id: "preview2", context: "deploy-preview" }),
     ]);
-    assert.equal(a.cards.roger_williams[0].issueStance, "support");
-    assert.equal(b.cards.roger_williams[0].issueStance, "oppose");
+    assert.equal(a.cards.roger_williams[0].issueStance, "mixed");
+    assert.equal(b.cards.roger_williams[0].issueStance, "mixed");
     makeRows[0].stance = original;
   } finally {
     delete globalThis.__pdxSupportTest;

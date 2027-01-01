@@ -49,11 +49,12 @@
 
 import type { Config, Context } from "@netlify/functions";
 import { AsyncLocalStorage } from "node:async_hooks";
+import { createHash } from "node:crypto";
 import { eq, inArray } from "drizzle-orm";
 import { getStore } from "@netlify/blobs";
 import { db } from "../../db/index.js";
 import { pdxStatedPositions } from "../../db/schema.js";
-import { cardsBody, keysBody, unbackedRows, rowAtRisk, rowId } from "../lib/stated-positions-core.mjs";
+import { cardsBody, toCard, keysBody, unbackedRows, rowAtRisk, rowId } from "../lib/stated-positions-core.mjs";
 import { ISSUE_TOPIC_LABELS } from "../lib/stance-topic-vocab.mjs";
 import { applyLiveStanceExtraQuotes } from "../lib/live-stance-extra-quotes.mjs";
 import { loadSupportingCandidates, selectSupporting, applySupportingEvidence } from "../lib/pipeline-two-supporting.mjs";
@@ -94,7 +95,7 @@ const SNAPSHOT_FRESH_MS = 5 * 60 * 1000;
 const SNAPSHOT_MAX_AGE_MS = 60 * 60 * 1000;
 const REBUILD_LOCK_MS = 2 * 60 * 1000;
 
-type Snapshot = { at: number; body: any; supporting?: any[] };
+type Snapshot = { at: number; body: any; supporting?: any[]; deployId?: string; fingerprints?: Record<string, string> };
 // Supporting Pipeline Two quotes are kept beside the built copy and applied
 // after the pid and pipeline filters. Every rebuild rechecks current directions.
 const supportingBodies = new WeakMap<object, any[]>();
@@ -127,70 +128,188 @@ async function keepSupporting(body: any, t: Timing, pids?: string[]): Promise<vo
     console.log("stated-positions: supporting evidence skipped " + String(e?.message || e));
   }
 }
-// Netlify Blobs getStore() is site-wide. Keep each deployment's built copy,
-// memory copy and rebuild lock separate: a preview has its own database branch,
-// and every deployment can apply new migrations. Tests and local runs use the
-// original keys.
-const requestScope = new AsyncLocalStorage<string>();
+// Netlify Blobs getStore() is site-wide. Production keeps the original stable
+// cache across deployments. Each preview keeps its own stable cache, isolated
+// from production because previews have their own database branch.
+type CacheScope = { key: string; deployId: string; preview: boolean };
+const requestScope = new AsyncLocalStorage<CacheScope>();
 const memos = new Map<string, Snapshot>();
 const rebuilds = new Map<string, Promise<void>>();
+const pendingWrites = new Map<string, Promise<void>>();
 
-function snapshotScope(url: URL, context?: Context): string {
+function snapshotScope(url: URL, context?: Context): CacheScope {
   const deploy = context?.deploy;
   const host = url.hostname.toLowerCase();
   const clean = (v: string) => v.replace(/[^a-zA-Z0-9.-]/g, "_");
-  if (deploy?.id) return clean(deploy.context || "deploy") + "/" + clean(deploy.id);
-  if (deploy?.context && deploy.context !== "production") return "preview/" + clean(host);
-  if (!deploy?.context && /--politidex-org\.netlify\.app$/.test(host)) return "preview/" + clean(host);
-  return "";
+  const deployId = deploy?.id || "";
+  if (deploy?.context === "production") return { key: "", deployId, preview: false };
+  if (deploy?.context || /--politidex-org\.netlify\.app$/.test(host)) {
+    let name = host;
+    const prime = process.env.DEPLOY_PRIME_URL;
+    if (prime) {
+      try { name = new URL(prime).hostname.toLowerCase(); } catch { /* use request host */ }
+    }
+    return { key: clean(deploy?.context || "preview") + "/" + clean(name), deployId, preview: true };
+  }
+  return { key: "", deployId, preview: false };
 }
+function scopeId(): string { return requestScope.getStore()?.key || ""; }
 function scopedKey(key: string): string {
-  const scope = requestScope.getStore() || "";
+  const scope = scopeId();
   return scope ? scope + "/" + key : key;
 }
-function scopeId(): string { return requestScope.getStore() || ""; }
+function fromAnotherDeploy(snap: Snapshot): boolean {
+  const id = requestScope.getStore()?.deployId || "";
+  return !!id && snap.deployId !== id;
+}
+function usable(snap: Snapshot | null | undefined): snap is Snapshot {
+  return !!snap && !!snap.body && typeof snap.at === "number" && Date.now() - snap.at < SNAPSHOT_MAX_AGE_MS;
+}
 
 function snapshotStore() {
   return getStore({ name: SNAPSHOT_STORE_NAME, consistency: "strong" });
 }
 
+type SupportResult = { ok: boolean; value?: any[]; error?: any };
+function startSupporting(t: Timing): Promise<SupportResult> {
+  return timed(t, "support", async () => selectSupporting(await loadSupportingCandidates(db)))
+    .then((value: any[]): SupportResult => ({ ok: true, value }))
+    .catch((error: any): SupportResult => ({ ok: false, error }));
+}
+function finishSupporting(body: any, result: SupportResult): void {
+  if (result.ok) supportingBodies.set(body, result.value);
+  else {
+    supportingFailed.add(body);
+    console.log("stated-positions: supporting evidence skipped " + String(result.error?.message || result.error));
+  }
+}
+
+const builtFingerprints = new WeakMap<object, Record<string, string>>();
+const seedTimes = new WeakMap<object, number>();
+function fingerprintsOf(rows: any[]): Record<string, string> {
+  const out: Record<string, string> = Object.create(null);
+  for (const r of rows) {
+    out[rowId(r)] = createHash("sha1").update(JSON.stringify(r)).digest("base64");
+  }
+  return out;
+}
+
 /** Build the full gated body from the database. Throws on a database failure. */
 async function buildFullBody(t: Timing): Promise<any> {
+  const support = startSupporting(t);
   const rows = await timed(t, "db", () => db.select().from(pdxStatedPositions).where(eq(pdxStatedPositions.status, "active")));
   const flags = loadReviewFlags(reviewFile);
   const hiddenKey = (k: string) => reviewFor({}, k, flags)?.status === "hidden";
   // A card needs accepted evidence behind it. If the check itself fails (Blobs
   // down) the cards are served as they were; only a database failure is a 503.
-  const unbacked = await unbackedFor(rows, flags, t).catch((e: any) => { console.log(`stated-positions: evidence check skipped ${e?.message || e}`); return null; });
+  const unbacked = await unbackedFor(rows, flags, t).catch((e: any) => { console.log("stated-positions: evidence check skipped " + String(e?.message || e)); return null; });
   const s = Date.now();
   const body = cardsBody(rows, ISSUE_TOPIC_LABELS, { hiddenKey, unbacked });
   // Extra verbatim quotes registered for live-only cards (sidecar, zero migrations).
   // Appends to text/sources only; primary source, direction and keys are untouched.
   const withExtras = applyLiveStanceExtraQuotes(body);
-  await keepSupporting(withExtras, t);
+  finishSupporting(withExtras, await support);
+  builtFingerprints.set(withExtras, fingerprintsOf(rows));
   t.build = (t.build || 0) + (Date.now() - s);
   return withExtras;
 }
 
-async function rebuildAndStore(t: Timing): Promise<any> {
-  const body = await buildFullBody(t);
-  const snap: Snapshot = { at: supportingFailed.has(body) ? Date.now() - SNAPSHOT_FRESH_MS : Date.now(), body, supporting: supportingBodies.get(body) || [] };
-  memos.set(scopeId(), snap);
-  try {
-    await timed(t, "snap", () => snapshotStore().setJSON(scopedKey(SNAPSHOT_KEY), snap));
-  } catch (e: any) {
-    console.log(`stated-positions: built copy not stored ${e?.message || e}`);
+/**
+ * A cold or newly deployed preview reads its own database. Reuse only evidence
+ * verdicts for unchanged rows in a cached copy; changed and new rows go through
+ * the normal evidence check. Previews never write production's copy.
+ */
+async function reconcileSeed(seed: Snapshot, t: Timing): Promise<any> {
+  const support = startSupporting(t);
+  const rows = await timed(t, "db", () => db.select().from(pdxStatedPositions).where(eq(pdxStatedPositions.status, "active")));
+  const flags = loadReviewFlags(reviewFile);
+  const hiddenKey = (k: string) => reviewFor({}, k, flags)?.status === "hidden";
+  const fingerprints = fingerprintsOf(rows);
+  const cached = new Map<string, any>();
+  for (const [pid, cards] of Object.entries(seed.body.cards || {})) {
+    if (Array.isArray(cards)) for (const c of cards) cached.set(pid + "|" + c.issueKey, c);
   }
+  const previousUnbacked = new Set<string>();
+  const check: any[] = [];
+  for (const r of rows) {
+    const id = rowId(r);
+    const old = cached.get(id);
+    if (seed.fingerprints) {
+      if (Object.prototype.hasOwnProperty.call(seed.fingerprints, id) && seed.fingerprints[id] === fingerprints[id]) {
+        if (!old) previousUnbacked.add(id);
+        continue;
+      }
+    } else if (old) {
+      const current = applyLiveStanceExtraQuotes({ cards: { [r.politicianId]: [toCard(r, ISSUE_TOPIC_LABELS)] } });
+      if (JSON.stringify(current.cards[r.politicianId][0]) === JSON.stringify(old)) continue;
+    }
+    check.push(r);
+  }
+  if (check.length) {
+    // Rows rejected by the card's own fields do not need Locker reads.
+    const possible = new Set<string>();
+    const candidateBody = cardsBody(check, ISSUE_TOPIC_LABELS, { hiddenKey, unbacked: new Set<string>() });
+    for (const [pid, cards] of Object.entries(candidateBody.cards || {})) {
+      if (Array.isArray(cards)) for (const c of cards) possible.add(pid + "|" + c.issueKey);
+    }
+    const needed = check.filter((r) => possible.has(rowId(r)));
+    if (needed.length) {
+      const checked = await unbackedFor(needed, flags, t).catch((e: any) => {
+        console.log("stated-positions: evidence check skipped " + String(e?.message || e));
+        return new Set<string>();
+      });
+      for (const id of checked) previousUnbacked.add(id);
+    }
+  }
+  const s = Date.now();
+  const body = applyLiveStanceExtraQuotes(cardsBody(rows, ISSUE_TOPIC_LABELS, { hiddenKey, unbacked: previousUnbacked }));
+  finishSupporting(body, await support);
+  builtFingerprints.set(body, fingerprints);
+  // Reused evidence verdicts keep the age of the copy they came from.
+  seedTimes.set(body, seed.at);
+  t.build = (t.build || 0) + (Date.now() - s);
   return body;
+}
+
+async function saveBody(body: any, t: Timing, deferredContext?: Context): Promise<any> {
+  const started = seedTimes.has(body) ? seedTimes.get(body)! : Date.now();
+  const snap: Snapshot = {
+    at: supportingFailed.has(body) ? started - SNAPSHOT_FRESH_MS : started,
+    body,
+    supporting: supportingBodies.get(body) || [],
+    deployId: requestScope.getStore()?.deployId || undefined,
+    fingerprints: builtFingerprints.get(body),
+  };
+  memos.set(scopeId(), snap);
+  const key = scopedKey(SNAPSHOT_KEY);
+  const write = async () => {
+    try {
+      await snapshotStore().setJSON(key, snap);
+    } catch (e: any) {
+      console.log("stated-positions: built copy not stored " + String(e?.message || e));
+    }
+  };
+  if (deferredContext && typeof deferredContext.waitUntil === "function") {
+    const id = scopeId();
+    const pending = write();
+    pendingWrites.set(id, pending);
+    deferredContext.waitUntil(pending);
+  }
+  else await timed(t, "snap", write);
+  return body;
+}
+
+async function rebuildAndStore(t: Timing): Promise<any> {
+  return saveBody(await buildFullBody(t), t);
 }
 
 async function readSnapshot(t: Timing): Promise<Snapshot | null> {
   let memo = memos.get(scopeId()) || null;
-  if (memo && Date.now() - memo.at < SNAPSHOT_FRESH_MS) return memo;
+  if (memo && Date.now() - memo.at < SNAPSHOT_FRESH_MS && !fromAnotherDeploy(memo)) return memo;
   try {
     const snap = await timed(t, "blob", () => snapshotStore().get(scopedKey(SNAPSHOT_KEY), { type: "json" })) as Snapshot | null;
     if (snap && snap.body && typeof snap.at === "number") {
-      if (!memo || snap.at > memo.at) {
+      if (!memo || snap.at > memo.at || (fromAnotherDeploy(memo) && !fromAnotherDeploy(snap))) {
         memo = snap;
         memos.set(scopeId(), snap);
         supportingBodies.set(snap.body, snap.supporting || []);
@@ -198,25 +317,38 @@ async function readSnapshot(t: Timing): Promise<Snapshot | null> {
       return memo;
     }
   } catch (e: any) {
-    console.log(`stated-positions: built copy unreadable ${e?.message || e}`);
+    console.log("stated-positions: built copy unreadable " + String(e?.message || e));
   }
   return memo;
+}
+
+async function previewSeed(own: Snapshot | null, t: Timing): Promise<Snapshot | null> {
+  if (usable(own)) return own;
+  try {
+    const production = await timed(t, "blob", () => snapshotStore().get(SNAPSHOT_KEY, { type: "json" })) as Snapshot | null;
+    return usable(production) ? production : null;
+  } catch (e: any) {
+    console.log("stated-positions: seed copy unreadable " + String(e?.message || e));
+    return null;
+  }
 }
 
 // Refresh the built copy in the background, at most one rebuild per lock window
 // across instances (a lock blob), so a burst of stale reads starts one rebuild.
 function scheduleRebuild(context: Context | undefined, t: Timing) {
   const id = scopeId();
+  const deployId = requestScope.getStore()?.deployId || "";
   if (rebuilds.has(id)) return;
   const task = (async () => {
     try {
       const store = snapshotStore();
-      const lock = await store.get(scopedKey("rebuild-lock"), { type: "json" }) as { at: number } | null;
-      if (lock && Date.now() - lock.at < REBUILD_LOCK_MS) return;
-      await store.setJSON(scopedKey("rebuild-lock"), { at: Date.now() });
+      const lock = await store.get(scopedKey("rebuild-lock"), { type: "json" }) as { at: number; deployId?: string } | null;
+      if (lock && Date.now() - lock.at < REBUILD_LOCK_MS && (!deployId || lock.deployId === deployId)) return;
+      await store.setJSON(scopedKey("rebuild-lock"), { at: Date.now(), deployId });
+      await pendingWrites.get(id);
       await rebuildAndStore({});
     } catch (e: any) {
-      console.log(`stated-positions: background rebuild failed ${e?.message || e}`);
+      console.log("stated-positions: background rebuild failed " + String(e?.message || e));
     } finally {
       rebuilds.delete(id);
     }
@@ -277,10 +409,27 @@ async function handle(req: Request, context?: Context): Promise<Response> {
     const pids = parsePids(url);
     let full: any = null;
     let src = "snapshot";
+    let deploymentStale = false;
     const snap = await readSnapshot(t);
-    if (snap && Date.now() - snap.at < SNAPSHOT_MAX_AGE_MS) {
+    const preview = !!requestScope.getStore()?.preview;
+    if (preview && (!usable(snap) || fromAnotherDeploy(snap)) && !(pids && !pids.length)) {
+      if (pids && pids.length) {
+        // Answer this person from this preview's own rows.
+        src = "pid-build";
+        full = null;
+      } else {
+        const seed = await previewSeed(snap, t);
+        if (seed) {
+          src = "reconciled";
+          full = await saveBody(await reconcileSeed(seed, t), t, context);
+          const saved = memos.get(scopeId());
+          if (saved && Date.now() - saved.at >= SNAPSHOT_FRESH_MS) scheduleRebuild(context, t);
+        }
+      }
+    } else if (usable(snap)) {
       full = snap.body;
-      if (Date.now() - snap.at >= SNAPSHOT_FRESH_MS) { src = "snapshot-stale"; scheduleRebuild(context, t); }
+      deploymentStale = fromAnotherDeploy(snap);
+      if (deploymentStale || Date.now() - snap.at >= SNAPSHOT_FRESH_MS) { src = "snapshot-stale"; scheduleRebuild(context, t); }
     }
     let out: any;
     if (full) {
@@ -292,9 +441,15 @@ async function handle(req: Request, context?: Context): Promise<Response> {
       out = await buildPidBody(pids, t);
       scheduleRebuild(context, t);
     } else {
+      const pending = rebuilds.get(scopeId());
+      if (pending) {
+        await pending;
+        const built = memos.get(scopeId());
+        if (usable(built) && !fromAnotherDeploy(built)) full = built.body;
+      }
+      if (!full) full = await rebuildAndStore(t);
       src = "build";
-      full = await rebuildAndStore(t);
-      out = full;
+      out = pids ? slicePids(full, pids) : full;
     }
     if (pids && !pids.length) out = { cards: {}, count: 0, version: out?.version };
     // ?pipeline=pipeline_two: only the cards Pipeline Two published (from main).
@@ -326,7 +481,9 @@ async function handle(req: Request, context?: Context): Promise<Response> {
     }
     if (keysView) out = keysBody(out);
     const s = Date.now();
-    const res = Response.json(out, { headers: publicCdnHeaders({ status: 200, body: out, cacheControl: "public, max-age=300", varyQuery: true }) });
+    let cacheControl = "public, max-age=300";
+    if (deploymentStale) cacheControl = "no-store";
+    const res = Response.json(out, { headers: publicCdnHeaders({ status: 200, body: out, cacheControl, varyQuery: true }) });
     t.json = Date.now() - s;
     res.headers.set("server-timing", timingHeader(t, src));
     console.log(`stated-positions: ${src} ${JSON.stringify(t)}`);
