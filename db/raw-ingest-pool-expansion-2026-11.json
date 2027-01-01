@@ -4,18 +4,18 @@
  "summary": {
   "new_politicians": 834,
   "newly_elected": 88,
-  "new_pages": 1782,
+  "new_pages": 1789,
   "new_issue_pairs": 3331,
-  "existing_pages_with_extra_pairs": 146,
-  "existing_extra_pairs": 517,
+  "existing_pages_with_extra_pairs": 149,
+  "existing_extra_pairs": 498,
   "newly_elected_federal_with_pairs": 13,
-  "tier2_pages": 33,
+  "tier2_pages": 34,
   "tier2_by_class": {
    "congress_gov": 26,
-   "official_gov": 6,
+   "official_gov": 7,
    "youtube_video": 1
   },
-  "existing_politicians_with_tier2_pages": 10
+  "existing_politicians_with_tier2_pages": 11
  },
  "politicians": [
   {
@@ -3140,9 +3140,17 @@
      "url": "https://www.kim.senate.gov/newsroom/press-releases",
      "issue_pairs": [
       "gov_transparency",
-      "israel_support",
       "healthcare"
      ]
+    },
+    {
+     "politician_id": "andy_kim",
+     "topic": "israel_support",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-press-release-senator-kim-statement-on-prioritizing-enduring",
+     "url": "https://www.kim.senate.gov/press_release/senator-kim-statement-on-prioritizing-enduring-peace-and-security-for-israeli-and-palestinian-people/"
     },
     {
      "politician_id": "andy_kim",
@@ -7459,8 +7467,8 @@
      "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-media-center-press-releases-blumenthal-delauro-introduce-aff",
-     "url": "https://delauro.house.gov/media-center/press-releases/blumenthal-delauro-introduce-affordable-and-safe-prescription-drug"
+     "source_id": "pool-media-center-press-releases-support-medicare-america-growing",
+     "url": "https://delauro.house.gov/media-center/press-releases/support-medicare-america-growing"
     }
    ]
   },
@@ -9549,14 +9557,30 @@
      "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
+     "source_id": "pool-news-press-releases-senator-gallego-unveils-his-plan-for-bor",
+     "url": "https://www.gallego.senate.gov/news/press-releases/senator-gallego-unveils-his-plan-for-border-security-and-immigration-reform/"
+    },
+    {
+     "politician_id": "gallego",
+     "topic": "econ_workers",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
      "source_id": "pool-news-press-releases",
      "url": "https://www.gallego.senate.gov/news/press-releases/",
      "issue_pairs": [
-      "econ_workers",
       "veterans",
-      "housing_build",
       "israel_support"
      ]
+    },
+    {
+     "politician_id": "gallego",
+     "topic": "housing_build",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-news-press-releases-gallego-colleagues-introduce-bill-to-exp",
+     "url": "https://www.gallego.senate.gov/news/press-releases/gallego-colleagues-introduce-bill-to-expand-affordable-housing-access-in-fast-growing-cities/"
     },
     {
      "politician_id": "gallego",
@@ -16830,17 +16854,33 @@
     {
      "politician_id": "mccormick",
      "topic": "energy_production",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-news-press-releases-senator-mccormick-joins-three-bipartisan",
+     "url": "https://www.mccormick.senate.gov/news/press-releases/senator-mccormick-joins-three-bipartisan-caucuses-focused-on-conservation/"
+    },
+    {
+     "politician_id": "mccormick",
+     "topic": "datacenter_power",
      "source_type": "official issue page",
      "source_class": "curated_page",
      "source_tier": 1,
      "source_id": "pool-home",
      "url": "https://www.mccormick.senate.gov/",
      "issue_pairs": [
-      "datacenter_power",
-      "tariffs_china",
       "econ_trade",
       "border_security"
      ]
+    },
+    {
+     "politician_id": "mccormick",
+     "topic": "tariffs_china",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-news-press-releases-senators-dave-mccormick-catherine-cortez",
+     "url": "https://www.mccormick.senate.gov/news/press-releases/senators-dave-mccormick-catherine-cortez-masto-introduce-china-exchange-rate-legislation/"
     },
     {
      "politician_id": "mccormick",
@@ -18592,9 +18632,17 @@
      "url": "https://neguse.house.gov/media/press-releases",
      "issue_pairs": [
       "democracy_balance",
-      "lands_keep_public",
       "econ_smallbiz"
      ]
+    },
+    {
+     "politician_id": "neguse",
+     "topic": "lands_keep_public",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-media-press-releases-rep-neguse-announces-plan-eliminate-int",
+     "url": "https://neguse.house.gov/media/press-releases/rep-neguse-announces-plan-eliminate-interior-deputy-secretarys-salary-after"
     },
     {
      "politician_id": "neguse",
@@ -18602,8 +18650,8 @@
      "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-media-press-releases-rep-neguse-encourages-investments-tackl",
-     "url": "https://neguse.house.gov/media/press-releases/rep-neguse-encourages-investments-tackle-rise-western-wildfires-restore-public"
+     "source_id": "pool-media-press-releases-rep-neguse-applauds-passage-wildfire-re",
+     "url": "https://neguse.house.gov/media/press-releases/rep-neguse-applauds-passage-wildfire-response-and-drought-resiliency-act"
     }
    ]
   },
@@ -20597,9 +20645,17 @@
      "source_id": "pool-media-press-releases",
      "url": "https://robertgarcia.house.gov/media/press-releases",
      "issue_pairs": [
-      "democracy_balance",
-      "lgbtq_rights"
+      "democracy_balance"
      ]
+    },
+    {
+     "politician_id": "robert_garcia",
+     "topic": "lgbtq_rights",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-media-press-releases-congressman-robert-garcia-and-senator-e",
+     "url": "https://robertgarcia.house.gov/media/press-releases/congressman-robert-garcia-and-senator-ed-markey-reintroduce-international"
     },
     {
      "politician_id": "robert_garcia",
@@ -24023,11 +24079,11 @@
     {
      "politician_id": "tom_mcclintock",
      "topic": "water",
-     "source_type": "official issue page",
+     "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-issues-california-water-crisis",
-     "url": "https://mcclintock.house.gov/issues/california-water-crisis"
+     "source_id": "pool-newsroom-press-releases-rep-mcclintock-introduces-six-bills-",
+     "url": "https://mcclintock.house.gov/newsroom/press-releases/rep-mcclintock-introduces-six-bills-at-the-start-of-the-118th-congress"
     }
    ]
   },
@@ -25719,6 +25775,17 @@
     "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1582"
    }
   ],
+  "ayanna_pressley": [
+   {
+    "politician_id": "ayanna_pressley",
+    "topic": "edu_college_cost",
+    "source_type": "official press release",
+    "source_class": "official_gov",
+    "source_tier": 2,
+    "source_id": "tier2-2020-03-23-reps-pressley-omar-introduce-bold-plan-cancel-stu",
+    "url": "https://pressley.house.gov/2020/03/23/reps-pressley-omar-introduce-bold-plan-cancel-student-debt-amidst-covid-19/"
+   }
+  ],
   "chris_murphy": [
    {
     "politician_id": "chris_murphy",
@@ -25763,11 +25830,6 @@
     "democracy_balance",
     "property_tax",
     "school_choice"
-   ]
-  },
-  "john_cornyn": {
-   "https://www.cornyn.senate.gov/issues/the-war-in-israel": [
-    "israel_support"
    ]
   },
   "chip_roy": {
@@ -25819,7 +25881,12 @@
     "israel_support"
    ],
    "https://boebert.house.gov/issues/election-integrity": [
-    "voting_access"
+    "voting_access",
+    "voter_id",
+    "election_integrity"
+   ],
+   "https://boebert.house.gov/issues/oversight-and-accountability": [
+    "cut_spending"
    ]
   },
   "scalise": {
@@ -25836,6 +25903,9 @@
   "mike_johnson": {
    "https://mikejohnson.house.gov": [
     "israel_support"
+   ],
+   "https://mikejohnson.house.gov/news/documentsingle.aspx?documentid=1492": [
+    "end_dei"
    ]
   },
   "jim_jordan": {
@@ -25844,9 +25914,12 @@
    ]
   },
   "khanna": {
+   "https://khanna.house.gov/issues/health": [
+    "healthcare",
+    "health_drug_prices"
+   ],
    "https://khanna.house.gov": [
     "econ_growth",
-    "restraint",
     "campaign_finance",
     "war_powers"
    ]
@@ -25901,7 +25974,6 @@
   },
   "cruz": {
    "https://www.cruz.senate.gov": [
-    "energy_production",
     "tech_innovation",
     "pro_life",
     "states_federal_power"
@@ -25998,9 +26070,6 @@
   },
   "warnock": {
    "https://www.warnock.senate.gov/newsroom/press-releases": [
-    "healthcare",
-    "voting_access",
-    "health_drug_prices",
     "rural_ag"
    ]
   },
@@ -26010,8 +26079,7 @@
    ],
    "https://www.collins.senate.gov/newsroom/press-releases": [
     "strong_defense",
-    "repro_balance",
-    "health_drug_prices"
+    "repro_balance"
    ]
   },
   "lee": {
@@ -26024,7 +26092,6 @@
   "nancy_mace": {
    "https://mace.house.gov/media/press-releases": [
     "rights_balance",
-    "gov_transparency",
     "border_security",
     "strong_defense"
    ]
@@ -26062,15 +26129,12 @@
     "democracy_balance",
     "justice_reform",
     "family_support",
-    "healthcare",
-    "immigration_reform",
     "israel_support"
    ]
   },
   "chris_murphy": {
    "https://www.murphy.senate.gov/newsroom/press-releases": [
     "israel_support",
-    "restraint",
     "healthcare",
     "gov_transparency"
    ]
@@ -26108,10 +26172,7 @@
   },
   "tommy_tuberville": {
    "https://www.tuberville.senate.gov/newsroom/press-releases": [
-    "strong_defense",
-    "rural_ag",
-    "border_security",
-    "pro_life"
+    "strong_defense"
    ]
   },
   "josh_shapiro": {
@@ -26154,8 +26215,7 @@
     "tech_balance",
     "gov_transparency",
     "israel_support",
-    "healthcare",
-    "housing_build"
+    "healthcare"
    ]
   },
   "stephen_miller": {
@@ -26177,10 +26237,12 @@
   "cassidy": {
    "https://www.cassidy.senate.gov/newsroom/press-releases": [
     "social_security",
-    "healthcare_market",
-    "health_drug_prices",
     "energy_production",
     "democracy_balance"
+   ],
+   "https://www.cassidy.senate.gov/about/issues/lowering-the-cost-of-health-care": [
+    "healthcare_market",
+    "health_drug_prices"
    ]
   },
   "kennedy_john": {
@@ -26213,7 +26275,6 @@
   },
   "ernst": {
    "https://www.ernst.senate.gov/news/press-releases": [
-    "gov_waste",
     "cut_spending",
     "strong_defense",
     "foreign_balance",
@@ -26295,16 +26356,13 @@
   "durbin": {
    "https://www.durbin.senate.gov": [
     "immigration_reform",
-    "democracy_balance",
-    "gun_safety",
-    "health_drug_prices"
+    "gun_safety"
    ]
   },
   "duckworth": {
    "https://www.duckworth.senate.gov/news/press-releases": [
     "infrastructure",
-    "econ_workers",
-    "child_care"
+    "econ_workers"
    ]
   },
   "tammy_baldwin": {
@@ -26335,8 +26393,6 @@
   "grassley": {
    "https://www.grassley.senate.gov": [
     "democracy_balance",
-    "gov_transparency",
-    "health_drug_prices",
     "enviro_energy",
     "econ_trade"
    ]
@@ -26389,7 +26445,6 @@
   },
   "britt": {
    "https://www.britt.senate.gov/media/press-releases": [
-    "border_security",
     "gov_balance",
     "energy_production",
     "family_support",
@@ -26451,7 +26506,6 @@
    "https://www.warner.senate.gov/public/index.cfm/pressreleases": [
     "tech_innovation",
     "crypto_cbdc",
-    "strong_defense",
     "econ_workers"
    ]
   },
@@ -26459,8 +26513,7 @@
    "https://www.blumenthal.senate.gov/newsroom/press": [
     "tech_balance",
     "privacy_rights",
-    "econ_corp_account",
-    "gun_safety"
+    "econ_corp_account"
    ]
   },
   "shaheen": {
@@ -26548,7 +26601,6 @@
   },
   "murray": {
    "https://www.murray.senate.gov/category/press-releases": [
-    "family_support",
     "healthcare",
     "repro_balance"
    ]
