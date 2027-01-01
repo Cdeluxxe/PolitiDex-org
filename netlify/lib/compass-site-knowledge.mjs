@@ -210,10 +210,10 @@ export function wvaVerdictForPct(pct) {
   return { score, token: "contradicted", label: "Says one thing, does another" };
 }
 
-export function wvaLensLabel(lens, executive) {
+export function wvaLensLabel(lens, executive, governor = false) {
   const table = (WVA_SCORES && WVA_SCORES.lensLabels) || {};
-  const labels = executive ? table.executive : table.legislator;
-  return (labels && labels[lens]) || lens;
+  const labels = governor && table.governor ? table.governor : executive ? table.executive : table.legislator;
+  return (labels && labels[lens]) || (table.governor && table.governor[lens]) || lens;
 }
 
 function scoreRow(pid, opts) {
@@ -254,7 +254,7 @@ export async function lookupPoliticianWvaSummary(pid, opts = {}) {
   for (const [lens, v] of Object.entries(row.lenses || {})) {
     if (!Array.isArray(v) || typeof v[0] !== "number") continue;
     const cls = wvaVerdictForPct(v[0]);
-    lenses.push({ lens, label: wvaLensLabel(lens, executive), score: cls.score, verdictLabel: cls.label, verdictToken: cls.token, testedCount: v[1] || 0, isDefault: lens === row.def });
+    lenses.push({ lens, label: wvaLensLabel(lens, executive, !!row.gov), score: cls.score, verdictLabel: cls.label, verdictToken: cls.token, testedCount: v[1] || 0, isDefault: lens === row.def });
   }
   const flips = (Array.isArray(row.flips) ? row.flips : []).map((f) => ({
     issueKey: f[0],
@@ -589,7 +589,7 @@ export function siteKnowledgePromptBlock(k) {
     const w = k.wvaSummary;
     const scorePart = w.overallScore != null ? `${w.overallScore}% (${w.verdictLabel})` : w.verdictLabel;
     lines.push(
-      `- Word vs Action Score on the site's saved record (it can trail the live profile by a few points, so say "on the site's record" and point to ${k.politician ? k.politician.route : "the profile"} for the live figure), default lens "${w.defaultLensLabel}" (the lens the profile opens on): ${scorePart} across ${w.testedCount} tested issue(s) — ${w.backedUpCount} backed up, ${w.mixedCount} mixed, ${w.contradictedCount} contradicted.`
+      `- Word vs Action Score on the profile (quote this default-lens percentage exactly; when you cite another lens, name that lens), default lens "${w.defaultLensLabel}" (the lens the profile opens on): ${scorePart} across ${w.testedCount} tested issue(s) — ${w.backedUpCount} backed up, ${w.mixedCount} mixed, ${w.contradictedCount} contradicted.`
     );
     const others = (w.lenses || []).filter((l) => !l.isDefault);
     if (others.length) {
