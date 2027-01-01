@@ -3,6 +3,9 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Body: a staging file ({ cards: [...] }), { cards: [...], lane?, batch? } or an
 // array of cards. ?dryRun=1 evaluates and answers without writing.
+// ?retryReview=1 reevaluates submitted cards that are still pending only because
+// earlier Pipeline Two intake held the same person and issue, or were rejected
+// only because their quote or speaker could not be verified.
 //
 // AUTH: Authorization: Bearer <PIPELINE_TWO_INTAKE_TOKEN>. When the env var is
 // unset the endpoint is DISABLED (503), never open. A wrong or missing token is
@@ -45,6 +48,7 @@ export default async (req: Request) => {
   try { body = await req.json(); } catch { return json({ error: "body must be JSON" }, 400); }
   const url = new URL(req.url);
   const dryRun = url.searchParams.get("dryRun") === "1" || body?.dryRun === true;
+  const retryReview = url.searchParams.get("retryReview") === "1";
   const cards = Array.isArray(body) ? body : body?.cards;
   if (!Array.isArray(cards)) return json({ error: "expected { cards: [...] } or a staging file" }, 400);
   if (cards.length > 400) return json({ error: "at most 400 cards per request" }, 413);
@@ -74,7 +78,7 @@ export default async (req: Request) => {
     if (!dryRun) {
       store = storeWithConflictDates(db, dbStore(db), readDoc);
     }
-    const out = await runIntake(body, { ...existing, dryRun, store, lane: body?.lane || null });
+    const out = await runIntake(body, { ...existing, dryRun, store, lane: body?.lane || null, retryReview });
     if (!dryRun) {
       for (const r of out.results as any[]) {
         if (r.conflict?.existing?.some((e: any) => e.kind === "pipeline" && !e.date)) {

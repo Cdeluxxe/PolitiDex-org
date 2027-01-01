@@ -25,8 +25,8 @@
   "db/own-campaign-hosts.json"
  ],
  "summary": {
-  "politicians": 211,
-  "pages": 281,
+  "politicians": 217,
+  "pages": 289,
   "shared_hosts": 0,
   "shared_urls": 2,
   "own_hosts": 2
@@ -1093,6 +1093,24 @@
     ]
    }
   ],
+  "isaly_mt": [
+   {
+    "url": "https://www.jamieisaly.com/issues",
+    "label": "jamieisaly.com — read 2026-12-31",
+    "keys": [
+     "public_schools",
+     "school_choice",
+     "health_mental",
+     "medicaid",
+     "healthcare",
+     "pro_choice",
+     "climate_action",
+     "water",
+     "lands_keep_public",
+     "housing_support"
+    ]
+   }
+  ],
   "iva_williams": [
    {
     "url": "https://electivawilliams.com/priorities",
@@ -1188,6 +1206,19 @@
     ]
    },
    {
+    "url": "https://jamestalarico.com/issue/energy-environment/",
+    "label": "jamestalarico.com — read 2026-12-31",
+    "keys": [
+     "enviro_energy",
+     "grid_reliability",
+     "climate_action",
+     "air_quality",
+     "water",
+     "disaster_resilience",
+     "venezuela_policy"
+    ]
+   },
+   {
     "url": "https://jamestalarico.com/issue/foreign-policy/",
     "label": "jamestalarico.com — Foreign Policy, read 2026-12-30",
     "keys": [
@@ -1209,6 +1240,15 @@
      "healthcare",
      "pro_choice",
      "health_drug_prices"
+    ]
+   },
+   {
+    "url": "https://jamestalarico.com/issue/immigration-border-security/",
+    "label": "jamestalarico.com — read 2026-12-31",
+    "keys": [
+     "immig_balance",
+     "immigration_reform",
+     "immig_fentanyl"
     ]
    },
    {
@@ -2292,6 +2332,17 @@
     ]
    }
   ],
+  "noland_mt": [
+   {
+    "url": "https://www.marknolandformontana.com/",
+    "label": "marknolandformontana.com — read 2026-12-31",
+    "keys": [
+     "prop_tax",
+     "pro_life",
+     "gun_rights"
+    ]
+   }
+  ],
   "owen_farnsworth": [
    {
     "url": "https://www.owenfarnsworth.com/education",
@@ -2400,6 +2451,23 @@
     ]
    }
   ],
+  "reavis_mt": [
+   {
+    "url": "https://www.reavisformontana.com/issues",
+    "label": "reavisformontana.com — read 2026-12-31",
+    "keys": [
+     "lgbtq_rights",
+     "paid_leave",
+     "child_care",
+     "public_schools",
+     "water",
+     "air_quality",
+     "econ_workers",
+     "healthcare_costs",
+     "housing_support"
+    ]
+   }
+  ],
   "rebecca_cooke": [
    {
     "url": "https://cookeforwisconsin.com/priorities/",
@@ -2428,6 +2496,19 @@
     "label": "KAXE 2026 candidate questionnaire",
     "keys": [
      "immig_legal"
+    ]
+   }
+  ],
+  "reinschmidt_mt": [
+   {
+    "url": "https://www.reinschmidt4hd75.com/issues",
+    "label": "reinschmidt4hd75.com — read 2026-12-31",
+    "keys": [
+     "lower_taxes",
+     "free_speech",
+     "gun_rights",
+     "lands_energy",
+     "prop_tax"
     ]
    }
   ],
@@ -2608,6 +2689,27 @@
     ]
    }
   ],
+  "schubert_mt": [
+   {
+    "url": "https://www.lukasschubertmt.com/issues",
+    "label": "lukasschubertmt.com — read 2026-12-31",
+    "keys": [
+     "lower_taxes",
+     "prop_tax",
+     "pro_life",
+     "child_tax_credit",
+     "free_speech",
+     "voter_id",
+     "voting_access",
+     "housing",
+     "school_choice",
+     "edu_parental",
+     "gun_rights",
+     "gun_safety",
+     "energy_production"
+    ]
+   }
+  ],
   "schwertner_tx": [
    {
     "url": "https://www.drschwertner.com/",
@@ -2704,6 +2806,16 @@
      "cut_spending",
      "lower_taxes",
      "school_choice"
+    ]
+   }
+  ],
+  "strand_mt": [
+   {
+    "url": "https://strandformontana.com/",
+    "label": "strandformontana.com — read 2026-12-31",
+    "keys": [
+     "prop_tax",
+     "public_schools"
     ]
    }
   ],

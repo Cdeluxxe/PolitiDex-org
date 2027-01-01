@@ -23,13 +23,13 @@
     "UT"
   ],
   "summary": {
-    "total": 959,
+    "total": 953,
     "house": 0,
-    "state_legislators": 959,
-    "priority_state_legislators": 652,
+    "state_legislators": 953,
+    "priority_state_legislators": 646,
     "remaining_state_legislators": 307,
     "by_state": {
-      "MT": 132,
+      "MT": 126,
       "ND": 135,
       "NM": 110,
       "SD": 102,
@@ -89,7 +89,6 @@
     "hinkle_mt",
     "howell_mt",
     "hunter_mt",
-    "isaly_mt",
     "john_fitzpatrick_mt",
     "joy_mt",
     "karlen_mt",
@@ -126,7 +125,6 @@
     "nicastro_mt",
     "nicol_mt",
     "nikolakakos_mt",
-    "noland_mt",
     "novak_mt",
     "oblander_mt",
     "olsen_mt",
@@ -135,9 +133,7 @@
     "phalen_mt",
     "pope_mt",
     "powers_mt",
-    "reavis_mt",
     "regier_mt",
-    "reinschmidt_mt",
     "reksten_mt",
     "ricci_mt",
     "romano_mt",
@@ -145,7 +141,6 @@
     "running_wolf_mt",
     "schillinger_mt",
     "schomer_mt",
-    "schubert_mt",
     "seckinger_mt",
     "seekins_crowe_mt",
     "shane_morigeau_mt",
@@ -153,7 +148,6 @@
     "smith_mt",
     "sooktis_mt",
     "sprunger_mt",
-    "strand_mt",
     "sue_vinton_mt",
     "sullivan_mt",
     "tempel_mt",
@@ -1328,13 +1322,6 @@
       "office": "Montana State Senator"
     },
     {
-      "politician_id": "isaly_mt",
-      "name": "Jamie Isaly",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
       "politician_id": "john_fitzpatrick_mt",
       "name": "John Fitzpatrick",
       "state": "MT",
@@ -1587,13 +1574,6 @@
       "office": "Montana State Representative"
     },
     {
-      "politician_id": "noland_mt",
-      "name": "Mark Noland",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Senator"
-    },
-    {
       "politician_id": "novak_mt",
       "name": "Sara Novak",
       "state": "MT",
@@ -1650,22 +1630,8 @@
       "office": "Montana State Representative"
     },
     {
-      "politician_id": "reavis_mt",
-      "name": "James Reavis",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
       "politician_id": "regier_mt",
       "name": "Amy Regier",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
-      "politician_id": "reinschmidt_mt",
-      "name": "Mark Reinschmidt",
       "state": "MT",
       "priority_state": true,
       "office": "Montana State Representative"
@@ -1720,13 +1686,6 @@
       "office": "Montana State Representative"
     },
     {
-      "politician_id": "schubert_mt",
-      "name": "Lukas Schubert",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
       "politician_id": "seckinger_mt",
       "name": "Josh Seckinger",
       "state": "MT",
@@ -1771,13 +1730,6 @@
     {
       "politician_id": "sprunger_mt",
       "name": "Courtenay Sprunger",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
-      "politician_id": "strand_mt",
-      "name": "Peter Strand",
       "state": "MT",
       "priority_state": true,
       "office": "Montana State Representative"
