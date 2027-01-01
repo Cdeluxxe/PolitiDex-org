@@ -4067,5 +4067,17 @@
     weekState: function () { return _weekState; }
   };
 
+  // Some public pages read District Voice without loading the sign-in bundle.
+  // Load the shared Report and Block controls there too.
+  try {
+    if (document.head && !document.querySelector('script[data-pdx-ugc-safety], script[src="/firebase-boot.js"], script[src="firebase-boot.js"]')) {
+      var safety = document.createElement('script');
+      safety.src = '/ugc-safety.js';
+      safety.defer = true;
+      safety.setAttribute('data-pdx-ugc-safety', '1');
+      document.head.appendChild(safety);
+    }
+  } catch (e) {}
+
   wire();
 })();

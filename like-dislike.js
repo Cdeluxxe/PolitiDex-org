@@ -1414,6 +1414,8 @@
     var entry = document.createElement('div');
     entry.className = 'cm-comment-entry py-2.5 px-3.5 rounded-xl border border-white/5 bg-white/[0.01] hover:bg-white/[0.02] transition-all duration-150';
     entry.setAttribute('data-comment-id', c.id);
+    entry.setAttribute('data-ugc-report', 'chat_message');
+    entry.setAttribute('data-ugc-report-id', String(c.id));
 
     var ts = c.created_at ? _timeAgo(new Date(c.created_at)) : 'just now';
 

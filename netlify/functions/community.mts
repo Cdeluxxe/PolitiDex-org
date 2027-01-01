@@ -53,6 +53,7 @@ import {
 } from "../../db/schema.js";
 import { filterFields, REJECT_MESSAGE } from "../lib/content-filter.mjs";
 import { loadBlocks, hidesUid, dropBlockedTree, authorBlocksViewer } from "../lib/user-blocks.mjs";
+import { hiddenIds } from "../lib/ugc-reports.mjs";
 // The roster, used as the allow-list for `linked_politician_ids`. This file is
 // generated from cmp-data.js by scripts/gen-share-index.mjs, so it is exactly the
 // set of profiles the site can render — a lead pinned to an id that has no
@@ -382,7 +383,7 @@ function shapePost(
   counts: Record<string, number>,
   commentCount: number,
   viewerReactions: string[],
-  extra: { suggestCount?: number; viewerSuggested?: boolean } = {}
+  extra: { suggestCount?: number; viewerSuggested?: boolean; mine?: boolean } = {}
 ) {
   return {
     id: p.id,
@@ -402,6 +403,7 @@ function shapePost(
     dupOf: p.dupOf || null,
     authorName: p.authorName,
     status: p.status,
+    mine: !!extra.mine,
     suggestedForReview: p.suggestedForReview,
     suggestCount: extra.suggestCount || 0,
     viewerSuggested: !!extra.viewerSuggested,
@@ -466,6 +468,7 @@ async function listPosts(req: Request, viewer: AuthUser | null): Promise<Respons
 
   let shaped = rows.map((p) =>
     shapePost(p, counts[p.id] || {}, comments[p.id] || 0, viewer$[p.id] || [], {
+      mine: !!viewer && p.authorUid === viewer.uid,
       suggestCount: suggCounts[p.id] || 0,
       viewerSuggested: viewerSugg.has(p.id),
     })
@@ -630,6 +633,7 @@ async function getPost(
 
   return ok({
     post: shapePost(post, counts[id] || {}, commentCount[id] || 0, viewer$[id] || [], {
+      mine: !!viewer && post.authorUid === viewer.uid,
       suggestCount: suggCounts[id] || 0,
       viewerSuggested,
     }),
@@ -1302,7 +1306,8 @@ async function promotedList(viewer: AuthUser | null): Promise<Response> {
     .from(ceePromoted)
     .orderBy(desc(ceePromoted.createdAt))
     .limit(100);
-  const rows = all.filter((r) => !hidesUid(blocks, r.contributorUid || ""));
+  const hiddenPromoted = await hiddenIds("community_promoted");
+  const rows = all.filter((r) => !hiddenPromoted.has(String(r.id)) && !hidesUid(blocks, r.contributorUid || ""));
   const items = rows.map((r) => ({
     id: r.id,
     postId: r.postId,

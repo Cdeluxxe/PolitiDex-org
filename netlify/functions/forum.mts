@@ -296,7 +296,7 @@ async function listThreads(req: Request, viewer: AuthUser | null): Promise<Respo
   rows = rows.filter((t) => !hidesUid(blocks, t.authorUid));
   const ids = rows.map((r) => r.id);
   const viewerVotes = await viewerVotesFor("thread", ids, viewer?.uid || "");
-  let shaped = rows.map((t) => shapeThread(t, viewerVotes[t.id] || 0));
+  let shaped = rows.map((t) => ({ ...shapeThread(t, viewerVotes[t.id] || 0), mine: !!viewer && t.authorUid === viewer.uid }));
 
   if (sort === "new") {
     // already newest-first
@@ -378,7 +378,7 @@ async function getThread(id: number, viewer: AuthUser | null): Promise<Response>
   }));
 
   return ok({
-    thread: shapeThread(thread, threadVote[id] || 0),
+    thread: { ...shapeThread(thread, threadVote[id] || 0), mine: !!viewer && thread.authorUid === viewer.uid },
     replies,
     viewer: publicViewer(viewer),
   });

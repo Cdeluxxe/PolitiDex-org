@@ -263,6 +263,8 @@
       startChatReply(parentId, m.name);
     };
     actions.appendChild(replyBtn);
+    item.setAttribute('data-ugc-report', 'chat_message');
+    item.setAttribute('data-ugc-report-id', String(m.id));
 
     contentCol.appendChild(actions);
     flexRow.appendChild(contentCol);

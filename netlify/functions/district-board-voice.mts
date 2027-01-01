@@ -97,8 +97,8 @@ const deps = {
       })
       .from(voiceTakes)
       .where(issueKey
-        ? and(eq(voiceTakes.seatKey, seatKey), eq(voiceTakes.issueKey, issueKey))
-        : and(eq(voiceTakes.seatKey, seatKey), isNotNull(voiceTakes.issueKey)))
+        ? and(eq(voiceTakes.seatKey, seatKey), eq(voiceTakes.issueKey, issueKey), sql`not exists (select 1 from pdx_ugc_hidden h where h.kind = 'voice_take' and h.content_id = ${voiceTakes.id}::text)`)
+        : and(eq(voiceTakes.seatKey, seatKey), isNotNull(voiceTakes.issueKey), sql`not exists (select 1 from pdx_ugc_hidden h where h.kind = 'voice_take' and h.content_id = ${voiceTakes.id}::text)`))
       .orderBy(desc(voiceTakes.createdAt), desc(voiceTakes.id))
       .limit(cap);
   },
@@ -115,7 +115,7 @@ const deps = {
         authorHash: voiceTakes.authorHash,
       })
       .from(voiceTakes)
-      .where(and(eq(voiceTakes.seatKey, seatKey), eq(voiceTakes.holderPid, holderPid), isNull(voiceTakes.issueKey)))
+      .where(and(eq(voiceTakes.seatKey, seatKey), eq(voiceTakes.holderPid, holderPid), isNull(voiceTakes.issueKey), sql`not exists (select 1 from pdx_ugc_hidden h where h.kind = 'voice_take' and h.content_id = ${voiceTakes.id}::text)`))
       .orderBy(desc(voiceTakes.createdAt), desc(voiceTakes.id))
       .limit(cap);
   },

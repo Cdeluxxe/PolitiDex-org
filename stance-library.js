@@ -1071,11 +1071,12 @@
       return;
     }
     var list = threads.slice(0, 4).map(function (t) {
-      return '<button type="button" class="sl-thread" data-sl-thread="' + esc(t.id) + '">' +
+      return '<div class="sl-thread-wrap" data-ugc-kind="forum_thread" data-ugc-id="' + esc(String(t.id)) + '">' +
+      '<button type="button" class="sl-thread" data-sl-thread="' + esc(t.id) + '">' +
         '<div class="sl-thread-title">' + esc(t.title || 'Discussion') + '</div>' +
         '<div class="sl-thread-meta">by ' + esc(t.authorName || 'Community') + ' · ' + esc(ago(t.createdAt)) +
           ' · 💬 ' + (t.replyCount || 0) + ' · ▲ ' + (t.score || 0) + '</div>' +
-      '</button>';
+      '</button></div>';
     }).join('');
     var more = threads.length > 4 ? '<div class="sl-block-note" style="margin:0.3rem 0 0;">+ ' + (threads.length - 4) + ' more in the Open Discussion board.</div>' : '';
     body.innerHTML = '<div style="color:#cfe0fb;margin-bottom:0.6rem;">' + threads.length + ' discussion' + (threads.length === 1 ? '' : 's') + ' tied to this issue:</div>' + list + more;

@@ -19,7 +19,7 @@
 //   GET  /district                one district's rooms, for the district file at
 //                                 /d/<districtKey> — labels, issue keys, counts
 //   POST /poll/vote               answer the room's ONE poll (fails closed too)
-//   POST /flag                    report a post (a stub that records intent)
+//   POST /flag                    report a post to the moderator queue
 //   GET  /residency               the caller's OWN residency rows, and nobody's else
 //   POST /residency/attest        "I live in this district" — a REQUEST, stays pending
 //   POST /residency/grant         a site reviewer verifies or revokes one person
@@ -112,6 +112,7 @@ import {
 import { verifyUser } from "../../db/firebase-auth.js";
 import { filterFields, REJECT_MESSAGE } from "../lib/content-filter.mjs";
 import { loadBlocks, hidesUid } from "../lib/user-blocks.mjs";
+import { saveReport } from "../lib/ugc-reports.mjs";
 import {
   COPY,
   DISTRICT_KEY_RE,
@@ -335,7 +336,7 @@ async function readRoom(req: Request): Promise<Response> {
           createdAt: ddPosts.createdAt,
         })
         .from(ddPosts)
-        .where(eq(ddPosts.threadId, thread.id))
+        .where(and(eq(ddPosts.threadId, thread.id), sql`not exists (select 1 from pdx_ugc_hidden h where h.kind = 'district_post' and h.content_id = ${ddPosts.id}::text)`))
         .orderBy(desc(ddPosts.createdAt), desc(ddPosts.id))
     : [];
   const blocks = await loadBlocks(signedIn ? viewer : null);
@@ -844,15 +845,8 @@ async function readDistrict(req: Request): Promise<Response> {
 }
 
 // ── POST /flag — report a post ───────────────────────────────────────────
-// A STUB THAT RECORDS INTENT, and it says so in its own response. Phase 0 ships
-// no flag table and this pass does not add one: a moderation queue is a surface
-// with a reviewer, a state machine and an appeal, and inventing the table before
-// any of that exists would be a promise the app cannot keep. What it does do is
-// refuse to accept a report about a post that does not exist, and write the
-// intent to the Function log where the operator can see it.
-//
-// It deliberately does NOT decrement, hide, score or reorder anything. A report
-// is not a downvote and there is nothing in this table for it to move.
+// Stores the report in the shared moderator queue. A report itself does not
+// hide, score or reorder the post; a moderator decides.
 async function flagPost(req: Request): Promise<Response> {
   let payload: any = {};
   try {
@@ -864,21 +858,20 @@ async function flagPost(req: Request): Promise<Response> {
   if (!Number.isInteger(postId) || postId <= 0) {
     return json({ error: "Which post?", code: "no_post" }, 400);
   }
-  const [row] = await db
-    .select({ id: ddPosts.id, threadId: ddPosts.threadId })
-    .from(ddPosts)
-    .where(eq(ddPosts.id, postId));
-  if (!row) return json({ error: "That post is not here.", code: "no_post" }, 404);
-
   const viewer = await verifyUser(req);
-  const reason = String(payload?.reason || "unspecified").trim().slice(0, 80);
-  // The record, such as it is. No pid, no body, no reporter identity beyond the
-  // uid the operator would need to act.
-  console.warn(
-    "district-room flag (stub, no table in this pass):",
-    JSON.stringify({ postId: row.id, threadId: row.threadId, reason, by: viewer?.uid || null })
-  );
-  return json({ recorded: true, stub: true, message: COPY.flagRecorded }, 202);
+  if (!viewer || viewer.isAnonymous) return json({ error: "Sign in to do that." }, 401);
+  // Older pages send reader_report without a specific reason.
+  const legacy = !payload?.reason || payload.reason === "reader_report";
+  const reason = legacy ? "other" : payload.reason;
+  const res = await saveReport(viewer, {
+    kind: "district_post",
+    id: postId,
+    reason,
+    note: payload?.note || (legacy ? "Reported from a district room." : ""),
+  });
+  if (res.status === 404) return json({ error: "That post is not here.", code: "no_post" }, 404);
+  if (res.status !== 200) return json(res.body, res.status);
+  return json({ recorded: true, message: COPY.flagRecorded }, 202);
 }
 
 export default async (req: Request): Promise<Response> => {

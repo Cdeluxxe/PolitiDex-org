@@ -152,7 +152,19 @@
       '.pdx-ugc-blocked h2{font-size:1rem;margin:0 0 0.5rem;}' +
       '.pdx-ugc-blocked ul{list-style:none;padding:0;margin:0;}' +
       '.pdx-ugc-blocked li{display:flex;justify-content:space-between;gap:0.6rem;align-items:center;padding:0.35rem 0;border-top:1px solid rgba(255,255,255,0.06);}' +
-      '.pdx-ugc-blocked button{font:inherit;font-size:0.8rem;cursor:pointer;}';
+      '.pdx-ugc-blocked button{font:inherit;font-size:0.8rem;cursor:pointer;}' +
+      '.pdx-ugc-dialog{width:min(28rem,calc(100vw - 2rem));box-sizing:border-box;padding:1.2rem;border:1px solid #475569;border-radius:12px;background:#0f172a;color:#f1f5f9;font:inherit;}' +
+      '.pdx-ugc-dialog::backdrop{background:rgba(0,0,0,0.65);}' +
+      '.pdx-ugc-dialog h2{font-size:1.15rem;margin:0 0 1rem;}' +
+      '.pdx-ugc-dialog label{display:block;margin:0.7rem 0 0.3rem;font-size:0.85rem;}' +
+      '.pdx-ugc-dialog select,.pdx-ugc-dialog textarea{display:block;width:100%;box-sizing:border-box;padding:0.55rem;border:1px solid #64748b;border-radius:6px;background:#1e293b;color:#f1f5f9;font:inherit;}' +
+      '.pdx-ugc-dialog-actions{display:flex;justify-content:flex-end;gap:0.6rem;margin-top:1rem;}' +
+      '.pdx-ugc-dialog-actions button{padding:0.5rem 0.9rem;border:1px solid #64748b;border-radius:6px;background:#1e293b;color:#fff;cursor:pointer;font:inherit;}' +
+      '.pdx-ugc-dialog-actions .pdx-ugc-send{background:#b91c1c;border-color:#b91c1c;}' +
+      '.pdx-ugc-mod{margin:1rem 0;padding:0.9rem;border:1px solid rgba(255,255,255,0.15);border-radius:10px;}' +
+      '.pdx-ugc-mod h3{font-size:1rem;margin:0 0 0.6rem;}' +
+      '.pdx-ugc-mod-headline{font-weight:700;}' +
+      '.pdx-ugc-mod-text{white-space:pre-wrap;overflow-wrap:anywhere;}';
     document.head.appendChild(st);
   }
 
@@ -188,29 +200,348 @@
     return b;
   }
 
+  // ── Report ──────────────────────────────────────────────────────────────
+  var REPORT_REASONS = [
+    { key: 'spam', label: 'Spam' },
+    { key: 'misinformation', label: 'Misinformation' },
+    { key: 'bad_faith', label: 'Bad faith / trolling' },
+    { key: 'off_topic', label: 'Off topic' },
+    { key: 'harassment_or_threat', label: 'Harassment or threat' },
+    { key: 'hate_speech', label: 'Hate speech' },
+    { key: 'other', label: 'Other' }
+  ];
+  var KIND_LABELS = {
+    community_post: 'Community post',
+    community_comment: 'Community comment',
+    community_promoted: 'Graduated contribution',
+    forum_thread: 'Forum thread',
+    forum_reply: 'Forum reply',
+    item_comment: 'Thread comment',
+    district_post: 'District room post',
+    voice_take: 'District board post',
+    sunlight_comment: 'Sunlight comment',
+    mandate_proposal: 'Mandate proposal',
+    chat_message: 'Legacy comment or chat message'
+  };
+
+  function postJson(path, body) {
+    return token().then(function (t) {
+      if (!t) return { ok: false, status: 401, data: { error: 'Sign in to do that.' } };
+      return fetch(path, {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + t, 'content-type': 'application/json' },
+        body: JSON.stringify(body)
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, status: r.status, data: d }; });
+      });
+    });
+  }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function reasonLabel(key) {
+    for (var i = 0; i < REPORT_REASONS.length; i++) if (REPORT_REASONS[i].key === key) return REPORT_REASONS[i].label;
+    return key;
+  }
+
+  function openReport(kind, id, trigger) {
+    if (!currentUser()) {
+      if (typeof window.openAuthModal === 'function') window.openAuthModal();
+      else if (trigger) trigger.textContent = 'Sign in to report';
+      return;
+    }
+    var existing = document.getElementById('pdx-ugc-report-dialog');
+    if (existing) existing.parentNode.removeChild(existing);
+    var dlg = el('dialog', 'pdx-ugc-dialog');
+    dlg.id = 'pdx-ugc-report-dialog';
+    dlg.setAttribute('aria-labelledby', 'pdx-ugc-report-title');
+    var form = el('form');
+    var title = el('h2', '', 'Report this content');
+    title.id = 'pdx-ugc-report-title';
+    form.appendChild(title);
+    var label = el('label', '', 'Reason');
+    label.htmlFor = 'pdx-ugc-report-reason';
+    var select = el('select');
+    select.id = 'pdx-ugc-report-reason';
+    select.required = true;
+    var placeholder = el('option', '', 'Choose a reason');
+    placeholder.value = '';
+    select.appendChild(placeholder);
+    REPORT_REASONS.forEach(function (r) {
+      var o = el('option', '', r.label);
+      o.value = r.key;
+      select.appendChild(o);
+    });
+    var noteLabel = el('label', '', 'Details (optional)');
+    noteLabel.htmlFor = 'pdx-ugc-report-note';
+    var note = el('textarea');
+    note.id = 'pdx-ugc-report-note';
+    note.maxLength = 1000;
+    note.rows = 3;
+    var status = el('p', 'pdx-ugc-dialog-status');
+    status.setAttribute('role', 'status');
+    var actions = el('div', 'pdx-ugc-dialog-actions');
+    var cancel = el('button', '', 'Cancel');
+    cancel.type = 'button';
+    var send = el('button', 'pdx-ugc-send', 'Send report');
+    send.type = 'submit';
+    actions.appendChild(cancel);
+    actions.appendChild(send);
+    [label, select, noteLabel, note, status, actions].forEach(function (n) { form.appendChild(n); });
+    dlg.appendChild(form);
+    document.body.appendChild(dlg);
+
+    function close() {
+      if (dlg.open && dlg.close) dlg.close();
+      if (dlg.parentNode) dlg.parentNode.removeChild(dlg);
+      if (trigger && trigger.isConnected) trigger.focus();
+    }
+    ['click', 'submit', 'keydown'].forEach(function (type) {
+      dlg.addEventListener(type, function (ev) { ev.stopPropagation(); });
+    });
+    cancel.addEventListener('click', close);
+    dlg.addEventListener('cancel', function (ev) { ev.preventDefault(); ev.stopPropagation(); close(); });
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (!select.value) { status.textContent = 'Choose a reason.'; return; }
+      send.disabled = true;
+      status.textContent = 'Sending…';
+      postJson('/api/reports', { kind: kind, id: String(id), reason: select.value, note: note.value })
+        .then(function (res) {
+          if (!res.ok) {
+            send.disabled = false;
+            status.textContent = (res.data && res.data.error) || 'Could not send the report. Try again.';
+            return;
+          }
+          close();
+          if (trigger) {
+            trigger.textContent = 'Reported';
+            trigger.disabled = true;
+          }
+        }).catch(function () {
+          send.disabled = false;
+          status.textContent = 'Could not send the report. Try again.';
+        });
+    });
+    if (dlg.showModal) dlg.showModal();
+    else dlg.setAttribute('open', '');
+    select.focus();
+  }
+
+  function reportButton(kind, id) {
+    var b = el('button', 'pdx-ugc-block pdx-ugc-report', 'Report');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Report this content');
+    b.setAttribute('data-ugc-report-button', kind);
+    b.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      openReport(kind, id, b);
+    });
+    return b;
+  }
+
+  // Existing Report buttons keep their own moderator queues.
+  function ownExistingReport(node) {
+    var candidates = node.querySelectorAll('[data-flag-reply], [data-pdxdr-flag], .pdx-cmt-act[onclick*="_pdxFlagItemComment"]');
+    for (var i = 0; i < candidates.length; i++) {
+      if (candidates[i].closest('[data-ugc-kind]') === node) return candidates[i];
+    }
+    return null;
+  }
+
+  function directChild(node, selector) {
+    return node.querySelector(':scope > ' + selector);
+  }
+
+  function place(node, button) {
+    var host = node.querySelector('.cee-card-actions, .fbd-actions, .fbd-reply-actions, .pdx-cmt-foot, .pdxdr-postmeta, .pdxdc-post-likes, .pdxus-post-act');
+    if (host && (!node.hasAttribute('data-ugc-kind') || host.closest('[data-ugc-kind]') === node)) {
+      host.appendChild(button);
+      return;
+    }
+    var reply = directChild(node, '.cee-comment-reply');
+    if (reply) {
+      var after = reply;
+      while (after.nextElementSibling && after.nextElementSibling.classList.contains('pdx-ugc-block')) after = after.nextElementSibling;
+      after.insertAdjacentElement('afterend', button);
+    }
+    else node.appendChild(button);
+  }
+
+  // Moderation removed legacy Firestore messages by hiding them for every reader.
+  var hiddenChat = {};
+  var hiddenChatAt = 0;
+  var hiddenChatLoading = false;
+  function syncHiddenChat() {
+    var nodes = document.querySelectorAll('[data-ugc-report="chat_message"]');
+    for (var i = 0; i < nodes.length; i++) {
+      if (hiddenChat[nodes[i].getAttribute('data-ugc-report-id')]) nodes[i].style.display = 'none';
+    }
+    if (!nodes.length || hiddenChatLoading || Date.now() - hiddenChatAt < 15000) return;
+    hiddenChatLoading = true;
+    hiddenChatAt = Date.now();
+    fetch('/api/reports/hidden-chat').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      hiddenChatLoading = false;
+      if (!d) return;
+      hiddenChat = {};
+      (d.ids || []).forEach(function (id) { hiddenChat[id] = true; });
+      syncHiddenChat();
+    }).catch(function () { hiddenChatLoading = false; });
+  }
+
   function decorate(root) {
     var scope = root && root.querySelectorAll ? root : document;
     var nodes = scope.querySelectorAll('[data-ugc-kind][data-ugc-id]:not([data-ugc-done])');
     for (var i = 0; i < nodes.length; i++) {
-      var el = nodes[i];
-      el.setAttribute('data-ugc-done', '1');
-      if (el.getAttribute('data-ugc-mine') === '1') continue;
-      var btn = blockButton(el.getAttribute('data-ugc-kind'), el.getAttribute('data-ugc-id'));
-      var host = el.querySelector('.cee-card-actions, .fbd-actions, .fbd-reply-actions, .pdx-cmt-foot, .pdxdr-postmeta, .pdxdc-post-likes, .pdxus-post-act');
-      if (host) host.appendChild(btn);
-      else el.appendChild(btn);
+      var node = nodes[i];
+      node.setAttribute('data-ugc-done', '1');
+      if (node.getAttribute('data-ugc-mine') === '1') continue;
+      if (node.classList.contains('pdx-cmt-removed')) continue;
+      var kind = node.getAttribute('data-ugc-kind');
+      var id = node.getAttribute('data-ugc-id');
+      if (!ownExistingReport(node)) place(node, reportButton(kind, id));
+      var btn = blockButton(kind, id);
+      place(node, btn);
+    }
+    // District board Mandate rows already identify each proposal.
+    var boardMandates = scope.querySelectorAll('.pdxdb-mandate[data-pdxdb-mandate]:not([data-ugc-report])');
+    for (var m = 0; m < boardMandates.length; m++) {
+      boardMandates[m].setAttribute('data-ugc-report', 'mandate_proposal');
+      boardMandates[m].setAttribute('data-ugc-report-id', boardMandates[m].getAttribute('data-pdxdb-mandate'));
+    }
+    var reportsOnly = scope.querySelectorAll('[data-ugc-report][data-ugc-report-id]:not([data-ugc-report-done])');
+    for (var k = 0; k < reportsOnly.length; k++) {
+      var ro = reportsOnly[k];
+      ro.setAttribute('data-ugc-report-done', '1');
+      var reportHost = ro.classList.contains('pp-card') ? ro.querySelector(':scope > .pp-card-meta') : ro;
+      (reportHost || ro).appendChild(reportButton(ro.getAttribute('data-ugc-report'), ro.getAttribute('data-ugc-report-id')));
     }
     // Community and forum cards/details carry their id on the Report button.
     var flags = scope.querySelectorAll('[data-flag]:not([data-ugc-done]), [data-flag-thread]:not([data-ugc-done])');
     for (var j = 0; j < flags.length; j++) {
       var f = flags[j];
       f.setAttribute('data-ugc-done', '1');
+      if (f.getAttribute('data-ugc-owner') === '1') continue;
       var isForum = f.hasAttribute('data-flag-thread');
       var fid = f.getAttribute(isForum ? 'data-flag-thread' : 'data-flag');
-      var card = f.closest('[data-card], .cee-modal, .fbd-modal') || f.parentNode;
-      if (card && card.querySelector('[data-ugc-mine="1"]')) continue;
       f.parentNode.insertBefore(blockButton(isForum ? 'forum_thread' : 'community_post', fid), f.nextSibling);
     }
+    syncHiddenChat();
+  }
+
+  // ── Moderator queue for shared reports ──────────────────────────────────
+  var modUser = null;
+  var modLoading = false;
+  function loadReportQueue() {
+    var mod = document.getElementById('cee-mod');
+    if (!mod) return;
+    var u = currentUser();
+    var box = document.getElementById('pdx-ugc-mod-reports');
+    if (!u) {
+      if (box) box.parentNode.removeChild(box);
+      modUser = null;
+      return;
+    }
+    modLoading = true;
+    var uid = u.uid;
+    api('/api/reports').then(function (res) {
+      modLoading = false;
+      var now = currentUser();
+      if (!now || now.uid !== uid) return;
+      modUser = uid;
+      box = document.getElementById('pdx-ugc-mod-reports');
+      if (!res.ok) {
+        if (res.status === 401 || res.status === 403) {
+          if (box) box.parentNode.removeChild(box);
+          return;
+        }
+        if (box) box.textContent = 'Could not load reported comments and other content.';
+        return;
+      }
+      if (!box) {
+        box = el('section', 'pdx-ugc-mod');
+        box.id = 'pdx-ugc-mod-reports';
+        box.setAttribute('aria-labelledby', 'pdx-ugc-mod-title');
+        var anchor = document.getElementById('cee-mod-body');
+        if (anchor && anchor.parentNode === mod) mod.insertBefore(box, anchor);
+        else mod.appendChild(box);
+      }
+      box.textContent = '';
+      var list = (res.data && res.data.reports) || [];
+      var h = el('h3', '', 'Reported comments and other content (' + list.length + ')');
+      h.id = 'pdx-ugc-mod-title';
+      box.appendChild(h);
+      if (!list.length) box.appendChild(el('p', '', 'No open reports.'));
+      list.forEach(function (item) {
+        var row = el('div', 'cee-mod-item pdx-ugc-mod-item');
+        var c = item.content;
+        row.appendChild(el('div', 'cee-meta', (KIND_LABELS[item.kind] || item.kind) + ' #' + item.id + (c ? ' · by ' + (c.authorName || 'Anonymous') : '')));
+        if (c) {
+          row.appendChild(el('div', 'pdx-ugc-mod-headline', c.title || ''));
+          if (c.body) row.appendChild(el('p', 'pdx-ugc-mod-text', c.body));
+          if (c.sourceUrl && /^https?:\/\//i.test(c.sourceUrl)) {
+            var a = el('a', 'cee-source', c.sourceUrl);
+            a.href = c.sourceUrl;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            row.appendChild(a);
+          }
+        } else {
+          row.appendChild(el('p', '', 'This content is no longer available.'));
+        }
+        (item.reports || []).forEach(function (r) {
+          row.appendChild(el('div', 'cee-mod-reasons', '🚩 ' + reasonLabel(r.reason) + (r.note ? ' — ' + r.note : '')));
+        });
+        var actions = el('div', 'cee-mod-actions');
+        var remove = el('button', 'cee-btn cee-btn-ghost', 'Remove');
+        var resolve = el('button', 'cee-btn cee-btn-ghost', 'Keep content and resolve');
+        remove.type = 'button';
+        resolve.type = 'button';
+        var error = el('p', 'pdx-ugc-note');
+        error.setAttribute('role', 'status');
+        function act(action) {
+          remove.disabled = true;
+          resolve.disabled = true;
+          postJson('/api/reports/moderate', { kind: item.kind, id: item.id, action: action }).then(function (result) {
+            if (!result.ok) {
+              remove.disabled = false;
+              resolve.disabled = false;
+              error.textContent = (result.data && result.data.error) || 'Could not save that decision.';
+              return;
+            }
+            loadReportQueue();
+          }).catch(function () {
+            remove.disabled = false;
+            resolve.disabled = false;
+            error.textContent = 'Could not save that decision.';
+          });
+        }
+        remove.addEventListener('click', function () { act('remove'); });
+        resolve.addEventListener('click', function () { act('resolve'); });
+        actions.appendChild(remove);
+        actions.appendChild(resolve);
+        row.appendChild(actions);
+        row.appendChild(error);
+        box.appendChild(row);
+      });
+    }).catch(function () {
+      modLoading = false;
+      var failed = document.getElementById('pdx-ugc-mod-reports');
+      if (failed) failed.textContent = 'Could not load reported comments and other content.';
+    });
+  }
+
+  function syncReportQueue() {
+    if (!document.getElementById('cee-mod')) return;
+    var u = currentUser();
+    var uid = u ? u.uid : null;
+    if (!modLoading && uid !== modUser) loadReportQueue();
   }
 
   // ── Composer feedback ───────────────────────────────────────────────────
@@ -281,6 +612,9 @@
     injectStyle();
     decorate(document);
     renderBlockedList();
+    syncReportQueue();
+    var refresh = document.getElementById('cee-mod-refresh');
+    if (refresh) refresh.addEventListener('click', loadReportQueue);
     var pending = false;
     new MutationObserver(function () {
       if (pending) return;
@@ -289,14 +623,15 @@
         pending = false;
         decorate(document);
         if (/^\/me\/?$/.test(location.pathname) && !document.getElementById('pdx-ugc-blocked')) renderBlockedList();
+        syncReportQueue();
       }, 60);
     }).observe(document.body, { childList: true, subtree: true });
     try {
-      if (window.firebase && firebase.auth) firebase.auth().onAuthStateChanged(function () { renderBlockedList(); });
+      if (window.firebase && firebase.auth) firebase.auth().onAuthStateChanged(function () { renderBlockedList(); if (document.getElementById('cee-mod')) loadReportQueue(); });
     } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 
-  window.PDXUgcSafety = { checkText: checkText, REJECT_MESSAGE: REJECT_MESSAGE };
+  window.PDXUgcSafety = { checkText: checkText, REJECT_MESSAGE: REJECT_MESSAGE, openReport: openReport };
 })();

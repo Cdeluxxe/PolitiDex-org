@@ -2559,3 +2559,34 @@ export const pdxUserBlocks = pgTable(
     index("pdx_user_blocks_blocked_uid_idx").on(t.blockedUid),
   ]
 );
+
+// Shared report queue for member content (migration 20270101001211).
+export const pdxUgcReports = pgTable(
+  "pdx_ugc_reports",
+  {
+    id: serial().primaryKey(),
+    kind: text().notNull(),
+    contentId: text("content_id").notNull(),
+    reporterUid: text("reporter_uid").notNull(),
+    reason: text().notNull(),
+    note: text().notNull().default(""),
+    status: text().notNull().default("open"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex("pdx_ugc_reports_kind_content_id_reporter_uid_key").on(t.kind, t.contentId, t.reporterUid),
+    index("pdx_ugc_reports_open_idx").on(t.status, t.createdAt),
+  ]
+);
+
+export const pdxUgcHidden = pgTable(
+  "pdx_ugc_hidden",
+  {
+    kind: text().notNull(),
+    contentId: text("content_id").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex("pdx_ugc_hidden_kind_content_idx").on(t.kind, t.contentId),
+  ]
+);

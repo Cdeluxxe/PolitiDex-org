@@ -243,7 +243,7 @@
         '<div class="cee-card-actions">' +
           '<button class="cee-link-btn" data-open="' + post.id + '">💬 Discuss</button>' +
           '<button class="cee-suggest-cta cee-suggest' + (post.viewerSuggested ? ' done' : '') + '" data-suggest="' + post.id + '" title="' + (post.viewerSuggested ? 'You suggested this for the Evidence Locker' : 'Suggest this post for the curated Evidence Locker') + '">' + suggestInner(post) + '</button>' +
-          '<button class="cee-link-btn cee-flag" data-flag="' + post.id + '">🚩 Report</button>' +
+          '<button class="cee-link-btn cee-flag" data-flag="' + post.id + '"' + (post.mine ? ' data-ugc-owner="1"' : '') + '>🚩 Report</button>' +
         '</div>' +
       '</div>';
   }
@@ -630,7 +630,7 @@
       '<div id="cee-detail-reactions"></div>' +
       '<div class="cee-card-actions">' +
         '<button class="cee-suggest-cta cee-suggest' + (p.viewerSuggested ? ' done' : '') + '" data-suggest="' + p.id + '" title="' + (p.viewerSuggested ? 'You suggested this for the Evidence Locker' : 'Suggest this post for the curated Evidence Locker') + '">' + suggestInner(p) + '</button>' +
-        '<button class="cee-link-btn cee-flag' + (d.viewerFlagged ? ' done' : '') + '" data-flag="' + p.id + '">🚩 ' + (d.viewerFlagged ? 'Reported' : 'Report') + '</button>' +
+        '<button class="cee-link-btn cee-flag' + (d.viewerFlagged ? ' done' : '') + '" data-flag="' + p.id + '"' + (p.mine ? ' data-ugc-owner="1"' : '') + '>🚩 ' + (d.viewerFlagged ? 'Reported' : 'Report') + '</button>' +
       '</div>' +
       '<p class="cee-suggest-hint' + (p.viewerSuggested ? ' ok' : '') + '" id="cee-suggest-msg">' +
         (p.viewerSuggested
@@ -1064,7 +1064,7 @@
       var items = (res.ok && res.data && res.data.promoted) || [];
       if (!items.length) { wrap.style.display = 'none'; return; }
       grid.innerHTML = items.map(function (g) {
-        return '<div class="cee-grad-card">' +
+        return '<div class="cee-grad-card" data-ugc-report="community_promoted" data-ugc-report-id="' + esc(String(g.id)) + '">' +
           '<div class="cee-grad-card-top">' + kindPill(g.kind) + strengthPill(g.strength) +
             (g.categoryKey ? '<span class="cee-pill cee-pill-cat">' + esc(catLabel(g.categoryKey)) + '</span>' : '') + '</div>' +
           '<div class="cee-grad-hl">' + esc(g.headline) + '</div>' +

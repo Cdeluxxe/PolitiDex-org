@@ -154,7 +154,7 @@
           (t.body ? '<div class="fbd-body">' + esc(truncate(t.body, 240)) + '</div>' : '') +
           '<div class="fbd-actions">' +
             '<button class="fbd-link-btn" data-open="' + t.id + '">💬 Discuss</button>' +
-            '<button class="fbd-link-btn fbd-flag" data-flag-thread="' + t.id + '">🚩 Report</button>' +
+            '<button class="fbd-link-btn fbd-flag" data-flag-thread="' + t.id + '"' + (t.mine ? ' data-ugc-owner="1"' : '') + '>🚩 Report</button>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -263,7 +263,7 @@
       '<div style="display:flex;gap:0.85rem;">' +
         voteControl('thread', t.id, t.score, t.viewerVote, false) +
         '<div style="flex:1;min-width:0;">' + (t.body ? '<div class="fbd-body">' + esc(t.body) + '</div>' : '<div class="fbd-body" style="color:#6f938c;">(no body)</div>') +
-          '<div class="fbd-actions"><button class="fbd-link-btn fbd-flag" data-flag-thread="' + t.id + '">🚩 Report</button></div>' +
+          '<div class="fbd-actions"><button class="fbd-link-btn fbd-flag" data-flag-thread="' + t.id + '"' + (t.mine ? ' data-ugc-owner="1"' : '') + '>🚩 Report</button></div>' +
         '</div>' +
       '</div>' +
       '<div class="fbd-replies">' +
