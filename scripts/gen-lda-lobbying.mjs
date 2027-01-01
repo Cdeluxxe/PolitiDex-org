@@ -75,12 +75,15 @@ export async function pullTopic(topic, fromYear, toYear, cacheFile) {
   return Object.values(state.filings);
 }
 
+function decodeEntities(s) {
+  return String(s || "").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/[\u200b\u200c\u200d]/g, "").replace(/â€‹/g, "").trim();
+}
 export const slim = (x) => x.uuid ? x : ({
   uuid: x.filing_uuid, url: x.filing_document_url, type: x.filing_type, typeLabel: x.filing_type_display,
   year: x.filing_year, period: x.filing_period, posted: x.dt_posted,
   income: x.income == null ? null : Number(x.income), expenses: x.expenses == null ? null : Number(x.expenses),
   registrant: x.registrant && x.registrant.name, registrantId: x.registrant && x.registrant.id,
-  client: x.client && x.client.name, clientId: x.client && x.client.id, clientDesc: (x.client && x.client.general_description) || "",
+  client: x.client && x.client.name, clientId: x.client && x.client.id, clientDesc: decodeEntities((x.client && x.client.general_description) || ""),
   activities: (x.lobbying_activities || []).map((a) => ({ code: a.general_issue_code, text: a.description || "" })),
 });
 
@@ -128,20 +131,28 @@ export function buildTopic(topic, raw) {
   const hits = all.filter((f) => matchingActivities(f, topic).length);
   const reports = dedupeReports(hits);
   const byClient = new Map();
+  const allByClient = new Map();
+  for (const f of hits) {
+    const k = f.client || "(no client)";
+    if (!allByClient.has(k)) allByClient.set(k, []);
+    allByClient.get(k).push(f);
+  }
   for (const f of reports) {
     const k = f.client || "(no client)";
     if (!byClient.has(k)) byClient.set(k, []);
     byClient.get(k).push(f);
   }
+  // A client that filed only a registration still lobbied, so keep it with no reported amount.
+  for (const k of allByClient.keys()) if (!byClient.has(k)) byClient.set(k, []);
   const clients = [...byClient.entries()].map(([name, fs_]) => {
     fs_.sort((a, b) => (a.year - b.year) || String(a.period).localeCompare(String(b.period)));
     const amount = fs_.reduce((s, f) => s + (f.income != null ? f.income : f.expenses != null ? f.expenses : 0), 0);
     const texts = [];
     for (const f of fs_) for (const a of matchingActivities(f, topic)) { const t = a.text.replace(/\s+/g, " ").trim(); if (!texts.includes(t)) texts.push(t); }
-    const row = { name, desc: fs_[0].clientDesc, amount: Math.round(amount), reports: fs_.length,
-      ...positionOf(fs_, topic),
+    const row = { name, desc: (fs_[0] || (allByClient.get(name) || [])[0] || {}).clientDesc || "", amount: Math.round(amount), reports: fs_.length,
+      ...positionOf(allByClient.get(name) || fs_, topic),
       excerpts: texts.slice(0, 3).map((t) => t.slice(0, 300)),
-      filings: fs_.map((f) => ({ url: f.url, year: f.year, period: f.period, type: f.typeLabel, registrant: f.registrant,
+      filings: [...fs_, ...(allByClient.get(name) || []).filter((f) => !fs_.includes(f))].map((f) => ({ url: f.url, year: f.year, period: f.period, type: f.typeLabel, registrant: f.registrant,
         amount: f.income != null ? f.income : f.expenses, amountKind: f.income != null ? "income" : f.expenses != null ? "expenses" : null })) };
     const ind = industryOf(row, topic.industryChecks);
     if (ind.length) row.industries = ind;

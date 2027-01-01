@@ -28,11 +28,11 @@
       "textRules": [
         {
           "position": "for_tariffs",
-          "pattern": "\\b(support|supports|supported|supporting|in favor of|favour of)\\b.{0,80}\\b(tariffs?|section 232)\\b"
+          "pattern": "(advocated for the maintenance and strengthening of steel section 232 tariffs|in support of the section 232 tariffs|support for administrations increase of tariffs)"
         },
         {
           "position": "against_tariffs",
-          "pattern": "\\b(oppose|opposes|opposed|opposing|against|relief from|exemption from|exemptions from)\\b.{0,80}\\b(tariffs?|section 232)\\b"
+          "pattern": "(advocate against new tariffs|lobbied against tariffs|oppose increased tariffs|opposition to proposed and existing tariffs|lobbied against excessive protectionary tariffs|advocating for tariff removal|relief from baseline and retaliatory tariffs)"
         }
       ],
       "placements": [
@@ -64,11 +64,11 @@
       "textRules": [
         {
           "position": "for_ban",
-          "pattern": "clos(e|ing) the (\"|“)?hemp (\"|”)? ?loophole|closing the loophole for hemp|support.{0,40}(ban|limit).{0,40}hemp"
+          "pattern": "closing the loophole for hemp|supporting efforts to close farm bill loophole|advocating for (the \"miller amendment\" \\()?prohibition on hemp-derived intoxicants|advocating for a prohibition on hemp-derived intoxicants|prohibiting hemp intoxicants"
         },
         {
           "position": "against_or_delay",
-          "pattern": "(oppose|against|delay|repeal).{0,60}(hemp ban|ban on hemp|hemp.{0,20}ban)|delay.{0,40}(effective|implementation)"
+          "pattern": "h\\.r\\. 5371 opposition: remove hemp-restricting language"
         }
       ],
       "clientSides": {},
@@ -77,7 +77,7 @@
         {
           "key": "pharma_medical",
           "label": "Pharmaceutical or medical industry",
-          "pattern": "pharma|pharmaceutical|drug manufactur|biotech|medical device|medical industr|medicine|health care products|healthcare products"
+          "pattern": "pharmaceutical|biopharmaceutical"
         }
       ],
       "record": {
@@ -89,7 +89,7 @@
         "provisionText": "Sec. 781. Effective 365 days after the enactment of this Act, Section 297A of the Agricultural Marketing Act of 1946 (7 U.S.C. 1639o) is amended",
         "limit": "0.4 milligrams combined total per container of total tetrahydrocannabinols (including tetrahydrocannabinolic acid) and other cannabinoids with similar effects",
         "enacted": "2025-11-12",
-        "effectiveNote": "The enrolled text makes Section 781 effective 365 days after enactment. The President signed the Act on November 12, 2025.",
+        "effectiveNote": "Section 781 of Public Law 119-37 is effective 365 days after enactment; the Act was signed November 12, 2025. Public Law 119-103 (H.R. 6500, signed September 2, 2026), section 2019, provides that until December 11, 2026, those amendments apply only to the products described in paragraphs (1)(C)(ii)(I) and (1)(C)(iv)(I) of the amended hemp definition.",
         "textUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr5371enr/html/BILLS-119hr5371enr.htm",
         "houseTextUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr5371eh/html/BILLS-119hr5371eh.htm",
         "sponsor": {
@@ -5890,7 +5890,8 @@
               ]
             }
           }
-        ]
+        ],
+        "laterLawUrl": "https://www.govinfo.gov/content/pkg/PLAW-119publ103/html/PLAW-119publ103.htm"
       },
       "placements": [
         {

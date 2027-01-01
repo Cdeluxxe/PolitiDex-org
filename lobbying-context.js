@@ -23,6 +23,7 @@
     return '<a href="' + esc(f.url) + '" target="_blank" rel="noopener noreferrer">' + esc(f.year + ' ' + periodLabel(f.period)) + ' · ' + esc(f.type || '') +
       (f.registrant ? ' · filed by ' + esc(f.registrant) : '') + (f.amount != null ? ' · ' + money(f.amount) : '') + ' ↗</a>';
   }
+  var SHOW_LIMIT = 25;
   function clientHtml(c) {
     var h = '<li class="pdxlb-client" data-pdxlb-client="' + esc(c.name) + '"><div><b>' + esc(c.name) + '</b>' +
       (c.desc ? ' <span class="pdxlb-desc">(' + esc(c.desc) + ')</span>' : '') + ' · ' + money(c.amount) +
@@ -60,7 +61,7 @@
     if (!rec) return '';
     var h = '<div class="pdxlb-record" data-pdxlb-record="1"><div class="pdxlb-side-h"><b>The provision, the sponsor of the spending bill, and the votes</b></div>';
     h += '<p class="pdxlb-note">' + esc(rec.provision) + ' of ' + esc(rec.bill) + ', ' + esc(rec.law) + '. ' + esc(rec.limit) + '. ' + esc(rec.effectiveNote) +
-      ' <a href="' + esc(rec.textUrl) + '" target="_blank" rel="noopener noreferrer">Enrolled text ↗</a></p>';
+      ' <a href="' + esc(rec.textUrl) + '" target="_blank" rel="noopener noreferrer">Enrolled text ↗</a>' + (rec.laterLawUrl ? ' <a href="' + esc(rec.laterLawUrl) + '" target="_blank" rel="noopener noreferrer">Public Law 119-103 ↗</a>' : '') + '</p>';
     if (rec.sponsor) h += '<p class="pdxlb-note"><b>Sponsor of the spending bill:</b> ' + esc(rec.sponsor.name) + '. ' + esc(rec.sponsor.role) + '</p>';
     if (rec.originNote) h += '<p class="pdxlb-note">' + esc(rec.originNote) + ' <a href="' + esc(rec.houseTextUrl) + '" target="_blank" rel="noopener noreferrer">House-passed text ↗</a></p>';
     (rec.rolls || []).forEach(function (r) {
@@ -86,7 +87,7 @@
       var list = t.clients.filter(function (c) { return (c.position || 'unclear') === p.key; });
       if (!list.length) return;
       h += '<div class="pdxlb-side" data-pdxlb-side="' + esc(p.key) + '"><div class="pdxlb-side-h"><b>' + esc(p.label) + '</b> (' + list.length + ')</div><ul>' +
-        list.map(clientHtml).join('') + '</ul></div>';
+        list.slice(0, SHOW_LIMIT).map(clientHtml).join('') + (list.length > SHOW_LIMIT ? '<li class="pdxlb-note">Showing the ' + SHOW_LIMIT + ' clients with the largest reported amounts in this group, of ' + list.length + '.</li>' : '') + '</ul></div>';
     });
     h += industryHtml(t);
     h += recordHtml(t.record);
