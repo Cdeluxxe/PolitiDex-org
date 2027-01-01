@@ -22226,7 +22226,7 @@
     'H.B. 507|2026GS|dev_district_finance':
       'Created regionally significant development zones that capture property tax increment and let their agencies issue bonds.',
     'H.B. 507|2026GS|datacenter_growth':
-      'Barred local tax-increment incentives to large load data centers starting May 6, 2027, with exceptions.',
+      'Barred local tax-increment incentives to large load data centers starting May 6, 2027, with exceptions like giving up to 80% of energy tax.',
     'H.B. 507|2026GS|datacenter_power':
       'Let counties levy an energy excise tax of up to 6% on large load customers and qualifying data centers on unincorporated land.',
     'H.B. 507|2026GS|gov_transparency':
@@ -22234,7 +22234,7 @@
     'H.B. 507|2026GS|enviro_energy':
       'Narrowed the bar on county and city incentives for baseload power projects outside energy development zones to nuclear projects.',
     'H.B. 507|2026GS|lower_taxes':
-      'Made the excise tax in addition to any sales and use tax.',
+      'Let counties tax power used by data centers and other huge power users up to 6%, on top of sales tax, giving up to 80% back as incentives.',
     // DATA CENTER KEYS (Dec 2026). New sides on datacenter_water, datacenter_power and datacenter_growth
     // (migration 20270101001023). No score, weight or key is read from here.
     'H.R. 9825|119|datacenter_water':
