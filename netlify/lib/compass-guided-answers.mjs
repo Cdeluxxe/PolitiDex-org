@@ -565,6 +565,8 @@ export function attachCompassGuidedAnswer(result, ctx = {}) {
   if (!result || typeof result !== "object") return result;
   if (result.interrupted || result.fallback_to_manual || result.mode === "manual") return result;
   if (result.guest_capped || result.account_capped) return result;
+  // Tier-tab turns (items 4 + 8) drive the Word vs Action tab action themselves.
+  if (result.wva_tier) return result;
   if (result.stage_directions && (result.stage_directions.guided_answer || result.stage_directions.start_walkthrough || result.stage_directions.cursor_action)) {
     return result;
   }

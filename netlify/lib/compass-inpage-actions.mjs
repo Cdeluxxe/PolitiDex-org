@@ -148,6 +148,7 @@ export const COMPASS_INPAGE_ACTIONS = Object.freeze({
 
   me_tab: { page: "/me", kind: "click", values: oneOf(Object.keys(COMPASS_ME_TABS)), label: "PersonalDex section" },
   person_lens: { page: "/p/", kind: "click", values: oneOf(["all", "bundled", "board"]), label: "Word vs Action lens" },
+  person_wva_tier: { page: "/p/", kind: "click", values: oneOf(["contradicted", "mostly_contradicts", "mixed", "mostly_backed", "backed_up"]), label: "Word vs Action issue-by-issue tier tab" },
 
   sunlight_section: {
     page: "/sunlight", kind: "scroll", values: oneOf(Object.keys(COMPASS_SUNLIGHT_SECTIONS)), label: "Sunlight chapter",

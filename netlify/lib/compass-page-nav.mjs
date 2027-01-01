@@ -278,9 +278,9 @@ export function resolveCompassPoliticianIssueNavigation(text, index = defaultCom
   if (topic) {
     reply = "Opening " + possessive(name) + " page at " + topic.phrase + " in All Issues by Topic.";
   } else if (wantsAlignsFilter && topAligned.length) {
-    reply = possessive(name) + " record most aligns on " + formatTopicList(topAligned) + ". Opening All Issues by Topic filtered to Aligns.";
+    reply = "Opening " + possessive(name) + " Word vs Action card to see where their record backs up what they said.";
   } else if (wantsAlignsFilter) {
-    reply = "Opening " + possessive(name) + " page at All Issues by Topic filtered to Aligns so you can see where their record lines up.";
+    reply = "Opening " + possessive(name) + " Word vs Action card to see where their record backs up what they said.";
   } else {
     reply = "Opening " + possessive(name) + " page at All Issues by Topic so you can see where they stand.";
   }
@@ -457,4 +457,150 @@ export function stripFalseCompassOpenedClaim(turn) {
     .replace(/\bOpening\b/g, "Here is")
     .replace(/\bopening\b/g, "here is");
   return { ...turn, reply };
+}
+
+// ── Items 4 + 8 (Colt, Dec 31 2026 videos): Word vs Action tier tabs ─────────
+// "Which issue is Trump most aligned with or conflicts with the most?" and
+// "open the Says one thing, does another tab" go to the Word vs Action card's
+// Issue by issue tabs, ranked by the actual per-topic match percentages on the
+// default lens (db/compass-wva-scores.json), and use the five-tier ladder
+// wording site-wide instead of "Aligns" / "Cuts against".
+import WVA_SCORES_TIERS from "../../db/compass-wva-scores.json" with { type: "json" };
+
+export const COMPASS_WVA_TIERS = Object.freeze([
+  { token: "backed_up", label: "Backed up", min: 85 },
+  { token: "mostly_backed", label: "Mostly backs it up", min: 70 },
+  { token: "mixed", label: "Mixed record", min: 50 },
+  { token: "mostly_contradicts", label: "Mostly contradicts", min: 30 },
+  { token: "contradicted", label: "Says one thing, does another", min: 0 },
+]);
+
+export function compassWvaTierForPct(pct) {
+  const n = Number(pct);
+  for (const t of COMPASS_WVA_TIERS) if (n >= t.min) return t;
+  return COMPASS_WVA_TIERS[COMPASS_WVA_TIERS.length - 1];
+}
+
+function tierIssueLabel(key) {
+  const labels = (SHARE_INDEX_FIX6 && SHARE_INDEX_FIX6.issues) || {};
+  const RESULT_LABELS = { result_grocery_prices: "Grocery prices promise", result_gas_prices: "Gas prices promise", result_end_ukraine_war: "Promise to end the Ukraine war" };
+  if (RESULT_LABELS[key]) return RESULT_LABELS[key];
+  if (!labels[key] && key.startsWith("result_")) return "Promised result: " + key.slice(7).replace(/_/g, " ");
+  return String(labels[key] || key.replace(/_/g, " ")).replace(/^[^\p{L}\p{N}]+/u, "").trim();
+}
+
+export function compassWvaTopicRanking(pid) {
+  const person = WVA_SCORES_TIERS && WVA_SCORES_TIERS.people && WVA_SCORES_TIERS.people[pid];
+  const topics = person && person.topics && typeof person.topics === "object" ? person.topics : null;
+  if (!topics) return [];
+  const rows = [];
+  for (const [key, v] of Object.entries(topics)) {
+    const pct = Array.isArray(v) ? Number(v[0]) : Number(v);
+    const tested = Array.isArray(v) ? Number(v[1]) : 1;
+    if (!Number.isFinite(pct) || !(tested > 0)) continue;
+    rows.push({ key, pct, tested, label: tierIssueLabel(key) });
+  }
+  rows.sort((a, b) => b.pct - a.pct || b.tested - a.tested || a.label.localeCompare(b.label));
+  return rows;
+}
+
+function tierList(rows) {
+  return formatTopicList(rows.map((r) => r.label + " (" + Math.round(r.pct) + "%, " + compassWvaTierForPct(r.pct).label + ")"));
+}
+
+const TIER_TAB_PHRASES = [
+  ["contradicted", /\b(says one thing,? (?:and )?does another|said one thing)\b/],
+  ["mostly_contradicts", /\bmostly contradicts\b/],
+  ["mixed", /\bmixed record\b/],
+  ["mostly_backed", /\bmostly backs (?:it )?up\b/],
+  ["backed_up", /\bbacked up\b/],
+];
+
+function tierTurn(reply, pid, name, token) {
+  const route = "/p/" + pid + "#word-vs-action";
+  const tier = COMPASS_WVA_TIERS.find((t) => t.token === token);
+  return {
+    ...baseTurn(reply, {
+      navigate: { route, label: name + " · Word vs Action" },
+      action: { id: "person_wva_tier", page: "/p/", value: token },
+      page_nav: { kind: "person", collapse: true, scroll: "wva_tier" },
+    }),
+    entity_jump: { status: "match", kind: "person_wva_tier", route, tier: token },
+    wva_tier: { pid, tier: token, label: tier ? tier.label : token },
+  };
+}
+
+function profilePidFromManifest(pageManifest) {
+  const path = pageManifest && typeof pageManifest.path === "string" ? pageManifest.path : "";
+  const m = /^\/p\/([a-z0-9_]+)/i.exec(path);
+  return m ? m[1].toLowerCase() : "";
+}
+
+export function resolveCompassWvaTierTurn(text, pageManifest = null, index = defaultCompassEntityIndex()) {
+  const raw = String(text || "").trim();
+  if (!raw || raw.length > 260) return null;
+  const t = norm(raw);
+  if (/\b(compare|versus|vs\.?|sunlight)\b/.test(t) && !/word vs\.? action/.test(t)) return null;
+  if (FIRST_PERSON_RE.test(t)) return null;
+
+  let pid = "";
+  let name = "";
+  const found = findPerson(raw, index);
+  if (found && found.many) return null;
+  if (found && found.person) { pid = found.person.pid; name = found.person.name || found.phrase; }
+  if (!pid) {
+    pid = profilePidFromManifest(pageManifest);
+    if (pid) {
+      const people = (SHARE_INDEX_FIX6 && SHARE_INDEX_FIX6.people) || {};
+      const p = people[pid];
+      name = (p && (p.n || p.name)) || pid.replace(/_/g, " ");
+    }
+  }
+  if (!pid || !/^[a-z0-9_]{1,80}$/.test(pid)) return null;
+
+  // Explicit tab request: "open the Says one thing, does another tab".
+  if (/\b(tab|bucket|tier)\b/.test(t) && /\b(open|show|switch|go|see|jump|take|pull)\b/.test(t)) {
+    for (const [token, re] of TIER_TAB_PHRASES) {
+      if (re.test(t)) {
+        const tier = COMPASS_WVA_TIERS.find((x) => x.token === token);
+        return tierTurn("Here is the " + tier.label + " tab on " + possessive(name) + " Word vs Action card, under Issue by issue.", pid, name, token);
+      }
+    }
+  }
+
+  const asksBest = /\b(most(ly)?\s+align\w*|align\w*\s+(the\s+)?most|best\s+align\w*|most\s+consistent|backs?\s+(it\s+)?up\s+(the\s+)?most|most\s+backed|strongest)\b/.test(t);
+  const asksWorst = /\b(conflicts?|conflicting|contradict\w*|clash\w*|cuts?\s+against|worst|least\s+align\w*|most\s+inconsistent)\b/.test(t);
+  if (!asksBest && !asksWorst) return null;
+  if (!/\b(issues?|topics?|record|stances?|word|align\w*)\b/.test(t)) return null;
+
+  const ranked = compassWvaTopicRanking(pid);
+  if (!ranked.length) {
+    const token = asksWorst && !asksBest ? "contradicted" : "backed_up";
+    const tier = COMPASS_WVA_TIERS.find((x) => x.token === token);
+    return tierTurn("Opening the " + tier.label + " tab on " + possessive(name) + " Word vs Action card, under Issue by issue.", pid, name, token);
+  }
+  const top = ranked[0].pct;
+  const bottom = ranked[ranked.length - 1].pct;
+  const best = ranked.filter((r) => r.pct === top).slice(0, 3);
+  const worst = ranked.filter((r) => r.pct === bottom).slice(-3);
+  const bestTier = compassWvaTierForPct(top);
+  const worstTier = compassWvaTierForPct(bottom);
+
+  if (asksBest && asksWorst) {
+    const token = worstTier.token;
+    return tierTurn(
+      possessive(name) + " record backs up " + tierList(best) + " the most, and conflicts most on " + tierList(worst) +
+      ", ranked by each topic's actual match percentage on the default lens. Opening the " + worstTier.label + " tab on the Word vs Action card.",
+      pid, name, token);
+  }
+  if (asksWorst) {
+    return tierTurn(
+      possessive(name) + " record conflicts most on " + tierList(worst) + ", the lowest topic match " + (worst.length > 1 ? "percentages" : "percentage") +
+      " on the default lens. Opening the " + worstTier.label + " tab on the Word vs Action card.",
+      pid, name, worstTier.token);
+  }
+  return tierTurn(
+    possessive(name) + " record is most backed up on " + tierList(best) + ", the highest topic match " + (best.length > 1 ? "percentages" : "percentage") +
+    " on the default lens. Opening the " + bestTier.label + " tab on the Word vs Action card.",
+    pid, name, bestTier.token);
 }

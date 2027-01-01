@@ -51,7 +51,7 @@ import { validateGuidedAnswer, attachCompassGuidedAnswer, buildOfflineBillOrIssu
 import { enrichVoteNavigationTurn } from "./compass-site-knowledge-p2.mjs";
 import { recordDemandGap } from "./compass-demand-gaps.mjs";
 import { logCompassFriction } from "./compass-friction-gaps.mjs";
-import { buildCompassMyRepsTurn, buildCompassSunlightPageTurn, resolveCompassPoliticianIssueNavigation, annotateCompassPageNav, resolveCompassIssueFileNavigation, stripFalseCompassOpenedClaim } from "./compass-page-nav.mjs";
+import { buildCompassMyRepsTurn, buildCompassSunlightPageTurn, resolveCompassPoliticianIssueNavigation, resolveCompassWvaTierTurn, annotateCompassPageNav, resolveCompassIssueFileNavigation, stripFalseCompassOpenedClaim } from "./compass-page-nav.mjs";
 
 export { COMPASS_SITE_MAP, COMPASS_ROUTE_ALIASES, resolveCompassSiteRoute } from "./compass-site-map.mjs";
 
@@ -72,7 +72,7 @@ export const MAX_MESSAGE_CHARS = 2000;
 export const MAX_HISTORY_TURNS = 24;
 export const MAX_AUDIO_BASE64_BYTES = 4 * 1024 * 1024; // ~3 MB raw audio
 export const MAX_SUGGESTED_TOPICS = 4;
-export const MAX_MANIFEST_TARGETS = 24;
+export const MAX_MANIFEST_TARGETS = 36;
 export const MAX_WALKTHROUGH_STEPS = 8;
 export const ALLOWED_WALKTHROUGH_ACTIONS = new Set(["tap", "hover"]);
 export const MIN_WALKTHROUGH_WAIT_MS = 250;
@@ -120,7 +120,11 @@ export function sanitizePageManifest(raw) {
     targets.push({ id, label, kind, teachable, visible, ...(rect ? { rect } : {}) });
   }
   const bill = sanitizeClientBillContext(raw.bill);
-  if (!targets.length && !bill) return null;
+  const lensToggles = (Array.isArray(raw.lensToggles) ? raw.lensToggles : [])
+    .filter((x) => x && typeof x === "object" && typeof x.label === "string" && x.label.trim())
+    .slice(0, 6)
+    .map((x) => ({ label: x.label.replace(/\s+/g, " ").trim().slice(0, 80), active: Boolean(x.active) }));
+  if (!targets.length && !bill && !lensToggles.length) return null;
   const path = String(raw.path || "/").replace(/[^a-zA-Z0-9/_?#=&.%-]/g, "").slice(0, 120) || "/";
   const title = String(raw.title || "").replace(/[\r\n]+/g, " ").trim().slice(0, 100);
   const vp = raw.viewport && typeof raw.viewport === "object"
@@ -129,11 +133,12 @@ export function sanitizePageManifest(raw) {
         h: Math.max(0, Math.round(Number(raw.viewport.h) || 0)),
       }
     : null;
-  return { path, ...(title ? { title } : {}), ...(vp ? { viewport: vp } : {}), targets, ...(bill ? { bill } : {}) };
+  return { path, ...(title ? { title } : {}), ...(vp ? { viewport: vp } : {}), targets, ...(bill ? { bill } : {}), ...(lensToggles.length ? { lensToggles } : {}) };
 }
 
 export function pageManifestBlock(manifest) {
-  if (!manifest || !Array.isArray(manifest.targets) || !manifest.targets.length) return "";
+  if (!manifest || !Array.isArray(manifest.targets)) return "";
+  if (!manifest.targets.length && !(Array.isArray(manifest.lensToggles) && manifest.lensToggles.length)) return "";
   const lines = [
     "SPATIAL STAGE DIRECTIONS (OPTIONAL):",
     '- You may include an optional "stage_directions" object in your JSON reply to glide beside, gaze toward, spotlight, or scroll to a visible landmark on the page (or politely open a tab/section when the visitor asks you to show them).',
@@ -145,6 +150,10 @@ export function pageManifestBlock(manifest) {
     "",
     `VISIBLE PAGE MANIFEST (path: ${manifest.path || "/"}${manifest.viewport ? `, viewport: ${manifest.viewport.w}x${manifest.viewport.h}` : ""}):`,
   ];
+  if (Array.isArray(manifest.lensToggles) && manifest.lensToggles.length) {
+    lines.push("WORD VS ACTION LENS TOGGLE ON THIS PAGE (read these exact labels; never guess the toggle wording): " +
+      manifest.lensToggles.map((x) => `"${x.label}"${x.active ? " (selected)" : ""}`).join(" | "));
+  }
   for (const t of manifest.targets) {
     const vis = t.visible ? "visible" : "offscreen";
     const teach = t.teachable ? ", teachable" : "";
@@ -1088,6 +1097,10 @@ async function handleAgentRequestCore(body, deps) {
   // turned into an "Opening ..." jump. A question this path cannot answer
   // returns null and keeps its existing jump or Q&A path.
   if (mode !== "voice" && typeof effectiveTypedMessage === "string") {
+    const tierTurn = resolveCompassWvaTierTurn(effectiveTypedMessage, activeManifest);
+    if (tierTurn) return { ...tierTurn, transcript: null, budget: budgetEval };
+  }
+  if (mode !== "voice" && typeof effectiveTypedMessage === "string") {
     const direct = await directAnswerTurn(effectiveTypedMessage, null, budgetEval, deps, body?.history);
     if (direct) return direct;
   }
@@ -1180,6 +1193,10 @@ async function handleAgentRequestCore(body, deps) {
   // Politician / bill jumps (spoken), checked on the transcript.
   // Spoken person/stance questions are answered in chat the same way, ahead of
   // the spoken page jumps.
+  if (mode === "voice") {
+    const tierTurn = resolveCompassWvaTierTurn(userText, body?.pageManifest || body?.page_manifest || null);
+    if (tierTurn) return { ...tierTurn, transcript, budget: budgetEval };
+  }
   if (mode === "voice") {
     const direct = await directAnswerTurn(userText, transcript, budgetEval, deps, body?.history);
     if (direct) return direct;

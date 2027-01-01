@@ -3059,6 +3059,35 @@
     return true;
   }
 
+  // Item 9 (Colt, Dec 31 2026): questions about the Word vs Action lens toggle
+  // are answered from the toggle labels actually rendered on this profile.
+  function lensToggleAnswer(text) {
+    var t = String(text || '').toLowerCase();
+    if (!/\b(toggle|switch|buttons?|tabs?|options?|lens|lenses)\b/.test(t)) return null;
+    if (!/\b(all actions|all votes|bills signed|bills|word verse|word vs|lens|lenses|toggle)\b/.test(t)) return null;
+    if (!/\b(what|which|mean|means|difference|wording|say|says|label|labels|about|explain|does|do)\b/.test(t)) return null;
+    if (/^\s*(switch|change|use)\b/.test(t)) return null;
+    var list = collectLensToggleLabels();
+    if (list.length < 2) return null;
+    var names = list.map(function (x) { return '\u201c' + x.label.replace(/\s*\d+(\.\d+)?%.*$/, '').trim() + '\u201d'; });
+    var sel = list.filter(function (x) { return x.active; })[0];
+    var joined = names.length === 2 ? names[0] + ' and ' + names[1] : names.slice(0, -1).join(', ') + ', and ' + names[names.length - 1];
+    var reply = 'The Word vs Action toggle on this page has ' + names.length + ' options: ' + joined + '.' +
+      (sel ? ' Right now ' + '\u201c' + sel.label.replace(/\s*\d+(\.\d+)?%.*$/, '').trim() + '\u201d is selected.' : '') +
+      ' Each option scores the same words against a different slice of the official record.';
+    return reply;
+  }
+  function answerLensToggleLocally(text, spoken) {
+    var reply = null;
+    try { reply = lensToggleAnswer(text); } catch (e) { reply = null; }
+    if (!reply) return false;
+    appendMessage('compass', reply);
+    noteCompassClientReply(reply);
+    speak(reply, spoken ? afterSpokenReply : null);
+    if (!spoken) setState('idle');
+    return true;
+  }
+
   function sendText(text) {
     text = String(text || '').trim();
     if (!text) return;
@@ -3089,6 +3118,7 @@
     var navIntent = detectClientNavigationIntent(text);
     if (navIntent) { executeClientNavigation(navIntent, false); return; }
     var pnFallback = detectClientPageNavFallback(text);
+    if (answerLensToggleLocally(text, false)) return;
     setState('thinking');
     startTurnAck(text);
     var sgReply = buildLocalCompassReply(text);
@@ -3340,6 +3370,7 @@
     var navIntent = detectClientNavigationIntent(text);
     if (navIntent) { executeClientNavigation(navIntent, true); return; }
     var pnFallback = detectClientPageNavFallback(text);
+    if (answerLensToggleLocally(text, true)) return;
     setState('thinking');
     setMicUi(voiceLoop ? 'busy' : 'idle');
     startTurnAck(text);
@@ -3926,14 +3957,51 @@
     return 'Section';
   }
 
+  // Item 5 (Colt, Dec 31 2026): anchor the "Showing:" pill to the real target's
+  // current viewport rect. The pill is position: fixed, so page scroll offsets,
+  // a scroll-locked (position: fixed) body and inner scroll containers no longer
+  // shift it into the gap beside the target. Tabs are re-measured on every
+  // scroll / resize / layout change while the highlight is up.
+  function pillAnchorElement(el) {
+    if (!el) return el;
+    try {
+      if (el.matches && el.matches('.pdxwa-oc-seg, [role="tablist"]')) {
+        var on = el.querySelector('[role="tab"][aria-selected="true"], [role="tab"].is-on');
+        if (on) return on;
+      }
+    } catch (e) {}
+    return el;
+  }
   function placePill() {
     if (!pillEl || !pillTarget) return;
-    var r = pillTarget.getBoundingClientRect();
-    var top = r.top + (root.pageYOffset || doc.documentElement.scrollTop || 0) - 8;
-    var left = r.left + (root.pageXOffset || doc.documentElement.scrollLeft || 0) + Math.min(r.width / 2, 180);
-    pillEl.style.top = Math.max(4, top) + 'px';
-    pillEl.style.left = left + 'px';
+    var anchor = pillAnchorElement(pillTarget);
+    if (anchor !== pillTarget && anchor) pillTarget = anchor;
+    if (!anchor || !anchor.getBoundingClientRect || !anchor.isConnected) return;
+    var r = anchor.getBoundingClientRect();
+    if (!r.width && !r.height) return;
+    var vw = root.innerWidth || (doc.documentElement && doc.documentElement.clientWidth) || 1024;
+    var pw = pillEl.offsetWidth || 120;
+    var ph = pillEl.offsetHeight || 24;
+    var cx = r.left + r.width / 2;
+    var left = Math.max(pw / 2 + 4, Math.min(vw - pw / 2 - 4, cx));
+    var top = r.top - 6;
+    if (top - ph < 4) {
+      // Not enough room above: sit just below the target instead of off-screen.
+      pillEl.classList.add('is-below');
+      top = r.bottom + 6 + ph;
+    } else {
+      pillEl.classList.remove('is-below');
+    }
+    pillEl.style.position = 'fixed';
+    pillEl.style.top = Math.round(top) + 'px';
+    pillEl.style.left = Math.round(left) + 'px';
   }
+
+
+  try {
+    root.addEventListener('scroll', function () { if (pillEl) placePill(); }, { capture: true, passive: true });
+    if (root.visualViewport) root.visualViewport.addEventListener('resize', function () { if (pillEl) placePill(); });
+  } catch (e) {}
 
   var teachState = null;
 
@@ -5271,6 +5339,23 @@
     });
   }
 
+  // Item 9: the actual Word vs Action lens toggle labels rendered on this page.
+  function collectLensToggleLabels() {
+    var out = [];
+    try {
+      var btns = doc.querySelectorAll('button[data-pdxv3-lens], button[data-lens], button[data-bill-lens], .pdx-wva-lens-btn');
+      for (var i = 0; i < btns.length && out.length < 6; i++) {
+        var b = btns[i];
+        if (ui && ui.root && ui.root.contains(b)) continue;
+        var label = String(b.getAttribute('aria-label') || b.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+        if (!label) continue;
+        var active = b.classList.contains('is-active') || b.getAttribute('aria-pressed') === 'true' || b.getAttribute('aria-selected') === 'true';
+        out.push({ label: label, active: active });
+      }
+    } catch (e) {}
+    return out;
+  }
+
   function collectPageManifest() {
     var targets = [];
     var seen = {};
@@ -5282,6 +5367,11 @@
       '#pdx-eye',
       '#pdx-home-destinations a[href]',
       '[role="tab"]',
+      '.pdxwa-oc-tab',
+      'button[data-pdxv3-lens]',
+      '.pdxv3-lens-btn',
+      'button[data-lens]',
+      'button[data-bill-lens]',
       'main section[id]',
       'article[id]'
     ];
@@ -5291,6 +5381,20 @@
       if (!visible(el)) return;
       var explicitTarget = el.getAttribute('data-compass-target') || '';
       var id = explicitTarget || el.id || '';
+      var interactive = false;
+      if (!id && el.getAttribute('data-pdxwa-seg') && el.classList.contains('pdxwa-oc-tab')) {
+        id = (el.id || ('wva-tier-' + el.getAttribute('data-pdxwa-seg')));
+        interactive = true;
+      }
+      if (!id && el.hasAttribute('data-pdxv3-lens')) {
+        id = 'wva-lens-' + el.getAttribute('data-pdxv3-lens');
+        interactive = true;
+      }
+      if (!id && (el.hasAttribute('data-lens') || el.hasAttribute('data-bill-lens'))) {
+        id = 'wva-lens-' + (el.getAttribute('data-lens') || el.getAttribute('data-bill-lens'));
+        interactive = true;
+      }
+      if (el.classList && (el.classList.contains('pdxwa-oc-tab') || el.classList.contains('pdxv3-lens-btn'))) interactive = true;
       if (!id) return;
       id = String(id).trim().slice(0, 80);
       if (!id || seen[id]) return;
@@ -5302,7 +5406,7 @@
         el.textContent || id;
       label = String(label || id).replace(/\s+/g, ' ').trim().slice(0, 96);
       var tag = (el.tagName || '').toLowerCase();
-      var kind = el.getAttribute('role') === 'tab' ? 'tab'
+      var kind = (el.getAttribute('role') === 'tab' || (el.classList && el.classList.contains('pdxwa-oc-tab'))) ? 'tab'
         : tag === 'button' ? 'button'
         : tag === 'input' || tag === 'textarea' || tag === 'select' ? 'input'
         : tag === 'a' ? 'link'
@@ -5312,7 +5416,8 @@
         id: id,
         label: label,
         kind: kind,
-        teachable: Boolean(explicitTarget),
+        teachable: Boolean(explicitTarget) || interactive,
+        interactive: interactive || tag === 'button' || tag === 'a' || el.getAttribute('role') === 'tab',
         visible: vis,
         rect: { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) }
       });
@@ -5322,8 +5427,9 @@
       for (var j = 0; j < list.length; j++) addEl(list[j]);
     }
     targets.sort(function (a, b) {
-      if (a.teachable !== b.teachable) return a.teachable ? -1 : 1;
       if (a.visible !== b.visible) return a.visible ? -1 : 1;
+      if (!!a.interactive !== !!b.interactive) return a.interactive ? -1 : 1;
+      if (a.teachable !== b.teachable) return a.teachable ? -1 : 1;
       return a.rect.y - b.rect.y;
     });
     var billCtx = typeof collectBillPageContext === 'function' ? collectBillPageContext() : null;
@@ -5332,7 +5438,8 @@
       bill: billCtx || undefined,
       title: (doc.title || '').slice(0, 96),
       viewport: { w: vw, h: vh },
-      targets: targets.slice(0, 24)
+      targets: targets.slice(0, 36),
+      lensToggles: collectLensToggleLabels()
     };
   }
 
@@ -5417,7 +5524,8 @@
     mandate_team: { page: '/mandate', kind: 'click', toggle: true },
     me_tab: { page: '/me', kind: 'click', values: ['positions', 'stars', 'ballot', 'saved'] },
     sunlight_section: { page: '/sunlight', kind: 'scroll', values: ['sh-ledger', 'sh-bill', 'sh-before-after', 'sh-graph-h', 'sh-aim'] },
-    person_lens: { page: '/p/', kind: 'click', values: ['all', 'bundled', 'board'] }
+    person_lens: { page: '/p/', kind: 'click', values: ['all', 'bundled', 'board'] },
+    person_wva_tier: { page: '/p/', kind: 'click', values: ['contradicted', 'mostly_contradicts', 'mixed', 'mostly_backed', 'backed_up'] }
   };
   var COMPASS_ACTION_UNSAFE_RE = /\b(save|saved|confirm|submit|delete|remove|logout|log\s*out|sign\s*out|sign\s*in|log\s*in|publish|send|post|pay|checkout|purchase|revoke|disconnect|deactivate|clear\s*all|unfollow|unsubscribe)\b/i;
   var COMPASS_ME_TAB_SECTIONS = { positions: 'me-positions', stars: 'me-stars', ballot: 'me-ballot', saved: 'me-saved' };
@@ -5591,6 +5699,66 @@
     var a = validateCompassInpageAction(action);
     if (!a) return false;
     var spec = COMPASS_INPAGE_ACTIONS[a.id];
+    function scrollWvaTierTabIntoView(tab) {
+      // Scroll the profile's own scroller (#modal-body on /p/) so the tab strip
+      // lands in the upper part of the screen with its issue list starting below.
+      try {
+        var sc = tab.parentElement;
+        while (sc && sc !== doc.body && sc !== doc.documentElement) {
+          var cs = root.getComputedStyle(sc);
+          if (/(auto|scroll)/.test(cs.overflowY) && sc.scrollHeight > sc.clientHeight + 4) break;
+          sc = sc.parentElement;
+        }
+        var strip = tab.closest('.pdxwa-oc-seg') || tab;
+        var sr = strip.getBoundingClientRect();
+        if (sc && sc !== doc.body && sc !== doc.documentElement) {
+          var cr = sc.getBoundingClientRect();
+          sc.scrollTop = Math.max(0, sc.scrollTop + (sr.top - cr.top) - Math.round(sc.clientHeight * 0.28));
+        } else {
+          var y = (root.pageYOffset || 0) + sr.top - Math.round((root.innerHeight || 800) * 0.28);
+          root.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
+        }
+      } catch (e) {
+        try { tab.scrollIntoView({ block: 'center' }); } catch (e2) {}
+      }
+    }
+    if (a.id === 'person_wva_tier') {
+      if (compassActionPath().indexOf('/p/') !== 0) return false;
+      // Open the Issue by issue lid if it is shut, then tap the real tier tab.
+      var lid = doc.getElementById('pdxsp-lid-wa-index');
+      if (lid && lid.classList && !lid.classList.contains('dd-open') && typeof root.toggleDD === 'function') {
+        try { root.toggleDD('pdxsp-lid-wa-index'); } catch (e) {}
+      }
+      var tabs = doc.querySelectorAll('.pdxwa-oc-seg [role="tab"][data-pdxwa-seg="' + a.value + '"]');
+      var tab = null;
+      for (var ti = 0; ti < tabs.length; ti++) {
+        if (tabs[ti].getBoundingClientRect().height > 0 || tabs[ti].offsetParent) { tab = tabs[ti]; break; }
+      }
+      if (!tab && tabs.length && lid && lid.classList && lid.classList.contains('dd-open')) tab = tabs[0];
+      if (!tab) return false;
+      if (tab.getAttribute('aria-selected') !== 'true') {
+        try { tab.click(); } catch (e) {}
+      }
+      if (tab.getAttribute('aria-selected') !== 'true') return false;
+      scrollWvaTierTabIntoView(tab);
+      // The profile renders late and page-nav landing can settle afterwards:
+      // re-center the tab a few times so it is actually on screen.
+      [500, 1100, 1900, 2900, 4200, 5600].forEach(function (ms) {
+        setTimeout(function () {
+          var again = doc.querySelector('.pdxwa-oc-seg [role="tab"][data-pdxwa-seg="' + a.value + '"]');
+          if (!again) return;
+          var rr = again.getBoundingClientRect();
+          var vh = root.innerHeight || 800;
+          if (rr.top < 60 || rr.bottom > vh * 0.7) scrollWvaTierTabIntoView(again);
+          try { if (pillEl && pillTarget) placePill(); } catch (e) {}
+        }, ms);
+      });
+      try {
+        var tierLabel = String(tab.textContent || '').replace(/\s+/g, ' ').replace(/^\d+\s*/, '').trim();
+        highlightTarget(tab, tierLabel || 'Word vs Action tab');
+      } catch (e) {}
+      return true;
+    }
     if (a.id === 'person_lens') {
       if (compassActionPath().indexOf('/p/') !== 0) return false;
       var switched = false;
@@ -5733,6 +5901,8 @@
     if (safeNav) {
       var np = splitCompassRoute(safeNav).path.toLowerCase().replace(/\.html$/, '').replace(/\/+$/, '') || '/';
       if (np === a.page) return safeNav;
+      // Person-file actions use the '/p/' prefix; keep the named profile route.
+      if (a.page === '/p/' && np.indexOf('/p/') === 0) return safeNav;
     }
     // A street address can't ride in ?zip= (that only accepts 5 digits); it is
     // carried to /find in the sessionStorage action handoff and typed into the box.
@@ -5892,7 +6062,7 @@
   function executeCompassInpageAction(rawAction, navRoute) {
     var a = validateCompassInpageAction(rawAction);
     if (!a) return false;
-    if (compassActionPath() === a.page) {
+    if (compassActionPath() === a.page || ((a.id === 'person_lens' || a.id === 'person_wva_tier') && compassActionPath().indexOf('/p/') === 0)) {
       scheduleCompassActionRetries(a, true);
       return true;
     }
@@ -5931,7 +6101,7 @@
     }
     var a = takeCompassActionHandoff(true);
     if (!a) return;
-    if (compassActionPath() !== a.page) return; // belongs to another page: leave it for that page
+    if (compassActionPath() !== a.page && !(a.page === '/p/' && compassActionPath().indexOf('/p/') === 0)) return; // belongs to another page: leave it for that page
     takeCompassActionHandoff(false);
     scheduleCompassActionRetries(a, true);
   }
@@ -5964,7 +6134,7 @@
     var kind = String(raw.kind || '');
     if (['person', 'reps', 'sunlight', 'issue', 'stances'].indexOf(kind) === -1) return null;
     var out = { kind: kind };
-    if (raw.scroll === 'stances' || raw.scroll === 'topic') out.scroll = raw.scroll;
+    if (raw.scroll === 'stances' || raw.scroll === 'topic' || raw.scroll === 'wva_tier') out.scroll = raw.scroll;
     if (typeof raw.topic === 'string' && /^[a-z0-9_]{1,80}$/.test(raw.topic)) out.topic = raw.topic;
     if (typeof raw.filter === 'string' && /^(aligns|cuts_against|mixed|pattern|onfile|nofile|all)$/.test(raw.filter)) out.filter = raw.filter;
     if (raw.focus === 'zip') out.focus = 'zip';
@@ -6228,7 +6398,7 @@
     dismissBlockingWelcomeForPageNav();
     collapseCompassPanelForPageNav();
     landCompassPageNav(o.pn || {});
-    if (!(o.pn && (o.pn.scroll === 'stances' || o.pn.scroll === 'topic'))) scrollGeneralProfileToTop();
+    if (!(o.pn && (o.pn.scroll === 'stances' || o.pn.scroll === 'topic' || o.pn.scroll === 'wva_tier'))) scrollGeneralProfileToTop();
     // Late welcome popups / chat restores: keep the page clear for a few seconds.
     [600, 1500, 3000].forEach(function (ms) {
       setTimeout(function () {
