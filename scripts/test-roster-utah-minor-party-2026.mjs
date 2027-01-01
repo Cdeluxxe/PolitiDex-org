@@ -104,6 +104,7 @@ function JOIN() {
 }
 const SRC = R("cmp-data.js");
 const RO = roster(SRC);
+
 const words = (s) => String(s).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[’'`.]/g, "")
   .replace(/[^a-z ]/g, " ").split(/\s+/).filter((t) => t.length > 1);
 const seatOf = (office) => {
@@ -111,6 +112,19 @@ const seatOf = (office) => {
   return m ? { chamber: m[1], n: m[2] } : null;
 };
 const wantOffice = (s) => s.chamber === "U.S. House" ? `U.S. House Candidate (UT-${s.n})` : `Utah ${s.chamber} Candidate (District ${s.n})`;
+
+// Jan. 1, 2027 changeover. Utah legislators' terms begin January 1, 2027.
+// Patrick Belmont (HD 3) and Sergio Sotelo (HD 38), unaffiliated nominees, won
+// on November 3, 2026 and are seated as Utah State Representatives from
+// 2027-01-01. Emily Buss, SD-11's sitting senator, lost and is Former from
+// 2026-12-31; Brooks Benson holds SD-11. A filer counts as seated only when the
+// seat table seats them in the exact chamber and district they filed for.
+const chamberKey = (s) => s.chamber === "State Senate" ? "statesenate" : s.chamber === "State House" ? "statehouse" : null;
+const SEATED_2027 = new Set(FILING.filter(([pid, , office]) => {
+  const r = RO[pid], s = seatOf(office);
+  if (!r || !s || !chamberKey(s) || r.candidate !== false || r.termStart !== "2027-01-01") return false;
+  return String(JOIN().pdxSeatedMemberFor(`ut-${chamberKey(s)}-${s.n}`, s.n) || "") === pid;
+}).map((f) => f[0]));
 
 // ═════════════════════════════════════════════════════════════════════════════
 section("1 · every remaining filer already has one row, on their seat, with their party");
@@ -126,8 +140,22 @@ for (const [pid, filed, office, party] of FILING) {
   must(!!s, `${filed}: the filed office is a tracked seat`);
   ok(/^(?:Utah|UT\b)/.test(String(r.state || "")), `${pid}: a Utah record`);
   if (SITTING.has(pid)) {
-    ok(!r.candidate && /State Senator/.test(r.office), `${pid}: held as the seat's sitting member`);
-    eq(String(JOIN().pdxSeatedMemberFor(`ut-statesenate-${s.n}`, s.n)), pid, `${pid}: the seat table seats her on SD-${s.n}`);
+    // Jan. 1, 2027: she lost SD-11 and her term ended December 31, 2026.
+    ok(!r.candidate && r.office === "Former Utah State Senator", `${pid}: Former, no longer the seat's sitting member (got ${r.office})`);
+    eq(r.termEnd, "2026-12-31", `${pid}: term ended December 31, 2026`);
+    const holder = String(JOIN().pdxSeatedMemberFor(`ut-statesenate-${s.n}`, s.n));
+    ok(holder !== pid, `${pid}: the seat table no longer seats her on SD-${s.n}`);
+    ok(!!RO[holder] && RO[holder].candidate === false && RO[holder].termStart === "2027-01-01" && RO[holder].office === "Utah State Senator" && RO[holder].state.replace(/\s*\(.*$/, "") === `UT District ${s.n}`,
+      `SD-${s.n}: the seat table seats the member whose term began January 1, 2027 (got ${holder})`);
+    continue;
+  }
+  if (SEATED_2027.has(pid)) {
+    eq(r.office, s.chamber === "State Senate" ? "Utah State Senator" : "Utah State Representative", `${pid}: seated January 1, 2027, the office of the seat they won`);
+    eq(r.state, `UT District ${s.n}`, `${pid}: seated in the district they filed for`);
+    eq(r.party, party, `${pid}: the party exactly as filed`);
+    eq(r.candidate, false, `${pid}: no longer a candidate row`);
+    ok(r.candidacyStatus == null, `${pid}: no active candidacy`);
+    eq(r.termStart, "2027-01-01", `${pid}: term begins January 1, 2027`);
     continue;
   }
   eq(r.office, wantOffice(s), `${pid}: the office and district they are running for`);
@@ -204,6 +232,21 @@ const SEATED_WORDS = /\b(?:incumbent|sitting member|holds this seat|holds the se
 const EQUITY = /\bequity\b|earn (?:a|your) share|\bshareholders?\b|\bdividends?\b|\bcrowdfund|\bform c\b/i;
 for (const [pid] of FILING) {
   if (SITTING.has(pid)) continue;
+  if (SEATED_2027.has(pid)) {
+    if (W.__byId["modal-content"]) W.__byId["modal-content"].innerHTML = "";
+    try { W.openModal(pid); } catch (e) { /* homepage chrome the harness does not carry */ }
+    const text = visible((W.__byId["modal-content"] || {}).innerHTML || "");
+    const s = seatOf(FILING.find((f) => f[0] === pid)[2]);
+    ok(text.length > 1500, `${pid}: the person file painted`);
+    has(text, RO[pid].office, `${pid}: the file prints the office they now hold`);
+    has(text, `UT District ${s.n}`, `${pid}: the file prints the district they hold`);
+    ok(SEATED_WORDS.test(text), `${pid}: the file describes them as holding the seat`);
+    ok(text.indexOf("2026 Candidate") < 0, `${pid}: no longer labelled "2026 Candidate"`);
+    ok(text.indexOf("Active Candidate") < 0, `${pid}: no longer labelled an active candidate`);
+    ok(!EQUITY.test(text), `${pid}: no equity language`);
+    eq(W.PDXProfilePid(pid), pid, `/p/${pid} opens ${pid}'s own file`);
+    continue;
+  }
   if (W.__byId["modal-content"]) W.__byId["modal-content"].innerHTML = "";
   try { W.openModal(pid); } catch (e) { /* homepage chrome the harness does not carry */ }
   const text = visible((W.__byId["modal-content"] || {}).innerHTML || "");
@@ -219,7 +262,8 @@ for (const [pid] of FILING) {
 // ═════════════════════════════════════════════════════════════════════════════
 section("4 · no candidate is seated on any lookup, board or /voice card");
 // ═════════════════════════════════════════════════════════════════════════════
-const CANDS = new Set(FILING.map((f) => f[0]).filter((p) => !SITTING.has(p)));
+// Jan. 1, 2027: filers seated as members are holders now, not candidates.
+const CANDS = new Set(FILING.map((f) => f[0]).filter((p) => !SITTING.has(p) && !SEATED_2027.has(p)));
 for (let n = 1; n <= 4; n++) ok(!CANDS.has(JOIN()._pdxUsHouseSeat("Utah", n) || ""), `UT-${n}: the U.S. House join names no candidate`);
 for (const [chamber, count] of [["statehouse", 75], ["statesenate", 29]]) {
   for (let n = 1; n <= count; n++) ok(!CANDS.has(JOIN().pdxSeatedMemberFor(`ut-${chamber}-${n}`, n) || ""), `ut-${chamber}-${n}: no candidate seated`);
@@ -296,6 +340,14 @@ section("5 · nothing grew, and the Republican and Democratic batch is intact");
   eq(Object.keys(RO).filter((p) => !laterPids.has(p)).length, 1332, "without later batches the roster is 1,332 rows — this pass added none");
   for (const p of rd.pids) {
     const r = RO[p];
+    // Jan. 1, 2027: a nominee from that batch who won is seated as the holder.
+    if (r && r.candidate === false && r.termStart === "2027-01-01" && /^Utah State (Senator|Representative)$/.test(r.office)) {
+      const sen = r.office === "Utah State Senator";
+      const n = (/^UT District (\d+)/.exec(String(r.state || "")) || [])[1];
+      ok(/^[RD]$/.test(r.party) && /^(Republican|Democratic)$/.test(r.partyFiled), `${p}: seated, still recorded under the party they filed under`);
+      ok(!!n && String(JOIN().pdxSeatedMemberFor(`ut-${sen ? "statesenate" : "statehouse"}-${n}`, n) || "") === p, `${p}: seated January 1, 2027 in the district their row names (got ${n})`);
+      continue;
+    }
     ok(!!r && r.candidate === true && /^[RD]$/.test(r.party) && /^(Republican|Democratic)$/.test(r.partyFiled), `${p}: still a Republican or Democratic candidate row`);
   }
   const at = SRC.indexOf(rd.banner);

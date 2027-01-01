@@ -114,6 +114,18 @@ const EMPTY_TEN = [
   "emily_buss", "fgibson", "grant_pace", "jackie_larson", "jdraxler",
   "jknotts", "john_arthur", "jwestwood", "leah_hansen", "rob_bishop",
 ];
+// Added for the January 1, 2027 changeover: 30 newly seated Utah legislators
+// whose current terms began after every session on file.
+EMPTY_TEN.push(
+  "angela_choberka", "blake_townsend", "bob_j_stevenson_ut", "brooks_benson",
+  "celeste_johnson", "christina_cj_hernandez", "david_chappell", "drew_howells",
+  "erik_r_craythorne", "iva_williams", "jake_hunsaker", "jess_birtcher",
+  "john_taylor", "jr_bird", "julie_jackson", "kim_james",
+  "lili_bitner", "liz_oates", "michael_finch", "ofa_matagi",
+  "patrick_belmont", "phil_graves", "sergio_sotelo", "shana_anderson",
+  "sheldon_birch", "silvia_catten", "stephanie_hollist", "stephen_otterstrom",
+  "tamara_tran_kaysville", "zane_woolstenhulme",
+);
 const REASONS = ["seated_after", "left_before", "candidate_only", "federal", "no_admitted_vote"];
 // Two members whose formal record is the deepest in the product. Named in the
 // brief as the acceptance cases.

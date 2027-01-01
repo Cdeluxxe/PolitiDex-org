@@ -98,7 +98,13 @@ export function nameVariants(name) {
   if (nick) { out.add(`${nick[1]} ${nick[3]}`.trim()); out.add(`${nick[2]} ${nick[3]}`.trim()); }
   return [...out].map((x) => x.replace(/\s+/g, " ").replace(/,\s*(Jr|Sr|II|III|IV)\.?$/i, " $1")).filter(Boolean);
 }
-export const samePerson = (a, b) => nameVariants(a).some((x) => nameVariants(b).some((y) => sameName(x, y)));
+const exactName = (name) => String(name || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+// "JR Bird": nameTokens drops "jr" as a suffix, so identical names would not match.
+export const samePerson = (a, b) => {
+  const na = exactName(a), nb = exactName(b);
+  if (na && na === nb) return true;
+  return nameVariants(a).some((x) => nameVariants(b).some((y) => sameName(x, y)));
+};
 
 // ── Seats ────────────────────────────────────────────────────────────────────
 // seat key: "us-senate|OH" · "us-house|OH-14" · "state-senate|UT|5" · "state-house|VT|chittenden-2"

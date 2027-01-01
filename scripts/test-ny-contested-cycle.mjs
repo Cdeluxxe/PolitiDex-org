@@ -67,6 +67,20 @@ const bootNY = (loc, over) => {
   for (const f of BALLOTS) vm.runInContext(R(f), W, { filename: f });
   return W;
 };
+// ny-ballot-2026.js records the November 2026 election. Preserve its original
+// checks against the roster before the January 1, 2027 changeover, and check the
+// current holders separately.
+let pre2027 = null;
+const historicalNY = (loc) => {
+  if (!pre2027) {
+    pre2027 = {};
+    for (const f of ["cmp-data.js", "voter-hub-location.js", "compare-hub.js", "seat-field.js", "ballot-breakdown.js", "who-represents-me.js"]) {
+      pre2027[f] = execFileSync("git", ["show", "d85efd9fd:" + f], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28 });
+      must(!!pre2027[f], "no pre-2027 " + f);
+    }
+  }
+  return bootNY(loc, pre2027);
+};
 const N = (() => { const w = {}; w.window = w; vm.runInContext(R("ny-ballot-2026.js"), vm.createContext(w)); return w.PDXNyBallot; })();
 must(N && N.RACES && N.RACES.length >= 4, "ny-ballot-2026.js published no races");
 const actBlocks = (out) => out.split('<div class="pdxpa-seat"').slice(1);
@@ -77,7 +91,22 @@ section("1 · a New York location in a contested seat names the member and an ac
 // ═════════════════════════════════════════════════════════════════════════════
 {
   // East Greenbush: Senate 43 and Assembly 107, both contested.
-  const W = bootNY(at("East Greenbush", "Rensselaer County", "20", "43", "107"));
+  const now = bootNY(at("East Greenbush", "Rensselaer County", "20", "43", "107"));
+  const current = band(now);
+  eq((levelOf(now, "statesenate") || {}).pid, "devin_r_lander_ny", "SD 43: the holder from January 1, 2027");
+  eq((now.CMP_DATA["devin_r_lander_ny"] || {}).termStart, "2027-01-01", "SD 43: the winner's term start");
+  has(current, "Devin R. Lander", "SD 43: the 2027 holder is on the card");
+  lacks(current, "District 43 — no member on file yet", "SD 43: the filled seat no longer says nobody is on file");
+  lacks(current, "data-pdxny-pid=\"ashby_ny\"", "SD 43: the former member's acts are not shown under the new holder");
+  eq((now.CMP_DATA["ashby_ny"] || {}).termEnd, "2026-12-31", "SD 43: the former member's term ended December 31, 2026");
+  eq((levelOf(now, "statehouse") || {}).pid, "chloe_pierce", "AD 107: the holder from January 1, 2027");
+  eq((now.CMP_DATA["chloe_pierce"] || {}).termStart, "2027-01-01", "AD 107: the winner's term start");
+  has(current, "Chloe Pierce", "AD 107: the 2027 holder is on the card");
+  lacks(current, "District 107 — no member on file yet", "AD 107: the filled seat no longer says nobody is on file");
+  lacks(current, "data-pdxny-pid=\"bendett_ny\"", "AD 107: the former member's acts are not shown under the new holder");
+  eq((now.CMP_DATA["bendett_ny"] || {}).termEnd, "2026-12-31", "AD 107: the former member's term ended December 31, 2026");
+
+  const W = historicalNY(at("East Greenbush", "Rensselaer County", "20", "43", "107"));
   eq(levelOf(W, "statesenate").pid, "ashby_ny", "SD 43: the sitting senator");
   eq(levelOf(W, "statehouse").pid, "bendett_ny", "AD 107: the sitting Assembly member");
   const out = band(W);
@@ -103,14 +132,25 @@ section("2 · a vacant or uncontested seat");
 {
   // Sunnyside, Queens: SD 12 is vacant, AD 37 has no member on the roster.
   const loc = at("Sunnyside", "Queens County", "7", "12", "37");
-  const W = bootNY(loc);
+  const now = bootNY(loc);
+  const current = band(now);
+  eq((levelOf(now, "statesenate") || {}).pid, "aber_kawas_ny", "SD 12: the holder from January 1, 2027");
+  eq((now.CMP_DATA["aber_kawas_ny"] || {}).termStart, "2027-01-01", "SD 12: the winner's term start");
+  has(current, "Aber Kawas", "SD 12: the 2027 holder is on the card");
+  lacks(current, "District 12 — no member on file yet", "SD 12: the filled seat no longer says nobody is on file");
+  eq((levelOf(now, "statehouse") || {}).pid, "samantha_kattan_ny", "AD 37: the holder from January 1, 2027");
+  eq((now.CMP_DATA["samantha_kattan_ny"] || {}).termStart, "2027-01-01", "AD 37: the winner's term start");
+  has(current, "Samantha Kattan", "AD 37: the 2027 holder is on the card");
+  lacks(current, "District 37 — no member on file yet", "AD 37: the filled seat no longer says nobody is on file");
+
+  const W = historicalNY(loc);
   eq(levelOf(W, "statesenate").pid, null, "SD 12: no member is named");
   eq(levelOf(W, "statehouse").pid, null, "AD 37: no member is named");
   const out = band(W);
   has(out, "District 12 — no member on file yet", "SD 12: the row says nobody is on file");
   has(out, "District 37 — no member on file yet", "AD 37: the row says nobody is on file");
   eq(actBlocks(out).length, 0, "an empty seat carries no act block");
-  eq(out, band(boot(loc, { "who-represents-me.js": HEAD("who-represents-me.js") })), "SD 12 / AD 37: the card is HEAD's");
+  eq(current, band(boot(loc, { "who-represents-me.js": HEAD("who-represents-me.js") })), "SD 12 / AD 37: the card is HEAD's");
   // Howard Beach: SD 15, held and not one of the races.
   const loc2 = at("Howard Beach", "Queens County", "8", "15", "37");
   const W2 = bootNY(loc2);
@@ -138,6 +178,16 @@ section("3 · the data: acts, sources, seats and effect lines");
 // ═════════════════════════════════════════════════════════════════════════════
 const W0 = bootNY(at("Sunnyside", "Queens County", "7", "12", "37"));
 const RO = W0.CMP_DATA;
+const W2026 = historicalNY(at("Sunnyside", "Queens County", "7", "12", "37"));
+const WINNERS_2027 = {
+  "ny-statesenate-38": "joe_rand",
+  "ny-statesenate-39": "lisa_kaul_ny",
+  "ny-statesenate-43": "devin_r_lander_ny",
+  "ny-statesenate-44": "sarah_rogerson",
+  "ny-statehouse-46": "chris_mccreight",
+  "ny-statehouse-107": "chloe_pierce",
+  "ny-statehouse-143": "ryan_j_taughrin_ny"
+};
 {
   const inRace = new Set();
   for (const r of N.RACES) {
@@ -145,7 +195,14 @@ const RO = W0.CMP_DATA;
     ok(/^https:\/\//.test(r.source), `${r.seat}: who-is-running source`);
     const inc = r.field.filter((c) => c.incumbent);
     eq(inc.length, 1, `${r.seat}: exactly one incumbent`);
-    eq(inc[0] && inc[0].pid, W0._pdxStateLegSeat("New York", r.chamber, r.district), `${r.seat}: the incumbent is the member the resolver seats`);
+    eq(inc[0] && inc[0].pid, W2026._pdxStateLegSeat("New York", r.chamber, r.district), `${r.seat}: the incumbent is the member the resolver seats`);
+    eq(W0._pdxStateLegSeat("New York", r.chamber, r.district), WINNERS_2027[r.seat] || (inc[0] && inc[0].pid), r.seat + ": the resolver seats the 2027 holder");
+    if (WINNERS_2027[r.seat]) {
+      const former = RO[inc[0] && inc[0].pid] || {};
+      eq(former.termEnd, "2026-12-31", r.seat + ": the 2026 incumbent's term ended December 31, 2026");
+      ok(/^Former /.test(former.office || ""), r.seat + ": the 2026 incumbent is marked former");
+      eq((RO[WINNERS_2027[r.seat]] || {}).termStart, "2027-01-01", r.seat + ": the winner's term started January 1, 2027");
+    }
     ok(r.field.length >= 2, `${r.seat}: a race has more than one name`);
     for (const c of r.field) {
       ok(/^(?:[RDGLI]|Conservative|Working Families)$/.test(c.party), `${r.seat} ${c.name}: party`);
@@ -155,7 +212,7 @@ const RO = W0.CMP_DATA;
       const last = c.name.split(" ").pop();
       ok(RO[c.pid] && RO[c.pid].name.indexOf(last) >= 0, `${c.pid}: the roster name is the race's`);
       ok(N.actsFor(c.pid).length >= 1, `${c.pid}: at least one formal act on file`);
-      if (c.incumbent) ok(W0.pdxSeatClaim(c.pid, r.chamber, r.district) !== "mismatch", `${c.pid}: the record contradicts ${r.seat}`);
+      if (c.incumbent) ok(W2026.pdxSeatClaim(c.pid, r.chamber, r.district) !== "mismatch", `${c.pid}: the record contradicts ${r.seat}`);
     }
   }
   for (const [m, what, date, url, votes] of N.ACTS) {

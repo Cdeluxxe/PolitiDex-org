@@ -49,6 +49,21 @@ for (const [, , file] of STATES) Object.assign(seats, load(R("roster-seats/" + f
 const slug = (s) => String(s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
 const districtNo = (d) => String(d || "").replace(/^District\s+/i, "").replace(/^(HD|SD|LD)\s*/i, "").replace(/^0+(?=\d)/, "");
 
+// Nine New Mexico legislators in this historical record left office on
+// December 31, 2026. Preserve each former row and verify its successor below.
+const NM_DEPARTED_2026 = {
+  "joseph_hernandez_nm": "heather_scott_ellison_nm",
+  "moya_nm": "rickie_allen_gonzales_nm",
+  "matthews_nm": "abby_christine_foster_nm",
+  "dow_nm": "david_l_mooney_nm",
+  "terrazas_nm": "raul_s_turrieta_nm",
+  "mcqueen_nm": "sarah_boses_nm",
+  "cullen_nm": "chriselle_verene_martinez_nm",
+  "murphy_nm": "stephen_ryan_dodson_nm",
+  "mason_nm": "leanne_gandy_nm"
+};
+for (const pid of Object.keys(NM_DEPARTED_2026)) ok(REC.rows.some((r) => r.pid === pid && r.state === "New Mexico"), pid + ": departed member missing from the New Mexico record");
+
 const ids = new Set();
 for (const r of REC.rows) {
   ok(!ids.has(r.pid), "duplicate id " + r.pid); ids.add(r.pid);
@@ -78,6 +93,13 @@ for (const r of REC.rows) {
   eq(Object.keys(row).filter((k) => !allowed.includes(k)), [], r.pid + " carries an unexpected field");
   const sh = SI.people[r.pid];
   if (ok(sh, r.pid + " is missing from the share index")) eq(sh.n, row.name, r.pid + ": share index name");
+  if (NM_DEPARTED_2026[r.pid]) {
+    eq(row.office, "Former " + r.office, r.pid + ": January 2027 former office");
+    eq(row.termEnd, "2026-12-31", r.pid + ": term ended December 31, 2026");
+    const next = RO[NM_DEPARTED_2026[r.pid]] || {};
+    eq([next.office, next.state, next.district, next.candidate, next.termStart],
+      [r.office, r.state, r.district, false, "2027-01-01"], r.pid + ": successor holds the same seat from January 1, 2027");
+  }
 }
 for (const [s] of STATES) {
   eq(REC.counts[s].statesenate + REC.counts[s].statehouse, REC.counts[s].total, s + ": record counts add up");
@@ -147,6 +169,11 @@ for (const n of SIX) {
       ok(row && !row.candidate && !String(row.office).startsWith("Former ") && row.state === s && districtNo(row.district) === d && seats[got], s + " " + ch + " " + d + " has no valid current holder");
     } else ok(true, "");
   }
+  // New Mexico House 64 was vacant in the historical record; Andrea R Reeb
+  // took office there on January 1, 2027.
+  eq(seat("New Mexico", "statehouse", 64), "andrea_r_reeb_nm", "New Mexico House 64 names its 2027 representative");
+  eq([RO.andrea_r_reeb_nm?.name, RO.andrea_r_reeb_nm?.office, RO.andrea_r_reeb_nm?.state, RO.andrea_r_reeb_nm?.district, RO.andrea_r_reeb_nm?.candidate, RO.andrea_r_reeb_nm?.termStart],
+    ["Andrea R Reeb", "New Mexico State Representative", "New Mexico", "District 64", false, "2027-01-01"], "New Mexico House 64: the 2027 representative's record");
   eq([w.pdxLegPositions("South Dakota", "statehouse"), w.pdxLegPositions("Washington", "statehouse"), w.pdxLegPositions("Vermont", "statesenate")], [2, 2, 3], "neighbouring position states");
 }
 

@@ -235,12 +235,13 @@ function band1(alias, withJoin) {
   for (const f of files) vm.runInContext(R(f), ctx, { filename: f });
   return { win, M: win.PDXDistrictBoard, html: win.PDXDistrictBoard.seatHtml() };
 }
+// Jan. 1, 2027 changeover: the expectations below name the members seated on that date.
 const FIXTURES = [
   ["ut-sd-3", "john_johnson", "John Johnson", false],
-  ["ut-sd-6", "jstevenson", "Jerry Stevenson", false],
-  ["ut-sd-7", "sadams", "Stuart Adams", false],
+  ["ut-sd-6", "tamara_tran_kaysville", "Tamara Tran", false],
+  ["ut-sd-7", "stephanie_hollist", "Stephanie Hollist", false],
   ["ut-hd-15", "defay_h15", "Ariel Defay", false],
-  ["ut-hd-16", "tlee", "Trevor Lee", false],
+  ["ut-hd-16", "bob_j_stevenson_ut", "Bob J Stevenson", false],
   ["ut-cd-2", "maloy", "Celeste Maloy", true],
 ];
 for (const [alias, pid, name, join] of FIXTURES) {
@@ -282,7 +283,7 @@ for (const b of PLAN) {
 {
   const hd29 = PLAN.filter((b) => b.alias === "ut-hd-29")[0];
   const hd68 = PLAN.filter((b) => b.alias === "ut-hd-68")[0];
-  ok(hd29 && hd29.pid === "bolinder_h68" && hd29.member === "Bridger Bolinder", "HD-29 (Fillmore) is Bridger Bolinder's board");
+  ok(hd29 && hd29.pid === "sheldon_birch" && hd29.member === "Sheldon Birch", "HD-29 (Fillmore) is Sheldon Birch's board");
   ok(hd68 && hd68.pid === "chew_h68" && hd68.member === "Scott Chew", "HD-68 (Vernal) is Scott Chew's board");
 }
 {
@@ -368,13 +369,13 @@ const opened = (who, html, label, n, pid, name, alias) => {
 };
 {
   const html = voice({ state: "Utah", city: "Layton", county: "Davis County", district: "2", stateSenateDistrict: "7", stateHouseDistrict: "16" });
-  opened("Layton", html, "State House", 16, "tlee", "Trevor Lee", "ut-hd-16");
-  opened("Layton", html, "State Senate", 7, "sadams", "Stuart Adams", "ut-sd-7");
+  opened("Layton", html, "State House", 16, "bob_j_stevenson_ut", "Bob J Stevenson", "ut-hd-16");
+  opened("Layton", html, "State Senate", 7, "stephanie_hollist", "Stephanie Hollist", "ut-sd-7");
   opened("Layton", html, "U.S. House", 2, "maloy", "Celeste Maloy", "ut-cd-2");
 }
 {
   const html = voice({ state: "Utah", city: "Fillmore", county: "Millard County", district: "4", stateSenateDistrict: "27", stateHouseDistrict: "29" });
-  opened("Fillmore", html, "State House", 29, "bolinder_h68", "Bridger Bolinder", "ut-hd-29");
+  opened("Fillmore", html, "State House", 29, "sheldon_birch", "Sheldon Birch", "ut-hd-29");
   no(cardFor(html, "State House", 29), "room is not open", "Fillmore: HD-29 no longer says the room is not open");
 }
 {
@@ -389,11 +390,12 @@ const opened = (who, html, label, n, pid, name, alias) => {
   // THE WRONG PID, PINNED: Stevenson on the SD-7 card. The claim gate drops it
   // and the card names Adams, the member the district table seats there.
   const html = voice({ state: "Utah", city: "Layton", county: "Davis County", district: "2", stateSenateDistrict: "7", stateHouseDistrict: "16" },
-    { statesenate: "jstevenson" });
+    { statesenate: "tamara_tran_kaysville" });
   const card = cardFor(html, "State Senate", 7);
-  no(card, "Jerry Stevenson", "claim gate: a pinned SD-6 pid does not reach the SD-7 card");
+  no(card, "Tamara Tran", "claim gate: a pinned SD-6 pid does not reach the SD-7 card");
   no(card, "/district/ut-sd-6", "claim gate: …nor SD-6's door");
-  opened("claim gate", html, "State Senate", 7, "sadams", "Stuart Adams", "ut-sd-7");
+  no(card, "Jerry Stevenson", "claim gate: the former SD-6 holder is not on the SD-7 card");
+  opened("claim gate", html, "State Senate", 7, "stephanie_hollist", "Stephanie Hollist", "ut-sd-7");
 }
 
 report();

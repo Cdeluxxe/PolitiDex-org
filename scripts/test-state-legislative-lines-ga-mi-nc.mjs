@@ -29,7 +29,7 @@
 // boot() is the roster without the whole-state passes' shells (see
 // state-leg-harness.mjs): this suite pins the lines and the empty-seat rule;
 // test-ms-vt-mi-tn-deepen.mjs pins the members now on file.
-import { R, HEAD, MAP, sq, driveFinder, bootWithoutWholeStateShells as boot, levelOf, band, tigerUrls, layerOf } from "./state-leg-harness.mjs";
+import { R, HEAD, MAP, sq, driveFinder, bootWithoutWholeStateShells as boot, boot as fullBoot, levelOf, band, tigerUrls, layerOf } from "./state-leg-harness.mjs";
 
 let passed = 0;
 const failures = [];
@@ -113,9 +113,14 @@ const [GA, MI, NC] = PLACES;
 const NAMED = [
   // [place, senate district, lower district, expected senate pid, expected name, expected lower pid]
   [GA, "22", "58", "harold_jones_ga", null, "park_cannon_ga"],
-  [MI, "8", "9", "mallory_mcmorrow", "Mallory McMorrow", "tate_mi"],
+  [MI, "8", "9", "polehanki_mi", "Dayna Polehanki", null], // HD 9 winner is removed with the four-state pass; full roster checked below
   [NC, "17", "38", "sydney_batch", "Sydney Batch", "abe_jones_nc"],
 ];
+{
+  const W = fullBoot(at(MI, "8", "9"));
+  eq(levelOf(W, "statehouse").pid, "willie_burton", "Michigan HD 9: the full roster names Willie Burton from January 1, 2027");
+  has(band(W), "Willie Burton", "Michigan HD 9: Willie Burton is not on the full roster's card");
+}
 for (const [p, sd, hd, pid, nm, lpid] of NAMED) {
   const W = boot(at(p, sd, hd));
   must(typeof W._pdxStateLegSeat === "function", "the resolver did not load");
@@ -168,8 +173,176 @@ for (const [p, sd, hd, pid, nm, lpid] of NAMED) {
   const onFile = ["db/roster-state-legislators-oh-ga-nc-2026-oct.json", "db/roster-state-legislators-mi-nj-va-2026-oct.json"]
     .flatMap((f) => { const REC = JSON.parse(R(f)); return [...REC.rows, ...REC.alreadyHeld, ...REC.districtSet]; })
     .filter((r) => ["Georgia", "Michigan", "North Carolina"].includes(r.state)).map((r) => r.pid);
+  // January 1, 2027: [previous holder, winner], checked against the official
+  // November 2026 election results. The October 2026 roster remains the source
+  // for every other seat.
+  const CHANGED_2027 = {
+    "Michigan|statesenate|1": ["geiss_mi", "justin_onwenu"],
+    "Michigan|statesenate|2": ["santana_mi", "abbas_alawieh"],
+    "Michigan|statesenate|3": ["chang_mi", "john_conyers"],
+    "Michigan|statesenate|5": ["polehanki_mi", "koleszar_mi"],
+    "Michigan|statesenate|7": ["jeremy_moss", "hoskins_mi"],
+    "Michigan|statesenate|8": ["mallory_mcmorrow", "polehanki_mi"],
+    "Michigan|statesenate|9": ["webber_mi", "theresa_brooks"],
+    "Michigan|statesenate|10": ["wojno_mi", "price_mi"],
+    "Michigan|statesenate|13": ["bayer_mi", "sean_carlson"],
+    "Michigan|statesenate|15": ["irwin_mi", "felicia_brabec"],
+    "Michigan|statesenate|19": ["sean_mccann", "rogers_mi"],
+    "Michigan|statesenate|20": ["aric_nesbitt", "chris_moraitis"],
+    "Michigan|statesenate|22": ["theis_mi", "mike_murphy"],
+    "Michigan|statesenate|23": ["runestad_mi", "steele_mi"],
+    "Michigan|statesenate|24": ["johnson_mi", "wozniak_mi"],
+    "Michigan|statesenate|25": ["lauwers_mi", "andrew_beeler"],
+    "Michigan|statesenate|26": ["daley_mi", "bierlein_mi"],
+    "Michigan|statesenate|28": ["singh_mi", "rashida_harrison"],
+    "Michigan|statesenate|29": ["winnie_brinks", "abbie_groff_blaszak"],
+    "Michigan|statesenate|30": ["huizenga_mi", "glanville_mi"],
+    "Michigan|statesenate|31": ["victory_mi", "john_wetzel"],
+    "Michigan|statesenate|32": ["bumstead_mi", "rebecca_amidon"],
+    "Michigan|statesenate|33": ["rick_outman_mi", "johnsen_mi"],
+    "Michigan|statesenate|38": ["mcbroom_mi", "prestin_mi"],
+    "Michigan|statehouse|2": ["liberati_mi", "joanna_whaley"],
+    "Michigan|statehouse|4": ["whitsett_mi", "regina_ross"],
+    "Michigan|statehouse|5": ["weiss_mi", "candace_calloway"],
+    "Michigan|statehouse|6": ["price_mi", "melanie_macey"],
+    "Michigan|statehouse|8": ["scott_mi", "chris_gilmer_hill"],
+    "Michigan|statehouse|9": ["tate_mi", "willie_burton"],
+    "Michigan|statehouse|11": ["donavan_mckinney", "kimberly_fisher"],
+    "Michigan|statehouse|15": ["byrnes_mi", "jalal_abdallah"],
+    "Michigan|statehouse|18": ["hoskins_mi", "kelly_garrett"],
+    "Michigan|statehouse|22": ["koleszar_mi", "lisa_mcintyre"],
+    "Michigan|statehouse|27": ["linting_mi", "jaime_churches"],
+    "Michigan|statehouse|28": ["thompson_mi", "sherry_berecz"],
+    "Michigan|statehouse|31": ["miller_mi", "shannon_wayne"],
+    "Michigan|statehouse|41": ["rogers_mi", "jen_strebs"],
+    "Michigan|statehouse|44": ["frisbie_mi", "jim_haadsma"],
+    "Michigan|statehouse|46": ["schmaltz_mi", "jan_maino"],
+    "Michigan|statehouse|54": ["steele_mi", "sarah_pounds"],
+    "Michigan|statehouse|55": ["tisdel_mi", "alex_hawkins"],
+    "Michigan|statehouse|57": ["kuhn_mi", "tom_turner"],
+    "Michigan|statehouse|58": ["robinson_mi", "katrina_manetta"],
+    "Michigan|statehouse|59": ["wozniak_mi", "sylvia_grot"],
+    "Michigan|statehouse|63": ["jay_deboyer", "pamela_hornberger"],
+    "Michigan|statehouse|68": ["martin_mi", "matt_schlinker"],
+    "Michigan|statehouse|74": ["hope_mi", "harold_pope"],
+    "Michigan|statehouse|78": ["johnsen_mi", "brandon_strong"],
+    "Michigan|statehouse|80": ["skaggs_mi", "lily_cheng_schulting"],
+    "Michigan|statehouse|84": ["glanville_mi", "khristian_silvis"],
+    "Michigan|statehouse|86": ["deboer_mi", "joseph_mcclusky"],
+    "Michigan|statehouse|89": ["meerman_mi", "joe_moss"],
+    "Michigan|statehouse|90": ["posthumus_mi", "lynn_afendoulis"],
+    "Michigan|statehouse|97": ["bierlein_mi", "briar_bearss"],
+    "Michigan|statehouse|101": ["fox_mi", "jaxon_deur"],
+    "Michigan|statehouse|108": ["prestin_mi", "larry_johnson"],
+    "Michigan|statehouse|109": ["bohnak_mi", "anna_rink"],
+    "North Carolina|statesenate|4": ["newton_nc", "jessica_jess_rivera_nc"],
+    "North Carolina|statesenate|7": ["michael_lee_nc", "jessica_bichler"],
+    "North Carolina|statesenate|11": ["barnes_nc", "james_d_gailliard_nc"],
+    "North Carolina|statesenate|26": ["phil_berger", "sam_page_nc"],
+    "North Carolina|statesenate|34": ["measmer_nc", "april_cook_nc"],
+    "North Carolina|statehouse|5": ["ward_nc", "sam_davis_nc"],
+    "North Carolina|statehouse|7": ["winslow_nc", "mark_speed_nc"],
+    "North Carolina|statehouse|9": ["reeder_nc", "claire_kempner_nc"],
+    "North Carolina|statehouse|20": ["davis_nc", "tim_merrick_nc"],
+    "North Carolina|statehouse|22": ["brisson_nc", "wellie_jackson_nc"],
+    "North Carolina|statehouse|23": ["willingham_nc", "patricia_smith_nc"],
+    "North Carolina|statehouse|25": ["chesser_nc", "lorenza_wilkins"],
+    "North Carolina|statehouse|26": ["white_nc", "lbertrice_solomon_nc"],
+    "North Carolina|statehouse|35": ["schietzelt_nc", "evonne_s_hopkins_nc"],
+    "North Carolina|statehouse|37": ["pare_nc", "winn_decker"],
+    "North Carolina|statehouse|43": ["wheatley_nc", "janene_ackles_nc"],
+    "North Carolina|statehouse|51": ["sauls_nc", "april_montgomery_nc"],
+    "North Carolina|statehouse|55": ["brody_nc", "clancy_baucom_nc"],
+    "North Carolina|statehouse|59": ["branson_nc", "elma_hairston_nc"],
+    "North Carolina|statehouse|63": ["ross_nc", "ian_baltutis_nc"],
+    "North Carolina|statehouse|64": ["riddell_nc", "levon_barnes_nc"],
+    "North Carolina|statehouse|65": ["pyrtle_nc", "seth_woodall_nc"],
+    "North Carolina|statehouse|73": ["almond_nc", "thomas_j_monks_nc"],
+    "North Carolina|statehouse|74": ["zenger_nc", "amy_taylor_north_nc"],
+    "North Carolina|statehouse|75": ["lambeth_nc", "jen_wiles_nc"],
+    "North Carolina|statehouse|76": ["warren_nc", "greg_edds_nc"],
+    "North Carolina|statehouse|79": ["kidwell_nc", "darren_armstrong_nc"],
+    "North Carolina|statehouse|82": ["echevarria_nc", "chris_bishopp_nc"],
+    "North Carolina|statehouse|93": ["pickett_nc", "charlie_wallin_nc"],
+    "North Carolina|statehouse|99": ["majeed_nc", "veleria_m_levy_nc"],
+    "North Carolina|statehouse|105": ["cotham_nc", "ken_mccool"],
+    "North Carolina|statehouse|106": ["cunningham_nc", "rodney_sadler_nc"],
+    "North Carolina|statehouse|109": ["loftis_nc", "mark_d_carver_nc"],
+    "North Carolina|statehouse|110": ["hastings_nc", "caroline_eason_nc"],
+    "North Carolina|statehouse|113": [null, "jake_johnson_nc"],
+    "North Carolina|statehouse|117": [null, "lynne_russo_nc"],
+    "North Carolina|statehouse|118": ["pless_nc", "james_m_jimmy_rogers_nc"],
+    "North Carolina|statehouse|119": ["ferguson_nc", "mark_burrows_nc"],
+  };
+  // These 2027 winners originated as candidates in the Michigan, Mississippi,
+  // Vermont and Tennessee pass, which this suite deliberately removes. Check
+  // every winner on the full roster, and pin exactly which ones that removal takes out.
+  const EXCLUDED_2027 = new Set([
+      "justin_onwenu",
+      "abbas_alawieh",
+      "john_conyers",
+      "theresa_brooks",
+      "sean_carlson",
+      "felicia_brabec",
+      "chris_moraitis",
+      "mike_murphy",
+      "andrew_beeler",
+      "rashida_harrison",
+      "abbie_groff_blaszak",
+      "john_wetzel",
+      "rebecca_amidon",
+      "joanna_whaley",
+      "regina_ross",
+      "candace_calloway",
+      "melanie_macey",
+      "chris_gilmer_hill",
+      "willie_burton",
+      "kimberly_fisher",
+      "jalal_abdallah",
+      "kelly_garrett",
+      "lisa_mcintyre",
+      "jaime_churches",
+      "sherry_berecz",
+      "shannon_wayne",
+      "jen_strebs",
+      "jim_haadsma",
+      "jan_maino",
+      "sarah_pounds",
+      "alex_hawkins",
+      "tom_turner",
+      "katrina_manetta",
+      "sylvia_grot",
+      "pamela_hornberger",
+      "matt_schlinker",
+      "harold_pope",
+      "brandon_strong",
+      "lily_cheng_schulting",
+      "khristian_silvis",
+      "joseph_mcclusky",
+      "joe_moss",
+      "lynn_afendoulis",
+      "briar_bearss",
+      "jaxon_deur",
+      "larry_johnson",
+      "anna_rink"
+  ]);
+  const FULL = fullBoot(at(GA, "1", "1"));
+  for (const [key, [previous, winner]] of Object.entries(CHANGED_2027)) {
+    const [st, ch, district] = key.split("|");
+    eq(FULL._pdxStateLegSeat(st, ch, Number(district)), winner, "2027 full-roster holder: " + key);
+    eq(FULL.CMP_DATA[winner]?.termStart, "2027-01-01", "2027 term start: " + winner);
+    if (EXCLUDED_2027.has(winner)) {
+      ok(!W.CMP_DATA[winner], "2027: " + winner + " should be removed with the four-state pass");
+      eq(W._pdxStateLegSeat(st, ch, Number(district)) || null, null, "2027 reduced roster: " + key);
+    } else {
+      eq(W._pdxStateLegSeat(st, ch, Number(district)), winner, "2027 holder: " + key);
+    }
+    if (previous && W.CMP_DATA[previous]?.termEnd === "2026-12-31") ok(!named.has(previous), "2027: former member " + previous + " is still seated");
+  }
+  const former2027 = new Set(Object.values(CHANGED_2027).map(([previous]) => previous).filter(Boolean));
+  const expected2027 = [...new Set([...onFile.filter((pid) => !former2027.has(pid)), ...Object.entries(CHANGED_2027).filter(([key, pair]) => !EXCLUDED_2027.has(pair[1])).map(([, [, winner]]) => winner)])];
   eq(JSON.stringify([...named].sort()),
-    JSON.stringify([...new Set(onFile)].sort()),
+    JSON.stringify(expected2027.sort()),
     "roster: the members the lookup can name are not exactly the district-keyed state legislators on file");
   // Leaders whose records name no district, and U.S. House members whose titles
   // say "House", are never placed in a legislative seat.
@@ -214,7 +387,7 @@ section("4 · the eight states already mapped are identical to HEAD's");
   }
   const LOC = (st, sd) => LOCS.find((l) => l.state === st && l.stateSenateDistrict === sd);
   for (const [st, sd, pid] of [["Texas", "7", "bettencourt_tx"], ["California", "11", "wiener_ca"], ["Florida", "37", "pizzo_fl"],
-                               ["New York", "12", null /* vacant on the Senate roster since 2026-08-10 */], ["Illinois", "4", "kimberly_lightford"],
+                               ["New York", "12", "aber_kawas_ny" /* vacant in 2026; Aber Kawas from January 1, 2027 */], ["Illinois", "4", "kimberly_lightford"],
                                ["Pennsylvania", "33", "doug_mastriano"], ["Ohio", "2", "theresa_gavarone"]]) {
     eq(levelOf(boot(LOC(st, sd)), "statesenate").pid, pid, `${st} SD ${sd} stopped naming its member`);
   }

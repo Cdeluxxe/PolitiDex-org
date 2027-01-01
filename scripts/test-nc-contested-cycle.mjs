@@ -63,6 +63,20 @@ const bootNC = (loc, over) => {
   for (const f of BALLOTS) vm.runInContext(R(f), W, { filename: f });
   return W;
 };
+// nc-ballot-2026.js records the November 2026 election. Preserve its original
+// checks against the roster before the January 1, 2027 changeover, and check the
+// current holders separately.
+let pre2027 = null;
+const historicalNC = (loc) => {
+  if (!pre2027) {
+    pre2027 = {};
+    for (const f of ["cmp-data.js", "voter-hub-location.js", "compare-hub.js", "seat-field.js", "ballot-breakdown.js", "who-represents-me.js"]) {
+      pre2027[f] = execFileSync("git", ["show", "d85efd9fd:" + f], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28 });
+      must(!!pre2027[f], "no pre-2027 " + f);
+    }
+  }
+  return bootNC(loc, pre2027);
+};
 const N = (() => { const w = {}; w.window = w; vm.runInContext(R("nc-ballot-2026.js"), vm.createContext(w)); return w.PDXNcBallot; })();
 must(N && N.RACES && N.RACES.length >= 6, "nc-ballot-2026.js published no races");
 const actBlocks = (out) => out.split('<div class="pdxpa-seat"').slice(1);
@@ -74,7 +88,15 @@ section("1 · a North Carolina location in a contested seat names the member and
 {
   // A Mecklenburg County location placed in State Senate 42 and State House
   // 105, both contested.
-  const W = bootNC(at("Charlotte", "Mecklenburg County", "9", "42", "105"));
+  const now = bootNC(at("Charlotte", "Mecklenburg County", "9", "42", "105"));
+  eq(levelOf(now, "statesenate").pid, "bradley_nc", "SD 42: Woodson Bradley remains the sitting senator in 2027");
+  eq(levelOf(now, "statehouse").pid, "ken_mccool", "HD 105: the sitting representative from January 1, 2027");
+  const current = band(now);
+  has(current, "Ken McCool", "HD 105: the 2027 representative is on the card");
+  lacks(current, "data-pdxnc-pid=\"cotham_nc\"", "HD 105: the former representative's acts are not shown under the new holder");
+  has(current, "data-pdxnc-pid=\"bradley_nc\"", "SD 42: the returning senator keeps the formal-record block");
+
+  const W = historicalNC(at("Charlotte", "Mecklenburg County", "9", "42", "105"));
   eq(levelOf(W, "statesenate").pid, "bradley_nc", "SD 42: the sitting senator");
   eq(levelOf(W, "statehouse").pid, "cotham_nc", "HD 105: the sitting representative");
   const out = band(W);
@@ -99,11 +121,20 @@ section("2 · a vacant or uncontested seat");
 // ═════════════════════════════════════════════════════════════════════════════
 {
   const loc = at("Manteo", "Dare County", "3", "1", "113");
+  const now = bootNC(loc);
+  eq(levelOf(now, "statehouse").pid, "jake_johnson_nc", "HD 113: Jake Johnson holds the seat from January 1, 2027");
+  eq(now.CMP_DATA.jake_johnson_nc.termStart, "2027-01-01", "HD 113: the winner's term start");
+  const current = band(now);
+  has(current, "Jake Johnson", "HD 113: the 2027 representative is on the card");
+  lacks(current, "District 113 — no member on file yet", "HD 113: the filled seat no longer says nobody is on file");
+
+  const previous = historicalNC(loc);
+  eq(levelOf(previous, "statehouse").pid, null, "HD 113: no member is named before 2027");
+  has(band(previous), "District 113 — no member on file yet", "HD 113: the row says nobody is on file before 2027");
+
   const W = bootNC(loc);
   eq(levelOf(W, "statesenate").pid, "tillett_nc", "SD 1: the sitting member");
-  eq(levelOf(W, "statehouse").pid, null, "HD 113: no member is named");
   const out = band(W);
-  has(out, "District 113 — no member on file yet", "HD 113: the row says nobody is on file");
   has(out, "Jerry Tillett", "SD 1: the sitting member is on the card");
   eq(actBlocks(out).length, 0, "a seat with no act on file carries no act block");
   const was = band(boot(loc, { "who-represents-me.js": HEAD("who-represents-me.js") }));
@@ -124,6 +155,14 @@ section("3 · the data: acts, sources, seats and effect lines");
 // ═════════════════════════════════════════════════════════════════════════════
 const W0 = bootNC(at("Raleigh", "Wake County", "2", "16", "34"));
 const RO = W0.CMP_DATA;
+const W2026 = historicalNC(at("Raleigh", "Wake County", "2", "16", "34"));
+const WINNERS_2027 = {
+  "nc-statesenate-7": "jessica_bichler",
+  "nc-statesenate-11": "james_d_gailliard_nc",
+  "nc-statehouse-25": "lorenza_wilkins",
+  "nc-statehouse-37": "winn_decker",
+  "nc-statehouse-105": "ken_mccool",
+};
 const KEY_OFFICE = { "@gailliard": "Representative", "@rhodes": "Representative" };
 {
   const inRace = new Set();
@@ -132,7 +171,14 @@ const KEY_OFFICE = { "@gailliard": "Representative", "@rhodes": "Representative"
     ok(/^https:\/\//.test(r.source), `${r.seat}: who-is-running source`);
     const inc = r.field.filter((c) => c.incumbent);
     eq(inc.length, 1, `${r.seat}: exactly one incumbent`);
-    eq(inc[0] && inc[0].pid, W0._pdxStateLegSeat("North Carolina", r.chamber, r.district), `${r.seat}: the incumbent is the member the resolver seats`);
+    eq(inc[0] && inc[0].pid, W2026._pdxStateLegSeat("North Carolina", r.chamber, r.district), `${r.seat}: the incumbent is the member the resolver seats`);
+    eq(W0._pdxStateLegSeat("North Carolina", r.chamber, r.district), WINNERS_2027[r.seat] || (inc[0] && inc[0].pid), r.seat + ": the resolver seats the 2027 holder");
+    if (WINNERS_2027[r.seat]) {
+      const former = RO[inc[0] && inc[0].pid] || {};
+      eq(former.termEnd, "2026-12-31", r.seat + ": the 2026 incumbent's term ended December 31, 2026");
+      ok(/^Former /.test(former.office || ""), r.seat + ": the 2026 incumbent is marked former");
+      eq((RO[WINNERS_2027[r.seat]] || {}).termStart, "2027-01-01", r.seat + ": the winner's term started January 1, 2027");
+    }
     ok(r.field.length >= 2, `${r.seat}: a race has more than one name`);
     for (const c of r.field) {
       ok(/^[RDGLI]$/.test(c.party), `${r.seat} ${c.name}: party letter`);
@@ -142,7 +188,7 @@ const KEY_OFFICE = { "@gailliard": "Representative", "@rhodes": "Representative"
       inRace.add(c.pid);
       ok(RO[c.pid] && RO[c.pid].state === "North Carolina", `${c.pid}: a North Carolina roster record`);
       ok(N.actsFor(c.pid).length >= 1, `${c.pid}: at least one formal act on file`);
-      if (c.incumbent) ok(W0.pdxSeatClaim(c.pid, r.chamber, r.district) !== "mismatch", `${c.pid}: the record contradicts ${r.seat}`);
+      if (c.incumbent) ok(W2026.pdxSeatClaim(c.pid, r.chamber, r.district) !== "mismatch", `${c.pid}: the record contradicts ${r.seat}`);
     }
   }
   for (const [m, what, date, path, votes] of N.ACTS) {

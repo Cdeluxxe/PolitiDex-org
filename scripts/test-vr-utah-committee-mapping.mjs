@@ -536,12 +536,52 @@ section("6 · the floors did not move, measured through the shipped index");
   // below is 10 / 4 / 118 and why fourteen of the sixteen wave-6 identity rows now
   // read BEFORE the mapping lane is applied at all. The empty tier did not move, and
   // it is the one that would have.
-  eq(M.before.empty, 10, "before: 10 members on the Utah roster hold nothing formal");
+  // January 1, 2027 added exactly these 30 Utah legislators. None has earlier
+  // formal acts, so each is an additional empty file; the original ten remain.
+  const NEW_UTAH_2027 = [
+  "angela_choberka",
+  "blake_townsend",
+  "bob_j_stevenson_ut",
+  "brooks_benson",
+  "celeste_johnson",
+  "christina_cj_hernandez",
+  "david_chappell",
+  "drew_howells",
+  "erik_r_craythorne",
+  "iva_williams",
+  "jake_hunsaker",
+  "jess_birtcher",
+  "john_taylor",
+  "jr_bird",
+  "julie_jackson",
+  "kim_james",
+  "lili_bitner",
+  "liz_oates",
+  "michael_finch",
+  "ofa_matagi",
+  "patrick_belmont",
+  "phil_graves",
+  "sergio_sotelo",
+  "shana_anderson",
+  "sheldon_birch",
+  "silvia_catten",
+  "stephanie_hollist",
+  "stephen_otterstrom",
+  "tamara_tran_kaysville",
+  "zane_woolstenhulme"
+];
+  eq(NEW_UTAH_2027.length, 30, "the 30 Utah legislators added in 2027 are enumerated");
+  eq(new Set(NEW_UTAH_2027).size, 30, "the 30 new Utah legislators are distinct");
+  for (const w of ["before", "after"]) {
+    eq(NEW_UTAH_2027.filter(pid => !M[w].bands.empty.includes(pid)).join(","), "",
+      w + ": every new 2027 Utah legislator starts with an empty formal record");
+  }
+  eq(M.before.empty, 10 + NEW_UTAH_2027.length, "before: 40 members on the Utah roster hold nothing formal — the original 10 and 30 new 2027 legislators");
   eq(M.before.readable, 118, "before: 118 members have a record that reads");
   eq(M.before.thin, 4, "before: 4 members hold material the engine will not characterise");
-  eq(M.before.thin + M.before.readable + M.before.empty, 132,
+  eq(M.before.thin + M.before.readable + M.before.empty, 132 + NEW_UTAH_2027.length,
     "before: the three tiers account for the whole roster");
-  eq(M.before.members, 132, "the roster denominator is the same 132 either way");
+  eq(M.before.members, 162, "the roster denominator is the same 162 either way — the original 132 and 30 new 2027 legislators");
   eq(M.after.members, M.before.members, "wave 4 added no member to the roster");
   {
     const ROWS6 = ["jacob_anderegg", "kera_birkeland", "joel_briscoe", "david_buxton", "james_cobb",
@@ -639,7 +679,7 @@ section("6 · the floors did not move, measured through the shipped index");
     const lostRead = M.before.bands.readable.filter((p) => !M.after.bands.readable.includes(p));
     eq(lostRead.length, 0, `no member lost a readable record (${lostRead.join(", ")})`);
   }
-  eq(M.after.empty, 10, "after: wave 4 reached nobody who had nothing — committee votes only reach sitting members who already voted");
+  eq(M.after.empty, 10 + NEW_UTAH_2027.length, "after: wave 4 reached nobody who had nothing — committee votes only reach sitting members who already voted");
   ok(M.after.readable >= M.before.readable,
     `after: no member lost a readable record (${M.before.readable} → ${M.after.readable})`);
   // The after-lane triple moved with the control, for the same reason and by the same

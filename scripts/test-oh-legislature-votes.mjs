@@ -27,6 +27,22 @@ const ACTIVE_OH_IDS = new Set(
     .map(([id]) => id)
 );
 
+// Jan. 1, 2027 changeover. These records are the 2025-2026 session, so the roster
+// they are checked against is the membership of that session, not the members seated
+// on January 1, 2027. Rebuild it from the current roster: drop members whose term began
+// 2027-01-01 and who cast no vote in these records (newly elected members), keep those
+// who did (sitting legislators who moved seats), and add back the legislators whose
+// terms ended 2026-12-31 and whose rows now read "Former ...".
+{
+  const sessionText = fs.readFileSync(path.join(ROOT, "db/oh-legislature-votes.json"), "utf8") + fs.readFileSync(path.join(ROOT, "db/oh-legislature-audit.json"), "utf8");
+  const inSession = (id) => sessionText.includes(JSON.stringify(id));
+  const newlyElected = (id) => cmpSb.window.CMP_DATA[id].termStart === "2027-01-01" && !inSession(id);
+  for (const id of [...ACTIVE_OH_IDS]) if (newlyElected(id)) ACTIVE_OH_IDS.delete(id);
+  for (const [id, v] of Object.entries(cmpSb.window.CMP_DATA || {})) {
+    if (v && v.state === "Ohio" && v.termEnd === "2026-12-31" && /^Former (Ohio State (Senator|Representative)|State (House Speaker|Senate President))$/i.test(v.office || "")) ACTIVE_OH_IDS.add(id);
+  }
+}
+
 const tmpOut = path.join(os.tmpdir(), "oh-legislature-votes-test-" + process.pid + ".mjs");
 buildSync({
   entryPoints: [path.join(ROOT, "netlify/lib/oh-legislature-votes.ts")],

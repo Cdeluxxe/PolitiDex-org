@@ -32,6 +32,7 @@ import { execFileSync } from "node:child_process";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import { changeover2027 } from "./changeover-2027-test-checks.mjs";
 import { R, AT, boot, levelOf, band, undoMsVtMiTnEdits, isElectionDay, isElectionDayLine, withoutElectionDayRewrites, withoutElectionDayDistrict, ELECTION_DAY_CANDIDATES, WAVE5_CANDIDATES, withoutElectionDay, withoutEveryBoardVoice, isEveryBoardSeat } from "./state-leg-harness.mjs";
 import { readFileSync } from "node:fs";
 import { planBoards, STATE_LEG_BOARD_STATES, GOVERNOR_STATES, ASSIGNED_POSITION_STATES, STATE_LEG_SEAT_COUNTS } from "./gen-district-boards.mjs";
@@ -273,6 +274,8 @@ ok(BASE(`${MIG}/${LAST_MIG}`) !== null, "baseline: the last migration is not " +
 eq(readdirSync(join(ROOT, MIG)).filter((f) => f > LAST_MIG && f !== "20261203000000_dd_districts_every_existing_board_seat.sql").join(","), "", "a migration was added (v517's seed aside)");
 
 // ═════════════════════════════════════════════════════════════════════════════
+const { NEW_ROWS_2027, CHANGED_ROWS_2027, BOARDS_2027, checkBoard2027, checkChanged2027, checkNew2027 } = changeover2027({ RO, ok, eq, failures, must });
+
 section("6 · neighbouring states are byte-identical");
 // ═════════════════════════════════════════════════════════════════════════════
 const docs = readdirSync(ROOT).filter((f) => /^district-[a-z]{2}-.*\.html$/.test(f));
@@ -281,7 +284,11 @@ for (const f of docs) {
   const code = f.slice(9, 11);
   if (CODES.has(code) || LATER.has(code)) continue;
   if (isElectionDay(f) && BASE(f) === null) continue;   // the election-day wave's own board
-  if (ok(R(f) === BASE(f), `${f}: another state's board moved`)) same++;
+  if (BOARDS_2027[f]) {
+    const beforeFailures = failures.length;
+    checkBoard2027(f);
+    if (failures.length === beforeFailures) same++;
+  } else if (ok(R(f) === BASE(f), `${f}: another state's board moved`)) same++;
 }
 ok(same > 500, `only ${same} other-state documents compared`);
 const keyOf = (line) => (/^\s*['"]([a-z]{2})-/.exec(line) || [])[1];
@@ -298,9 +305,19 @@ for (const f of ["district-board.js", "district-voice.js", "netlify/functions/di
 let rows = 0;
 for (const pid of Object.keys(RO0)) {
   if (pid === "don_bacon" || LATER_NAMES.has(String(RO0[pid].state || "").split(" ·")[0])) continue;
+  if (CHANGED_ROWS_2027[pid]) {
+    const beforeFailures = failures.length;
+    checkChanged2027(pid);
+    if (failures.length === beforeFailures) rows++;
+    continue;
+  }
   if (ok(JSON.stringify(withoutElectionDayDistrict(pid, RO[pid])) === JSON.stringify(RO0[pid]), `${pid}: an existing roster row moved`)) rows++;
 }
-for (const pid of Object.keys(RO)) if (!(pid in RO0) && !ELECTION_DAY_CANDIDATES.has(pid) && !WAVE5_CANDIDATES.has(pid)) ok(SIX.some(([, n]) => n === RO[pid].state) || LATER_NAMES.has(RO[pid].state), `${pid}: a new roster row outside the six states`);
+for (const pid of Object.keys(RO)) if (!(pid in RO0) && !ELECTION_DAY_CANDIDATES.has(pid) && !WAVE5_CANDIDATES.has(pid)) {
+  if (NEW_ROWS_2027[pid]) checkNew2027(pid);
+  else ok(SIX.some(([, n]) => n === RO[pid].state) || LATER_NAMES.has(RO[pid].state), `${pid}: a new roster row outside the six states`);
+}
+for (const pid of Object.keys(NEW_ROWS_2027)) ok(RO[pid], pid + ": declared 2027 officeholder missing");
 // The resolver, walked at HEAD's sources and at this pass's, for a reader in
 // each neighbouring state, and in two position states that were already here.
 const baseFiles = {};
@@ -313,6 +330,12 @@ const NEIGH = [
 for (const loc of NEIGH) {
   const A = boot(Object.assign({}, loc), { "cmp-data.js": withoutElectionDay(R("cmp-data.js")) }), B = boot(Object.assign({}, loc), baseFiles);
   const pick = (w) => JSON.stringify((w.pdxRepsForMe().levels || []).map((l) => [l.key, l.pid, l.district, l.distLabel, (l.positions || []).map((p) => p.pid)]));
+  if (loc.state === "Iowa") {
+    // January 1, 2027: Shawn Olorundami succeeded J. D. Scholten in Iowa House 1.
+    eq(levelOf(A, "statehouse")?.pid, "shawn_olorundami_ia", "Iowa: House 1 does not resolve to the 2027 holder");
+    eq(RO.shawn_olorundami_ia?.termStart, "2027-01-01", "Iowa: House 1 holder term start");
+    eq(RO.j_d_scholten_ia?.termEnd, "2026-12-31", "Iowa: House 1 previous holder term end");
+  }
   eq(pick(A), pick(B), `${loc.state}: the resolver walk moved`);
   eq(band(A), band(B), `${loc.state}: the card moved`);
 }

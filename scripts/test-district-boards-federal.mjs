@@ -315,7 +315,9 @@ section("5 · Utah is unchanged");
 // only on purpose, and on that day this digest moves with it.
 // Moved on purpose once: every Utah board's "Who Represents Me" names the
 // band's own document (/reps) now that the three tools left the front page.
-const UT_DOCS_SHA256 = "5dc30af5d1eb497e7bbe37208f171e79de89dbce1d9d271b2c58a322d601767c";
+// Moved again for the January 1, 2027 changeover: the Utah boards name the new
+// holders and keep each district's recorded place label.
+const UT_DOCS_SHA256 = "9071cbfae765e4b5c8f004da0b1d92629ea5d365ae9f57ad4d11abcf550372ac";
 {
   const fl = readdirSync(ROOT).filter((f) => /^district-ut-.*\.html$/.test(f)).sort();
   eq(fl.length, HAND_SEATS.length + UT.length, "one Utah document per Utah board");

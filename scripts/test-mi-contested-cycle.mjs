@@ -62,6 +62,22 @@ const at = (city, county, cd, sd, hd) => ({ state: "Michigan", city, county, dis
   stateSenateDistrict: sd, stateHouseDistrict: hd, mapSelected: true });
 // The real card, with all four ballot files loaded ahead of
 // who-represents-me.js as index.html loads them.
+// mi-ballot-2026.js records the November 3, 2026 election. The new terms began
+// January 1, 2027, so the original formal-record and election-incumbent checks
+// run against the roster in place before that changeover. Current holders are
+// checked separately against today's roster.
+const PRE_2027 = "d85efd9fd";
+let pre2027 = null;
+const historicalMI = (loc) => {
+  if (pre2027 === null) {
+    pre2027 = {};
+    for (const f of ["cmp-data.js", "voter-hub-location.js", "compare-hub.js", "seat-field.js", "ballot-breakdown.js", "who-represents-me.js"]) {
+      pre2027[f] = execFileSync("git", ["show", PRE_2027 + ":" + f], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28 });
+      must(!!pre2027[f], "no pre-2027 " + f);
+    }
+  }
+  return bootMI(loc, pre2027);
+};
 const bootMI = (loc, over) => {
   const W = boot(loc, over);
   for (const f of BALLOTS) vm.runInContext(R(f), W, { filename: f });
@@ -78,7 +94,16 @@ section("1 · a Michigan location in a contested seat names the member and an ac
 {
   // An Oakland County location placed in State Senate 9 and State House 55,
   // both contested.
-  const W = bootMI(at("Rochester Hills", "Oakland County", "11", "9", "55"));
+  const now = bootMI(at("Rochester Hills", "Oakland County", "11", "9", "55"));
+  eq(levelOf(now, "statesenate").pid, "theresa_brooks", "SD 9: the sitting senator from January 1, 2027");
+  eq(levelOf(now, "statehouse").pid, "alex_hawkins", "HD 55: the sitting representative from January 1, 2027");
+  const current = band(now);
+  has(current, "Theresa Brooks", "SD 9: the 2027 senator is on the card");
+  has(current, "Alex Hawkins", "HD 55: the 2027 representative is on the card");
+  lacks(current, 'data-pdxmi-pid="webber_mi"', "SD 9: the former senator's acts are not shown under the new holder");
+  lacks(current, 'data-pdxmi-pid="tisdel_mi"', "HD 55: the former representative's acts are not shown under the new holder");
+
+  const W = historicalMI(at("Rochester Hills", "Oakland County", "11", "9", "55"));
   eq(levelOf(W, "statesenate").pid, "webber_mi", "SD 9: the sitting senator");
   eq(levelOf(W, "statehouse").pid, "tisdel_mi", "HD 55: the sitting representative");
   const out = band(W);
@@ -135,6 +160,18 @@ section("3 · the data: acts, sources, seats and effect lines");
 // ═════════════════════════════════════════════════════════════════════════════
 const W0 = bootMI(at("Lansing", "Ingham County", "7", "12", "63"));
 const RO = W0.CMP_DATA;
+const W2026 = historicalMI(at("Lansing", "Ingham County", "7", "12", "63"));
+// Winners seated January 1, 2027 in races where the 2026 incumbent lost the seat.
+const WINNERS_2027 = {
+  "mi-statesenate-9": "theresa_brooks",
+  "mi-statehouse-27": "jaime_churches",
+  "mi-statehouse-28": "sherry_berecz",
+  "mi-statehouse-44": "jim_haadsma",
+  "mi-statehouse-46": "jan_maino",
+  "mi-statehouse-55": "alex_hawkins",
+  "mi-statehouse-86": "joseph_mcclusky",
+  "mi-statehouse-109": "anna_rink",
+};
 const KEY_OFFICE = { "@churches": "Representative", "@haadsma": "Representative" };
 {
   const inRace = new Set();
@@ -143,7 +180,14 @@ const KEY_OFFICE = { "@churches": "Representative", "@haadsma": "Representative"
     ok(/^https:\/\//.test(r.source), `${r.seat}: who-is-running source`);
     const inc = r.field.filter((c) => c.incumbent);
     eq(inc.length, 1, `${r.seat}: exactly one incumbent`);
-    eq(inc[0] && inc[0].pid, W0._pdxStateLegSeat("Michigan", r.chamber, r.district), `${r.seat}: the incumbent is the member the resolver seats`);
+    eq(inc[0] && inc[0].pid, W2026._pdxStateLegSeat("Michigan", r.chamber, r.district), `${r.seat}: the incumbent is the member the resolver seats`);
+    eq(W0._pdxStateLegSeat("Michigan", r.chamber, r.district), WINNERS_2027[r.seat] || (inc[0] && inc[0].pid), r.seat + ": the resolver seats the 2027 holder");
+    if (WINNERS_2027[r.seat]) {
+      const former = RO[inc[0] && inc[0].pid] || {};
+      eq(former.termEnd, "2026-12-31", r.seat + ": the 2026 incumbent's term ended December 31, 2026");
+      ok(/^Former /.test(former.office || ""), r.seat + ": the 2026 incumbent is marked former");
+      eq((RO[WINNERS_2027[r.seat]] || {}).termStart, "2027-01-01", r.seat + ": the winner's term started January 1, 2027");
+    }
     ok(r.field.length >= 2, `${r.seat}: a race has more than one name`);
     for (const c of r.field) {
       ok(/^(?:[RDGLI]|Working Class|U\.S\. Taxpayers|No Party Affiliation)$/.test(c.party), `${r.seat} ${c.name}: party`);
@@ -153,7 +197,7 @@ const KEY_OFFICE = { "@churches": "Representative", "@haadsma": "Representative"
       inRace.add(c.pid);
       ok(RO[c.pid] && RO[c.pid].state === "Michigan", `${c.pid}: a Michigan roster record`);
       ok(N.actsFor(c.pid).length >= 1, `${c.pid}: at least one formal act on file`);
-      if (c.incumbent) ok(W0.pdxSeatClaim(c.pid, r.chamber, r.district) !== "mismatch", `${c.pid}: the record contradicts ${r.seat}`);
+      if (c.incumbent) ok(W2026.pdxSeatClaim(c.pid, r.chamber, r.district) !== "mismatch", `${c.pid}: the record contradicts ${r.seat}`);
     }
   }
   for (const [m, what, date, journal, rc, votes] of N.ACTS) {

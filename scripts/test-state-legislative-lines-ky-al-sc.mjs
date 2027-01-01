@@ -138,7 +138,9 @@ for (const [p, sd, hd, pid, nm, hl] of NAMED) {
   eq(sh.district, hd, `${p.state}: the lower-chamber district did not reach the level`);
   if (p.state === "Kentucky") {
     // The full sitting Kentucky House roster is on file, so HD 43 names its member.
-    eq(sh.pid, "stevenson_ky", "Kentucky: HD 43's member on file was not named");
+    eq(sh.pid, "robert_levertis_bell_ky", "Kentucky: HD 43's member from January 1, 2027 was not named");
+    eq(W.CMP_DATA.robert_levertis_bell_ky.district, "HD 43", "Kentucky: robert_levertis_bell_ky's record does not name HD 43");
+    eq(W.CMP_DATA.stevenson_ky.termEnd, "2026-12-31", "Kentucky: Pamela Stevenson's term ended December 31, 2026");
     eq(W.CMP_DATA.stevenson_ky.district, "HD 43", "Kentucky: stevenson_ky's record does not name HD 43");
   } else if (p.state === "Alabama") {
     // Since the Dec 2026 Alabama full-roster import every Alabama House seat is claimed.
@@ -149,7 +151,7 @@ for (const [p, sd, hd, pid, nm, hl] of NAMED) {
   const out = band(W);
   has(out, W.CMP_DATA[pid].name.replace(/'/g, "&#39;"), `${p.state}: the State Senate member is not on the card`);
   if (nm) eq(W.CMP_DATA[pid].name, nm, `${p.state}: fixture name drifted`);
-  if (p.state === "Kentucky") has(out, W.CMP_DATA.stevenson_ky.name, "Kentucky: the State House member is not on the card");
+  if (p.state === "Kentucky") has(out, W.CMP_DATA.robert_levertis_bell_ky.name, "Kentucky: the State House member is not on the card");
   else if (p.state === "Alabama") has(out, "TaShina Morris", `${p.state}: the State House member is not on the card`);
   else has(out, `${hl} — no member on file yet`, `${p.state}: the unclaimed lower-chamber seat does not say nobody is on file`);
   eq(sh.distLabel, "State House · " + hl, `${p.state}: the lower-chamber heading is not the seat's label`);
@@ -187,9 +189,46 @@ eq(AL_FULL_ROSTER.length, 137, "roster: the Alabama full-roster import is not 13
       }
     }
   }
+  // January 1, 2027: [previous holder, winner], checked against the official
+  // November 2026 election results. The October 2026 roster remains the source
+  // for every other seat.
+  const CHANGED_2027 = {
+    "Kentucky|statesenate|6": ["tichenor_ky", "christian_furman_ky"],
+    "Kentucky|statesenate|14": ["higdon_ky", "ben_mudd_ky"],
+    "Kentucky|statesenate|36": ["adams_ky", "sarah_cole_mcintosh_ky"],
+    "Kentucky|statehouse|13": ["johnson_ky", "d_j_johnson_ky"],
+    "Kentucky|statehouse|14": ["scott_lewis_ky", "wes_pate_ky"],
+    "Kentucky|statehouse|27": ["tate_ky", "joseph_redmon_ky"],
+    "Kentucky|statehouse|28": ["bauman_ky", "almaria_baker_ky"],
+    "Kentucky|statehouse|29": ["chris_lewis_ky", "cassie_blausey_ky"],
+    "Kentucky|statehouse|30": ["grossberg_ky", "mitra_subedi_ky"],
+    "Kentucky|statehouse|31": ["witten_ky", "tim_hall_ky"],
+    "Kentucky|statehouse|33": ["jason_nemes_ky", "jennifer_hardin_ky"],
+    "Kentucky|statehouse|39": ["lockett_ky", "ryan_stanford_ky"],
+    "Kentucky|statehouse|43": ["stevenson_ky", "robert_levertis_bell_ky"],
+    "Kentucky|statehouse|44": ["chesterburton_ky", "kenya_wade_ky"],
+    "Kentucky|statehouse|48": ["fleming_ky", "suhas_kulkarni_ky"],
+    "Kentucky|statehouse|52": ["upchurch_ky", "kevin_g_jones_ky"],
+    "Kentucky|statehouse|63": ["banta_ky", "cole_cuzick_ky"],
+    "Kentucky|statehouse|65": ["dietz_ky", "aaron_john_currin_ky"],
+    "Kentucky|statehouse|70": ["william_lawrence_ky", "mike_fisher_ky"],
+    "Kentucky|statehouse|73": ["dotson_ky", "daniel_konstantopoulos_ky"],
+    "Kentucky|statehouse|74": ["hale_ky", "david_f_charles_ky"],
+    "Kentucky|statehouse|91": ["wesley_ky", "darrell_billings_ky"],
+    "Kentucky|statehouse|95": ["laferty_ky", "tanner_hesterberg_ky"],
+  };
+  for (const [key, [previous, winner]] of Object.entries(CHANGED_2027)) {
+    const [st, ch, district] = key.split("|");
+    eq(W._pdxStateLegSeat(st, ch, Number(district)), winner, "2027 holder: " + key);
+    eq(W.CMP_DATA[winner]?.termStart, "2027-01-01", "2027 term start: " + winner);
+    if (previous && W.CMP_DATA[previous]?.termEnd === "2026-12-31") ok(!named.has(previous), "2027: former member " + previous + " is still seated");
+  }
+  const former2027 = new Set(Object.values(CHANGED_2027).map(([previous]) => previous).filter(Boolean));
+  const original2026 = [...AL_FULL_ROSTER, "adams_ky", "armstrong_ky", "aull_ky", "baker_ky", "banta_ky", "bauman_ky", "berg_ky", "bivens_ky", "blanton_ky", "bledsoe_ky", "bojanowski_ky", "boswell_ky", "bowling_ky", "brandon_smith_ky", "branscum_ky", "bratcher_ky", "bray_ky", "bridges_ky", "brown_ky", "burke_ky", "callaway_ky", "calloway_ky", "camuel_ky", "carpenter_ky", "carroll_ky", "chesterburton_ky", "chris_lewis_ky", "clemons_ky", "clines_ky", "decker_ky", "deneen_ky", "derek_lewis_ky", "dietz_ky", "doan_ky", "donworth_ky", "dossett_ky", "dotson_ky", "douglas_ky", "duvall_ky", "elkins_ky", "elliott_ky", "fister_ky", "flannery_ky", "fleming_ky", "freeland_ky", "frommeyer_ky", "fugate_ky", "gentry_ky", "gerald_neal", "gex_williams_ky", "girdler_ky", "givens_ky", "gooch_ky", "gordon_ky", "griffee_ky", "grossberg_ky", "grossl_ky", "hale_ky", "hampton_ky", "hancock_ky", "hart_ky", "heavrin_ky", "herron_ky", "higdon_ky", "hodgson_ky", "holloway_ky", "howell_ky", "huff_ky", "imes_ky", "jackson_ky", "jason_nemes_ky", "johnson_ky", "king_ky", "koch_ky", "kulkarni_ky", "laferty_ky", "lehman_ky", "lockett_ky", "maddox_ky", "madon_ky", "marzian_ky", "massaroni_ky", "max_wise", "mccool_ky", "mcdaniel_ky", "mcpherson_ky", "meade_ky", "michael_meredith_ky", "mike_nemes_ky", "mike_wilson_ky", "miles_ky", "mills_ky", "moore_ky", "moser_ky", "neighbors_ky", "nick_wilson_ky", "nunn_ky", "osborne_ky", "payne_ky", "petrie_ky", "pollock_ky", "proctor_ky", "rabourn_ky", "rawlings_ky", "raymer_ky", "reed_ky", "reggie_thomas_ky", "richardson_ky", "riley_ky", "roarx_ky", "roberts_ky", "rudy_ky", "scott_lewis_ky", "sharp_ky", "stalker_ky", "steve_meredith_ky", "stevenson_ky", "storm_ky", "tate_ky", "thompson_ky", "tichenor_ky", "tipton_ky", "tom_smith_ky", "truett_ky", "upchurch_ky", "wade_williams_ky", "walker_thomas_ky", "watkins_ky", "webb_ky", "wesley_ky", "west_ky", "wheeler_ky", "whitaker_ky", "white_ky", "william_lawrence_ky", "willner_ky", "witten_ky", "bobby_singleton", "garlan_gudger", "margie_bright_matthews", "shane_massey",
+      "steve_livingston", "thomas_alexander"];
+  const expected2027 = [...new Set([...original2026.filter((pid) => !former2027.has(pid)), ...Object.values(CHANGED_2027).map(([, winner]) => winner)])];
   eq(JSON.stringify([...named].sort()),
-    JSON.stringify([...AL_FULL_ROSTER, "adams_ky", "armstrong_ky", "aull_ky", "baker_ky", "banta_ky", "bauman_ky", "berg_ky", "bivens_ky", "blanton_ky", "bledsoe_ky", "bojanowski_ky", "boswell_ky", "bowling_ky", "brandon_smith_ky", "branscum_ky", "bratcher_ky", "bray_ky", "bridges_ky", "brown_ky", "burke_ky", "callaway_ky", "calloway_ky", "camuel_ky", "carpenter_ky", "carroll_ky", "chesterburton_ky", "chris_lewis_ky", "clemons_ky", "clines_ky", "decker_ky", "deneen_ky", "derek_lewis_ky", "dietz_ky", "doan_ky", "donworth_ky", "dossett_ky", "dotson_ky", "douglas_ky", "duvall_ky", "elkins_ky", "elliott_ky", "fister_ky", "flannery_ky", "fleming_ky", "freeland_ky", "frommeyer_ky", "fugate_ky", "gentry_ky", "gerald_neal", "gex_williams_ky", "girdler_ky", "givens_ky", "gooch_ky", "gordon_ky", "griffee_ky", "grossberg_ky", "grossl_ky", "hale_ky", "hampton_ky", "hancock_ky", "hart_ky", "heavrin_ky", "herron_ky", "higdon_ky", "hodgson_ky", "holloway_ky", "howell_ky", "huff_ky", "imes_ky", "jackson_ky", "jason_nemes_ky", "johnson_ky", "king_ky", "koch_ky", "kulkarni_ky", "laferty_ky", "lehman_ky", "lockett_ky", "maddox_ky", "madon_ky", "marzian_ky", "massaroni_ky", "max_wise", "mccool_ky", "mcdaniel_ky", "mcpherson_ky", "meade_ky", "michael_meredith_ky", "mike_nemes_ky", "mike_wilson_ky", "miles_ky", "mills_ky", "moore_ky", "moser_ky", "neighbors_ky", "nick_wilson_ky", "nunn_ky", "osborne_ky", "payne_ky", "petrie_ky", "pollock_ky", "proctor_ky", "rabourn_ky", "rawlings_ky", "raymer_ky", "reed_ky", "reggie_thomas_ky", "richardson_ky", "riley_ky", "roarx_ky", "roberts_ky", "rudy_ky", "scott_lewis_ky", "sharp_ky", "stalker_ky", "steve_meredith_ky", "stevenson_ky", "storm_ky", "tate_ky", "thompson_ky", "tichenor_ky", "tipton_ky", "tom_smith_ky", "truett_ky", "upchurch_ky", "wade_williams_ky", "walker_thomas_ky", "watkins_ky", "webb_ky", "wesley_ky", "west_ky", "wheeler_ky", "whitaker_ky", "white_ky", "william_lawrence_ky", "willner_ky", "witten_ky", "bobby_singleton", "garlan_gudger", "margie_bright_matthews", "shane_massey",
-      "steve_livingston", "thomas_alexander"].sort()),
+    JSON.stringify(expected2027.sort()),
     "roster: the members the lookup can name are not exactly the district-keyed state legislators on file");
   // Leaders whose records name no district, and U.S. House members whose titles
   // say "House", are never placed in a legislative seat.
@@ -264,9 +303,9 @@ section("4 · the twenty-three states already mapped are identical to HEAD's");
   }
   const LOC = (st, sd) => LOCS.find((l) => l.state === st && l.stateSenateDistrict === sd);
   for (const [st, sd, pid] of [["Texas", "7", "bettencourt_tx"], ["California", "11", "wiener_ca"], ["Florida", "37", "pizzo_fl"],
-                               ["New York", "12", null /* vacant on the Senate roster since 2026-08-10 */], ["Illinois", "4", "kimberly_lightford"],
+                               ["New York", "12", "aber_kawas_ny" /* vacant in 2026; Aber Kawas from January 1, 2027 */], ["Illinois", "4", "kimberly_lightford"],
                                ["Pennsylvania", "33", "doug_mastriano"], ["Ohio", "2", "theresa_gavarone"],
-                               ["Georgia", "22", "harold_jones_ga"], ["Michigan", "8", "mallory_mcmorrow"], ["North Carolina", "17", "sydney_batch"],
+                               ["Georgia", "22", "harold_jones_ga"], ["Michigan", "8", "polehanki_mi" /* Dayna Polehanki succeeded Mallory McMorrow on January 1, 2027 */], ["North Carolina", "17", "sydney_batch"],
                                ["Virginia", "34", "scott_surovell"], ["Washington", "43", "jamie_pedersen"], ["Arizona", "18", "priya_sundareshan"],
                                ["New Jersey", "29", "teresa_ruiz"], ["Massachusetts", "21", "bruce_tarr"], ["Tennessee", "29", "raumesh_akbari"],
                                ["Colorado", "6", "cleave_simpson"], ["Maryland", "39", "nancy_king"], ["Minnesota", "59", "bobby_joe_champion"],
