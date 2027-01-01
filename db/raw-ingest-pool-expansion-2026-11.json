@@ -6,8 +6,8 @@
   "newly_elected": 88,
   "new_pages": 1782,
   "new_issue_pairs": 3331,
-  "existing_pages_with_extra_pairs": 145,
-  "existing_extra_pairs": 518,
+  "existing_pages_with_extra_pairs": 146,
+  "existing_extra_pairs": 517,
   "newly_elected_federal_with_pairs": 13,
   "tier2_pages": 33,
   "tier2_by_class": {
@@ -25793,6 +25793,9 @@
    ]
   },
   "james_talarico": {
+   "https://jamestalarico.com/issue/taxes-cost-of-living": [
+    "child_care"
+   ],
    "https://jamestalarico.com/issue/health-care": [
     "healthcare",
     "pro_choice",
@@ -25923,9 +25926,7 @@
   "omar": {
    "https://omar.house.gov/media/press-releases": [
     "israel_support",
-    "immigration_reform",
-    "econ_workers",
-    "healthcare"
+    "immigration_reform"
    ]
   },
   "gavin_newsom": {

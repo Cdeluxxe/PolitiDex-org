@@ -1786,7 +1786,7 @@
       { topic:'Election Integrity', icon:'🗳', pos:'support', issueKey:'election_integrity', issueStance:'support', text:'Filed the 2020 Texas v. Pennsylvania suit seeking to challenge presidential results in four states, which the Supreme Court declined to hear.' },
     ],
     james_talarico: [ // James Talarico — U.S. Senate — 2026 Democratic Nominee (Texas)
-      { topic:'Public Schools & Teacher Pay', icon:'🍎', pos:'support', issueKey:'public_schools', issueStance:'support', text:'Championed teacher pay and public-school funding, helping write a 2019 school-finance overhaul and capping pre-K class sizes.', evidence:'Passed the first cap on Texas pre-K class sizes.', source:{label:'jamestalarico.com — campaign issue page', url:'https://jamestalarico.com/issue/public-education/'}, sources:[{"type":"campaign issue page (own campaign site, jamestalarico.com)","label":"jamestalarico.com — campaign issue page","link":"https://jamestalarico.com/issue/public-education/","excerpt":"\"Overhauled Texas’s school finance system and invested over $6.5 billion into public schools for teacher pay raises, educator training, new literacy and math proficiency initiatives, and more.\" ... \"Passed the first-ever cap on Pre-K class sizes to reduce student-to-teacher ratios and give our youngest students more individualized attention.\"","weight":"strong"}] },
+      { topic:'Public Schools & Teacher Pay', icon:'🍎', pos:'support', issueKey:'public_schools', issueStance:'support', text:'"In each of my four terms in the Texas House of Representatives, I served on the Public Education Committee - partnering with parents, teachers, and students to increase teacher pay, improve early childhood education, expand career and technical education, and more."', evidence:'Passed the first cap on Texas pre-K class sizes.', source:{label:'jamestalarico.com — campaign issue page', url:'https://jamestalarico.com/issue/public-education/'}, sources:[{"type":"campaign issue page (own campaign site, jamestalarico.com)","label":"jamestalarico.com — campaign issue page","link":"https://jamestalarico.com/issue/public-education/","excerpt":"\"Overhauled Texas’s school finance system and invested over $6.5 billion into public schools for teacher pay raises, educator training, new literacy and math proficiency initiatives, and more.\" ... \"Passed the first-ever cap on Pre-K class sizes to reduce student-to-teacher ratios and give our youngest students more individualized attention.\"","weight":"strong"}] },
       { topic:'Health Care & Costs', icon:'🏥', pos:'support', issueKey:'healthcare', issueStance:'support', text:'Campaigns on expanding health coverage and lowering costs in a state with the nation\'s highest uninsured rate.', source:{label:'jamestalarico.com — Health Care, read 2026-12-30', url:'https://jamestalarico.com/issue/health-care/'}, sources:[{ type:'official campaign site', label:'jamestalarico.com — Health Care, read 2026-12-30', date:'2026-12-30', link:'https://jamestalarico.com/issue/health-care/', excerpt:'"It\'s time to take our fight for guaranteed health care to our nation\'s capital." ... "Because health care is a human right."' }] },
       { topic:'Gun Safety', icon:'🦺', pos:'support', issueKey:'gun_safety', issueStance:'support', text:'Backs stronger gun-safety measures.', source:{label:'jamestalarico.com — campaign issue page', url:'https://jamestalarico.com/issue/public-safety-justice/'}, sources:[{"type":"campaign issue page (own campaign site, jamestalarico.com)","label":"jamestalarico.com — campaign issue page","link":"https://jamestalarico.com/issue/public-safety-justice/","excerpt":"\"James Talarico will give law enforcement the resources it needs, protect the Second Amendment while passing universal background checks, and stop crime before it happens.\" ... \"It means passing commonsense gun safety laws to keep firearms out of the hands of criminals.\"","weight":"strong"}] },
       { topic:'Reproductive Rights', icon:'✊', pos:'support', issueKey:'pro_choice', issueStance:'support', text:'Supports restoring reproductive rights.', source:{label:'jamestalarico.com — Health Care, read 2026-12-30', url:'https://jamestalarico.com/issue/health-care/'}, sources:[{ type:'official campaign site', label:'jamestalarico.com — Health Care, read 2026-12-30', date:'2026-12-30', link:'https://jamestalarico.com/issue/health-care/', excerpt:'"Restore access to reproductive health care in Texas: Codify Roe v. Wade and protect access to contraception and IVF so that families can get the reproductive care they need and so that women are no longer dying needlessly due to Texas\' dangerous abortion ban."' }] },
@@ -1800,7 +1800,7 @@
       // and the excerpt is the line as quoted verbatim by the Houston Chronicle.
       { topic:'Cost of Living', icon:'🛒', pos:'support', issueKey:'cost_living', issueStance:'support',
         position:'support', status:'active',
-        text:'Campaigns on lowering everyday costs: a middle-class tax cut paid for by higher taxes on billionaires and corporations, plus lower housing, grocery, energy and health-care costs.',
+        text:'"As a legislator, I have fought for working Texans, I\'ve stood up to billionaire mega-donors and special interests, and I\'ve worked to cut bureaucratic red tape - passing major legislation to lower the cost of prescription drugs, housing, and childcare."',
         source:{label:'jamestalarico.com', url:'https://jamestalarico.com/issue/taxes-cost-of-living/'},
         sources:[
           { type:'campaign issue page', label:'Campaign platform: Taxes & Cost of Living', date:null,
@@ -1826,9 +1826,9 @@
         ] },
       { topic:"Affordable Child Care", icon:"🧸", pos:"support", issueKey:"child_care", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"james_talarico|child_care|gt-127",
-        text:"Campaign issue page: “expand access to affordable child care so that no parent has to choose between continuing their career and starting a family.”",
+        text:"\"I just passed major legislation with Sen. West and Rep. Button to bring down childcare costs for working families.\"",
         detail:"Campaign claim, not a vote — jamestalarico.com — campaign issue page, 2026-10-12.",
-        source:{label:"jamestalarico.com — campaign issue page, 2026-10-12", url:"https://jamestalarico.com/issue/freedom-family-faith/"},
+        source:{"label":"jamestalarico.com","url":"https://jamestalarico.com/issue/taxes-cost-of-living/"},
         sources:[
           { type:"campaign issue page (own campaign site, jamestalarico.com)", label:"jamestalarico.com — campaign issue page, 2026-10-12", date:"2026-10-12", link:"https://jamestalarico.com/issue/freedom-family-faith/", excerpt:"\"expand access to affordable child care so that no parent has to choose between continuing their career and starting a family.\"", weight:"strong" },
           { type:"campaign issue page (own campaign site, jamestalarico.com)", label:"jamestalarico.com — campaign issue page, 2026-10-13", date:"2026-10-13", link:"https://jamestalarico.com/issue/labor-business/", excerpt:"\"and expand access to affordable childcare (which helps businesses, too!).\"", weight:"strong" },
@@ -1836,7 +1836,7 @@
         ] },
       { topic:"School Choice & Education Freedom", icon:"🎓", pos:"oppose", issueKey:"school_choice", issueStance:"oppose", claim:'campaign',
         position:"oppose", status:'active', groundTruth:"james_talarico|school_choice|gt-004",
-        text:"Campaign issue page: “He’ll keep public money in public schools … Reject the voucher scams being pushed by billionaire mega-donors that defund public schools to subsidize private education for the wealthiest Americans.”",
+        text:"\"As I see those same billionaires now partnering with DC Republicans to take their voucher scam nationwide and gut the U.S. Department of Education, I'm ready to take my fight to Washington and not only save our public schools - but make them the envy of the world so that every Texas child has a chance at success.\"",
         detail:"Campaign claim, not a vote — jamestalarico.com — campaign issue page.",
         source:{label:"jamestalarico.com — campaign issue page", url:"https://jamestalarico.com/issue/public-education/"},
         sources:[
@@ -1845,7 +1845,7 @@
         ] },
       { topic:"Lower Prescription Drug Prices", icon:"💉", pos:"support", issueKey:"health_drug_prices", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"james_talarico|health_drug_prices|gt-119",
-        text:"Campaign issue page: “In the Senate, he’ll protect Texans’ health insurance and Medicaid, lower drug costs and medical debt”",
+        text:"\"The Senate just passed my bill to import cheap prescription drugs from Canada and save Texans ~70% on everything from EpiPens to cancer medications.\"",
         detail:"Campaign claim, not a vote — jamestalarico.com — campaign issue page, 2026-10-12.",
         source:{label:"jamestalarico.com — campaign issue page, 2026-10-12", url:"https://jamestalarico.com/issue/health-care/"},
         sources:[
@@ -2645,7 +2645,7 @@
       },
       // ── Donald Trump X & platform stance sweep, Batch 1 (Dec 19, 2026) ──
       { topic:"Control of the Civil Service", icon:"🗂", pos:"support", issueKey:"civil_service_control", issueStance:"support", claim:'campaign',
-        text:"Pledged to restore the President's authority to remove federal bureaucrats he called rogue, and to use that power very aggressively. In a March 2023 video laying out his plan to “dismantle the deep state,” he said he would restore “the President's authority to remove rogue bureaucrats,” adding, “I will wield that power very aggressively.”",
+        text:"\"First, I will immediately reissue my 2020 executive order restoring the President's authority to remove rogue bureaucrats, and I will wield that power very aggressively.\"",
         evidence:"Truth Social video, Mar. 22, 2023, archived by Trump's Truth.",
         source:{label:"Trump's Truth — Truth Social video, Mar. 22, 2023", url:"https://www.trumpstruth.org/statuses/15914"},
         sources:[
@@ -4891,7 +4891,7 @@
       { topic:'\'Budgets Are Moral Documents\'', icon:'📊', pos:'oppose', issueKey:'national_debt', issueStance:'oppose', text:'Anchored his opposition in the CBO\'s ~$3.4T deficit and ~12M-more-uninsured estimates: \'budgets should be designed to lift people up,\' not \'tear people down.\'', source:{label:'TIME', url:'https://time.com/7299967/hakeem-jeffries-record-house-speech-trump-big-beautiful-bill/'} },
       { topic:'Unified Democratic Opposition', icon:'🏛', pos:'oppose', issueKey:'healthcare', issueStance:'oppose', text:'Held every House Democrat against H.R.1, which passed 218-214 only after GOP holdouts flipped overnight — the cohesion of the minority he leads.', source:{label:'CBS News', url:'https://www.cbsnews.com/news/hakeem-jeffries-speech-house-floor-record/'} },
       // ── National priority-issue deepening · July 2026 (verified, sourced) ──────
-      { topic:'Lowering Costs for Families', icon:'💵', pos:'support', issueKey:'cost_living', issueStance:'support', text:'Has made lowering the cost of living — health care, housing and groceries — the centerpiece of his message as Minority Leader, and objects that the 2025 reconciliation law cut Medicaid and SNAP to pay for tax reductions.', source:{label:'democraticleader.house.gov', url:'https://www.democraticleader.house.gov'} },
+      { topic:'Lowering Costs for Families', icon:'💵', pos:'support', issueKey:'cost_living', issueStance:'support', text:'"Donald Trump promised to lower the cost of living on day one, but instead is raising prices, crashing our economy and driving us toward a recession."', source:{"label":"jeffries.house.gov","url":"https://jeffries.house.gov/2025/05/13/house-democrats-litigation-task-force-challenges-trumps-unlawful-chaotic-imposition-of-ieepa-tariffs/"} },
     // ── National priority-issue deepening · chairs/cabinet wave (July 2026) ──────
       { topic:'Border & Immigration', icon:'🛂', pos:'mixed', issueKey:'immigration_reform', issueStance:'mixed', text:'As Minority Leader, Jeffries backs comprehensive reform pairing border resources with a pathway to citizenship, and has opposed mass-deportation funding while supporting bipartisan border-security deals.', source:{label:'dpcc.house.gov / Jeffries floor remarks', url:'https://www.congress.gov/member/hakeem-jeffries/J000294'} },
       { topic:'Israel & Foreign Aid', icon:'🇮🇱', pos:'support', issueKey:'israel_support', issueStance:'support', text:'Supports U.S. military aid to Israel and its security while backing humanitarian assistance to Gaza, a mainstream position he has defended amid sharp disagreement among House Democrats. On The Interview (The New York Times), November 21, 2026, he said, “a safe and secure Israel living side by side in peace and prosperity as a Jewish and democratic state with an independent Palestinian state”', source:{label:'Congress.gov — Rep. Hakeem Jeffries', url:'https://www.congress.gov/member/hakeem-jeffries/J000294'},
@@ -5203,10 +5203,10 @@
 
       // ── Rep. Hakeem Jeffries YouTube stance sweep (Dec 20, 2026) ──
       { topic:"Reverse Medicaid Cuts", icon:"🏥", pos:"support", issueKey:"medicaid", issueStance:"support", claim:'campaign',
-        text:"Calls for reversing the Medicaid cuts in the reconciliation law. On MS NOW Clock It, December 3, 2026, he said, “We certainly need to reverse the Medicaid cuts”",
+        text:"\"We've got to move aggressively to reverse the Medicaid cuts, end the Trump Tariffs, in my view, work on that issue during the first 100 days and certainly to extend the Affordable Care Act tax credits.\"",
         evidence:"MS NOW Clock It, December 3, 2026, at 36:51.",
         detail:"Stated position, not a vote — YouTube — Hakeem Jeffries | MS NOW Clock It, Dec. 3, 2026 (at 36:51)",
-        source:{label:"YouTube — Hakeem Jeffries | MS NOW Clock It, Dec. 3, 2026 (at 36:51)", url:"https://youtu.be/BG3XZuIjTpY?t=2211"},
+        source:{"label":"jeffries.house.gov","url":"https://jeffries.house.gov/2026/11/25/speaker-designate-jeffries-on-meidas-touch-weve-promised-to-deliver-affordability-and-accountability-were-going-to-keep-those-promises/"},
         sources:[
           { type:"interview (YouTube, MS NOW Clock It)", label:"YouTube — Hakeem Jeffries | MS NOW Clock It, Dec. 3, 2026 (at 36:51)", date:"2026-12-03", link:"https://youtu.be/BG3XZuIjTpY?t=2211", excerpt:"\"We certainly need to reverse the Medicaid cuts\"" }
         ] },
@@ -5228,7 +5228,7 @@
         ] },
       // ── Leader Hakeem Jeffries × Massie-overlap stance sweep (Dec 25, 2026) ──
       { topic:'Countering China', icon:'🇨🇳', pos:'support', issueKey:'china_policy', issueStance:'support',
-        text:'Said House Democrats would work with the new Select Committee on strategic competition with China “in a serious, sober and strategic manner to evaluate our relationship with the Chinese government and to address the rise of authoritarianism globally.”',
+        text:'"As it relates to the new Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party, House Democrats will work in a serious, sober and strategic manner to evaluate our relationship with the Chinese government and to address the rise of authoritarianism globally."',
         evidence:'Statement on creation of the bipartisan Select Committee on the CCP, Jan. 10, 2023.',
         source:{label:'democraticleader.house.gov', url:'https://democraticleader.house.gov/media/press-releases/leader-jeffries-statement-creation-bipartisan-select-committee-strategic'},
         sources:[
@@ -5260,9 +5260,9 @@
         ] },
       // ── Leader Hakeem Jeffries × Massie-overlap stance sweep (Dec 25, 2026) ──
       { topic:'Oppose the Full-Year Spending Bill\'s Cuts', icon:'✂️', pos:'oppose', issueKey:'cut_spending', issueStance:'oppose',
-        text:'With House Democratic leadership, backed “a four-week continuing resolution that keeps the government open” and called the full-year House Republican spending bill “a complete nonstarter,” saying it would hurt everyday Americans by cutting healthcare, nutritional assistance and veterans benefits.',
+        text:'"I come before you today with an amendment to strike the unacceptable, unconscionable, and un-American cuts to the healthcare and food assistance of the American people."',
         evidence:'House Democratic leadership statement on government funding legislation, Mar. 12, 2025.',
-        source:{label:'jeffries.house.gov', url:'https://jeffries.house.gov/2025/03/12/house-democratic-leadership-statement-on-government-funding-legislation/'},
+        source:{"label":"govinfo.gov","url":"https://www.govinfo.gov/content/pkg/CHRG-119hhrg61207/html/CHRG-119hhrg61207.htm"},
         sources:[
           { type:"joint statement", label:"jeffries.house.gov — House Democratic Leadership Statement on Government Funding Legislation, Mar. 12, 2025", date:"2025-03-12", link:"https://jeffries.house.gov/2025/03/12/house-democratic-leadership-statement-on-government-funding-legislation/", excerpt:"\"We strongly support a four-week continuing resolution that keeps the government open\" / \"It is a complete nonstarter.\"" }
         ] },
@@ -5418,20 +5418,20 @@
 
       // ── Sen. Chuck Schumer YouTube stance sweep (Dec 19, 2026) ──
       { topic:"Restore ACA Coverage & Subsidies", icon:"🧾", pos:"support", issueKey:"aca_subsidies", issueStance:"support", claim:'campaign',
-        text:"Says Democrats will fight to lower health care costs by restoring Affordable Care Act coverage stripped from millions. On C-SPAN, December 7, 2026, he said, “we will fight to lower healthcare costs by restoring the Affordable Care Act and the Medicaid and SNAP coverage Trump stripped from millions of Americans.”",
+        text:"\"That is why we will fight to lower healthcare costs by restoring the Affordable Care Act and the Medicaid and SNAP coverage Trump stripped from millions of Americans.\"",
         evidence:"C-SPAN, December 7, 2026, at 3:36.",
         detail:"Stated position, not a vote — YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 3:36)",
-        source:{label:"YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 3:36)", url:"https://youtu.be/Wlxk8OREvj0?t=216"},
+        source:{"label":"govinfo.gov","url":"https://www.govinfo.gov/content/pkg/CREC-2026-12-07/html/CREC-2026-12-07-pt1-PgS6008-5.htm"},
         sources:[
           { type:"speech (YouTube, C-SPAN)", label:"YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 3:36)", date:"2026-12-07", link:"https://youtu.be/Wlxk8OREvj0?t=216", excerpt:"\"we will fight to lower healthcare costs by restoring the Affordable Care Act and the Medicaid and SNAP coverage Trump stripped from millions of Americans.\"" }
         ] },
 
       // ── Sen. Chuck Schumer YouTube stance sweep (Dec 19, 2026) ──
       { topic:"Protect & Restore Medicaid", icon:"🏥", pos:"support", issueKey:"medicaid", issueStance:"support", claim:'campaign',
-        text:"Pledges to restore Medicaid coverage that Trump stripped from millions of Americans. On C-SPAN, December 7, 2026, he said, “we will fight to lower healthcare costs by restoring the Affordable Care Act and the Medicaid and SNAP coverage Trump stripped from millions of Americans.”",
+        text:"\"That is why we will fight to lower healthcare costs by restoring the Affordable Care Act and the Medicaid and SNAP coverage Trump stripped from millions of Americans.\"",
         evidence:"C-SPAN, December 7, 2026, at 3:36.",
         detail:"Stated position, not a vote — YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 3:36)",
-        source:{label:"YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 3:36)", url:"https://youtu.be/Wlxk8OREvj0?t=216"},
+        source:{"label":"govinfo.gov","url":"https://www.govinfo.gov/content/pkg/CREC-2026-12-07/html/CREC-2026-12-07-pt1-PgS6008-5.htm"},
         sources:[
           { type:"speech (YouTube, C-SPAN)", label:"YouTube — Chuck Schumer | C-SPAN, Dec. 7, 2026 (at 3:36)", date:"2026-12-07", link:"https://youtu.be/Wlxk8OREvj0?t=216", excerpt:"\"we will fight to lower healthcare costs by restoring the Affordable Care Act and the Medicaid and SNAP coverage Trump stripped from millions of Americans.\"" }
         ] },
@@ -17021,8 +17021,8 @@
       { topic:'Removing Barriers to Voting', icon:'🗳', pos:'support', issueKey:'voting_access', issueStance:'support', text:'Wrote that the country must remove "substantial barriers" to the ballot "for low-income communities and people of color, ban gerrymanders," and grant "self-government to the voters of Washington, D.C."', evidence:'Essay in The Atlantic, January 21, 2021.', source:{label:'omar.house.gov', url:'https://omar.house.gov/media/in-the-news/rep-omar-essay-atlantic-protecting-our-democracy'} },
       { topic:'Israel Aid & Gaza', icon:'🕊', pos:'oppose', issueKey:'israel_support', issueStance:'oppose', text:'A leading progressive critic of unconditional U.S. military aid to Israel, Omar has pushed to condition or restrict arms over the conduct of the Gaza war and civilian harm.', evidence:'Member of the Congressional Progressive Caucus.', source:{label:'omar.house.gov', url:'https://omar.house.gov/media/press-releases'} },
       { topic:'Immigration & Refugees', icon:'🛂', pos:'support', issueKey:'immigration_reform', issueStance:'support', text:'A former refugee, Omar advocates for a path to citizenship and refugee resettlement and opposes mass deportation.', source:{label:'omar.house.gov', url:'https://omar.house.gov/media/press-releases'} },
-      { topic:'Workers & Wages', icon:'🧰', pos:'support', issueKey:'econ_workers', issueStance:'support', text:'Backs a higher minimum wage, union rights, and expanded social programs.', source:{label:'omar.house.gov', url:'https://omar.house.gov/media/press-releases'} },
-      { topic:'Healthcare', icon:'⚕️', pos:'support', issueKey:'healthcare', issueStance:'support', text:'Supports Medicare for All and expanding coverage and lowering costs.', source:{label:'omar.house.gov', url:'https://omar.house.gov/media/press-releases'} },
+      { topic:'Workers & Wages', icon:'🧰', pos:'support', issueKey:'econ_workers', issueStance:'support', text:'"That\'s why I am a staunch supporter of raising the minimum wage, which will reverse the stagnant growth workers have been struggling with for decades as they try to keep up with the ever-increasing cost of living."', source:{"label":"omar.house.gov","url":"https://omar.house.gov/issues/workers-and-economy"} },
+      { topic:'Healthcare', icon:'⚕️', pos:'support', issueKey:'healthcare', issueStance:'support', text:'"As a Member of Congress, I\'m proud to support Medicare for All, a legislative proposal that creates a single-payer system that will finally guarantee coverage for every American, while reining-in the exorbitant costs of our existing system."', source:{"label":"omar.house.gov","url":"https://omar.house.gov/issues/healthcare"} },
     ],
     markey: [ // Ed Markey — 🌎 U.S. Senator (D-MA)
       { topic:'Climate', icon:'🌡', pos:'support', issueKey:'climate_action', issueStance:'support', text:'A co-author of the Green New Deal resolution, Markey is one of the Senate\'s most aggressive climate advocates, pushing rapid decarbonization and clean-energy investment.', evidence:'Co-author of the Green New Deal resolution.', source:{label:'markey.senate.gov', url:'https://www.markey.senate.gov/news/press-releases'} },
