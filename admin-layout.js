@@ -397,4 +397,6 @@
   }
 
   root.pdxAdminLayout = { report: report, init: init, ready: ready, reset: reset, jump: jump, alerts: collectAlerts };
+  // Scripts cloned from the admin template load asynchronously, often after the gate returns.
+  if ($("pipeline-two") && doc.documentElement.classList.contains("pdx-admin")) init();
 })(window);
