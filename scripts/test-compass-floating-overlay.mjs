@@ -128,7 +128,7 @@ try {
 const protectedFiles = ["sw.js", "netlify/lib/stance-person-names.mjs", "sitemap.xml", "db/sitemap-floor-pending.json"];
 check("protected files untouched", !changed.some((f) => protectedFiles.includes(f)), changed.filter((f) => protectedFiles.includes(f)).join(", "));
 // This PR intentionally adds the shared-history migration; any other migration still fails.
-const allowedMigrations = ["netlify/database/migrations/20270101001173_create_pdx_shared_history.sql"];
+const allowedMigrations = ["netlify/database/migrations/20270101001174_create_pdx_shared_history.sql"];
 check("no SQL migrations other than shared history", !changed.some((f) => f.includes("migrations/") && !allowedMigrations.includes(f)),
   changed.filter((f) => f.includes("migrations/") && !allowedMigrations.includes(f)).join(", "));
 check("zero bill weights", !changed.some((f) => /bill.*weight|weight.*bill/i.test(f)));
