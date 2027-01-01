@@ -2332,7 +2332,3 @@ UPDATE pdx_stated_positions s
           '[”"]+$', '') || '”' = f.old_text
      OR (s.text = f.new_text AND s.text_kind = 'headline')
    );
-, '', 'g'), '^[“"]+', ''),
-          '[”"]+$', '') || '”' = f.old_text
-     OR (s.text = f.new_text AND s.text_kind = 'headline')
-   );
