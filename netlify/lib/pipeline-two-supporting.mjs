@@ -7,6 +7,8 @@ import curatedPairs from "./pipeline-two-curated-pairs.json" with { type: "json"
 import curatedDirectionFile from "./pipeline-two-curated-directions.json" with { type: "json" };
 import { LOCKED_GROUND_TRUTH_INDEX, lockedLabelFor } from "./locked-ground-truth.mjs";
 import { primarySourceRejection } from "./primary-source-gate.mjs";
+import { heldOnlyForEarlierIntake } from "./pipeline-two-gates.mjs";
+import { normalizedCitationPresent } from "./pipeline-two-evidence-dedupe.mjs";
 
 const CODES = { s: "support", o: "oppose", m: "mixed" };
 const CURATED_SET = new Set(curatedPairs);
@@ -32,7 +34,8 @@ export function heldOnlyForExistingCard(r) {
   if (!Array.isArray(reasons) || reasons.length !== 1) return false;
   const why = String(reasons[0]);
   return (why.startsWith("a curated card already covers ") && why.endsWith("; not published over it")) ||
-    (why.startsWith("a live pipeline card already covers ") && why.endsWith("from another source; not overwritten"));
+    (why.startsWith("a live pipeline card already covers ") && why.endsWith("from another source; not overwritten")) ||
+    heldOnlyForEarlierIntake(r.decision, r.review_status, reasons, r.politician_id + "|" + r.issue_key);
 }
 
 export function supportsExisting(r, existingRows) {
@@ -61,7 +64,7 @@ export async function loadSupportingCandidates(db) {
     LEFT JOIN pdx_stated_positions s ON s.politician_id = i.politician_id AND s.issue_key = i.issue_key
     WHERE i.pipeline_label = 'pipeline_two'
       AND (i.decision = 'attached' OR (i.decision = 'review' AND i.review_status = 'pending'
-           AND i.reasons::text LIKE '%already covers%'))
+           AND (i.reasons::text LIKE '%already covers%' OR i.reasons::text LIKE '%from another source%')))
       AND i.review_status <> 'rejected'
     ORDER BY i.id`));
 }
@@ -82,6 +85,10 @@ export function appendSupportingSource(card, entry) {
       excerpt: String(card.text || "").replace(/^[“"]+|[”"]+$/g, "") });
   }
   if (sources.some((s) => s && typeof s === "object" && (s.link || s.url) === entry.link && s.excerpt === entry.excerpt)) return card;
+  const citations = [...sources];
+  if (card.source && typeof card.source === "object") citations.push({ ...card.source, quote: card.quote || card.source.excerpt || card.source.quote });
+  if (Array.isArray(card.timeline)) citations.push(...card.timeline);
+  if (normalizedCitationPresent(entry.link || entry.url, entry.excerpt, citations)) return card;
   sources.push(entry);
   return { ...card, sources };
 }

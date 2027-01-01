@@ -2808,7 +2808,7 @@
     try {
       var d = new Date(v);
       if (isNaN(d.getTime())) return '';
-      return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+      return window.PDXOfficialDate.format(v, false, { year: 'numeric', month: 'short', day: 'numeric' }, undefined);
     } catch (e) { return ''; }
   }
 

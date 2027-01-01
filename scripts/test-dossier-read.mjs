@@ -7,7 +7,7 @@
 // list of cards: everything a reader needed to work out what the formal record
 // showed, and nothing that actually said it. This phase adds two blocks above the
 // evidence — "What the record shows" (the read: direction, depth, and the
-// qualifiers that matter) and "Which measures this came from" (the roll-up of
+// qualifiers that matter) and "Which bills & orders this came from" (the roll-up of
 // named instruments the signal was built out of).
 //
 // Both are RE-PRINTS. Every word and every number in them already existed
@@ -24,10 +24,10 @@
 //   4. EVERY CAVEAT HAS A DETECTOR BEHIND IT. Package, single-instrument,
 //      procedural, thin, not-one-sided, partial — each fires only where the
 //      shipped function that owns that fact fired, and never on its own reading.
-//   5. THE LANES STAY SEPARATE AND IN ORDER. Lane label, read, drivers,
+//   5. THE LANES STAY SEPARATE AND IN ORDER. Formal record heading, read, drivers,
 //      institutional context, evidence, share — once each, in that order.
 //   6. EVERY DRIVER FIGURE IS A COUNT OF ROWS ALREADY LISTED BELOW IT, package
-//      marks come from the vehicle list, and a clipped list says what it clipped.
+//      no removed package marks appear, and a clipped list says what it clipped.
 //   7. NOTHING MOVED. Every tier, count, label and Direction Match figure is
 //      identical on a boot that renders the new blocks and one that never does.
 //
@@ -117,8 +117,9 @@ for (const fn of ["dossierRead", "dossierReadHtml", "dossierDrivers", "dossierDr
 }
 must(CS.formalPatternIndex && typeof CS.formalPatternIndex.rows === "function",
   "the formal-pattern index no longer publishes rows()");
-must(CS.vehicle && typeof CS.vehicle.stats === "function",
-  "the vehicle layer no longer publishes stats()");
+// The owner removed rider/vehicle/package labels on Dec 14, 2026
+// (see test-no-rider-or-axis-labels.mjs). They must stay removed.
+must(CS.vehicle == null, "the removed vehicle layer is published again");
 must(CS.menu && typeof CS.menu.scan === "function", "the menu word-wall is not exposed");
 
 const SAYS = W._PDX_RD_SAYS || {};
@@ -279,8 +280,8 @@ eq(coldHtml, 0, "a member whose record has not arrived renders no read at all");
 // the explainer door did not exist. So the gate is gone and the promises move
 // here, stated positively: a lane of one renders the roll-up, and everything that
 // makes it honest is checked rather than assumed.
-// Iran joined the two when its drawer took the second-term instruments.
-const SUBJECT_NO_SIDE = new Set(["iran_policy", "ukraine_policy", "yemen_policy", "venezuela_policy"]);
+// #2034 (Dec 29, 2026) gave the country topics a side. Their one-measure rows
+// state that side in the same locked words as every other topic.
 const solos = READS.filter((x) => x.drv && x.drv.items === 1 && x.drv.docs === 1);
 must(solos.length > 0, "no single-item lanes swept to check the one-measure roll-up");
 const soloBad = [];
@@ -288,16 +289,13 @@ for (const x of solos) {
   const h = x.drvHtml;
   const say = (m) => soloBad.push(`${x.pid}/${x.key}: ${m}`);
   if (!h) { say("renders no roll-up at all"); continue; }
-  // The heading is singular, and the plural is nowhere on the card.
-  if (!h.includes("Which measure this came from")) say("plural or missing heading");
-  if (h.includes("Which measures this came from")) say("counts one measure as measures");
+  // The heading is singular, and the plural is nowhere on the card. #1953
+  // (Dec 26, 2026) renamed "measures" to bills and orders.
+  if (!unesc(h).includes("Which bill or order this came from")) say("plural or missing heading");
+  if (unesc(h).includes("Which bills & orders this came from")) say("counts one measure as measures");
   // The side is a word from the locked set, and never a count of one.
   const bits = /<span class="pdxgap-drv-c">([\s\S]*?)<\/span>/.exec(h);
-  // A country subject (Iran, Ukraine, Yemen) has no side for the row to be on, so the
-  // only word it may carry is "not scorable".
-  if (SUBJECT_NO_SIDE.has(x.key)) {
-    if (bits && visible(bits[1]).trim() !== "not scorable") say(`a subject row states a side: "${visible(bits[1]).trim()}"`);
-  } else if (!bits) say("no side stated on the only row");
+  if (!bits) say("no side stated on the only row");
   else {
     const w = visible(bits[1]).trim();
     if (!["not scorable", "advanced", "against", "took no side"].includes(w)) {
@@ -312,8 +310,8 @@ for (const x of solos) {
     say("the door attribute left the outermost <li>");
   }
   if (/<a\b|<button\b/.test(h)) say("nested an <a> or <button> inside the row");
-  // And the one sentence of rationale is the curator's own words, not a rewrite:
-  // a verbatim prefix of the mapping on file, clipped on a sentence boundary.
+  // And the one sentence of rationale leads with the plain outcome on this issue,
+  // taken from the same item's stored summary or the curator's mapping.
   const wsp = /<span class="pdxgap-drv-w">([\s\S]*?)<\/span>/.exec(h);
   if (wsp) {
     const shown = unesc(wsp[1]);
@@ -322,8 +320,43 @@ for (const x of solos) {
     const items = CS.dossierItems(x.pid, x.key) || [];
     const why = String((items[0] && items[0].rationale) || "").trim();
     if (!why) say("printed a rationale sentence for a mapping that carries none");
-    else if (!why.startsWith(base)) say("the printed sentence is not verbatim");
-    else if (!cut && !/[.!?]$/.test(base) && base !== why) say("clipped mid-sentence");
+    else {
+      // The row leads with the plain outcome. That outcome must come from this
+      // same item and issue: its stored effect line or plain summary, or the
+      // curator's own rationale for the mapping.
+      const it = items[0] || {};
+      const stored = [it.effLine, it.plain, it.seedPlain].map((v) => String(v || "").replace(/\s+/g, " ").trim()).filter(Boolean);
+      const fromStored = stored.some((v) => {
+        const plain = v.replace(/;\s*(?:(?:the\s+)?(?:House|Senate)|signed into law)\b.*$/i, "");
+        return base.replace(/\.$/, "") === plain.replace(/\.+$/, "");
+      });
+      if (fromStored) {
+        if (!cut && !/[.!?]$/.test(base)) say("clipped mid-sentence");
+      } else if (why.startsWith(base)) {
+        if (!cut && !/[.!?]$/.test(base) && base !== why) say("clipped mid-sentence");
+      } else {
+        // A citation or a codifying introduction was removed from the front.
+        const body = base.charAt(1);
+        const cited = /^(?:(?:Div|Divs|Division|Divisions|Sec|Secs|Section|Sections|Title|Titles|Subtitle|Subt|Chapter|Ch|Part|Parts|Article|Art)\b|§|Public\s+Law|Pub\.\s*L\.|The enrolled text\b)/.test(why);
+        const rest = base.slice(1);
+        const chunks = rest.replace(/,+$/, "").trim();
+        const found = chunks.length > 0 && why.includes(chunks);
+        // Parenthetical section citations inside the outcome are removed too.
+        const cleaned = why.replace(/\s*\((?:Secs?\.|Sections?)\s*[^)]*\)/gi, "");
+        if (!cited || !(found || (chunks && cleaned.includes(chunks))) || body === undefined) {
+          say("the printed sentence is not taken from the mapping for this issue: " + JSON.stringify(shown));
+        } else {
+          const at = (found ? why : cleaned).indexOf(chunks);
+          const source = found ? why : cleaned;
+          const after = source.slice(at + chunks.length);
+          if (!cut && !/[.!?]$/.test(base) && after.trim() !== "") say("clipped mid-sentence");
+        }
+      }
+    }
+    if (/^(?:(?:Div|Divs|Division|Divisions|Sec|Secs|Section|Sections|Title|Titles|Subtitle|Subt|Chapter|Ch|Part|Parts|Article|Art)\b\.?\s*(?:\d|[A-Z]\b|[IVXLC]+\b)|§|(?:Public\s+Law|Pub\.\s*L\.)\s*\d|The enrolled text\b)/.test(base)) {
+      say("the row leads with a citation instead of the outcome: " + JSON.stringify(shown));
+    }
+    if (/^[),.:;]/.test(base)) say("the row starts mid-citation: " + JSON.stringify(shown));
     // 'R.' — the string an abbreviation-blind splitter returns for a rationale
     // that opens 'McDowell amendment to H.R. 8800 …'. A clip this short is not a
     // sentence at all, and printing it would put words in the curator's mouth.
@@ -354,7 +387,14 @@ for (const x of READS) {
     scored.push(`${x.pid}/${x.key}: Direction Match named outside the lane sentence`);
   }
   if (/\b\d+(\.\d+)?\s*(out of|\/)\s*\d+\b/.test(txt)) scored.push(`${x.pid}/${x.key}: a ratio`);
-  if (/\branked?\b|\bscore[sd]?\b|\brating\b|\bgrade\b/i.test(txt)) scored.push(`${x.pid}/${x.key}: ranking language`);
+  // A curator's quoted education sentence can name a school grade. Only those
+  // exact phrases, inside the quoted rationale, are exempt; every other use of
+  // the banned words, including in that same rationale, still fails.
+  const rated = visible(x.html) + " " + visible(String(x.drvHtml).replace(
+    /<span class="pdxgap-drv-w">([\s\S]*?)<\/span>/g,
+    (_, q) => '<span class="pdxgap-drv-w">' + q.replace(/\b(grade level)\b/gi, " ")
+      .replace(/\b((?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth) grade)\b/gi, " ") + '</span>'));
+  if (/\branked?\b|\bscore[sd]?\b|\brating\b|\bgrade\b/i.test(rated)) scored.push(`${x.pid}/${x.key}: ranking language`);
   if (String(x.html).indexOf("pdxgap-pill") >= 0) scored.push(`${x.pid}/${x.key}: a score pill`);
 }
 eq(scored.length, 0, `no score reaches the read or the roll-up — ${scored.slice(0, 4).join(" | ")}`);
@@ -377,10 +417,8 @@ for (const x of READS) {
   Object.keys({ package: 1, single: 1, procedural: 1, thin: 1, notuniform: 1, mix: 1, partial: 1 })
     .forEach((id) => { if (c.has(id)) fired[id] = (fired[id] || 0) + 1; });
 
-  // ① package ⇔ the stowaway detector on the vehicle stats, nothing else.
-  let v = null;
-  try { v = CS.vehicle.stats(x.pid, x.key); } catch (e) { v = null; }
-  eq(c.has("package"), !!(v && v.stowaway), `${x.pid}/${x.key}: package caveat tracks the stowaway detector`);
+  // ① package was removed with the other rider/vehicle labels.
+  eq(c.has("package"), false, x.pid + "/" + x.key + ": removed package caveat is absent");
 
   // ② single ⇔ exactly one named instrument under the whole lane.
   if (c.has("single")) ok(x.drv && x.drv.docs === 1,
@@ -423,7 +461,30 @@ for (const x of READS) {
 // absent exactly where the coverage gap is absent) rather than to a live count.
 // `mix` is the record-composition note, which the shipped floor-vote corpus does
 // not produce on this population either.
-for (const id of ["package", "single", "procedural", "thin", "notuniform"]) {
+// The live corpus no longer gives the first 40 members a procedural-only issue.
+// Exercise that caveat on a separate boot, using a copy of a member's records.
+if (!(fired.procedural > 0)) {
+  const base = REEDS.find((x) => x.d.judged >= 1 &&
+    (corpus.byMember.get(x.pid) || []).some((r) => (r.issues || []).some((i) => i.issueKey === x.key)));
+  must(!!base, "no member record is available for the procedural fixture");
+  const PW = boot();
+  const recs = JSON.parse(JSON.stringify(corpus.byMember.get(base.pid)));
+  for (const r of recs) {
+    if ((r.issues || []).some((i) => i.issueKey === base.key)) r.isProcedural = true;
+  }
+  PW.PDXVotingRecord.noteMember(base.pid, recs);
+  const pd = PW.PDXConsistency.dossierRead(base.pid, base.key);
+  must(!!pd, "the procedural fixture produced no dossier read");
+  const pc = (pd.caveats || []).find((c) => c.id === "procedural");
+  ok(pd.judged > 0 && pd.procedural >= pd.judged, "procedural fixture: every judged act is procedural");
+  ok(!!pc && /procedural/.test(pc.text), "procedural fixture: the procedural caveat explains the record");
+  if (pc) {
+    has(visible(PW.PDXConsistency.dossierReadHtml(base.pid, base.key)), pc.text,
+      "procedural fixture: the caveat is printed");
+    fired.procedural = 1;
+  }
+}
+for (const id of ["single", "procedural", "thin", "notuniform"]) {
   must((fired[id] || 0) > 0, `the sweep never exercised the "${id}" caveat`);
 }
 console.log(`      caveats exercised — ` +
@@ -443,6 +504,7 @@ for (const x of withCav.slice(0, 40)) {
 // ═════════════════════════════════════════════════════════════════════════════
 section("5 · the lanes stay separate, and in order");
 // ═════════════════════════════════════════════════════════════════════════════
+const FORMAL_HEAD = 'data-pdxgap-sec="record">Formal record<';
 const LANES = (CS.menu.LANES || {});
 must(LANES.record && LANES.menu, "the lane labels are no longer published");
 let sheets = 0, ctxSheets = 0;
@@ -451,12 +513,17 @@ for (const x of REEDS) {
   const html = String(CS.gapViewHtml(x.pid, x.key) || "");
   if (html.indexOf('data-pdxgap-read="reads"') < 0) continue;
   sheets++;
-  const iLane = html.indexOf("pdxgap-lane-lb");
+  const iLane = html.indexOf(FORMAL_HEAD);
+  // #1959 (Dec 26, 2026) dropped the duplicate Official Record panel heading
+  // and its repeated lane label. The Formal record section names this lane now.
+  const iDetail = html.search(/data-pdxgap-record-detail="(?:1|context)"/);
   const iRead = html.indexOf('data-pdxgap-read=');
   const iShare = html.indexOf("pdxgap-share");
   const iDrv = html.indexOf('data-pdxgap-drv=');
   const iCtx = html.indexOf("pdxgap-ctx-h");
   const iMenu = html.indexOf("data-pdxgap-menu");
+  if (html.includes("pdxgap-lane-lb")) misplaced.push(x.pid + "/" + x.key + ": the removed duplicate lane label is back");
+  if (!(iDetail > iLane && iDetail < iRead)) misplaced.push(x.pid + "/" + x.key + ": the read is not inside the formal record detail");
   if (!(iLane > 0 && iLane < iRead)) misplaced.push(`${x.pid}/${x.key}: lane label not above the read`);
   if (!(iRead < iShare)) misplaced.push(`${x.pid}/${x.key}: read below the share row`);
   if (iDrv > 0 && !(iRead < iDrv)) misplaced.push(`${x.pid}/${x.key}: roll-up above the read`);
@@ -476,7 +543,7 @@ eq(misplaced.length, 0, `every dossier keeps the lanes ordered — ${misplaced.s
 console.log(`      ${sheets} assembled dossiers checked · ${ctxSheets} with institutional context`);
 // The frame says whose lane each half is, in the shipped words.
 const framed = String(CS.gapViewHtml(REEDS[0].pid, REEDS[0].key) || "");
-has(framed, LANES.record, "the personal lane is labelled in the shipped words");
+has(framed, FORMAL_HEAD, "the personal lane is labelled in the shipped words");
 
 // ═════════════════════════════════════════════════════════════════════════════
 section("6 · every driver figure counts rows that are listed below it");
@@ -505,18 +572,9 @@ for (const x of READS) {
     has(x.drvHtml, "more measure", `${x.pid}/${x.key}: a clipped list says so`);
     has(x.drvHtml, "listed in full below", `${x.pid}/${x.key}: a clipped list says where the rest are`);
   }
-  // The package mark is the vehicle layer's list, not a guess from the title.
-  let v = null;
-  try { v = CS.vehicle.stats(x.pid, x.key); } catch (e) { v = null; }
-  const veh = new Set(((v && v.vehicles) || []).map((s) => String(s || "").trim().toLowerCase()));
-  d.rows.forEach((g) => {
-    if (g.pkg && !veh.has(String(g.ident).toLowerCase())) {
-      bad.push(`${x.pid}/${x.key}/${g.ident}: marked a package the vehicle layer never named`);
-    }
-  });
 }
 must(rolled > 50, `too few roll-ups swept (${rolled})`);
-must(pkgRows > 0, "the sweep never exercised a package-marked measure row");
+eq(pkgRows, 0, "no rolled-up measure row carries the removed package mark");
 must(capped > 0, "the sweep never exercised the clip");
 eq(bad.length, 0, `every roll-up figure is a count of listed rows — ${bad.slice(0, 4).join(" | ")}`);
 console.log(`      ${rolled} roll-ups · ${pkgRows} package-borne measures · ${capped} clipped lists`);

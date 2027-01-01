@@ -64,10 +64,10 @@
   }
   function rollId(r) { return r.chamber + '|' + r.congress + '|' + r.session + '|' + r.roll; }
   function chamberName(ch) { return ch === 'senate' ? 'Senate' : 'House'; }
-  function fmtDate(d) {
+  function fmtDate(d, record) {
     var t = Date.parse(d || '');
     if (!isFinite(t)) return '';
-    try { return new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }); } catch (e) { return String(d).slice(0, 10); }
+    try { return window.PDXOfficialDate.format(d, record || {}, { month: 'short', day: 'numeric', year: 'numeric' }, 'en-US'); } catch (e) { return String(d).slice(0, 10); }
   }
 
   // Published vote-actions roll → our shape.
@@ -250,12 +250,12 @@
     if (list.length > 1 && list.length <= 4) {
       h += '<div class="pdx-vr-rolls" aria-label="Roll call">' + list.map(function (x) {
         return '<button type="button" class="pdx-vr-roll" data-pdx-vr-roll="' + esc(rollId(x)) + '" aria-pressed="' + (rollId(x) === rollId(r)) + '">' +
-          esc(fmtDate(x.date)) + ' · ' + chamberName(x.chamber) + ' roll ' + esc(x.roll) + ' · ' + x.totals.yes + '–' + x.totals.no + '</button>';
+          esc(fmtDate(x.date, x)) + ' · ' + chamberName(x.chamber) + ' roll ' + esc(x.roll) + ' · ' + x.totals.yes + '–' + x.totals.no + '</button>';
       }).join('') + '</div>';
     } else if (list.length > 4) {
       h += '<label class="pdx-vr-rollpick">Roll call <select data-pdx-vr-rollpick aria-label="Choose a roll call">' + list.map(function (x) {
         return '<option value="' + esc(rollId(x)) + '"' + (rollId(x) === rollId(r) ? ' selected' : '') + '>' +
-          esc(fmtDate(x.date)) + ' · ' + chamberName(x.chamber) + ' roll ' + esc(x.roll) + ' · ' + x.totals.yes + '–' + x.totals.no +
+          esc(fmtDate(x.date, x)) + ' · ' + chamberName(x.chamber) + ' roll ' + esc(x.roll) + ' · ' + x.totals.yes + '–' + x.totals.no +
           (x.question ? ' · ' + esc(x.question.length > 60 ? x.question.slice(0, 58) + '…' : x.question) : '') + '</option>';
       }).join('') + '</select></label>';
     }
@@ -378,11 +378,11 @@
     if (list.length > 1) {
       h += '<div class="pdx-vr-rolls" aria-label="Roll call">' + list.map(function (x) {
         return '<button type="button" class="pdx-vr-roll" data-pdx-vr-roll="' + esc(rollId(x)) + '" aria-pressed="' + (rollId(x) === rollId(r)) + '">' +
-          esc(fmtDate(x.date)) + ' · ' + chamberName(x.chamber) + ' roll ' + esc(x.roll) + ' · ' + x.totals.yes + '–' + x.totals.no + '</button>';
+          esc(fmtDate(x.date, x)) + ' · ' + chamberName(x.chamber) + ' roll ' + esc(x.roll) + ' · ' + x.totals.yes + '–' + x.totals.no + '</button>';
       }).join('') + '</div>';
     }
     var t = r.totals;
-    h += '<p class="pdx-vr-meta"><b>' + esc(chamberName(r.chamber)) + ' roll ' + esc(r.roll) + '</b> · ' + esc(fmtDate(r.date)) +
+    h += '<p class="pdx-vr-meta"><b>' + esc(chamberName(r.chamber)) + ' roll ' + esc(r.roll) + '</b> · ' + esc(fmtDate(r.date, r)) +
       (r.question ? '<br>' + esc(r.question) : '') + '<br>' + (r.result ? esc(r.result) + ' · ' : '') +
       'Yea ' + t.yes + ' · Nay ' + t.no + (t.present ? ' · Present ' + t.present : '') + (t.not_voting ? ' · Not voting ' + t.not_voting : '') + '</p>';
     var key = rollId(r);

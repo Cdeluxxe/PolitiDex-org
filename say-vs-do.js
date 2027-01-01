@@ -489,7 +489,7 @@
       ? '<div class="svd-line svd-said">' +
           '<span class="svd-line-tag" aria-hidden="true">💬</span>' +
           '<div class="svd-line-label">They said</div>' +
-          '<div class="svd-line-text">' + esc(r.said.word) + ': "' + esc(r.said.text) + '"</div>' +
+          '<div class="svd-line-text">' + esc(r.said.word) + ': ' + esc(wrapSaid(r.said.text)) + '</div>' +
         '</div>'
       : '';
 
@@ -808,6 +808,35 @@
   }
 
   function renderCanvas(r) {
+    // Cox's Great Salt Lake issue card carries the whole topic's actual score,
+    // not only the verdict on the single action shown.
+    var topicPct = null;
+    if (r && r.pid === 'cox' && r.issueKey === 'great_salt_lake') {
+      try {
+        var BF = window.PDXBranchFair;
+        var gs = BF && typeof BF.groupScore === 'function'
+          ? BF.groupScore(r.pid, function (k, it) { return ((it.test && it.test.parentKey) || k) === 'great_salt_lake'; })
+          : null;
+        if (gs && typeof gs.pct === 'number') topicPct = gs.pct;
+        else if (window.PDXWordAction && typeof window.PDXWordAction.read === 'function') {
+          var rd = window.PDXWordAction.read(r.pid);
+          var hit = ((rd && rd.tested) || []).filter(function (it) { return it.issueKey === 'great_salt_lake'; })[0];
+          if (hit && hit.test && typeof hit.test.score === 'number') topicPct = hit.test.score;
+        }
+      } catch (e) { topicPct = null; }
+    }
+    var topicTier = null;
+    if (topicPct !== null) {
+      topicTier = topicPct >= 85 ? 'Backed up' : topicPct >= 70 ? 'Mostly backs it up' :
+        topicPct >= 50 ? 'Mixed record' : topicPct >= 30 ? 'Mostly contradicts' : 'Says one thing, does another';
+      var copy = {};
+      for (var rk in r) if (Object.prototype.hasOwnProperty.call(r, rk)) copy[rk] = r[rk];
+      var vcopy = {};
+      for (var vk in r.verdict) if (Object.prototype.hasOwnProperty.call(r.verdict, vk)) vcopy[vk] = r.verdict[vk];
+      vcopy.label = topicTier;
+      copy.verdict = vcopy;
+      r = copy;
+    }
     return ensureFonts().then(function () {
       var c = document.createElement('canvas');
       c.width = IMG_W; c.height = IMG_H;
@@ -946,7 +975,7 @@
         y += 36;
         ctx.font = 'italic 400 34px "Barlow", sans-serif';
         ctx.fillStyle = '#dbe6f7';
-        var saidLines = wrapText(ctx, (r.said.word ? r.said.word + ': ' : '') + '“' + r.said.text + '”', contentW, 3);
+        var saidLines = wrapText(ctx, (r.said.word ? r.said.word + ': ' : '') + wrapSaid(r.said.text), contentW, 3);
         y = drawLines(ctx, saidLines, x, y, 44) + 8;
         // The disclosure that goes with the relabelled block: said outright on the
         // image, because the image is what travels. Only vote-derived cards set it.
@@ -1164,6 +1193,17 @@
         }
       }
 
+      if (topicPct !== null) {
+        var ty = Math.min((typeof by === 'number' ? by : y) + 36, footTop - 110);
+        ctx.textBaseline = 'top'; ctx.textAlign = 'left';
+        ctx.fillStyle = '#7ab0f0';
+        ctx.font = '800 22px "Barlow Condensed", sans-serif';
+        ctx.fillText('WORD VS ACTION · GREAT SALT LAKE', x + 18, ty);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 38px "Barlow", sans-serif';
+        ctx.fillText(topicPct + '% · ' + topicTier, x + 18, ty + 34);
+      }
+
       // ── Footer: source + date · watermark ──
       var fy = IMG_H - PAD - 70 - extraFoot;
       ctx.strokeStyle = 'rgba(255,255,255,0.10)'; ctx.lineWidth = 2;
@@ -1371,8 +1411,20 @@
   // marks. Nesting them inside the caption's curly pair reads as a typo, and a
   // trim landing inside one leaves it unbalanced. Inner doubles become singles so
   // the outer pair stays unambiguous; trimTo() already breaks on a word boundary.
+  function saidAlreadyQuoted(text) {
+    return /\bsaid:/i.test(String(text || ''));
+  }
+  function wrapSaid(text, max) {
+    var t = String(text || '').replace(/\s+/g, ' ').trim();
+    if (max) t = trimTo(t, max);
+    if (!t) return '';
+    if (saidAlreadyQuoted(t)) return t;
+    return '“' + t + '”';
+  }
   function quoted(s, max) {
-    var t = String(s || '').replace(/\s+/g, ' ').trim().replace(/[“”"]/g, "'");
+    var raw = String(s || '').replace(/\s+/g, ' ').trim();
+    if (saidAlreadyQuoted(raw)) return trimTo(raw, max);
+    var t = raw.replace(/[“”"]/g, "'");
     return t ? '“' + trimTo(t, max) + '”' : '';
   }
   // ── Official Record caption ─────────────────────────────────────────────────
@@ -1589,7 +1641,7 @@
     if (isRecordCard(r)) return recordCaption(r);
     var lines = [];
     lines.push('🧾 ' + r.name + ' — ' + r.verdict.label.replace(' · ', ': '));
-    if (r.said) lines.push('Said: “' + trimTo(r.said.text, 150) + '”');
+    if (r.said) lines.push('Said: ' + wrapSaid(r.said.text, 150));
     lines.push((r.impact === 'positive' ? 'Record: ' : 'But the record: ') + trimTo(r.headline, 150));
     lines.push('Source: ' + sourceLine(r));
     // Link straight back to THIS receipt, not just the homepage, so a share is

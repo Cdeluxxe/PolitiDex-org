@@ -79,8 +79,9 @@
   // a signing date is a fact about a document, not a moment in the reader's day.
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June',
                 'July', 'August', 'September', 'October', 'November', 'December'];
-  function niceDate(iso) {
-    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
+  function niceDate(iso, record) {
+    var converted = record ? window.PDXOfficialDate.day(iso, record) : '';
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(converted || String(iso || ''));
     if (!m) return String(iso || '');
     var mo = MONTHS[parseInt(m[2], 10) - 1];
     return mo ? (mo + ' ' + parseInt(m[3], 10) + ', ' + m[1]) : m[1];
@@ -260,7 +261,7 @@
 
   function statusRowHtml(s) {
     var bits = '<div class="pdxer-stand-row">' + standingChip(s.status) +
-      ' <span class="pdxer-stand-auth">' + esc(niceDate(s.effectiveAt)) +
+      ' <span class="pdxer-stand-auth">' + esc(niceDate(s.effectiveAt, s)) +
       (s.authority ? ' · ' + esc(s.authority) : '') + '</span></div>';
     if (s.note) bits += '<div class="pdxer-stand-note">' + esc(s.note) + '</div>';
     // The citation is not optional decoration — it is the entire warrant for the chip
@@ -431,11 +432,11 @@
     if (!cls) return '';
     var st = ex.standingOf(action);
     var meta = [];
-    if (action.actedAt) meta.push(niceDate(action.actedAt));
+    if (action.actedAt) meta.push(niceDate(action.actedAt, action));
     if (action.measureNumber) meta.push(action.measureNumber);
     if (action.frCitation) meta.push(action.frCitation);
     if (action.publishedAt && action.publishedAt !== action.actedAt) {
-      meta.push('published ' + niceDate(action.publishedAt));
+      meta.push('published ' + niceDate(action.publishedAt, action));
     }
     return '<article class="pdxer-card" data-pdxer-doc="' + esc(action.documentId || '') + '">' +
       '<div class="pdxer-card-top">' +

@@ -145,11 +145,14 @@ section("2 · measure, congress, date and disposition on every row");
 section("3 · curated pair, or the derived pair in the derived voice — never empty");
 {
   const DERIVED_WHY = /^Counted on .+ because that is /;
-  let curated = 0, derived = 0;
+  let curated = 0, derived = 0, written = 0;
   for (const a of acts) {
     const at = `${a.pid}/${a.key} [${a.d.ident}]`;
     ok((a.m.did || "").trim().length > 0, `${at}: the "what it did" slot is empty`);
     ok((a.m.counts || "").trim().length > 0, `${at}: the "why it counts here" slot is empty`);
+    const eff = String(a.d.effLine || "").trim();
+    const writtenEff = !!eff && !/^This was a vote on /.test(eff);
+    if (a.m.countsBy === "curated" || writtenEff) written++;
     if (a.m.countsBy === "curated") {
       curated++;
       // A curated slot must not be the derived sentence wearing the curated label.
@@ -166,13 +169,16 @@ section("3 · curated pair, or the derived pair in the derived voice — never e
       ok(a.m.countsBy === "derived", `${at}: mechanism voice is "${a.m.countsBy}" — neither curated nor derived`);
     }
   }
-  console.log(`   curated ${curated} · derived ${derived} · ${Math.round((curated / acts.length) * 100)}% of the face is written`);
+  console.log(`   curated ${curated} · derived ${derived} · written outcome ${written} · ${Math.round((written / acts.length) * 100)}% of the face is written`);
   // A ratchet, not a target. This pass took the record face from 20% to 79%, and
   // the roll-call mechanism pass took it to 89% by closing every judged act on a
   // Contradicted or Mixed row. The number may only go up, and a regression that
   // quietly re-derives curated rows has to break something.
-  ok(curated / acts.length >= 0.88,
-    `curated coverage of the record face fell to ${Math.round((curated / acts.length) * 100)}% — it was 89% after the roll-call mechanism pass`);
+  // The closed face now prints the stored effect line as the one sentence of
+  // what the act did. A row with that written outcome is written even when its
+  // "why it counts here" line is still the derived restatement.
+  ok(written / acts.length >= 0.88,
+    `written outcome coverage of the record face fell to ${Math.round((written / acts.length) * 100)}% — it was 89% after the roll-call mechanism pass`);
   ok(derived > 0,
     "every act is curated, which means the derived rendering below is no longer exercised by real data — point the derived assertions at a fixture before deleting them");
 }

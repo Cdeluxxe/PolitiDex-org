@@ -164,9 +164,9 @@
     var k = String(c).toLowerCase().trim();
     return CHAMBERS[k] || String(c).replace(/\b\w/g, function (m) { return m.toUpperCase(); });
   }
-  function fmtDate(iso) {
+  function fmtDate(iso, record) {
     if (!iso) return '';
-    try { return new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }); }
+    try { return window.PDXOfficialDate.format(iso, record, { year: 'numeric', month: 'short', day: 'numeric' }, undefined); }
     catch (e) { return String(iso).slice(0, 10); }
   }
   function plural(n, one, many) { return n + ' ' + (n === 1 ? one : (many || (one + 's'))); }
@@ -327,7 +327,7 @@
       var bits = [];
       var ch = chamberLabel(r.roll.chamber || r.chamber);
       if (ch) bits.push(ch);
-      var d = fmtDate(r.roll.date);
+      var d = fmtDate(r.roll.date, Object.assign({}, r, r.roll, { item: r }));
       if (d) bits.push(d);
       if (r.roll.yea != null && r.roll.nay != null) bits.push(r.roll.yea + '–' + r.roll.nay);
       return bits.join(' · ');

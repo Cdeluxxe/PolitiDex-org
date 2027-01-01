@@ -12,8 +12,8 @@
 // coding, under a label that says it is coding.
 //
 //   1. CLOSED LEDGER ROWS: every table row carries the bill number as its door,
-//      the kind, the clerk's word, one cut-or-support chip (none on a country
-//      subject) and, where one is stored, its sentence. No "Also on" chips, no
+//      the kind, the clerk's word, one cut-or-support chip (including on
+//      country topics) and, where one is stored, its sentence. No "Also on" chips, no
 //      coding sentence and no method word on the closed face.
 //   2. CLOSED RECORD ROWS: every record-list <summary> carries the number, the
 //      clerk's word or no-side label, one chip, and its sentence where stored, and
@@ -53,7 +53,8 @@ const CODED_LABEL = "Technical detail · how this row was coded";
 const CODING = /Why it counts here:|How it was linked:|Which way it cut:|Said versus did:|Multi-issue bill:|Not yet explained by a curator/;
 const METHOD = /\b(?:precedent|mirror|discriminator|primary row|secondary row|vocabulary carries no|coded|filed as|rationale|weighted)\b/i;
 const NOT_DM = /not in Direction Match/i;
-const NO_POLE = new Set(["iran_policy", "ukraine_policy", "yemen_policy", "venezuela_policy"]);
+// #2034 (Dec 29, 2026) gave the country topics directional titles and stated poles.
+// Their ledger rows now carry the same cut-or-support chip as every other topic.
 const corpus = buildCorpus(ROOT);
 
 function boot(src) {
@@ -124,10 +125,19 @@ function check(src, opts = {}) {
         ok(/class="pdxlg-k"/.test(r.tr), `${where}: ledger row ${r.i} names no kind`);
         ok(/class="pdxlg-v pdxlg-v-[yno]"/.test(r.tr), `${where}: ledger row ${r.i} has no clerk's word`);
         const chips = (r.tr.match(/class="pdxlg-cut /g) || []).length;
-        ok(chips === (NO_POLE.has(key) ? 0 : 1), `${where}: ledger row ${r.i} carries ${chips} cut-or-support chips`);
+        ok(chips === 1, `${where}: ledger row ${r.i} carries ${chips} cut-or-support chips`);
         ok(!/pdxlg-chips|pdxlg-chip\b/.test(r.tr), `${where}: ledger row ${r.i} prints the other issues on its closed face`);
         ok(!CODING.test(text(r.tr)) && !METHOD.test(text(r.tr)), `${where}: ledger row ${r.i} prints the method on its closed face`);
-        if (d.effLine) ok(new RegExp(`data-pdxlg-effr="${r.i}"`).test(h), `${where}: ledger row ${r.i} lost its sentence`);
+        // Since 33b50e46 (Dec 28, 2026) the plain one-line outcome is printed on the collapsed row's
+        // reason line, and the separate sentence row is left out when it would only repeat it.
+        // The sentence counts as printed when it is in either place.
+        if (d.effLine) {
+          const effRow = new RegExp(`data-pdxlg-effr="${r.i}"`).test(h);
+          const reason = (h.match(new RegExp(`data-pdxlg-reasonr="${r.i}"[^>]*>([\\s\\S]*?)</td>`)) || [])[1] || "";
+          const norm = (x) => text(x).replace(/\s+/g, " ").trim();
+          const inReason = norm(reason).includes(norm(d.effLine).replace(/…$/, ""));
+          ok(effRow || inReason, `${where}: ledger row ${r.i} lost its sentence`);
+        }
         ok(new RegExp(`<tr class="pdxlg-morer" data-pdxlg-morer="${r.i}" hidden><td colspan="5" class="pdxlg-more" data-pdxlg-more="1"></td></tr>`).test(h),
           `${where}: ledger row ${r.i} is not closed and empty until opened`);
         // ── 3 · the ledger row, opened ────────────────────────────────────────
@@ -222,10 +232,17 @@ const MUTANTS = [
     edit: (s) => s.replace("'<span class=\"pdxdos-rec-line\">' +", "'<span class=\"pdxdos-rec-line\">' + (ledRow ? '<span class=\"pdxdos-rec-vd pdxdos-rec-led\">' + esc(_LED.status) + '</span>' : '') +"),
     expect: /repeats the Direction Match standing/ },
   { name: "the cut-or-support chip dropped",
-    edit: (s) => s.replace("function _dosCutChip(p, issueKey) {\n    if (_DOS_LEDGER_NO_SIDE[issueKey]) return '';", "function _dosCutChip(p, issueKey) {\n    return '';"),
+    edit: (s) => s.replace("function _dosCutChip(p, issueKey) {\n    var dir = p && p.dir;", "function _dosCutChip(p, issueKey) {\n    return '';"),
     expect: /cut-or-support chips/ },
   { name: "\"Not scored yet\" restored on a drawer that names a direction",
-    edit: (s) => s.replace("var _hideNS = !!(opts && opts.dirNamed) && res.label === 'Not scored yet';", "var _hideNS = false;"),
+    // The drawer's header is what now suppresses this label; the summary line is
+    // the older guard. Restore both so the check fails if either lets it through.
+    edit: (s) => {
+      const a = "var _hideNS = !!(opts && opts.dirNamed) && res.label === 'Not scored yet';";
+      const b = "relHtml = (_dv.label === 'Not scored yet' && _dirNamed) ? ''";
+      if (!s.includes(a) || !s.includes(b)) return s;
+      return s.replace(a, "var _hideNS = false;").replace(b, "relHtml = false ? ''");
+    },
     expect: /"Not scored yet" printed/ },
 ];
 const mutFaults = [];

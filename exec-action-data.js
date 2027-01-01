@@ -412,6 +412,13 @@
             "isPrimary": false,
             "plain": "Opens the ANWR Coastal Plain, previously closed to oil and gas development, to leasing.",
             "rationale": "sec 20001: Opens the ANWR Coastal Plain, previously closed to oil and gas development, to leasing."
+          },
+          {
+            "issueKey": "national_debt",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Cut individual and corporate tax rates without offsetting spending reductions, adding an estimated $1.9 trillion to federal deficits over ten years.",
+            "rationale": "Public Law 115-97 (Tax Cuts and Jobs Act of 2017) permanently lowered the corporate tax rate to 21 percent and reduced individual rates without offsetting revenue or spending cuts; CBO projected the law would increase federal deficits by $1.9 trillion over 2018–2028."
           }
         ],
         "status": [
@@ -619,13 +626,6 @@
             "rationale": "sec 1102: Creates the Paycheck Protection Program of forgivable loans to help small businesses keep workers paid."
           },
           {
-            "issueKey": "snap_benefits",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Provides an additional $15.81 billion for SNAP, mainly as a contingency reserve.",
-            "rationale": "Div. B, SNAP appropriation: Provides an additional $15.81 billion for SNAP, mainly as a contingency reserve."
-          },
-          {
             "issueKey": "veterans",
             "direction": "advances",
             "isPrimary": false,
@@ -654,11 +654,11 @@
             "rationale": "Div. B, Rural Utilities Service: Provides $25 million for rural distance learning, telemedicine and broadband plus rural broadband pilot grants."
           },
           {
-            "issueKey": "election_security",
-            "direction": "advances",
+            "issueKey": "national_debt",
+            "direction": "opposes",
             "isPrimary": false,
-            "plain": "Provides $400 million in election security grants for the 2020 federal election cycle.",
-            "rationale": "Div. B, Election Assistance Commission: Provides $400 million in election security grants for the 2020 federal election cycle."
+            "plain": "Enacted roughly $2.2 trillion in emergency pandemic spending, loans, and tax relief financed by federal borrowing without offsets.",
+            "rationale": "Public Law 116-136 (CARES Act, March 27, 2020) authorized roughly $2.2 trillion in deficit-financed emergency spending, Paycheck Protection Program loans, unemployment supplements, and tax relief without offsetting cuts or revenue."
           }
         ],
         "status": [
@@ -2555,6 +2555,13 @@
             "plain": "Directed the federal government into the running of elections that the Constitution leaves to the states — setting a ballot-receipt rule and conditioning federal election funding on state compliance.",
             "counts": "Running elections is the textbook case of a power left to the states. This order directs it from Washington — a ballot-receipt rule enforced against states, and federal election money conditioned on adopting a registration form the order rewrote.",
             "rationale": "The order directs the Election Assistance Commission to condition federal funds on state adoption of the national mail voter registration form as amended by the order, and directs the Attorney General to enforce against states that count absentee or mail ballots received after election day. Mapped opposes on the chip \"keep decisions with the states unless there’s a clear national reason for Washington to override them,\" which the order overrides by directing state election administration from Washington. Note the standing rows already on this document: a federal court has permanently enjoined parts of it. This mapping records what the order directed, and the standing rows record what survived."
+          },
+          {
+            "issueKey": "proof_of_citizenship",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Directed the Election Assistance Commission to require documentary proof of U.S. citizenship, such as a passport or REAL ID, to register on the national federal voter form.",
+            "rationale": "Section 2(a) of Executive Order 14248 directs the Election Assistance Commission within 30 days to update the national mail voter registration form to require documentary proof of U.S. citizenship."
           }
         ],
         "status": [
@@ -3036,6 +3043,34 @@
             "isPrimary": false,
             "plain": "Keeps the larger child tax credit from expiring after 2025 and raises it from $2,000 to $2,200 per child, with yearly inflation increases.",
             "rationale": "Sec. 70104 of Public Law 119-21 removes the 2025 expiry of the expanded child tax credit, raises it from $2,000 to $2,200 and indexes it to inflation; it also requires a Social Security number for at least one parent."
+          },
+          {
+            "issueKey": "snap_benefits",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Cut roughly $186 billion from SNAP food assistance over ten years by expanding work requirements up to age 64 and shifting administrative and benefit costs onto states.",
+            "rationale": "Title I, Subtitle A (Secs. 10101–10108) of Public Law 119-21 expands SNAP work requirements for able-bodied adults, restricts state waivers, and shifts a share of benefit and administrative costs to states — reductions the CBO estimates cut federal SNAP outlays by about $186 billion over ten years."
+          },
+          {
+            "issueKey": "debt_ceiling",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Raised the federal statutory debt limit by $5 trillion, allowing $5 trillion in additional federal borrowing.",
+            "rationale": "Section 72001 of Public Law 119-21 increases the statutory federal debt limit under 31 U.S.C. 3101(b) by $5 trillion."
+          },
+          {
+            "issueKey": "no_tax_on_tips",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Created a federal income tax deduction of up to $25,000 a year for qualified tip income from 2025 through 2028.",
+            "rationale": "Section 70201 of Public Law 119-21 establishes an above-the-line federal income tax deduction of up to $25,000 per year for qualified cash and charged tips for tax years 2025 through 2028, phasing out above $150,000 ($300,000 joint)."
+          },
+          {
+            "issueKey": "remittance_restrictions",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Imposed a 1 percent federal excise tax on cash and similar remittance transfers sent from the United States to recipients abroad.",
+            "rationale": "Section 70604 of Public Law 119-21 levies a 1 percent federal excise tax on remittance transfers funded with cash, money orders, or cashier's checks sent from the United States to foreign recipients."
           }
         ],
         "status": [
@@ -3169,6 +3204,13 @@
             "isPrimary": false,
             "plain": "Signed the GENIUS Act. Created the first federal legal framework for payment stablecoins, setting conditions under which companies can issue them.",
             "rationale": "Created the first federal legal framework for payment stablecoins, setting conditions under which companies can issue them."
+          },
+          {
+            "issueKey": "bitcoin_crypto_support",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Created the first federal legal framework for dollar-backed payment stablecoins, giving crypto issuers and banks clear federal and state licensing rules.",
+            "rationale": "Public Law 119-27 (GENIUS Act, signed July 18, 2025) establishes the first federal regulatory framework authorizing banks and licensed nonbank issuers to issue dollar-backed payment stablecoins backed 1-to-1 by reserves."
           }
         ],
         "status": [
@@ -3375,13 +3417,6 @@
             "plain": "Signed the funding law that bars federal funds from being used for any reduction in force, voids the reductions taken since October 1, 2025, and orders those employees reinstated with back pay. Signing it stopped workforce cuts rather than making them.",
             "counts": "Shrinking the federal payroll is a spending cut, and this issue counts it. This law bars reductions in force, voids the ones already taken and orders those employees reinstated with back pay.",
             "rationale": "Section 120(a) provides that no federal funds may be used to initiate, carry out, implement or otherwise notice a reduction in force to reduce the number of employees within any department, agency or office of the Federal Government, and section 120(b) applies that to all civilian positions without regard to the source of their funding. Section 120(e) provides that any reduction in force taken by an Executive Agency between October 1, 2025 and enactment \"shall have no force or effect\", requires each notice to be rescinded, returns the employee to employment status as of September 30, 2025 without interruption, and directs back pay."
-          },
-          {
-            "issueKey": "snap_benefits",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Funds SNAP food assistance for fiscal year 2026 with $107.5 billion.",
-            "rationale": "Div. B, Title IV appropriates $107,481,218,000 for the Supplemental Nutrition Assistance Program."
           },
           {
             "issueKey": "family_support",
@@ -5700,13 +5735,6 @@
             "isPrimary": false,
             "plain": "Directs HHS to propose eliminating Medicare billing, supervision and licensure rules stricter than law requires and other regulations that burden providers.",
             "rationale": "Sec. 5(a), Sec. 10: Directs HHS to propose eliminating Medicare billing, supervision and licensure rules stricter than law requires and other regulations that burden providers."
-          },
-          {
-            "issueKey": "social_security",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Directs HHS and SSA to revise rules so seniors who opt out of Medicare Part A keep their Social Security retirement benefits.",
-            "rationale": "Sec. 11(a): Directs HHS and SSA to revise rules so seniors who opt out of Medicare Part A keep their Social Security retirement benefits."
           }
         ],
         "status": [
@@ -7692,6 +7720,13 @@
             "isPrimary": false,
             "plain": "Revoked prior orders restoring legal immigration systems and rebuilding refugee resettlement programs.",
             "rationale": "Section 2(w) revokes Executive Order 14012 on legal immigration systems, and section 2(x) revokes Executive Order 14013 on refugee resettlement."
+          },
+          {
+            "issueKey": "lobbying_revolving_door",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Revoked Biden's executive branch ethics pledge (Executive Order 13989), ending its two-year lobbying ban and revolving-door restrictions on presidential appointees with no replacement pledge.",
+            "rationale": "Section 2(e) of Executive Order 14148 revokes Executive Order 13989 of January 20, 2021 (Ethics Commitments by Executive Branch Personnel), ending the two-year post-employment lobbying ban and gift limits for executive appointees without issuing a replacement pledge."
           }
         ],
         "status": [
@@ -8523,13 +8558,6 @@
         "publishedAt": "2025-02-10",
         "issues": [
           {
-            "issueKey": "national_debt",
-            "direction": "advances",
-            "isPrimary": true,
-            "plain": "Directed a plan for a United States sovereign wealth fund to promote fiscal sustainability and economic security for future generations.",
-            "rationale": "Section 1 says a sovereign wealth fund would promote fiscal sustainability, lessen the burden of taxes, and establish economic security for future generations. Section 2 directs Treasury and Commerce to develop the plan."
-          },
-          {
             "issueKey": "lower_taxes",
             "direction": "advances",
             "isPrimary": false,
@@ -8539,7 +8567,7 @@
           {
             "issueKey": "econ_growth",
             "direction": "advances",
-            "isPrimary": false,
+            "isPrimary": true,
             "plain": "Directed planning for a fund intended to steward national wealth and promote United States economic leadership.",
             "rationale": "Section 1 ties the fund to stewardship of national wealth and promotion of United States economic and strategic leadership internationally."
           }
@@ -11672,13 +11700,6 @@
             "isPrimary": false,
             "plain": "Called seafood one of the heavily regulated sectors and ordered review of rules that burden fishing, including recent expansions of the seafood import monitoring program.",
             "rationale": "Section 1 says seafood is one of the heavily regulated sectors. Section 4(g) directs consideration of revising or rescinding recent expansions of the Seafood Import Monitoring Program to unnecessary species."
-          },
-          {
-            "issueKey": "food_safety",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Set eliminating unsafe seafood imports and ensuring the integrity of the seafood supply chain among the order's purposes.",
-            "rationale": "Section 2 says the United States must eliminate unsafe imports and ensure the integrity of the seafood supply chain."
           },
           {
             "issueKey": "lands_preserve",
@@ -22104,13 +22125,6 @@
             "isPrimary": true,
             "plain": "Required agencies proposing administrative actions that increase mandatory spending to propose comparable offsets, to keep mandatory spending under control.",
             "rationale": "Section 2 states: 'It is the policy of the executive branch to control Federal spending and restore the Nation's fiscal security.' Section 5(b) requires an agency whose action would increase mandatory spending to propose other actions that would comparably reduce it."
-          },
-          {
-            "issueKey": "national_debt",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Sets policy to control federal spending and lets the OMB Director pursue further deficit reduction through agency actions.",
-            "rationale": "Sec. 2, Sec. 8: Sets policy to control federal spending and lets the OMB Director pursue further deficit reduction through agency actions."
           }
         ],
         "status": [
@@ -31601,16 +31615,9 @@
         "sourceLabel": "Federal Register — Presidential Memorandum of August 28, 2025, 90 FR 42691",
         "issues": [
           {
-            "issueKey": "lobbying_revolving_door",
-            "direction": "advances",
-            "isPrimary": true,
-            "plain": "Ordered the Attorney General to investigate federal grant money used for illegal lobbying or partisan political activity.",
-            "rationale": "Section 1 directs investigation into the use of federal grant funds for lobbying or political activity and a report within 180 days."
-          },
-          {
             "issueKey": "gov_waste",
             "direction": "advances",
-            "isPrimary": false,
+            "isPrimary": true,
             "plain": "Targeted taxpayer grant money spent on political advocacy.",
             "rationale": "The memorandum describes such spending as wasteful and potentially fraudulent."
           }
@@ -32248,13 +32255,6 @@
             "rationale": "Disapproves the EPA waiver for California's Advanced Clean Cars II regulations (90 Fed. Reg. 642), which set a rising zero-emission sales requirement."
           },
           {
-            "issueKey": "cost_living",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Lifted the zero-emission sales quota in states that followed California, so buyers there keep a wider choice of new gas and electric vehicles.",
-            "rationale": "Disapproving the Advanced Clean Cars II waiver (90 Fed. Reg. 642) removes the rising zero-emission sales requirement in the adopting states, leaving the mix of new vehicles offered to the market. Same reading this resolution carries in the congressional record."
-          },
-          {
             "issueKey": "energy_production",
             "direction": "advances",
             "isPrimary": false,
@@ -32313,13 +32313,6 @@
             "isPrimary": true,
             "plain": "Ended the federal approval for California's stricter smog limits on new truck and bus engines.",
             "rationale": "Disapproves the EPA waiver for California's Omnibus Low NOx Regulation (90 Fed. Reg. 643), which set nitrogen oxide limits for new medium- and heavy-duty engines."
-          },
-          {
-            "issueKey": "cost_living",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Freed truck buyers in states following California from having to buy engines built to its stricter smog standards.",
-            "rationale": "Disapproving the waiver (90 Fed. Reg. 643) ends the requirement that new medium- and heavy-duty engines meet California's Omnibus Low NOx standards. Same reading this resolution carries in the congressional record."
           },
           {
             "issueKey": "energy_production",
@@ -32566,14 +32559,6 @@
             "rationale": "Div. D, Title II appropriates $34,438,557,000 for tenant-based rental assistance, $18,143,000,000 for project-based rental assistance and $1,250,000,000 for the HOME Investment Partnerships Program."
           },
           {
-            "issueKey": "cost_living",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Provides $4 billion to help low-income households pay their heating and cooling bills.",
-            "counts": "Utility prices are named in this issue, and this money goes directly toward household energy bills.",
-            "rationale": "Div. B, Title II appropriates $4,045,000,000 for Low Income Home Energy Assistance. Utility assistance is read on this key as it is for H.R. 1319 (117th Congress)."
-          },
-          {
             "issueKey": "infrastructure",
             "direction": "advances",
             "isPrimary": false,
@@ -32628,13 +32613,6 @@
             "isPrimary": false,
             "plain": "Cancels scheduled cuts to Medicaid payments for safety-net hospitals and continues help for small rural hospitals.",
             "rationale": "Div. J, Sec. 6105(b) eliminates scheduled Medicaid disproportionate share hospital reductions."
-          },
-          {
-            "issueKey": "medicaid",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Lets working adults with disabilities age 65 and older buy into Medicaid.",
-            "rationale": "Div. J, Sec. 6102 removes the under-65 age limit on Medicaid buy-in groups."
           },
           {
             "issueKey": "medicare",
@@ -32816,13 +32794,6 @@
             "rationale": "Div. B, Secs. 2101 and 2207 extend these authorities."
           },
           {
-            "issueKey": "medicaid",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Delays scheduled cuts to Medicaid payments for hospitals serving low-income patients.",
-            "rationale": "Div. B, Sec. 2401 delays Medicaid disproportionate share hospital reductions."
-          },
-          {
             "issueKey": "health_rural",
             "direction": "advances",
             "isPrimary": false,
@@ -32863,13 +32834,6 @@
             "isPrimary": false,
             "plain": "Funds the Defense Department for fiscal year 2025 above the prior year's level.",
             "rationale": "Div. A, Title IV sets fiscal year 2025 defense appropriations; the direction follows the existing congressional mapping."
-          },
-          {
-            "issueKey": "cut_spending",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Funds the government for the rest of 2025 at levels that trimmed some domestic programs.",
-            "rationale": "Div. A sets full-year levels for fiscal year 2025; the direction follows the existing congressional mapping."
           },
           {
             "issueKey": "national_debt",

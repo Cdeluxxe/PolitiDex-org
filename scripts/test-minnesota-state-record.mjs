@@ -30,6 +30,13 @@ const HOUSE_OFFICES = new Set(["Minnesota State Representative", "State House Sp
 const SENATE_OFFICES = new Set(["Minnesota State Senator", "State Senate Majority Leader"]);
 const houseRoster = new Set(Object.entries(rosterRows).filter(([, r]) => r.state === "Minnesota" && HOUSE_OFFICES.has(r.office)).map(([id]) => id));
 const senateRoster = new Set(Object.entries(rosterRows).filter(([, r]) => r.state === "Minnesota" && SENATE_OFFICES.has(r.office)).map(([id]) => id));
+// Members who left after the recorded rolls keep their own ids on those votes, so a voter
+// may also be a Former Minnesota legislator in cmp-data.js (roster-seats lists sitting members only).
+const cmpWin = {};
+new Function("window", fs.readFileSync(path.join(ROOT, "cmp-data.js"), "utf8"))(cmpWin);
+const formerMn = (office) => Object.entries(cmpWin.CMP_DATA).filter(([, p]) => p.state === "Minnesota" && p.office === "Former " + office).map(([id]) => id);
+for (const id of formerMn("Minnesota State Representative")) houseRoster.add(id);
+for (const id of formerMn("Minnesota State Senator")) senateRoster.add(id);
 
 const FORBIDDEN_FIELDS = ["weight", "weightLevel", "isPrimary", "primary"];
 const lopsided = (t) => {

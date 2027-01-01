@@ -242,7 +242,7 @@ test("voting-record.js draws the Contested / Full record toggle only when stateR
   assert.match(js, /var _srScope = 'contested';/);
 });
 
-test("voting-record function wires the Massachusetts State record directly outside the previous outermost state record", () => {
+test("voting-record function wires the Massachusetts State record exactly once in the state-votes chain", () => {
   const fn = fs.readFileSync(path.join(ROOT, "netlify/functions/voting-record.mts"), "utf8");
   assert.match(fn, /import \{ maAttachStateRecord \} from "\.\.\/lib\/ma-legislature-votes\.js";/);
   const start = fn.indexOf("async function getMemberStateVotes");
@@ -254,7 +254,9 @@ test("voting-record function wires the Massachusetts State record directly outsi
   assert.match(seg.trim(), /politicianId, params\);$/);
   const attaches = [...seg.matchAll(/(\w+AttachStateRecord|\w+StateVotesPage)\(/g)].map((m) => m[1]).filter((c) => c !== "wyStateVotesPage");
   assert.equal(attaches.filter((c) => c === "maAttachStateRecord").length, 1);
-  assert.equal(attaches[0], "maAttachStateRecord", "Massachusetts is the outermost wrapper: " + attaches[0]);
+  // Later states were added to the chain afterwards, so this checks that the state is wired
+  // exactly once inside the balanced chain, not where it sits in the order.
+  assert.ok(attaches.includes("maAttachStateRecord"), "maAttachStateRecord is in the state-votes chain");
 });
 
 console.log("\nPassed " + pass + "/" + pass + " Massachusetts General Court voting record tests.");

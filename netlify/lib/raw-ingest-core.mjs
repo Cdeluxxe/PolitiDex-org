@@ -126,8 +126,8 @@ export async function pullOne(src, { fetch, store, now = () => new Date(), onRec
   // A cited video from the politician's own channel (tier 2): with a cached
   // transcript, one page-shaped raw record that IS scored like any page.
   if (src.source_class === "official_feed") return pullOfficialFeed(src, { fetch, store, now, onRecord, log: log ?? console.log, storeName: RAW_STORE_NAME });
-  // The uploader must be the politician's verified channel, the listing
-  // institutional channel, or an allowlisted publisher naming them (video-quality-v1).
+  // Any uploader channel is allowed; a channel other than the politician's own
+  // or an institutional one requires the title and transcript to identify the politician.
   if (src.source_class === "youtube_video") return pullYouTubeVideo(src, { fetch, store, now, onRecord, log: log ?? console.log, storeName: RAW_STORE_NAME, transcriptStore, ownChannels: [...ownYouTubeChannels(src.politician_id), ...(/^UC[A-Za-z0-9_-]{22}$/.test(String(src.own_channel_id || "")) ? [src.own_channel_id] : [])], politicianName: politicianNameOf(src.politician_id) });
   // A floor speech / hearing transcript (raw-ingest-video.mjs): only the
   // member's own speaking turns become the record body, then the same hook.

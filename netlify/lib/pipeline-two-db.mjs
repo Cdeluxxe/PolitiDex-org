@@ -16,10 +16,14 @@ export async function loadExisting(db) {
     existingRows.set(`${r.politician_id}|${r.issue_key}`, { sourceUrl: r.source_url, sourceLabel: r.source_label, status: r.status, pipelineLabel: r.pipeline_label, stance: r.stance, text: r.text, quote: r.quote, date: r.source_date, evidence: r.evidence });
   }
   const intakeRows = new Map();
-  for (const r of rowsOf(await db.execute(sql`SELECT politician_id, issue_key, source_url, decision, review_status FROM pdx_pipeline_two_intake WHERE decision IN ('published','attached','review') AND review_status <> 'rejected'`))) {
+  for (const r of rowsOf(await db.execute(sql`SELECT id, card_hash, politician_id, issue_key, source_url, source_label, source_date, stance, quote, decision, reasons, review_status FROM pdx_pipeline_two_intake WHERE decision IN ('published','attached','review') AND review_status <> 'rejected' ORDER BY id`))) {
     const k = `${r.politician_id}|${r.issue_key}`;
     if (!intakeRows.has(k)) intakeRows.set(k, []);
-    intakeRows.get(k).push({ sourceUrl: r.source_url, decision: r.decision });
+    intakeRows.get(k).push({
+      id: r.id, cardHash: r.card_hash, sourceUrl: r.source_url, sourceLabel: r.source_label,
+      date: r.source_date, stance: r.stance, quote: r.quote, decision: r.decision,
+      reasons: r.reasons, reviewStatus: r.review_status,
+    });
   }
   return { existingRows, intakeRows };
 }
@@ -27,6 +31,54 @@ export async function loadExisting(db) {
 export function dbStore(db) {
   return {
     async saveIntake(r, batch) {
+      if (r.retryId != null) {
+        // Reevaluate only the same pending card, and never overwrite a curator decision.
+        if (!["published", "attached", "review"].includes(r.decision)) return { inserted: false, id: null };
+        const retried = rowsOf(await db.execute(sql`
+          UPDATE pdx_pipeline_two_intake
+          SET decision = ${r.decision}, reasons = ${JSON.stringify(r.reasons || [])}::jsonb,
+              gates = ${JSON.stringify(r.gates || {})}::jsonb,
+              speaker = ${r.speaker ? JSON.stringify(r.speaker) : null}::jsonb,
+              summary = ${r.summary || null}, confidence = ${r.confidence},
+              ground_truth = ${r.groundTruth || null},
+              conflict = ${r.conflict ? JSON.stringify(r.conflict) : null}::jsonb,
+              updated_at = now()
+          WHERE id = ${r.retryId} AND card_hash = ${r.cardHash} AND pipeline_label = 'pipeline_two'
+            AND decision = 'review' AND review_status = 'pending' AND stance = ${r.stance}
+            AND (reasons = jsonb_build_array('Pipeline Two already holds ' || politician_id || '|' || issue_key || ' from another source')
+              OR reasons = jsonb_build_array('this batch already has ' || politician_id || '|' || issue_key || ' from another source'))
+          RETURNING id`));
+        return { inserted: retried.length > 0, id: retried[0]?.id ?? null };
+      }
+      const recoveryConflict = ["published", "attached", "review"].includes(r.decision)
+        ? sql`
+        ON CONFLICT (card_hash) DO UPDATE
+        SET decision = EXCLUDED.decision, reasons = EXCLUDED.reasons, gates = EXCLUDED.gates,
+            speaker = EXCLUDED.speaker, summary = EXCLUDED.summary, confidence = EXCLUDED.confidence,
+            ground_truth = EXCLUDED.ground_truth, conflict = EXCLUDED.conflict,
+            batch = EXCLUDED.batch, updated_at = now()
+        WHERE pdx_pipeline_two_intake.pipeline_label = 'pipeline_two'
+          AND pdx_pipeline_two_intake.decision = 'duplicate'
+          AND pdx_pipeline_two_intake.review_status = 'pending'
+          AND pdx_pipeline_two_intake.reviewed_by IS NULL
+          AND pdx_pipeline_two_intake.reviewed_at IS NULL
+          AND pdx_pipeline_two_intake.review_note IS NULL
+          AND pdx_pipeline_two_intake.stated_position_id IS NULL
+          AND pdx_pipeline_two_intake.politician_id = EXCLUDED.politician_id
+          AND pdx_pipeline_two_intake.issue_key = EXCLUDED.issue_key
+          AND pdx_pipeline_two_intake.stance = EXCLUDED.stance
+          AND EXCLUDED.decision IN ('published', 'attached', 'review')
+          AND pdx_pipeline_two_intake.reasons IN (
+            '["already a live card from the same source"]'::jsonb,
+            '["already taken in by Pipeline Two from the same source"]'::jsonb,
+            '["duplicate within this batch (same person, key and source)"]'::jsonb,
+            '["the existing card already cites this source and quote"]'::jsonb
+          )
+`
+        : sql`ON CONFLICT (card_hash) DO NOTHING`;
+      // Preserve existing intake rows, except unreviewed duplicates discarded by
+      // the former source-only or fuzzy rules. A resend must pass today's gates
+      // before that old duplicate can become supporting evidence or a review.
       const res = rowsOf(await db.execute(sql`
         INSERT INTO pdx_pipeline_two_intake (card_hash, pipeline_label, source_lane, politician_id, issue_key, stance, quote, summary, title,
           source_url, source_label, source_date, confidence, decision, reasons, gates, speaker, ground_truth, batch, conflict)
@@ -34,8 +86,38 @@ export function dbStore(db) {
           ${r.summary || null}, ${r.title || null}, ${r.sourceUrl || ""}, ${r.sourceLabel || null}, ${r.date || null}, ${r.confidence},
           ${r.decision}, ${JSON.stringify(r.reasons || [])}::jsonb, ${JSON.stringify(r.gates || {})}::jsonb, ${r.speaker ? JSON.stringify(r.speaker) : null}::jsonb,
           ${r.groundTruth || null}, ${batch || null}, ${r.conflict ? JSON.stringify(r.conflict) : null}::jsonb)
-        ON CONFLICT (card_hash) DO NOTHING
+        ${recoveryConflict}
         RETURNING id`));
+      if (!res.length && r.retryRequested && ["published", "attached", "review"].includes(r.decision)) {
+        // Recover a card automatically rejected only because its quote or speaker
+        // could not be verified. The card has just passed every gate again.
+        const recovered = rowsOf(await db.execute(sql`
+          UPDATE pdx_pipeline_two_intake i
+          SET decision = ${r.decision}, reasons = ${JSON.stringify(r.reasons || [])}::jsonb,
+              gates = ${JSON.stringify(r.gates || {})}::jsonb,
+              speaker = ${r.speaker ? JSON.stringify(r.speaker) : null}::jsonb,
+              summary = ${r.summary || null}, confidence = ${r.confidence},
+              ground_truth = ${r.groundTruth || null},
+              conflict = ${r.conflict ? JSON.stringify(r.conflict) : null}::jsonb,
+              updated_at = now()
+          WHERE i.card_hash = ${r.cardHash} AND i.pipeline_label = 'pipeline_two'
+            AND i.decision = 'rejected' AND i.review_status = 'pending'
+            AND i.reviewed_by IS NULL AND i.reviewed_at IS NULL AND i.stated_position_id IS NULL
+            AND i.politician_id = ${r.personId} AND i.issue_key = ${r.issueKey} AND i.stance = ${r.stance}
+            AND jsonb_array_length(CASE WHEN jsonb_typeof(i.reasons) = 'array' THEN i.reasons ELSE '[]'::jsonb END) > 0
+            AND NOT EXISTS (
+              SELECT 1 FROM jsonb_array_elements_text(
+                CASE WHEN jsonb_typeof(i.reasons) = 'array' THEN i.reasons ELSE '[]'::jsonb END
+              ) AS reason(value)
+              WHERE NOT (
+                starts_with(reason.value, 'quote is not verbatim in the primary source')
+                OR reason.value = 'primary source text could not be fetched, so the quote cannot be verified'
+                OR (starts_with(reason.value, 'quote is spoken by someone else in the transcript (') AND ${r.speaker?.status === "match"}::boolean)
+              )
+            )
+          RETURNING i.id`));
+        return { inserted: recovered.length > 0, id: recovered[0]?.id ?? null };
+      }
       return { inserted: res.length > 0, id: res[0]?.id ?? null };
     },
     /** Move an intake card to review when publishing it was blocked by an existing row. */

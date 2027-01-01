@@ -138,16 +138,16 @@ await t("a line confidently labelled saves the stance even when another backing 
   c.sources[0].statements.push({ text: "We must cut wasteful spending.", kind: "clear", side: "support" });
   assert.equal(es.questionDowngrade(c, vrec(BECK, { low: true })).position, "support");
 });
-await t("third-party debate clip: a plain statement beside you-questions keeps the stance, capped at weak 0.6", () => {
+await t("third-party debate clip: a plain statement beside you-questions keeps the stance, with no weak cap", () => {
   const stmt = "I will vote to raise the minimum wage for every worker in this state.";
   const jab = "How many times have you voted to raise the minimum wage?";
   const body = stmt + " " + jab + " " + BECK;
-  const rec = { type: "video", politician_id: "p", topic: "econ_workers", body, segments: [{ t: 5, at: 0 }, { t: 20, at: stmt.length + 1 }, { t: 30, at: stmt.length + jab.length + 2 }], transcript: { prompt_version: "transcript-prompt-v3", own_segments: 3, all_segments: 6 }, authenticity: { tier: "third_party", publisher: "CNN", uploader_allowlisted: true, named_in_title: true } };
+  const rec = { type: "video", politician_id: "p", topic: "econ_workers", body, segments: [{ t: 5, at: 0 }, { t: 20, at: stmt.length + 1 }, { t: 30, at: stmt.length + jab.length + 2 }], transcript: { prompt_version: "transcript-prompt-v3", own_segments: 3, all_segments: 6 }, authenticity: { tier: "third_party", publisher: "CNN", named_in_title: true }, identity: { confirmed: true, politician_id: "p" } };
   const base = { politician_id: "p", topic: "econ_workers", position: "support", confidence: 0.9, confidence_reason: "x", stated_position: true, sources: [{ excerpt: stmt, statements: [{ text: stmt, kind: "clear", side: "support" }, { text: jab, kind: "clear", side: "support" }] }] };
   const tp = vt.thirdPartyRule({ candidate: base, raw: rec }, rec, { log: () => {} }).candidate;
-  assert.equal(tp.position, "support"); assert.equal(tp.confidence, vt.THIRD_PARTY_UNCORROBORATED_MAX);
+  assert.equal(tp.position, "support"); assert.ok(tp.confidence > 0.6, "confirmed identity is not capped at weak");
   const d = es.questionDowngrade(tp, rec);
-  assert.equal(d.position, "support"); assert.equal(d.confidence, 0.6);
+  assert.equal(d.position, "support"); assert.equal(d.confidence, 0.9);
   // Only the uncertain you-question, no statement: still a mention.
   const q = { ...base, sources: [{ excerpt: BECK, statements: [{ text: BECK, kind: "clear", side: "support" }] }] };
   const recLow = { ...rec, segments: rec.segments.map((s) => ({ ...s, low: true })) };
@@ -186,17 +186,18 @@ await t("own channel: the oEmbed uploader matches the verified channel's feed au
   const r = await social.uploaderCheck(SRC, { channel: "RepThomasMassie", channelUrl: "https://www.youtube.com/@RepThomasMassie", title: "x" }, { fetch: fetchFeeds({ [OWN]: feedWith("RepThomasMassie", OWN) }), ownChannels: [OWN], politicianName: "Thomas Massie" });
   assert.equal(r.ok, true); assert.equal(r.authenticity.tier, "own");
 });
-await t("allowlisted publisher naming the politician passes as third_party; not named, a lookalike, or a reupload channel is skipped", async () => {
+await t("any channel naming the politician passes as third_party; a title that does not name them is held for review", async () => {
   const f = fetchFeeds({ [OWN]: feedWith("RepThomasMassie", OWN) });
   const pbs = { channel: "PBS NewsHour", channelUrl: "https://www.youtube.com/@PBSNewsHour", title: "WATCH: Rep. Thomas Massie on the Epstein files" };
   const ok = await social.uploaderCheck(SRC, pbs, { fetch: f, ownChannels: [OWN], politicianName: "Thomas Massie" });
-  assert.equal(ok.ok, true); assert.equal(ok.authenticity.tier, "third_party"); assert.equal(ok.authenticity.uploader_allowlisted, true); assert.equal(ok.authenticity.named_in_title, true);
+  assert.equal(ok.ok, true); assert.equal(ok.authenticity.tier, "third_party"); assert.equal(ok.authenticity.uploader_allowlisted, undefined); assert.equal(ok.authenticity.named_in_title, true);
   const unnamed = await social.uploaderCheck(SRC, { ...pbs, title: "Congress debates the Epstein files" }, { fetch: f, ownChannels: [OWN], politicianName: "Thomas Massie" });
   assert.equal(unnamed.ok, false); assert.ok(!unnamed.retry);
-  const fake = await social.uploaderCheck(SRC, { ...pbs, channelUrl: "https://www.youtube.com/@PBSNewsHourClips" }, { fetch: f, ownChannels: [OWN], politicianName: "Thomas Massie" });
-  assert.equal(fake.ok, false);
+  const podcast = await social.uploaderCheck(SRC, { channel: "Timcast IRL", channelUrl: "https://www.youtube.com/@TimcastIRL", title: "w/Rep Massie | Timcast IRL" }, { fetch: f, ownChannels: [OWN], politicianName: "Thomas Massie" });
+  assert.equal(podcast.ok, true); assert.equal(podcast.authenticity.tier, "third_party"); assert.equal(podcast.authenticity.publisher, "Timcast IRL");
   const reup = await social.uploaderCheck(SRC, { channel: "Politics Clips Daily", channelUrl: "https://www.youtube.com/@clipsdaily", title: "Thomas Massie DESTROYS" }, { fetch: f, ownChannels: [OWN], politicianName: "Thomas Massie" });
-  assert.equal(reup.ok, false); assert.match(reup.reason, /not massie's verified channel/);
+  assert.equal(reup.ok, true); assert.equal(reup.authenticity.tier, "third_party");
+  assert.equal(unnamed.review, true);
   const down = await social.uploaderCheck(SRC, { channel: "Someone", channelUrl: "https://www.youtube.com/@someone", title: "x" }, { fetch: fetchFeeds({}), ownChannels: ["UCzzzzzzzzzzzzzzzzzzzzzz"] });
   assert.equal(down.ok, false); assert.equal(down.retry, true, "an unreadable own feed is retried later, not accepted");
 });
@@ -215,25 +216,30 @@ await t("pullYouTubeVideo skips an unverified uploader: no record, nothing queue
   assert.equal(q.src.authenticity.tier, "third_party");
   assert.match(q.src.source_type, /^third-party video \(PBS NewsHour\)/);
 });
-const TP = { tier: "third_party", publisher: "PBS NewsHour", channel_id: "UC6ZFN9Tx6xh-skXCuRHCDpQ", uploader_allowlisted: true, named_in_title: true };
+const TP = { tier: "third_party", publisher: "PBS NewsHour", named_in_title: true };
+const CONFIRMED = { confirmed: true, politician_id: "massie", name: "Thomas Massie", metadata: "title", evidence_type: "spoken", evidence: "Welcome Thomas Massie" };
 const tpSrc = { ...SRC, source_type: "third-party video (PBS NewsHour) — interview", authenticity: TP };
-await t("third-party rule: uncorroborated clear reads are capped at weak (0.6); every check is recorded", () => {
-  const rec = recOf([{ t: 10, text: SUPPORT, own: true }, { t: 40, text: "Thanks for having me.", own: true }], { src: tpSrc });
+await t("confirmed third-party video scores as the politician's own words, with no weak cap", () => {
+  const rec = { ...recOf([{ t: 10, text: SUPPORT, own: true }, { t: 40, text: "Thanks for having me.", own: true }], { src: tpSrc }), identity: CONFIRMED };
+  const own = recOf([{ t: 10, text: SUPPORT, own: true }, { t: 40, text: "Thanks for having me.", own: true }]);
   const c = clear(vt.scoreRecordCandidates(rec, { log: () => {} }))[0];
-  assert.ok(c); assert.ok(c.confidence <= vt.THIRD_PARTY_UNCORROBORATED_MAX);
-  assert.equal(c.authenticity.passed, true); assert.equal(c.authenticity.cap, "weak");
-  for (const k of ["uploader_allowlisted", "named_in_title", "transcript_current", "speaker_high_confidence"]) assert.equal(c.authenticity.checks[k], true, k);
+  const base = clear(vt.scoreRecordCandidates(own, { log: () => {} }))[0];
+  assert.ok(c); assert.equal(c.confidence, base.confidence); assert.ok(c.confidence > 0.6);
+  assert.equal(c.authenticity.passed, true); assert.equal(c.authenticity.cap, undefined);
 });
-await t("third-party rule: legacy transcript, low-confidence cited words, or a quote the publisher's transcript lacks → mention", () => {
-  const legacy = recOf([{ t: 10, text: SUPPORT, own: true }], { src: tpSrc, doc: { prompt_version: "transcript-prompt-v2" } });
-  assert.equal(clear(vt.scoreRecordCandidates(legacy, { log: () => {} })).length, 0);
-  const low = recOf([{ t: 10, text: SUPPORT, own: true, low: true }, { t: 40, text: "Thanks.", own: true }], { src: tpSrc });
-  assert.equal(clear(vt.scoreRecordCandidates(low, { log: () => {} })).length, 0);
-  const rec = recOf([{ t: 10, text: SUPPORT, own: true }], { src: tpSrc });
-  const mismatch = clear(vt.scoreRecordCandidates({ ...rec, corroboration: { text: "Something else entirely was said here." } }, { log: () => {} }));
-  assert.equal(mismatch.length, 0);
-  const match = clear(vt.scoreRecordCandidates({ ...rec, corroboration: { text: "REP. MASSIE: " + SUPPORT } }, { log: () => {} }))[0];
-  assert.ok(match); assert.equal(match.authenticity.checks.corroborated, true); assert.equal(match.authenticity.cap, undefined);
+await t("unconfirmed third-party identity is not published; host and uncertain turns are not quotes", () => {
+  const unconfirmed = recOf([{ t: 10, text: SUPPORT, own: true }], { src: tpSrc });
+  assert.equal(vt.scoreRecordCandidates(unconfirmed, { log: () => {} }).length, 0);
+  const held = { ...unconfirmed, identity: { confirmed: false, politician_id: "massie", reason: "the video does not confirm that Thomas Massie is speaking" } };
+  assert.equal(vt.scoreRecordCandidates(held, { log: () => {} }).length, 0);
+  const mixed = vt.buildVideoRecord({ src: tpSrc, videoId: "AAAAAAAAAAA", title: "Thomas Massie interview", doc: { status: "ok", time_format: "seconds", ...V3, segments: [
+    { t: 1, text: "Host says prices are fine.", own: false },
+    { t: 10, text: SUPPORT, own: true },
+    { t: 20, text: "Maybe someone else said this.", own: true, low: true },
+    { t: 30, text: "Unlabelled turn.", own: true, low: true, unflagged: true },
+  ] }, fetchedAt: "2026-12-11T00:00:00.000Z" });
+  assert.match(mixed.body, /lower prices/);
+  assert.doesNotMatch(mixed.body, /Host says|Maybe someone|Unlabelled/);
 });
 await t("a third-party item is attributed to the publisher, never the politician's channel", () => {
   assert.equal(locker.attributionFor("third-party video (PBS NewsHour) — interview", "https://www.youtube.com/watch?v=AAAAAAAAAAA"), "Source: PBS NewsHour video (third-party)");

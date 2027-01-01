@@ -113,6 +113,7 @@ ctx.CMP_DATA = { [MEMBER]: {}, [COLD]: {}, [PREZ]: {} };
 ctx.window._getPhotoUrl = () => "";
 
 const sandbox = vm.createContext(ctx);
+vm.runInContext(readFileSync(join(ROOT, "official-date.js"), "utf8"), sandbox);
 for (const file of ["stance-helpers.js", "voting-record.js", "exec-record.js", "pdx-learn.js", "consistency.js"]) {
   vm.runInContext(readFileSync(join(ROOT, file), "utf8"), sandbox, { filename: file });
 }
@@ -123,7 +124,9 @@ const ok = (c, m) => { if (c) passed++; else failures.push(m); };
 const eq = (a, b, m) => ok(a === b, `${m} (got ${JSON.stringify(a)}, want ${JSON.stringify(b)})`);
 const has = (s, sub, m) => ok(String(s).includes(sub), `${m} — missing ${JSON.stringify(sub)}`);
 const hasnt = (s, sub, m) => ok(!String(s).includes(sub), `${m} — should not contain ${JSON.stringify(sub)}`);
-const pcts = (s) => (String(s).match(/%/g) || []).length;
+// A bill link encodes the space in "H.R. 9" as %20-style octets (H.R.%209).
+// Those are addresses, not a printed percentage.
+const pcts = (s) => (String(s).replace(/%[0-9A-Fa-f]{2}/g, "").match(/%/g) || []).length;
 
 // ── Seeds: the 🏛️ lane ──────────────────────────────────────────────────────
 // One multi-issue bill and one single-issue bill, seeded the way a completed fetch

@@ -215,6 +215,125 @@
           "status": "too_early"
         }
       ]
+    },
+    {
+      "pid": "cox",
+      "term": "2025-2029",
+      "termStart": "2025-01-06",
+      "termYears": 4,
+      "key": "result_gsl_4198_2034",
+      "parent": "great_salt_lake",
+      "parentLabel": "Great Salt Lake",
+      "label": "Great Salt Lake at 4,198 Feet by 2034",
+      "icon": "🌊",
+      "kind": "deadline",
+      "promise": {
+        "date": "2026-12-17",
+        "quote": "No, it's it's not too ambitious. I I I really believe that we can make it happen. … it is an ambitious goal, but it's it's absolutely one we can accomplish and and one I'm not willing to give up on.",
+        "sourceUrl": "https://www.youtube.com/watch?v=SIkXDA3DrvA&t=63s",
+        "sourceType": "video interview",
+        "sourceLabel": "FOX 13 News Utah: Cox defends goal to raise Great Salt Lake water levels by 2034, Dec. 17, 2026",
+        "timestamp": "1:03"
+      },
+      "alsoPromised": [
+        {
+          "date": "2025-09-24",
+          "quote": "We envision a future where Utahns rally to restore the Great Salt Lake to improved health in time for the 2034 Olympic and Paralympic Winter Games.",
+          "sourceUrl": "https://governor.utah.gov/wp-content/uploads/2024.09.24-GSL-2034-Charter-PUBLIC.pdf",
+          "sourceType": "Great Salt Lake 2034 Charter signed by Gov. Spencer Cox",
+          "sourceLabel": "Great Salt Lake 2034 Charter, signed by Gov. Cox on Sept. 24, 2025"
+        }
+      ],
+      "deadline": "2034-12-31",
+      "measuredAgainst": "4,198 feet by 2034",
+      "targetNote": "On Dec. 17, 2026, Cox affirmed this goal when asked whether getting to 4,198 feet by 2034 was too ambitious. USGS gauge 10010000 at Saltair: 4,191.1 ft when Cox signed the Great Salt Lake 2034 Charter on Sept. 24, 2025, and 4,190.7 ft on Dec. 29, 2026 (provisional), down 0.4 ft and 7.3 ft short of 4,198 (https://waterdata.usgs.gov/monitoring-location/10010000/). Not scored before the 2034 deadline",
+      "seriesInfo": {
+        "label": "USGS 10010000, Great Salt Lake at Saltair Boat Harbor, UT",
+        "url": "https://waterdata.usgs.gov/monitoring-location/10010000/",
+        "unit": "ft",
+        "cadence": "daily",
+        "id": "10010000"
+      },
+      "phrases": {
+        "support": "Will raise the Great Salt Lake to 4,198 feet by 2034",
+        "oppose": "Dropped the 2034 Great Salt Lake goal"
+      },
+      "checkpoints": [
+        {
+          "id": "result_gsl_4198_2034:deadline",
+          "label": "Deadline",
+          "end": "2034-12-31",
+          "status": "too_early"
+        }
+      ]
+    },
+    {
+      "pid": "cox",
+      "term": "2025-2029",
+      "termStart": "2025-01-06",
+      "termYears": 4,
+      "key": "result_utah_starter_homes_2028",
+      "parent": "housing_build",
+      "parentLabel": "Housing Affordability",
+      "label": "35,000 New Starter Homes by 2029",
+      "icon": "🏠",
+      "kind": "deadline",
+      "promise": {
+        "date": "2025-01-23",
+        "quote": "We can do what the greatest generation did after World War II. Together, we will build enough housing supply to keep the Utah dream alive.",
+        "sourceUrl": "https://governor.utah.gov/press/news-release-built-here-gov-cox-outlines-ambitious-plan-for-utahs-prosperity/",
+        "sourceType": "official State of the State news release (governor.utah.gov)",
+        "sourceLabel": "governor.utah.gov — 2025 State of the State (Built Here), Jan. 23, 2025"
+      },
+      "deadline": "2029-12-31",
+      "measuredAgainst": "35,000 new starter homes within five years (by 2029)",
+      "targetNote": "Gov. Cox pledged in his Jan. 23, 2025 State of the State to construct 35,000 starter homes within five years, and launched the Division of Housing and Community Development on July 1, 2026 to track progress. Not scored before the 2029 deadline.",
+      "phrases": {
+        "support": "Will build 35,000 new starter homes within five years",
+        "oppose": "Dropped the 35,000 starter homes goal"
+      },
+      "checkpoints": [
+        {
+          "id": "result_utah_starter_homes_2028:deadline",
+          "label": "Deadline",
+          "end": "2029-12-31",
+          "status": "too_early"
+        }
+      ]
+    },
+    {
+      "pid": "cox",
+      "term": "2025-2029",
+      "termStart": "2025-01-06",
+      "termYears": 4,
+      "key": "result_operation_gigawatt_2034",
+      "parent": "enviro_energy",
+      "parentLabel": "Energy & Operation Gigawatt",
+      "label": "Double Utah Power Production by 2034",
+      "icon": "⚡",
+      "kind": "deadline",
+      "promise": {
+        "date": "2024-10-08",
+        "quote": "We will build upon Utah's 'any of the above' energy policy with a 'more of the above' approach by doubling our energy-generating capacity over the next 10 years.",
+        "sourceUrl": "https://governor.utah.gov/press/news-release-gov-cox-unveils-operation-gigawatt/",
+        "sourceType": "official news release (governor.utah.gov)",
+        "sourceLabel": "governor.utah.gov — Gov. Cox unveils Operation Gigawatt, Oct. 8, 2024"
+      },
+      "deadline": "2034-10-08",
+      "measuredAgainst": "doubling Utah's power production over 10 years (by Oct. 2034)",
+      "targetNote": "Announced at the Oct. 8, 2024 One Utah Summit as Operation Gigawatt. Not scored before the Oct. 2034 deadline.",
+      "phrases": {
+        "support": "Will double Utah's power production over 10 years",
+        "oppose": "Dropped the Operation Gigawatt doubling goal"
+      },
+      "checkpoints": [
+        {
+          "id": "result_operation_gigawatt_2034:deadline",
+          "label": "Deadline",
+          "end": "2034-10-08",
+          "status": "too_early"
+        }
+      ]
     }
   ],
   "data": {

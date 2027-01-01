@@ -106,6 +106,37 @@ const PROF = R("profiles-full.js");
 const VRJS = R("voting-record.js");
 const TREE = R("stance-tree.js");
 
+
+// Dec 26 2026 balanced brief: up to 2 record-supports and up to 2 record-opposes
+// are printed, then "N more in the topic tree below." A characterised pattern
+// past that cap is not missing. Anything inside the cap still has to be printed.
+function briefSideOf(x) {
+  if (!x) return "sup";
+  const a = x.advances, o = x.opposes;
+  if (typeof a === "number" && typeof o === "number" && a !== o) return o > a ? "opp" : "sup";
+  if (/oppos|against/i.test(String(x.patLabel || ""))) return "opp";
+  return "sup";
+}
+function characterisedBriefMisses(sh, html) {
+  const t = txt(html);
+  const all = (sh && (sh.topsAll || sh.tops)) || [];
+  const rank = { sup: 0, opp: 0 };
+  const shown = new Set();
+  for (const x of all) {
+    const side = briefSideOf(x);
+    if (rank[side] < 2) shown.add(x.label);
+    rank[side]++;
+  }
+  const more = /topic tree below/.test(t);
+  const missing = [];
+  for (const top of (sh.tops || [])) {
+    if (t.includes(top.label)) continue;
+    if (!shown.has(top.label) && more) continue;
+    missing.push(top.label);
+  }
+  return missing;
+}
+
 const txt = (h) => String(h || "").replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 
 // The rows the edge actually serves for a pid, read off the same snapshot
@@ -464,7 +495,7 @@ section("4 · the arrival: brett_garner, payload at t=2s, real mount");
   has(settled, "issues on the formal record", "…it is the engine's own census line");
   const sh = win.PDXConsistency.formalPatternIndex.shape(GARNER);
   ok(sh.issues > 0 && sh.read > 0, `the engine read the payload (${sh.issues} issues, ${sh.read} read)`);
-  eq(sh.tops.filter((x) => !txt(settled).includes(x.label)).map((x) => x.label), [],
+  eq(characterisedBriefMisses(sh, settled), [],
     "every characterised pattern the engine holds is printed");
 
   // THE WHOLE SEQUENCE, off the host: not one frame the reader could have seen.

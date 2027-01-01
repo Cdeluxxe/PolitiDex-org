@@ -74,7 +74,7 @@ await t("unverified quote is rejected and not recorded as a verified conflict", 
   assert.equal(r.conflict, null);
 });
 await t("same or previously attached source is a duplicate", () => {
-  const prior = new Map([["roger_williams|econ_smallbiz", [{ sourceUrl: url, decision: "attached" }]]]);
+  const prior = new Map([["roger_williams|econ_smallbiz", [{ sourceUrl: url, quote, stance: "support", decision: "attached" }]]]);
   assert.equal(evaluateCard(card(), ctx({ existingRows: live(), intakeRows: prior })).decision, "duplicate");
 });
 await t("withdrawn row goes to review instead of silently failing to publish", () => {

@@ -58,6 +58,7 @@ win.PDXIssueColors = {
   }
 };
 const ctx = vm.createContext(win);
+vm.runInContext(read("official-date.js"), ctx);
 vm.runInContext(read("share-record-image.js"), ctx);
 const R = win.PDXShareRecordImage;
 ok(!!R && R.W === 1080 && R.H === 1350, "renderer exposes a 1080x1350 canvas size");

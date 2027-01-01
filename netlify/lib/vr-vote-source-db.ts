@@ -7,11 +7,11 @@
 // and on Blobs "raw-ingest-votes": vote-actions stays their only writer.
 import { and, eq, inArray, sql } from "drizzle-orm";
 import { db } from "../../db/index.js";
-import { pdxActionBills, pdxVoteActions, vrMemberVotes, vrVoteCorrectionOverlays } from "../../db/schema.js";
+import { pdxActionBills, pdxVoteActions, vrMemberVotes, vrRollcalls, vrVoteCorrectionOverlays } from "../../db/schema.js";
 import type { RawVote } from "./vr-normalize.js";
 import { rollFromEnvelope, type RawStore, type RollEnvelope } from "./vote-actions-core.js";
 import {
-  overlayMemberVotes, planReconcile, rawVoteFromSenateRecord, rollIdentity,
+  overlayMemberVotes, planMappedMemberCatchup, planReconcile, rawVoteFromSenateRecord, rollIdentity,
   type OverlayReport, type ReconcileChange, type VoteActionRow,
 } from "./vr-vote-source.js";
 
@@ -194,5 +194,88 @@ export async function reconcileMemberVotes(opts: {
   }
   report.affectedMembers = [...affected];
   log(`vr-reconcile: ${report.rollcalls} roll call(s), ${report.compared} shared member(s) compared, ${opts.write === false ? `${report.changes.length} would change (dry run)` : `${report.updated} updated`}, ${report.protectedByCorrection} protected by a correction, ${report.errors.length} error(s)`);
+  return report;
+}
+
+// ── Mapped-later catch-up (database half) ────────────────────────────────────
+// Finds stored roll calls (either chamber) where pdx_vote_actions holds a row
+// for a member the current member map knows but vr_member_votes has no cell for
+// that politician, then applies planMappedMemberCatchup: missing cells are
+// inserted (never replacing a stored cell) and short totals are brought up to
+// vote-actions' tally. Idempotent: once filled, a roll call is not found again.
+export type MappedCatchupReport = {
+  rollcalls: number; inserted: number; totalsUpdated: number; affectedMembers: string[];
+  rolls: string[]; errors: string[];
+};
+
+export async function catchUpMappedMemberVotes(opts: {
+  memberMap: Record<string, string>; limit?: number; write?: boolean; log?: (l: string) => void;
+}): Promise<MappedCatchupReport> {
+  const log = opts.log || ((l: string) => console.log(l));
+  const report: MappedCatchupReport = { rollcalls: 0, inserted: 0, totalsUpdated: 0, affectedMembers: [], rolls: [], errors: [] };
+  const limit = Math.min(Math.max(opts.limit || 300, 1), 2000);
+  // Only plain ids go into the array literals (the map is a repo file, but never trust it blindly).
+  const pairs = Object.entries(opts.memberMap || {}).filter(([b, pid]) => /^[A-Za-z0-9]+$/.test(b) && /^[A-Za-z0-9_.-]+$/.test(pid));
+  if (!pairs.length) return report;
+  const lit = (xs: string[]) => `{${xs.join(",")}}`;
+  const bios = lit(pairs.map(([b]) => b));
+  const pids = lit(pairs.map(([, pid]) => pid));
+  const found = rowsOf(await db.execute(sql`
+    WITH mapped AS (SELECT * FROM unnest(${bios}::text[], ${pids}::text[]) AS m(bioguide_id, pid))
+    SELECT DISTINCT r.id AS id, r.chamber, r.congress, r.session, r.roll_number
+    FROM vr_rollcalls r
+    JOIN pdx_vote_actions a
+      ON a.jurisdiction = 'us' AND a.chamber = r.chamber AND a.congress = r.congress
+     AND a.session = r.session AND a.roll_number = r.roll_number
+    JOIN mapped m ON m.bioguide_id = a.bioguide_id
+    WHERE NOT EXISTS (
+      SELECT 1 FROM vr_member_votes mv WHERE mv.rollcall_id = r.id AND mv.politician_id = m.pid
+    )
+    ORDER BY r.id
+    LIMIT ${limit}
+  `));
+  if (!found.length) { log("vr-mapped-catchup: every mapped member's vote-actions rows have a stored cell"); return report; }
+
+  const actions = await loadVoteActionRows(found.map((r: any) => ({ chamber: r.chamber, congress: Number(r.congress), session: Number(r.session), rollNumber: Number(r.roll_number) })));
+  const affected = new Set<string>();
+  for (const r of found) {
+    const rollcallId = Number(r.id);
+    const label = `${r.chamber}:${r.congress}:${r.session}:${r.roll_number}`;
+    try {
+      const [rc] = await db.select({ totals: vrRollcalls.totals }).from(vrRollcalls).where(eq(vrRollcalls.id, rollcallId)).limit(1);
+      const stored = await db.select({ pid: vrMemberVotes.politicianId }).from(vrMemberVotes).where(eq(vrMemberVotes.rollcallId, rollcallId));
+      const plan = planMappedMemberCatchup({
+        roll: { rollcallId, totals: (rc?.totals as Record<string, number>) || {}, storedPids: stored.map((x) => x.pid) },
+        actions: actions.get(rollIdentity(r.chamber, r.congress, r.session, r.roll_number)) || [],
+        memberMap: opts.memberMap,
+      });
+      if (!plan.inserts.length && !plan.totals) continue;
+      report.rollcalls++;
+      report.rolls.push(label);
+      if (opts.write !== false) {
+        if (plan.inserts.length) {
+          const wrote = await db.insert(vrMemberVotes).values(plan.inserts)
+            .onConflictDoNothing({ target: [vrMemberVotes.rollcallId, vrMemberVotes.politicianId] })
+            .returning({ pid: vrMemberVotes.politicianId });
+          report.inserted += wrote.length;
+        }
+        if (plan.totals) {
+          await db.update(vrRollcalls).set({ totals: plan.totals }).where(eq(vrRollcalls.id, rollcallId));
+          report.totalsUpdated++;
+        }
+      } else {
+        report.inserted += plan.inserts.length;
+        if (plan.totals) report.totalsUpdated++;
+      }
+      for (const i of plan.inserts) affected.add(i.politicianId);
+      log(`vr-mapped-catchup: ${label} — ${plan.inserts.length} missing member vote(s) ${
+        opts.write === false ? "would be added" : "added"}${
+        plan.inserts.length ? ` (${plan.inserts.map((i) => `${i.politicianId} ${i.position}`).join(", ")})` : ""}${
+        plan.totals ? `; totals ${opts.write === false ? "would be " : ""}corrected to ${JSON.stringify(plan.totals)}` : ""}`);
+    } catch (e: any) {
+      report.errors.push(`rollcall ${label}: ${String(e?.message || e).slice(0, 160)}`);
+    }
+  }
+  report.affectedMembers = [...affected];
   return report;
 }

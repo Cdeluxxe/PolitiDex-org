@@ -131,19 +131,21 @@ const MIGRATION_RELS = [
   "netlify/database/migrations/20270101001121_seed_exec_actions_wave34_nigeria_strike_no_new_wars.sql",
   // Wave 35: ten signed laws on household costs, taxes, tariffs and housing.
   "netlify/database/migrations/20270101001122_seed_exec_actions_wave35_cost_of_living_laws.sql",
+  // Trump score distortions Group B: additive PL 119-21, EO 14248, PL 115-97/116-136, PL 119-27 mappings.
+  "netlify/database/migrations/20270101001124_trump_score_distortions_group_b.sql",
   // Wave 36: the July 3, 2026 pardon of Adam R. Kidan, cited to the signed warrant
   // published by the Office of the Pardon Attorney.
-  "netlify/database/migrations/20270101001124_seed_exec_actions_wave36_trump_action_leads_batch1.sql",
+  "netlify/database/migrations/20270101001165_seed_exec_actions_wave36_trump_action_leads_batch1.sql",
   // Wave 37: Trump action leads, batch 1, group 1 (Federal Register documents).
-  "netlify/database/migrations/20270101001126_seed_exec_actions_wave37_trump_action_leads_group1.sql",
+  "netlify/database/migrations/20270101001167_seed_exec_actions_wave37_trump_action_leads_group1.sql",
   // Wave 38: Trump action leads, batch 1, group 2 (Federal Register documents).
-  "netlify/database/migrations/20270101001127_seed_exec_actions_wave38_trump_action_leads_group2.sql",
+  "netlify/database/migrations/20270101001168_seed_exec_actions_wave38_trump_action_leads_group2.sql",
   // Wave 39: Trump action leads, batch 1, group 3 (Federal Register documents).
-  "netlify/database/migrations/20270101001128_seed_exec_actions_wave39_trump_action_leads_group3.sql",
+  "netlify/database/migrations/20270101001169_seed_exec_actions_wave39_trump_action_leads_group3.sql",
   // Wave 40: Trump action leads, batch 1, group 4 (Federal Register documents).
-  "netlify/database/migrations/20270101001129_seed_exec_actions_wave40_trump_action_leads_group4.sql",
+  "netlify/database/migrations/20270101001170_seed_exec_actions_wave40_trump_action_leads_group4.sql",
   // Wave 41: four December 30, 2026 actions, temporarily cited to the White House.
-  "netlify/database/migrations/20270101001137_seed_exec_actions_wave41_trump_dec30_2026.sql",
+  "netlify/database/migrations/20270101001171_seed_exec_actions_wave41_trump_dec30_2026.sql",
   // Not a wave: the forward migration that gives wave 13's two DCPD-only
   // documents their published_dcpd standing. Standing rows only.
   "netlify/database/migrations/20261108000000_vr_exec_dcpd_publication_standing.sql"
@@ -171,9 +173,11 @@ const REKEY_RELS = [
   // Trump single-key audit: adds audited issue rows, removes mappings of
   // routine or unsupported orders, and corrects recorded directions and keys.
   "netlify/database/migrations/20270101001091_trump_single_key_audit.sql",
+  // Trump score distortions Group C: remove routine riders/mismatches and map EO 14148 Sec. 2(e).
+  "netlify/database/migrations/20270101001125_trump_score_distortions_group_c.sql",
   // December 2026: Proclamation 10887 moves from yea_supports to yea_opposes on
   // pardon_power, matching Proclamation 10989.
-  "netlify/database/migrations/20270101001125_exec_proc_10887_pardon_power_opposes.sql"
+  "netlify/database/migrations/20270101001166_exec_proc_10887_pardon_power_opposes.sql"
 ];
 const REKEY_SQL = REKEY_RELS.map(R).join("\n").replace(/^\s*--.*$/gm, "");
 const SEED_TEXT = R("db/exec-action-seed.json");
@@ -756,7 +760,7 @@ for (const a of ACTIONS) {
 // signed omnibus would read as a clean win in the 🏛️ lane and a mixed one here.
 const hr1 = ACTIONS.find((a) => a.documentId === "Public Law 119-21");
 const hr1Opposes = (hr1.issues || []).filter((m) => m.direction === "opposes").map((m) => m.issueKey);
-ok(hr1Opposes.length === 7, `H.R. 1 carries seven opposing mappings (${hr1Opposes.join(", ")})`);
+ok(hr1Opposes.length === 8, `H.R. 1 carries eight opposing mappings (${hr1Opposes.join(", ")})`);
 for (const k of hr1Opposes) {
   ok(new RegExp(`'${k}',\\s*(?:\\d+,\\s*)?(?:true|false),\\s*'yea_opposes'`).test(SQL_CODE),
     `H.R. 1/${k}: recorded as yea_opposes in the migration`);
@@ -934,7 +938,8 @@ if (sum && sumAll) {
   // Guard under the governor, so that mapping was removed and the hole reopens. 38 + 1 = 39 after merging #2030.
   // Wave 33: EO 14216 only ordered recommendations, so ivf_access has no action. 39 + 1 = 40.
   // Wave 35: signed laws now cover child_care, child_tax_credit, farm_programs, health_rural, medicare, no_tax_on_tips, snap_benefits and taiwan_support. 40 - 8 = 32.
-  const NO_ACTION_FOUND_KEYS = ["ivf_access", "guard_authority", "corporate_tax_rate", "counter_extremism", "daca_dreamers", "debt_ceiling", "election_security", "estate_tax", "fed_independence", "foreign_election_interference", "government_shutdowns", "guantanamo_detention", "healthcare_market", "interrogation_policy", "long_term_care", "mail_voting", "nato_commitment", "originalist_judges", "paid_leave", "power_of_purse", "proof_of_citizenship", "scotus_reform", "section_230", "senate_filibuster", "social_security", "stock_trading_ban", "syria_policy", "teacher_tenure", "term_limits", "wealth_inequality_tax_fairness"];
+  // Trump score distortions (Dec 31, 2026): debt_ceiling, proof_of_citizenship and remittance_restrictions now have current-term actions, while removing EO 14276 (seafood) reopens food_safety: 32 - 3 + 1 = 30.
+  const NO_ACTION_FOUND_KEYS = ["ivf_access", "guard_authority", "corporate_tax_rate", "counter_extremism", "daca_dreamers", "election_security", "estate_tax", "fed_independence", "food_safety", "foreign_election_interference", "government_shutdowns", "guantanamo_detention", "healthcare_market", "interrogation_policy", "long_term_care", "mail_voting", "nato_commitment", "originalist_judges", "paid_leave", "power_of_purse", "scotus_reform", "section_230", "senate_filibuster", "social_security", "stock_trading_ban", "syria_policy", "teacher_tenure", "term_limits", "wealth_inequality_tax_fairness"];
   const noActionFoundKeys = Object.keys(ctx.window._polPositionMap("trump", ctx.window.CMP_DATA.trump) || {})
     .filter((k) => EX.issue("trump", k).token === "said_not_done").sort();
   ok(A.noActionFound === NO_ACTION_FOUND_KEYS.length &&

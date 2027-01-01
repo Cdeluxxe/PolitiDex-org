@@ -932,6 +932,78 @@
     return mids;
   }
 
+  // ── DATA CENTERS GROUP NODE (middle layer under Climate & Energy) ─────────
+  // datacenter_growth, datacenter_water and datacenter_power stay filed under
+  // climate_energy. Whenever a profile's Climate & Energy branch holds at least
+  // one of them, they are gathered under one "Data Centers" middle node, even
+  // when the branch is too short for the general mid gate. The node's figure is
+  // PDXBranchFair.groupScore over those three keys: the headline's own
+  // arithmetic over each topic's actual match percentage. Under it, the list
+  // view names every topic tied to data centers: the three keys plus the
+  // cross-linked keys shipped in #2034 (scripts/related-issues-new-pairs.mjs).
+  var DC_CORE = ['datacenter_growth', 'datacenter_water', 'datacenter_power'];
+  var DC_CROSS = ['lobbying_revolving_door', 'property_tax', 'corporate_tax_rate', 'lands_local',
+    'ai_jobs_automation', 'econ_workers', 'infrastructure', 'chips_manufacturing', 'china_policy'];
+  function isDcCore(k) { return DC_CORE.indexOf(k) !== -1; }
+  function withDataCenters(topicKey, ls, mids) {
+    if (topicKey !== 'climate_energy') return mids;
+    var dc = ls.filter(function (lf) { return isDcCore(lf.key); });
+    if (!dc.length) return mids;
+    dc = dc.slice().sort(function (a, b) { return DC_CORE.indexOf(a.key) - DC_CORE.indexOf(b.key); });
+    var node = { key: 'data_centers', label: '\ud83d\udda5 Data Centers', leaves: dc, dc: true };
+    if (!mids) {
+      var rest = ls.filter(function (lf) { return !isDcCore(lf.key); });
+      var out = [];
+      var placed = false, before = [];
+      ls.forEach(function (lf) {
+        if (isDcCore(lf.key)) { if (!placed) { placed = true; out.push(node); } return; }
+        if (!placed) before.push(lf);
+      });
+      if (before.length) out.unshift({ key: '_before_dc', label: '', leaves: before, plain: true });
+      var after = rest.filter(function (lf) { return before.indexOf(lf) === -1; });
+      if (after.length) out.push({ key: '_after_dc', label: '', leaves: after, plain: true });
+      return out;
+    }
+    var kept = [];
+    mids.forEach(function (m) {
+      var kl = m.leaves.filter(function (lf) { return !isDcCore(lf.key); });
+      if (kl.length) kept.push({ key: m.key, label: m.label, leaves: kl });
+    });
+    kept.unshift(node);
+    return kept;
+  }
+  function dcScore(pid) {
+    var BF = window.PDXBranchFair;
+    if (!pid || !BF || typeof BF.groupScore !== 'function') return null;
+    try { return BF.groupScore(pid, function (k, it) { return isDcCore((it.test && it.test.parentKey) || k); }); } catch (e) { return null; }
+  }
+  function dcTopicPct(pid, key) {
+    var BF = window.PDXBranchFair;
+    if (!pid || !BF || typeof BF.groupScore !== 'function') return null;
+    try {
+      var s = BF.groupScore(pid, function (k, it) { return ((it.test && it.test.parentKey) || k) === key; });
+      return s && typeof s.pct === 'number' ? s.pct : null;
+    } catch (e) { return null; }
+  }
+  function issueLabelOf(k) {
+    try { return (window.ISSUE_MAP && window.ISSUE_MAP[k] && String(window.ISSUE_MAP[k].label || '').replace(/^\S+\s/, '')) || k; } catch (e) { return k; }
+  }
+  function dcListHtml(pid) {
+    var rows = DC_CORE.concat(DC_CROSS).map(function (k) {
+      var pct = dcTopicPct(pid, k);
+      var tier = pct === null ? null : rollTier(pct);
+      var cross = DC_CORE.indexOf(k) === -1;
+      return '<li class="pdxtree-dclist-row' + (cross ? ' is-cross' : '') + '" data-pdxtree-dc-topic="' + escAttr(k) + '">' +
+        '<a href="/i/' + escAttr(encodeURIComponent(k)) + '?pid=' + escAttr(pid) + '">' + esc(issueLabelOf(k)) + '</a>' +
+        (cross ? '<span class="pdxtree-dclist-x">linked</span>' : '') +
+        (pct === null ? '<span class="pdxtree-dclist-p is-none">Not tested yet</span>'
+          : '<span class="pdxtree-dclist-p" style="color:' + escAttr(tier.color) + '">' + esc(pct + '%') + ' \u00b7 ' + esc(tier.label) + '</span>') +
+        '</li>';
+    }).join('');
+    return '<details class="pdxtree-dclist" data-pdxtree-dc-list="1"><summary>All topics tied to data centers (' +
+      (DC_CORE.length + DC_CROSS.length) + ')</summary><ul>' + rows + '</ul></details>';
+  }
+
   // ── THE BRANCHES ──────────────────────────────────────────────────────────
   // BRANCH ORDER IS THE TAXONOMY'S, ON EVERY PROFILE. Sorting branches by how much
   // tension is under them would make the same tree read differently for every
@@ -957,7 +1029,7 @@
       if (!ls || !ls.length) return;
       out.push({
         key: t.key || 'other', topicKey: t.key, label: t.label, blurb: t.blurb,
-        count: ls.length, leaves: ls, mids: midsFor(ls),
+        count: ls.length, leaves: ls, mids: withDataCenters(t.key, ls, midsFor(ls)),
         summary: summaryOf(ls),
         skin: skinFor(t.key)
       });
@@ -1393,9 +1465,19 @@
     var panel = uid + '-p-' + escAttr(g.key);
     var body = g.mids
       ? g.mids.map(function (m) {
+          if (m.dc) {
+            var dpid = m.leaves[0] && m.leaves[0].pid;
+            var ds = nodePctHtml(dcScore(dpid), 'data_centers');
+            return '<div class="pdxtree-mid pdxtree-dc" data-pdxtree-mid="data_centers" data-pdxtree-dc-group="1">' +
+              '<div class="pdxtree-midhd pdxtree-dchd">' + esc(m.label) + (ds ? ' ' + ds : '') +
+                '<span class="pdxtree-dcn">' + m.leaves.length + ' data center ' + (m.leaves.length === 1 ? 'issue' : 'issues') + '</span></div>' +
+              m.leaves.map(function (lf) { return leafHtml(lf, uid); }).join('') +
+              dcListHtml(dpid) +
+            '</div>';
+          }
           var ms = fam ? nodePctHtml(midScore(m), g.key + ':' + m.key) : '';
           return '<div class="pdxtree-mid" data-pdxtree-mid="' + escAttr(m.key) + '">' +
-            '<div class="pdxtree-midhd">' + esc(m.label) + (ms ? ' ' + ms : '') + '</div>' +
+            (m.plain ? '' : '<div class="pdxtree-midhd">' + esc(m.label) + (ms ? ' ' + ms : '') + '</div>') +
             m.leaves.map(function (lf) { return leafHtml(lf, uid); }).join('') +
           '</div>';
         }).join('')

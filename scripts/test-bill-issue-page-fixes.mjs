@@ -39,9 +39,12 @@ section("1 · Quick look and Open the issue page");
 {
   const EDGE = R("netlify/edge-functions/share-preview.ts");
   const BD = R("bill-detail.js");
-  has(EDGE, ">Quick look</a>", "the bill page row still has a Quick look door");
+  // #2005 (Dec 28, 2026) merged the bill page's topic blocks into one section and removed the
+  // "Quick look" door on purpose; the topic name itself now links to /i/<key>.
+  no(EDGE, ">Quick look</a>", "the Quick look door #2005 removed is back on the bill page row");
+  has(EDGE, 'class="pdx-bill-iss-i pdx-bill-iss-link" href="${href}"', "the bill page topic name links to its issue page");
   no(EDGE, ">Open the issue page</a>", "the bill page row has one door only (Quick look)");
-  has(EDGE, "data-pdx-open-drawer", "Quick look still opens the in-page drawer");
+  no(EDGE, "data-pdx-open-drawer", "the in-page drawer door #2005 removed is back on the bill page row");
   no(EDGE, "data-pdx-issue-page", "the second door is gone from the bill page");
   no(EDGE, ">Open drawer<", "the confusing Open drawer label is gone from the bill page");
   no(EDGE, ">Issue page</a>", "the bare Issue page label is gone from the bill page");
