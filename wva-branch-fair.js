@@ -167,8 +167,8 @@
       var actions = actionCountFromEntry(item);
       var ramp = topicEvidenceRamp(actions);
       var TL = root.PDXStanceTimeline;
-      if (TL && ((item.test && item.test.flip) || item.flip)) {
-        ramp *= TL.FLIP_HEADLINE_WEIGHT;
+      if ((item.test && item.test.flip) || item.flip) {
+        ramp *= (TL && TL.FLIP_HEADLINE_WEIGHT) || 4;
       }
       sum += sv.value * ramp;
       weightSum += ramp;

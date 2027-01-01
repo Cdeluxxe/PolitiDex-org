@@ -266,6 +266,74 @@
           "status": "too_early"
         }
       ]
+    },
+    {
+      "pid": "cox",
+      "term": "2025-2029",
+      "termStart": "2025-01-06",
+      "termYears": 4,
+      "key": "result_utah_starter_homes_2028",
+      "parent": "housing_build",
+      "parentLabel": "Housing Affordability",
+      "label": "35,000 New Starter Homes by 2029",
+      "icon": "🏠",
+      "kind": "deadline",
+      "promise": {
+        "date": "2025-01-23",
+        "quote": "We can do what the greatest generation did after World War II. Together, we will build enough housing supply to keep the Utah dream alive.",
+        "sourceUrl": "https://governor.utah.gov/press/news-release-built-here-gov-cox-outlines-ambitious-plan-for-utahs-prosperity/",
+        "sourceType": "official State of the State news release (governor.utah.gov)",
+        "sourceLabel": "governor.utah.gov — 2025 State of the State (Built Here), Jan. 23, 2025"
+      },
+      "deadline": "2029-12-31",
+      "measuredAgainst": "35,000 new starter homes within five years (by 2029)",
+      "targetNote": "Gov. Cox pledged in his Jan. 23, 2025 State of the State to construct 35,000 starter homes within five years, and launched the Division of Housing and Community Development on July 1, 2026 to track progress. Not scored before the 2029 deadline.",
+      "phrases": {
+        "support": "Will build 35,000 new starter homes within five years",
+        "oppose": "Dropped the 35,000 starter homes goal"
+      },
+      "checkpoints": [
+        {
+          "id": "result_utah_starter_homes_2028:deadline",
+          "label": "Deadline",
+          "end": "2029-12-31",
+          "status": "too_early"
+        }
+      ]
+    },
+    {
+      "pid": "cox",
+      "term": "2025-2029",
+      "termStart": "2025-01-06",
+      "termYears": 4,
+      "key": "result_operation_gigawatt_2034",
+      "parent": "enviro_energy",
+      "parentLabel": "Energy & Operation Gigawatt",
+      "label": "Double Utah Power Production by 2034",
+      "icon": "⚡",
+      "kind": "deadline",
+      "promise": {
+        "date": "2024-10-08",
+        "quote": "We will build upon Utah's 'any of the above' energy policy with a 'more of the above' approach by doubling our energy-generating capacity over the next 10 years.",
+        "sourceUrl": "https://governor.utah.gov/press/news-release-gov-cox-unveils-operation-gigawatt/",
+        "sourceType": "official news release (governor.utah.gov)",
+        "sourceLabel": "governor.utah.gov — Gov. Cox unveils Operation Gigawatt, Oct. 8, 2024"
+      },
+      "deadline": "2034-10-08",
+      "measuredAgainst": "doubling Utah's power production over 10 years (by Oct. 2034)",
+      "targetNote": "Announced at the Oct. 8, 2024 One Utah Summit as Operation Gigawatt. Not scored before the Oct. 2034 deadline.",
+      "phrases": {
+        "support": "Will double Utah's power production over 10 years",
+        "oppose": "Dropped the Operation Gigawatt doubling goal"
+      },
+      "checkpoints": [
+        {
+          "id": "result_operation_gigawatt_2034:deadline",
+          "label": "Deadline",
+          "end": "2034-10-08",
+          "status": "too_early"
+        }
+      ]
     }
   ],
   "data": {
