@@ -204,6 +204,10 @@ try {
     let opened;
     try {
       opened = await open(route);
+      await opened.page.waitForFunction(() => {
+        const badge = document.getElementById("myteam-browse-count");
+        return badge && badge.textContent !== "0";
+      }, null, { timeout: 20000 }).catch(() => {});
       const s = await snapshot(opened.page, "");
       check(route + " keeps the unfiltered roster", s.office === "" && s.count === s.total && s.badge === String(s.total), s);
     } catch (e) {
