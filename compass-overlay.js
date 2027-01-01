@@ -887,6 +887,7 @@
       '<section class="pdx-co-card pdx-co-chat" role="dialog" aria-modal="false" aria-label="Talk with Compass" data-view="chat" hidden>' +
         '<span class="pdx-co-head-watermark" aria-hidden="true">' + compassWatermarkSvg() + '</span>' +
         '<div class="pdx-co-card-head">' +
+          '<span class="pdx-co-head-emblem" aria-hidden="true"><picture><source srcset="/assets/compass-truth-north.webp" type="image/webp" /><img src="/assets/compass-truth-north.png" alt="" width="28" height="28" decoding="async" draggable="false" /></picture></span>' +
           '<span class="pdx-co-badge pdx-co-wordmark">Compass</span>' +
           '<span id="pdx-co-jarvis-wave" class="pdx-co-jarvis-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>' +
           '<div class="pdx-co-head-actions">' +
@@ -914,7 +915,7 @@
           '<div class="pdx-co-chips" hidden aria-label="Topics you also touched on"></div>' +
           '<form class="pdx-co-form">' +
             '<label class="sr-only" for="pdx-co-input" style="position:absolute;left:-9999px">Your question for Compass</label>' +
-            '<textarea id="pdx-co-input" class="pdx-co-input" rows="3" inputmode="text" enterkeyhint="send" autocomplete="off" autocapitalize="sentences" autocorrect="on" spellcheck="true" placeholder="What\'s on your mind — a bill, an issue, someone in office?"></textarea>' +
+            '<textarea id="pdx-co-input" class="pdx-co-input" rows="1" inputmode="text" enterkeyhint="send" autocomplete="off" autocapitalize="sentences" autocorrect="on" spellcheck="true" placeholder="What\'s on your mind — a bill, an issue, someone in office?"></textarea>' +
             '<button type="submit" class="pdx-co-btn pdx-co-btn-gold pdx-co-btn-sm">Send</button>' +
             '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-chat-mic" data-co="mic" aria-pressed="false" aria-label="Unmute mic — start listening" title="Mic mute / unmute (never interrupts Compass)"><span class="pdx-co-chat-mic-ico" aria-hidden="true">&#127908;</span><span class="pdx-co-mic-label">Unmute mic</span></button>' +
           '</form>' +
@@ -6335,6 +6336,29 @@
     programmaticScrollUntil = Date.now() + 1200;
     try { el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' }); } catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
   }
+  // Item 7: after opening All Issues by Topic, make sure the start of the
+  // list (the first topic / issue row) is on screen, not below the fold.
+  function pageNavRevealListStart(sec) {
+    try {
+      var list = sec.querySelector('.pdxtree-topics-lead, .pdxtree-body .pdxtree-fam, .pdxtree-body > *');
+      if (!list) return;
+      var lr = list.getBoundingClientRect();
+      var vh = root.innerHeight || 800;
+      // The list start only peeking in at the bottom edge is not "visible":
+      // bring it up to about a third of the way down the screen.
+      if (lr.top >= 0 && lr.top < vh * 0.45) return;
+      var sc = list.parentElement;
+      while (sc && sc !== doc.body && sc !== doc.documentElement) {
+        var cs = root.getComputedStyle(sc);
+        if (/(auto|scroll)/.test(cs.overflowY) && sc.scrollHeight > sc.clientHeight + 4) break;
+        sc = sc.parentElement;
+      }
+      var delta = lr.top - Math.round(vh * 0.32);
+      programmaticScrollUntil = Date.now() + 1200;
+      if (sc && sc !== doc.body && sc !== doc.documentElement) sc.scrollTop += delta;
+      else root.scrollBy(0, delta);
+    } catch (e) {}
+  }
   function firstVisibleById(ids) {
     for (var i = 0; i < ids.length; i++) {
       var el = doc.getElementById(ids[i]);
@@ -6380,14 +6404,17 @@
                     try { fbtn.click(); } catch (e) {}
                   }
                   pageNavScrollTo(sec);
+                  setTimeout(function () { pageNavRevealListStart(sec); }, 700);
                   highlightPageNavTarget(fbtn);
                   done = true;
                 } else if (tries >= 20) {
                   pageNavScrollTo(sec);
+                  setTimeout(function () { pageNavRevealListStart(sec); }, 700);
                   done = true;
                 }
               } else {
                 pageNavScrollTo(sec);
+                  setTimeout(function () { pageNavRevealListStart(sec); }, 700);
                 done = true;
               }
             }
@@ -8173,8 +8200,18 @@
     var lh = parseFloat(cs.lineHeight) || 22;
     var pad = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0) + 2;
     var max = lh * 5 + pad;
-    var min = Math.max(72, lh * 3 + pad);
-    var h = Math.max(min, Math.min(max, el.scrollHeight));
+    // Batch C (item 2): one row at rest; grows only while typing or when
+    // the typed text needs more than one line, as an overlay above the form.
+    var focused = doc.activeElement === el;
+    var oneLine = lh + pad;
+    var needsRoom = focused || (el.value && el.scrollHeight > oneLine + 4);
+    var min = focused ? lh * 3 + pad : oneLine;
+    // At rest the box is exactly one row (a wrapped placeholder must not
+    // make it taller); while typing it follows the text up to five rows.
+    var h = needsRoom ? Math.max(min, Math.min(max, el.scrollHeight)) : oneLine;
+    var form = el.form || (el.closest && el.closest('.pdx-co-form'));
+    if (form) form.classList.toggle('is-typing', !!needsRoom && h > oneLine + 4);
+    el.classList.toggle('is-grown', !!needsRoom && h > oneLine + 4);
     el.style.height = h + 'px';
     el.style.overflowY = el.scrollHeight > max ? 'auto' : 'hidden';
   }
@@ -8493,6 +8530,33 @@
       sendText(ui.input.value);
     });
     ui.input.addEventListener('input', autoGrowInput);
+    ui.input.addEventListener('focus', autoGrowInput);
+    // Batch C: tuck the help link, profile link and budget line into a small
+    // "More" disclosure so the controls fit one compact row.
+    try {
+      var livebar = ui.root.querySelector('.pdx-co-chat .pdx-co-livebar');
+      if (livebar && !livebar.querySelector('.pdx-co-more')) {
+        var more = doc.createElement('details');
+        more.className = 'pdx-co-more';
+        var sum = doc.createElement('summary');
+        sum.textContent = 'More';
+        sum.setAttribute('aria-label', 'More Compass options');
+        var body = doc.createElement('div');
+        body.className = 'pdx-co-more-body';
+        more.appendChild(sum);
+        more.appendChild(body);
+        var moving = [livebar.querySelector('.pdx-co-settings-link'), livebar.querySelector('.pdx-co-gap-trigger'), livebar.querySelector('.pdx-co-budget')];
+        var anchor = null;
+        for (var mi = 0; mi < moving.length; mi++) {
+          if (!moving[mi]) continue;
+          if (!anchor) anchor = moving[mi];
+        }
+        if (anchor) livebar.insertBefore(more, anchor);
+        else livebar.appendChild(more);
+        for (var mj = 0; mj < moving.length; mj++) if (moving[mj]) body.appendChild(moving[mj]);
+      }
+    } catch (e) {}
+    ui.input.addEventListener('blur', function () { setTimeout(autoGrowInput, 0); });
     ui.input.addEventListener('focus', function () {
       recogInputFocused = true;
       if (recog) {
@@ -10563,6 +10627,10 @@
     // The floating mini-controls overlapped "Not right now" on the Compass hello
     // on phones, so they stay hidden while that welcome is open.
     var show = readSettings().floating && ui.root && !ui.root.hidden && !heroShowing;
+    // Batch C (item 2): with the compact chat panel open, the parked corner
+    // pill sat on top of the panel's Minimize / Pause / End session row.
+    // The panel carries those same controls, so the pill steps aside.
+    if (show && ui.chat && !ui.chat.hidden) show = false;
     dockCtlEl.hidden = !show;
     if (!show) { if (dockGhostEl) dockGhostEl.hidden = true; return; }
     var dims = viewportDims();

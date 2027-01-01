@@ -3262,3 +3262,89 @@ body:has(#pdx-compass-glimpse:not([hidden])) #pdx-compass-karaoke { display: non
   color: #fef08a;
 }
 #pdx-compass-overlay .pdx-co-msg-ack { opacity: 0.78; font-style: italic; }
+
+/* ── Batch C (item 2, Colt Dec 31 videos): compact Compass panel ───────────
+   One-row input at rest; while typing it grows upward as an overlay over the
+   log. Controls sit in one compact row; help + budget lines move out of the
+   way into a small "More" disclosure. Small emblem at the top of the panel. */
+#pdx-compass-overlay .pdx-co-head-emblem {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 1.5px rgba(245, 197, 66, 0.7), 0 2px 8px rgba(0, 0, 0, 0.45);
+  margin-right: 0.35rem;
+}
+#pdx-compass-overlay .pdx-co-head-emblem img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#pdx-compass-overlay .pdx-co-chat .pdx-co-card-head { display: flex; align-items: center; }
+#pdx-compass-overlay .pdx-co-chat .pdx-co-form { position: relative; }
+#pdx-compass-overlay .pdx-co-chat .pdx-co-form .pdx-co-input,
+#pdx-compass-overlay .pdx-co-input {
+  min-height: 2.6rem;
+  transition: height 120ms ease;
+}
+#pdx-compass-overlay .pdx-co-chat .pdx-co-form.is-typing .pdx-co-input.is-grown {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  margin-bottom: 0.35rem;
+  z-index: 6;
+  width: 100%;
+  box-shadow: 0 -10px 24px rgba(0, 0, 0, 0.55);
+  background: #0b1628;
+}
+@media (max-width: 520px) {
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-form .pdx-co-input { min-height: 2.6rem; }
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-livebar {
+    flex-wrap: nowrap;
+    gap: 0.3rem;
+    margin-top: 0.35rem;
+    padding-top: 0.35rem;
+    overflow-x: auto;
+  }
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-livebar .pdx-co-btn,
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-livebar .pdx-co-minimize {
+    padding: 0.3rem 0.5rem;
+    font-size: 0.78rem;
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-livebar .pdx-co-status { min-width: 0; flex: 0 1 auto; font-size: 0.74rem; }
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-form .pdx-co-btn-sm { min-height: 2.4rem; }
+}
+#pdx-compass-overlay .pdx-co-more { flex: 0 0 auto; }
+#pdx-compass-overlay .pdx-co-more > summary {
+  list-style: none;
+  cursor: pointer;
+  font-size: 0.74rem;
+  color: #93a6c9;
+  padding: 0.2rem 0.4rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+#pdx-compass-overlay .pdx-co-more > summary::-webkit-details-marker { display: none; }
+#pdx-compass-overlay .pdx-co-more-body {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 2.6rem;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 10px;
+  background: #0b1628;
+  border: 1px solid rgba(245, 197, 66, 0.45);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+  max-width: calc(100% - 1.2rem);
+}
+#pdx-compass-overlay .pdx-co-more-body .pdx-co-budget { flex-basis: auto; }
+/* Batch C: the resting one-row input shows the placeholder on one line. */
+#pdx-compass-overlay .pdx-co-chat .pdx-co-form .pdx-co-input:not(.is-grown) { padding-top: 0.55rem; padding-bottom: 0.55rem; }
+#pdx-compass-overlay .pdx-co-chat .pdx-co-form .pdx-co-input:not(.is-grown)::placeholder { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 520px) {
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-form .pdx-co-input:not(.is-grown)::placeholder { font-size: 0.8rem; }
+}
