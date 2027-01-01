@@ -54,6 +54,8 @@
     { key: 'hate', label: 'Hate / harassment' },
     { key: 'personal_attack', label: 'Personal attack' },
     { key: 'off_topic', label: 'Off topic' },
+    { key: 'harassment_or_threat', label: 'Harassment or threat' },
+    { key: 'hate_speech', label: 'Hate speech' },
     { key: 'other', label: 'Other' }
   ];
 
@@ -152,7 +154,7 @@
           (t.body ? '<div class="fbd-body">' + esc(truncate(t.body, 240)) + '</div>' : '') +
           '<div class="fbd-actions">' +
             '<button class="fbd-link-btn" data-open="' + t.id + '">💬 Discuss</button>' +
-            '<button class="fbd-link-btn fbd-flag" data-flag-thread="' + t.id + '">🚩 Flag</button>' +
+            '<button class="fbd-link-btn fbd-flag" data-flag-thread="' + t.id + '">🚩 Report</button>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -261,7 +263,7 @@
       '<div style="display:flex;gap:0.85rem;">' +
         voteControl('thread', t.id, t.score, t.viewerVote, false) +
         '<div style="flex:1;min-width:0;">' + (t.body ? '<div class="fbd-body">' + esc(t.body) + '</div>' : '<div class="fbd-body" style="color:#6f938c;">(no body)</div>') +
-          '<div class="fbd-actions"><button class="fbd-link-btn fbd-flag" data-flag-thread="' + t.id + '">🚩 Flag</button></div>' +
+          '<div class="fbd-actions"><button class="fbd-link-btn fbd-flag" data-flag-thread="' + t.id + '">🚩 Report</button></div>' +
         '</div>' +
       '</div>' +
       '<div class="fbd-replies">' +
@@ -282,14 +284,14 @@
     replies.forEach(function (r) { (byParent[r.parentId || 0] = byParent[r.parentId || 0] || []).push(r); });
     function node(r) {
       var kids = (byParent[r.id] || []).map(node).join('');
-      return '<div class="fbd-reply">' +
+      return '<div class="fbd-reply" data-ugc-kind="forum_reply" data-ugc-id="' + r.id + '"' + (r.mine ? ' data-ugc-mine="1"' : '') + '>' +
         voteControl('reply', r.id, r.score, r.viewerVote, true) +
         '<div class="fbd-reply-main">' +
           '<div class="fbd-reply-meta"><b>' + esc(r.authorName) + '</b> · ' + ago(r.createdAt) + '</div>' +
           '<div class="fbd-reply-body">' + esc(r.body) + '</div>' +
           '<div class="fbd-reply-actions">' +
             '<button class="fbd-reply-btn" data-reply="' + r.id + '" data-name="' + esc(r.authorName) + '">↩ Reply</button>' +
-            '<button class="fbd-reply-btn fbd-flag" data-flag-reply="' + r.id + '">🚩 Flag</button>' +
+            '<button class="fbd-reply-btn fbd-flag" data-flag-reply="' + r.id + '">🚩 Report</button>' +
           '</div>' +
           (kids ? '<div class="fbd-thread-nest">' + kids + '</div>' : '') +
         '</div>' +
@@ -330,20 +332,20 @@
     var opts = FLAG_REASONS.map(function (r) { return '<option value="' + r.key + '">' + esc(r.label) + '</option>'; }).join('');
     var modal = document.getElementById('fbd-modal');
     modal.innerHTML = '' +
-      '<div class="fbd-modal-head"><div class="fbd-modal-title">🚩 Flag this ' + (tt === 'reply' ? 'reply' : 'thread') + '</div><button class="fbd-close" data-close>×</button></div>' +
-      '<p class="fbd-sub" style="text-align:left;margin-bottom:0.9rem;">Flag content that breaks the house rules — spam, hate, or a personal attack. A moderator will review it.</p>' +
+      '<div class="fbd-modal-head"><div class="fbd-modal-title">🚩 Report this ' + (tt === 'reply' ? 'reply' : 'thread') + '</div><button class="fbd-close" data-close>×</button></div>' +
+      '<p class="fbd-sub" style="text-align:left;margin-bottom:0.9rem;">Report content that breaks the house rules — spam, hate, or a personal attack. A moderator will review it.</p>' +
       '<div class="fbd-field"><label>Reason</label><select class="fbd-select" id="fbd-flag-reason">' + opts + '</select></div>' +
       '<div class="fbd-field"><label>Note (optional)</label><textarea class="fbd-textarea" id="fbd-flag-note" maxlength="1000" placeholder="Anything the moderator should know."></textarea></div>' +
       '<div style="display:flex;gap:0.6rem;justify-content:flex-end;align-items:center;"><div class="fbd-form-msg" id="fbd-flag-msg" style="margin-right:auto;"></div>' +
         '<button class="fbd-btn fbd-btn-ghost" data-close>Cancel</button>' +
-        '<button class="fbd-btn fbd-btn-primary" id="fbd-flag-submit">Submit Flag</button></div>';
+        '<button class="fbd-btn fbd-btn-primary" id="fbd-flag-submit">Submit Report</button></div>';
     document.getElementById('fbd-flag-submit').addEventListener('click', function () {
       var body = { reason: document.getElementById('fbd-flag-reason').value, note: document.getElementById('fbd-flag-note').value.trim() };
       var base = tt === 'reply' ? '/replies/' : '/threads/';
       api(base + id + '/flag', { method: 'POST', body: body }).then(function (res) {
         var msg = document.getElementById('fbd-flag-msg');
-        if (!res.ok) { msg.className = 'fbd-form-msg err'; msg.textContent = (res.data && res.data.error) || 'Could not flag.'; return; }
-        msg.className = 'fbd-form-msg ok'; msg.textContent = 'Thank you — flagged for review.';
+        if (!res.ok) { msg.className = 'fbd-form-msg err'; msg.textContent = (res.data && res.data.error) || 'Could not send your report.'; return; }
+        msg.className = 'fbd-form-msg ok'; msg.textContent = 'Thank you — reported for review.';
         setTimeout(closeOverlay, 900);
       });
     });

@@ -433,7 +433,7 @@
         '<button type="button" class="pdx-cmt-vbtn pdx-up' + (vv === 'up' ? ' is-active' : '') + '" aria-pressed="' + (vv === 'up' ? 'true' : 'false') + '" aria-label="Upvote comment" onclick="window._pdxToggleCommentVote(this,' + c.id + ',\'up\')">▲ <span data-cvn="up">' + up + '</span></button>' +
         '<button type="button" class="pdx-cmt-vbtn pdx-down' + (vv === 'down' ? ' is-active' : '') + '" aria-pressed="' + (vv === 'down' ? 'true' : 'false') + '" aria-label="Downvote comment" onclick="window._pdxToggleCommentVote(this,' + c.id + ',\'down\')">▼ <span data-cvn="down">' + down + '</span></button>';
       if (c.parentId == null) foot += '<button type="button" class="pdx-cmt-act" onclick="window._pdxToggleReplyForm(this,' + c.id + ')">Reply</button>';
-      foot += '<button type="button" class="pdx-cmt-act" onclick="window._pdxFlagItemComment(this,' + c.id + ')">Flag</button>';
+      foot += '<button type="button" class="pdx-cmt-act" onclick="window._pdxFlagItemComment(this,' + c.id + ')">Report</button>';
       if (_pdxViewerIsMod) {
         foot += '<button type="button" class="pdx-cmt-act pdx-cmt-mod" onclick="window._pdxModerateItemComment(this,' + c.id + ',\'remove\')">Remove</button>' +
                 '<button type="button" class="pdx-cmt-act" onclick="window._pdxAiReviewComment(this,' + c.id + ')">AI check</button>';
@@ -444,7 +444,7 @@
       foot = '<div class="pdx-cmt-foot"><button type="button" class="pdx-cmt-act" onclick="window._pdxModerateItemComment(this,' + c.id + ',\'restore\')">Restore</button></div>';
     }
     var content = removed ? 'Removed by a moderator.' : c.body;
-    return '<div class="pdx-cmt-row' + (removed ? ' pdx-cmt-removed' : '') + '" data-cid="' + c.id + '">' +
+    return '<div class="pdx-cmt-row' + (removed ? ' pdx-cmt-removed' : '') + '" data-cid="' + c.id + '" data-ugc-kind="item_comment" data-ugc-id="' + c.id + '"' + (c.mine ? ' data-ugc-mine="1"' : '') + '>' +
       '<div class="pdx-cmt-avatar" style="background:' + _pdxAvatarColor(nm) + ';">' + _pdxCEsc(initial) + '</div>' +
       '<div class="pdx-cmt-bubble">' +
         '<div class="pdx-cmt-meta"><span class="pdx-cmt-author">' + _pdxCEsc(nm) + '</span>' +
@@ -638,7 +638,7 @@
     if (ex) { ex.parentNode.removeChild(ex); return; }
     var box = document.createElement('div');
     box.className = 'pdx-cmt-flagbox pdx-cmt-note';
-    var reasons = [['personal_attack', 'Personal attack'], ['misinformation', 'Misinformation'], ['spam', 'Spam'], ['off_topic', 'Off-topic'], ['other', 'Other']];
+    var reasons = [['personal_attack', 'Personal attack'], ['misinformation', 'Misinformation'], ['spam', 'Spam'], ['off_topic', 'Off-topic'], ['harassment_or_threat', 'Harassment or threat'], ['hate_speech', 'Hate speech'], ['other', 'Other']];
     box.innerHTML = 'Report this comment: ' + reasons.map(function (r) {
       return '<button type="button" class="pdx-cmt-act" onclick="window._pdxSubmitFlag(this,' + commentId + ',\'' + r[0] + '\')">' + r[1] + '</button>';
     }).join(' · ');

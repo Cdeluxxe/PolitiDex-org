@@ -99,7 +99,7 @@
 // neighbours, not accounts.
 
 import type { Config } from "@netlify/functions";
-import { and, count, desc, eq } from "drizzle-orm";
+import { and, count, desc, eq, sql } from "drizzle-orm";
 import { db } from "../../db/index.js";
 import {
   ddDistricts,
@@ -110,6 +110,8 @@ import {
   ddThreads,
 } from "../../db/schema.js";
 import { verifyUser } from "../../db/firebase-auth.js";
+import { filterFields, REJECT_MESSAGE } from "../lib/content-filter.mjs";
+import { loadBlocks, hidesUid } from "../lib/user-blocks.mjs";
 import {
   COPY,
   DISTRICT_KEY_RE,
@@ -321,10 +323,12 @@ async function readRoom(req: Request): Promise<Response> {
   const thread = await findThread(district.districtKey, issue);
   // NEWEST FIRST, and there is no other order. No score column exists to sort
   // by, and no query parameter changes this.
-  const posts = thread
+  const allPosts = thread
     ? await db
         .select({
           id: ddPosts.id,
+          // Read only to hide authors this reader blocked; never sent back.
+          authorKey: sql<string | null>`${ddPosts.userId}`,
           body: ddPosts.body,
           sourceUrl: ddPosts.sourceUrl,
           verifiedResident: ddPosts.verifiedResident,
@@ -334,6 +338,8 @@ async function readRoom(req: Request): Promise<Response> {
         .where(eq(ddPosts.threadId, thread.id))
         .orderBy(desc(ddPosts.createdAt), desc(ddPosts.id))
     : [];
+  const blocks = await loadBlocks(signedIn ? viewer : null);
+  const posts = allPosts.filter((p) => !hidesUid(blocks, p.authorKey || ""));
 
   return ok({
     district: {
@@ -430,6 +436,9 @@ async function writePost(req: Request): Promise<Response> {
   if (!verdict.ok) {
     return json({ error: verdict.message, code: verdict.code }, verdict.status);
   }
+  const clean = filterFields({ body: verdict.body });
+  if (!clean.ok) return json({ error: REJECT_MESSAGE, code: "content_filter" }, 400);
+  verdict.body = clean.fields.body;
 
   // Past the gate. The thread is created on FIRST post rather than on first
   // read, so an empty room is an empty read and never a row. The unique index on

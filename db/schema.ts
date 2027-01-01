@@ -2540,3 +2540,22 @@ export const pdxPushDevices = pgTable(
     index("pdx_push_devices_uid_idx").on(t.uid),
   ]
 );
+
+// Member blocking (UGC safety). See netlify/lib/user-blocks.mjs and migration
+// 20270101001210_pdx_user_blocks.sql.
+export const pdxUserBlocks = pgTable(
+  "pdx_user_blocks",
+  {
+    id: serial().primaryKey(),
+    blockerUid: text("blocker_uid").notNull(),
+    blockedUid: text("blocked_uid"),
+    blockedSeatKey: text("blocked_seat_key"),
+    blockedAuthorHash: text("blocked_author_hash"),
+    blockedName: text("blocked_name").notNull().default("Community member"),
+    sourceKind: text("source_kind").notNull().default(""),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    index("pdx_user_blocks_blocked_uid_idx").on(t.blockedUid),
+  ]
+);

@@ -2836,7 +2836,7 @@
 
   function postHtml(p) {
     var lb = issueLabel(p.issueKey);
-    return '<li class="pdxdc-post">' +
+    return '<li class="pdxdc-post" data-ugc-kind="voice_take" data-ugc-id="' + esc(String(p.id)) + '"' + (p.mine === true ? ' data-ugc-mine="1"' : '') + '>' +
       '<p class="pdxdc-post-meta">' +
         (lb ? '<span class="pdxdc-post-issue">' + esc(lb) + '</span>' : '') +
         (when(p.createdAt) ? '<span>' + esc(when(p.createdAt)) + '</span>' : '') +

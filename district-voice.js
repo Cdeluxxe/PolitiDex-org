@@ -3409,7 +3409,7 @@
     var list;
     if (takes.length) {
       list = '<ul class="pdxv-takes">' + takes.map(function (t) {
-        return '<li class="pdxv-take' + (t.mine ? ' is-mine' : '') + '"' +
+        return '<li data-ugc-kind="voice_take" data-ugc-id="' + esc(String(t.id)) + '"' + (t.mine ? ' data-ugc-mine="1"' : '') + ' class="pdxv-take' + (t.mine ? ' is-mine' : '') + '"' +
             icAttr(t.issueKey) + '>' +
           '<span class="pdxv-takeissue">' + esc(issueLabel(t.issueKey)) + '</span>' +
           '<span class="pdxv-takebody">' + esc(t.body) + '</span>' +

@@ -969,7 +969,7 @@
   function postHtml(p, badge) {
     var id = parseInt(String(p && p.id), 10);
     var src = (p && p.sourceUrl) ? String(p.sourceUrl) : '';
-    return '<li class="pdxdr-post">' +
+    return '<li class="pdxdr-post"' + (id > 0 ? ' data-ugc-kind="district_post" data-ugc-id="' + id + '"' : '') + '>' +
         '<p class="pdxdr-postbody">' + esc(p && p.body) + '</p>' +
         (src ? '<p class="pdxdr-postsrc"><a href="' + esc(src) + '" rel="nofollow noopener"' +
           ' target="_blank">' + esc(src) + '</a></p>' : '') +

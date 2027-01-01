@@ -89,6 +89,8 @@ import {
   voiceTakes,
 } from "../../db/schema.js";
 import { verifyUser, type AuthUser } from "../../db/firebase-auth.js";
+import { filterFields, REJECT_MESSAGE } from "../lib/content-filter.mjs";
+import { loadBlocks, hidesSeatHash } from "../lib/user-blocks.mjs";
 import { checkLimits, clientIp, tooManyRequests } from "../lib/rate-limit.js";
 import {
   COPY,
@@ -267,7 +269,7 @@ function pollBlock(resolved: any) {
 // Newest first, twenty, and no author identifier on the wire. `mine` is computed
 // server-side by comparing hashes so a reader can see their own take without the
 // response carrying anything that could group somebody else's.
-async function resolveTakes(seatKey: string, hash: string) {
+async function resolveTakes(seatKey: string, hash: string, viewer: AuthUser | null) {
   const rows = await db
     .select({
       id: voiceTakes.id,
@@ -281,7 +283,8 @@ async function resolveTakes(seatKey: string, hash: string) {
     .where(and(eq(voiceTakes.seatKey, seatKey), isNotNull(voiceTakes.issueKey)))
     .orderBy(desc(voiceTakes.createdAt), desc(voiceTakes.id))
     .limit(TAKES_CAP);
-  return rows.map((r) => ({
+  const blocks = await loadBlocks(viewer);
+  return rows.filter((r) => !hidesSeatHash(blocks, seatKey, r.authorHash)).map((r) => ({
     id: r.id,
     issueKey: r.issueKey,
     body: r.body,
@@ -318,7 +321,7 @@ async function readSeat(req: Request, url: URL): Promise<Response> {
 
   const [resolvedPoll, takes, neighbors] = await Promise.all([
     resolvePoll(seat.seatKey, hash),
-    resolveTakes(seat.seatKey, hash),
+    resolveTakes(seat.seatKey, hash, viewer),
     countNeighbors(seat.seatKey),
   ]);
 
@@ -394,6 +397,9 @@ async function writeTake(req: Request): Promise<Response> {
   if (!verdict.ok) {
     return json({ error: verdict.message, code: verdict.code }, verdict.status);
   }
+  const clean = filterFields({ body: verdict.body });
+  if (!clean.ok) return json({ error: REJECT_MESSAGE, code: "content_filter" }, 400);
+  verdict.body = clean.fields.body;
   if (!hash) {
     // Unreachable through the gate (verified implies a signed-in uid); refused
     // rather than defaulted, because a row with no author is not a take.
