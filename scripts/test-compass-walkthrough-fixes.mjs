@@ -207,9 +207,17 @@ check("Fix 5: chat livebar button reads 'Minimize' (no 'Dock to side' label)",
 check("Fix 3: docked mic button uses 'Mute mic' / 'Unmute mic' labels (top-bar mic removed; controls live in the bottom-right dock)",
   overlaySrc.includes("'Mute mic — stop listening'") && overlaySrc.includes("'Unmute mic — start listening'") &&
   !indexSrc.includes('data-co-bar="mic"'));
-check("Fix 3: docked + top-bar + chat speaker buttons use 'Mute voice' / 'Unmute voice' labels",
+check("Fix 3: current voice controls use distinct pause, tour mute and voice cue labels",
   overlaySrc.includes("'Mute voice — turn Compass spoken audio off'") && overlaySrc.includes("'Unmute voice — turn Compass spoken audio back on'") &&
-  indexSrc.includes('aria-label="Mute voice — turn Compass spoken audio off"'));
+  /data-dock="playback"/.test(overlaySrc) && /data-co="playback-pause"[^>]*aria-label="Pause Compass speaking"/.test(overlaySrc) &&
+  overlaySrc.includes("pbPaused ? 'Resume Compass speaking' : 'Pause Compass speaking'") &&
+  /data-tour="mute" aria-pressed="false">&#128266; Mute<\/button>/.test(overlaySrc) &&
+  /tb\.innerHTML = vm \? '&#128263; Unmute' : '&#128266; Mute'; tb\.setAttribute\('aria-pressed', vm \? 'true' : 'false'\)/.test(overlaySrc) &&
+  /else if \(k === 'mute'\) toggleVoiceMuted\(\)/.test(overlaySrc) &&
+  overlaySrc.includes("cue.setAttribute('aria-label', 'Tap to mute Compass')") &&
+  overlaySrc.includes("cue.setAttribute('aria-label', 'Tap to hear Compass')") &&
+  overlaySrc.includes("cue.setAttribute('aria-label', 'Tap to turn on Compass voice')") &&
+  overlaySrc.includes('<input type="checkbox" data-p-setting="voiceAutoSpeak" /> <span>Auto-speak replies (hands-free loop)</span>'));
 check("Fix 3: Compass system prompt explains Voice mute vs Mic mute",
   /Voice mute \(Mute voice \/ Unmute voice\)/.test(guideSrc) && /Mic mute \(Mute mic \/ Unmute mic\)/.test(guideSrc));
 check("Fix 2: compact dock pill has only Mic + Pause/Voice (no duplicate Talk button) while top bar keeps Talk",
@@ -393,7 +401,9 @@ if (playwright) {
         micLocked: A.micButtonLocked(), micCue: A.firstIntroMicCue(), tour: root.getAttribute("data-compass-tour"),
         micCls: document.querySelector('#pdx-compass-dockctl [data-dock="mic"]')?.className || "",
         micTitle: document.querySelector('#pdx-compass-dockctl [data-dock="mic"]')?.title || "",
-        voiceLabel: document.querySelector('#pdx-compass-dockctl [data-dock="voice"]')?.getAttribute("aria-label")
+        voiceLabel: document.querySelector('#pdx-compass-dockctl [data-dock="playback"]')?.getAttribute("aria-label"),
+        tourMuteLabel: (() => { const b = document.querySelector('#pdx-compass-tourbar [data-tour="mute"]'); return b ? b.textContent.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu, "").trim() : null; })(),
+        tourMutePressed: document.querySelector('#pdx-compass-tourbar [data-tour="mute"]')?.getAttribute("aria-pressed") ?? null
       };
     });
     for (const w of [360, 390, 430]) {
@@ -479,8 +489,11 @@ if (playwright) {
       dis7.heroCenter === null && dis7.micLocked === false && dis7.mm === true && dis7.tour !== "active", JSON.stringify(dis7));
     await c7b.close();
 
-    // Fixes 1, 2, 3, 5, 6 with the hero dismissed
+    // Fixes 1, 2, 3, 5, 6 for a returning visitor who has already seen the intro
     const c1 = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    await c1.addInitScript(() => {
+      try { localStorage.setItem("pdx_compass_welcomed_v1", "1"); localStorage.setItem("pdx_compass_intro_seen_v1", "1"); } catch {}
+    });
     await c1.addInitScript(fakeVoice);
     const p1 = await c1.newPage();
     await p1.route("**/api/**", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ reply: "Here is what I found about public lands." }) }));
@@ -488,16 +501,29 @@ if (playwright) {
     await p1.waitForTimeout(1600);
     await p1.evaluate(() => document.querySelector('[data-hero="dismiss"]')?.click());
     await p1.waitForTimeout(1200);
+    const dockLabels = await snapV2(p1);
+    // The tour bar holds the current Mute / Unmute voice button.
+    await p1.evaluate(() => window.PDXCompassOverlay.startTour());
+    await p1.waitForTimeout(500);
     const labels0 = await snapV2(p1);
     check("Fix 3: docked mic and speaker buttons carry distinct mic / voice labels",
-      /mic/i.test(labels0.micLabel || "") && !/voice/.test(labels0.micLabel || "") && /^Mute voice/.test(labels0.voiceLabel || ""), JSON.stringify(labels0));
-    // First welcome leaves the mic muted by default; test idle voice toggle first.
-    await p1.evaluate(() => document.querySelector('#pdx-compass-dockctl [data-dock="voice"]')?.click());
+      /mic/i.test(dockLabels.micLabel || "") && !/voice/.test(dockLabels.micLabel || "") &&
+      /^(Pause|Resume) Compass speaking$/.test(dockLabels.voiceLabel || "") &&
+      labels0.tourMuteLabel === "Mute" && labels0.tourMutePressed === "false" && labels0.vm === false,
+      JSON.stringify({ dockLabels, labels0 }));
+    // First welcome leaves the mic muted by default; test voice toggle first.
+    await p1.evaluate(() => document.querySelector('#pdx-compass-tourbar [data-tour="mute"]').click());
     await p1.waitForTimeout(300);
     const v1 = await snapV2(p1);
-    check("Fix 1: tapping docked Voice mute toggles in place and does NOT open the full chat",
-      v1.vm === true && v1.chatHidden === true && v1.mode !== "chat" && /^Unmute voice/.test(v1.voiceLabel || ""), JSON.stringify(v1));
-    await p1.evaluate(() => document.querySelector('#pdx-compass-dockctl [data-dock="voice"]')?.click());
+    check("Fix 1: tapping Voice mute toggles in place and does NOT open the full chat",
+      v1.vm === true && v1.chatHidden === true && v1.mode !== "chat" && v1.tourMuteLabel === "Unmute" && v1.tourMutePressed === "true" && v1.mm === labels0.mm, JSON.stringify(v1));
+    await p1.evaluate(() => document.querySelector('#pdx-compass-tourbar [data-tour="mute"]').click());
+    await p1.waitForTimeout(200);
+    const v2 = await snapV2(p1);
+    check("Fix 3: tapping tour Unmute turns Compass voice back on and restores the Mute label",
+      v2.vm === false && v2.tourMuteLabel === "Mute" && v2.tourMutePressed === "false", JSON.stringify(v2));
+    await p1.evaluate(() => document.querySelector('#pdx-compass-tourbar [data-tour="skip"]')?.click());
+    await p1.waitForTimeout(500);
     // Unmuting docked Mic starts continuous listening in place with the compact top glimpse, chat stays closed.
     await p1.evaluate(() => document.querySelector('#pdx-compass-dockctl [data-dock="mic"]').click());
     await p1.waitForTimeout(400);
@@ -516,17 +542,18 @@ if (playwright) {
     const r1 = await snapV2(p1);
     check("Fix 1/2: spoken reply while docked keeps the full chat closed, shows reply in top glimpse, keeps listening",
       r1.chatHidden === true && r1.mode !== "chat" && /public lands/i.test(r1.glimpse || "") && r1.loop === true && r1.recog >= 2, JSON.stringify(r1));
-    await p1.evaluate(() => document.querySelector('#pdx-eye [data-co-bar="talk"]').click());
+    await p1.evaluate(() => document.querySelector('#pdx-eye [data-co-bar="talk"]')?.click());
     await p1.waitForTimeout(300);
     const b1 = await snapV2(p1);
-    await p1.evaluate(() => document.querySelector('#pdx-eye [data-co-bar="talk"]').click());
+    await p1.evaluate(() => document.querySelector('#pdx-eye [data-co-bar="talk"]')?.click());
     await p1.waitForTimeout(300);
     const b2 = await snapV2(p1);
+    const hasTopTalk = await p1.evaluate(() => !!document.querySelector('#pdx-eye [data-co-bar="talk"]'));
     check("Fix 2: top-bar Talk toggles listening in place without opening the full chat",
-      b1.loop === false && b2.loop === true && b1.chatHidden === true && b2.chatHidden === true, JSON.stringify({ b1, b2 }));
+      hasTopTalk && b1.loop === false && b2.loop === true && b1.chatHidden === true && b2.chatHidden === true, JSON.stringify({ b1, b2 }));
     await p1.evaluate(() => document.querySelector('#pdx-eye [data-co-bar="ask"]').click());
     await p1.waitForTimeout(500);
-    const minLabel = await p1.evaluate(() => document.querySelector('[data-co="dock-side"]')?.textContent.trim());
+    const minLabel = await p1.evaluate(() => (() => { const b = document.querySelector('[data-co="dock-side"]')?.cloneNode(true); if (!b) return undefined; b.querySelectorAll('[aria-hidden="true"]').forEach((e) => e.remove()); return b.textContent.trim(); })());
     check("Fix 5: visible chat button label is 'Minimize'", minLabel === "Minimize", JSON.stringify({ minLabel }));
     await p1.evaluate(() => document.querySelector('.pdx-co-chat [data-co="mic"]').click());
     await p1.waitForTimeout(500);
