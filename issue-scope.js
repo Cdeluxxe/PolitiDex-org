@@ -641,6 +641,7 @@
     infrastructure: "Public investment in roads, bridges, water systems and the power grid.",
     broadband: "Bringing fast, affordable internet to rural and underserved communities.",
     water_storage: "Building reservoirs, pipelines and water recycling to secure future water supply.",
+    great_salt_lake: "Whether to keep the Great Salt Lake from drying up, including water for the lake, dust from the exposed lakebed, and wildlife that depends on it.",
     enviro_balance: "A middle-ground view on environment and the economy: protect clean air and water while keeping farming, energy and other jobs going.",
     enviro_energy: "Relying on a mix of energy sources (gas, nuclear and renewables) to keep power reliable and affordable.",
     disaster_resilience: "Preparing for wildfires, floods and droughts, and speeding recovery afterward.",
@@ -690,7 +691,7 @@
     // More keys pass (Dec 2026): the 26 keys added to the register.
     medicare: "Whether Medicare benefits and eligibility for seniors and people with disabilities should be protected from cuts or privatization.",
     medicaid: "Whether Medicaid and CHIP funding and eligibility for low-income families, children, seniors and people with disabilities should be kept or widened.",
-    aca_subsidies: "Whether to extend the enhanced Affordable Care Act premium tax credits for eligible households buying marketplace plans; Treasury pays the credit straight to the household’s insurer to lower the monthly premium, not to doctors.",
+    aca_subsidies: "Whether to extend the enhanced ACA premium tax credits for eligible households buying marketplace plans. Treasury pays the credit straight to the household’s insurer to lower the monthly premium, not to doctors.",
     insurer_subsidy_distortion: "Whether federal premium subsidies paid straight to health insurers prop up or inflate premiums and distort the insurance market, and should be curbed or replaced.",
     ivf_access: "Whether in vitro fertilization (IVF) and other fertility treatment should be legally protected and easier to afford.",
     minimum_wage: "Whether to raise the federal or state minimum wage, including the minimum for tipped workers.",
@@ -798,12 +799,12 @@
     originalist_judges: "Whether to appoint federal judges and Supreme Court justices who interpret the Constitution as originally understood, such as justices in the mold of Antonin Scalia.",
     guantanamo_detention: "Whether to keep the detention center at U.S. Naval Station Guantanamo Bay open for terrorism suspects.",
     hbcu_funding: "Whether to keep and increase federal funding and support for historically Black colleges and universities (HBCUs).",
-    counter_extremism: "Whether the federal government should identify and counter radical extremist ideology and radicalization inside the United States, including commissions that explain extremist beliefs and expose networks that support radicalization.",
+    counter_extremism: "Federal efforts to identify and counter radical extremist ideology and radicalization inside the United States.",
     counterterrorism: "Whether to defeat ISIS and other terrorist groups, including plans, international coalitions and efforts to stop terrorists from using the internet to recruit.",
     chronic_disease_research: "Whether the federal government should investigate and address the causes of rising chronic illness, including chronic childhood illness, autism, autoimmune disorders and obesity.",
     teacher_tenure: "Whether public school teachers should keep tenure protections, or tenure should be ended so schools can remove low-performing teachers and reward good ones with merit pay.",
     national_monuments_heritage: "Whether to honor American history with national monuments, memorials and statues, such as a National Garden of American Heroes, and to keep or restore historic names of national landmarks, such as Mount McKinley.",
-    bitcoin_crypto_support: "Whether to back Bitcoin and other cryptocurrencies and support their adoption, use and mining in the United States, including a strategic Bitcoin reserve. Rules for digital-asset markets and a government digital dollar stay on Cryptocurrency Rules & Digital Dollar.",
+    bitcoin_crypto_support: "Whether to back Bitcoin and other cryptocurrencies and support their adoption, use and mining in the United States, including a strategic Bitcoin reserve.",
     bail_reform: "Whether to end or limit cash bail so release depends on risk, not money.",
     civil_asset_forfeiture: "Whether to end or restrict police taking property without a criminal conviction.",
     private_prisons: "Whether to end federal contracts with private prisons and detention centers.",
@@ -892,6 +893,14 @@
     var txt = String(body || '').trim();
     if (!txt) return '';
     var parts = txt.split(/(?<=[.!?])\s+(?=[A-Z“"])/).map(function (s) { return s.trim(); }).filter(Boolean);
+    // "U.S. Postal Service" is one sentence. A period after a single capital is an abbreviation, not a sentence end.
+    for (var pi = 0; pi < parts.length - 1; pi++) {
+      if (/\b[A-Z]\.$/.test(parts[pi])) {
+        parts[pi] = parts[pi] + ' ' + parts[pi + 1];
+        parts.splice(pi + 1, 1);
+        pi--;
+      }
+    }
     if (parts.length <= 1) {
       return '<p class="pdxis-sect-b">' + esc(txt) + '</p>';
     }
