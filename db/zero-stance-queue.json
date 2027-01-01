@@ -23,14 +23,14 @@
     "UT"
   ],
   "summary": {
-    "total": 953,
+    "total": 956,
     "house": 0,
-    "state_legislators": 953,
-    "priority_state_legislators": 646,
+    "state_legislators": 956,
+    "priority_state_legislators": 649,
     "remaining_state_legislators": 307,
     "by_state": {
       "MT": 126,
-      "ND": 135,
+      "ND": 138,
       "NM": 110,
       "SD": 102,
       "AZ": 84,
@@ -169,9 +169,9 @@
     "zephyr_mt",
     "zinn_mt",
     "zolnikov_mt",
+    "adams_nd",
+    "andrianova_nd",
     "axtman_nd",
-    "bahl_nd",
-    "barta_nd",
     "beard_nd",
     "beltz_nd",
     "berg_nd",
@@ -179,24 +179,28 @@
     "boehm_nd",
     "bolinske_nd",
     "bosch_nd",
+    "brabandt_nd",
     "brandenburg_nd",
     "braunberger_nd",
-    "burckhard_nd",
     "castaneda_nd",
     "christianson_nd",
     "cleary_nd",
     "clemens_nd",
+    "collado_nd",
     "collette_brown_nd",
     "conley_nd",
+    "corey_a_johnson_nd",
+    "corry_g_kenner_nd",
     "cory_nd",
     "dan_ruby_nd",
     "davis_nd",
     "davison_nd",
+    "derenne_nd",
+    "deslauriers_nd",
     "dever_nd",
     "dick_anderson_nd",
-    "dobervich_nd",
-    "dockter_nd",
     "dressler_nd",
+    "dronen_nd",
     "dwyer_nd",
     "enget_nd",
     "erbele_nd",
@@ -205,56 +209,52 @@
     "fisher_nd",
     "foss_nd",
     "frelich_nd",
+    "garbel_nd",
     "gerhardt_nd",
-    "goldwyn_nd",
-    "grindberg_nd",
+    "goerger_nd",
+    "greg_vetter_nd",
     "grueneich_nd",
     "hager_nd",
     "hanson_nd",
-    "hatlestad_nd",
     "hauck_nd",
     "headland_nd",
-    "heilman_nd",
+    "heger_nd",
+    "heidenreich_nd",
     "heinert_nd",
-    "henderson_nd",
     "holle_nd",
-    "hoverson_nd",
-    "ista_nd",
-    "johnson_nd",
     "johnston_nd",
+    "jon_lee_nd",
     "jonas_nd",
     "karen_anderson_nd",
     "karls_nd",
-    "kasper_nd",
     "kempenich_nd",
+    "kenner_nd",
     "kessel_nd",
     "kiefert_nd",
+    "klauzer_nd",
     "klein_nd",
-    "klemin_nd",
     "koppelman_nd",
     "larson_nd",
     "lee_nd",
-    "lefor_nd",
     "lemm_nd",
     "longmuir_nd",
     "louser_nd",
     "luick_nd",
     "magrum_nd",
     "maki_nd",
-    "marcellais_nd",
     "marschall_nd",
     "martinson_nd",
     "mathern_nd",
     "matt_ruby_nd",
+    "maughan_nd",
     "mcleod_nd",
-    "mcnally_nd",
     "meier_nd",
     "meyer_nd",
+    "mihalick_nd",
     "mitskog_nd",
     "monson_nd",
     "morton_nd",
     "motschenbacher_nd",
-    "murphy_nd",
     "myrdal_nd",
     "nathe_nd",
     "nehring_nd",
@@ -265,35 +265,37 @@
     "ostlie_nd",
     "patten_nd",
     "paulson_nd",
+    "poitra_nd",
     "porter_nd",
     "powers_nd",
     "pyle_nd",
+    "reed_m_johnson_nd",
     "richter_nd",
-    "rios_nd",
     "roers_nd",
     "rohr_nd",
     "rummel_nd",
     "rustebakke_nd",
     "sanford_nd",
     "satrom_nd",
+    "sauter_nd",
     "schaible_nd",
     "schatz_nd",
     "schauer_nd",
     "schneider_nd",
+    "schwan_nd",
     "selzler_nd",
+    "sharbono_nd",
+    "shawn_kessel_nd",
     "sickler_nd",
-    "skroch_nd",
     "sorvaag_nd",
     "steiner_nd",
     "stemen_nd",
     "swiontek_nd",
     "thomas_nd",
-    "timmons_nd",
+    "tiongson_nd",
     "toman_nd",
     "van_oosting_nd",
-    "vanwinkle_nd",
     "vetter_nd",
-    "vigesaa_nd",
     "vollmer_nd",
     "wagner_nd",
     "walen_nd",
@@ -301,9 +303,10 @@
     "warrey_nd",
     "weber_nd",
     "weisz_nd",
-    "weston_nd",
     "wobbema_nd",
     "wolff_nd",
+    "wolsky_nd",
+    "york_nd",
     "abby_christine_foster_nm",
     "abeyta_nm",
     "alan_martinez_nm",
@@ -1882,22 +1885,22 @@
       "office": "Montana State Representative"
     },
     {
-      "politician_id": "axtman_nd",
-      "name": "Michelle Axtman",
+      "politician_id": "adams_nd",
+      "name": "Mary Adams",
       "state": "ND",
       "priority_state": true,
       "office": "North Dakota State Senator"
     },
     {
-      "politician_id": "bahl_nd",
-      "name": "Landon Bahl",
+      "politician_id": "andrianova_nd",
+      "name": "Anastassiya Andrianova",
       "state": "ND",
       "priority_state": true,
       "office": "North Dakota State Representative"
     },
     {
-      "politician_id": "barta_nd",
-      "name": "Jeff Barta",
+      "politician_id": "axtman_nd",
+      "name": "Michelle Axtman",
       "state": "ND",
       "priority_state": true,
       "office": "North Dakota State Senator"
@@ -1952,6 +1955,13 @@
       "office": "North Dakota State Representative"
     },
     {
+      "politician_id": "brabandt_nd",
+      "name": "Roger Brabandt",
+      "state": "ND",
+      "priority_state": true,
+      "office": "North Dakota State Representative"
+    },
+    {
       "politician_id": "brandenburg_nd",
       "name": "Mike Brandenburg",
       "state": "ND",
@@ -1961,13 +1971,6 @@
     {
       "politician_id": "braunberger_nd",
       "name": "Ryan Braunberger",
-      "state": "ND",
-      "priority_state": true,
-      "office": "North Dakota State Senator"
-    },
-    {
-      "politician_id": "burckhard_nd",
-      "name": "Randy Burckhard",
       "state": "ND",
       "priority_state": true,
       "office": "North Dakota State Senator"
@@ -2001,6 +2004,13 @@
       "office": "North Dakota State Senator"
     },
     {
+      "politician_id": "collado_nd",
+      "name": "Caleb Collado",
+      "state": "ND",
+      "priority_state": true,
+      "office": "North Dakota State Representative"
+    },
+    {
       "politician_id": "collette_brown_nd",
       "name": "Collette Brown",
       "state": "ND",
@@ -2013,6 +2023,20 @@
       "state": "ND",
       "priority_state": true,
       "office": "North Dakota State Senator"
+    },
+    {
+      "politician_id": "corey_a_johnson_nd",
+      "name": "Corey A. Johnson",
+      "state": "ND",
+      "priority_state": true,
+      "office": "North Dakota State Representative"
+    },
+    {
+      "politician_id": "corry_g_kenner_nd",
+      "name": "Corry G. Kenner",
+      "state": "ND",
+      "priority_state": true,
+      "office": "North Dakota State Representative"
     },
     {
       "politician_id": "cory_nd",
@@ -2033,7 +2057,7 @@
       "name": "Jayme Davis",
       "state": "ND",
       "priority_state": true,
-      "office": "North Dakota State Representative"
+      "office": "North Dakota State Senator"
     },
     {
       "politician_id": "davison_nd",
@@ -2041,6 +2065,20 @@
       "state": "ND",
       "priority_state": true,
       "office": "North Dakota State Senator"
+    },
+    {
+      "politician_id": "derenne_nd",
+      "name": "Nicole Derenne",
+      "state": "ND",
+      "priority_state": true,
+      "office": "North Dakota State Representative"
+    },
+    {
+      "politician_id": "deslauriers_nd",
+      "name": "Blaine DesLauriers",
+      "state": "ND",
+      "priority_state": true,
+      "office": "North Dakota State Representative"
     },
     {
       "politician_id": "dever_nd",
@@ -2057,22 +2095,15 @@
       "office": "North Dakota State Representative"
     },
     {
-      "politician_id": "dobervich_nd",
-      "name": "Gretchen Dobervich",
-      "state": "ND",
-      "priority_state": true,
-      "office": "North Dakota State Representative"
-    },
-    {
-      "politician_id": "dockter_nd",
-      "name": "Jason Dockter",
-      "state": "ND",
-      "priority_state": true,
-      "office": "North Dakota State Representative"
-    },
-    {
       "politician_id": "dressler_nd",
       "name": "Ty Dressler",
+      "state": "ND",
+      "priority_state": true,
+      "office": "North Dakota State Representative"
+    },
+    {
+      "politician_id": "dronen_nd",
+      "name": "Laura Dronen",
       "state": "ND",
       "priority_state": true,
       "office": "North Dakota State Representative"
@@ -2117,7 +2148,7 @@
       "name": "Jay Fisher",
       "state": "ND",
       "priority_state": true,
-      "office": "North Dakota State Representative"
+      "office": "North Dakota State Senator"
     },
     {
       "politician_id": "foss_nd",
@@ -2134,6 +2165,13 @@
       "office": "North Dakota State Representative"
     },
     {
+      "politician_id": "garbel_nd",
+      "name": "Laurie Garbel",
+      "state": "ND",
+      "priority_state": true,
+      "office": "North Dakota State Representative"
+    },
+    {
       "politician_id": "gerhardt_nd",
       "name": "Justin Gerhardt",
       "state": "ND",
@@ -2141,15 +2179,15 @@
       "office": "North Dakota State Senator"
     },
     {
-      "politician_id": "goldwyn_nd",
-      "name": "Adam Goldwyn",
+      "politician_id": "goerger_nd",
+      "name": "Terry Goerger",
       "state": "ND",
       "priority_state": true,
       "office": "North Dakota State Representative"
     },
     {
-      "politician_id": "grindberg_nd",
-      "name": "Karen Grindberg",
+      "politician_id": "greg_vetter_nd",
+      "name": "Greg Vetter",
       "state": "ND",
       "priority_state": true,
       "office": "North Dakota State Representative"
@@ -2176,13 +2214,6 @@
       "office": "North Dakota State Representative"
     },
     {
-      "politician_id": "hatlestad_nd",
-      "name": "Patrick Hatlestad",
-      "state": "ND",
-      "priority_state": true,
-      "office": "North Dakota State Representative"
-    },
-    {
       "politician_id": "hauck_nd",
       "name": "Dori Hauck",
       "state": "ND",
@@ -2197,8 +2228,15 @@
       "office": "North Dakota State Representative"
     },
     {
-      "politician_id": "heilman_nd",
-      "name": "Matt Heilman",
+      "politician_id": "heger_nd",
+      "name": "Mike Heger",
+      "state": "ND",
+      "priority_state": true,
+      "office": "North Dakota State Representative"
+    },
+    {
+      "politician_id": "heidenreich_nd",
+      "name": "Stacy Heidenreich",
       "state": "ND",
       "priority_state": true,
       "office": "North Dakota State Representative"
@@ -2211,13 +2249,6 @@
       "office": "North Dakota State Representative"
     },
     {
-      "politician_id": "henderson_nd",
-      "name": "Donna Henderson",
-      "state": "ND",
-      "priority_state": true,
-      "office": "North Dakota State Representative"
-    },
-    {
       "politician_id": "holle_nd",
       "name": "Dawson Holle",
       "state": "ND",
@@ -2225,29 +2256,15 @@
       "office": "North Dakota State Representative"
     },
     {
-      "politician_id": "hoverson_nd",
-      "name": "Jeff Hoverson",
-      "state": "ND",
-      "priority_state": true,
-      "office": "North Dakota State Representative"
-    },
-    {
-      "politician_id": "ista_nd",
-      "name": "Zac Ista",
-      "state": "ND",
-      "priority_state": true,
-      "office": "North Dakota State Representative"
-    },
-    {
-      "politician_id": "johnson_nd",
-      "name": "Jorin Johnson",
-      "state": "ND",
-      "priority_state": true,
-      "office": "North Dakota State Representative"
-    },
-    {
       "politician_id": "johnston_nd",
       "name": "Dan Johnston",
+      "state": "ND",
+      "priority_state": true,
+      "office": "North Dakota State Representative"
+    },
+    {
+      "politician_id": "jon_lee_nd",
+      "name": "Jon Lee",
       "state": "ND",
       "priority_state": true,
       "office": "North Dakota State Representative"
@@ -2274,18 +2291,18 @@
       "office": "North Dakota State Representative"
     },
     {
-      "politician_id": "kasper_nd",
-      "name": "Jim Kasper",
-      "state": "ND",
-      "priority_state": true,
-      "office": "North Dakota State Representative"
-    },
-    {
       "politician_id": "kempenich_nd",
       "name": "Keith Kempenich",
       "state": "ND",
       "priority_state": true,
       "office": "North Dakota State Representative"
+    },
+    {
+      "politician_id": "kenner_nd",
+      "name": "Kristin Kenner",
+      "state": "ND",
+      "priority_state": true,
+      "office": "North Dakota State Senator"
     },
     {
       "politician_id": "kessel_nd",
@@ -2302,18 +2319,18 @@
       "office": "North Dakota State Representative"
     },
     {
+      "politician_id": "klauzer_nd",
+      "name": "Kylan Klauzer",
+      "state": "ND",
+      "priority_state": true,
+      "office": "North Dakota State Representative"
+    },
+    {
       "politician_id": "klein_nd",
       "name": "Jerry Klein",
       "state": "ND",
       "priority_state": true,
       "office": "North Dakota State Senator"
-    },
-    {
-      "politician_id": "klemin_nd",
-      "name": "Larry Klemin",
-      "state": "ND",
-      "priority_state": true,
-      "office": "North Dakota State Representative"
     },
     {
       "politician_id": "koppelman_nd",
@@ -2335,13 +2352,6 @@
       "state": "ND",
       "priority_state": true,
       "office": "North Dakota State Senator"
-    },
-    {
-      "politician_id": "lefor_nd",
-      "name": "Mike Lefor",
-      "state": "ND",
-      "priority_state": true,
-      "office": "North Dakota State Representative"
     },
     {
       "politician_id": "lemm_nd",
@@ -2386,13 +2396,6 @@
       "office": "North Dakota State Representative"
     },
     {
-      "politician_id": "marcellais_nd",
-      "name": "Richard Marcellais",
-      "state": "ND",
-      "priority_state": true,
-      "office": "North Dakota State Senator"
-    },
-    {
       "politician_id": "marschall_nd",
       "name": "Andrew Marschall",
       "state": "ND",
@@ -2421,15 +2424,15 @@
       "office": "North Dakota State Representative"
     },
     {
-      "politician_id": "mcleod_nd",
-      "name": "Carrie McLeod",
+      "politician_id": "maughan_nd",
+      "name": "Lukas Arthur Maughan",
       "state": "ND",
       "priority_state": true,
       "office": "North Dakota State Representative"
     },
     {
-      "politician_id": "mcnally_nd",
-      "name": "Dustin McNally",
+      "politician_id": "mcleod_nd",
+      "name": "Carrie McLeod",
       "state": "ND",
       "priority_state": true,
       "office": "North Dakota State Representative"
@@ -2447,6 +2450,13 @@
       "state": "ND",
       "priority_state": true,
       "office": "North Dakota State Senator"
+    },
+    {
+      "politician_id": "mihalick_nd",
+      "name": "Timothy Mihalick",
+      "state": "ND",
+      "priority_state": true,
+      "office": "North Dakota State Representative"
     },
     {
       "politician_id": "mitskog_nd",
@@ -2472,13 +2482,6 @@
     {
       "politician_id": "motschenbacher_nd",
       "name": "Mike Motschenbacher",
-      "state": "ND",
-      "priority_state": true,
-      "office": "North Dakota State Representative"
-    },
-    {
-      "politician_id": "murphy_nd",
-      "name": "Eric Murphy",
       "state": "ND",
       "priority_state": true,
       "office": "North Dakota State Representative"
@@ -2554,6 +2557,13 @@
       "office": "North Dakota State Senator"
     },
     {
+      "politician_id": "poitra_nd",
+      "name": "Duane Poitra",
+      "state": "ND",
+      "priority_state": true,
+      "office": "North Dakota State Representative"
+    },
+    {
       "politician_id": "porter_nd",
       "name": "Todd Porter",
       "state": "ND",
@@ -2575,15 +2585,15 @@
       "office": "North Dakota State Representative"
     },
     {
-      "politician_id": "richter_nd",
-      "name": "David Richter",
+      "politician_id": "reed_m_johnson_nd",
+      "name": "Reed M. Johnson",
       "state": "ND",
       "priority_state": true,
       "office": "North Dakota State Representative"
     },
     {
-      "politician_id": "rios_nd",
-      "name": "Nico Rios",
+      "politician_id": "richter_nd",
+      "name": "David Richter",
       "state": "ND",
       "priority_state": true,
       "office": "North Dakota State Representative"
@@ -2631,6 +2641,13 @@
       "office": "North Dakota State Representative"
     },
     {
+      "politician_id": "sauter_nd",
+      "name": "Steve Sauter",
+      "state": "ND",
+      "priority_state": true,
+      "office": "North Dakota State Representative"
+    },
+    {
       "politician_id": "schaible_nd",
       "name": "Don Schaible",
       "state": "ND",
@@ -2656,6 +2673,13 @@
       "name": "Mary Schneider",
       "state": "ND",
       "priority_state": true,
+      "office": "North Dakota State Senator"
+    },
+    {
+      "politician_id": "schwan_nd",
+      "name": "Brent Schwan",
+      "state": "ND",
+      "priority_state": true,
       "office": "North Dakota State Representative"
     },
     {
@@ -2666,18 +2690,25 @@
       "office": "North Dakota State Senator"
     },
     {
+      "politician_id": "sharbono_nd",
+      "name": "Doug Sharbono",
+      "state": "ND",
+      "priority_state": true,
+      "office": "North Dakota State Representative"
+    },
+    {
+      "politician_id": "shawn_kessel_nd",
+      "name": "Shawn Kessel",
+      "state": "ND",
+      "priority_state": true,
+      "office": "North Dakota State Representative"
+    },
+    {
       "politician_id": "sickler_nd",
       "name": "Jonathan Sickler",
       "state": "ND",
       "priority_state": true,
       "office": "North Dakota State Senator"
-    },
-    {
-      "politician_id": "skroch_nd",
-      "name": "Kathy Skroch",
-      "state": "ND",
-      "priority_state": true,
-      "office": "North Dakota State Representative"
     },
     {
       "politician_id": "sorvaag_nd",
@@ -2715,8 +2746,8 @@
       "office": "North Dakota State Senator"
     },
     {
-      "politician_id": "timmons_nd",
-      "name": "Kelby Timmons",
+      "politician_id": "tiongson_nd",
+      "name": "Chris Tiongson",
       "state": "ND",
       "priority_state": true,
       "office": "North Dakota State Representative"
@@ -2736,22 +2767,8 @@
       "office": "North Dakota State Senator"
     },
     {
-      "politician_id": "vanwinkle_nd",
-      "name": "Lori VanWinkle",
-      "state": "ND",
-      "priority_state": true,
-      "office": "North Dakota State Representative"
-    },
-    {
       "politician_id": "vetter_nd",
       "name": "Steve Vetter",
-      "state": "ND",
-      "priority_state": true,
-      "office": "North Dakota State Representative"
-    },
-    {
-      "politician_id": "vigesaa_nd",
-      "name": "Don Vigesaa",
       "state": "ND",
       "priority_state": true,
       "office": "North Dakota State Representative"
@@ -2806,13 +2823,6 @@
       "office": "North Dakota State Representative"
     },
     {
-      "politician_id": "weston_nd",
-      "name": "Kent Weston",
-      "state": "ND",
-      "priority_state": true,
-      "office": "North Dakota State Senator"
-    },
-    {
       "politician_id": "wobbema_nd",
       "name": "Mike Wobbema",
       "state": "ND",
@@ -2822,6 +2832,20 @@
     {
       "politician_id": "wolff_nd",
       "name": "Christina Wolff",
+      "state": "ND",
+      "priority_state": true,
+      "office": "North Dakota State Representative"
+    },
+    {
+      "politician_id": "wolsky_nd",
+      "name": "Kevin Wolsky",
+      "state": "ND",
+      "priority_state": true,
+      "office": "North Dakota State Representative"
+    },
+    {
+      "politician_id": "york_nd",
+      "name": "Tyler York",
       "state": "ND",
       "priority_state": true,
       "office": "North Dakota State Representative"

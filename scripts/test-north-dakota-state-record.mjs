@@ -108,19 +108,23 @@ ok(allTalliesMatch, "every roll call's voter map + departed rows exactly equal i
 ok(allOfficialDates, "every roll call has an ISO YYYY-MM-DD date");
 ok(!departedLeak, "departed 69th-session members never credited to successors (zero leakage across all 7 replacements)");
 
-// Verify all 141 sitting North Dakota legislators in cmp-data.js
+// Verify the current 70th Assembly roster and preserve the 69th Assembly's historical voters.
 const sandbox = { window: {} };
 vm.runInNewContext(read("cmp-data.js"), sandbox);
-const sittingNd = Object.entries(sandbox.window.CMP_DATA)
+const allNd = Object.entries(sandbox.window.CMP_DATA)
   .filter(([, p]) => p && p.state === "North Dakota" && !p.candidate && /State Senator|State Representative/i.test(p.office || ""))
   .map(([id, p]) => ({ id, name: p.name, district: p.district, office: p.office }));
-eq(sittingNd.length, 141, "141 sitting North Dakota legislators in cmp-data.js (47 Senate + 94 House)");
+const sittingNd = allNd.filter((p) => !/^Former /.test(p.office));
+eq(sittingNd.length, 140, "140 sitting North Dakota legislators in cmp-data.js (47 Senate + 93 House; House District 46 has one vacancy)");
+const audit = JSON.parse(read("db/roster-north-dakota-2026-12.json"));
+const newcomers = audit.seats.filter((s) => s.status === "added").map((s) => s.pid);
 const missingRec = sittingNd.filter((p) => !L.ndStateRecordFrom(V, F, p.id)).map((p) => p.id).sort();
-eq(missingRec, [...postSpecialAppointees].sort(), "138 sitting ND legislators receive counting votes; only the 3 post-Jan-2026 appointees have 0");
-const sittingIdSet = new Set(sittingNd.map((p) => p.id));
+eq(missingRec, [...postSpecialAppointees.filter((id) => sittingNd.some((p) => p.id === id)), ...newcomers].sort(), "current ND legislators retain their 69th-session votes; 2 remaining post-Jan-2026 appointees and new members have none");
+const allNdIdSet = new Set(allNd.map((p) => p.id));
+const newcomerSet = new Set(newcomers);
 let allVoterIdsValid = true;
-for (const r of V.rolls) for (const id of Object.keys(r.v || {})) if (!sittingIdSet.has(id)) allVoterIdsValid = false;
-ok(allVoterIdsValid, "every voter ID in db/nd-legislature-votes.json is a verified sitting ND legislator in cmp-data.js");
+for (const r of V.rolls) for (const id of Object.keys(r.v || {})) if (!allNdIdSet.has(id) || newcomerSet.has(id)) allVoterIdsValid = false;
+ok(allVoterIdsValid, "every historical voter ID belongs to a current or former ND legislator, never a successor who joined in the 70th Assembly");
 
 // ── 3. Tier 2 audit ──────────────────────────────────────────────────────────
 section("3. Tier 2 audit");
