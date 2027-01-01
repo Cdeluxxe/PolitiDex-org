@@ -5083,6 +5083,8 @@
     try { root.addEventListener('scroll', onScroll, { passive: true, capture: true }); } catch (e) {}
   }
 
+  var DESTRUCTIVE_TAP_RE = /\b(delete|remove|logout|log\s*out|sign\s*out|submit|save|confirm|publish|send|post|pay|checkout|purchase|reset|revoke|disconnect|deactivate)\b/i;
+
   function isSafeWalkthroughTapTarget(el) {
     if (!el || !el.tagName) return false;
     if (ui && ui.root && ui.root.contains(el)) return false;
@@ -5133,7 +5135,15 @@
       walkthroughSpotEl.classList.remove('pdx-co-spotlight');
       walkthroughSpotEl = null;
     }
-    if (ui && ui.root) ui.root.removeAttribute('data-walkthrough');
+    if (pillEl && pillEl.hasAttribute('data-walkthrough-pill')) {
+      if (pillEl.parentNode) pillEl.parentNode.removeChild(pillEl);
+      pillEl = null;
+      pillTarget = null;
+    }
+    if (ui && ui.root) {
+      ui.root.removeAttribute('data-walkthrough');
+      ui.root.classList.remove('is-walkthrough-tap');
+    }
   }
 
   function runWalkthrough(rawSteps, opts) {
@@ -5160,6 +5170,7 @@
     var runId = walkthroughRunId;
     walkthroughActive = true;
     ui.root.setAttribute('data-walkthrough', 'active');
+    ui.root.setAttribute('data-walkthrough-taps', '0');
 
     // The Compass emblem itself flies out and points at each step.
     emblemDismissed = false;
@@ -5211,6 +5222,17 @@
         if (idx !== 0) triggerScaleFocusEasing(el);
         pointEmblemAt(el);
         ui.root.setAttribute('data-walkthrough-step', String(idx));
+        // Keep the walkthrough step label in Compass's existing section pill.
+        if (!pillEl) {
+          pillEl = doc.createElement('div');
+          pillEl.className = 'pdx-co-pill';
+          pillEl.setAttribute('role', 'status');
+          doc.body.appendChild(pillEl);
+        }
+        pillEl.setAttribute('data-walkthrough-pill', 'true');
+        pillEl.textContent = step.label || ((idx + 1) + '. ' + (step.action === 'hover' ? 'See ' : 'Tap ') + describeTarget(el));
+        pillTarget = el;
+        placePill();
 
         var tArrive = setTimeout(function () {
           if (runId !== walkthroughRunId) return;
