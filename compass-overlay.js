@@ -5699,16 +5699,20 @@
     var a = validateCompassInpageAction(action);
     if (!a) return false;
     var spec = COMPASS_INPAGE_ACTIONS[a.id];
+    function wvaScrollerOf(el) {
+      var sc = el.parentElement;
+      while (sc && sc !== doc.body && sc !== doc.documentElement) {
+        var cs = root.getComputedStyle(sc);
+        if (/(auto|scroll)/.test(cs.overflowY) && sc.scrollHeight > sc.clientHeight + 4) break;
+        sc = sc.parentElement;
+      }
+      return sc;
+    }
     function scrollWvaTierTabIntoView(tab) {
       // Scroll the profile's own scroller (#modal-body on /p/) so the tab strip
       // lands in the upper part of the screen with its issue list starting below.
       try {
-        var sc = tab.parentElement;
-        while (sc && sc !== doc.body && sc !== doc.documentElement) {
-          var cs = root.getComputedStyle(sc);
-          if (/(auto|scroll)/.test(cs.overflowY) && sc.scrollHeight > sc.clientHeight + 4) break;
-          sc = sc.parentElement;
-        }
+        var sc = wvaScrollerOf(tab);
         var strip = tab.closest('.pdxwa-oc-seg') || tab;
         var sr = strip.getBoundingClientRect();
         if (sc && sc !== doc.body && sc !== doc.documentElement) {
@@ -5721,6 +5725,100 @@
       } catch (e) {
         try { tab.scrollIntoView({ block: 'center' }); } catch (e2) {}
       }
+    }
+    // Landing fix: scroll once, after the profile's layout has settled. On a
+    // cross-page arrival the profile keeps rendering (and its own section jump
+    // for #word-vs-action can run) after the tab first appears, which pushed the
+    // tab back below the fold. Watch the scroll container's content with a
+    // ResizeObserver; once its size has been quiet for a moment, scroll once.
+    // A hard cap keeps a never-quiet page from waiting forever.
+    var wvaTierSettleSeq = 0;
+    function settleWvaTierTab(value) {
+      var seq = ++wvaTierSettleSeq;
+      var QUIET_MS = 400;
+      var CAP_MS = 4500;
+      var ro = null;
+      var quietTimer = 0;
+      var done = false;
+      var settleStart = Date.now();
+      function findTab() {
+        return doc.querySelector('.pdxwa-oc-seg [role="tab"][data-pdxwa-seg="' + value + '"]');
+      }
+      function finish() {
+        if (done) return;
+        // Profile data can land after the first paint and re-render the card,
+        // which resets the tab to its default. Re-apply once the dust settles.
+        var t0 = findTab();
+        if (t0 && t0.getAttribute('aria-selected') !== 'true' && Date.now() - settleStart < CAP_MS) {
+          try { t0.click(); } catch (e) {}
+          armQuiet();
+          return;
+        }
+        done = true;
+        try { if (ro) ro.disconnect(); } catch (e) {}
+        clearTimeout(quietTimer);
+        if (seq !== wvaTierSettleSeq) return;
+        var tab = findTab();
+        if (!tab) return;
+        if (tab.getAttribute('aria-selected') !== 'true') { try { tab.click(); } catch (e) {} }
+        scrollWvaTierTabIntoView(tab);
+        try { if (pillEl) { pillTarget = tab; placePill(); } } catch (e) {}
+        keepWvaTierSelected(value, seq);
+      }
+      function armQuiet() {
+        clearTimeout(quietTimer);
+        quietTimer = setTimeout(finish, QUIET_MS);
+      }
+      var tab0 = findTab();
+      var sc = tab0 ? wvaScrollerOf(tab0) : doc.getElementById('modal-body');
+      var content = (sc && sc.firstElementChild) || doc.getElementById('modal-content') || doc.body;
+      try {
+        if (typeof root.ResizeObserver === 'function') {
+          ro = new root.ResizeObserver(function () { if (!done) armQuiet(); });
+          ro.observe(content);
+        }
+      } catch (e) {}
+      setTimeout(finish, CAP_MS);
+      armQuiet();
+    }
+    // Late profile data can repaint the Word vs Action card after the tab
+    // was selected and reset it to the default tier. Watch for that repaint
+    // (MutationObserver, bounded to 12 s) and re-select the requested tier
+    // when it happens, without scrolling again unless the tab left the screen.
+    function keepWvaTierSelected(value, seq) {
+      if (typeof root.MutationObserver !== 'function') return;
+      var host = doc.getElementById('modal-content') || doc.getElementById('modal-body') || doc.body;
+      var until = Date.now() + 12000;
+      var pending = false;
+      var mo = null;
+      function stop() { try { if (mo) mo.disconnect(); } catch (e) {} }
+      function check() {
+        pending = false;
+        if (seq !== wvaTierSettleSeq || Date.now() > until) { stop(); return; }
+        var tab = doc.querySelector('.pdxwa-oc-seg [role="tab"][data-pdxwa-seg="' + value + '"]');
+        if (!tab) {
+          var lid = doc.getElementById('pdxsp-lid-wa-index');
+          if (lid && lid.classList && !lid.classList.contains('dd-open') && typeof root.toggleDD === 'function') {
+            try { root.toggleDD('pdxsp-lid-wa-index'); } catch (e) {}
+          }
+          return;
+        }
+        if (tab.getAttribute('aria-selected') === 'true') return;
+        try { tab.click(); } catch (e) {}
+        var rr = tab.getBoundingClientRect();
+        var vh = root.innerHeight || 800;
+        if (rr.top < 60 || rr.bottom > vh - 40) scrollWvaTierTabIntoView(tab);
+        try { if (pillEl) { pillTarget = tab; placePill(); } } catch (e) {}
+      }
+      try {
+        mo = new root.MutationObserver(function () {
+          if (pending) return;
+          pending = true;
+          setTimeout(check, 150);
+        });
+        mo.observe(host, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-selected', 'class'] });
+      } catch (e) { return; }
+      setTimeout(stop, 12000);
     }
     if (a.id === 'person_wva_tier') {
       if (compassActionPath().indexOf('/p/') !== 0) return false;
@@ -5740,23 +5838,11 @@
         try { tab.click(); } catch (e) {}
       }
       if (tab.getAttribute('aria-selected') !== 'true') return false;
-      scrollWvaTierTabIntoView(tab);
-      // The profile renders late and page-nav landing can settle afterwards:
-      // re-center the tab a few times so it is actually on screen.
-      [500, 1100, 1900, 2900, 4200, 5600].forEach(function (ms) {
-        setTimeout(function () {
-          var again = doc.querySelector('.pdxwa-oc-seg [role="tab"][data-pdxwa-seg="' + a.value + '"]');
-          if (!again) return;
-          var rr = again.getBoundingClientRect();
-          var vh = root.innerHeight || 800;
-          if (rr.top < 60 || rr.bottom > vh * 0.7) scrollWvaTierTabIntoView(again);
-          try { if (pillEl && pillTarget) placePill(); } catch (e) {}
-        }, ms);
-      });
       try {
         var tierLabel = String(tab.textContent || '').replace(/\s+/g, ' ').replace(/^\d+\s*/, '').trim();
         highlightTarget(tab, tierLabel || 'Word vs Action tab');
       } catch (e) {}
+      settleWvaTierTab(a.value);
       return true;
     }
     if (a.id === 'person_lens') {
@@ -6054,7 +6140,10 @@
         }
         return;
       }
-      if (tries++ < 30) setTimeout(attempt, 200);
+      // The tier tabs render only after the profile's voting data arrives,
+      // which can take well over 6 s on a fresh cross-page arrival.
+      var maxTries = action && action.id === 'person_wva_tier' ? 100 : 30;
+      if (tries++ < maxTries) setTimeout(attempt, 200);
     })();
   }
 

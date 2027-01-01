@@ -173,7 +173,7 @@ test("compass-overlay.js wires point_and_teach, teachable manifest (24 cap), and
   assert.ok(js.includes("function clearPointAndTeach("), "clearPointAndTeach function missing");
   assert.ok(js.includes("dirs.point_and_teach"), "executeStageDirections should handle dirs.point_and_teach");
   assert.ok(js.includes("teachable: Boolean(explicitTarget)"), "collectPageManifest should mark teachable targets");
-  assert.ok(js.includes("targets.slice(0, 24)"), "collectPageManifest should allow up to 24 targets");
+  assert.ok(js.includes("targets.slice(0, 36)"), "collectPageManifest should allow up to 36 targets (raised Dec 31 so lens toggles and tier tabs fit)");
   assert.ok(js.includes("Do it for me"), "Do it for me button missing");
   assert.ok(js.includes("Dismiss"), "Dismiss button missing");
   assert.ok(js.includes("{ once: true }"), "One-time target click listener missing");

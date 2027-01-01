@@ -36,7 +36,8 @@ const spoken = (q) => core.handleAgentRequest({ mode: "voice", audioBase64: "AAA
 console.log("Server: typed + spoken turns");
 for (const [label, run] of [["typed", typed], ["spoken", spoken]]) {
   let t = await run("What issue does Trump most align with?");
-  check(label + ": Trump issues → /p/trump#stances + scroll stances + collapse", nav(t) === "/p/trump#stances" && pnav(t)?.scroll === "stances" && pnav(t)?.collapse === true, J(t.stage_directions));
+  // Dec 31 videos (item 8): "most aligned" questions go to the Word vs Action card and open the matching tier tab.
+  check(label + ": Trump most aligned issue → Word vs Action Backed up tier tab + collapse", nav(t) === "/p/trump#word-vs-action" && t.stage_directions?.action?.id === "person_wva_tier" && t.stage_directions?.action?.value === "backed_up" && pnav(t)?.collapse === true, J(t.stage_directions));
   t = await run("What does Massie think about taxes?");
   check(label + ": Massie on taxes is answered in chat with the score and a link to /p/massie?topic=econ_balance#stances",
     nav(t) === "/p/massie" && Boolean(t?.stage_directions?.guided_answer?.steps?.length) && t?.direct_answer === true && /Word vs Action/.test(String(t.reply)) && /\]\(\/p\/massie\?topic=econ_balance#stances\)/.test(String(t.reply)), J({ sd: t.stage_directions, reply: t.reply }));
@@ -243,6 +244,8 @@ async function browserChecks() {
       zipFocused: !!inp && document.activeElement === inp,
       zipHighlighted: !!inp && (!!inp.getAttribute("data-pdx-compass-page-nav-highlight") || !!(inp.closest(".pdx-map-search") && inp.closest(".pdx-map-search").getAttribute("data-pdx-compass-page-nav-highlight"))),
       secTop: sr ? Math.round(sr.top) : null,
+      tierTop: (() => { const t = document.querySelector('.pdxwa-oc-tab[aria-selected="true"]'); return t ? Math.round(t.getBoundingClientRect().top) : undefined; })(),
+      tierSel: (() => { const t = document.querySelector('.pdxwa-oc-tab[aria-selected="true"]'); return t ? t.dataset.pdxwaSeg : null; })(),
       scrollY: Math.round(scrollY),
       modalTop: Math.round((document.getElementById("modal-body") || {}).scrollTop || 0),
       vh: innerHeight,
@@ -266,7 +269,7 @@ async function browserChecks() {
       check(vp.name + ": Trump question navigates to /p/trump", /^\/p\/trump/.test(s.url), s.url);
       check(vp.name + ": chat panel collapsed on arrival", !s.chatOpen, J(s));
       check(vp.name + ": no blocking welcome popup on arrival", !s.welcome);
-      check(vp.name + ": lands at All Issues by Topic (scrolled down to the section)", (s.scrollY > 200 || s.modalTop > 200) && s.secTop !== null && s.secTop > -20 && s.secTop < s.vh, J({ scrollY: s.scrollY, modalTop: s.modalTop, secTop: s.secTop, vh: s.vh }));
+      check(vp.name + ": lands at the Word vs Action Backed up tier tab (scrolled down to it)", (s.scrollY > 200 || s.modalTop > 200) && s.tierTop !== undefined && s.tierTop > -20 && s.tierTop < s.vh && s.tierSel === "backed_up", J({ scrollY: s.scrollY, modalTop: s.modalTop, secTop: s.secTop, vh: s.vh }));
       await p.close();
 
       // 2. my reps → /find with ZIP box focused.
