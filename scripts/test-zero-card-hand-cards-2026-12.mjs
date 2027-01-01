@@ -159,7 +159,25 @@ if (base) {
   // Daily coverage (Jan 1, 2027) adds first cards for state legislators, hot-five evidence, and Iran, D.C., and Ukraine positions.
   const DAILY_JAN1_2027 = ["abdul_el_sayed", "gina_hinojosa", "james_talarico", "jon_ossoff", "kelly_mt", "andrea_romero_nm", "enget_nd", "novak_nd", "lenz_mt", "thane_mt", "frank_mrvan", "hickenlooper", "duckworth", "durbin", "betty_mccollum", "bennet", "william_keating", "kevin_kiley", "steny_hoyer", "meeks", "whitehouse", "trump", "eleanor_holmes_norton", "don_bacon"];
   for (const k of DAILY_JAN1_2027) mine.add(k);
-  ok(baseKeys.every((k) => mine.has(k) || JSON.stringify(B[k]) === JSON.stringify(S[k])), "every person on origin/main has identical cards");
+  // Verbatim quote pass (Jan 1, 2027): summary text may become a quotation without
+  // changing the card's stance, topic, key, or evidence. Two manual cards also point
+  // to the specific primary source of their new quote.
+  const manualQuoteSources = {
+    "delauro|econ_trade": "https://delauro.house.gov/media-center/press-releases/delauro-introduces-resolution-outlining-democratic-worker-centered",
+    "ron_johnson|gov_transparency": "https://www.ronjohnson.senate.gov/2026/11/12/chairmen-johnson-grassley-seek-declassification-of-all-crossfire-hurricane-records-to-ensure-continued-transparency-and-accountability/",
+  };
+  const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const onlyQuoteRewrite = (k) => Array.isArray(S[k]) && B[k].length === S[k].length && B[k].every((o, i) => {
+    const c = S[k][i];
+    if (eq(o, c)) return true;
+    const text = String(c.text || "").trim();
+    if (!/^[“"][\s\S]+[”"]$/.test(text)) return false;
+    const expected = { ...o, text: c.text };
+    const manual = manualQuoteSources[k + "|" + o.issueKey];
+    if (manual && c.source?.url === manual) expected.source = { ...o.source, url: manual };
+    return eq(expected, c);
+  });
+  ok(baseKeys.every((k) => mine.has(k) || JSON.stringify(B[k]) === JSON.stringify(S[k]) || onlyQuoteRewrite(k)), "every person on origin/main has identical cards");
   // Federal Word vs Action gap backfill Batch 2 (Dec 18, 2026) adds first curated cards on voted topics for these five House members on purpose.
   const FED_WVA_B2 = ["h_griffith", "suzanne_bonamici", "alma_adams", "glenn_grothman", "kweisi_mfume"];
   for (const k of FED_WVA_B2) mine.add(k);
