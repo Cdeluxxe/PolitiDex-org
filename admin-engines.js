@@ -64,6 +64,7 @@
         switches: (meta.switches || []).map(function (nm) { return sw[nm]; }).filter(Boolean),
         run_now: meta.run_now || { available: false }, ack: meta.ack || null, notes: x.notes || []
       };
+      if (x.moneyProblems) card.moneyProblems = x.moneyProblems;
       if (main && main.on === false) { card.tone = 'off'; card.status = 'Switched off' + (main.locked ? ' by a Netlify setting' : ' from this page') + ' — ' + (x.offText || 'it skips its runs until you turn it back on.'); card.todo = ''; }
       var stepsOff = card.switches.filter(function (z) { return z.on === false && z !== main; });
       if (stepsOff.length) card.notes.push(stepsOff.map(function (z) { return z.label; }).join(', ') + ' switched off');
@@ -216,7 +217,7 @@
       var mLast = live.map(function (p) { return p.last_run_at; }).filter(Boolean).sort().pop() || null;
       if (!live.length) add('money', 'Money', { tone: 'off', status: 'All the money jobs are switched off.', next: null, nextNote: 'FEC every 6 min · trades hourly · lobbying every 15 min · AIPAC filings daily' });
       else if (!anyData) add('money', 'Money', { tone: 'none', status: 'No run recorded yet — trades and lobbying write their first record on their next run.', next: null, nextNote: 'FEC every 6 min · trades hourly · lobbying every 15 min · AIPAC filings daily', notes: live.map(partLine) });
-      else add('money', 'Money', { tone: mt, status: needs.length ? needs.map(partLine).join(' · ') : 'Running fine — FEC, trades, lobbying and AIPAC filings are all on schedule.', todo: needs.length ? 'Open Function logs in Netlify for the job named above; if it stays this way for an hour, tell PolitiDex Dev.' : '', last: mLast, next: null, nextNote: 'FEC every 6 min · trades hourly · lobbying every 15 min · AIPAC filings daily',
+      else add('money', 'Money', { moneyProblems: needs, tone: mt, status: needs.length ? needs.map(partLine).join(' · ') : 'Running fine — FEC, trades, lobbying and AIPAC filings are all on schedule.', todo: needs.length ? 'Open Function logs in Netlify for the job named above; if it stays this way for an hour, tell PolitiDex Dev.' : '', last: mLast, next: null, nextNote: 'FEC every 6 min · trades hourly · lobbying every 15 min · AIPAC filings daily',
         notes: needs.length ? [] : live.filter(function (p) { return p.tone !== 'none'; }).map(function (p) { return p.label + ': ' + (p.last_good_at ? 'last good data ' + agoText(p.last_good_at, nowMs) : 'no good data yet'); }) });
     } else add('money', 'Money', { tone: 'none', status: s ? 'Run status unavailable right now.' : 'Status unavailable.', next: null, nextNote: 'FEC every 6 min · trades hourly · lobbying every 15 min · AIPAC filings daily' });
     var bj = ej && ej.bills;
