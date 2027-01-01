@@ -291,6 +291,13 @@
     #admin-room #admin-alerts *, #admin-room .adm-fold-body [id] { scroll-margin-top:calc(var(--pdx-chrome) + 12px); }
     @media (min-width:768px) { #admin-room .adm-alert-list { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media (min-width:1152px) { #admin-room #admin-alerts > div, #admin-room #pipeline-two > div { max-width:1152px; } }
+    #admin-room #pipeline-two [data-p2-act="approve"] { background:#047857; color:#fff; }
+    #admin-room #pipeline-two [data-p2-act] { min-height:40px; padding:6px 16px; }
+    #admin-room .adm-queue-more > summary { cursor:pointer; padding:10px 12px; border:1px solid rgba(255,255,255,.12); border-radius:10px; color:#f5d77a; font-size:14px; min-height:44px; }
+    #admin-room .adm-queue-more[open] > summary { margin-bottom:12px; }
+    #admin-room #pipeline-two .adm-queue-filters { flex-wrap:nowrap; overflow-x:auto; padding-bottom:4px; margin-bottom:12px; scrollbar-width:thin; }
+    #admin-room #pipeline-two .adm-queue-filters > * { flex:none; min-height:36px; }
+    #admin-room #pipeline-two-body > p:first-child { font-size:12px; }
   </style>
   <style id="pdx-admin-gate-css">
     html:not(.pdx-admin) #system-summary-section,
