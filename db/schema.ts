@@ -2540,3 +2540,72 @@ export const pdxPushDevices = pgTable(
     index("pdx_push_devices_uid_idx").on(t.uid),
   ]
 );
+
+// Member blocking (UGC safety). See netlify/lib/user-blocks.mjs and migration
+// 20270101001210_pdx_user_blocks.sql.
+export const pdxUserBlocks = pgTable(
+  "pdx_user_blocks",
+  {
+    id: serial().primaryKey(),
+    blockerUid: text("blocker_uid").notNull(),
+    blockedUid: text("blocked_uid"),
+    blockedSeatKey: text("blocked_seat_key"),
+    blockedAuthorHash: text("blocked_author_hash"),
+    blockedName: text("blocked_name").notNull().default("Community member"),
+    sourceKind: text("source_kind").notNull().default(""),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    index("pdx_user_blocks_blocked_uid_idx").on(t.blockedUid),
+  ]
+);
+
+// Shared report queue for member content (migration 20270101001211).
+export const pdxUgcReports = pgTable(
+  "pdx_ugc_reports",
+  {
+    id: serial().primaryKey(),
+    kind: text().notNull(),
+    contentId: text("content_id").notNull(),
+    reporterUid: text("reporter_uid").notNull(),
+    reason: text().notNull(),
+    note: text().notNull().default(""),
+    status: text().notNull().default("open"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex("pdx_ugc_reports_kind_content_id_reporter_uid_key").on(t.kind, t.contentId, t.reporterUid),
+    index("pdx_ugc_reports_open_idx").on(t.status, t.createdAt),
+  ]
+);
+
+export const pdxUgcHidden = pgTable(
+  "pdx_ugc_hidden",
+  {
+    kind: text().notNull(),
+    contentId: text("content_id").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex("pdx_ugc_hidden_kind_content_idx").on(t.kind, t.contentId),
+  ]
+);
+
+// Filtered older chat and politician comments when the server cannot write to
+// Firestore as an administrator (migration 20270101001212).
+export const pdxLegacyComments = pgTable(
+  "pdx_legacy_comments",
+  {
+    id: text().primaryKey(),
+    pid: text().notNull(),
+    name: text().notNull(),
+    text: text().notNull(),
+    parentId: text("parent_id"),
+    likes: integer().notNull().default(0),
+    dislikes: integer().notNull().default(0),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    index("pdx_legacy_comments_pid_idx").on(t.pid, t.createdAt),
+  ]
+);

@@ -266,7 +266,7 @@
       var p = posts[i];
       var when = '';
       try { when = new Date(p.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }); } catch (e) {}
-      h += '<li class="pdxus-post">' +
+      h += '<li class="pdxus-post" data-ugc-kind="voice_take" data-ugc-id="' + esc(String(p.id)) + '"' + (p.mine ? ' data-ugc-mine="1"' : '') + '>' +
         '<p class="pdxus-post-meta">' +
           (showIssue && p.issueKey ? '<span>' + esc(issueLabel(p.issueKey)) + '</span>' : '') +
           (when ? '<span>' + esc(when) + '</span>' : '') +

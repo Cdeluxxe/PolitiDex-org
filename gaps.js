@@ -737,7 +737,7 @@
   function leadCard(lead, gap) {
     var st = LEAD_STATES[lead.leadState] ? lead.leadState : 'needs_source';
     return '' +
-      '<div class="pdxg-lead pdxg-leadst-' + esc(st.replace(/_/g, '-')) + '">' +
+      '<div class="pdxg-lead pdxg-leadst-' + esc(st.replace(/_/g, '-')) + '"' + (lead.id ? ' data-ugc-kind="community_post" data-ugc-id="' + esc(String(lead.id)) + '"' : '') + '>' +
         '<div class="pdxg-lead-top">' +
           '<span class="pdxg-lead-pill">💡 Lead</span>' +
           '<span class="pdxg-lead-pill pdxg-lead-community">Community Submitted</span>' +

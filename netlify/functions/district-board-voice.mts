@@ -38,7 +38,8 @@ import { db } from "../../db/index.js";
 import { ddIssueKeys, voiceMembership, voiceResidency, voiceTakeLikes, voiceTakes } from "../../db/schema.js";
 import { verifyUser } from "../../db/firebase-auth.js";
 import { checkLimits, clientIp, tooManyRequests } from "../lib/rate-limit.js";
-import { handle } from "../lib/district-board-voice-core.mjs";
+import { handle, composerSeat } from "../lib/district-board-voice-core.mjs";
+import { loadBlocks, hidesSeatHash } from "../lib/user-blocks.mjs";
 
 const deps = {
   verifyUser,
@@ -96,8 +97,8 @@ const deps = {
       })
       .from(voiceTakes)
       .where(issueKey
-        ? and(eq(voiceTakes.seatKey, seatKey), eq(voiceTakes.issueKey, issueKey))
-        : and(eq(voiceTakes.seatKey, seatKey), isNotNull(voiceTakes.issueKey)))
+        ? and(eq(voiceTakes.seatKey, seatKey), eq(voiceTakes.issueKey, issueKey), sql`not exists (select 1 from pdx_ugc_hidden h where h.kind = 'voice_take' and h.content_id = ${voiceTakes.id}::text)`)
+        : and(eq(voiceTakes.seatKey, seatKey), isNotNull(voiceTakes.issueKey), sql`not exists (select 1 from pdx_ugc_hidden h where h.kind = 'voice_take' and h.content_id = ${voiceTakes.id}::text)`))
       .orderBy(desc(voiceTakes.createdAt), desc(voiceTakes.id))
       .limit(cap);
   },
@@ -114,7 +115,7 @@ const deps = {
         authorHash: voiceTakes.authorHash,
       })
       .from(voiceTakes)
-      .where(and(eq(voiceTakes.seatKey, seatKey), eq(voiceTakes.holderPid, holderPid), isNull(voiceTakes.issueKey)))
+      .where(and(eq(voiceTakes.seatKey, seatKey), eq(voiceTakes.holderPid, holderPid), isNull(voiceTakes.issueKey), sql`not exists (select 1 from pdx_ugc_hidden h where h.kind = 'voice_take' and h.content_id = ${voiceTakes.id}::text)`))
       .orderBy(desc(voiceTakes.createdAt), desc(voiceTakes.id))
       .limit(cap);
   },
@@ -221,8 +222,27 @@ const deps = {
   },
 };
 
+// Hide posts from authors this reader has blocked. Rows still carry their
+// author hash here; publicPost() strips it before anything is sent.
+async function withoutBlockedSeat(rows: any[], req: Request, seatKey: string) {
+  if (!Array.isArray(rows) || !rows.length || !seatKey) return rows;
+  const viewer = await verifyUser(req);
+  const blocks = await loadBlocks(viewer);
+  if (!blocks.seatHashes.size) return rows;
+  return rows.filter((r) => !r || !hidesSeatHash(blocks, seatKey, r.authorHash));
+}
+
 export default async (req: Request): Promise<Response> => {
   try {
+    if (req.method.toUpperCase() === "GET") {
+      const seatKey = composerSeat(new URL(req.url).searchParams.get("seat"));
+      const wrapped = {
+        ...deps,
+        listPosts: async (...a: any[]) => withoutBlockedSeat(await (deps.listPosts as any)(...a), req, seatKey),
+        listGeneral: async (...a: any[]) => withoutBlockedSeat(await (deps.listGeneral as any)(...a), req, seatKey),
+      };
+      return await handle(req, wrapped);
+    }
     return await handle(req, deps);
   } catch (err) {
     console.error("district-board-voice error", err);

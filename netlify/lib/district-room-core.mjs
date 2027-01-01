@@ -182,7 +182,7 @@ export const COPY = {
   badge: "verified in this district",
   // The flag control and what it honestly promises today.
   flag: "Report",
-  flagRecorded: "Reported. This records your intent; review comes later.",
+  flagRecorded: "Reported. A moderator will review it.",
 
   // ── THE POLL ────────────────────────────────────────────────────────────
   // ONE poll per room, and its question is FIXED COPY rather than a column

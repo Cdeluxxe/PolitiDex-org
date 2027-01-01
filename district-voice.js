@@ -3409,7 +3409,7 @@
     var list;
     if (takes.length) {
       list = '<ul class="pdxv-takes">' + takes.map(function (t) {
-        return '<li class="pdxv-take' + (t.mine ? ' is-mine' : '') + '"' +
+        return '<li data-ugc-kind="voice_take" data-ugc-id="' + esc(String(t.id)) + '"' + (t.mine ? ' data-ugc-mine="1"' : '') + ' class="pdxv-take' + (t.mine ? ' is-mine' : '') + '"' +
             icAttr(t.issueKey) + '>' +
           '<span class="pdxv-takeissue">' + esc(issueLabel(t.issueKey)) + '</span>' +
           '<span class="pdxv-takebody">' + esc(t.body) + '</span>' +
@@ -4066,6 +4066,18 @@
     // three different answers rather than guessed at from one sentence.
     weekState: function () { return _weekState; }
   };
+
+  // Some public pages read District Voice without loading the sign-in bundle.
+  // Load the shared Report and Block controls there too.
+  try {
+    if (document.head && !document.querySelector('script[data-pdx-ugc-safety], script[src="/firebase-boot.js"], script[src="firebase-boot.js"]')) {
+      var safety = document.createElement('script');
+      safety.src = '/ugc-safety.js';
+      safety.defer = true;
+      safety.setAttribute('data-pdx-ugc-safety', '1');
+      document.head.appendChild(safety);
+    }
+  } catch (e) {}
 
   wire();
 })();
