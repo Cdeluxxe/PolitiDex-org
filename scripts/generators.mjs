@@ -59,6 +59,7 @@ export const GENERATORS = [
   // Word vs Action lens scores Compass quotes (db/compass-wva-scores.json).
   { script: "gen-compass-wva-scores.mjs" },
   { script: "gen-seo-crawl.mjs" },
+  { script: "gen-seo-answers.mjs" },
   { script: "gen-aipac-tracker-pages.mjs" },
   // Roster → seat files → boards → seat holders.
   { script: "gen-roster-seats.mjs" },
@@ -66,6 +67,7 @@ export const GENERATORS = [
   { script: "gen-roster-changes.mjs" },
   { script: "gen-roster-names.mjs" },
   { script: "gen-district-boards.mjs" },
+  { script: "gen-district-board-links.mjs" },
   { script: "gen-seat-holders.mjs" },
   { script: "gen-pdx-return.mjs" },
   // Person-file coverage tables (derive stages; read the roster and db/).

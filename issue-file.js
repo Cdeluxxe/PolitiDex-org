@@ -128,6 +128,25 @@
       '<p class="pdxif-sunlight-n">' + esc(SUNLIGHT_NOTE[k]) + '</p>' +
       '</aside>';
   }
+  function mountInitialTopicNav(k) {
+    if (window.PDXIssueSubtopicTree && window.PDX_ISSUE_SUBTOPIC_DATA) return;
+    var tpl = document.getElementById('pdx-issue-nav');
+    if (!tpl || !tpl.content || tpl.getAttribute('data-key') !== k) return;
+    var head = el(ID_HEAD), title = document.getElementById('pdx-issue-file-title');
+    if (!head || !head.parentNode) return;
+    var nodes = tpl.content.cloneNode(true);
+    ['pdx-issue-subtopic-core', 'pdx-issue-subtopic-strip'].forEach(function (id) {
+      var old = document.getElementById(id);
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+    });
+    var core = nodes.querySelector('#pdx-issue-subtopic-core');
+    var strip = nodes.querySelector('#pdx-issue-subtopic-strip');
+    if (strip) head.parentNode.insertBefore(strip, head.nextSibling);
+    if (core) {
+      if (title && title.parentNode) title.parentNode.insertBefore(core, title);
+      else head.parentNode.insertBefore(core, head);
+    }
+  }
   var _istPromise = null;
   function loadSubtopicTree(k) {
     function run() {
@@ -1766,6 +1785,7 @@
 
     _key = k;
     _open = true;
+    try { mountInitialTopicNav(k); } catch (e) {}
     try { overlay.hidden = false; } catch (e) {}
     try { overlay.setAttribute('aria-hidden', 'false'); } catch (e) {}
     try {

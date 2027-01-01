@@ -886,6 +886,28 @@
        `pdxdos-`, `pdxor-`, `pdxsd-`, `pdxvru`, `vr-`, `pdxis-` — which is why no
        sheet is listed for them. The <noscript> copies keep the file fully styled
        with JS off. -->
+  <!-- Compass loads its own stylesheet later. Keep its floating controls out of
+       the document flow and in the bottom-right corner until that sheet arrives. -->
+  <style id="pdx-issue-stability">
+html:not([data-pdx-compass-css]) #pdx-compass-overlay{position:fixed;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px) + var(--pdx-co-lift,0px));max-width:calc(100vw - 16px);z-index:9400;display:flex;flex-direction:column;align-items:flex-end;gap:.55rem;pointer-events:none}
+html:not([data-pdx-compass-css]) #pdx-compass-overlay[hidden]{display:none!important}
+html:not([data-pdx-compass-css]) #pdx-compass-overlay .pdx-co-orb-wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:.2rem;width:4.1rem;min-height:4.1rem}
+html:not([data-pdx-compass-css]) #pdx-compass-overlay .pdx-co-orb-wrap img,html:not([data-pdx-compass-css]) #pdx-compass-overlay .pdx-co-orb-wrap svg{max-width:100%}
+html:not([data-pdx-compass-css]) #pdx-compass-dockctl{position:fixed;z-index:2147483006;display:flex;align-items:center;flex-wrap:nowrap;gap:3px;padding:2px 3px;max-width:calc(100vw - 20px);box-sizing:border-box}
+html:not([data-pdx-compass-css]) #pdx-compass-dockctl:not([style*="left"]){right:calc(12px + 4.1rem + 6px);bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+html:not([data-pdx-compass-css]) #pdx-compass-dockctl[hidden]{display:none!important}
+html:not([data-pdx-compass-css]) #pdx-compass-dockctl .pdx-co-dockbtn{width:32px;min-width:32px;height:32px;padding:5px;box-sizing:border-box}
+html:not([data-pdx-compass-css]) #pdx-compass-dockctl .pdx-co-dockbtn svg{width:17px;height:17px;display:block}
+@media(max-width:768px){html:not([data-pdx-compass-css]) #pdx-compass-overlay .pdx-co-orb-wrap{width:43px;min-height:61px}
+html:not([data-pdx-compass-css]) #pdx-compass-dockctl:not([style*="left"]){right:59px;bottom:24px}
+}
+@media(max-width:420px){html:not([data-pdx-compass-css]) #pdx-compass-dockctl .pdx-co-dockbtn{width:30px;min-width:30px;height:30px;padding:4px}
+html:not([data-pdx-compass-css]) #pdx-compass-dockctl .pdx-co-dockbtn svg{width:16px;height:16px}
+}
+  </style>
+  <link rel="preload" as="style" href="/compass-overlay.css">
+  <link rel="preload" as="script" href="/issue-subtopic-tree-data.js">
+  <link rel="preload" as="script" href="/issue-subtopic-tree.js">
   <link rel="stylesheet" href="/css/tailwind.css" />
   <link rel="stylesheet" href="/app.css">
   <link rel="stylesheet" href="/app-2.css">

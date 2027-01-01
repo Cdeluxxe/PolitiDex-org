@@ -345,6 +345,12 @@
     link.id = CSS_ID;
     link.rel = 'stylesheet';
     link.href = '/compass-overlay.css';
+    var settled = function () {
+      try { doc.documentElement.setAttribute('data-pdx-compass-css', '1'); } catch (e) {}
+      try { placeDockControls(); } catch (e2) {}
+    };
+    link.addEventListener('load', settled);
+    link.addEventListener('error', settled);
     (doc.head || doc.documentElement).appendChild(link);
   }
 

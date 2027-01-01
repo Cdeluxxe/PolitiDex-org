@@ -1363,6 +1363,46 @@
   status = 200
 
 [[redirects]]
+  from = "/does-my-senator-vote-the-way-they-talk"
+  to = "/does-my-senator-vote-the-way-they-talk.html"
+  status = 200
+
+[[redirects]]
+  from = "/does-my-senator-vote-the-way-they-talk/"
+  to = "/does-my-senator-vote-the-way-they-talk.html"
+  status = 200
+
+[[redirects]]
+  from = "/does-my-representative-vote-the-way-they-talk"
+  to = "/does-my-representative-vote-the-way-they-talk.html"
+  status = 200
+
+[[redirects]]
+  from = "/does-my-representative-vote-the-way-they-talk/"
+  to = "/does-my-representative-vote-the-way-they-talk.html"
+  status = 200
+
+[[redirects]]
+  from = "/compare"
+  to = "/compare.html"
+  status = 200
+
+[[redirects]]
+  from = "/compare/"
+  to = "/compare.html"
+  status = 200
+
+[[redirects]]
+  from = "/compare/:slug/"
+  to = "/compare/:slug"
+  status = 301
+
+[[redirects]]
+  from = "/compare/:slug"
+  to = "/compare/:slug.html"
+  status = 200
+
+[[redirects]]
   from = "/courts"
   to = "/courts.html"
   status = 200
