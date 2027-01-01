@@ -293,7 +293,21 @@ console.log("── 10 · GOEO switch and Cox four-source data additions ──"
   const minority = VR.boardAppointeeRule({ governorName: "Gov. Cox", boardName: "GOEO Economic Opportunity Board", sittingVoting: 15, governorAppointed: 3, appointeeVotes: [{ name: "Tanner Ainge", vote: "yes" }, { name: "Kira Slawson", vote: "yes" }, { name: "Geri Gamber", vote: "yes" }], boardApproved: true });
   eq(minority.mode, "minority", "3 of 15 GOEO seats is minority mode");
   ok(minority.counts, "recorded appointee yes votes count");
+  ok(migs.includes("20270101001159_vr_utah_cox_bwr_scanned_decisions.sql"), "Cox scanned BWR decisions migration exists");
+  const scanSql = R("netlify/database/migrations/20270101001159_vr_utah_cox_bwr_scanned_decisions.sql");
+  ok(/BWR-2024-01-RC023/.test(scanSql), "Jan. 25, 2024 additional dam safety funds are RC023");
+  ok(/BWR-2024-05-RE476/.test(scanSql) && /BWR-2024-08-RE476/.test(scanSql), "RE476 King Irrigation authorization and committal are recorded");
+  ok(/BWR-2024-08-RM074/.test(scanSql) && /BWR-2024-08-RM093/.test(scanSql), "Aug. 15, 2024 meter commitments are RM074 and RM093");
+  ok(/BWR-2025-08-RE495/.test(scanSql) && /BWR-2025-08-RE496/.test(scanSql), "Aug. 21, 2025 RE495 and RE496 commitments are recorded");
+  ok(/BWR-2024-05-RC067/.test(scanSql) && /BWR-2024-10-RC067/.test(scanSql), "RC067 Jones Dam decisions are recorded");
+  ok(/BWR-2024-08-RC068/.test(scanSql) && /BWR-2025-03-RC068/.test(scanSql), "RC068 Lindsay dam decisions are recorded");
+  ok(/BWR-2025-06-RC070/.test(scanSql), "RC070 Kolob Dam is recorded");
+  ok(/BWR-2024-12-RE490/.test(scanSql) && /second motion/.test(scanSql), "RE490 records the second Clinton City motion");
+  ok(/lawsuit intervention/.test(scanSql) && /not a clear/.test(scanSql), "Dec. 5, 2023 GSL lawsuit intervention is recorded as skipped");
+  ok(/BWR-2025-06-RC070[\s\S]{0,2200}'water_storage'/.test(scanSql), "Kolob Dam is mapped to water_storage");
+  ok(!/BWR-2024-01-RC023[\s\S]{0,1800}'great_salt_lake'/.test(scanSql), "Yuba Dam (Sevier basin) is not mapped to great_salt_lake");
 }
+
 
 console.log("\nResult: " + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
