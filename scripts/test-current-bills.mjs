@@ -87,7 +87,7 @@ function blockOf(src) {
   const a = src.indexOf("    " + MARK);
   if (a < 0) return { text: "", keys: [] };
   const end = src.indexOf("\n  };", a);
-  const next = src.slice(a + 4 + MARK.length, end).search(/\n {4}\/\/ [A-Z][A-Z -]* SLICE \d+ \(v\d+\)\./);
+  const next = src.slice(a + 4 + MARK.length, end).search(/\n {4}\/\/ (?:[A-Z][A-Z -]* SLICE \d+ \(v\d+\)\.|DATA CENTER KEYS)/);
   const text = src.slice(a, next < 0 ? end + 1 : a + 4 + MARK.length + next + 1);
   return { text, keys: [...text.matchAll(/^    '([^']+)':$/gm)].map((m) => m[1]) };
 }
@@ -153,12 +153,19 @@ function rendered(win, leaf) {
   try { html = CS.dossierLedgerHtml(PID, leaf) || ""; } catch { html = ""; }
   const effs = new Map();
   for (const m of html.matchAll(/<tr class="pdxlg-effr" data-pdxlg-effr="(\d+)">([\s\S]*?)<\/tr>/g)) effs.set(Number(m[1]), (effs.get(Number(m[1])) || []).concat(dec(m[2])));
+  // The ledger line is now the reason row when repeating it underneath would
+  // print the same sentence twice. Read that row when the effect row is omitted.
+  const reasons = new Map();
+  for (const m of html.matchAll(/<tr class="pdxlg-reasonr" data-pdxlg-reasonr="(\d+)">([\s\S]*?)<\/tr>/g)) reasons.set(Number(m[1]), dec(m[2]));
   const rows = new Map();
   for (const m of html.matchAll(/<tr data-pdxlg-row="(\d+)">/g)) {
     const i = Number(m[1]), d = items[i], it = (d && d.item) || {};
     if (!d || d.lane === "exec" || !norm(it.number)) continue;
     const p = pairOf(it, leaf);
-    rows.set(p, (rows.get(p) || []).concat([effs.get(i) || []]));
+    const eff = effs.get(i);
+    const reason = reasons.get(i) || "";
+    const shown = (eff && eff.length) ? eff : (reason && !/^This was a vote on /.test(reason) ? [reason] : []);
+    rows.set(p, (rows.get(p) || []).concat([shown]));
   }
   return { rows, html };
 }
@@ -308,7 +315,13 @@ function check(src, sql, ledger) {
     // Colt OK'd (Dec 11, 2026) letting key batch 11 (migration 20270101001020, PR #1608) map
     // S. 240 on tribal_water_rights and S. 283 on illegal_fishing, keys that did not exist
     // when this ledger was written. Only those two lines are let through.
-    const KB11_LINES = new Set(["S. 240|119|tribal_water_rights", "S. 283|119|illegal_fishing"]);
+    const KB11_LINES = new Set([
+      "S. 240|119|tribal_water_rights", "S. 283|119|illegal_fishing",
+      // Later keys that did not exist when this ledger was written. Both mappings
+      // are real: S. 195 adds music tourism to Commerce travel-and-tourism duties,
+      // and S. 2403 sets ESOP retirement-plan valuation rules.
+      "S. 195|119|travel_tourism", "S. 2403|119|retirement_savings",
+    ]);
     for (const k of Object.keys(E.map)) if (!KB11_LINES.has(k) && k.startsWith(`${m.number}|${m.sitting}|`)) need(m.mappings.some((x) => x.key === k && x.decision === "line"), `${k}: a line on a pair the ledger does not write`);
   }
 
