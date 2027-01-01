@@ -3,6 +3,621 @@
  "changes": [
   {
    "date": "2027-01-01",
+   "pid": "adams_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "added",
+   "name": "Mary Adams",
+   "office": "North Dakota State Senator",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "andrianova_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "added",
+   "name": "Anastassiya Andrianova",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "bahl_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "removed",
+   "name": "Landon Bahl",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "barta_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "removed",
+   "name": "Jeff Barta",
+   "office": "North Dakota State Senator",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "brabandt_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "added",
+   "name": "Roger Brabandt",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "burckhard_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "removed",
+   "name": "Randy Burckhard",
+   "office": "North Dakota State Senator",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "collado_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "added",
+   "name": "Caleb Collado",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "corey_a_johnson_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "added",
+   "name": "Corey A. Johnson",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "corry_g_kenner_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "added",
+   "name": "Corry G. Kenner",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "davis_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "updated",
+   "name": "Jayme Davis",
+   "office": "North Dakota State Senator",
+   "seat": "North Dakota",
+   "fields": [
+    "office",
+    "position",
+    "party"
+   ],
+   "before": {
+    "office": "North Dakota State Representative",
+    "position": 2,
+    "party": null
+   },
+   "after": {
+    "office": "North Dakota State Senator",
+    "position": null,
+    "party": "D"
+   }
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "derenne_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "added",
+   "name": "Nicole Derenne",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "deslauriers_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "added",
+   "name": "Blaine DesLauriers",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "dobervich_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "removed",
+   "name": "Gretchen Dobervich",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "dockter_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "removed",
+   "name": "Jason Dockter",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "dronen_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "added",
+   "name": "Laura Dronen",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "fisher_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "updated",
+   "name": "Jay Fisher",
+   "office": "North Dakota State Senator",
+   "seat": "North Dakota",
+   "fields": [
+    "office",
+    "position",
+    "party"
+   ],
+   "before": {
+    "office": "North Dakota State Representative",
+    "position": 1,
+    "party": null
+   },
+   "after": {
+    "office": "North Dakota State Senator",
+    "position": null,
+    "party": "R"
+   }
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "garbel_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "added",
+   "name": "Laurie Garbel",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "goerger_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "added",
+   "name": "Terry Goerger",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "goldwyn_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "removed",
+   "name": "Adam Goldwyn",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "greg_vetter_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "added",
+   "name": "Greg Vetter",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "grindberg_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "removed",
+   "name": "Karen Grindberg",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "hatlestad_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "removed",
+   "name": "Patrick Hatlestad",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "heger_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "added",
+   "name": "Mike Heger",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "heidenreich_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "added",
+   "name": "Stacy Heidenreich",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "heilman_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "removed",
+   "name": "Matt Heilman",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "henderson_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "removed",
+   "name": "Donna Henderson",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "hoverson_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "removed",
+   "name": "Jeff Hoverson",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "ista_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "removed",
+   "name": "Zac Ista",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "johnson_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "removed",
+   "name": "Jorin Johnson",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "jon_lee_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "added",
+   "name": "Jon Lee",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "kasper_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "removed",
+   "name": "Jim Kasper",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "kathy_hogan",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "removed",
+   "name": "Kathy Hogan",
+   "office": "North Dakota State Senator",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "kenner_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "added",
+   "name": "Kristin Kenner",
+   "office": "North Dakota State Senator",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "klauzer_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "added",
+   "name": "Kylan Klauzer",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "klemin_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "removed",
+   "name": "Larry Klemin",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "lefor_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "removed",
+   "name": "Mike Lefor",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "marcellais_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "removed",
+   "name": "Richard Marcellais",
+   "office": "North Dakota State Senator",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "maughan_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "added",
+   "name": "Lukas Arthur Maughan",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "mcnally_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "removed",
+   "name": "Dustin McNally",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "mihalick_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "added",
+   "name": "Timothy Mihalick",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "murphy_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "removed",
+   "name": "Eric Murphy",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "poitra_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "added",
+   "name": "Duane Poitra",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "reed_m_johnson_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "added",
+   "name": "Reed M. Johnson",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "rios_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "removed",
+   "name": "Nico Rios",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "sauter_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "added",
+   "name": "Steve Sauter",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "schneider_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "updated",
+   "name": "Mary Schneider",
+   "office": "North Dakota State Senator",
+   "seat": "North Dakota",
+   "fields": [
+    "office",
+    "position",
+    "party"
+   ],
+   "before": {
+    "office": "North Dakota State Representative",
+    "position": 2,
+    "party": null
+   },
+   "after": {
+    "office": "North Dakota State Senator",
+    "position": null,
+    "party": "D"
+   }
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "schwan_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "added",
+   "name": "Brent Schwan",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "sharbono_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "added",
+   "name": "Doug Sharbono",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "shawn_kessel_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "added",
+   "name": "Shawn Kessel",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "skroch_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "removed",
+   "name": "Kathy Skroch",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "timmons_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "removed",
+   "name": "Kelby Timmons",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "tiongson_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "added",
+   "name": "Chris Tiongson",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "vanwinkle_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "removed",
+   "name": "Lori VanWinkle",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "vigesaa_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "removed",
+   "name": "Don Vigesaa",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "weston_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "removed",
+   "name": "Kent Weston",
+   "office": "North Dakota State Senator",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "wolsky_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "added",
+   "name": "Kevin Wolsky",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "york_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "added",
+   "name": "Tyler York",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2027-01-01",
    "pid": "atkins_de",
    "state": "delaware",
    "stateName": "Delaware",
@@ -9749,576 +10364,6 @@
    "stateName": "Kansas",
    "change": "added",
    "name": "Bill Bloom",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "bill_clifford_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Bill Clifford",
-   "office": "Kansas State Senator",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "bill_rhiley_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Bill Rhiley",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "bill_sutton_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Bill Sutton",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "blake_carpenter_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Blake Carpenter",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "bob_lewis_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Bob Lewis",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "brad_barrett_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Brad Barrett",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "brad_starnes_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Brad Starnes",
-   "office": "Kansas State Senator",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "brandon_woodard_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Brandon Woodard",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "brenda_dietrich_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Brenda Dietrich",
-   "office": "Kansas State Senator",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "brett_fairchild_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Brett Fairchild",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "brian_bergkamp_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Brian Bergkamp",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "brooklynne_mosley_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Brooklynne Mosley",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "carl_turner_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Carl Turner",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "carolyn_caiharr_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Carolyn Caiharr",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "caryn_tyson_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Caryn Tyson",
-   "office": "Kansas State Senator",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "charlotte_esau_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Charlotte Esau",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "chase_blasi_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Chase Blasi",
-   "office": "Kansas State Senator",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "chip_vanhouden_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Chip VanHouden",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "chris_croft_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Chris Croft",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "chuck_smith_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Chuck Smith",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "cindy_holscher",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Cindy Holscher",
-   "office": "Kansas State Senator",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "cindy_neighbor_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Cindy Neighbor",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "clarke_sanders_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Clarke Sanders",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "courtney_sappington_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Courtney Sappington",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "craig_bowser_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Craig Bowser",
-   "office": "Kansas State Senator",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "cyndi_howerton_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Cyndi Howerton",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "dale_helwig_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Dale Helwig",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "dan_goddard_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Dan Goddard",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "dan_hawkins_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Dan Hawkins",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "dan_osman_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Dan Osman",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "dave_buehler_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Dave Buehler",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "david_haley_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "David Haley",
-   "office": "Kansas State Senator",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "dawn_wolf_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Dawn Wolf",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "dinah_sykes_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Dinah Sykes",
-   "office": "Kansas State Senator",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "doug_blex_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Doug Blex",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "doug_shane_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Doug Shane",
-   "office": "Kansas State Senator",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "duane_droge_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Duane Droge",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "elaine_bowers_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Elaine Bowers",
-   "office": "Kansas State Senator",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "emil_bergquist_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Emil Bergquist",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "ethan_corson_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Ethan Corson",
-   "office": "Kansas State Senator",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "ford_carr_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Ford Carr",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "francis_awerkamp_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Francis Awerkamp",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "fred_gardner_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Fred Gardner",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "gary_white_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Gary White",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "greg_wilson_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Greg Wilson",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "heather_meyer_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Heather Meyer",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "henry_helgerson_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Henry Helgerson",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "jarrod_ousley_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Jarrod Ousley",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "jason_goetz_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Jason Goetz",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "jeffrey_klemp",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Jeffrey Klemp",
-   "office": "Kansas State Senator",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "jerry_stogsdill_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Jerry Stogsdill",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "jesse_borjon_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Jesse Borjon",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "jill_ward_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Jill Ward",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "jim_minnix_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Jim Minnix",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "jo_ella_hoye_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Jo Ella Hoye",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "joe_claeys_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Joe Claeys",
-   "office": "Kansas State Senator",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "joe_seiwert_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Joe Seiwert",
    "office": "Kansas State Representative",
    "seat": "Kansas"
   }
