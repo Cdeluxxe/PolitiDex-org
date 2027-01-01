@@ -529,6 +529,29 @@
   function resultScopeNote(kids) {
     return kids.some(resultInScope) ? '' : 'These results are from another term, so they do not count in this view.';
   }
+  function lobbyingSlotHtml(parent) {
+    return '<div class="pdxlb-slot" data-pdxlb-slot="' + esc(parent) + '"></div>';
+  }
+  function fillLobbyingSlots() {
+    var slots = document.querySelectorAll('[data-pdxlb-slot]');
+    if (!slots.length) return;
+    var api = window.PDXLobbyingContext;
+    if (!api || typeof api.load !== 'function') return;
+    api.load().then(function (doc) {
+      if (!doc) return;
+      slots.forEach(function (slot) {
+        if (slot.getAttribute('data-pdxlb-filled')) return;
+        var parent = slot.getAttribute('data-pdxlb-slot');
+        var topic = (doc.topics || []).filter(function (t) {
+          return (t.placements || []).some(function (p) { return p.profileParent === parent; });
+        })[0];
+        if (!topic) return;
+        if (api.css) api.css();
+        slot.innerHTML = api.topicHtml(topic);
+        slot.setAttribute('data-pdxlb-filled', '1');
+      });
+    });
+  }
   function resultsHtml(pid, parent) {
     var kids = resultChildren(pid, parent);
     if (!kids.length) return '';
@@ -536,7 +559,7 @@
     var g = resultRollup(pid, parent);
     return '<section class="pdxrc" data-pdxrc-parent="' + esc(parent) + '"><div class="pdxgap-sec-h" data-pdxgap-sec="results">Results promised</div>' +
       (g && typeof g.pct === 'number' ? '<p class="pdxrc-basis">' + esc(kids[0].parentLabel) + ' overall, with these results: ' + resultPctHtml(g.pct) + '</p>' : (resultScopeNote(kids) ? '<p class="pdxrc-basis">' + resultScopeNote(kids) + '</p>' : '')) +
-      kids.map(function (t) { return resultTopicHtml(pid, t); }).join('') + resultContextHtml(pid, parent) + '</section>';
+      kids.map(function (t) { return resultTopicHtml(pid, t); }).join('') + resultContextHtml(pid, parent) + lobbyingSlotHtml(parent) + '</section>';
   }
   // Compact child rows under the parent in the topic tree.
   function resultTreeHtml(pid, parent, attrs) {
@@ -1535,6 +1558,10 @@
   function boot() {
     try {
       wrapPositionMap();
+  if (typeof document !== 'undefined') {
+    var lobbyTries = 0;
+    var lobbyTimer = setInterval(function () { lobbyTries++; try { fillLobbyingSlots(); } catch (e) {} if (lobbyTries > 40) clearInterval(lobbyTimer); }, 1000);
+  }
       ensureCss();
       decorate(document);
       var pending = false;

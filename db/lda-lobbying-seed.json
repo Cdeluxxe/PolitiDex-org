@@ -1,5 +1,5 @@
 {
-  "_note": "Topics for scripts/gen-lda-lobbying.mjs. Each topic pulls Senate LDA filings (lda.gov API) whose specific-issue text matches search, keeps filings with an activity matching match, and groups clients. Positions are assigned only by the listed rules, which must match the filing text; otherwise 'Position not stated'.",
+  "_note": "Topics for scripts/gen-lda-lobbying.mjs. Each topic pulls Senate LDA filings (lda.gov API) whose specific-issue text matches search, keeps filings with an activity matching match, and groups clients. Positions are assigned only by textRules, which match the filing text; otherwise position not stated.",
   "fromYear": 2025,
   "toYear": 2026,
   "topics": [
@@ -11,12 +11,12 @@
       "issueCode": "TRD",
       "positions": [
         {
-          "key": "producers",
-          "label": "Domestic producers and producer groups"
+          "key": "for_tariffs",
+          "label": "Filing text supports tariffs or tariff increases"
         },
         {
-          "key": "importers",
-          "label": "Importers, retailers and users of imports"
+          "key": "against_tariffs",
+          "label": "Filing text opposes tariffs or asks for relief from them"
         },
         {
           "key": "unclear",
@@ -24,7 +24,22 @@
         }
       ],
       "clientSides": {},
-      "note": "One filing can cover several issues, so each amount is the total spending reported on filings that include tariff lobbying, not tariff-only spending. Groups show the kind of client, not a stated position for or against tariffs, unless the filing text says so."
+      "note": "One filing can cover several issues, so each amount is the total spending reported on filings that include tariff lobbying, not tariff-only spending. A client is placed on a side only where the specific-issue text of its filing says so; otherwise it is listed as position not stated. This panel is context and does not enter Word vs Action.",
+      "textRules": [
+        {
+          "position": "for_tariffs",
+          "pattern": "\\b(support|supports|supported|supporting|in favor of|favour of)\\b.{0,80}\\b(tariffs?|section 232)\\b"
+        },
+        {
+          "position": "against_tariffs",
+          "pattern": "\\b(oppose|opposes|opposed|opposing|against|relief from|exemption from|exemptions from)\\b.{0,80}\\b(tariffs?|section 232)\\b"
+        }
+      ],
+      "placements": [
+        {
+          "profileParent": "tariffs_growth"
+        }
+      ]
     },
     {
       "key": "hemp",
@@ -57,7 +72,5834 @@
         }
       ],
       "clientSides": {},
-      "note": "One filing can cover several issues, so each amount is the total spending reported on filings that mention hemp, not hemp-only spending. A client is placed on a side only where its filing text says so; otherwise it is listed as position not stated."
+      "note": "One filing can cover several issues, so each amount is the total spending reported on filings that mention hemp, not hemp-only spending. A client is placed on a side only where its filing text says so; otherwise it is listed as position not stated. This panel is context and does not enter Word vs Action.",
+      "industryChecks": [
+        {
+          "key": "pharma_medical",
+          "label": "Pharmaceutical or medical industry",
+          "pattern": "pharma|pharmaceutical|drug manufactur|biotech|medical device|medical industr|medicine|health care products|healthcare products"
+        }
+      ],
+      "record": {
+        "law": "Public Law 119-37",
+        "bill": "H.R. 5371",
+        "billTitle": "Continuing Appropriations, Agriculture, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2026",
+        "billPage": "/b/119/H.R.%205371",
+        "provision": "Division B, Title VII, Section 781",
+        "provisionText": "Sec. 781. Effective 365 days after the enactment of this Act, Section 297A of the Agricultural Marketing Act of 1946 (7 U.S.C. 1639o) is amended",
+        "limit": "0.4 milligrams combined total per container of total tetrahydrocannabinols (including tetrahydrocannabinolic acid) and other cannabinoids with similar effects",
+        "enacted": "2025-11-12",
+        "effectiveNote": "The enrolled text makes Section 781 effective 365 days after enactment. The President signed the Act on November 12, 2025.",
+        "textUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr5371enr/html/BILLS-119hr5371enr.htm",
+        "houseTextUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr5371eh/html/BILLS-119hr5371eh.htm",
+        "sponsor": {
+          "name": "Rep. Cole, Tom [R-OK-4]",
+          "pid": null,
+          "role": "Sponsor of the spending bill, H.R. 5371. The House-passed text of that bill did not contain the hemp provision."
+        },
+        "originNote": "The hemp redefinition is in the Senate amendment. The House-passed text (engrossed in House) does not mention hemp. The Senate passed the bill with that amendment on November 10, 2025 (roll 618), and the House agreed to the Senate amendment on November 12, 2025 (roll 285). No separate roll call on the hemp section is on file.",
+        "rolls": [
+          {
+            "chamber": "senate",
+            "roll": 618,
+            "date": "2025-11-11",
+            "question": "On Passage of the Bill H.R. 5371",
+            "result": "Bill Passed",
+            "totals": {
+              "yes": 60,
+              "no": 40,
+              "present": 0,
+              "not_voting": 0
+            },
+            "sourceUrl": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00618.htm",
+            "sourceLabel": "U.S. Senate (LIS roll-call vote)",
+            "note": "Senate passage of H.R. 5371 with the Senate amendment that added the hemp provision.",
+            "unlisted": 0,
+            "votes": {
+              "yes": [
+                {
+                  "pid": "angus_king",
+                  "name": "Angus King",
+                  "party": "I",
+                  "state": "ME"
+                },
+                {
+                  "pid": "ashley_moody",
+                  "name": "Ashley Moody",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "moreno",
+                  "name": "Bernie Moreno",
+                  "party": "R",
+                  "state": "OH"
+                },
+                {
+                  "pid": "cassidy",
+                  "name": "Bill Cassidy",
+                  "party": "R",
+                  "state": "LA"
+                },
+                {
+                  "pid": "hagerty",
+                  "name": "Bill Hagerty",
+                  "party": "R",
+                  "state": "TN"
+                },
+                {
+                  "pid": "cortez_masto",
+                  "name": "Catherine Cortez Masto",
+                  "party": "D",
+                  "state": "NV"
+                },
+                {
+                  "pid": "grassley",
+                  "name": "Chuck Grassley",
+                  "party": "R",
+                  "state": "IA"
+                },
+                {
+                  "pid": "hyde_smith",
+                  "name": "Cindy Hyde-Smith",
+                  "party": "R",
+                  "state": "MS"
+                },
+                {
+                  "pid": "lummis",
+                  "name": "Cynthia Lummis",
+                  "party": "R",
+                  "state": "WY"
+                },
+                {
+                  "pid": "dan_sullivan",
+                  "name": "Dan Sullivan",
+                  "party": "R",
+                  "state": "AK"
+                },
+                {
+                  "pid": "mccormick",
+                  "name": "David McCormick",
+                  "party": "R",
+                  "state": "PA"
+                },
+                {
+                  "pid": "deb_fischer",
+                  "name": "Deb Fischer",
+                  "party": "R",
+                  "state": "NE"
+                },
+                {
+                  "pid": "schmitt",
+                  "name": "Eric Schmitt",
+                  "party": "R",
+                  "state": "MO"
+                },
+                {
+                  "pid": "rosen",
+                  "name": "Jacky Rosen",
+                  "party": "D",
+                  "state": "NV"
+                },
+                {
+                  "pid": "jim_justice",
+                  "name": "James Justice",
+                  "party": "R",
+                  "state": "WV"
+                },
+                {
+                  "pid": "lankford",
+                  "name": "James Lankford",
+                  "party": "R",
+                  "state": "OK"
+                },
+                {
+                  "pid": "risch",
+                  "name": "James Risch",
+                  "party": "R",
+                  "state": "ID"
+                },
+                {
+                  "pid": "shaheen",
+                  "name": "Jeanne Shaheen",
+                  "party": "D",
+                  "state": "NH"
+                },
+                {
+                  "pid": "jerry_moran",
+                  "name": "Jerry Moran",
+                  "party": "R",
+                  "state": "KS"
+                },
+                {
+                  "pid": "banks",
+                  "name": "Jim Banks",
+                  "party": "R",
+                  "state": "IN"
+                },
+                {
+                  "pid": "barrasso",
+                  "name": "John Barrasso",
+                  "party": "R",
+                  "state": "WY"
+                },
+                {
+                  "pid": "boozman",
+                  "name": "John Boozman",
+                  "party": "R",
+                  "state": "AR"
+                },
+                {
+                  "pid": "john_cornyn",
+                  "name": "John Cornyn",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "curtis",
+                  "name": "John Curtis",
+                  "party": "R",
+                  "state": "UT"
+                },
+                {
+                  "pid": "fetterman",
+                  "name": "John Fetterman",
+                  "party": "D",
+                  "state": "PA"
+                },
+                {
+                  "pid": "hoeven",
+                  "name": "John Hoeven",
+                  "party": "R",
+                  "state": "ND"
+                },
+                {
+                  "pid": "kennedy_john",
+                  "name": "John Kennedy",
+                  "party": "R",
+                  "state": "LA"
+                },
+                {
+                  "pid": "thune",
+                  "name": "John Thune",
+                  "party": "R",
+                  "state": "SD"
+                },
+                {
+                  "pid": "jon_husted",
+                  "name": "Jon Husted",
+                  "party": "R",
+                  "state": "OH"
+                },
+                {
+                  "pid": "ernst",
+                  "name": "Joni Ernst",
+                  "party": "R",
+                  "state": "IA"
+                },
+                {
+                  "pid": "hawley",
+                  "name": "Josh Hawley",
+                  "party": "R",
+                  "state": "MO"
+                },
+                {
+                  "pid": "britt",
+                  "name": "Katie Britt",
+                  "party": "R",
+                  "state": "AL"
+                },
+                {
+                  "pid": "kevin_cramer",
+                  "name": "Kevin Cramer",
+                  "party": "R",
+                  "state": "ND"
+                },
+                {
+                  "pid": "graham",
+                  "name": "Lindsey Graham",
+                  "party": "R",
+                  "state": "SC"
+                },
+                {
+                  "pid": "murkowski",
+                  "name": "Lisa Murkowski",
+                  "party": "R",
+                  "state": "AK"
+                },
+                {
+                  "pid": "maggie_hassan",
+                  "name": "Maggie Hassan",
+                  "party": "D",
+                  "state": "NH"
+                },
+                {
+                  "pid": "mullin",
+                  "name": "Markwayne Mullin",
+                  "party": "R",
+                  "state": "OK"
+                },
+                {
+                  "pid": "blackburn",
+                  "name": "Marsha Blackburn",
+                  "party": "R",
+                  "state": "TN"
+                },
+                {
+                  "pid": "crapo",
+                  "name": "Mike Crapo",
+                  "party": "R",
+                  "state": "ID"
+                },
+                {
+                  "pid": "lee",
+                  "name": "Mike Lee",
+                  "party": "R",
+                  "state": "UT"
+                },
+                {
+                  "pid": "mike_rounds",
+                  "name": "Mike Rounds",
+                  "party": "R",
+                  "state": "SD"
+                },
+                {
+                  "pid": "mcconnell",
+                  "name": "Mitch McConnell",
+                  "party": "R",
+                  "state": "KY"
+                },
+                {
+                  "pid": "ricketts",
+                  "name": "Pete Ricketts",
+                  "party": "R",
+                  "state": "NE"
+                },
+                {
+                  "pid": "durbin",
+                  "name": "Richard Durbin",
+                  "party": "D",
+                  "state": "IL"
+                },
+                {
+                  "pid": "rick_scott",
+                  "name": "Rick Scott",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "roger_marshall",
+                  "name": "Roger Marshall",
+                  "party": "R",
+                  "state": "KS"
+                },
+                {
+                  "pid": "wicker",
+                  "name": "Roger Wicker",
+                  "party": "R",
+                  "state": "MS"
+                },
+                {
+                  "pid": "ron_johnson",
+                  "name": "Ron Johnson",
+                  "party": "R",
+                  "state": "WI"
+                },
+                {
+                  "pid": "capito",
+                  "name": "Shelley Capito",
+                  "party": "R",
+                  "state": "WV"
+                },
+                {
+                  "pid": "daines",
+                  "name": "Steve Daines",
+                  "party": "R",
+                  "state": "MT"
+                },
+                {
+                  "pid": "collins",
+                  "name": "Susan Collins",
+                  "party": "R",
+                  "state": "ME"
+                },
+                {
+                  "pid": "ted_budd",
+                  "name": "Ted Budd",
+                  "party": "R",
+                  "state": "NC"
+                },
+                {
+                  "pid": "cruz",
+                  "name": "Ted Cruz",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "tillis",
+                  "name": "Thomas Tillis",
+                  "party": "R",
+                  "state": "NC"
+                },
+                {
+                  "pid": "tim_scott",
+                  "name": "Tim Scott",
+                  "party": "R",
+                  "state": "SC"
+                },
+                {
+                  "pid": "sheehy",
+                  "name": "Tim Sheehy",
+                  "party": "R",
+                  "state": "MT"
+                },
+                {
+                  "pid": "kaine",
+                  "name": "Timothy Kaine",
+                  "party": "D",
+                  "state": "VA"
+                },
+                {
+                  "pid": "todd_young",
+                  "name": "Todd Young",
+                  "party": "R",
+                  "state": "IN"
+                },
+                {
+                  "pid": "cotton",
+                  "name": "Tom Cotton",
+                  "party": "R",
+                  "state": "AR"
+                },
+                {
+                  "pid": "tommy_tuberville",
+                  "name": "Tommy Tuberville",
+                  "party": "R",
+                  "state": "AL"
+                }
+              ],
+              "no": [
+                {
+                  "pid": "schiff",
+                  "name": "Adam Schiff",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "padilla",
+                  "name": "Alex Padilla",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "klobuchar",
+                  "name": "Amy Klobuchar",
+                  "party": "D",
+                  "state": "MN"
+                },
+                {
+                  "pid": "andy_kim",
+                  "name": "Andy Kim",
+                  "party": "D",
+                  "state": "NJ"
+                },
+                {
+                  "pid": "alsobrooks",
+                  "name": "Angela Alsobrooks",
+                  "party": "D",
+                  "state": "MD"
+                },
+                {
+                  "pid": "lujan",
+                  "name": "Ben Lujan",
+                  "party": "D",
+                  "state": "NM"
+                },
+                {
+                  "pid": "sanders",
+                  "name": "Bernie Sanders",
+                  "party": "I",
+                  "state": "VT"
+                },
+                {
+                  "pid": "schatz",
+                  "name": "Brian Schatz",
+                  "party": "D",
+                  "state": "HI"
+                },
+                {
+                  "pid": "schumer",
+                  "name": "Charles Schumer",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "van_hollen",
+                  "name": "Chris Van Hollen",
+                  "party": "D",
+                  "state": "MD"
+                },
+                {
+                  "pid": "coons",
+                  "name": "Christopher Coons",
+                  "party": "D",
+                  "state": "DE"
+                },
+                {
+                  "pid": "chris_murphy",
+                  "name": "Christopher Murphy",
+                  "party": "D",
+                  "state": "CT"
+                },
+                {
+                  "pid": "booker",
+                  "name": "Cory Booker",
+                  "party": "D",
+                  "state": "NJ"
+                },
+                {
+                  "pid": "markey",
+                  "name": "Edward Markey",
+                  "party": "D",
+                  "state": "MA"
+                },
+                {
+                  "pid": "slotkin",
+                  "name": "Elissa Slotkin",
+                  "party": "D",
+                  "state": "MI"
+                },
+                {
+                  "pid": "warren",
+                  "name": "Elizabeth Warren",
+                  "party": "D",
+                  "state": "MA"
+                },
+                {
+                  "pid": "peters",
+                  "name": "Gary Peters",
+                  "party": "D",
+                  "state": "MI"
+                },
+                {
+                  "pid": "merkley",
+                  "name": "Jeff Merkley",
+                  "party": "D",
+                  "state": "OR"
+                },
+                {
+                  "pid": "hickenlooper",
+                  "name": "John Hickenlooper",
+                  "party": "D",
+                  "state": "CO"
+                },
+                {
+                  "pid": "reed",
+                  "name": "John Reed",
+                  "party": "D",
+                  "state": "RI"
+                },
+                {
+                  "pid": "jon_ossoff",
+                  "name": "Jon Ossoff",
+                  "party": "D",
+                  "state": "GA"
+                },
+                {
+                  "pid": "gillibrand",
+                  "name": "Kirsten Gillibrand",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "blunt_rochester",
+                  "name": "Lisa Blunt Rochester",
+                  "party": "D",
+                  "state": "DE"
+                },
+                {
+                  "pid": "cantwell",
+                  "name": "Maria Cantwell",
+                  "party": "D",
+                  "state": "WA"
+                },
+                {
+                  "pid": "mark_kelly",
+                  "name": "Mark Kelly",
+                  "party": "D",
+                  "state": "AZ"
+                },
+                {
+                  "pid": "warner",
+                  "name": "Mark Warner",
+                  "party": "D",
+                  "state": "VA"
+                },
+                {
+                  "pid": "heinrich",
+                  "name": "Martin Heinrich",
+                  "party": "D",
+                  "state": "NM"
+                },
+                {
+                  "pid": "hirono",
+                  "name": "Mazie Hirono",
+                  "party": "D",
+                  "state": "HI"
+                },
+                {
+                  "pid": "bennet",
+                  "name": "Michael Bennet",
+                  "party": "D",
+                  "state": "CO"
+                },
+                {
+                  "pid": "murray",
+                  "name": "Patty Murray",
+                  "party": "D",
+                  "state": "WA"
+                },
+                {
+                  "pid": "welch",
+                  "name": "Peter Welch",
+                  "party": "D",
+                  "state": "VT"
+                },
+                {
+                  "pid": "rand_paul",
+                  "name": "Rand Paul",
+                  "party": "R",
+                  "state": "KY"
+                },
+                {
+                  "pid": "warnock",
+                  "name": "Raphael Warnock",
+                  "party": "D",
+                  "state": "GA"
+                },
+                {
+                  "pid": "blumenthal",
+                  "name": "Richard Blumenthal",
+                  "party": "D",
+                  "state": "CT"
+                },
+                {
+                  "pid": "wyden",
+                  "name": "Ron Wyden",
+                  "party": "D",
+                  "state": "OR"
+                },
+                {
+                  "pid": "gallego",
+                  "name": "Ruben Gallego",
+                  "party": "D",
+                  "state": "AZ"
+                },
+                {
+                  "pid": "whitehouse",
+                  "name": "Sheldon Whitehouse",
+                  "party": "D",
+                  "state": "RI"
+                },
+                {
+                  "pid": "tammy_baldwin",
+                  "name": "Tammy Baldwin",
+                  "party": "D",
+                  "state": "WI"
+                },
+                {
+                  "pid": "duckworth",
+                  "name": "Tammy Duckworth",
+                  "party": "D",
+                  "state": "IL"
+                },
+                {
+                  "pid": "tina_smith",
+                  "name": "Tina Smith",
+                  "party": "D",
+                  "state": "MN"
+                }
+              ]
+            }
+          },
+          {
+            "chamber": "house",
+            "roll": 285,
+            "date": "2025-11-13",
+            "question": "On Motion to Concur in the Senate Amendment",
+            "result": "Passed",
+            "totals": {
+              "yes": 222,
+              "no": 209,
+              "present": 0,
+              "not_voting": 2
+            },
+            "sourceUrl": "https://clerk.house.gov/evs/2025/roll285.xml",
+            "sourceLabel": "Office of the Clerk, U.S. House of Representatives",
+            "note": "House vote to agree to the Senate amendment, which included the hemp provision.",
+            "unlisted": 6,
+            "votes": {
+              "yes": [
+                {
+                  "pid": "aaron_bean",
+                  "name": "Aaron Bean",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "abraham_hamadeh",
+                  "name": "Abraham Hamadeh",
+                  "party": "R",
+                  "state": "AZ"
+                },
+                {
+                  "pid": "adam_gray",
+                  "name": "Adam Gray",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "addison_mcdowell",
+                  "name": "Addison McDowell",
+                  "party": "R",
+                  "state": "NC"
+                },
+                {
+                  "pid": "adrian_smith",
+                  "name": "Adrian Smith",
+                  "party": "R",
+                  "state": "NE"
+                },
+                {
+                  "pid": "andrew_clyde",
+                  "name": "Andrew Clyde",
+                  "party": "R",
+                  "state": "GA"
+                },
+                {
+                  "pid": "garbarino",
+                  "name": "Andrew Garbarino",
+                  "party": "R",
+                  "state": "NY"
+                },
+                {
+                  "pid": "andrew_ogles",
+                  "name": "Andrew Ogles",
+                  "party": "R",
+                  "state": "TN"
+                },
+                {
+                  "pid": "andy_barr",
+                  "name": "Andy Barr",
+                  "party": "R",
+                  "state": "KY"
+                },
+                {
+                  "pid": "andy_biggs",
+                  "name": "Andy Biggs",
+                  "party": "R",
+                  "state": "AZ"
+                },
+                {
+                  "pid": "andy_harris",
+                  "name": "Andy Harris",
+                  "party": "R",
+                  "state": "MD"
+                },
+                {
+                  "pid": "ann_wagner",
+                  "name": "Ann Wagner",
+                  "party": "R",
+                  "state": "MO"
+                },
+                {
+                  "pid": "luna",
+                  "name": "Anna Paulina Luna",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "ashley_hinson",
+                  "name": "Ashley Hinson",
+                  "party": "R",
+                  "state": "IA"
+                },
+                {
+                  "pid": "pfluger",
+                  "name": "August Pfluger",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "austin_scott",
+                  "name": "Austin Scott",
+                  "party": "R",
+                  "state": "GA"
+                },
+                {
+                  "pid": "barry_loudermilk",
+                  "name": "Barry Loudermilk",
+                  "party": "R",
+                  "state": "GA"
+                },
+                {
+                  "pid": "barry_moore",
+                  "name": "Barry Moore",
+                  "party": "R",
+                  "state": "AL"
+                },
+                {
+                  "pid": "ben_cline",
+                  "name": "Ben Cline",
+                  "party": "R",
+                  "state": "VA"
+                },
+                {
+                  "pid": "beth_van_duyne",
+                  "name": "Beth Van Duyne",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "bill_huizenga",
+                  "name": "Bill Huizenga",
+                  "party": "R",
+                  "state": "MI"
+                },
+                {
+                  "pid": "bmoore",
+                  "name": "Blake Moore",
+                  "party": "R",
+                  "state": "UT"
+                },
+                {
+                  "pid": "brad_finstad",
+                  "name": "Brad Finstad",
+                  "party": "R",
+                  "state": "MN"
+                },
+                {
+                  "pid": "brad_knott",
+                  "name": "Brad Knott",
+                  "party": "R",
+                  "state": "NC"
+                },
+                {
+                  "pid": "brandon_gill",
+                  "name": "Brandon Gill",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "guthrie",
+                  "name": "Brett Guthrie",
+                  "party": "R",
+                  "state": "KY"
+                },
+                {
+                  "pid": "brian_babin",
+                  "name": "Brian Babin",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "fitzpatrick",
+                  "name": "Brian Fitzpatrick",
+                  "party": "R",
+                  "state": "PA"
+                },
+                {
+                  "pid": "brian_jack",
+                  "name": "Brian Jack",
+                  "party": "R",
+                  "state": "GA"
+                },
+                {
+                  "pid": "brian_mast",
+                  "name": "Brian Mast",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "bruce_westerman",
+                  "name": "Bruce Westerman",
+                  "party": "R",
+                  "state": "AR"
+                },
+                {
+                  "pid": "bryan_steil",
+                  "name": "Bryan Steil",
+                  "party": "R",
+                  "state": "WI"
+                },
+                {
+                  "pid": "owens",
+                  "name": "Burgess Owens",
+                  "party": "R",
+                  "state": "UT"
+                },
+                {
+                  "pid": "donalds",
+                  "name": "Byron Donalds",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "carlos_gimenez",
+                  "name": "Carlos Gimenez",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "carol_miller",
+                  "name": "Carol Miller",
+                  "party": "R",
+                  "state": "WV"
+                },
+                {
+                  "pid": "maloy",
+                  "name": "Celeste Maloy",
+                  "party": "R",
+                  "state": "UT"
+                },
+                {
+                  "pid": "chuck_fleischmann",
+                  "name": "Charles Fleischmann",
+                  "party": "R",
+                  "state": "TN"
+                },
+                {
+                  "pid": "chip_roy",
+                  "name": "Chip Roy",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "chris_smith",
+                  "name": "Christopher Smith",
+                  "party": "R",
+                  "state": "NJ"
+                },
+                {
+                  "pid": "charles_chuck_edwards",
+                  "name": "Chuck Edwards",
+                  "party": "R",
+                  "state": "NC"
+                },
+                {
+                  "pid": "claudia_tenney",
+                  "name": "Claudia Tenney",
+                  "party": "R",
+                  "state": "NY"
+                },
+                {
+                  "pid": "clay_higgins",
+                  "name": "Clay Higgins",
+                  "party": "R",
+                  "state": "LA"
+                },
+                {
+                  "pid": "cliff_bentz",
+                  "name": "Cliff Bentz",
+                  "party": "R",
+                  "state": "OR"
+                },
+                {
+                  "pid": "cory_mills",
+                  "name": "Cory Mills",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "craig_goldman",
+                  "name": "Craig Goldman",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "dale_strong",
+                  "name": "Dale Strong",
+                  "party": "R",
+                  "state": "AL"
+                },
+                {
+                  "pid": "dan_crenshaw",
+                  "name": "Dan Crenshaw",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "dan_newhouse",
+                  "name": "Dan Newhouse",
+                  "party": "R",
+                  "state": "WA"
+                },
+                {
+                  "pid": "daniel_meuser",
+                  "name": "Daniel Meuser",
+                  "party": "R",
+                  "state": "PA"
+                },
+                {
+                  "pid": "daniel_webster",
+                  "name": "Daniel Webster",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "darin_lahood",
+                  "name": "Darin LaHood",
+                  "party": "R",
+                  "state": "IL"
+                },
+                {
+                  "pid": "darrell_issa",
+                  "name": "Darrell Issa",
+                  "party": "R",
+                  "state": "CA"
+                },
+                {
+                  "pid": "david_joyce",
+                  "name": "David Joyce",
+                  "party": "R",
+                  "state": "OH"
+                },
+                {
+                  "pid": "david_kustoff",
+                  "name": "David Kustoff",
+                  "party": "R",
+                  "state": "TN"
+                },
+                {
+                  "pid": "david_rouzer",
+                  "name": "David Rouzer",
+                  "party": "R",
+                  "state": "NC"
+                },
+                {
+                  "pid": "david_schweikert",
+                  "name": "David Schweikert",
+                  "party": "R",
+                  "state": "AZ"
+                },
+                {
+                  "pid": "david_taylor",
+                  "name": "David Taylor",
+                  "party": "R",
+                  "state": "OH"
+                },
+                {
+                  "pid": "david_valadao",
+                  "name": "David Valadao",
+                  "party": "R",
+                  "state": "CA"
+                },
+                {
+                  "pid": "derek_schmidt",
+                  "name": "Derek Schmidt",
+                  "party": "R",
+                  "state": "KS"
+                },
+                {
+                  "pid": "derrick_van_orden",
+                  "name": "Derrick Van Orden",
+                  "party": "R",
+                  "state": "WI"
+                },
+                {
+                  "pid": "diana_harshbarger",
+                  "name": "Diana Harshbarger",
+                  "party": "R",
+                  "state": "TN"
+                },
+                {
+                  "pid": "don_bacon",
+                  "name": "Don Bacon",
+                  "party": "R",
+                  "state": "NE"
+                },
+                {
+                  "pid": "don_davis",
+                  "name": "Donald Davis",
+                  "party": "D",
+                  "state": "NC"
+                },
+                {
+                  "pid": "dusty_johnson",
+                  "name": "Dusty Johnson",
+                  "party": "R",
+                  "state": "SD"
+                },
+                {
+                  "pid": "buddy_carter",
+                  "name": "Earl Carter",
+                  "party": "R",
+                  "state": "GA"
+                },
+                {
+                  "pid": "eli_crane",
+                  "name": "Elijah Crane",
+                  "party": "R",
+                  "state": "AZ"
+                },
+                {
+                  "pid": "stefanik",
+                  "name": "Elise Stefanik",
+                  "party": "R",
+                  "state": "NY"
+                },
+                {
+                  "pid": "eric_burlison",
+                  "name": "Eric Burlison",
+                  "party": "R",
+                  "state": "MO"
+                },
+                {
+                  "pid": "rick_crawford",
+                  "name": "Eric Crawford",
+                  "party": "R",
+                  "state": "AR"
+                },
+                {
+                  "pid": "erin_houchin",
+                  "name": "Erin Houchin",
+                  "party": "R",
+                  "state": "IN"
+                },
+                {
+                  "pid": "frank_lucas",
+                  "name": "Frank Lucas",
+                  "party": "R",
+                  "state": "OK"
+                },
+                {
+                  "pid": "gabe_evans",
+                  "name": "Gabe Evans",
+                  "party": "R",
+                  "state": "CO"
+                },
+                {
+                  "pid": "gary_palmer",
+                  "name": "Gary Palmer",
+                  "party": "R",
+                  "state": "AL"
+                },
+                {
+                  "pid": "glenn_grothman",
+                  "name": "Glenn Grothman",
+                  "party": "R",
+                  "state": "WI"
+                },
+                {
+                  "pid": "glenn_thompson",
+                  "name": "Glenn Thompson",
+                  "party": "R",
+                  "state": "PA"
+                },
+                {
+                  "pid": "gregory_murphy",
+                  "name": "Gregory Murphy",
+                  "party": "R",
+                  "state": "NC"
+                },
+                {
+                  "pid": "gus_bilirakis",
+                  "name": "Gus Bilirakis",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "guy_reschenthaler",
+                  "name": "Guy Reschenthaler",
+                  "party": "R",
+                  "state": "PA"
+                },
+                {
+                  "pid": "h_griffith",
+                  "name": "H. Griffith",
+                  "party": "R",
+                  "state": "VA"
+                },
+                {
+                  "pid": "hal_rogers",
+                  "name": "Harold Rogers",
+                  "party": "R",
+                  "state": "KY"
+                },
+                {
+                  "pid": "harriet_hageman",
+                  "name": "Harriet Hageman",
+                  "party": "R",
+                  "state": "WY"
+                },
+                {
+                  "pid": "henry_cuellar",
+                  "name": "Henry Cuellar",
+                  "party": "D",
+                  "state": "TX"
+                },
+                {
+                  "pid": "french_hill",
+                  "name": "J. Hill",
+                  "party": "R",
+                  "state": "AR"
+                },
+                {
+                  "pid": "jack_bergman",
+                  "name": "Jack Bergman",
+                  "party": "R",
+                  "state": "MI"
+                },
+                {
+                  "pid": "jake_ellzey",
+                  "name": "Jake Ellzey",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "james_baird",
+                  "name": "James Baird",
+                  "party": "R",
+                  "state": "IN"
+                },
+                {
+                  "pid": "comer",
+                  "name": "James Comer",
+                  "party": "R",
+                  "state": "KY"
+                },
+                {
+                  "pid": "jared_golden",
+                  "name": "Jared Golden",
+                  "party": "D",
+                  "state": "ME"
+                },
+                {
+                  "pid": "jason_smith",
+                  "name": "Jason Smith",
+                  "party": "R",
+                  "state": "MO"
+                },
+                {
+                  "pid": "jay_obernolte",
+                  "name": "Jay Obernolte",
+                  "party": "R",
+                  "state": "CA"
+                },
+                {
+                  "pid": "jeff_crank",
+                  "name": "Jeff Crank",
+                  "party": "R",
+                  "state": "CO"
+                },
+                {
+                  "pid": "jeff_hurd",
+                  "name": "Jeff Hurd",
+                  "party": "R",
+                  "state": "CO"
+                },
+                {
+                  "pid": "jefferson_shreve",
+                  "name": "Jefferson Shreve",
+                  "party": "R",
+                  "state": "IN"
+                },
+                {
+                  "pid": "jefferson_van_drew",
+                  "name": "Jefferson Van Drew",
+                  "party": "R",
+                  "state": "NJ"
+                },
+                {
+                  "pid": "jennifer_kiggans",
+                  "name": "Jennifer Kiggans",
+                  "party": "R",
+                  "state": "VA"
+                },
+                {
+                  "pid": "jim_jordan",
+                  "name": "Jim Jordan",
+                  "party": "R",
+                  "state": "OH"
+                },
+                {
+                  "pid": "jimmy_patronis",
+                  "name": "Jimmy Patronis",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "arrington",
+                  "name": "Jodey Arrington",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "joe_wilson",
+                  "name": "Joe Wilson",
+                  "party": "R",
+                  "state": "SC"
+                },
+                {
+                  "pid": "john_carter",
+                  "name": "John Carter",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "john_james",
+                  "name": "John James",
+                  "party": "R",
+                  "state": "MI"
+                },
+                {
+                  "pid": "john_joyce",
+                  "name": "John Joyce",
+                  "party": "R",
+                  "state": "PA"
+                },
+                {
+                  "pid": "john_mcguire",
+                  "name": "John McGuire",
+                  "party": "R",
+                  "state": "VA"
+                },
+                {
+                  "pid": "john_moolenaar",
+                  "name": "John Moolenaar",
+                  "party": "R",
+                  "state": "MI"
+                },
+                {
+                  "pid": "john_rose",
+                  "name": "John Rose",
+                  "party": "R",
+                  "state": "TN"
+                },
+                {
+                  "pid": "john_rutherford",
+                  "name": "John Rutherford",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "josh_brecheen",
+                  "name": "Josh Brecheen",
+                  "party": "R",
+                  "state": "OK"
+                },
+                {
+                  "pid": "juan_ciscomani",
+                  "name": "Juan Ciscomani",
+                  "party": "R",
+                  "state": "AZ"
+                },
+                {
+                  "pid": "julia_letlow",
+                  "name": "Julia Letlow",
+                  "party": "R",
+                  "state": "LA"
+                },
+                {
+                  "pid": "julie_fedorchak",
+                  "name": "Julie Fedorchak",
+                  "party": "R",
+                  "state": "ND"
+                },
+                {
+                  "pid": "kat_cammack",
+                  "name": "Kat Cammack",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "keith_self",
+                  "name": "Keith Self",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "ken_calvert",
+                  "name": "Ken Calvert",
+                  "party": "R",
+                  "state": "CA"
+                },
+                {
+                  "pid": "kevin_hern",
+                  "name": "Kevin Hern",
+                  "party": "R",
+                  "state": "OK"
+                },
+                {
+                  "pid": "kevin_kiley",
+                  "name": "Kevin Kiley",
+                  "party": "R",
+                  "state": "CA"
+                },
+                {
+                  "pid": "lance_gooden",
+                  "name": "Lance Gooden",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "laurel_lee",
+                  "name": "Laurel Lee",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "boebert",
+                  "name": "Lauren Boebert",
+                  "party": "R",
+                  "state": "CO"
+                },
+                {
+                  "pid": "mcclain",
+                  "name": "Lisa McClain",
+                  "party": "R",
+                  "state": "MI"
+                },
+                {
+                  "pid": "lloyd_smucker",
+                  "name": "Lloyd Smucker",
+                  "party": "R",
+                  "state": "PA"
+                },
+                {
+                  "pid": "maria_salazar",
+                  "name": "Maria Salazar",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "mariannette_miller_meeks",
+                  "name": "Mariannette Miller-Meeks",
+                  "party": "R",
+                  "state": "IA"
+                },
+                {
+                  "pid": "marie_gluesenkamp_perez",
+                  "name": "Marie Perez",
+                  "party": "D",
+                  "state": "WA"
+                },
+                {
+                  "pid": "mario_diaz_balart",
+                  "name": "Mario Diaz-Balart",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "mtg",
+                  "name": "Marjorie Greene",
+                  "party": "R",
+                  "state": "GA"
+                },
+                {
+                  "pid": "mark_alford",
+                  "name": "Mark Alford",
+                  "party": "R",
+                  "state": "MO"
+                },
+                {
+                  "pid": "mark_amodei",
+                  "name": "Mark Amodei",
+                  "party": "R",
+                  "state": "NV"
+                },
+                {
+                  "pid": "mark_harris",
+                  "name": "Mark Harris",
+                  "party": "R",
+                  "state": "NC"
+                },
+                {
+                  "pid": "mark_messmer",
+                  "name": "Mark Messmer",
+                  "party": "R",
+                  "state": "IN"
+                },
+                {
+                  "pid": "marlin_stutzman",
+                  "name": "Marlin Stutzman",
+                  "party": "R",
+                  "state": "IN"
+                },
+                {
+                  "pid": "mary_miller",
+                  "name": "Mary Miller",
+                  "party": "R",
+                  "state": "IL"
+                },
+                {
+                  "pid": "max_miller",
+                  "name": "Max Miller",
+                  "party": "R",
+                  "state": "OH"
+                },
+                {
+                  "pid": "michael_baumgartner",
+                  "name": "Michael Baumgartner",
+                  "party": "R",
+                  "state": "WA"
+                },
+                {
+                  "pid": "michael_cloud",
+                  "name": "Michael Cloud",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "michael_guest",
+                  "name": "Michael Guest",
+                  "party": "R",
+                  "state": "MS"
+                },
+                {
+                  "pid": "mike_lawler",
+                  "name": "Michael Lawler",
+                  "party": "R",
+                  "state": "NY"
+                },
+                {
+                  "pid": "michael_rulli",
+                  "name": "Michael Rulli",
+                  "party": "R",
+                  "state": "OH"
+                },
+                {
+                  "pid": "mike_simpson",
+                  "name": "Michael Simpson",
+                  "party": "R",
+                  "state": "ID"
+                },
+                {
+                  "pid": "michael_turner",
+                  "name": "Michael Turner",
+                  "party": "R",
+                  "state": "OH"
+                },
+                {
+                  "pid": "michelle_fischbach",
+                  "name": "Michelle Fischbach",
+                  "party": "R",
+                  "state": "MN"
+                },
+                {
+                  "pid": "mike_bost",
+                  "name": "Mike Bost",
+                  "party": "R",
+                  "state": "IL"
+                },
+                {
+                  "pid": "mike_carey",
+                  "name": "Mike Carey",
+                  "party": "R",
+                  "state": "OH"
+                },
+                {
+                  "pid": "mike_collins",
+                  "name": "Mike Collins",
+                  "party": "R",
+                  "state": "GA"
+                },
+                {
+                  "pid": "mike_ezell",
+                  "name": "Mike Ezell",
+                  "party": "R",
+                  "state": "MS"
+                },
+                {
+                  "pid": "mike_flood",
+                  "name": "Mike Flood",
+                  "party": "R",
+                  "state": "NE"
+                },
+                {
+                  "pid": "mike_haridopolos",
+                  "name": "Mike Haridopolos",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "mike_johnson",
+                  "name": "Mike Johnson",
+                  "party": "R",
+                  "state": "LA"
+                },
+                {
+                  "pid": "mike_kelly",
+                  "name": "Mike Kelly",
+                  "party": "R",
+                  "state": "PA"
+                },
+                {
+                  "pid": "kennedy",
+                  "name": "Mike Kennedy",
+                  "party": "R",
+                  "state": "UT"
+                },
+                {
+                  "pid": "mike_rogers_al",
+                  "name": "Mike Rogers",
+                  "party": "R",
+                  "state": "AL"
+                },
+                {
+                  "pid": "monica_de_la_cruz",
+                  "name": "Monica De La Cruz",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "morgan_luttrell",
+                  "name": "Morgan Luttrell",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "nancy_mace",
+                  "name": "Nancy Mace",
+                  "party": "R",
+                  "state": "SC"
+                },
+                {
+                  "pid": "nathaniel_moran",
+                  "name": "Nathaniel Moran",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "neal_dunn",
+                  "name": "Neal Dunn",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "nicholas_begich",
+                  "name": "Nicholas Begich",
+                  "party": "R",
+                  "state": "AK"
+                },
+                {
+                  "pid": "nicholas_langworthy",
+                  "name": "Nicholas Langworthy",
+                  "party": "R",
+                  "state": "NY"
+                },
+                {
+                  "pid": "nicolas_lalota",
+                  "name": "Nick LaLota",
+                  "party": "R",
+                  "state": "NY"
+                },
+                {
+                  "pid": "nicole_malliotakis",
+                  "name": "Nicole Malliotakis",
+                  "party": "R",
+                  "state": "NY"
+                },
+                {
+                  "pid": "pat_fallon",
+                  "name": "Pat Fallon",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "pat_harrigan",
+                  "name": "Pat Harrigan",
+                  "party": "R",
+                  "state": "NC"
+                },
+                {
+                  "pid": "paul_gosar",
+                  "name": "Paul Gosar",
+                  "party": "R",
+                  "state": "AZ"
+                },
+                {
+                  "pid": "pete_sessions",
+                  "name": "Pete Sessions",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "pete_stauber",
+                  "name": "Pete Stauber",
+                  "party": "R",
+                  "state": "MN"
+                },
+                {
+                  "pid": "ralph_norman",
+                  "name": "Ralph Norman",
+                  "party": "R",
+                  "state": "SC"
+                },
+                {
+                  "pid": "randy_feenstra",
+                  "name": "Randy Feenstra",
+                  "party": "R",
+                  "state": "IA"
+                },
+                {
+                  "pid": "rfine",
+                  "name": "Randy Fine",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "randy_weber",
+                  "name": "Randy Weber",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "hudson",
+                  "name": "Richard Hudson",
+                  "party": "R",
+                  "state": "NC"
+                },
+                {
+                  "pid": "rich_mccormick",
+                  "name": "Richard McCormick",
+                  "party": "R",
+                  "state": "GA"
+                },
+                {
+                  "pid": "rick_allen",
+                  "name": "Rick Allen",
+                  "party": "R",
+                  "state": "GA"
+                },
+                {
+                  "pid": "riley_moore",
+                  "name": "Riley Moore",
+                  "party": "R",
+                  "state": "WV"
+                },
+                {
+                  "pid": "robert_aderholt",
+                  "name": "Robert Aderholt",
+                  "party": "R",
+                  "state": "AL"
+                },
+                {
+                  "pid": "rob_bresnahan",
+                  "name": "Robert Bresnahan",
+                  "party": "R",
+                  "state": "PA"
+                },
+                {
+                  "pid": "robert_latta",
+                  "name": "Robert Latta",
+                  "party": "R",
+                  "state": "OH"
+                },
+                {
+                  "pid": "robert_onder",
+                  "name": "Robert Onder",
+                  "party": "R",
+                  "state": "MO"
+                },
+                {
+                  "pid": "robert_wittman",
+                  "name": "Robert Wittman",
+                  "party": "R",
+                  "state": "VA"
+                },
+                {
+                  "pid": "roger_williams",
+                  "name": "Roger Williams",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "ron_estes",
+                  "name": "Ron Estes",
+                  "party": "R",
+                  "state": "KS"
+                },
+                {
+                  "pid": "ronny_jackson",
+                  "name": "Ronny Jackson",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "rudy_yakym",
+                  "name": "Rudy Yakym",
+                  "party": "R",
+                  "state": "IN"
+                },
+                {
+                  "pid": "russ_fulcher",
+                  "name": "Russ Fulcher",
+                  "party": "R",
+                  "state": "ID"
+                },
+                {
+                  "pid": "russell_fry",
+                  "name": "Russell Fry",
+                  "party": "R",
+                  "state": "SC"
+                },
+                {
+                  "pid": "ryan_mackenzie",
+                  "name": "Ryan Mackenzie",
+                  "party": "R",
+                  "state": "PA"
+                },
+                {
+                  "pid": "ryan_zinke",
+                  "name": "Ryan Zinke",
+                  "party": "R",
+                  "state": "MT"
+                },
+                {
+                  "pid": "sam_graves",
+                  "name": "Sam Graves",
+                  "party": "R",
+                  "state": "MO"
+                },
+                {
+                  "pid": "scott_desjarlais",
+                  "name": "Scott DesJarlais",
+                  "party": "R",
+                  "state": "TN"
+                },
+                {
+                  "pid": "scott_fitzgerald",
+                  "name": "Scott Fitzgerald",
+                  "party": "R",
+                  "state": "WI"
+                },
+                {
+                  "pid": "c_franklin",
+                  "name": "Scott Franklin",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "scott_perry",
+                  "name": "Scott Perry",
+                  "party": "R",
+                  "state": "PA"
+                },
+                {
+                  "pid": "sheri_biggs",
+                  "name": "Sheri Biggs",
+                  "party": "R",
+                  "state": "SC"
+                },
+                {
+                  "pid": "stephanie_bice",
+                  "name": "Stephanie Bice",
+                  "party": "R",
+                  "state": "OK"
+                },
+                {
+                  "pid": "scalise",
+                  "name": "Steve Scalise",
+                  "party": "R",
+                  "state": "LA"
+                },
+                {
+                  "pid": "steve_womack",
+                  "name": "Steve Womack",
+                  "party": "R",
+                  "state": "AR"
+                },
+                {
+                  "pid": "thomas_kean",
+                  "name": "Thomas Kean",
+                  "party": "R",
+                  "state": "NJ"
+                },
+                {
+                  "pid": "tom_suozzi",
+                  "name": "Thomas Suozzi",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "thomas_tiffany",
+                  "name": "Thomas Tiffany",
+                  "party": "R",
+                  "state": "WI"
+                },
+                {
+                  "pid": "tim_burchett",
+                  "name": "Tim Burchett",
+                  "party": "R",
+                  "state": "TN"
+                },
+                {
+                  "pid": "tim_moore",
+                  "name": "Tim Moore",
+                  "party": "R",
+                  "state": "NC"
+                },
+                {
+                  "pid": "walberg",
+                  "name": "Tim Walberg",
+                  "party": "R",
+                  "state": "MI"
+                },
+                {
+                  "pid": "tom_barrett",
+                  "name": "Tom Barrett",
+                  "party": "R",
+                  "state": "MI"
+                },
+                {
+                  "pid": "tom_cole",
+                  "name": "Tom Cole",
+                  "party": "R",
+                  "state": "OK"
+                },
+                {
+                  "pid": "emmer",
+                  "name": "Tom Emmer",
+                  "party": "R",
+                  "state": "MN"
+                },
+                {
+                  "pid": "tom_mcclintock",
+                  "name": "Tom McClintock",
+                  "party": "R",
+                  "state": "CA"
+                },
+                {
+                  "pid": "tony_wied",
+                  "name": "Tony Wied",
+                  "party": "R",
+                  "state": "WI"
+                },
+                {
+                  "pid": "tracey_mann",
+                  "name": "Tracey Mann",
+                  "party": "R",
+                  "state": "KS"
+                },
+                {
+                  "pid": "trent_kelly",
+                  "name": "Trent Kelly",
+                  "party": "R",
+                  "state": "MS"
+                },
+                {
+                  "pid": "troy_balderson",
+                  "name": "Troy Balderson",
+                  "party": "R",
+                  "state": "OH"
+                },
+                {
+                  "pid": "troy_downing",
+                  "name": "Troy Downing",
+                  "party": "R",
+                  "state": "MT"
+                },
+                {
+                  "pid": "troy_nehls",
+                  "name": "Troy Nehls",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "vern_buchanan",
+                  "name": "Vern Buchanan",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "victoria_spartz",
+                  "name": "Victoria Spartz",
+                  "party": "R",
+                  "state": "IN"
+                },
+                {
+                  "pid": "vince_fong",
+                  "name": "Vince Fong",
+                  "party": "R",
+                  "state": "CA"
+                },
+                {
+                  "pid": "foxx",
+                  "name": "Virginia Foxx",
+                  "party": "R",
+                  "state": "NC"
+                },
+                {
+                  "pid": "warren_davidson",
+                  "name": "Warren Davidson",
+                  "party": "R",
+                  "state": "OH"
+                },
+                {
+                  "pid": "wesley_hunt",
+                  "name": "Wesley Hunt",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "william_timmons",
+                  "name": "William Timmons",
+                  "party": "R",
+                  "state": "SC"
+                },
+                {
+                  "pid": "young_kim",
+                  "name": "Young Kim",
+                  "party": "R",
+                  "state": "CA"
+                },
+                {
+                  "pid": "zach_nunn",
+                  "name": "Zachary Nunn",
+                  "party": "R",
+                  "state": "IA"
+                }
+              ],
+              "no": [
+                {
+                  "pid": "adam_smith",
+                  "name": "Adam Smith",
+                  "party": "D",
+                  "state": "WA"
+                },
+                {
+                  "pid": "adelita_grijalva",
+                  "name": "Adelita Grijalva",
+                  "party": "D",
+                  "state": "AZ"
+                },
+                {
+                  "pid": "adriano_espaillat",
+                  "name": "Adriano Espaillat",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "al_green",
+                  "name": "Al Green",
+                  "party": "D",
+                  "state": "TX"
+                },
+                {
+                  "pid": "aoc",
+                  "name": "Alexandria Ocasio-Cortez",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "alma_adams",
+                  "name": "Alma Adams",
+                  "party": "D",
+                  "state": "NC"
+                },
+                {
+                  "pid": "ami_bera",
+                  "name": "Ami Bera",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "andrea_salinas",
+                  "name": "Andrea Salinas",
+                  "party": "D",
+                  "state": "OR"
+                },
+                {
+                  "pid": "andre_carson",
+                  "name": "André Carson",
+                  "party": "D",
+                  "state": "IN"
+                },
+                {
+                  "pid": "angie_craig",
+                  "name": "Angie Craig",
+                  "party": "D",
+                  "state": "MN"
+                },
+                {
+                  "pid": "april_mcclain_delaney",
+                  "name": "April McClain Delaney",
+                  "party": "D",
+                  "state": "MD"
+                },
+                {
+                  "pid": "ayanna_pressley",
+                  "name": "Ayanna Pressley",
+                  "party": "D",
+                  "state": "MA"
+                },
+                {
+                  "pid": "becca_balint",
+                  "name": "Becca Balint",
+                  "party": "D",
+                  "state": "VT"
+                },
+                {
+                  "pid": "bennie_thompson",
+                  "name": "Bennie Thompson",
+                  "party": "D",
+                  "state": "MS"
+                },
+                {
+                  "pid": "betty_mccollum",
+                  "name": "Betty McCollum",
+                  "party": "D",
+                  "state": "MN"
+                },
+                {
+                  "pid": "bill_foster",
+                  "name": "Bill Foster",
+                  "party": "D",
+                  "state": "IL"
+                },
+                {
+                  "pid": "brad_sherman",
+                  "name": "Brad Sherman",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "brad_schneider",
+                  "name": "Bradley Schneider",
+                  "party": "D",
+                  "state": "IL"
+                },
+                {
+                  "pid": "brendan_boyle",
+                  "name": "Brendan Boyle",
+                  "party": "D",
+                  "state": "PA"
+                },
+                {
+                  "pid": "brittany_pettersen",
+                  "name": "Brittany Pettersen",
+                  "party": "D",
+                  "state": "CO"
+                },
+                {
+                  "pid": "chellie_pingree",
+                  "name": "Chellie Pingree",
+                  "party": "D",
+                  "state": "ME"
+                },
+                {
+                  "pid": "chris_pappas",
+                  "name": "Chris Pappas",
+                  "party": "D",
+                  "state": "NH"
+                },
+                {
+                  "pid": "chrissy_houlahan",
+                  "name": "Chrissy Houlahan",
+                  "party": "D",
+                  "state": "PA"
+                },
+                {
+                  "pid": "chris_deluzio",
+                  "name": "Christopher Deluzio",
+                  "party": "D",
+                  "state": "PA"
+                },
+                {
+                  "pid": "cleo_fields",
+                  "name": "Cleo Fields",
+                  "party": "D",
+                  "state": "LA"
+                },
+                {
+                  "pid": "dan_goldman",
+                  "name": "Daniel Goldman",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "danny_davis",
+                  "name": "Danny Davis",
+                  "party": "D",
+                  "state": "IL"
+                },
+                {
+                  "pid": "darren_soto",
+                  "name": "Darren Soto",
+                  "party": "D",
+                  "state": "FL"
+                },
+                {
+                  "pid": "dave_min",
+                  "name": "Dave Min",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "debbie_dingell",
+                  "name": "Debbie Dingell",
+                  "party": "D",
+                  "state": "MI"
+                },
+                {
+                  "pid": "debbie_wasserman_schultz",
+                  "name": "Debbie Wasserman Schultz",
+                  "party": "D",
+                  "state": "FL"
+                },
+                {
+                  "pid": "deborah_ross",
+                  "name": "Deborah Ross",
+                  "party": "D",
+                  "state": "NC"
+                },
+                {
+                  "pid": "delia_ramirez",
+                  "name": "Delia Ramirez",
+                  "party": "D",
+                  "state": "IL"
+                },
+                {
+                  "pid": "derek_tran",
+                  "name": "Derek Tran",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "diana_degette",
+                  "name": "Diana DeGette",
+                  "party": "D",
+                  "state": "CO"
+                },
+                {
+                  "pid": "dina_titus",
+                  "name": "Dina Titus",
+                  "party": "D",
+                  "state": "NV"
+                },
+                {
+                  "pid": "donald_beyer",
+                  "name": "Donald Beyer",
+                  "party": "D",
+                  "state": "VA"
+                },
+                {
+                  "pid": "donald_norcross",
+                  "name": "Donald Norcross",
+                  "party": "D",
+                  "state": "NJ"
+                },
+                {
+                  "pid": "doris_matsui",
+                  "name": "Doris Matsui",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "dwight_evans",
+                  "name": "Dwight Evans",
+                  "party": "D",
+                  "state": "PA"
+                },
+                {
+                  "pid": "ed_case",
+                  "name": "Ed Case",
+                  "party": "D",
+                  "state": "HI"
+                },
+                {
+                  "pid": "emanuel_cleaver",
+                  "name": "Emanuel Cleaver",
+                  "party": "D",
+                  "state": "MO"
+                },
+                {
+                  "pid": "emilia_sykes",
+                  "name": "Emilia Sykes",
+                  "party": "D",
+                  "state": "OH"
+                },
+                {
+                  "pid": "emily_randall",
+                  "name": "Emily Randall",
+                  "party": "D",
+                  "state": "WA"
+                },
+                {
+                  "pid": "eric_sorensen",
+                  "name": "Eric Sorensen",
+                  "party": "D",
+                  "state": "IL"
+                },
+                {
+                  "pid": "eugene_vindman",
+                  "name": "Eugene Vindman",
+                  "party": "D",
+                  "state": "VA"
+                },
+                {
+                  "pid": "frank_mrvan",
+                  "name": "Frank Mrvan",
+                  "party": "D",
+                  "state": "IN"
+                },
+                {
+                  "pid": "pallone",
+                  "name": "Frank Pallone",
+                  "party": "D",
+                  "state": "NJ"
+                },
+                {
+                  "pid": "frederica_wilson",
+                  "name": "Frederica Wilson",
+                  "party": "D",
+                  "state": "FL"
+                },
+                {
+                  "pid": "gabe_amo",
+                  "name": "Gabe Amo",
+                  "party": "D",
+                  "state": "RI"
+                },
+                {
+                  "pid": "gabe_vasquez",
+                  "name": "Gabe Vasquez",
+                  "party": "D",
+                  "state": "NM"
+                },
+                {
+                  "pid": "george_latimer",
+                  "name": "George Latimer",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "george_whitesides",
+                  "name": "George Whitesides",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "gilbert_cisneros",
+                  "name": "Gilbert Cisneros",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "glenn_ivey",
+                  "name": "Glenn Ivey",
+                  "party": "D",
+                  "state": "MD"
+                },
+                {
+                  "pid": "grace_meng",
+                  "name": "Grace Meng",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "casar",
+                  "name": "Greg Casar",
+                  "party": "D",
+                  "state": "TX"
+                },
+                {
+                  "pid": "greg_landsman",
+                  "name": "Greg Landsman",
+                  "party": "D",
+                  "state": "OH"
+                },
+                {
+                  "pid": "greg_stanton",
+                  "name": "Greg Stanton",
+                  "party": "D",
+                  "state": "AZ"
+                },
+                {
+                  "pid": "meeks",
+                  "name": "Gregory Meeks",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "gwen_moore",
+                  "name": "Gwen Moore",
+                  "party": "D",
+                  "state": "WI"
+                },
+                {
+                  "pid": "jeffries",
+                  "name": "Hakeem Jeffries",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "haley_stevens",
+                  "name": "Haley Stevens",
+                  "party": "D",
+                  "state": "MI"
+                },
+                {
+                  "pid": "hank_johnson",
+                  "name": "Henry Johnson",
+                  "party": "D",
+                  "state": "GA"
+                },
+                {
+                  "pid": "herbert_conaway",
+                  "name": "Herbert Conaway",
+                  "party": "D",
+                  "state": "NJ"
+                },
+                {
+                  "pid": "hillary_scholten",
+                  "name": "Hillary Scholten",
+                  "party": "D",
+                  "state": "MI"
+                },
+                {
+                  "pid": "omar",
+                  "name": "Ilhan Omar",
+                  "party": "D",
+                  "state": "MN"
+                },
+                {
+                  "pid": "j_correa",
+                  "name": "J. Correa",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "jahana_hayes",
+                  "name": "Jahana Hayes",
+                  "party": "D",
+                  "state": "CT"
+                },
+                {
+                  "pid": "jake_auchincloss",
+                  "name": "Jake Auchincloss",
+                  "party": "D",
+                  "state": "MA"
+                },
+                {
+                  "pid": "clyburn",
+                  "name": "James Clyburn",
+                  "party": "D",
+                  "state": "SC"
+                },
+                {
+                  "pid": "jim_himes",
+                  "name": "James Himes",
+                  "party": "D",
+                  "state": "CT"
+                },
+                {
+                  "pid": "jim_mcgovern",
+                  "name": "James McGovern",
+                  "party": "D",
+                  "state": "MA"
+                },
+                {
+                  "pid": "james_walkinshaw",
+                  "name": "James Walkinshaw",
+                  "party": "D",
+                  "state": "VA"
+                },
+                {
+                  "pid": "raskin",
+                  "name": "Jamie Raskin",
+                  "party": "D",
+                  "state": "MD"
+                },
+                {
+                  "pid": "janelle_bynum",
+                  "name": "Janelle Bynum",
+                  "party": "D",
+                  "state": "OR"
+                },
+                {
+                  "pid": "jan_schakowsky",
+                  "name": "Janice Schakowsky",
+                  "party": "D",
+                  "state": "IL"
+                },
+                {
+                  "pid": "jared_huffman",
+                  "name": "Jared Huffman",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "jared_moskowitz",
+                  "name": "Jared Moskowitz",
+                  "party": "D",
+                  "state": "FL"
+                },
+                {
+                  "pid": "crockett",
+                  "name": "Jasmine Crockett",
+                  "party": "D",
+                  "state": "TX"
+                },
+                {
+                  "pid": "jason_crow",
+                  "name": "Jason Crow",
+                  "party": "D",
+                  "state": "CO"
+                },
+                {
+                  "pid": "jennifer_mcclellan",
+                  "name": "Jennifer McClellan",
+                  "party": "D",
+                  "state": "VA"
+                },
+                {
+                  "pid": "nadler",
+                  "name": "Jerrold Nadler",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "chuy_garcia",
+                  "name": "Jesús García",
+                  "party": "D",
+                  "state": "IL"
+                },
+                {
+                  "pid": "jill_tokuda",
+                  "name": "Jill Tokuda",
+                  "party": "D",
+                  "state": "HI"
+                },
+                {
+                  "pid": "jim_costa",
+                  "name": "Jim Costa",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "jimmy_gomez",
+                  "name": "Jimmy Gomez",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "jimmy_panetta",
+                  "name": "Jimmy Panetta",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "joaquin_castro",
+                  "name": "Joaquin Castro",
+                  "party": "D",
+                  "state": "TX"
+                },
+                {
+                  "pid": "joe_courtney",
+                  "name": "Joe Courtney",
+                  "party": "D",
+                  "state": "CT"
+                },
+                {
+                  "pid": "neguse",
+                  "name": "Joe Neguse",
+                  "party": "D",
+                  "state": "CO"
+                },
+                {
+                  "pid": "john_garamendi",
+                  "name": "John Garamendi",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "john_larson",
+                  "name": "John Larson",
+                  "party": "D",
+                  "state": "CT"
+                },
+                {
+                  "pid": "john_mannion",
+                  "name": "John Mannion",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "johnny_olszewski",
+                  "name": "Johnny Olszewski",
+                  "party": "D",
+                  "state": "MD"
+                },
+                {
+                  "pid": "jonathan_jackson",
+                  "name": "Jonathan Jackson",
+                  "party": "D",
+                  "state": "IL"
+                },
+                {
+                  "pid": "joseph_morelle",
+                  "name": "Joseph Morelle",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "josh_gottheimer",
+                  "name": "Josh Gottheimer",
+                  "party": "D",
+                  "state": "NJ"
+                },
+                {
+                  "pid": "josh_harder",
+                  "name": "Josh Harder",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "josh_riley",
+                  "name": "Josh Riley",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "joyce_beatty",
+                  "name": "Joyce Beatty",
+                  "party": "D",
+                  "state": "OH"
+                },
+                {
+                  "pid": "juan_vargas",
+                  "name": "Juan Vargas",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "judy_chu",
+                  "name": "Judy Chu",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "julia_brownley",
+                  "name": "Julia Brownley",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "julie_johnson",
+                  "name": "Julie Johnson",
+                  "party": "D",
+                  "state": "TX"
+                },
+                {
+                  "pid": "kclark",
+                  "name": "Katherine Clark",
+                  "party": "D",
+                  "state": "MA"
+                },
+                {
+                  "pid": "kathy_castor",
+                  "name": "Kathy Castor",
+                  "party": "D",
+                  "state": "FL"
+                },
+                {
+                  "pid": "kelly_morrison",
+                  "name": "Kelly Morrison",
+                  "party": "D",
+                  "state": "MN"
+                },
+                {
+                  "pid": "kevin_mullin",
+                  "name": "Kevin Mullin",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "kim_schrier",
+                  "name": "Kim Schrier",
+                  "party": "D",
+                  "state": "WA"
+                },
+                {
+                  "pid": "kristen_mcdonald_rivet",
+                  "name": "Kristen McDonald Rivet",
+                  "party": "D",
+                  "state": "MI"
+                },
+                {
+                  "pid": "kweisi_mfume",
+                  "name": "Kweisi Mfume",
+                  "party": "D",
+                  "state": "MD"
+                },
+                {
+                  "pid": "lamonica_mciver",
+                  "name": "LaMonica McIver",
+                  "party": "D",
+                  "state": "NJ"
+                },
+                {
+                  "pid": "lateefah_simon",
+                  "name": "Lateefah Simon",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "laura_friedman",
+                  "name": "Laura Friedman",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "laura_gillen",
+                  "name": "Laura Gillen",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "lauren_underwood",
+                  "name": "Lauren Underwood",
+                  "party": "D",
+                  "state": "IL"
+                },
+                {
+                  "pid": "linda_sanchez",
+                  "name": "Linda Sánchez",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "lizzie_fletcher",
+                  "name": "Lizzie Fletcher",
+                  "party": "D",
+                  "state": "TX"
+                },
+                {
+                  "pid": "lloyd_doggett",
+                  "name": "Lloyd Doggett",
+                  "party": "D",
+                  "state": "TX"
+                },
+                {
+                  "pid": "lois_frankel",
+                  "name": "Lois Frankel",
+                  "party": "D",
+                  "state": "FL"
+                },
+                {
+                  "pid": "lori_trahan",
+                  "name": "Lori Trahan",
+                  "party": "D",
+                  "state": "MA"
+                },
+                {
+                  "pid": "lucy_mcbath",
+                  "name": "Lucy McBath",
+                  "party": "D",
+                  "state": "GA"
+                },
+                {
+                  "pid": "luz_rivas",
+                  "name": "Luz Rivas",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "madeleine_dean",
+                  "name": "Madeleine Dean",
+                  "party": "D",
+                  "state": "PA"
+                },
+                {
+                  "pid": "maggie_goodlander",
+                  "name": "Maggie Goodlander",
+                  "party": "D",
+                  "state": "NH"
+                },
+                {
+                  "pid": "marc_veasey",
+                  "name": "Marc Veasey",
+                  "party": "D",
+                  "state": "TX"
+                },
+                {
+                  "pid": "marcy_kaptur",
+                  "name": "Marcy Kaptur",
+                  "party": "D",
+                  "state": "OH"
+                },
+                {
+                  "pid": "marilyn_strickland",
+                  "name": "Marilyn Strickland",
+                  "party": "D",
+                  "state": "WA"
+                },
+                {
+                  "pid": "mark_desaulnier",
+                  "name": "Mark DeSaulnier",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "mark_pocan",
+                  "name": "Mark Pocan",
+                  "party": "D",
+                  "state": "WI"
+                },
+                {
+                  "pid": "takano",
+                  "name": "Mark Takano",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "mary_scanlon",
+                  "name": "Mary Gay Scanlon",
+                  "party": "D",
+                  "state": "PA"
+                },
+                {
+                  "pid": "maxine_dexter",
+                  "name": "Maxine Dexter",
+                  "party": "D",
+                  "state": "OR"
+                },
+                {
+                  "pid": "maxine_waters",
+                  "name": "Maxine Waters",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "maxwell_frost",
+                  "name": "Maxwell Frost",
+                  "party": "D",
+                  "state": "FL"
+                },
+                {
+                  "pid": "melanie_stansbury",
+                  "name": "Melanie Stansbury",
+                  "party": "D",
+                  "state": "NM"
+                },
+                {
+                  "pid": "mike_levin",
+                  "name": "Mike Levin",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "mike_quigley",
+                  "name": "Mike Quigley",
+                  "party": "D",
+                  "state": "IL"
+                },
+                {
+                  "pid": "mike_thompson",
+                  "name": "Mike Thompson",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "morgan_mcgarvey",
+                  "name": "Morgan McGarvey",
+                  "party": "D",
+                  "state": "KY"
+                },
+                {
+                  "pid": "nancy_pelosi",
+                  "name": "Nancy Pelosi",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "nanette_barragan",
+                  "name": "Nanette Barragán",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "nellie_pou",
+                  "name": "Nellie Pou",
+                  "party": "D",
+                  "state": "NJ"
+                },
+                {
+                  "pid": "nikema_williams",
+                  "name": "Nikema Williams",
+                  "party": "D",
+                  "state": "GA"
+                },
+                {
+                  "pid": "nicole_nikki_budzinski",
+                  "name": "Nikki Budzinski",
+                  "party": "D",
+                  "state": "IL"
+                },
+                {
+                  "pid": "norma_torres",
+                  "name": "Norma Torres",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "nydia_velazquez",
+                  "name": "Nydia Velázquez",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "patrick_ryan",
+                  "name": "Patrick Ryan",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "paul_tonko",
+                  "name": "Paul Tonko",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "aguilar",
+                  "name": "Pete Aguilar",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "jayapal",
+                  "name": "Pramila Jayapal",
+                  "party": "D",
+                  "state": "WA"
+                },
+                {
+                  "pid": "raja_krishnamoorthi",
+                  "name": "Raja Krishnamoorthi",
+                  "party": "D",
+                  "state": "IL"
+                },
+                {
+                  "pid": "tlaib",
+                  "name": "Rashida Tlaib",
+                  "party": "D",
+                  "state": "MI"
+                },
+                {
+                  "pid": "raul_ruiz",
+                  "name": "Raul Ruiz",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "neal",
+                  "name": "Richard Neal",
+                  "party": "D",
+                  "state": "MA"
+                },
+                {
+                  "pid": "rick_larsen",
+                  "name": "Rick Larsen",
+                  "party": "D",
+                  "state": "WA"
+                },
+                {
+                  "pid": "torres",
+                  "name": "Ritchie Torres",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "khanna",
+                  "name": "Ro Khanna",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "robert_garcia",
+                  "name": "Robert Garcia",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "robert_menendez",
+                  "name": "Robert Menendez",
+                  "party": "D",
+                  "state": "NJ"
+                },
+                {
+                  "pid": "bobby_scott",
+                  "name": "Robert Scott",
+                  "party": "D",
+                  "state": "VA"
+                },
+                {
+                  "pid": "robin_kelly",
+                  "name": "Robin Kelly",
+                  "party": "D",
+                  "state": "IL"
+                },
+                {
+                  "pid": "delauro",
+                  "name": "Rosa DeLauro",
+                  "party": "D",
+                  "state": "CT"
+                },
+                {
+                  "pid": "salud_carbajal",
+                  "name": "Salud Carbajal",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "sam_liccardo",
+                  "name": "Sam Liccardo",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "sanford_bishop",
+                  "name": "Sanford Bishop",
+                  "party": "D",
+                  "state": "GA"
+                },
+                {
+                  "pid": "sara_jacobs",
+                  "name": "Sara Jacobs",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "sarah_elfreth",
+                  "name": "Sarah Elfreth",
+                  "party": "D",
+                  "state": "MD"
+                },
+                {
+                  "pid": "sarah_mcbride",
+                  "name": "Sarah McBride",
+                  "party": "D",
+                  "state": "DE"
+                },
+                {
+                  "pid": "scott_peters",
+                  "name": "Scott Peters",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "sean_casten",
+                  "name": "Sean Casten",
+                  "party": "D",
+                  "state": "IL"
+                },
+                {
+                  "pid": "seth_magaziner",
+                  "name": "Seth Magaziner",
+                  "party": "D",
+                  "state": "RI"
+                },
+                {
+                  "pid": "seth_moulton",
+                  "name": "Seth Moulton",
+                  "party": "D",
+                  "state": "MA"
+                },
+                {
+                  "pid": "sharice_davids",
+                  "name": "Sharice Davids",
+                  "party": "D",
+                  "state": "KS"
+                },
+                {
+                  "pid": "shomari_figures",
+                  "name": "Shomari Figures",
+                  "party": "D",
+                  "state": "AL"
+                },
+                {
+                  "pid": "shontel_brown",
+                  "name": "Shontel Brown",
+                  "party": "D",
+                  "state": "OH"
+                },
+                {
+                  "pid": "shri_thanedar",
+                  "name": "Shri Thanedar",
+                  "party": "D",
+                  "state": "MI"
+                },
+                {
+                  "pid": "steny_hoyer",
+                  "name": "Steny Hoyer",
+                  "party": "D",
+                  "state": "MD"
+                },
+                {
+                  "pid": "stephen_lynch",
+                  "name": "Stephen Lynch",
+                  "party": "D",
+                  "state": "MA"
+                },
+                {
+                  "pid": "steve_cohen",
+                  "name": "Steve Cohen",
+                  "party": "D",
+                  "state": "TN"
+                },
+                {
+                  "pid": "steven_horsford",
+                  "name": "Steven Horsford",
+                  "party": "D",
+                  "state": "NV"
+                },
+                {
+                  "pid": "suhas_subramanyam",
+                  "name": "Suhas Subramanyam",
+                  "party": "D",
+                  "state": "VA"
+                },
+                {
+                  "pid": "summer_lee",
+                  "name": "Summer Lee",
+                  "party": "D",
+                  "state": "PA"
+                },
+                {
+                  "pid": "susie_lee",
+                  "name": "Susie Lee",
+                  "party": "D",
+                  "state": "NV"
+                },
+                {
+                  "pid": "delbene",
+                  "name": "Suzan DelBene",
+                  "party": "D",
+                  "state": "WA"
+                },
+                {
+                  "pid": "suzanne_bonamici",
+                  "name": "Suzanne Bonamici",
+                  "party": "D",
+                  "state": "OR"
+                },
+                {
+                  "pid": "sydney_kamlager_dove",
+                  "name": "Sydney Kamlager-Dove",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "sylvia_garcia",
+                  "name": "Sylvia Garcia",
+                  "party": "D",
+                  "state": "TX"
+                },
+                {
+                  "pid": "ted_lieu",
+                  "name": "Ted Lieu",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "teresa_leger_fernandez",
+                  "name": "Teresa Leger Fernandez",
+                  "party": "D",
+                  "state": "NM"
+                },
+                {
+                  "pid": "terri_sewell",
+                  "name": "Terri Sewell",
+                  "party": "D",
+                  "state": "AL"
+                },
+                {
+                  "pid": "massie",
+                  "name": "Thomas Massie",
+                  "party": "R",
+                  "state": "KY"
+                },
+                {
+                  "pid": "timothy_kennedy",
+                  "name": "Timothy Kennedy",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "troy_carter",
+                  "name": "Troy Carter",
+                  "party": "D",
+                  "state": "LA"
+                },
+                {
+                  "pid": "valerie_hoyle",
+                  "name": "Val Hoyle",
+                  "party": "D",
+                  "state": "OR"
+                },
+                {
+                  "pid": "valerie_foushee",
+                  "name": "Valerie Foushee",
+                  "party": "D",
+                  "state": "NC"
+                },
+                {
+                  "pid": "veronica_escobar",
+                  "name": "Veronica Escobar",
+                  "party": "D",
+                  "state": "TX"
+                },
+                {
+                  "pid": "vicente_gonzalez",
+                  "name": "Vicente Gonzalez",
+                  "party": "D",
+                  "state": "TX"
+                },
+                {
+                  "pid": "w_steube",
+                  "name": "W. Steube",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "wesley_bell",
+                  "name": "Wesley Bell",
+                  "party": "D",
+                  "state": "MO"
+                },
+                {
+                  "pid": "william_keating",
+                  "name": "William Keating",
+                  "party": "D",
+                  "state": "MA"
+                },
+                {
+                  "pid": "yassamin_ansari",
+                  "name": "Yassamin Ansari",
+                  "party": "D",
+                  "state": "AZ"
+                },
+                {
+                  "pid": "yvette_clarke",
+                  "name": "Yvette Clarke",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "zoe_lofgren",
+                  "name": "Zoe Lofgren",
+                  "party": "D",
+                  "state": "CA"
+                }
+              ],
+              "not_voting": [
+                {
+                  "pid": "bonnie_watson_coleman",
+                  "name": "Bonnie Watson Coleman",
+                  "party": "D",
+                  "state": "NJ"
+                },
+                {
+                  "pid": "michael_mccaul",
+                  "name": "Michael McCaul",
+                  "party": "R",
+                  "state": "TX"
+                }
+              ]
+            }
+          },
+          {
+            "chamber": "house",
+            "roll": 281,
+            "date": "2025-09-19",
+            "question": "On Passage",
+            "result": "Passed",
+            "totals": {
+              "yes": 217,
+              "no": 212,
+              "present": 0,
+              "not_voting": 3
+            },
+            "sourceUrl": "https://clerk.house.gov/evs/2025/roll281.xml",
+            "sourceLabel": "Office of the Clerk, U.S. House of Representatives",
+            "note": "House passage on September 19, 2025, before the Senate amendment. The House text voted on here did not contain the hemp provision.",
+            "unlisted": 6,
+            "votes": {
+              "yes": [
+                {
+                  "pid": "aaron_bean",
+                  "name": "Aaron Bean",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "abraham_hamadeh",
+                  "name": "Abraham Hamadeh",
+                  "party": "R",
+                  "state": "AZ"
+                },
+                {
+                  "pid": "addison_mcdowell",
+                  "name": "Addison McDowell",
+                  "party": "R",
+                  "state": "NC"
+                },
+                {
+                  "pid": "adrian_smith",
+                  "name": "Adrian Smith",
+                  "party": "R",
+                  "state": "NE"
+                },
+                {
+                  "pid": "andrew_clyde",
+                  "name": "Andrew Clyde",
+                  "party": "R",
+                  "state": "GA"
+                },
+                {
+                  "pid": "garbarino",
+                  "name": "Andrew Garbarino",
+                  "party": "R",
+                  "state": "NY"
+                },
+                {
+                  "pid": "andrew_ogles",
+                  "name": "Andrew Ogles",
+                  "party": "R",
+                  "state": "TN"
+                },
+                {
+                  "pid": "andy_barr",
+                  "name": "Andy Barr",
+                  "party": "R",
+                  "state": "KY"
+                },
+                {
+                  "pid": "andy_biggs",
+                  "name": "Andy Biggs",
+                  "party": "R",
+                  "state": "AZ"
+                },
+                {
+                  "pid": "andy_harris",
+                  "name": "Andy Harris",
+                  "party": "R",
+                  "state": "MD"
+                },
+                {
+                  "pid": "ann_wagner",
+                  "name": "Ann Wagner",
+                  "party": "R",
+                  "state": "MO"
+                },
+                {
+                  "pid": "luna",
+                  "name": "Anna Paulina Luna",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "ashley_hinson",
+                  "name": "Ashley Hinson",
+                  "party": "R",
+                  "state": "IA"
+                },
+                {
+                  "pid": "pfluger",
+                  "name": "August Pfluger",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "austin_scott",
+                  "name": "Austin Scott",
+                  "party": "R",
+                  "state": "GA"
+                },
+                {
+                  "pid": "barry_loudermilk",
+                  "name": "Barry Loudermilk",
+                  "party": "R",
+                  "state": "GA"
+                },
+                {
+                  "pid": "barry_moore",
+                  "name": "Barry Moore",
+                  "party": "R",
+                  "state": "AL"
+                },
+                {
+                  "pid": "ben_cline",
+                  "name": "Ben Cline",
+                  "party": "R",
+                  "state": "VA"
+                },
+                {
+                  "pid": "beth_van_duyne",
+                  "name": "Beth Van Duyne",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "bill_huizenga",
+                  "name": "Bill Huizenga",
+                  "party": "R",
+                  "state": "MI"
+                },
+                {
+                  "pid": "bmoore",
+                  "name": "Blake Moore",
+                  "party": "R",
+                  "state": "UT"
+                },
+                {
+                  "pid": "brad_finstad",
+                  "name": "Brad Finstad",
+                  "party": "R",
+                  "state": "MN"
+                },
+                {
+                  "pid": "brad_knott",
+                  "name": "Brad Knott",
+                  "party": "R",
+                  "state": "NC"
+                },
+                {
+                  "pid": "brandon_gill",
+                  "name": "Brandon Gill",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "guthrie",
+                  "name": "Brett Guthrie",
+                  "party": "R",
+                  "state": "KY"
+                },
+                {
+                  "pid": "brian_babin",
+                  "name": "Brian Babin",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "fitzpatrick",
+                  "name": "Brian Fitzpatrick",
+                  "party": "R",
+                  "state": "PA"
+                },
+                {
+                  "pid": "brian_jack",
+                  "name": "Brian Jack",
+                  "party": "R",
+                  "state": "GA"
+                },
+                {
+                  "pid": "brian_mast",
+                  "name": "Brian Mast",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "bruce_westerman",
+                  "name": "Bruce Westerman",
+                  "party": "R",
+                  "state": "AR"
+                },
+                {
+                  "pid": "bryan_steil",
+                  "name": "Bryan Steil",
+                  "party": "R",
+                  "state": "WI"
+                },
+                {
+                  "pid": "owens",
+                  "name": "Burgess Owens",
+                  "party": "R",
+                  "state": "UT"
+                },
+                {
+                  "pid": "donalds",
+                  "name": "Byron Donalds",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "carlos_gimenez",
+                  "name": "Carlos Gimenez",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "carol_miller",
+                  "name": "Carol Miller",
+                  "party": "R",
+                  "state": "WV"
+                },
+                {
+                  "pid": "maloy",
+                  "name": "Celeste Maloy",
+                  "party": "R",
+                  "state": "UT"
+                },
+                {
+                  "pid": "chuck_fleischmann",
+                  "name": "Charles Fleischmann",
+                  "party": "R",
+                  "state": "TN"
+                },
+                {
+                  "pid": "chip_roy",
+                  "name": "Chip Roy",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "chris_smith",
+                  "name": "Christopher Smith",
+                  "party": "R",
+                  "state": "NJ"
+                },
+                {
+                  "pid": "charles_chuck_edwards",
+                  "name": "Chuck Edwards",
+                  "party": "R",
+                  "state": "NC"
+                },
+                {
+                  "pid": "claudia_tenney",
+                  "name": "Claudia Tenney",
+                  "party": "R",
+                  "state": "NY"
+                },
+                {
+                  "pid": "clay_higgins",
+                  "name": "Clay Higgins",
+                  "party": "R",
+                  "state": "LA"
+                },
+                {
+                  "pid": "cliff_bentz",
+                  "name": "Cliff Bentz",
+                  "party": "R",
+                  "state": "OR"
+                },
+                {
+                  "pid": "cory_mills",
+                  "name": "Cory Mills",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "craig_goldman",
+                  "name": "Craig Goldman",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "dale_strong",
+                  "name": "Dale Strong",
+                  "party": "R",
+                  "state": "AL"
+                },
+                {
+                  "pid": "dan_crenshaw",
+                  "name": "Dan Crenshaw",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "dan_newhouse",
+                  "name": "Dan Newhouse",
+                  "party": "R",
+                  "state": "WA"
+                },
+                {
+                  "pid": "daniel_meuser",
+                  "name": "Daniel Meuser",
+                  "party": "R",
+                  "state": "PA"
+                },
+                {
+                  "pid": "daniel_webster",
+                  "name": "Daniel Webster",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "darin_lahood",
+                  "name": "Darin LaHood",
+                  "party": "R",
+                  "state": "IL"
+                },
+                {
+                  "pid": "darrell_issa",
+                  "name": "Darrell Issa",
+                  "party": "R",
+                  "state": "CA"
+                },
+                {
+                  "pid": "david_joyce",
+                  "name": "David Joyce",
+                  "party": "R",
+                  "state": "OH"
+                },
+                {
+                  "pid": "david_kustoff",
+                  "name": "David Kustoff",
+                  "party": "R",
+                  "state": "TN"
+                },
+                {
+                  "pid": "david_rouzer",
+                  "name": "David Rouzer",
+                  "party": "R",
+                  "state": "NC"
+                },
+                {
+                  "pid": "david_schweikert",
+                  "name": "David Schweikert",
+                  "party": "R",
+                  "state": "AZ"
+                },
+                {
+                  "pid": "david_taylor",
+                  "name": "David Taylor",
+                  "party": "R",
+                  "state": "OH"
+                },
+                {
+                  "pid": "david_valadao",
+                  "name": "David Valadao",
+                  "party": "R",
+                  "state": "CA"
+                },
+                {
+                  "pid": "derek_schmidt",
+                  "name": "Derek Schmidt",
+                  "party": "R",
+                  "state": "KS"
+                },
+                {
+                  "pid": "derrick_van_orden",
+                  "name": "Derrick Van Orden",
+                  "party": "R",
+                  "state": "WI"
+                },
+                {
+                  "pid": "diana_harshbarger",
+                  "name": "Diana Harshbarger",
+                  "party": "R",
+                  "state": "TN"
+                },
+                {
+                  "pid": "don_bacon",
+                  "name": "Don Bacon",
+                  "party": "R",
+                  "state": "NE"
+                },
+                {
+                  "pid": "dusty_johnson",
+                  "name": "Dusty Johnson",
+                  "party": "R",
+                  "state": "SD"
+                },
+                {
+                  "pid": "buddy_carter",
+                  "name": "Earl Carter",
+                  "party": "R",
+                  "state": "GA"
+                },
+                {
+                  "pid": "eli_crane",
+                  "name": "Elijah Crane",
+                  "party": "R",
+                  "state": "AZ"
+                },
+                {
+                  "pid": "stefanik",
+                  "name": "Elise Stefanik",
+                  "party": "R",
+                  "state": "NY"
+                },
+                {
+                  "pid": "eric_burlison",
+                  "name": "Eric Burlison",
+                  "party": "R",
+                  "state": "MO"
+                },
+                {
+                  "pid": "rick_crawford",
+                  "name": "Eric Crawford",
+                  "party": "R",
+                  "state": "AR"
+                },
+                {
+                  "pid": "erin_houchin",
+                  "name": "Erin Houchin",
+                  "party": "R",
+                  "state": "IN"
+                },
+                {
+                  "pid": "frank_lucas",
+                  "name": "Frank Lucas",
+                  "party": "R",
+                  "state": "OK"
+                },
+                {
+                  "pid": "gabe_evans",
+                  "name": "Gabe Evans",
+                  "party": "R",
+                  "state": "CO"
+                },
+                {
+                  "pid": "gary_palmer",
+                  "name": "Gary Palmer",
+                  "party": "R",
+                  "state": "AL"
+                },
+                {
+                  "pid": "glenn_grothman",
+                  "name": "Glenn Grothman",
+                  "party": "R",
+                  "state": "WI"
+                },
+                {
+                  "pid": "glenn_thompson",
+                  "name": "Glenn Thompson",
+                  "party": "R",
+                  "state": "PA"
+                },
+                {
+                  "pid": "gregory_murphy",
+                  "name": "Gregory Murphy",
+                  "party": "R",
+                  "state": "NC"
+                },
+                {
+                  "pid": "gus_bilirakis",
+                  "name": "Gus Bilirakis",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "guy_reschenthaler",
+                  "name": "Guy Reschenthaler",
+                  "party": "R",
+                  "state": "PA"
+                },
+                {
+                  "pid": "h_griffith",
+                  "name": "H. Griffith",
+                  "party": "R",
+                  "state": "VA"
+                },
+                {
+                  "pid": "hal_rogers",
+                  "name": "Harold Rogers",
+                  "party": "R",
+                  "state": "KY"
+                },
+                {
+                  "pid": "harriet_hageman",
+                  "name": "Harriet Hageman",
+                  "party": "R",
+                  "state": "WY"
+                },
+                {
+                  "pid": "french_hill",
+                  "name": "J. Hill",
+                  "party": "R",
+                  "state": "AR"
+                },
+                {
+                  "pid": "jack_bergman",
+                  "name": "Jack Bergman",
+                  "party": "R",
+                  "state": "MI"
+                },
+                {
+                  "pid": "jake_ellzey",
+                  "name": "Jake Ellzey",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "james_baird",
+                  "name": "James Baird",
+                  "party": "R",
+                  "state": "IN"
+                },
+                {
+                  "pid": "comer",
+                  "name": "James Comer",
+                  "party": "R",
+                  "state": "KY"
+                },
+                {
+                  "pid": "jared_golden",
+                  "name": "Jared Golden",
+                  "party": "D",
+                  "state": "ME"
+                },
+                {
+                  "pid": "jason_smith",
+                  "name": "Jason Smith",
+                  "party": "R",
+                  "state": "MO"
+                },
+                {
+                  "pid": "jay_obernolte",
+                  "name": "Jay Obernolte",
+                  "party": "R",
+                  "state": "CA"
+                },
+                {
+                  "pid": "jeff_crank",
+                  "name": "Jeff Crank",
+                  "party": "R",
+                  "state": "CO"
+                },
+                {
+                  "pid": "jeff_hurd",
+                  "name": "Jeff Hurd",
+                  "party": "R",
+                  "state": "CO"
+                },
+                {
+                  "pid": "jefferson_van_drew",
+                  "name": "Jefferson Van Drew",
+                  "party": "R",
+                  "state": "NJ"
+                },
+                {
+                  "pid": "jennifer_kiggans",
+                  "name": "Jennifer Kiggans",
+                  "party": "R",
+                  "state": "VA"
+                },
+                {
+                  "pid": "jim_jordan",
+                  "name": "Jim Jordan",
+                  "party": "R",
+                  "state": "OH"
+                },
+                {
+                  "pid": "jimmy_patronis",
+                  "name": "Jimmy Patronis",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "arrington",
+                  "name": "Jodey Arrington",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "joe_wilson",
+                  "name": "Joe Wilson",
+                  "party": "R",
+                  "state": "SC"
+                },
+                {
+                  "pid": "john_carter",
+                  "name": "John Carter",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "john_james",
+                  "name": "John James",
+                  "party": "R",
+                  "state": "MI"
+                },
+                {
+                  "pid": "john_joyce",
+                  "name": "John Joyce",
+                  "party": "R",
+                  "state": "PA"
+                },
+                {
+                  "pid": "john_mcguire",
+                  "name": "John McGuire",
+                  "party": "R",
+                  "state": "VA"
+                },
+                {
+                  "pid": "john_moolenaar",
+                  "name": "John Moolenaar",
+                  "party": "R",
+                  "state": "MI"
+                },
+                {
+                  "pid": "john_rose",
+                  "name": "John Rose",
+                  "party": "R",
+                  "state": "TN"
+                },
+                {
+                  "pid": "john_rutherford",
+                  "name": "John Rutherford",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "josh_brecheen",
+                  "name": "Josh Brecheen",
+                  "party": "R",
+                  "state": "OK"
+                },
+                {
+                  "pid": "juan_ciscomani",
+                  "name": "Juan Ciscomani",
+                  "party": "R",
+                  "state": "AZ"
+                },
+                {
+                  "pid": "julia_letlow",
+                  "name": "Julia Letlow",
+                  "party": "R",
+                  "state": "LA"
+                },
+                {
+                  "pid": "julie_fedorchak",
+                  "name": "Julie Fedorchak",
+                  "party": "R",
+                  "state": "ND"
+                },
+                {
+                  "pid": "kat_cammack",
+                  "name": "Kat Cammack",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "keith_self",
+                  "name": "Keith Self",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "ken_calvert",
+                  "name": "Ken Calvert",
+                  "party": "R",
+                  "state": "CA"
+                },
+                {
+                  "pid": "kevin_hern",
+                  "name": "Kevin Hern",
+                  "party": "R",
+                  "state": "OK"
+                },
+                {
+                  "pid": "kevin_kiley",
+                  "name": "Kevin Kiley",
+                  "party": "R",
+                  "state": "CA"
+                },
+                {
+                  "pid": "lance_gooden",
+                  "name": "Lance Gooden",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "laurel_lee",
+                  "name": "Laurel Lee",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "boebert",
+                  "name": "Lauren Boebert",
+                  "party": "R",
+                  "state": "CO"
+                },
+                {
+                  "pid": "mcclain",
+                  "name": "Lisa McClain",
+                  "party": "R",
+                  "state": "MI"
+                },
+                {
+                  "pid": "lloyd_smucker",
+                  "name": "Lloyd Smucker",
+                  "party": "R",
+                  "state": "PA"
+                },
+                {
+                  "pid": "maria_salazar",
+                  "name": "Maria Salazar",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "mariannette_miller_meeks",
+                  "name": "Mariannette Miller-Meeks",
+                  "party": "R",
+                  "state": "IA"
+                },
+                {
+                  "pid": "mario_diaz_balart",
+                  "name": "Mario Diaz-Balart",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "mtg",
+                  "name": "Marjorie Greene",
+                  "party": "R",
+                  "state": "GA"
+                },
+                {
+                  "pid": "mark_alford",
+                  "name": "Mark Alford",
+                  "party": "R",
+                  "state": "MO"
+                },
+                {
+                  "pid": "mark_amodei",
+                  "name": "Mark Amodei",
+                  "party": "R",
+                  "state": "NV"
+                },
+                {
+                  "pid": "mark_harris",
+                  "name": "Mark Harris",
+                  "party": "R",
+                  "state": "NC"
+                },
+                {
+                  "pid": "mark_messmer",
+                  "name": "Mark Messmer",
+                  "party": "R",
+                  "state": "IN"
+                },
+                {
+                  "pid": "marlin_stutzman",
+                  "name": "Marlin Stutzman",
+                  "party": "R",
+                  "state": "IN"
+                },
+                {
+                  "pid": "mary_miller",
+                  "name": "Mary Miller",
+                  "party": "R",
+                  "state": "IL"
+                },
+                {
+                  "pid": "max_miller",
+                  "name": "Max Miller",
+                  "party": "R",
+                  "state": "OH"
+                },
+                {
+                  "pid": "michael_baumgartner",
+                  "name": "Michael Baumgartner",
+                  "party": "R",
+                  "state": "WA"
+                },
+                {
+                  "pid": "michael_cloud",
+                  "name": "Michael Cloud",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "michael_guest",
+                  "name": "Michael Guest",
+                  "party": "R",
+                  "state": "MS"
+                },
+                {
+                  "pid": "mike_lawler",
+                  "name": "Michael Lawler",
+                  "party": "R",
+                  "state": "NY"
+                },
+                {
+                  "pid": "michael_mccaul",
+                  "name": "Michael McCaul",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "michael_rulli",
+                  "name": "Michael Rulli",
+                  "party": "R",
+                  "state": "OH"
+                },
+                {
+                  "pid": "mike_simpson",
+                  "name": "Michael Simpson",
+                  "party": "R",
+                  "state": "ID"
+                },
+                {
+                  "pid": "michael_turner",
+                  "name": "Michael Turner",
+                  "party": "R",
+                  "state": "OH"
+                },
+                {
+                  "pid": "michelle_fischbach",
+                  "name": "Michelle Fischbach",
+                  "party": "R",
+                  "state": "MN"
+                },
+                {
+                  "pid": "mike_bost",
+                  "name": "Mike Bost",
+                  "party": "R",
+                  "state": "IL"
+                },
+                {
+                  "pid": "mike_carey",
+                  "name": "Mike Carey",
+                  "party": "R",
+                  "state": "OH"
+                },
+                {
+                  "pid": "mike_collins",
+                  "name": "Mike Collins",
+                  "party": "R",
+                  "state": "GA"
+                },
+                {
+                  "pid": "mike_ezell",
+                  "name": "Mike Ezell",
+                  "party": "R",
+                  "state": "MS"
+                },
+                {
+                  "pid": "mike_flood",
+                  "name": "Mike Flood",
+                  "party": "R",
+                  "state": "NE"
+                },
+                {
+                  "pid": "mike_haridopolos",
+                  "name": "Mike Haridopolos",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "mike_johnson",
+                  "name": "Mike Johnson",
+                  "party": "R",
+                  "state": "LA"
+                },
+                {
+                  "pid": "mike_kelly",
+                  "name": "Mike Kelly",
+                  "party": "R",
+                  "state": "PA"
+                },
+                {
+                  "pid": "kennedy",
+                  "name": "Mike Kennedy",
+                  "party": "R",
+                  "state": "UT"
+                },
+                {
+                  "pid": "mike_rogers_al",
+                  "name": "Mike Rogers",
+                  "party": "R",
+                  "state": "AL"
+                },
+                {
+                  "pid": "monica_de_la_cruz",
+                  "name": "Monica De La Cruz",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "morgan_luttrell",
+                  "name": "Morgan Luttrell",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "nancy_mace",
+                  "name": "Nancy Mace",
+                  "party": "R",
+                  "state": "SC"
+                },
+                {
+                  "pid": "nathaniel_moran",
+                  "name": "Nathaniel Moran",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "neal_dunn",
+                  "name": "Neal Dunn",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "nicholas_begich",
+                  "name": "Nicholas Begich",
+                  "party": "R",
+                  "state": "AK"
+                },
+                {
+                  "pid": "nicholas_langworthy",
+                  "name": "Nicholas Langworthy",
+                  "party": "R",
+                  "state": "NY"
+                },
+                {
+                  "pid": "nicolas_lalota",
+                  "name": "Nick LaLota",
+                  "party": "R",
+                  "state": "NY"
+                },
+                {
+                  "pid": "nicole_malliotakis",
+                  "name": "Nicole Malliotakis",
+                  "party": "R",
+                  "state": "NY"
+                },
+                {
+                  "pid": "pat_fallon",
+                  "name": "Pat Fallon",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "pat_harrigan",
+                  "name": "Pat Harrigan",
+                  "party": "R",
+                  "state": "NC"
+                },
+                {
+                  "pid": "paul_gosar",
+                  "name": "Paul Gosar",
+                  "party": "R",
+                  "state": "AZ"
+                },
+                {
+                  "pid": "pete_sessions",
+                  "name": "Pete Sessions",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "pete_stauber",
+                  "name": "Pete Stauber",
+                  "party": "R",
+                  "state": "MN"
+                },
+                {
+                  "pid": "ralph_norman",
+                  "name": "Ralph Norman",
+                  "party": "R",
+                  "state": "SC"
+                },
+                {
+                  "pid": "randy_feenstra",
+                  "name": "Randy Feenstra",
+                  "party": "R",
+                  "state": "IA"
+                },
+                {
+                  "pid": "rfine",
+                  "name": "Randy Fine",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "randy_weber",
+                  "name": "Randy Weber",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "hudson",
+                  "name": "Richard Hudson",
+                  "party": "R",
+                  "state": "NC"
+                },
+                {
+                  "pid": "rich_mccormick",
+                  "name": "Richard McCormick",
+                  "party": "R",
+                  "state": "GA"
+                },
+                {
+                  "pid": "rick_allen",
+                  "name": "Rick Allen",
+                  "party": "R",
+                  "state": "GA"
+                },
+                {
+                  "pid": "riley_moore",
+                  "name": "Riley Moore",
+                  "party": "R",
+                  "state": "WV"
+                },
+                {
+                  "pid": "robert_aderholt",
+                  "name": "Robert Aderholt",
+                  "party": "R",
+                  "state": "AL"
+                },
+                {
+                  "pid": "rob_bresnahan",
+                  "name": "Robert Bresnahan",
+                  "party": "R",
+                  "state": "PA"
+                },
+                {
+                  "pid": "robert_latta",
+                  "name": "Robert Latta",
+                  "party": "R",
+                  "state": "OH"
+                },
+                {
+                  "pid": "robert_onder",
+                  "name": "Robert Onder",
+                  "party": "R",
+                  "state": "MO"
+                },
+                {
+                  "pid": "robert_wittman",
+                  "name": "Robert Wittman",
+                  "party": "R",
+                  "state": "VA"
+                },
+                {
+                  "pid": "roger_williams",
+                  "name": "Roger Williams",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "ron_estes",
+                  "name": "Ron Estes",
+                  "party": "R",
+                  "state": "KS"
+                },
+                {
+                  "pid": "ronny_jackson",
+                  "name": "Ronny Jackson",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "rudy_yakym",
+                  "name": "Rudy Yakym",
+                  "party": "R",
+                  "state": "IN"
+                },
+                {
+                  "pid": "russ_fulcher",
+                  "name": "Russ Fulcher",
+                  "party": "R",
+                  "state": "ID"
+                },
+                {
+                  "pid": "russell_fry",
+                  "name": "Russell Fry",
+                  "party": "R",
+                  "state": "SC"
+                },
+                {
+                  "pid": "ryan_mackenzie",
+                  "name": "Ryan Mackenzie",
+                  "party": "R",
+                  "state": "PA"
+                },
+                {
+                  "pid": "ryan_zinke",
+                  "name": "Ryan Zinke",
+                  "party": "R",
+                  "state": "MT"
+                },
+                {
+                  "pid": "sam_graves",
+                  "name": "Sam Graves",
+                  "party": "R",
+                  "state": "MO"
+                },
+                {
+                  "pid": "scott_desjarlais",
+                  "name": "Scott DesJarlais",
+                  "party": "R",
+                  "state": "TN"
+                },
+                {
+                  "pid": "scott_fitzgerald",
+                  "name": "Scott Fitzgerald",
+                  "party": "R",
+                  "state": "WI"
+                },
+                {
+                  "pid": "c_franklin",
+                  "name": "Scott Franklin",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "scott_perry",
+                  "name": "Scott Perry",
+                  "party": "R",
+                  "state": "PA"
+                },
+                {
+                  "pid": "sheri_biggs",
+                  "name": "Sheri Biggs",
+                  "party": "R",
+                  "state": "SC"
+                },
+                {
+                  "pid": "stephanie_bice",
+                  "name": "Stephanie Bice",
+                  "party": "R",
+                  "state": "OK"
+                },
+                {
+                  "pid": "scalise",
+                  "name": "Steve Scalise",
+                  "party": "R",
+                  "state": "LA"
+                },
+                {
+                  "pid": "steve_womack",
+                  "name": "Steve Womack",
+                  "party": "R",
+                  "state": "AR"
+                },
+                {
+                  "pid": "thomas_kean",
+                  "name": "Thomas Kean",
+                  "party": "R",
+                  "state": "NJ"
+                },
+                {
+                  "pid": "thomas_tiffany",
+                  "name": "Thomas Tiffany",
+                  "party": "R",
+                  "state": "WI"
+                },
+                {
+                  "pid": "tim_burchett",
+                  "name": "Tim Burchett",
+                  "party": "R",
+                  "state": "TN"
+                },
+                {
+                  "pid": "tim_moore",
+                  "name": "Tim Moore",
+                  "party": "R",
+                  "state": "NC"
+                },
+                {
+                  "pid": "walberg",
+                  "name": "Tim Walberg",
+                  "party": "R",
+                  "state": "MI"
+                },
+                {
+                  "pid": "tom_barrett",
+                  "name": "Tom Barrett",
+                  "party": "R",
+                  "state": "MI"
+                },
+                {
+                  "pid": "tom_cole",
+                  "name": "Tom Cole",
+                  "party": "R",
+                  "state": "OK"
+                },
+                {
+                  "pid": "emmer",
+                  "name": "Tom Emmer",
+                  "party": "R",
+                  "state": "MN"
+                },
+                {
+                  "pid": "tom_mcclintock",
+                  "name": "Tom McClintock",
+                  "party": "R",
+                  "state": "CA"
+                },
+                {
+                  "pid": "tony_wied",
+                  "name": "Tony Wied",
+                  "party": "R",
+                  "state": "WI"
+                },
+                {
+                  "pid": "tracey_mann",
+                  "name": "Tracey Mann",
+                  "party": "R",
+                  "state": "KS"
+                },
+                {
+                  "pid": "trent_kelly",
+                  "name": "Trent Kelly",
+                  "party": "R",
+                  "state": "MS"
+                },
+                {
+                  "pid": "troy_balderson",
+                  "name": "Troy Balderson",
+                  "party": "R",
+                  "state": "OH"
+                },
+                {
+                  "pid": "troy_downing",
+                  "name": "Troy Downing",
+                  "party": "R",
+                  "state": "MT"
+                },
+                {
+                  "pid": "troy_nehls",
+                  "name": "Troy Nehls",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "vern_buchanan",
+                  "name": "Vern Buchanan",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "vince_fong",
+                  "name": "Vince Fong",
+                  "party": "R",
+                  "state": "CA"
+                },
+                {
+                  "pid": "foxx",
+                  "name": "Virginia Foxx",
+                  "party": "R",
+                  "state": "NC"
+                },
+                {
+                  "pid": "w_steube",
+                  "name": "W. Steube",
+                  "party": "R",
+                  "state": "FL"
+                },
+                {
+                  "pid": "warren_davidson",
+                  "name": "Warren Davidson",
+                  "party": "R",
+                  "state": "OH"
+                },
+                {
+                  "pid": "wesley_hunt",
+                  "name": "Wesley Hunt",
+                  "party": "R",
+                  "state": "TX"
+                },
+                {
+                  "pid": "william_timmons",
+                  "name": "William Timmons",
+                  "party": "R",
+                  "state": "SC"
+                },
+                {
+                  "pid": "young_kim",
+                  "name": "Young Kim",
+                  "party": "R",
+                  "state": "CA"
+                },
+                {
+                  "pid": "zach_nunn",
+                  "name": "Zachary Nunn",
+                  "party": "R",
+                  "state": "IA"
+                }
+              ],
+              "no": [
+                {
+                  "pid": "adam_smith",
+                  "name": "Adam Smith",
+                  "party": "D",
+                  "state": "WA"
+                },
+                {
+                  "pid": "adriano_espaillat",
+                  "name": "Adriano Espaillat",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "al_green",
+                  "name": "Al Green",
+                  "party": "D",
+                  "state": "TX"
+                },
+                {
+                  "pid": "aoc",
+                  "name": "Alexandria Ocasio-Cortez",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "alma_adams",
+                  "name": "Alma Adams",
+                  "party": "D",
+                  "state": "NC"
+                },
+                {
+                  "pid": "ami_bera",
+                  "name": "Ami Bera",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "andrea_salinas",
+                  "name": "Andrea Salinas",
+                  "party": "D",
+                  "state": "OR"
+                },
+                {
+                  "pid": "andre_carson",
+                  "name": "André Carson",
+                  "party": "D",
+                  "state": "IN"
+                },
+                {
+                  "pid": "angie_craig",
+                  "name": "Angie Craig",
+                  "party": "D",
+                  "state": "MN"
+                },
+                {
+                  "pid": "april_mcclain_delaney",
+                  "name": "April McClain Delaney",
+                  "party": "D",
+                  "state": "MD"
+                },
+                {
+                  "pid": "ayanna_pressley",
+                  "name": "Ayanna Pressley",
+                  "party": "D",
+                  "state": "MA"
+                },
+                {
+                  "pid": "becca_balint",
+                  "name": "Becca Balint",
+                  "party": "D",
+                  "state": "VT"
+                },
+                {
+                  "pid": "bennie_thompson",
+                  "name": "Bennie Thompson",
+                  "party": "D",
+                  "state": "MS"
+                },
+                {
+                  "pid": "betty_mccollum",
+                  "name": "Betty McCollum",
+                  "party": "D",
+                  "state": "MN"
+                },
+                {
+                  "pid": "bill_foster",
+                  "name": "Bill Foster",
+                  "party": "D",
+                  "state": "IL"
+                },
+                {
+                  "pid": "bonnie_watson_coleman",
+                  "name": "Bonnie Watson Coleman",
+                  "party": "D",
+                  "state": "NJ"
+                },
+                {
+                  "pid": "brad_sherman",
+                  "name": "Brad Sherman",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "brad_schneider",
+                  "name": "Bradley Schneider",
+                  "party": "D",
+                  "state": "IL"
+                },
+                {
+                  "pid": "brendan_boyle",
+                  "name": "Brendan Boyle",
+                  "party": "D",
+                  "state": "PA"
+                },
+                {
+                  "pid": "brittany_pettersen",
+                  "name": "Brittany Pettersen",
+                  "party": "D",
+                  "state": "CO"
+                },
+                {
+                  "pid": "chellie_pingree",
+                  "name": "Chellie Pingree",
+                  "party": "D",
+                  "state": "ME"
+                },
+                {
+                  "pid": "chris_pappas",
+                  "name": "Chris Pappas",
+                  "party": "D",
+                  "state": "NH"
+                },
+                {
+                  "pid": "chrissy_houlahan",
+                  "name": "Chrissy Houlahan",
+                  "party": "D",
+                  "state": "PA"
+                },
+                {
+                  "pid": "chris_deluzio",
+                  "name": "Christopher Deluzio",
+                  "party": "D",
+                  "state": "PA"
+                },
+                {
+                  "pid": "cleo_fields",
+                  "name": "Cleo Fields",
+                  "party": "D",
+                  "state": "LA"
+                },
+                {
+                  "pid": "dan_goldman",
+                  "name": "Daniel Goldman",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "danny_davis",
+                  "name": "Danny Davis",
+                  "party": "D",
+                  "state": "IL"
+                },
+                {
+                  "pid": "darren_soto",
+                  "name": "Darren Soto",
+                  "party": "D",
+                  "state": "FL"
+                },
+                {
+                  "pid": "dave_min",
+                  "name": "Dave Min",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "debbie_dingell",
+                  "name": "Debbie Dingell",
+                  "party": "D",
+                  "state": "MI"
+                },
+                {
+                  "pid": "debbie_wasserman_schultz",
+                  "name": "Debbie Wasserman Schultz",
+                  "party": "D",
+                  "state": "FL"
+                },
+                {
+                  "pid": "deborah_ross",
+                  "name": "Deborah Ross",
+                  "party": "D",
+                  "state": "NC"
+                },
+                {
+                  "pid": "delia_ramirez",
+                  "name": "Delia Ramirez",
+                  "party": "D",
+                  "state": "IL"
+                },
+                {
+                  "pid": "derek_tran",
+                  "name": "Derek Tran",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "diana_degette",
+                  "name": "Diana DeGette",
+                  "party": "D",
+                  "state": "CO"
+                },
+                {
+                  "pid": "dina_titus",
+                  "name": "Dina Titus",
+                  "party": "D",
+                  "state": "NV"
+                },
+                {
+                  "pid": "donald_beyer",
+                  "name": "Donald Beyer",
+                  "party": "D",
+                  "state": "VA"
+                },
+                {
+                  "pid": "don_davis",
+                  "name": "Donald Davis",
+                  "party": "D",
+                  "state": "NC"
+                },
+                {
+                  "pid": "donald_norcross",
+                  "name": "Donald Norcross",
+                  "party": "D",
+                  "state": "NJ"
+                },
+                {
+                  "pid": "doris_matsui",
+                  "name": "Doris Matsui",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "dwight_evans",
+                  "name": "Dwight Evans",
+                  "party": "D",
+                  "state": "PA"
+                },
+                {
+                  "pid": "ed_case",
+                  "name": "Ed Case",
+                  "party": "D",
+                  "state": "HI"
+                },
+                {
+                  "pid": "emanuel_cleaver",
+                  "name": "Emanuel Cleaver",
+                  "party": "D",
+                  "state": "MO"
+                },
+                {
+                  "pid": "emilia_sykes",
+                  "name": "Emilia Sykes",
+                  "party": "D",
+                  "state": "OH"
+                },
+                {
+                  "pid": "emily_randall",
+                  "name": "Emily Randall",
+                  "party": "D",
+                  "state": "WA"
+                },
+                {
+                  "pid": "eric_sorensen",
+                  "name": "Eric Sorensen",
+                  "party": "D",
+                  "state": "IL"
+                },
+                {
+                  "pid": "eugene_vindman",
+                  "name": "Eugene Vindman",
+                  "party": "D",
+                  "state": "VA"
+                },
+                {
+                  "pid": "frank_mrvan",
+                  "name": "Frank Mrvan",
+                  "party": "D",
+                  "state": "IN"
+                },
+                {
+                  "pid": "pallone",
+                  "name": "Frank Pallone",
+                  "party": "D",
+                  "state": "NJ"
+                },
+                {
+                  "pid": "frederica_wilson",
+                  "name": "Frederica Wilson",
+                  "party": "D",
+                  "state": "FL"
+                },
+                {
+                  "pid": "gabe_amo",
+                  "name": "Gabe Amo",
+                  "party": "D",
+                  "state": "RI"
+                },
+                {
+                  "pid": "gabe_vasquez",
+                  "name": "Gabe Vasquez",
+                  "party": "D",
+                  "state": "NM"
+                },
+                {
+                  "pid": "george_latimer",
+                  "name": "George Latimer",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "george_whitesides",
+                  "name": "George Whitesides",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "gilbert_cisneros",
+                  "name": "Gilbert Cisneros",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "glenn_ivey",
+                  "name": "Glenn Ivey",
+                  "party": "D",
+                  "state": "MD"
+                },
+                {
+                  "pid": "grace_meng",
+                  "name": "Grace Meng",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "casar",
+                  "name": "Greg Casar",
+                  "party": "D",
+                  "state": "TX"
+                },
+                {
+                  "pid": "greg_landsman",
+                  "name": "Greg Landsman",
+                  "party": "D",
+                  "state": "OH"
+                },
+                {
+                  "pid": "greg_stanton",
+                  "name": "Greg Stanton",
+                  "party": "D",
+                  "state": "AZ"
+                },
+                {
+                  "pid": "meeks",
+                  "name": "Gregory Meeks",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "gwen_moore",
+                  "name": "Gwen Moore",
+                  "party": "D",
+                  "state": "WI"
+                },
+                {
+                  "pid": "jeffries",
+                  "name": "Hakeem Jeffries",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "haley_stevens",
+                  "name": "Haley Stevens",
+                  "party": "D",
+                  "state": "MI"
+                },
+                {
+                  "pid": "henry_cuellar",
+                  "name": "Henry Cuellar",
+                  "party": "D",
+                  "state": "TX"
+                },
+                {
+                  "pid": "hank_johnson",
+                  "name": "Henry Johnson",
+                  "party": "D",
+                  "state": "GA"
+                },
+                {
+                  "pid": "herbert_conaway",
+                  "name": "Herbert Conaway",
+                  "party": "D",
+                  "state": "NJ"
+                },
+                {
+                  "pid": "hillary_scholten",
+                  "name": "Hillary Scholten",
+                  "party": "D",
+                  "state": "MI"
+                },
+                {
+                  "pid": "omar",
+                  "name": "Ilhan Omar",
+                  "party": "D",
+                  "state": "MN"
+                },
+                {
+                  "pid": "j_correa",
+                  "name": "J. Correa",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "jahana_hayes",
+                  "name": "Jahana Hayes",
+                  "party": "D",
+                  "state": "CT"
+                },
+                {
+                  "pid": "jake_auchincloss",
+                  "name": "Jake Auchincloss",
+                  "party": "D",
+                  "state": "MA"
+                },
+                {
+                  "pid": "clyburn",
+                  "name": "James Clyburn",
+                  "party": "D",
+                  "state": "SC"
+                },
+                {
+                  "pid": "jim_himes",
+                  "name": "James Himes",
+                  "party": "D",
+                  "state": "CT"
+                },
+                {
+                  "pid": "jim_mcgovern",
+                  "name": "James McGovern",
+                  "party": "D",
+                  "state": "MA"
+                },
+                {
+                  "pid": "james_walkinshaw",
+                  "name": "James Walkinshaw",
+                  "party": "D",
+                  "state": "VA"
+                },
+                {
+                  "pid": "raskin",
+                  "name": "Jamie Raskin",
+                  "party": "D",
+                  "state": "MD"
+                },
+                {
+                  "pid": "janelle_bynum",
+                  "name": "Janelle Bynum",
+                  "party": "D",
+                  "state": "OR"
+                },
+                {
+                  "pid": "jan_schakowsky",
+                  "name": "Janice Schakowsky",
+                  "party": "D",
+                  "state": "IL"
+                },
+                {
+                  "pid": "jared_huffman",
+                  "name": "Jared Huffman",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "jared_moskowitz",
+                  "name": "Jared Moskowitz",
+                  "party": "D",
+                  "state": "FL"
+                },
+                {
+                  "pid": "crockett",
+                  "name": "Jasmine Crockett",
+                  "party": "D",
+                  "state": "TX"
+                },
+                {
+                  "pid": "jason_crow",
+                  "name": "Jason Crow",
+                  "party": "D",
+                  "state": "CO"
+                },
+                {
+                  "pid": "jennifer_mcclellan",
+                  "name": "Jennifer McClellan",
+                  "party": "D",
+                  "state": "VA"
+                },
+                {
+                  "pid": "nadler",
+                  "name": "Jerrold Nadler",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "chuy_garcia",
+                  "name": "Jesús García",
+                  "party": "D",
+                  "state": "IL"
+                },
+                {
+                  "pid": "jill_tokuda",
+                  "name": "Jill Tokuda",
+                  "party": "D",
+                  "state": "HI"
+                },
+                {
+                  "pid": "jim_costa",
+                  "name": "Jim Costa",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "jimmy_gomez",
+                  "name": "Jimmy Gomez",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "jimmy_panetta",
+                  "name": "Jimmy Panetta",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "joaquin_castro",
+                  "name": "Joaquin Castro",
+                  "party": "D",
+                  "state": "TX"
+                },
+                {
+                  "pid": "joe_courtney",
+                  "name": "Joe Courtney",
+                  "party": "D",
+                  "state": "CT"
+                },
+                {
+                  "pid": "neguse",
+                  "name": "Joe Neguse",
+                  "party": "D",
+                  "state": "CO"
+                },
+                {
+                  "pid": "john_garamendi",
+                  "name": "John Garamendi",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "john_larson",
+                  "name": "John Larson",
+                  "party": "D",
+                  "state": "CT"
+                },
+                {
+                  "pid": "john_mannion",
+                  "name": "John Mannion",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "johnny_olszewski",
+                  "name": "Johnny Olszewski",
+                  "party": "D",
+                  "state": "MD"
+                },
+                {
+                  "pid": "jonathan_jackson",
+                  "name": "Jonathan Jackson",
+                  "party": "D",
+                  "state": "IL"
+                },
+                {
+                  "pid": "joseph_morelle",
+                  "name": "Joseph Morelle",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "josh_gottheimer",
+                  "name": "Josh Gottheimer",
+                  "party": "D",
+                  "state": "NJ"
+                },
+                {
+                  "pid": "josh_harder",
+                  "name": "Josh Harder",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "josh_riley",
+                  "name": "Josh Riley",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "joyce_beatty",
+                  "name": "Joyce Beatty",
+                  "party": "D",
+                  "state": "OH"
+                },
+                {
+                  "pid": "juan_vargas",
+                  "name": "Juan Vargas",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "judy_chu",
+                  "name": "Judy Chu",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "julia_brownley",
+                  "name": "Julia Brownley",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "julie_johnson",
+                  "name": "Julie Johnson",
+                  "party": "D",
+                  "state": "TX"
+                },
+                {
+                  "pid": "kclark",
+                  "name": "Katherine Clark",
+                  "party": "D",
+                  "state": "MA"
+                },
+                {
+                  "pid": "kathy_castor",
+                  "name": "Kathy Castor",
+                  "party": "D",
+                  "state": "FL"
+                },
+                {
+                  "pid": "kelly_morrison",
+                  "name": "Kelly Morrison",
+                  "party": "D",
+                  "state": "MN"
+                },
+                {
+                  "pid": "kevin_mullin",
+                  "name": "Kevin Mullin",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "kim_schrier",
+                  "name": "Kim Schrier",
+                  "party": "D",
+                  "state": "WA"
+                },
+                {
+                  "pid": "kristen_mcdonald_rivet",
+                  "name": "Kristen McDonald Rivet",
+                  "party": "D",
+                  "state": "MI"
+                },
+                {
+                  "pid": "kweisi_mfume",
+                  "name": "Kweisi Mfume",
+                  "party": "D",
+                  "state": "MD"
+                },
+                {
+                  "pid": "lamonica_mciver",
+                  "name": "LaMonica McIver",
+                  "party": "D",
+                  "state": "NJ"
+                },
+                {
+                  "pid": "lateefah_simon",
+                  "name": "Lateefah Simon",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "laura_friedman",
+                  "name": "Laura Friedman",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "laura_gillen",
+                  "name": "Laura Gillen",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "lauren_underwood",
+                  "name": "Lauren Underwood",
+                  "party": "D",
+                  "state": "IL"
+                },
+                {
+                  "pid": "linda_sanchez",
+                  "name": "Linda Sánchez",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "lizzie_fletcher",
+                  "name": "Lizzie Fletcher",
+                  "party": "D",
+                  "state": "TX"
+                },
+                {
+                  "pid": "lloyd_doggett",
+                  "name": "Lloyd Doggett",
+                  "party": "D",
+                  "state": "TX"
+                },
+                {
+                  "pid": "lois_frankel",
+                  "name": "Lois Frankel",
+                  "party": "D",
+                  "state": "FL"
+                },
+                {
+                  "pid": "lori_trahan",
+                  "name": "Lori Trahan",
+                  "party": "D",
+                  "state": "MA"
+                },
+                {
+                  "pid": "lucy_mcbath",
+                  "name": "Lucy McBath",
+                  "party": "D",
+                  "state": "GA"
+                },
+                {
+                  "pid": "luz_rivas",
+                  "name": "Luz Rivas",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "madeleine_dean",
+                  "name": "Madeleine Dean",
+                  "party": "D",
+                  "state": "PA"
+                },
+                {
+                  "pid": "maggie_goodlander",
+                  "name": "Maggie Goodlander",
+                  "party": "D",
+                  "state": "NH"
+                },
+                {
+                  "pid": "marc_veasey",
+                  "name": "Marc Veasey",
+                  "party": "D",
+                  "state": "TX"
+                },
+                {
+                  "pid": "marcy_kaptur",
+                  "name": "Marcy Kaptur",
+                  "party": "D",
+                  "state": "OH"
+                },
+                {
+                  "pid": "marilyn_strickland",
+                  "name": "Marilyn Strickland",
+                  "party": "D",
+                  "state": "WA"
+                },
+                {
+                  "pid": "mark_desaulnier",
+                  "name": "Mark DeSaulnier",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "mark_pocan",
+                  "name": "Mark Pocan",
+                  "party": "D",
+                  "state": "WI"
+                },
+                {
+                  "pid": "takano",
+                  "name": "Mark Takano",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "mary_scanlon",
+                  "name": "Mary Gay Scanlon",
+                  "party": "D",
+                  "state": "PA"
+                },
+                {
+                  "pid": "maxine_dexter",
+                  "name": "Maxine Dexter",
+                  "party": "D",
+                  "state": "OR"
+                },
+                {
+                  "pid": "maxine_waters",
+                  "name": "Maxine Waters",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "maxwell_frost",
+                  "name": "Maxwell Frost",
+                  "party": "D",
+                  "state": "FL"
+                },
+                {
+                  "pid": "melanie_stansbury",
+                  "name": "Melanie Stansbury",
+                  "party": "D",
+                  "state": "NM"
+                },
+                {
+                  "pid": "mike_levin",
+                  "name": "Mike Levin",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "mike_quigley",
+                  "name": "Mike Quigley",
+                  "party": "D",
+                  "state": "IL"
+                },
+                {
+                  "pid": "mike_thompson",
+                  "name": "Mike Thompson",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "morgan_mcgarvey",
+                  "name": "Morgan McGarvey",
+                  "party": "D",
+                  "state": "KY"
+                },
+                {
+                  "pid": "nancy_pelosi",
+                  "name": "Nancy Pelosi",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "nanette_barragan",
+                  "name": "Nanette Barragán",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "nellie_pou",
+                  "name": "Nellie Pou",
+                  "party": "D",
+                  "state": "NJ"
+                },
+                {
+                  "pid": "nikema_williams",
+                  "name": "Nikema Williams",
+                  "party": "D",
+                  "state": "GA"
+                },
+                {
+                  "pid": "nicole_nikki_budzinski",
+                  "name": "Nikki Budzinski",
+                  "party": "D",
+                  "state": "IL"
+                },
+                {
+                  "pid": "norma_torres",
+                  "name": "Norma Torres",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "nydia_velazquez",
+                  "name": "Nydia Velázquez",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "patrick_ryan",
+                  "name": "Patrick Ryan",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "paul_tonko",
+                  "name": "Paul Tonko",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "aguilar",
+                  "name": "Pete Aguilar",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "jayapal",
+                  "name": "Pramila Jayapal",
+                  "party": "D",
+                  "state": "WA"
+                },
+                {
+                  "pid": "raja_krishnamoorthi",
+                  "name": "Raja Krishnamoorthi",
+                  "party": "D",
+                  "state": "IL"
+                },
+                {
+                  "pid": "tlaib",
+                  "name": "Rashida Tlaib",
+                  "party": "D",
+                  "state": "MI"
+                },
+                {
+                  "pid": "raul_ruiz",
+                  "name": "Raul Ruiz",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "neal",
+                  "name": "Richard Neal",
+                  "party": "D",
+                  "state": "MA"
+                },
+                {
+                  "pid": "rick_larsen",
+                  "name": "Rick Larsen",
+                  "party": "D",
+                  "state": "WA"
+                },
+                {
+                  "pid": "torres",
+                  "name": "Ritchie Torres",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "khanna",
+                  "name": "Ro Khanna",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "robert_garcia",
+                  "name": "Robert Garcia",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "robert_menendez",
+                  "name": "Robert Menendez",
+                  "party": "D",
+                  "state": "NJ"
+                },
+                {
+                  "pid": "bobby_scott",
+                  "name": "Robert Scott",
+                  "party": "D",
+                  "state": "VA"
+                },
+                {
+                  "pid": "robin_kelly",
+                  "name": "Robin Kelly",
+                  "party": "D",
+                  "state": "IL"
+                },
+                {
+                  "pid": "delauro",
+                  "name": "Rosa DeLauro",
+                  "party": "D",
+                  "state": "CT"
+                },
+                {
+                  "pid": "salud_carbajal",
+                  "name": "Salud Carbajal",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "sam_liccardo",
+                  "name": "Sam Liccardo",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "sanford_bishop",
+                  "name": "Sanford Bishop",
+                  "party": "D",
+                  "state": "GA"
+                },
+                {
+                  "pid": "sara_jacobs",
+                  "name": "Sara Jacobs",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "sarah_elfreth",
+                  "name": "Sarah Elfreth",
+                  "party": "D",
+                  "state": "MD"
+                },
+                {
+                  "pid": "sarah_mcbride",
+                  "name": "Sarah McBride",
+                  "party": "D",
+                  "state": "DE"
+                },
+                {
+                  "pid": "scott_peters",
+                  "name": "Scott Peters",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "sean_casten",
+                  "name": "Sean Casten",
+                  "party": "D",
+                  "state": "IL"
+                },
+                {
+                  "pid": "seth_magaziner",
+                  "name": "Seth Magaziner",
+                  "party": "D",
+                  "state": "RI"
+                },
+                {
+                  "pid": "seth_moulton",
+                  "name": "Seth Moulton",
+                  "party": "D",
+                  "state": "MA"
+                },
+                {
+                  "pid": "sharice_davids",
+                  "name": "Sharice Davids",
+                  "party": "D",
+                  "state": "KS"
+                },
+                {
+                  "pid": "shomari_figures",
+                  "name": "Shomari Figures",
+                  "party": "D",
+                  "state": "AL"
+                },
+                {
+                  "pid": "shontel_brown",
+                  "name": "Shontel Brown",
+                  "party": "D",
+                  "state": "OH"
+                },
+                {
+                  "pid": "shri_thanedar",
+                  "name": "Shri Thanedar",
+                  "party": "D",
+                  "state": "MI"
+                },
+                {
+                  "pid": "steny_hoyer",
+                  "name": "Steny Hoyer",
+                  "party": "D",
+                  "state": "MD"
+                },
+                {
+                  "pid": "stephen_lynch",
+                  "name": "Stephen Lynch",
+                  "party": "D",
+                  "state": "MA"
+                },
+                {
+                  "pid": "steve_cohen",
+                  "name": "Steve Cohen",
+                  "party": "D",
+                  "state": "TN"
+                },
+                {
+                  "pid": "steven_horsford",
+                  "name": "Steven Horsford",
+                  "party": "D",
+                  "state": "NV"
+                },
+                {
+                  "pid": "suhas_subramanyam",
+                  "name": "Suhas Subramanyam",
+                  "party": "D",
+                  "state": "VA"
+                },
+                {
+                  "pid": "summer_lee",
+                  "name": "Summer Lee",
+                  "party": "D",
+                  "state": "PA"
+                },
+                {
+                  "pid": "susie_lee",
+                  "name": "Susie Lee",
+                  "party": "D",
+                  "state": "NV"
+                },
+                {
+                  "pid": "delbene",
+                  "name": "Suzan DelBene",
+                  "party": "D",
+                  "state": "WA"
+                },
+                {
+                  "pid": "suzanne_bonamici",
+                  "name": "Suzanne Bonamici",
+                  "party": "D",
+                  "state": "OR"
+                },
+                {
+                  "pid": "sydney_kamlager_dove",
+                  "name": "Sydney Kamlager-Dove",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "sylvia_garcia",
+                  "name": "Sylvia Garcia",
+                  "party": "D",
+                  "state": "TX"
+                },
+                {
+                  "pid": "ted_lieu",
+                  "name": "Ted Lieu",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "teresa_leger_fernandez",
+                  "name": "Teresa Leger Fernandez",
+                  "party": "D",
+                  "state": "NM"
+                },
+                {
+                  "pid": "terri_sewell",
+                  "name": "Terri Sewell",
+                  "party": "D",
+                  "state": "AL"
+                },
+                {
+                  "pid": "massie",
+                  "name": "Thomas Massie",
+                  "party": "R",
+                  "state": "KY"
+                },
+                {
+                  "pid": "tom_suozzi",
+                  "name": "Thomas Suozzi",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "timothy_kennedy",
+                  "name": "Timothy Kennedy",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "troy_carter",
+                  "name": "Troy Carter",
+                  "party": "D",
+                  "state": "LA"
+                },
+                {
+                  "pid": "valerie_hoyle",
+                  "name": "Val Hoyle",
+                  "party": "D",
+                  "state": "OR"
+                },
+                {
+                  "pid": "valerie_foushee",
+                  "name": "Valerie Foushee",
+                  "party": "D",
+                  "state": "NC"
+                },
+                {
+                  "pid": "veronica_escobar",
+                  "name": "Veronica Escobar",
+                  "party": "D",
+                  "state": "TX"
+                },
+                {
+                  "pid": "vicente_gonzalez",
+                  "name": "Vicente Gonzalez",
+                  "party": "D",
+                  "state": "TX"
+                },
+                {
+                  "pid": "victoria_spartz",
+                  "name": "Victoria Spartz",
+                  "party": "R",
+                  "state": "IN"
+                },
+                {
+                  "pid": "wesley_bell",
+                  "name": "Wesley Bell",
+                  "party": "D",
+                  "state": "MO"
+                },
+                {
+                  "pid": "william_keating",
+                  "name": "William Keating",
+                  "party": "D",
+                  "state": "MA"
+                },
+                {
+                  "pid": "yassamin_ansari",
+                  "name": "Yassamin Ansari",
+                  "party": "D",
+                  "state": "AZ"
+                },
+                {
+                  "pid": "yvette_clarke",
+                  "name": "Yvette Clarke",
+                  "party": "D",
+                  "state": "NY"
+                },
+                {
+                  "pid": "zoe_lofgren",
+                  "name": "Zoe Lofgren",
+                  "party": "D",
+                  "state": "CA"
+                }
+              ],
+              "not_voting": [
+                {
+                  "pid": "adam_gray",
+                  "name": "Adam Gray",
+                  "party": "D",
+                  "state": "CA"
+                },
+                {
+                  "pid": "jefferson_shreve",
+                  "name": "Jefferson Shreve",
+                  "party": "R",
+                  "state": "IN"
+                },
+                {
+                  "pid": "marie_gluesenkamp_perez",
+                  "name": "Marie Perez",
+                  "party": "D",
+                  "state": "WA"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "placements": [
+        {
+          "bill": "119/H.R. 5371"
+        },
+        {
+          "issue": "cannabis_reform"
+        }
+      ]
     }
   ]
 }
