@@ -168,7 +168,7 @@ function applyMeta(html: string, r: Resolved, origin: string, canonical: string)
       '" data-name="' + attr(r.person ? r.person.name : r.title) +
       '" data-title="' + tAttr + '" data-description="' + dAttr +
       '" data-canonical="' + attr(canonical) + '" />';
-    html = html.replace(/<metas+name="pdx-seo"[^>]*>/i, "");
+    html = html.replace(/<meta\s+name="pdx-seo"[^>]*>/i, "");
     html = html.replace(/<\/head>/i, () => marker + String.fromCharCode(10) + "</head>");
   }
 
