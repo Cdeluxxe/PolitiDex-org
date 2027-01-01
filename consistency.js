@@ -7055,7 +7055,7 @@
   // these rows stay exactly as unscored as they were.
   var _ST_GRP = [
     { id: 'tension', tiers: [0], label: 'Tested — and the record pushes back' },
-    { id: 'tested',  tiers: [1], label: 'Tested — and the record aligns',
+    { id: 'tested',  tiers: [1], label: 'Tested — and the record backs it up',
       fold: 'the record backs up' },
     { id: 'held',    tiers: [1], label: 'On the formal record — no stated position yet',
       fold: 'with a formal record and no stated position' },
@@ -9092,7 +9092,7 @@
   function _pubBits(count, against, backs, flags) {
     if (!count) return [PUB_EMPTY];
     var bits = [against + (against === 1 ? ' cuts against' : ' cut against'),
-                backs + (backs === 1 ? ' aligns' : ' align')];
+                backs + (backs === 1 ? ' backs it up' : ' back it up')];
     if (flags) bits.push(flags + ' red flag' + (flags === 1 ? '' : 's'));
     return bits;
   }
@@ -9217,7 +9217,7 @@
     // ── the formal record went one way and the public record went the other ──
     formal_against_public_backs: {
       head: 'Why both of these can be true',
-      lead: 'The formal record cut against this position; the public record aligns with this position. ' +
+      lead: 'The formal record cut against this position; the public record backs it up. ' +
         'Both readings can hold at once — what was said and defended in public is not what the signed instruments did.',
       chip: 'Two records, two readings'
     },
@@ -12150,13 +12150,13 @@
   // a reader's attention, and it is NOT evidence for or against the stated position
   // — so it says "context only" instead of borrowing either of the other two words.
   //
-  // 'Cuts against' rather than VERDICTS.contradicts.label ('Says one thing, does
+  // 'Contradicts' rather than VERDICTS.contradicts.label ('Says one thing, does
   // another'): that phrase is the verdict on a whole ISSUE, assembled from
   // everything on file, and printing it beside a single item would let one receipt
   // read as the issue's conclusion. The direction word is the item-level claim.
   var _SD_DIR = {
-    consistent:  { word: 'Aligns',       say: 'runs WITH the position they stated on ' },
-    contradicts: { word: 'Cuts against', say: 'runs AGAINST the position they stated on ' },
+    consistent:  { word: 'Backs it up',  say: 'runs WITH the position they stated on ' },
+    contradicts: { word: 'Contradicts',  say: 'runs AGAINST the position they stated on ' },
     flag:        { word: 'Context only', say: '' }
   };
   // Public-record receipts behind a Say-vs-Do stance, as an array of row HTML (each
