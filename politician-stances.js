@@ -3805,9 +3805,9 @@
       { topic:'Income Taxes', icon:'💰', pos:'support', issueKey:'lower_taxes', issueStance:'support',
         text:'Signed consecutive cuts to Utah\'s flat income-tax rate while the state ran large budget surpluses.',
         evidence:'Signed income-tax-rate cuts in 2022, 2023, and 2024 (4.95% → 4.55%).' },
-      { topic:'Housing Affordability', icon:'🏗', pos:'mixed', issueKey:'housing_build', issueStance:'mixed',
-        text:'Set a public goal of 35,000 new starter homes and backs zoning and permitting reform to expand supply.',
-        detail:'His "Utah First Homes" push leans on local zoning changes that have met resistance from some city governments.' },
+      { topic:'Housing Affordability', icon:'🏗', pos:'support', issueKey:'housing_build', issueStance:'support',
+        text:'Set a public goal of 35,000 new starter homes and backs zoning and permitting reform to expand supply. At the July 1, 2026 launch of the Division of Housing and Community Development, said: "This new division will help us better align state resources, local partnerships and private-sector innovation so we can build more homes, strengthen our neighborhoods and keep the Utah dream within reach for the next generation."',
+        detail:'His "Utah First Homes" push leans on local zoning changes that have met resistance from some city governments.' , source:{ label:'governor.utah.gov, Utah launches Division of Housing and Community Development to accelerate homebuilding, July 1, 2026', url:'https://governor.utah.gov/press/utah-launches-division-of-housing-and-community-development-to-accelerate-homebuilding/' } },
       { topic:'Abortion', icon:'🕊', pos:'support', issueKey:'pro_life', issueStance:'support',
         text:'In a June 24, 2022 joint statement on the Supreme Court ruling overturning Roe v. Wade, said the administration has been "dedicated to giving a voice to the most vulnerable in our society, including the unborn" and called themselves "pro-life advocates."',
         detail:'Utah\'s broader near-total trigger ban remains tied up in court; the clinic-licensing law restricts where procedures can be performed.',
@@ -3836,8 +3836,8 @@
           { type:'interview (YouTube, FOX 13 News Utah, Utah Governor Supports Local Control Over Data Center Projects)', label:'YouTube — FOX 13 News Utah | Utah Governor Supports Local Control Over Data Center Projects, Dec. 17, 2026 (at 0:16)', date:'2026-12-17', link:'https://www.youtube.com/watch?v=ajz47dZhLqM&t=16s', excerpt:'"Local communities, local counties, local cities should have a very strong say in uh in in the type of economic development that they want" … "we\'re not giving away huge tax breaks for companies that uh that don\'t need them"' }
         ] },
 
-      { topic:'Data Centers & Water', icon:'💧', pos:'mixed', issueKey:'datacenter_water', issueStance:'mixed',
-        text:'Champions refilling the Great Salt Lake yet backs a water-using data center in its watershed; his May 29, 2026 executive order later directed agencies to ensure large projects do not increase water use and safeguard water quality.',
+      { topic:'Data Centers & Water', icon:'💧', pos:'support', issueKey:'datacenter_water', issueStance:'support',
+        text:'Said data centers should not add to Utah water use. On Apr. 30, 2026, defending the Stratos project, said: "It\'s not taking additional water away from the Great Salt Lake." On May 29, 2026 said of residents worried about the lake: "I share those concerns," and his executive order that day directed agencies to ensure data center development does not increase water consumption and that water quality is protected.',
         detail:'The Governor\'s Office FAQ on Stratos says the project would use a closed-loop chilling system combined with dry (air-based) cooling and that there is no continuous water draw. The September 2026 engineering report filed with Stratos\'s change application a55167 models 11 cooling towers with evaporative cooling, 986.55 acre-feet per year of total project depletion, of which 56.96 acre-feet is cooling-tower evaporation; the application seeks to divert up to 1,712 acre-feet.',
         evidence:'Signed the data-center standards executive order, May 29, 2026. Video: The Salt Lake Tribune, Apr. 30, 2026 (2:40): "It\'s not taking additional water away from the Great Salt Lake." KSL, May 29, 2026 (1:38): "They\'re concerned about the lake… I share those concerns."',
         source:{label:'YouTube — Gov. Cox, Apr. 30, 2026 (at 2:40)', url:'https://www.youtube.com/watch?v=ATUxfN_lEVo&t=160s'},
@@ -3849,8 +3849,8 @@
           { type:'news conference (YouTube, KSL News Utah, Governor Cox signs executive order for establishing higher standards in data center development)', label:'YouTube — KSL News Utah | Governor Cox signs executive order for \'establishing higher standards\' in data center development, May 29, 2026 (at 1:38)', date:'2026-05-29', link:'https://www.youtube.com/watch?v=IfVsB0-GsXw&t=98s', excerpt:'"People are concerned about about data centers. They\'re they\'re concerned about the lake. They\'re concerned about resources and they should be concerned. I share those concerns. They\'re right."' }
         ] },
 
-      { topic:'Data Centers, Power & Ratepayers', icon:'⚡', pos:'mixed', issueKey:'datacenter_power', issueStance:'mixed',
-        text:'Backs expanding generation for data-center load under "Operation Gigawatt," but said data centers are "going to have to build their own power supplies" and signed an order directing agencies to shield utility ratepayers from subsidizing data-center infrastructure costs.',
+      { topic:'Data Centers, Power & Ratepayers', icon:'⚡', pos:'support', issueKey:'datacenter_power', issueStance:'support',
+        text:'Said data centers must supply their own power and not raise other customers\' rates. On Apr. 30, 2026: "we\'re not going to allow these data centers to take all of our power" and "they\'re going to have to build their own power supplies." His May 29, 2026 executive order directed agencies to ensure data center development does not shift new energy infrastructure costs onto existing households and businesses.',
         evidence:'Video: The Salt Lake Tribune, Apr. 30, 2026 (3:01): "we\'re not going to allow these data centers to take all of our power" and "they\'re going to have to build their own power supplies."',
         source:{label:'YouTube — Gov. Cox, Apr. 30, 2026 (at 3:01)', url:'https://www.youtube.com/watch?v=ATUxfN_lEVo&t=181s'},
         sources:[
