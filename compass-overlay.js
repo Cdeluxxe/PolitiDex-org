@@ -1582,7 +1582,9 @@
       if (!r.ok) throw new Error('tts ' + r.status);
       return r.blob();
     }).then(function (blob) {
-      if (seq !== andrewSeq || isCompassMinimizedState()) { andrewActive = false; return; }
+      // A superseded reply must not clear the active state of the reply now playing.
+      if (seq !== andrewSeq) return;
+      if (isCompassMinimizedState()) { andrewActive = false; return; }
       if (!blob || !blob.size) throw new Error('empty');
       var url = URL.createObjectURL(blob);
       andrewUrl = url;
