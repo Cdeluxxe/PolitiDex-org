@@ -1384,7 +1384,36 @@
   // president is the day an undeclared precedence starts double-counting.
   // Lanes 1 and 2 add a documented flip inside their record summaries. This covers
   // curated formal actions and topics where the flip is the only scored entry.
+  // Memoized: one executive profile asks officialIssue tens of thousands of
+  // times while it renders. Keyed on the data epoch, the active lens, the exec
+  // term scope, the live record array and the inputs. Callers get a copy,
+  // because officialIssue writes `flip` onto what it returns.
+  var _oiMemo = new Map(), _oiMemoEpoch = null;
+  function _pdxClonePlain(v) {
+    if (v === null || typeof v !== 'object') return v;
+    if (Array.isArray(v)) { var a = new Array(v.length); for (var i = 0; i < v.length; i++) a[i] = _pdxClonePlain(v[i]); return a; }
+    var o = {};
+    for (var k in v) if (Object.prototype.hasOwnProperty.call(v, k)) o[k] = _pdxClonePlain(v[k]);
+    return o;
+  }
   function officialIssue(pid, issueKey) {
+    var key = null;
+    try {
+      var ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0;
+      if (_oiMemoEpoch !== ep) { _oiMemo = new Map(); _oiMemoEpoch = ep; }
+      var live = null;
+      try { var VR = window.PDXVotingRecord; if (VR && VR._records) live = VR._records[pid] || null; } catch (e) { live = null; }
+      key = String(pid) + '||' + String(issueKey) + '||' + _pdxLensTag() + '||' + String(_execTermScope) + '||' + (live ? live.length : -1);
+      var hit = _oiMemo.get(key);
+      if (hit && hit.live === live) return _pdxClonePlain(hit.val);
+      var val = officialIssueCompute(pid, issueKey);
+      _oiMemo.set(key, { live: live, val: _pdxClonePlain(val) });
+      return val;
+    } catch (e) {
+      return officialIssueCompute(pid, issueKey);
+    }
+  }
+  function officialIssueCompute(pid, issueKey) {
     var ov = officialIssueBase(pid, issueKey);
     var TL = window.PDXStanceTimeline;
     if (!ov || !TL || typeof TL.flipFor !== 'function') return ov;
