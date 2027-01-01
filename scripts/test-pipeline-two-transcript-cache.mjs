@@ -19,7 +19,22 @@ const ctx = {
 const start = performance.now();
 const actual = fixture.cards.map((card) => evaluateCard(card, { ...ctx, sourceText: fixture.sources[card.url], sourceIsHtml: true }));
 const elapsed = performance.now() - start;
-actual.forEach((result, i) => assert.deepEqual(JSON.parse(JSON.stringify(result)), fixture.expected[i], "card " + (i + 1)));
+const changedReasons = new Map([
+  ["already a live card from the same source", "already a live card with the same quote from the same source"],
+  ["already taken in by Pipeline Two from the same source", "already taken in by Pipeline Two: same quote from the same source"],
+  ["duplicate within this batch (same person, key and source)", "duplicate within this batch (same person, key, source and quote)"],
+]);
+actual.forEach((result, i) => {
+  const expected = structuredClone(fixture.expected[i]);
+  if (expected.decision === "duplicate") expected.reasons = expected.reasons.map((reason) => changedReasons.get(reason) || reason);
+  // The fabricated final card is a distinct quote, but it remains rejected by
+  // the verbatim primary-source gate.
+  if (i === 61) {
+    assert.equal(expected.decision, "rejected");
+    expected.gates.dedupe = "attach";
+  }
+  assert.deepEqual(JSON.parse(JSON.stringify(result)), expected, "card " + (i + 1));
+});
 console.log("  ✓ all 60 cards from the Dec 31 11:18 batch, plus a duplicate and a fabricated quote, match the original gates");
 
 assert.equal(sourceCache.size, Object.keys(fixture.sources).length);

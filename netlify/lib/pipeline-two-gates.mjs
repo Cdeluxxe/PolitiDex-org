@@ -31,11 +31,11 @@
 //   groundTruth  a card whose direction contradicts a locked ground-truth label
 //                for the same person and key goes to review, and the locked
 //                stance is never overwritten.
-//   dedupe       person + issue key + source against existing cards (curated
-//                cards, live pipeline rows, earlier Pipeline Two cards, and the
-//                same batch). The same person and key from another source is
-//                attached when the direction agrees; a direction conflict goes
-//                to review. Existing cards are never overwritten.
+//   dedupe       person + issue key + source + normalized quote against existing
+//                cards (curated cards, live pipeline rows, earlier Pipeline Two
+//                cards, and the same batch). A distinct quote is attached when
+//                the direction agrees; a direction conflict goes to review.
+//                Existing cards are never overwritten.
 //
 // CONFIDENCE. Hard failures reject. Cards that pass every hard gate but carry a
 // review reason go to review. The rest get a confidence score; at or above
@@ -44,7 +44,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { plainSummary } from "./pipeline-two-summary.mjs";
-import { citationAlreadyPresent } from "./pipeline-two-evidence-dedupe.mjs";
+import { normalizedCitationPresent, sameNormalizedQuote } from "./pipeline-two-evidence-dedupe.mjs";
 import { canonicalPolarityMismatch } from "./pipeline-two-polarity.mjs";
 import { primarySourceRejection } from "./primary-source-gate.mjs";
 import { LOCKED_GROUND_TRUTH_INDEX, lockedLabelFor } from "./locked-ground-truth.mjs";
@@ -476,6 +476,36 @@ function flatIndex(raw) {
   return { flat: parts.join(""), map: map.subarray(0, n) };
 }
 
+/** Additional chair names when the older member-list parser finds none. */
+function fallbackHearingChair(text) {
+  const met = text.search(/\bmet,?\s+pursuant\b/i);
+  const contents = text.search(/C\s*O\s*N\s*T\s*E\s*N\s*T\s*S|CONTENTS/);
+  const limits = [met, contents].filter((n) => n > 0);
+  const head = text.slice(0, limits.length ? Math.min(...limits) : 12000);
+  const lines = head.split(/\r?\n/);
+  const committee = [], subcommittee = [];
+  let section = committee;
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (/^SUBCOMMITTEE\b/.test(line) && committee.length) section = subcommittee;
+    const column = line.split(/[ \t]{2,}/)[0].trim();
+    const m = /^([A-Z][A-Za-z.'" -]*?),\s+(?:(?:Jr\.?|Sr\.?|MD|M\.D\.|II|III|Ph\.D\.),\s+)?([A-Z]{2}|[A-Z][a-z]+(?:[ \t]+[A-Z][a-z]+)*),\s+(?:Chairman|Chairwoman|Chairperson|Chair)$/.exec(column);
+    if (!m) continue;
+    const context = lines.slice(Math.max(0, i - 6), i).join("\n");
+    if (!/\b(?:COMMITTEE|SUBCOMMITTEE|COMMISSION|CONGRESS)\b/.test(context)) continue;
+    section.push(m[1].trim());
+  }
+  const printed = head.search(/Printed for the use of/i);
+  const cover = head.slice(0, printed > 0 ? printed : 1500).replace(/\s+/g, " ");
+  const isSubcommittee = /\bBEFORE\s+THE\s+SUBCOMMITTEE\b/i.test(cover);
+  const introText = met >= 0 ? text.slice(met, met + 800).replace(/\s+/g, " ") : "";
+  const intro = /Hon\.\s+([A-Z][^,\[\]()]*?)\s*,?\s*(?:\[\s*|\(\s*)?(Chair(?:man|woman|person)?)\s+(?:of\s+the\s+)?(Subcommittee|Committee)\b/i.exec(introText);
+  if (isSubcommittee && subcommittee.length) return [...new Set(subcommittee)];
+  if (intro && (!isSubcommittee || /subcommittee/i.test(intro[3]))) return [intro[1].trim().replace(/,$/, "")];
+  if (!isSubcommittee && committee.length) return [...new Set(committee)];
+  return [];
+}
+
 function speakerDocument(sourceHtml, sourceCache) {
   const doc = preparedSource(sourceCache, sourceHtml);
   if (doc.speaker) return doc.speaker;
@@ -483,7 +513,31 @@ function speakerDocument(sourceHtml, sourceCache) {
   const { flat, map } = flatIndex(raw);
   const marks = [];
   for (const m of raw.matchAll(TURN_RE)) marks.push({ at: m.index, kind: "turn", label: m[0].trim(), title: m[1], name: m[2] || null });
+  // Some transcripts label the chair simply "Chair." A period ends the speaker
+  // label, so "Chair. Yes." is the chair speaking, not a speaker named Yes.
   const parsedTurns = new Set(marks.filter((m) => m.kind === "turn").map((m) => m.at));
+  const bareChair = new RegExp("\\n(?:[ \\t]{2,}|\\u2003+)(Chairman|Chairwoman|Chairperson|Chair|The Chairperson)" + SPEAKER_ANNOTATION + "\\.(?=[ \\t]|\\r?\\n|$)", "g");
+  for (const m of raw.matchAll(bareChair)) {
+    const existing = marks.find((x) => x.at === m.index);
+    const turn = { at: m.index, kind: "turn", label: m[0].trim(), title: m[1], name: null };
+    if (existing) {
+      // Retain the legacy named reading only when the hearing itself identifies
+      // no chair, e.g. an excerpt beginning with "Chairman. Greer."
+      if (!doc.chairForBareLabel) {
+        const roles = doc.roles ??= committeeRoles(raw);
+        doc.chairForBareLabel = (roles.chair.length ? roles.chair : (doc.fallbackChair ??= fallbackHearingChair(raw)));
+      }
+      if (!doc.chairForBareLabel.length) continue;
+      Object.assign(existing, turn);
+    } else marks.push(turn);
+    parsedTurns.add(m.index);
+  }
+  for (const m of raw.matchAll(/\n(?:[ \t]{2,}|\u2003+)((?:The[ \t]+)?(?:Vice|Acting|Co-)[ \t-]?Chair(?:man|woman|person)?)(?:[ \t]+\[[^\]\n]+\])?\.(?=[ \t]|\r?\n|$)/g)) {
+    if (!parsedTurns.has(m.index) && !marks.some((x) => x.at === m.index)) {
+      marks.push({ at: m.index, kind: "unknown", label: m[0].trim(), title: null, name: null });
+      parsedTurns.add(m.index);
+    }
+  }
   for (const m of raw.matchAll(UNPARSED_TURN_RE)) {
     if (!parsedTurns.has(m.index)) marks.push({ at: m.index, kind: "unknown", label: m[0].trim(), title: null, name: null });
   }
@@ -547,7 +601,10 @@ export function speakerAttribution(sourceHtml, quote, personName, people = null,
   const t = fold(last.title);
   let holders = null;
   if (/ranking/.test(t)) holders = roles.ranking;
-  else if (/chair/.test(t)) holders = roles.chair;
+  else if (/chair/.test(t)) {
+    holders = roles.chair;
+    if (!holders.length) holders = prepared.doc.fallbackChair ??= fallbackHearingChair(raw);
+  }
   if (holders && holders.length) {
     if (holders.some((h) => nameMatches(h, surname))) return { status: "match", speaker: last.label + " (" + holders.join("; ") + ")", how: "role resolved from the committee list" };
     return { status: "unresolved", speaker: last.label + " (" + holders.join("; ") + ")", how: "role label held by another member; needs a check" };
@@ -721,9 +778,24 @@ export function evaluateCard(card, ctx = {}) {
       };
     }
 
-    if (row && normalizeSourceUrl(row.sourceUrl ?? row.source_url) === nurl) duplicate = "already a live card from the same source";
-    else if (prior.some((r) => normalizeSourceUrl(r.sourceUrl ?? r.source_url) === nurl)) duplicate = "already taken in by Pipeline Two from the same source";
-    else if (batch.includes(nurl)) duplicate = "duplicate within this batch (same person, key and source)";
+    // A different quote from the same source is additional evidence. The
+    // ordinary attachment, curated-card, withdrawal and conflict rules follow.
+    let liveEvidence = row?.evidence;
+    if (typeof liveEvidence === "string") { try { liveEvidence = JSON.parse(liveEvidence); } catch { liveEvidence = []; } }
+    if (!Array.isArray(liveEvidence)) liveEvidence = [];
+    const sameLiveQuote = row && (
+      (normalizeSourceUrl(row.sourceUrl ?? row.source_url) === nurl && sameNormalizedQuote(row.quote || row.text, quote)) ||
+      normalizedCitationPresent(url, quote, liveEvidence));
+    const batchDetails = batchCardDetails.get(batch) || [];
+    const curatedDuplicate = curatedIds.some((id) => normalizedCitationPresent(url, quote,
+      [...(ctx.curatedEvidence?.get(id + "|" + key) || []), ...(ctx.curatedCitations?.get(id + "|" + key) || [])]));
+    const sameBatchQuote = batchDetails.some((r) => normalizeSourceUrl(r.sourceUrl ?? r.source_url) === nurl && sameNormalizedQuote(r.quote, quote));
+    // Older or external callers may supply only the source list for a batch.
+    const unknownBatchQuote = batch.includes(nurl) && batchDetails.length < batch.length;
+    if (sameLiveQuote) duplicate = "already a live card with the same quote from the same source";
+    else if (prior.some((r) => normalizeSourceUrl(r.sourceUrl ?? r.source_url) === nurl && sameNormalizedQuote(r.quote, quote))) duplicate = "already taken in by Pipeline Two: same quote from the same source";
+    else if (sameBatchQuote || unknownBatchQuote) duplicate = "duplicate within this batch (same person, key, source and quote)";
+    else if (curatedDuplicate && existingDirection === stance) duplicate = "the existing card already cites this source and quote";
     else if (curated || (row && row.status !== "withdrawn")) {
       if (existingDirection && existingDirection === stance) attaching = true;
       else {
@@ -805,14 +877,14 @@ export function evaluateCard(card, ctx = {}) {
         r.reviewStatus !== "rejected" && r.review_status !== "rejected"));
       const live = ctx.existingRows?.get(k);
       if (live && live.status !== "withdrawn") {
-        citations.push({ sourceUrl: live.sourceUrl ?? live.source_url, quote: live.quote });
+        citations.push({ sourceUrl: live.sourceUrl ?? live.source_url, quote: live.quote || live.text });
         let extra = live.evidence;
         if (typeof extra === "string") { try { extra = JSON.parse(extra); } catch { extra = []; } }
         if (Array.isArray(extra)) citations.push(...extra);
       }
     }
     citations.push(...(batchCardDetails.get(ctx.batchSeen?.get(pk)) || []).filter((r) => r.decision === "published" || r.decision === "attached"));
-    const present = citationAlreadyPresent(url, quote, citations);
+    const present = normalizedCitationPresent(url, quote, citations);
     if (present) {
       decision = "duplicate";
       duplicate = "the existing card already cites this source and quote";

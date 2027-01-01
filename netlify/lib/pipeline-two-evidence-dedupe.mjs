@@ -109,3 +109,27 @@ export function citationAlreadyPresent(url, quote, citations) {
     return sameCitationSource(url, source) && sameCitationQuote(quote, text);
   }) || null;
 }
+
+/** Normalize case, whitespace and punctuation while retaining distinct wording. */
+export function normalizedEvidenceQuote(value) {
+  return String(value ?? "").normalize("NFKC").toLowerCase()
+    .replace(/\u00ad/g, "")
+    .replace(/['’‘]/g, "")
+    .replace(/[\p{P}\p{S}]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export function sameNormalizedQuote(a, b) {
+  const x = normalizedEvidenceQuote(a);
+  return x !== "" && x === normalizedEvidenceQuote(b);
+}
+
+export function normalizedCitationPresent(url, quote, citations) {
+  return (citations || []).find((c) => {
+    if (!c || typeof c !== "object" || Array.isArray(c)) return false;
+    const source = c.sourceUrl ?? c.source_url ?? c.link ?? c.url;
+    const text = c.quote || c.excerpt;
+    return sameCitationSource(url, source) && sameNormalizedQuote(quote, text);
+  }) || null;
+}
