@@ -220,4 +220,17 @@ test("the cost and who paid panel is shown next to the checks and is not scored"
   });
   assert.equal(JSON.stringify(BF.lensScores("trump")), before);
 });
+test("Compass snapshots include every completed result check", () => {
+  for (const f of ["db/compass-wva-live-snapshot.json", "db/compass-wva-scores.json"]) {
+    const snap = JSON.parse(R(f));
+    for (const tp of doc.topics) {
+      if (!tp.checkpoints || !tp.checkpoints.some((c) => c.status !== "too_early")) continue;
+      const row = snap.people[tp.pid];
+      assert.ok(row && row.topics && row.topics[tp.key], f + " is missing " + tp.pid + " " + tp.key + "; refresh with scripts/snapshot-compass-wva-live.mjs --only " + tp.pid);
+      const want = w.PDXVotingRecord.withBillFocusLens(row.def, () => WA.read(tp.pid).tested.find((x) => x.issueKey === tp.key));
+      assert.ok(want, tp.key);
+      assert.equal(row.topics[tp.key][0], Math.round(want.test.score), f + " " + tp.key);
+    }
+  }
+});
 console.log(passed + " passed");

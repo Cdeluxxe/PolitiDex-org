@@ -4,6 +4,9 @@
 //   GET https://politidex.fyi/api/stated-positions
 //   GET https://politidex.fyi/api/voting-record/member/<pid>?pageSize=2000
 // Output: db/compass-wva-live-snapshot.json, read offline by gen-compass-wva-scores.mjs.
+//   PDX_ORIGIN=https://... node scripts/snapshot-compass-wva-live.mjs
+//   PDX_ORIGIN=https://... node scripts/snapshot-compass-wva-live.mjs --only trump,cox
+// --only refreshes the named people and keeps every other person's existing row.
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -75,9 +78,17 @@ if (win.PDXPipelineStances && typeof win.PDXPipelineStances.ingest === "function
 
 const share = JSON.parse(fs.readFileSync(path.join(ROOT, "db", "share-index.json"), "utf8"));
 const existing = JSON.parse(fs.readFileSync(path.join(ROOT, "db", "compass-wva-scores.json"), "utf8"));
-const pids = [...new Set([...Object.keys(existing.people || {}), "cox", "trump", "gavin_newsom", "ron_desantis", "lee", "massie", "chip_roy", "aoc", "candice_pierucci"])]
+const allPids = [...new Set([...Object.keys(existing.people || {}), "cox", "trump", "gavin_newsom", "ron_desantis", "lee", "massie", "chip_roy", "aoc", "candice_pierucci"])]
   .filter((pid) => /^[a-z0-9_]{1,80}$/.test(pid))
   .sort();
+
+const onlyIdx = process.argv.indexOf("--only");
+const only = onlyIdx >= 0 ? String(process.argv[onlyIdx + 1] || "").split(",").map((x) => x.trim()).filter(Boolean) : null;
+if (only && (!only.length || only.some((pid) => !/^[a-z0-9_]{1,80}$/.test(pid)))) {
+  console.error("--only needs a comma-separated list of politician ids");
+  process.exit(1);
+}
+const pids = only ? [...new Set(only)].sort() : allPids;
 
 const BF = win.PDXBranchFair;
 const VR = win.PDXVotingRecord;
@@ -146,12 +157,22 @@ async function worker() {
 }
 await worker();
 
+if (only && failed) {
+  console.error("snapshot not written: a requested person could not be refreshed");
+  process.exit(1);
+}
+const previous = only && fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, "utf8")) : null;
+const now = new Date().toISOString();
 const out = {
   _comment: "Live-profile Word vs Action lens figures, computed by scripts/snapshot-compass-wva-live.mjs with the same engine and the same two live inputs the profile loads (GET /api/stated-positions and GET /api/voting-record/member/<pid>). scripts/gen-compass-wva-scores.mjs overlays these rows so Compass quotes the number the profile shows. Do not hand-edit.",
-  fetchedAt: new Date().toISOString(),
-  origin: ORIGIN,
-  people,
+  fetchedAt: previous ? previous.fetchedAt : now,
+  origin: previous ? previous.origin : ORIGIN,
+  ...(previous && previous.partialRefreshes ? { partialRefreshes: previous.partialRefreshes } : {}),
+  people: previous ? { ...previous.people, ...people } : people,
 };
+if (previous) {
+  out.partialRefreshes = { ...(previous.partialRefreshes || {}), [now]: { origin: ORIGIN, people: pids } };
+}
 fs.writeFileSync(OUT, JSON.stringify(out) + "\n");
 console.log("wrote", OUT, "people", Object.keys(people).length, "fetched", done, "failed", failed);
 console.log("cox", JSON.stringify(people.cox));
