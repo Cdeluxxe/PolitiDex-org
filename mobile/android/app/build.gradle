@@ -1,5 +1,19 @@
 apply plugin: 'com.android.application'
 
+def keystorePropertiesEnv = System.getenv('POLITIDEX_KEYSTORE_PROPERTIES')
+def keystorePropertiesFile = keystorePropertiesEnv ? file(keystorePropertiesEnv) : rootProject.file('keystore.properties')
+def hasReleaseSigning = keystorePropertiesFile.isFile()
+def releaseKeystoreProperties = new Properties()
+if (hasReleaseSigning) {
+    keystorePropertiesFile.withInputStream { releaseKeystoreProperties.load(it) }
+    def missing = ['storeFile', 'storePassword', 'keyAlias', 'keyPassword'].findAll { !releaseKeystoreProperties.getProperty(it) }
+    if (missing) {
+        throw new GradleException('Missing signing properties in ' + keystorePropertiesFile + ': ' + missing.join(', '))
+    }
+} else if (keystorePropertiesEnv) {
+    logger.warn('POLITIDEX_KEYSTORE_PROPERTIES is set, but ' + keystorePropertiesFile + ' does not exist. Release builds will be unsigned.')
+}
+
 android {
     namespace "fyi.politidex.app"
     compileSdk rootProject.ext.compileSdkVersion
@@ -16,8 +30,21 @@ android {
             ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        release {
+            if (hasReleaseSigning) {
+                storeFile rootProject.file(releaseKeystoreProperties.getProperty('storeFile'))
+                storePassword releaseKeystoreProperties.getProperty('storePassword')
+                keyAlias releaseKeystoreProperties.getProperty('keyAlias')
+                keyPassword releaseKeystoreProperties.getProperty('keyPassword')
+            }
+        }
+    }
     buildTypes {
         release {
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.release
+            }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
