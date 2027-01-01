@@ -44,6 +44,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { plainSummary } from "./pipeline-two-summary.mjs";
+import { citationAlreadyPresent } from "./pipeline-two-evidence-dedupe.mjs";
 import { canonicalPolarityMismatch } from "./pipeline-two-polarity.mjs";
 import { primarySourceRejection } from "./primary-source-gate.mjs";
 import { LOCKED_GROUND_TRUTH_INDEX, lockedLabelFor } from "./locked-ground-truth.mjs";
@@ -792,6 +793,32 @@ export function evaluateCard(card, ctx = {}) {
   else if (confidence < AUTO_PUBLISH_MIN) { decision = "review"; review.push("confidence " + confidence + " is below the auto-publish minimum " + AUTO_PUBLISH_MIN); }
   else if (attaching) decision = "attached";
   else decision = "published";
+
+  if (decision === "attached") {
+    const citations = [];
+    const ids = [...new Set([pid, rawPid, ...Object.entries(aliases).filter(([, v]) => v === pid).map(([a]) => a)])];
+    for (const id of ids) {
+      const k = id + "|" + key;
+      citations.push(...(ctx.curatedEvidence?.get(k) || []), ...(ctx.curatedCitations?.get(k) || []));
+      citations.push(...(ctx.intakeRows?.get(k) || []).filter((r) =>
+        (r.decision === "published" || r.decision === "attached") &&
+        r.reviewStatus !== "rejected" && r.review_status !== "rejected"));
+      const live = ctx.existingRows?.get(k);
+      if (live && live.status !== "withdrawn") {
+        citations.push({ sourceUrl: live.sourceUrl ?? live.source_url, quote: live.quote });
+        let extra = live.evidence;
+        if (typeof extra === "string") { try { extra = JSON.parse(extra); } catch { extra = []; } }
+        if (Array.isArray(extra)) citations.push(...extra);
+      }
+    }
+    citations.push(...(batchCardDetails.get(ctx.batchSeen?.get(pk)) || []).filter((r) => r.decision === "published" || r.decision === "attached"));
+    const present = citationAlreadyPresent(url, quote, citations);
+    if (present) {
+      decision = "duplicate";
+      duplicate = "the existing card already cites this source and quote";
+      gates.dedupe = "duplicate";
+    }
+  }
 
   if ((decision === "published" || decision === "review" || decision === "attached") && ctx.batchSeen) {
     const arr = ctx.batchSeen.get(pk) || [];
