@@ -47400,15 +47400,77 @@
      "i": "Build More Housing",
      "k": "housing_build",
      "d": "s",
-     "u": "https://le.utah.gov/~2021/bills/hbillenr/HB0098.htm"
+     "u": "https://le.utah.gov/~2021/bills/hbillenr/HB0098.htm#:~:text=Section%201.",
+     "l": "Would have allowed a building permit applicant to engage an independent third-party building inspector to conduct inspections in some cases.",
+     "r": "Sec. 1"
     },
     {
      "i": "Faster Permits & Reviews",
      "k": "permitting_reform",
      "d": "s",
-     "u": "https://le.utah.gov/~2021/bills/hbillenr/HB0098.htm"
+     "u": "https://le.utah.gov/~2021/bills/hbillenr/HB0098.htm#:~:text=Section%201.",
+     "l": "Would have allowed a building permit applicant to engage an independent third-party building inspector to conduct inspections in some cases.",
+     "r": "Sec. 1"
     }
-   ]
+   ],
+   "st": "vetoed",
+   "sl": "Passed the Legislature, vetoed",
+   "o": {
+    "c": "house",
+    "d": "2021-01-19"
+   },
+   "su": {
+    "s": 1,
+    "f": 1
+   },
+   "h": [
+    {
+     "d": "2021-01-19",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2021-02-24",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Substitute Recommendation"
+    },
+    {
+     "d": "2021-02-26",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2021-03-01",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2021-03-02",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Amendment Recommendation"
+    },
+    {
+     "d": "2021-03-04",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension"
+    },
+    {
+     "d": "2021-03-04",
+     "a": "Both chambers agreed to one text",
+     "x": "House/ concurs with Senate amendment"
+    },
+    {
+     "d": "2021-03-15",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2021-03-24",
+     "a": "Vetoed by the Governor",
+     "x": "Governor Vetoed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2021/bills/static/HB0098.html"
   },
   "2021GS|H.B. 223": {
    "s": "2021GS",
@@ -47650,9 +47712,59 @@
      "i": "Cannabis Reform",
      "k": "cannabis_reform",
      "d": "o",
-     "u": "https://le.utah.gov/~2021/bills/sbillenr/SB0039.htm"
+     "u": "https://le.utah.gov/~2021/bills/sbillenr/SB0039.htm#:~:text=Section%205.",
+     "l": "Would have made it illegal to transport material outside of the state that exceeds the acceptable hemp THC level.",
+     "r": "Sec. 5"
     }
-   ]
+   ],
+   "st": "vetoed",
+   "sl": "Passed the Legislature, vetoed",
+   "o": {
+    "c": "senate",
+    "d": "2021-01-19"
+   },
+   "su": {
+    "s": 1,
+    "f": 1
+   },
+   "h": [
+    {
+     "d": "2021-01-19",
+     "a": "Introduced in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2021-02-23",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Substitute Recommendation"
+    },
+    {
+     "d": "2021-03-01",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 3rd reading"
+    },
+    {
+     "d": "2021-03-01",
+     "a": "Received in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2021-03-05",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2021-03-15",
+     "a": "Sent to the Governor",
+     "x": "Senate/ to Governor"
+    },
+    {
+     "d": "2021-03-24",
+     "a": "Vetoed by the Governor",
+     "x": "Governor Vetoed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2021/bills/static/SB0039.html"
   },
   "2021GS|S.B. 187": {
    "s": "2021GS",
@@ -47664,9 +47776,69 @@
      "i": "Medical Freedom",
      "k": "medical_freedom",
      "d": "s",
-     "u": "https://le.utah.gov/~2021/bills/sbillenr/SB0187.htm"
+     "u": "https://le.utah.gov/~2021/bills/sbillenr/SB0187.htm#:~:text=Section%201.",
+     "l": "Would have made school public health orders unenforceable unless officials hold the required meeting first.",
+     "r": "Sec. 1"
     }
-   ]
+   ],
+   "st": "vetoed",
+   "sl": "Passed the Legislature, vetoed",
+   "o": {
+    "c": "senate",
+    "d": "2021-02-12"
+   },
+   "su": {
+    "s": 1,
+    "f": 1
+   },
+   "h": [
+    {
+     "d": "2021-02-12",
+     "a": "Introduced in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2021-02-18",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Substitute Recommendation"
+    },
+    {
+     "d": "2021-02-26",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 3rd reading"
+    },
+    {
+     "d": "2021-02-26",
+     "a": "Received in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2021-03-02",
+     "a": "Returned by House committee without a recommendation",
+     "x": "House Comm - Returned to Rules"
+    },
+    {
+     "d": "2021-03-05",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2021-03-05",
+     "a": "Both chambers agreed to one text",
+     "x": "Senate/ concurs with House amendment"
+    },
+    {
+     "d": "2021-03-15",
+     "a": "Sent to the Governor",
+     "x": "Senate/ to Governor"
+    },
+    {
+     "d": "2021-03-24",
+     "a": "Vetoed by the Governor",
+     "x": "Governor Vetoed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2021/bills/static/SB0187.html"
   },
   "2021GS|S.B. 199": {
    "s": "2021GS",
@@ -47752,14 +47924,71 @@
      "i": "Free Speech Protections",
      "k": "free_speech",
      "d": "s",
-     "u": "https://le.utah.gov/~2021/bills/sbillenr/SB0228.htm"
+     "u": "https://le.utah.gov/~2021/bills/sbillenr/SB0228.htm#:~:text=Section%204.",
+     "l": "Would have required social media corporations to provide clear information about the social media corporation's moderation practices.",
+     "r": "Sec. 4"
     },
     {
      "i": "Smart Tech Guardrails",
      "k": "tech_balance",
-     "u": "https://le.utah.gov/~2021/bills/sbillenr/SB0228.htm"
+     "u": "https://le.utah.gov/~2021/bills/sbillenr/SB0228.htm#:~:text=Section%204.",
+     "l": "Would have required social media corporations to provide clear information about the social media corporation's moderation practices.",
+     "r": "Sec. 4"
     }
-   ]
+   ],
+   "st": "vetoed",
+   "sl": "Passed the Legislature, vetoed",
+   "o": {
+    "c": "senate",
+    "d": "2021-02-23"
+   },
+   "su": {
+    "s": 1,
+    "f": 1
+   },
+   "h": [
+    {
+     "d": "2021-02-23",
+     "a": "Introduced in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2021-02-25",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Substitute Recommendation"
+    },
+    {
+     "d": "2021-03-01",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 3rd reading"
+    },
+    {
+     "d": "2021-03-01",
+     "a": "Received in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2021-03-04",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2021-03-04",
+     "a": "Both chambers agreed to one text",
+     "x": "Senate/ concurs with House amendment"
+    },
+    {
+     "d": "2021-03-15",
+     "a": "Sent to the Governor",
+     "x": "Senate/ to Governor"
+    },
+    {
+     "d": "2021-03-23",
+     "a": "Vetoed by the Governor",
+     "x": "Governor Vetoed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2021/bills/static/SB0228.html"
   },
   "2022GS|H.B. 11": {
    "s": "2022GS",
@@ -47771,15 +48000,77 @@
      "i": "Protect LGBTQ+ Rights",
      "k": "lgbtq_rights",
      "d": "o",
-     "u": "https://le.utah.gov/~2022/bills/hbillenr/HB0011.htm"
+     "u": "https://le.utah.gov/~2022/bills/hbillenr/HB0011.htm#:~:text=Section%203.",
+     "l": "Would have prohibited a student of the male sex from competing against another school on a team designated for female students.",
+     "r": "Sec. 3"
     },
     {
      "i": "Transgender Athletes",
      "k": "trans_athletes",
      "d": "o",
-     "u": "https://le.utah.gov/~2022/bills/static/HB0011.html"
+     "u": "https://le.utah.gov/~2022/bills/hbillenr/HB0011.htm#:~:text=Section%203.",
+     "l": "Would have prohibited a student of the male sex from competing against another school on a team designated for female students.",
+     "r": "Sec. 3"
     }
-   ]
+   ],
+   "st": "vetoed",
+   "sl": "Passed the Legislature, vetoed",
+   "o": {
+    "c": "house",
+    "d": "2022-01-18"
+   },
+   "su": {
+    "s": 1,
+    "f": 1
+   },
+   "h": [
+    {
+     "d": "2022-01-18",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2022-02-14",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Substitute Recommendation"
+    },
+    {
+     "d": "2022-02-16",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2022-02-17",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2022-02-23",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Favorable Recommendation"
+    },
+    {
+     "d": "2022-03-04",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension"
+    },
+    {
+     "d": "2022-03-04",
+     "a": "Both chambers agreed to one text",
+     "x": "House/ concurs with Senate amendment"
+    },
+    {
+     "d": "2022-03-15",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2022-03-25",
+     "a": "Vetoed by the Governor",
+     "x": "Governor Vetoed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2022/bills/static/HB0011.html"
   },
   "2022GS|H.B. 33": {
    "s": "2022GS",
@@ -51622,13 +51913,16 @@
      "k": "econ_corp_account",
      "l": "Barred a social media company from using a design or feature that causes a minor to have an addiction, and allowed private suits.",
      "d": "s",
-     "u": "https://le.utah.gov/~2023/bills/hbillenr/HB0311.htm"
+     "u": "https://le.utah.gov/~2023/bills/hbillenr/HB0311.htm#:~:text=Section%204.",
+     "r": "Sec. 4"
     },
     {
      "i": "Kids Online Safety",
      "k": "kids_online_safety",
      "d": "s",
-     "u": "https://le.utah.gov/~2023/bills/static/HB0311.html"
+     "u": "https://le.utah.gov/~2023/bills/hbillenr/HB0311.htm#:~:text=Section%204.",
+     "l": "Prohibits a social media company from using a design or feature that causes a minor to become addicted to its platform.",
+     "r": "Sec. 4"
     }
    ],
    "st": "enacted",
@@ -55950,9 +56244,83 @@
      "i": "Kids Online Safety",
      "k": "kids_online_safety",
      "d": "s",
-     "u": "https://le.utah.gov/~2023/bills/static/SB0152.html"
+     "u": "https://le.utah.gov/~2023/bills/sbillenr/SB0152.htm#:~:text=Section%204.",
+     "l": "Requires a social media company to verify the age of a Utah resident seeking to maintain or open a social media account.",
+     "r": "Sec. 4"
     }
-   ]
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "senate",
+    "d": "2023-01-30"
+   },
+   "sp": {
+    "s": [
+     "mckell_s25"
+    ],
+    "f": [
+     "teuscher_h44"
+    ]
+   },
+   "h": [
+    {
+     "d": "2023-01-30",
+     "a": "Introduced in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2023-01-31",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Amendment Recommendation"
+    },
+    {
+     "d": "2023-02-06",
+     "a": "Failed on the Senate floor",
+     "x": "Senate/ failed"
+    },
+    {
+     "d": "2023-02-06",
+     "a": "Filed without passage",
+     "x": "Senate/ filed — Senate Secretary"
+    },
+    {
+     "d": "2023-02-15",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 3rd reading"
+    },
+    {
+     "d": "2023-02-15",
+     "a": "Received in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2023-02-21",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Substitute Recommendation"
+    },
+    {
+     "d": "2023-03-01",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2023-03-01",
+     "a": "Both chambers agreed to one text",
+     "x": "Senate/ concurs with House amendment"
+    },
+    {
+     "d": "2023-03-13",
+     "a": "Sent to the Governor",
+     "x": "Senate/ to Governor"
+    },
+    {
+     "d": "2023-03-23",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2023/bills/static/SB0152.html"
   },
   "2023GS|S.B. 153": {
    "s": "2023GS",
@@ -61129,9 +61497,68 @@
      "i": "Audit Spending & the Fed",
      "k": "audit_spending",
      "d": "s",
-     "u": "https://le.utah.gov/~2024/bills/hbillint/HB0412S01.htm"
+     "u": "https://le.utah.gov/~2024/bills/xmlEnrolled/HB0412.xml#:~:text=Section%201%2C",
+     "l": "Would have required a copy of a report to be provided to the Office of the Legislative Auditor General.",
+     "r": "Sec. 1"
     }
-   ]
+   ],
+   "st": "vetoed",
+   "sl": "Passed the Legislature, vetoed",
+   "o": {
+    "c": "house",
+    "d": "2024-01-26"
+   },
+   "sp": {
+    "s": [
+     "mballard"
+    ],
+    "f": [
+     "harper_s16"
+    ]
+   },
+   "h": [
+    {
+     "d": "2024-01-26",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2024-02-12",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Substitute Recommendation"
+    },
+    {
+     "d": "2024-02-21",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2024-02-22",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2024-02-26",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Favorable Recommendation"
+    },
+    {
+     "d": "2024-03-01",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension"
+    },
+    {
+     "d": "2024-03-11",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2024-03-21",
+     "a": "Vetoed by the Governor",
+     "x": "Governor Vetoed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2024/bills/static/HB0412.html"
   },
   "2024GS|H.B. 424": {
    "s": "2024GS",
@@ -61906,9 +62333,73 @@
      "i": "Kids Online Safety",
      "k": "kids_online_safety",
      "d": "s",
-     "u": "https://le.utah.gov/~2024/bills/static/HB0464.html"
+     "u": "https://le.utah.gov/~2024/bills/xmlEnrolled/HB0464.xml#:~:text=Section%204%2C",
+     "l": "Allows private lawsuits related to harms to minors from excessive social media use.",
+     "r": "Sec. 4"
     }
-   ]
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "house",
+    "d": "2024-02-05"
+   },
+   "sp": {
+    "s": [
+     "teuscher_h44"
+    ],
+    "f": [
+     "kcullimore"
+    ]
+   },
+   "h": [
+    {
+     "d": "2024-02-05",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2024-02-14",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Amendment Recommendation"
+    },
+    {
+     "d": "2024-02-22",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2024-02-23",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2024-02-26",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Amendment Recommendation"
+    },
+    {
+     "d": "2024-03-01",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension"
+    },
+    {
+     "d": "2024-03-01",
+     "a": "Both chambers agreed to one text",
+     "x": "House/ concurs with Senate amendment"
+    },
+    {
+     "d": "2024-03-12",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2024-03-13",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2024/bills/static/HB0464.html"
   },
   "2024GS|H.B. 465": {
    "s": "2024GS",
@@ -63284,9 +63775,63 @@
      "i": "Kids Online Safety",
      "k": "kids_online_safety",
      "d": "o",
-     "u": "https://le.utah.gov/~2024/bills/static/SB0089.html"
+     "u": "https://le.utah.gov/~2024/bills/sbillenr/SB0089.htm#:~:text=Section%206.",
+     "l": "Delays Utah Social Media Regulation Act rules for social media companies from March 1 to October 1, 2024.",
+     "r": "Sec. 6"
     }
-   ]
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "senate",
+    "d": "2024-01-16"
+   },
+   "sp": {
+    "s": [
+     "kcullimore"
+    ],
+    "f": [
+     "teuscher_h44"
+    ]
+   },
+   "h": [
+    {
+     "d": "2024-01-16",
+     "a": "Introduced in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2024-01-17",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Favorable Recommendation"
+    },
+    {
+     "d": "2024-01-18",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension"
+    },
+    {
+     "d": "2024-01-18",
+     "a": "Received in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2024-01-19",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2024-01-19",
+     "a": "Sent to the Governor",
+     "x": "Senate/ to Governor"
+    },
+    {
+     "d": "2024-01-19",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2024/bills/static/SB0089.html"
   },
   "2024GS|S.B. 111": {
    "s": "2024GS",
@@ -64076,20 +64621,24 @@
      "i": "Kids Online Safety",
      "k": "kids_online_safety",
      "d": "s",
-     "u": "https://le.utah.gov/~2024/bills/static/SB0194.html"
+     "u": "https://le.utah.gov/~2024/bills/xmlEnrolled/SB0194.xml#:~:text=Section%205%2C",
+     "l": "Requires a social media service to enable maximum default privacy settings on a Utah minor account holder's account.",
+     "r": "Sec. 5"
     },
     {
      "i": "Privacy & Big-Tech Accountability",
      "k": "privacy_rights",
      "l": "Required a social media service to enable maximum default privacy settings on a Utah minor’s account and protect minors’ data.",
      "d": "s",
-     "u": "https://le.utah.gov/~2024/bills/static/SB0194.html"
+     "u": "https://le.utah.gov/~2024/bills/xmlEnrolled/SB0194.xml#:~:text=Section%205%2C",
+     "r": "Sec. 5"
     },
     {
      "i": "Smart Tech Guardrails",
      "k": "tech_balance",
      "l": "Required social media companies to verify a new account holder’s age using an approved system.",
-     "u": "https://le.utah.gov/~2024/bills/static/SB0194.html"
+     "u": "https://le.utah.gov/~2024/bills/xmlEnrolled/SB0194.xml#:~:text=Section%204%2C",
+     "r": "Sec. 4"
     }
    ],
    "st": "enacted",
@@ -68125,13 +68674,16 @@
      "k": "econ_workers",
      "l": "Barred public employers from recognizing a labor organization as a bargaining agent or entering into collective bargaining contracts.",
      "d": "o",
-     "u": "https://le.utah.gov/~2025/bills/static/HB0267.html"
+     "u": "https://le.utah.gov/Session/2025/bills/enrolled/HB0267.xml#:~:text=Section%205%2C",
+     "r": "Sec. 5"
     },
     {
      "i": "Union & Bargaining Rights",
      "k": "union_rights",
      "d": "o",
-     "u": "https://le.utah.gov/~2025/bills/static/HB0267.html"
+     "u": "https://le.utah.gov/Session/2025/bills/enrolled/HB0267.xml#:~:text=Section%205%2C",
+     "l": "Prohibits a public employer from recognizing a labor organization as a bargaining agent for public employees.",
+     "r": "Sec. 5"
     }
    ],
    "st": "enacted",
@@ -68672,20 +69224,24 @@
      "k": "voting_access",
      "l": "Provided that, beginning in 2029, a voter will not receive a ballot by mail unless the voter requests one, with certain exceptions.",
      "d": "o",
-     "u": "https://le.utah.gov/~2025/bills/static/HB0300.html"
+     "u": "https://le.utah.gov/Session/2025/bills/enrolled/HB0300.xml#:~:text=Section%2011%2C",
+     "r": "Sec. 11"
     },
     {
      "i": "Vote by Mail",
      "k": "mail_voting",
      "d": "o",
-     "u": "https://le.utah.gov/~2025/bills/static/HB0300.html"
+     "u": "https://le.utah.gov/Session/2025/bills/enrolled/HB0300.xml#:~:text=Section%2011%2C",
+     "l": "Provides that, beginning in 2029, a voter will not receive a ballot by mail unless the voter requests to receive a ballot by mail.",
+     "r": "Sec. 11"
     },
     {
      "i": "Voter ID & Election Integrity",
      "k": "voter_id",
      "l": "Required mail voters with a Utah driver license or state identification card to put its last four digits on the return envelope.",
      "d": "s",
-     "u": "https://le.utah.gov/~2025/bills/static/HB0300.html"
+     "u": "https://le.utah.gov/Session/2025/bills/enrolled/HB0300.xml#:~:text=Section%2014%2C",
+     "r": "Sec. 14"
     }
    ],
    "st": "enacted",
@@ -72679,9 +73235,78 @@
      "i": "Cut Waste, Not Services",
      "k": "gov_waste",
      "d": "o",
-     "u": "https://le.utah.gov/~2025/bills/static/SB0106.html"
+     "u": "https://le.utah.gov/Session/2025/bills/enrolled/SB0106.xml#:~:text=Section%202%2C",
+     "l": "Would have created the Utah-Ireland Trade Commission within the Governor's Office of Economic Opportunity.",
+     "r": "Sec. 2"
     }
-   ]
+   ],
+   "st": "vetoed",
+   "sl": "Passed the Legislature, vetoed",
+   "o": {
+    "c": "senate",
+    "d": "2025-01-21"
+   },
+   "sp": {
+    "s": [
+     "harper_s16"
+    ],
+    "f": [
+     "tyler_clancy"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-21",
+     "a": "Introduced in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2025-02-12",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Substitute Recommendation (4-0-2)"
+    },
+    {
+     "d": "2025-02-20",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 3rd reading (22-0-7)"
+    },
+    {
+     "d": "2025-02-21",
+     "a": "Received in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2025-02-27",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Favorable Recommendation (10-0-2)"
+    },
+    {
+     "d": "2025-03-04",
+     "a": "Failed on the House floor",
+     "x": "House/ failed (35-40-0)"
+    },
+    {
+     "d": "2025-03-04",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading (63-11-1)"
+    },
+    {
+     "d": "2025-03-05",
+     "a": "Both chambers agreed to one text",
+     "x": "Senate/ concurs with House amendment (27-0-2)"
+    },
+    {
+     "d": "2025-03-17",
+     "a": "Sent to the Governor",
+     "x": "Senate/ to Governor"
+    },
+    {
+     "d": "2025-03-27",
+     "a": "Vetoed by the Governor",
+     "x": "Governor Vetoed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2025/bills/static/SB0106.html"
   },
   "2025GS|S.B. 114": {
    "s": "2025GS",
@@ -73220,9 +73845,73 @@
      "i": "Kids Online Safety",
      "k": "kids_online_safety",
      "d": "s",
-     "u": "https://le.utah.gov/~2025/bills/static/SB0142.html"
+     "u": "https://le.utah.gov/Session/2025/bills/enrolled/SB0142.xml#:~:text=Section%202%2C",
+     "l": "Prohibits app store providers from enforcing contracts against minors without parental consent.",
+     "r": "Sec. 2"
     }
-   ]
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "senate",
+    "d": "2025-01-21"
+   },
+   "sp": {
+    "s": [
+     "tweiler"
+    ],
+    "f": [
+     "james_dunnigan"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-21",
+     "a": "Introduced in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2025-01-28",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Substitute Recommendation (7-0-1)"
+    },
+    {
+     "d": "2025-02-10",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 3rd reading (24-1-4)"
+    },
+    {
+     "d": "2025-02-10",
+     "a": "Received in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2025-02-19",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Substitute Recommendation (8-0-2)"
+    },
+    {
+     "d": "2025-03-04",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading (64-3-8)"
+    },
+    {
+     "d": "2025-03-05",
+     "a": "Both chambers agreed to one text",
+     "x": "Senate/ concurs with House amendment (25-1-3)"
+    },
+    {
+     "d": "2025-03-17",
+     "a": "Sent to the Governor",
+     "x": "Senate/ to Governor"
+    },
+    {
+     "d": "2025-03-26",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2025/bills/static/SB0142.html"
   },
   "2025GS|S.B. 144": {
    "s": "2025GS",
@@ -74055,15 +74744,81 @@
      "i": "Cut Income & Business Taxes",
      "k": "lower_taxes",
      "d": "o",
-     "u": "https://le.utah.gov/~2025/bills/static/SB0197.html"
+     "u": "https://le.utah.gov/Session/2025/bills/enrolled/SB0197.xml#:~:text=Section%2010%2C",
+     "l": "Would have prohibited taxpayers from receiving more than one of certain forms of property tax relief.",
+     "r": "Sec. 10"
     },
     {
      "i": "Property Tax Relief",
      "k": "prop_tax",
      "d": "o",
-     "u": "https://le.utah.gov/~2025/bills/static/SB0197.html"
+     "u": "https://le.utah.gov/Session/2025/bills/enrolled/SB0197.xml#:~:text=Section%202%2C",
+     "l": "Would have removed requirements for annual inflation adjustments for the homeowner's credit.",
+     "r": "Sec. 2"
     }
-   ]
+   ],
+   "st": "vetoed",
+   "sl": "Passed the Legislature, vetoed",
+   "o": {
+    "c": "senate",
+    "d": "2025-01-31"
+   },
+   "sp": {
+    "s": [
+     "mccay_s11"
+    ],
+    "f": [
+     "jason_b_kyle"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-31",
+     "a": "Introduced in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2025-02-03",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Favorable Recommendation (4-2-1)"
+    },
+    {
+     "d": "2025-02-24",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 3rd reading (15-10-4)"
+    },
+    {
+     "d": "2025-02-25",
+     "a": "Received in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2025-02-28",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Substitute Recommendation (10-0-1)"
+    },
+    {
+     "d": "2025-03-07",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading (42-32-1)"
+    },
+    {
+     "d": "2025-03-07",
+     "a": "Both chambers agreed to one text",
+     "x": "Senate/ concurs with House amendment (18-7-4)"
+    },
+    {
+     "d": "2025-03-14",
+     "a": "Sent to the Governor",
+     "x": "Senate/ to Governor"
+    },
+    {
+     "d": "2025-03-27",
+     "a": "Vetoed by the Governor",
+     "x": "Governor Vetoed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2025/bills/static/SB0197.html"
   },
   "2025GS|S.B. 203": {
    "s": "2025GS",
@@ -75373,9 +76128,54 @@
      "i": "Union & Bargaining Rights",
      "k": "union_rights",
      "d": "s",
-     "u": "https://le.utah.gov/~2025S2/bills/static/HB2001.html"
+     "u": "https://le.utah.gov/Session/2025S2/bills/enrolled/HB2001.xml#:~:text=Section%201.",
+     "l": "Repeals House Bill 267, Public Sector Labor Union Amendments (2025).",
+     "r": "Sec. 1"
     }
-   ]
+   ],
+   "st": "enacted",
+   "sl": "Enacted — became law",
+   "o": {
+    "c": "house",
+    "d": "2025-12-09"
+   },
+   "su": {
+    "s": 1,
+    "f": 1
+   },
+   "h": [
+    {
+     "d": "2025-12-09",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2025-12-09",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading (60-9-6)"
+    },
+    {
+     "d": "2025-12-09",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2025-12-09",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension (26-1-2)"
+    },
+    {
+     "d": "2025-12-10",
+     "a": "Presented to the President",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2025-12-11",
+     "a": "Signed by the President",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2025S2/bills/static/HB2001.html"
   },
   "2026GS|H.B. 60": {
    "s": "2026GS",
@@ -76501,9 +77301,73 @@
     {
      "i": "Smart Tech Guardrails",
      "k": "tech_balance",
-     "u": "https://le.utah.gov/~2026/bills/static/HB0462.html"
+     "u": "https://le.utah.gov/Session/2026/bills/enrolled/HB0462.xml#:~:text=Section%201.",
+     "l": "Would have created a grant program for rural school districts to install and operate internet connectivity systems on school buses.",
+     "r": "Sec. 1"
     }
-   ]
+   ],
+   "st": "vetoed",
+   "sl": "Passed the Legislature, vetoed",
+   "o": {
+    "c": "house",
+    "d": "2026-02-03"
+   },
+   "sp": {
+    "s": [
+     "auxier_h4"
+    ],
+    "f": [
+     "dhinkins"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-02-03",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-02-17",
+     "a": "Not passed out of House committee",
+     "x": "House Comm - Not Considered"
+    },
+    {
+     "d": "2026-02-18",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Favorable Recommendation (11-0-4)"
+    },
+    {
+     "d": "2026-02-24",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading (59-6-10)"
+    },
+    {
+     "d": "2026-02-25",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-03-02",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Favorable Recommendation (3-0-4)"
+    },
+    {
+     "d": "2026-03-04",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension (26-0-3)"
+    },
+    {
+     "d": "2026-03-11",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2026-03-26",
+     "a": "Vetoed by the Governor",
+     "x": "Governor Vetoed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2026/bills/static/HB0462.html"
   },
   "2026GS|H.B. 473": {
    "s": "2026GS",
@@ -76914,6 +77778,79 @@
     }
    ],
    "rs": "https://le.utah.gov/~2026GS/bills/static/SB0046.html"
+  },
+  "2026GS|S.B. 134": {
+   "s": "2026GS",
+   "n": "S.B. 134",
+   "c": "utah senate",
+   "t": "Court Amendments",
+   "m": [
+    {
+     "i": "Court Orders on the Executive",
+     "k": "judicial_check",
+     "d": "o",
+     "u": "https://le.utah.gov/Session/2026/bills/enrolled/SB0134.xml#:~:text=Section%202.",
+     "r": "Sec. 2",
+     "l": "Increases the Utah Supreme Court to seven justices."
+    }
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "senate",
+    "d": "2026-01-20"
+   },
+   "sp": {
+    "s": [
+     "cwilson"
+    ],
+    "f": [
+     "snider_h5"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-01-20",
+     "a": "Introduced in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-01-22",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Substitute Recommendation (9-0-0)"
+    },
+    {
+     "d": "2026-01-26",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 3rd reading (21-8-0)"
+    },
+    {
+     "d": "2026-01-26",
+     "a": "Received in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-01-28",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Favorable Recommendation (7-2-2)"
+    },
+    {
+     "d": "2026-01-30",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading (57-18-0)"
+    },
+    {
+     "d": "2026-01-30",
+     "a": "Sent to the Governor",
+     "x": "Senate/ to Governor"
+    },
+    {
+     "d": "2026-01-31",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2026/bills/static/SB0134.html"
   },
   "2026GS|S.B. 135": {
    "s": "2026GS",

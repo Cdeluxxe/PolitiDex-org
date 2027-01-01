@@ -135,6 +135,12 @@
 // USAGE
 //   node scripts/gen-bill-docs.mjs           # write db/bill-docs.json
 //   node scripts/gen-bill-docs.mjs --check   # exit 1 if it is stale
+//   node scripts/gen-bill-docs.mjs --utah-cache <dir>
+//       reuse downloaded official responses listed in <dir>/index.json
+//
+// New Utah bills, and changed ones missing required fields, are built from the
+// official enrolled text saved in db/utah-enrolled-bills.json. A bill without
+// official enrolled text is omitted and retried on the next writing run.
 // ─────────────────────────────────────────────────────────────────────────────
 import fs from "node:fs";
 import path from "node:path";
@@ -176,6 +182,7 @@ export function noSideKeys(root) {
 import { deriveStatus, statusLabel, historyRows, resolveSponsors, rosterTables, groupOf } from "./bill-record-core.mjs";
 import { sameTextTable } from "./gen-same-text.mjs";
 import { validateLedger } from "./bill-standard-core.mjs";
+import { applyUtahSources, collectUtahSources, utahCandidates, utahDownloader, readUtahSources } from "./utah-enrolled-bills.mjs";
 
 const ROOT = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "db", "bill-docs.json");
@@ -354,6 +361,8 @@ export function billDocs(root, opts = {}) {
   if (!opts.noCrs) attachCrsSummaries(docs, root || ROOT);
   attachIssueSources(docs, index, root || ROOT);
   applyVersionedTextLinks(docs);
+  if (opts.baseOnly) return docs;
+  applyUtahSources(docs, root || ROOT, records, index, addRecord, effectOk);
   attachSuperseded(docs, root || ROOT);
   return docs;
 }
@@ -918,6 +927,22 @@ ${rows.map((r) => "  " + JSON.stringify(r)).join(",\n")}
 }
 
 if (import.meta.url === url.pathToFileURL(process.argv[1]).href) {
+  if (!CHECK) {
+    const at = process.argv.indexOf("--utah-cache");
+    const cache = at >= 0 ? process.argv[at + 1] : "";
+    if (at >= 0 && (!cache || cache.startsWith("--"))) throw new Error("--utah-cache needs a directory");
+    await collectUtahSources(ROOT, billDocs(ROOT, { baseOnly: true }), utahDownloader(cache));
+  } else {
+    const recordsFile = path.join(ROOT, "db", "bill-record.json");
+    const records = fs.existsSync(recordsFile) ? JSON.parse(fs.readFileSync(recordsFile, "utf8")).records || {} : {};
+    const { pending } = utahCandidates(billDocs(ROOT, { baseOnly: true }), ROOT, records);
+    const missing = readUtahSources(ROOT).missing || {};
+    const waiting = pending.filter((key) => !missing[key]);
+    if (waiting.length) {
+      console.error("✗ Utah bill documents need official enrolled text — run node scripts/gen-bill-docs.mjs: " + waiting.join(", "));
+      process.exit(1);
+    }
+  }
   const docs = billDocs(ROOT);
   const out = render(docs);
   const outPeople = renderPeople(personBills(docs));

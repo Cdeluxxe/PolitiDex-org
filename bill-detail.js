@@ -483,7 +483,8 @@
     var base = raw.split('#')[0].split('?')[0];
     var isText = /^https:\/\/www\.govinfo\.gov\/content\/pkg\/[^/]+\/html\/[^/]+\.html?$/i.test(base) ||
       /^https:\/\/www\.congress\.gov\/bill\/[^#?]+\/text(?:\/[^#?]*)?$/i.test(base) ||
-      /^https:\/\/le\.utah\.gov\/~[^#?]+\/bills\/[^#?]+\.html?$/i.test(base);
+      /^https:\/\/le\.utah\.gov\/~[^#?]+\/bills\/[^#?]+\.html?$/i.test(base) ||
+      /^https:\/\/le\.utah\.gov\/(?:~\d{4}(?:S\d+)?\/bills\/xmlEnrolled|Session\/\d{4}(?:S\d+)?\/bills\/enrolled)\/[HS][A-Z]*\d+\.xml$/i.test(base);
     var s = String(rationale || '').replace(/\s+/g, ' ').trim();
     var pref = /\b(?:amends?|amendment\s+to|under|pursuant\s+to|of|in|see|as\s+with|same\s+text(?:\s+and\s+side)?\s+as|matching|H\.R\.|S\.|H\.J\.Res\.|S\.J\.Res\.|P\.L\.|Pub\.?\s*L\.?|U\.S\.C\.|C\.F\.R\.)\s*$/i;
     var cite = null, m;
