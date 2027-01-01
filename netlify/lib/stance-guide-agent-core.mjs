@@ -51,7 +51,7 @@ import { validateGuidedAnswer, attachCompassGuidedAnswer, buildOfflineBillOrIssu
 import { enrichVoteNavigationTurn } from "./compass-site-knowledge-p2.mjs";
 import { recordDemandGap } from "./compass-demand-gaps.mjs";
 import { logCompassFriction } from "./compass-friction-gaps.mjs";
-import { buildCompassMyRepsTurn, buildCompassSunlightPageTurn, resolveCompassPoliticianIssueNavigation, resolveCompassWvaTierTurn, annotateCompassPageNav, resolveCompassIssueFileNavigation, stripFalseCompassOpenedClaim } from "./compass-page-nav.mjs";
+import { buildCompassMyRepsTurn, buildCompassSunlightPageTurn, resolveCompassPoliticianIssueNavigation, resolveCompassWvaTierTurn, annotateCompassPageNav, resolveCompassIssueFileNavigation, resolveCompassSitePageNavigation, stripFalseCompassOpenedClaim } from "./compass-page-nav.mjs";
 
 export { COMPASS_SITE_MAP, COMPASS_ROUTE_ALIASES, resolveCompassSiteRoute } from "./compass-site-map.mjs";
 
@@ -1069,6 +1069,8 @@ async function handleAgentRequestCore(body, deps) {
   if (mode !== "voice" && typeof body?.message === "string") {
     const pnTurn = pageNavTurn(body.message, null, budgetEval, deps);
     if (pnTurn) return pnTurn;
+    const spTurn = resolveCompassSitePageNavigation(body.message);
+    if (spTurn) return { ...spTurn, transcript: null, budget: budgetEval };
   }
 
   // Executive-order questions ("…executive order 13813 … how exactly did this
@@ -1173,6 +1175,8 @@ async function handleAgentRequestCore(body, deps) {
   if (mode === "voice") {
     const pnTurn = pageNavTurn(userText, transcript, budgetEval, deps);
     if (pnTurn) return pnTurn;
+    const spTurn = resolveCompassSitePageNavigation(userText);
+    if (spTurn) return { ...spTurn, transcript, budget: budgetEval };
   }
 
   if (mode === "voice" && detectSunlightSolutionIntent(userText) && !shouldSkipSunlightForExecOrder(userText, earlyExecPath)) {
@@ -1190,25 +1194,27 @@ async function handleAgentRequestCore(body, deps) {
     };
   }
 
-  // Politician / bill jumps (spoken), checked on the transcript.
-  // Spoken person/stance questions are answered in chat the same way, ahead of
-  // the spoken page jumps.
+  // Politician / bill jumps (spoken), checked on the transcript with full
+  // parity to typed mode (pronoun resolution, lens switch, tier jump, direct
+  // answer, entity jump, bare-name jump, issue nav).
+  const effectiveVoiceMessage = mode === "voice"
+    ? resolveFollowupPronouns(userText, activeManifest, body?.history)
+    : userText;
   if (mode === "voice") {
-    const tierTurn = resolveCompassWvaTierTurn(userText, body?.pageManifest || body?.page_manifest || null);
+    userText = effectiveVoiceMessage;
+    const lensTurn = resolveCompassLensSwitch(effectiveVoiceMessage, activeManifest);
+    if (lensTurn) return { ...lensTurn, transcript, budget: budgetEval };
+    const tierTurn = resolveCompassWvaTierTurn(effectiveVoiceMessage, activeManifest);
     if (tierTurn) return { ...tierTurn, transcript, budget: budgetEval };
-  }
-  if (mode === "voice") {
-    const direct = await directAnswerTurn(userText, transcript, budgetEval, deps, body?.history);
+    const direct = await directAnswerTurn(effectiveVoiceMessage, transcript, budgetEval, deps, body?.history);
     if (direct) return direct;
-  }
-  if (mode === "voice") {
-    const entityTurn = await resolveEntityJumpTurn(userText, transcript, budgetEval, deps, body?.history);
+    const entityTurn = await resolveEntityJumpTurn(effectiveVoiceMessage, transcript, budgetEval, deps, body?.history);
     if (entityTurn) return entityTurn;
-  }
-  if (mode === "voice") {
-    const piTurn = politicianIssueNavTurn(userText, transcript, budgetEval);
+    const barePerson = barePersonJumpTurn(effectiveVoiceMessage, transcript, budgetEval);
+    if (barePerson) return barePerson;
+    const piTurn = politicianIssueNavTurn(effectiveVoiceMessage, transcript, budgetEval);
     if (piTurn) return piTurn;
-    const ifTurn = issueFileNavTurn(userText, transcript, budgetEval);
+    const ifTurn = issueFileNavTurn(effectiveVoiceMessage, transcript, budgetEval);
     if (ifTurn) return ifTurn;
   }
 

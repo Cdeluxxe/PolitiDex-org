@@ -393,7 +393,14 @@ function findProfiledPersonInText(text, index) {
       if (r.status === "one") hits.set(r.person.pid, r.person);
     }
   }
-  return hits.size === 1 ? [...hits.values()][0] : null;
+  if (hits.size === 1) return [...hits.values()][0];
+  if (hits.size > 1) {
+    const arr = [...hits.values()];
+    const isFedOrGov = (x) => /president|senator|u\.?s\.?\s+rep|governor/i.test(String(x.office || x.role || "")) && !/state\s+(sen|rep)/i.test(String(x.office || x.role || ""));
+    const fed = arr.filter(isFedOrGov);
+    if (fed.length === 1) return fed[0];
+  }
+  return null;
 }
 
 function topicAfterOn(text) {
@@ -475,7 +482,20 @@ export function detectSiteKnowledgeQuery(rawText, index = defaultCompassEntityIn
       topicKey: topicRes2.status === "one" ? topicRes2.key : null,
     };
   }
-  if (phraseHasNonNameWords(personPhrase)) return null;
+  if (phraseHasNonNameWords(personPhrase)) {
+    const found = findProfiledPersonInText(text, index);
+    if (!found) return null;
+    const topicPhrase2 = topicPhrase || topicAfterOn(text);
+    const topicRes2 = topicPhrase2 ? resolveCompassTopic(topicPhrase2, found.pid) : { status: "none" };
+    return {
+      intent: FLIP_WORDS_RE.test(text) ? "flip_lookup" : /\bscore\b|%|\bword\s+(?:vs\.?|versus)\s+action\b|\bpromises?\b|\brecord\b/i.test(text) ? "wva_lookup" : "stance_lookup",
+      personStatus: "found",
+      person: found,
+      rawPersonName: found.name,
+      topicPhrase: topicPhrase2 || null,
+      topicKey: topicRes2.status === "one" ? topicRes2.key : null,
+    };
+  }
 
   // Resolve politician against PolitiDex roster
   const personRes = resolveCompassPerson(personPhrase, index);
@@ -596,6 +616,15 @@ export function siteKnowledgePromptBlock(k) {
     lines.push("- Verified Word vs Action Summary: No tested Word vs Action verdict on file yet (do NOT invent a percentage).");
   }
   if (k.politician && k.wvaSummary && Array.isArray(k.wvaSummary.flips)) {
+    const resultChecks = (k.wvaSummary.topics || [])
+      .filter((t) => t && typeof t.issueKey === "string" && t.issueKey.startsWith("result_"))
+      .map((t) => {
+        const label = t.issueKey === "result_gas_prices" ? "Gas prices promise" : t.issueKey === "result_grocery_prices" ? "Grocery prices promise" : t.issueKey === "result_end_ukraine_war" ? "Promise to end the Ukraine war" : (t.issueLabel || t.issueKey.slice(7).replace(/_/g, " "));
+        return `${label}: ${t.score}% (${t.verdictLabel})`;
+      });
+    if (resultChecks.length) {
+      lines.push(`- Promised-result checks on file (1x weight in default lens and All Actions; open-ended price promises measured as Year 1 average vs inauguration-day baseline): ${resultChecks.join("; ")}.`);
+    }
     const flips = k.wvaSummary.flips;
     if (flips.length) {
       lines.push(`- Stance flips on file (${flips.length}):`);
@@ -616,7 +645,7 @@ export function siteKnowledgePromptBlock(k) {
  */
 // Questions about what the Word vs Action score or its verdict words mean.
 const SCORE_METHOD_RE =
-  /\b(?:word\s+(?:vs\.?|versus)\s+action|wva|score|backed\s+up|mostly\s+backs\s+it\s+up|mixed\s+record|mostly\s+contradicts|says\s+one\s+thing)\b/i;
+  /\b(?:word\s+(?:vs\.?|versus)\s+action|wva|scored?|promised?\s+results?|result\s+checks?|stance\s+flips?|backed\s+up|mostly\s+backs\s+it\s+up|mixed\s+record|mostly\s+contradicts|says\s+one\s+thing)\b/i;
 function isScoreMethodQuestion(text) {
   const t = String(text || "");
   if (!SCORE_METHOD_RE.test(t)) return false;
@@ -627,7 +656,9 @@ const SCORE_METHOD_BLOCK = [
   "LIVE POLITIDEX SITE KNOWLEDGE (GROUNDED — CITE ONLY THESE VERIFIED FACTS):",
   "- Word vs Action compares what a politician said (their stated positions, from primary sources) with what they did in office (votes, and for executives signed bills, vetoes and executive actions).",
   "- Each tested topic uses its actual match percentage, never a fixed value for a label. Topics are weighted equally, with less weight for topics backed by only a few actions, and a topic where the politician flipped away from the position they campaigned on counts more heavily against them.",
-  "- Promised-result checks (such as groceries, gas prices, or a war deadline) count at 1x.",
+  "- Promised-result checks (such as groceries, gas prices, or a war deadline) count at 1x (RESULT_CHECK_WEIGHT = 1) in both the default bills lens and All Actions. Open-ended price promises like groceries or gas are measured as a Year 1 average against the inauguration-day baseline, not a single anniversary day.",
+  "- Stance flips: a flip counts as 3 contradictions, caps the topic at 69%, and gives the flipped topic 4x weight in the headline score, the same for every branch.",
+  "- Primary sources only: Congress.gov roll calls and bills, state legislature records, Federal Register executive orders, GovInfo hearings, FEC filings, and politicians' own stated positions.",
   "- Default lens: every profile opens on the shared bills lane. Executives open on Bills Signed or Vetoed, with All Actions one tap away. Legislators open on Focused bills (1 to 3 topics), with All Votes one tap away.",
   "- Five-tier ladder, used site-wide: 85-100 Backed up, 70-84 Mostly backs it up, 50-69 Mixed record, 30-49 Mostly contradicts, 0-29 Says one thing, does another.",
   "- On a flipped topic the stated stance shows both positions with their years (for example 'Was against (2019), now supports (2024)'), and the score is measured against the position promised while campaigning for the current office.",

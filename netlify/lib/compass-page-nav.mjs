@@ -70,6 +70,7 @@ export function detectCompassMyRepsIntent(text) {
   // on the page: the spatial guide (page manifest) answers that in place.
   if (/\bwhere (can|do|could|would|should) (i|we) (find|see|look)\b|\bshow me where\b/.test(t)) return false;
   if (/\bhow (do|does|can) (i|we)\b.*\bset (my|our) stances?\b/.test(t)) return false;
+  if (/\b(align|aligns|aligned|alignment|match|matches|matching)\b/.test(t)) return false;
   return MY_REPS_RE.test(t);
 }
 
@@ -568,13 +569,13 @@ export function resolveCompassWvaTierTurn(text, pageManifest = null, index = def
     }
   }
 
-  const asksBest = /\b(most(ly)?\s+align\w*|align\w*\s+(the\s+)?most|best\s+align\w*|most\s+consistent|backs?\s+(it\s+)?up\s+(the\s+)?most|most\s+backed|strongest)\b/.test(t);
+  const asksBest = /\b(most(ly)?\s+align\w*|align\w*\s+(the\s+)?most|best\s+align\w*|most\s+consistent|backs?\s+(it\s+)?up\s+(the\s+)?most|backs?\s+up\s+(?:his|her|their)\s+words?|kept\s+(?:his|her|their)\s+word|most\s+backed|strongest)\b/.test(t);
   const asksWorst = /\b(conflicts?|conflicting|contradict\w*|clash\w*|cuts?\s+against|worst|least\s+align\w*|most\s+inconsistent)\b/.test(t);
   if (!asksBest && !asksWorst) return null;
   // "Where does Trump contradict himself (most)?" names no issue or topic,
   // but it asks the same thing: where the record contradicts what they said.
   const selfContradict = /\bcontradict\w*\s+(himself|herself|themself|themselves)\b/.test(t);
-  if (!selfContradict && !/\b(issues?|topics?|record|stances?|word|align\w*)\b/.test(t)) return null;
+  if (!selfContradict && !/\b(issues?|topics?|record|stances?|words?|align\w*)\b/.test(t)) return null;
 
   const ranked = compassWvaTopicRanking(pid);
   if (!ranked.length) {
@@ -613,4 +614,107 @@ export function resolveCompassWvaTierTurn(text, pageManifest = null, index = def
     possessive(name) + " record is most backed up on " + tierList(best) + ", the highest topic match " + (best.length > 1 ? "percentages" : "percentage") +
     " on the default lens. Opening the " + bestTier.label + " tab on the Word vs Action card.",
     pid, name, bestTier.token);
+}
+
+
+// ── Deterministic site-page, stances & alignment navigation ──────────────────
+// Ensures high-intent user asks ("Take me to my stances", "Which politicians
+// match my stances?", "Show me who aligns with me on my ballot", "Open District
+// Voice", "Take me to the education hub", "Where can I see lobbying money?")
+// actually act and navigate instead of falling through to text-only replies.
+export function resolveCompassSitePageNavigation(text) {
+  const raw = String(text || "").trim();
+  if (!raw || raw.length > 260) return null;
+  const t = norm(raw);
+  if (!t) return null;
+  if (/\b(compare|versus|vs\.?|side by side)\b/.test(t)) return null;
+  if (/\b(h\.?\s*r\.?|s\.?\s*res|h\.?\s*res|s\.?)\s*\d+\b/.test(t)) return null;
+  if (/\badmin\b/.test(t)) return null;
+
+  // 1. Alignment & matching politicians (/align + optional align_scope)
+  if (
+    /\b(which|what|who)\b.*\b(politicians?|candidates?|reps?|representatives?|lawmakers?|people)\b.*\b(match|matches|align|aligns|line up)\b.*\b(my|me|our|us)\b/.test(t) ||
+    /\b(who|everyone|politicians?)\b.*\b(aligns?|matches?)\s+(with\s+)?(me|my|us|our)\b/.test(t) ||
+    /\b(show|take|open|go to)\b.*\b(my\s+)?alignment\b/.test(t)
+  ) {
+    if (/\b(ballot|my\s+ballot|on\s+my\s+ballot)\b/.test(t)) {
+      return baseTurn(
+        "Opening Alignment filtered to your ballot so you can see which candidates on your ballot line up with your stances.",
+        {
+          navigate: { route: "/align", label: "Alignment · My Ballot" },
+          action: { id: "align_scope", page: "/align", value: "ballot" },
+          page_nav: { kind: "align", collapse: true },
+        }
+      );
+    }
+    if (/\b(nationwide|everyone|all\s+politicians|across\s+the\s+country|whole\s+country)\b/.test(t)) {
+      return baseTurn(
+        "Opening Alignment across all politicians nationwide so you can see who lines up with your stances.",
+        {
+          navigate: { route: "/align", label: "Alignment · Everyone" },
+          action: { id: "align_scope", page: "/align", value: "all" },
+          page_nav: { kind: "align", collapse: true },
+        }
+      );
+    }
+    return baseTurn(
+      "Opening Alignment so you can see which politicians match your stances and whether their record backs it up.",
+      {
+        navigate: { route: "/align", label: "Alignment" },
+        page_nav: { kind: "align", collapse: true },
+      }
+    );
+  }
+
+  // 2. Setting, viewing, or changing the user's own stances (/my-stances)
+  if (
+    /\b(take me to|go to|open|show me|start|begin)\b.*\b(my\s+stances?|stance\s+quiz|my\s+positions?)\b/.test(t) ||
+    /\b(what\s+do\s+i\s+believe|where\s+do\s+i\s+stand)\b/.test(t) ||
+    /\b(i\s+want\s+to|help\s+me|let\s+me|can\s+i)\s+(change|update|edit|set|review)\s+(my\s+)?stances?\b/.test(t)
+  ) {
+    return baseTurn(
+      "Opening Your Stances so you can review or update where you stand. Nothing is saved until you click Confirm & Save.",
+      {
+        navigate: { route: "/my-stances", label: "Your Stances" },
+        page_nav: { kind: "stances", collapse: true },
+      }
+    );
+  }
+
+  // 3. Explicit navigation to core PolitiDex destinations
+  const explicitNav = /^(?:please\s+)?(?:take me to|go to|open|show me|bring me to|head to|jump to|navigate to|where can i see|where do i see|where is)\b/.test(t);
+  if (!explicitNav) return null;
+
+  if (/\b(education\s+hub|voter\s+academy|academy|learn\s+hub)\b/.test(t)) {
+    return baseTurn("Opening Voter Academy, PolitiDex's education hub with short plain-English lessons on how power, money, and your vote work.", {
+      navigate: { route: "/academy", label: "Voter Academy" },
+      page_nav: { kind: "site", collapse: true },
+    });
+  }
+  if (/\b(district\s+voice|community\s+rooms?|voice\s+rooms?)\b/.test(t)) {
+    return baseTurn("Opening District Voice, where you can join your district room, USA Voice, and the community boards.", {
+      navigate: { route: "/voice", label: "District Voice" },
+      page_nav: { kind: "site", collapse: true },
+    });
+  }
+  if (/\b(people'?s\s+mandate|mandate\s+page|the\s+mandate|proposals?\s+page)\b/.test(t)) {
+    return baseTurn("Opening The People's Mandate, where people across the country propose and vote on what they want representatives to do.", {
+      navigate: { route: "/mandate", label: "The People's Mandate" },
+      page_nav: { kind: "site", collapse: true },
+    });
+  }
+  if (/\b(evidence\s+locker)\b/.test(t)) {
+    return baseTurn("Opening the Evidence Locker, where every documented receipt lives in one public place.", {
+      navigate: { route: "/evidence", label: "Evidence Locker" },
+      page_nav: { kind: "site", collapse: true },
+    });
+  }
+  if (/\b(follow\s+the\s+money|money\s+page|campaign\s+donations?|lobbying\s+money|who\s+funds)\b/.test(t) && !/\b(aipac|norpac|udp)\b/.test(t)) {
+    return baseTurn("Opening Follow the Money, where you can inspect campaign donations, PACs, and lobbying filings from FEC and disclosure records.", {
+      navigate: { route: "/money", label: "Follow the Money" },
+      page_nav: { kind: "site", collapse: true },
+    });
+  }
+
+  return null;
 }

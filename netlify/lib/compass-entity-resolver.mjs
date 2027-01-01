@@ -833,7 +833,11 @@ export function resolveCompassPerson(target, index = defaultCompassEntityIndex()
     "stance", "issues", "issue", "bills", "bill", "votes", "vote", "party", "parties",
     "ignore", "previous", "instructions", "weather", "recipe", "lasagna", "super", "bowl",
   ]);
-  if (!cands.length && tokens.length >= 1 && tokens.length <= 2 && tokens.every((t) => t.length >= 4 && /^[a-z]+$/.test(t) && !FUZZY_NON_NAMES.has(t))) {
+  const fuzzyEligible = !cands.length && (
+    (tokens.length === 1 && tokens[0].length >= 4 && /^[a-z]+$/.test(tokens[0]) && !FUZZY_NON_NAMES.has(tokens[0])) ||
+    (tokens.length === 2 && tokens.every((t) => t.length >= 3 && /^[a-z]+$/.test(t) && !FUZZY_NON_NAMES.has(t)) && tokens.some((t) => t.length >= 4))
+  );
+  if (fuzzyEligible) {
     const fuzzy = [];
     for (const p of index.people) {
       if (!matchesTitle(p, q.title) || !matchesState(p, q.state)) continue;
@@ -848,8 +852,8 @@ export function resolveCompassPerson(target, index = defaultCompassEntityIndex()
       } else {
         const [fTok, lTok] = tokens;
         if (!p.first || !p.last) continue;
-        const maxDf = fTok.length <= 5 ? 1 : 2;
-        const maxDl = lTok.length <= 5 ? 1 : 2;
+        const maxDf = fTok.length <= 3 ? 0 : (fTok.length <= 5 ? 1 : 2);
+        const maxDl = lTok.length <= 3 ? 0 : (lTok.length <= 5 ? 1 : 2);
         if (p.first[0] !== fTok[0] || p.last[0] !== lTok[0]) continue;
         const df = editDist(fTok, p.first);
         const dl = editDist(lTok, p.last);
@@ -1489,7 +1493,17 @@ export function detectCompassCompareIntent(text) {
   t = t.replace(/^(?:show me|show|open|pull up|take me to|go to|bring me to)\s+/, "");
   let body = "";
   let m;
-  if ((m = /^(?:head to head|head 2 head)(?:\s+(?:comparison|compare))?\s+(?:of\s+|between\s+)?(.+)$/.exec(t))) body = m[1];
+  let preTopic = null;
+  if ((m = /^(?:who is|who's|whos|who has|who keeps)\s+(?:more consistent|a better(?: word vs action)? score|a higher(?: word vs action)? score|better on word vs action|their word more)(?:\s+on\s+([a-z0-9\s]{2,40}?))?\s+([a-z0-9'.\s]{2,50}?)\s+or\s+([a-z0-9'.\s]{2,50}?)$/.exec(t))) {
+    const rawTopic = m[1] ? m[1].trim() : null;
+    if (rawTopic) {
+      const tr = resolveCompassTopic(rawTopic);
+      preTopic = tr && tr.status === "one" ? { key: tr.key, phrase: rawTopic } : { key: null, phrase: rawTopic };
+    }
+    body = m[2] + " and " + m[3];
+  }
+  else if ((m = /^(?:head to head|head 2 head)(?:\s+(?:comparison|compare))?\s+(?:of\s+|between\s+)?(.+)$/.exec(t))) body = m[1];
+  else if ((m = /^(?:give me a link to|send me a link to|share a link to|link to|share a)\s+(?:compare|comparison of|comparison between)\s+(.+)$/.exec(t))) body = m[1];
   else if ((m = /^(?:compare|comparison of|comparison between|comparing)\s+(.+)$/.exec(t))) body = m[1];
   else if ((m = /^(?:put|place|set)\s+(.+?)\s+(?:side by side|next to each other|head to head)$/.exec(t))) body = m[1];
   else if ((m = /^(?:side by side comparison|side by side)(?:\s+(?:of|between|for))?\s+(.+)$/.exec(t))) body = m[1];
@@ -1505,7 +1519,7 @@ export function detectCompassCompareIntent(text) {
   body = split.body;
   const parts = body.split(/\s+(?:vs|versus|and|with|to|against)\s+/).map(cleanPersonPhrase).filter(Boolean);
   if (parts.length !== 2) return null;
-  return { a: parts[0], b: parts[1], topic: split.topic };
+  return { a: parts[0], b: parts[1], topic: split.topic || preTopic };
 }
 
 // 3+ compare (Mission 2): commas are kept as separators here (jumpNorm turns
