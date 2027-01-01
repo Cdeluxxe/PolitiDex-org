@@ -191,6 +191,37 @@ function boot(opts) {
   return win;
 }
 
+
+// Dec 26 2026 balanced brief: up to 2 record-supports and up to 2 record-opposes
+// are printed, then "N more in the topic tree below." A characterised pattern
+// past that cap is not missing. Anything inside the cap still has to be printed.
+function briefSideOf(x) {
+  if (!x) return "sup";
+  const a = x.advances, o = x.opposes;
+  if (typeof a === "number" && typeof o === "number" && a !== o) return o > a ? "opp" : "sup";
+  if (/oppos|against/i.test(String(x.patLabel || ""))) return "opp";
+  return "sup";
+}
+function characterisedBriefMisses(sh, html) {
+  const t = txt(html);
+  const all = (sh && (sh.topsAll || sh.tops)) || [];
+  const rank = { sup: 0, opp: 0 };
+  const shown = new Set();
+  for (const x of all) {
+    const side = briefSideOf(x);
+    if (rank[side] < 2) shown.add(x.label);
+    rank[side]++;
+  }
+  const more = /topic tree below/.test(t);
+  const missing = [];
+  for (const top of (sh.tops || [])) {
+    if (t.includes(top.label)) continue;
+    if (!shown.has(top.label) && more) continue;
+    missing.push(top.label);
+  }
+  return missing;
+}
+
 const txt = (h) => String(h || "").replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 const brief = (win, pid) => {
   try { return win.PDXWordAction.briefHtml(pid, win.CMP_DATA[pid]) || ""; } catch (e) { return "THREW: " + e.message; }
@@ -237,7 +268,7 @@ section("1 · six crawl rows at t=0, ninety mapped rows at t=1, and the seed is 
   const sh = win.PDXConsistency.formalPatternIndex.shape(LUND);
   ok(sh.issues > 0 && sh.characterised > 0,
     `the engine read the payload (${sh.issues} issues · ${sh.judged} acts · ${sh.characterised} characterised)`);
-  const orphans = sh.tops.filter((t) => !txt(after).includes(t.label)).map((t) => t.label);
+  const orphans = characterisedBriefMisses(sh, after);
   eq(orphans, [], "every characterised pattern the engine holds is printed");
 }
 

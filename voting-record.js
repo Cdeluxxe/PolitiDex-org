@@ -379,11 +379,82 @@
     // later attempt re-fetches from scratch.
     _timeoutMs: 12000,
 
+    // An unfiltered first page, keyed only by pageSize. Anything with a filter,
+    // a sort, or a later page is a different read and is not reused here.
+    _plainPageSize: function (qs) {
+      var m = /^\?(?:page=1&)?pageSize=(\d+)$/.exec(String(qs || ''));
+      return m ? Number(m[1]) : null;
+    },
+
+    _reshapeMemberPage: function (data, pageSize) {
+      if (!data || !Array.isArray(data.items)) return data;
+      var srcSize = Number(data.pageSize) || data.items.length;
+      var complete = data.hasMore !== true;
+      if (srcSize < pageSize && !complete) return undefined;
+      var items = data.items.length > pageSize ? data.items.slice(0, pageSize) : data.items.slice();
+      var total = Number(data.total);
+      if (!isFinite(total)) total = data.items.length;
+      var out = {};
+      for (var k in data) if (Object.prototype.hasOwnProperty.call(data, k)) out[k] = data[k];
+      out.items = items;
+      out.page = 1;
+      out.pageSize = pageSize;
+      out.total = total;
+      out.totalPages = Math.max(1, Math.ceil(total / pageSize));
+      out.hasMore = pageSize < total;
+      return out;
+    },
+
+    // One member read can answer another page size of the same unfiltered first
+    // page: a smaller page is the front of a larger one, and a larger page can
+    // be taken from a smaller one only when that smaller one already holds the
+    // whole record.
+    _reuseMemberPage: function (id, qs) {
+      var want = this._plainPageSize(qs);
+      if (!want) return null;
+      var self = this;
+      var best = null, bestSize = 0, smaller = null, smallerSize = 0;
+      this._cache.forEach(function (promise, key) {
+        if (key.indexOf(id + '?') !== 0) return;
+        var otherQs = key.slice(id.length);
+        var size = self._plainPageSize(otherQs);
+        if (!size || otherQs === qs) return;
+        if (size >= want && (best == null || size < bestSize)) { best = promise; bestSize = size; }
+        else if (size < want && size > smallerSize) { smaller = promise; smallerSize = size; }
+      });
+      if (best) {
+        return best.then(function (data) {
+          if (!data) return undefined;
+          return self._reshapeMemberPage(data, want);
+        });
+      }
+      if (smaller) {
+        return smaller.then(function (data) {
+          if (!data) return undefined;
+          return self._reshapeMemberPage(data, want);
+        });
+      }
+      return null;
+    },
+
     fetchMember: function (id, opts) {
       id = canonPid(id);
       var qs = this._query(opts);
       var key = id + qs;
       if (this._cache.has(key)) return this._cache.get(key);
+      var reused = this._skipReuse ? null : this._reuseMemberPage(id, qs);
+      if (reused) {
+        var selfReuse = this;
+        var shared = reused.then(function (data) {
+          if (data !== undefined) return data;
+          selfReuse._cache.delete(key);
+          selfReuse._skipReuse = true;
+          try { return selfReuse.fetchMember(id, opts); }
+          finally { selfReuse._skipReuse = false; }
+        });
+        this._cache.set(key, shared);
+        return shared;
+      }
       var url = API_BASE + '/member/' + encodeURIComponent(id) + qs;
       // Claim this member's row in _records for the live endpoint, at REQUEST
       // time rather than on arrival. The offline pack is a snapshot and can be
