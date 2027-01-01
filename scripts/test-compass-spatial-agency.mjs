@@ -253,7 +253,8 @@ async function runBrowserChecks() {
     const page = await ctx.newPage();
     await page.addInitScript(() => {
       localStorage.setItem("pdx_compass_intro_seen_v1", "1");
-      localStorage.setItem("pdx_coach_seen", "1");
+      // Returning visitor: the first-visit Compass card intentionally hides the orb.
+      localStorage.setItem("pdx_coach_seen", JSON.stringify({ v: 3, shows: 1, never: true }));
     });
     await page.goto(base + "/", { waitUntil: "domcontentloaded" });
     await page.waitForSelector("#pdx-compass-overlay");
