@@ -17,8 +17,8 @@ for (const f of ['politician-stances-core.js', 'politician-stances-ext.js']) vm.
 const d = ctx.window.ISSUE_STANCE_DATA;
 const delauro = d.delauro.find((c) => c.issueKey === 'econ_trade');
 assert.equal(delauro.issueStance, 'mixed', 'stance is not changed by a quote rewrite');
-assert.ok(isVerbatimQuoteSlot(delauro.text), 'DeLauro trade card quote is verbatim');
-assert.match(delauro.text, /worker-centered approach to trade/);
+assert.equal(delauro.text, 'A longtime skeptic of free-trade deals on labor and wage grounds, DeLauro favors trade enforcement that protects American workers over broad liberalization.', 'DeLauro trade card is left to PR #2062');
+
 const johnson = d.ron_johnson.find((c) => c.issueKey === 'gov_transparency');
 assert.equal(johnson.issueStance, 'mixed');
 assert.ok(isVerbatimQuoteSlot(johnson.text), 'Ron Johnson transparency card quote is verbatim');
@@ -27,10 +27,10 @@ const card = toCard({ politicianId: 'raul_ruiz', issueKey: 'health_rural', stanc
 assert.equal(card.text, '“The committee is considering a bipartisan bill today that I support.”');
 
 // One verbatim sentence may support several topics for the same person.
-for (const [a, b] of [["air_quality", "water"]]) {
-  const first = d.james_talarico.find((c) => c.issueKey === a);
-  const second = d.james_talarico.find((c) => c.issueKey === b);
-  assert.ok(isVerbatimQuoteSlot(first.text));
+for (const [a, b] of [["water", "air_quality"]]) {
+ const first = d.reavis_mt.find((c) => c.issueKey === a);
+ const second = d.reavis_mt.find((c) => c.issueKey === b);
+ assert.ok(isVerbatimQuoteSlot(first.text));
   assert.equal(first.text, second.text);
   assert.equal(first.issueStance, "support");
   assert.equal(second.issueStance, "support");
@@ -55,6 +55,11 @@ assert.deepEqual(preserved, { ...promotion, text: scott[1], textKind: null });
 const different = { ...promotion, text: 'A different statement about sanctuary cities.' };
 assert.equal(liveCore.preserveVerbatimPromotions('tim_scott', { sanctuary_cities: different }, liveFixes).sanctuary_cities, different);
 await liveCore.syncPolitician('tim_scott', [], { db: { rowsFor: async () => [], upsert: async () => {}, withdraw: async () => {} }, log: () => {} });
+
+// Reviewed replacements: reverted cards retain their previous text.
+assert.equal(d["troy_downing"][12].text, "An Air Force and Air National Guard veteran who flew two Afghanistan tours with a combat search-and-rescue squadron; says \"now more than ever, America is being called upon to deliver peace through strength\" and that he will \"always put our men and women in uniform first.\"");
+assert.equal(toCard({"politicianId":"kathy_hochul","issueKey":"guard_authority","stance":"support","text":"Kathy Hochul wants to keep the national Guard under governors' control.","quote":"Chairman Comer, Ranking Member Lynch, and Members of this Committee, as we speak, an American city has been militarized over the objections of their Governor. At the outset, I just want to say that this is a flagrant abuse of power and nothing short of an assault on our American values.","pipelineLabel":"pipeline_two","sourceUrl":"https://www.govinfo.gov/content/pkg/CHRG-119hhrg60813/html/CHRG-119hhrg60813.htm","sourceLabel":"Source"}).text, "Kathy Hochul wants to keep the national Guard under governors' control.");
+assert.equal(toCard({"politicianId":"whitehouse","issueKey":"nuclear_power","stance":"support","text":"Sheldon Whitehouse supports faster NRC licensing of advanced nuclear reactors.","quote":"The NRC is showing that it can get the job done. These accomplishments are the results of our actions in Congress, of prepared and engaged project applicants, and of the Commission itself, including its seasoned, expert staff.","pipelineLabel":"pipeline_two","sourceUrl":"https://www.govinfo.gov/content/pkg/CHRG-119shrg63973/html/CHRG-119shrg63973.htm","sourceLabel":"Source"}).text, "“At all costs, we must not let creeping political influence compromise the NRC as it ushers in a new day for nuclear energy in America.”");
 
 const { scanned, flagged } = scanCurated();
 assert.ok(scanned > 8000);

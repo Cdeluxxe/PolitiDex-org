@@ -3,6 +3,7 @@
 // the intake function writes whichever database branch it runs on (a Deploy
 // Preview writes its own branch).
 import { sql } from "drizzle-orm";
+import pipelineTwoQuoteReview from "./pipeline-two-quote-review.json" with { type: "json" };
 
 const rowsOf = (res) => (Array.isArray(res) ? res : res?.rows ?? []);
 
@@ -26,6 +27,13 @@ export async function loadExisting(db) {
     });
   }
   return { existingRows, intakeRows };
+}
+
+function reviewedPipelineTwoText(r) {
+  const review = pipelineTwoQuoteReview[r.personId + "|" + r.issueKey];
+  const quote = String(r.quote || "").trim().replace(/^[“"]+|[”"]+$/g, "");
+  if (review && review.quote === quote) return review.text;
+  return r.quote || r.summary || "";
 }
 
 export function dbStore(db) {
@@ -161,7 +169,7 @@ export function dbStore(db) {
       const res = rowsOf(await db.execute(sql`
         INSERT INTO pdx_stated_positions (politician_id, issue_key, stance, text, source_url, source_label, confidence, strength,
           strong_count, weak_count, rules_version, status, provenance, evidence, pipeline_label, source_lane, quote, summary)
-        VALUES (${r.personId}, ${r.issueKey}, ${r.stance}, ${r.quote || r.summary || ""}, ${r.sourceUrl}, ${r.sourceLabel || "Source"}, ${r.confidence},
+        VALUES (${r.personId}, ${r.issueKey}, ${r.stance}, ${reviewedPipelineTwoText(r)}, ${r.sourceUrl}, ${r.sourceLabel || "Source"}, ${r.confidence},
           'strong', 1, 0, 'pipeline-two-v1', 'active', 'pipeline', '[]'::jsonb, 'pipeline_two', ${r.lane}, ${r.quote}, ${r.summary || null})
         ON CONFLICT (politician_id, issue_key) DO NOTHING
         RETURNING id`));

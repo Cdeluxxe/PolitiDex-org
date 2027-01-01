@@ -4,8 +4,8 @@
  "summary": {
   "new_politicians": 834,
   "newly_elected": 88,
-  "new_pages": 1787,
-  "new_issue_pairs": 3332,
+  "new_pages": 1782,
+  "new_issue_pairs": 3331,
   "existing_pages_with_extra_pairs": 145,
   "existing_extra_pairs": 518,
   "newly_elected_federal_with_pairs": 13,
@@ -6540,15 +6540,6 @@
     },
     {
      "politician_id": "dale_strong",
-     "topic": "foreign_farmland_ownership",
-     "source_type": "official issue page",
-     "source_class": "curated_page",
-     "source_tier": 1,
-     "source_id": "pool-issues-agriculture",
-     "url": "https://strong.house.gov/issues/agriculture"
-    },
-    {
-     "politician_id": "dale_strong",
      "topic": "strong_defense",
      "source_type": "official issue page",
      "source_class": "curated_page",
@@ -7458,17 +7449,9 @@
      "url": "https://delauro.house.gov/media-center/press-releases",
      "issue_pairs": [
       "health_drug_prices",
+      "econ_trade",
       "healthcare"
      ]
-    },
-    {
-     "politician_id": "delauro",
-     "topic": "econ_trade",
-     "source_type": "official press release",
-     "source_class": "curated_page",
-     "source_tier": 1,
-     "source_id": "pool-media-center-press-releases-delauro-introduces-resolution-ou",
-     "url": "https://delauro.house.gov/media-center/press-releases/delauro-introduces-resolution-outlining-democratic-worker-centered"
     },
     {
      "politician_id": "delauro",
@@ -11203,11 +11186,11 @@
     {
      "politician_id": "jason_crow",
      "topic": "gun_safety",
-     "source_type": "official issue page",
+     "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-issues-gun-violence-prevention",
-     "url": "https://crow.house.gov/issues/gun-violence-prevention"
+     "source_id": "pool-media-press-releases-congressman-jason-crow-helps-pass-first",
+     "url": "https://crow.house.gov/media/press-releases/congressman-jason-crow-helps-pass-first-comprehensive-gun-safety-reform-in-30-years"
     },
     {
      "politician_id": "jason_crow",
@@ -17120,17 +17103,11 @@
      "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-media-press-releases-guest-votes-against-politicians-act",
-     "url": "https://guest.house.gov/media/press-releases/guest-votes-against-politicians-act"
-    },
-    {
-     "politician_id": "michael_guest",
-     "topic": "election_security",
-     "source_type": "official press release",
-     "source_class": "curated_page",
-     "source_tier": 1,
      "source_id": "pool-media-press-releases-legislation-preserve-integrity-election",
-     "url": "https://guest.house.gov/media/press-releases/legislation-preserve-integrity-elections-add-new-cosponsor-congressman-guest"
+     "url": "https://guest.house.gov/media/press-releases/legislation-preserve-integrity-elections-add-new-cosponsor-congressman-guest",
+     "issue_pairs": [
+      "election_security"
+     ]
     },
     {
      "politician_id": "michael_guest",
@@ -22672,20 +22649,14 @@
     {
      "politician_id": "stephanie_bice",
      "topic": "voting_access",
-     "source_type": "official issue page",
-     "source_class": "curated_page",
-     "source_tier": 1,
-     "source_id": "pool-media-weekly-columns-democrats-election-takeover-bill",
-     "url": "https://bice.house.gov/media/weekly-columns/democrats-election-takeover-bill"
-    },
-    {
-     "politician_id": "stephanie_bice",
-     "topic": "election_security",
      "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
      "source_id": "pool-media-press-releases-bice-votes-pass-election-integrity-bill",
-     "url": "https://bice.house.gov/media/press-releases/bice-votes-pass-election-integrity-bill"
+     "url": "https://bice.house.gov/media/press-releases/bice-votes-pass-election-integrity-bill",
+     "issue_pairs": [
+      "election_security"
+     ]
     },
     {
      "politician_id": "stephanie_bice",
@@ -24924,16 +24895,10 @@
      "source_class": "curated_page",
      "source_tier": 1,
      "source_id": "pool-media-press-releases-fong-votes-pass-bipartisan-permitting-r",
-     "url": "https://fong.house.gov/media/press-releases/fong-votes-pass-bipartisan-permitting-reform-lower-costs-and-build-more"
-    },
-    {
-     "politician_id": "vince_fong",
-     "topic": "energy_production",
-     "source_type": "official press release",
-     "source_class": "curated_page",
-     "source_tier": 1,
-     "source_id": "pool-media-press-releases-fong-applauds-interior-rule-lower-costs",
-     "url": "https://fong.house.gov/media/press-releases/fong-applauds-interior-rule-lower-costs-and-advance-american-energy-dominance"
+     "url": "https://fong.house.gov/media/press-releases/fong-votes-pass-bipartisan-permitting-reform-lower-costs-and-build-more",
+     "issue_pairs": [
+      "energy_production"
+     ]
     },
     {
      "politician_id": "vince_fong",

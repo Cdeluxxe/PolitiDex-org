@@ -1,4 +1,5 @@
 import { primarySourceRejection } from "./primary-source-gate.mjs";
+import pipelineTwoQuoteReview from "./pipeline-two-quote-review.json" with { type: "json" };
 // ─────────────────────────────────────────────────────────────────────────────
 // stated-positions-core.mjs — Evidence Locker items → promoted stance records
 // ─────────────────────────────────────────────────────────────────────────────
@@ -426,9 +427,15 @@ export function toCard(row, labels = {}) {
   // Pipeline Two: the card's quote slot carries the politician's verbatim words
   // (the stored quote), never the plain-outcome summary. The summary stays in
   // its own column.
-  const text = isPipelineTwo && verbatimQuote
-    ? "“" + verbatimQuote.replace(/^[“"]+|[”"]+$/g, "") + "”"
-    : String(row.text || "").trim();
+  const review = isPipelineTwo
+    ? pipelineTwoQuoteReview[(row.politicianId ?? row.politician_id) + "|" + key]
+    : null;
+  const reviewedOverride = review && review.quote === verbatimQuote.replace(/^[“"]+|[”"]+$/g, "") ? review : null;
+  const text = reviewedOverride
+    ? reviewedOverride.text
+    : isPipelineTwo && verbatimQuote
+      ? "“" + verbatimQuote.replace(/^[“"]+|[”"]+$/g, "") + "”"
+      : String(row.text || "").trim();
   const evidenceType = evidenceTypeOf({ sourceLabel: row.sourceLabel, sourceUrl: row.sourceUrl });
   return {
     topic: labels[key] || String(key).replace(/_/g, " "),

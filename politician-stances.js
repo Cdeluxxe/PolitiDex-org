@@ -991,8 +991,8 @@
       { topic:'Medicare & Seniors', icon:'🧓', pos:'support', issueKey:'healthcare', issueStance:'support', text:'Co-authored an op-ed on protecting Montana seniors enrolled in Medicare Advantage.', source:{label:'Wikipedia', url:'https://en.wikipedia.org/wiki/Troy_Downing'} },
       // ── State vs. Federal Power (July 2026, verified) ──
       { topic:'Who Regulates Insurance', icon:'🏥', pos:'support', issueKey:'states_federal_power', issueStance:'support', text:'The former Montana State Auditor says "States are best equipped to deal with the unique factors impacting insurance regulation in their communities, and we need to reaffirm states\' sole authority to regulate the insurance industries within their borders," and made eliminating the Federal Insurance Office his first bill in Congress.', evidence:'Interview, March 2025; the Federal Insurance Office Elimination Act was his first bill in Congress, introduced January 23, 2025.', source:{label:'downing.house.gov', url:'https://downing.house.gov'} },
-      { topic:'Peace Through Strength', icon:'🎖', pos:'support', issueKey:'strong_defense', issueStance:'support', text:'"always put our men and women in uniform first."', evidence:'Statement on the FY2026 National Defense Authorization Act, which authorized about $3.85 billion for the Sentinel ground-based strategic deterrent program supporting Malmstrom Air Force Base.', source:{label:'downing.house.gov', url:'https://downing.house.gov/media/press-releases/downing-applauds-authorization-sentinel-project-funding-ndaa'} },
-      { topic:'Federal Spending', icon:'✂️', pos:'support', issueKey:'cut_spending', issueStance:'support', text:'"every time that we are spending one dollar."', evidence:'In the same interview he cites "uncontrolled debt" as a core concern; his official site frames his work as "delivering on our promise to reduce costs and inefficiencies."', source:{ label:'Explore Big Sky — Q&A with Troy Downing', url:'https://www.explorebigsky.com/qa-with-montanas-state-auditor-u-s-house-candidate-troy-downing/57155' } },
+      { topic:'Peace Through Strength', icon:'🎖', pos:'support', issueKey:'strong_defense', issueStance:'support', text:'An Air Force and Air National Guard veteran who flew two Afghanistan tours with a combat search-and-rescue squadron; says "now more than ever, America is being called upon to deliver peace through strength" and that he will "always put our men and women in uniform first."', evidence:'Statement on the FY2026 National Defense Authorization Act, which authorized about $3.85 billion for the Sentinel ground-based strategic deterrent program supporting Malmstrom Air Force Base.', source:{label:'downing.house.gov', url:'https://downing.house.gov/media/press-releases/downing-applauds-authorization-sentinel-project-funding-ndaa'} },
+      { topic:'Federal Spending', icon:'✂️', pos:'support', issueKey:'cut_spending', issueStance:'support', text:'Wants Congress to pass "single title appropriations bills" rather than "1,000 page omnibus spending bills," and says lawmakers must be careful "every time that we are spending one dollar."', evidence:'In the same interview he cites "uncontrolled debt" as a core concern; his official site frames his work as "delivering on our promise to reduce costs and inefficiencies."', source:{ label:'Explore Big Sky — Q&A with Troy Downing', url:'https://www.explorebigsky.com/qa-with-montanas-state-auditor-u-s-house-candidate-troy-downing/57155' } },
       // ── PD-339 rep stance batch (Dec 16, 2026): the member's own post or release; scripts/test-pd339-stance-batch.mjs ──
       { topic:"FISA Section 702 Surveillance", icon:"🕵️", pos:"oppose", issueKey:"fisa_surveillance", issueStance:"oppose", claim:'campaign',
         text:"On his official X account: “I oppose reauthorizing FISA Section 702 without warrant requirements for U.S. citizens.” After the House vote he posted that he voted against the reauthorization.",
@@ -1409,7 +1409,7 @@
       { topic:'Agriculture', icon:'🌾', pos:'support', issueKey:'rural_ag', issueStance:'support', text:'Serves on the House Agriculture Committee, focusing on farm commodities, risk management, and credit for crop producers.', source:{label:'Wikipedia', url:'https://en.wikipedia.org/wiki/Rick_Crawford_(politician)'} },
       // ── Congressional Checks & Balances (July 2026, verified) ──
       { topic:'Intelligence Oversight', icon:'🔍', pos:'support', issueKey:'congress_oversight', issueStance:'support', text:'On taking the Intelligence Committee gavel, pledged to "aggressively uphold our mandate to provide credible and robust oversight of the Intelligence Community\'s funding and activities," warning that without it the agencies are prone to mission creep.', evidence:'Statement on becoming chairman, January 25, 2025.', source:{label:'intelligence.house.gov', url:'https://intelligence.house.gov'} },
-      { topic:'America First Foreign Policy', icon:'🌐', pos:'support', issueKey:'america_first_fp', issueStance:'support', text:'"Americans are struggling with rising costs at home."', evidence:'He drew an explicit line between aid types: he backed an amendment concentrating the money on "direct military aid" and restocking U.S. supplies, opposed what he called "a blank check to Ukraine," and objected to tax dollars going "on a European vacation" to cover another government\u2019s salaries or farm subsidies.', source:{ label:'Rep. Rick Crawford — Votes to Stop Endless Funding to Ukraine', url:'https://crawford.house.gov/media/press-releases/rep-crawford-votes-to-stop-endless-funding-to-ukraine' } },
+      { topic:'America First Foreign Policy', icon:'🌐', pos:'support', issueKey:'america_first_fp', issueStance:'support', text:'Voted against the $60.8 billion Ukraine package, saying he could not back "billions of dollars in non-military financial aid to Ukraine to prop up its economy" while "Americans are struggling with rising costs at home."', evidence:'He drew an explicit line between aid types: he backed an amendment concentrating the money on "direct military aid" and restocking U.S. supplies, opposed what he called "a blank check to Ukraine," and objected to tax dollars going "on a European vacation" to cover another government\u2019s salaries or farm subsidies.', source:{ label:'Rep. Rick Crawford — Votes to Stop Endless Funding to Ukraine', url:'https://crawford.house.gov/media/press-releases/rep-crawford-votes-to-stop-endless-funding-to-ukraine' } },
       { topic:'Support for Israel', icon:'🇮🇱', pos:'support', issueKey:'israel_support', issueStance:'support',
         text:'Says the U.S. should stand with Israel against Hamas and that Israel has both the right and the obligation to defend its citizens; in 2025 he credited Israel with doing a "phenomenal job" getting aid into Gaza and blamed Hamas for obstructing distribution.',
         source:{label:'crawford.house.gov', url:'https://crawford.house.gov/media/press-releases/congressman-crawford-statement-on-supporting-israel'} },
@@ -1421,7 +1421,7 @@
       { topic:'Family Farms', icon:'🌾', pos:'support', issueKey:'rural_ag', issueStance:'support', text:'Says she supports family farms while pushing back on big agricultural monopolies.', source:{label:'Campaign', url:'https://www.terrigreenforarkansas.com/'} },
     ],
     french_hill: [ // French Hill — 🏛 U.S. Representative — Arkansas (2nd District)
-      { topic:'Absentee Ballots & Early Voting', icon:'📮', pos:'mixed', issueKey:'voting_access', issueStance:'mixed', text:'"You will have the opportunity to request an absentee ballot to vote"', evidence:'Statement on his vote against H.R. 8015, August 22, 2020.', source:{label:'hill.house.gov', url:'https://hill.house.gov/news/documentsingle.aspx?DocumentID=7688'} },
+      { topic:'Absentee Ballots & Early Voting', icon:'📮', pos:'mixed', issueKey:'voting_access', issueStance:'mixed', text:'Told Arkansans "You will have the opportunity to request an absentee ballot to vote" and "You can vote early in one of our generous 13 days of early voting," and said "The Postal Service is not remotely subverting democracy" — while voting against the Democrats\' postal funding bill, which he called "an unnecessary $25 billion funding bill for the post office" that "doesn\'t include a single reform."', evidence:'Statement on his vote against H.R. 8015, August 22, 2020.', source:{label:'hill.house.gov', url:'https://hill.house.gov/news/documentsingle.aspx?DocumentID=7688'} },
       { topic:'Citizenship Documentation at Registration', icon:'🗳', pos:'support', issueKey:'election_security', issueStance:'support', text:'Says "only U.S. citizens are legally allowed to vote in our federal elections – full stop," and backs citizenship-verification requirements because they help "safeguard the integrity of our elections around the country."', evidence:'Statement, July 10, 2024.', source:{label:'hill.house.gov', url:'https://hill.house.gov/news/documentsingle.aspx?DocumentID=9336'} },
       { topic:'Education & Parental Rights', icon:'👪', pos:'support', issueKey:'edu_parental', issueStance:'support', text:'Voted for the Protection of Women and Girls in Sports Act (H.R. 28), which would amend Title IX so that eligibility for school and college athletic programs designated for women or girls is based on sex at birth; it passed the House 218–206 on January 14, 2025.', evidence:'Recorded a yes vote on H.R. 28, Roll Call 12, January 14, 2025.', source:{label:'House Clerk', url:'https://clerk.house.gov/Votes/202512'} },
       { topic:'Energy Production', icon:'⛽', pos:'support', issueKey:'enviro_energy', issueStance:'support', text:'Voted for the Protecting American Energy Production Act (H.R. 26), which bars a federal moratorium on hydraulic fracturing and affirms state primacy over it; it passed the House 226–188 on February 7, 2025.', evidence:'Recorded a yes vote on H.R. 26, Roll Call 35, February 7, 2025.', source:{label:'House Clerk', url:'https://clerk.house.gov/Votes/202535'} },
@@ -1449,7 +1449,7 @@
     ],
     steve_womack: [ // Steve Womack — 🏛 U.S. Representative — Arkansas (3rd District)
       { topic:'Gun Restrictions After Shootings', icon:'🦺', pos:'oppose', issueKey:'gun_safety', issueStance:'oppose', text:'Said of the 2022 House firearms package that "horrific acts of violence will not be stopped by stripping responsible, law-abiding citizens of their constitutional rights," calling instead for securing school buildings, mental-health resources and earlier threat identification.', source:{label:'womack.house.gov, June 8, 2022', url:'https://womack.house.gov/news/documentsingle.aspx?DocumentID=405523'} },
-      { topic:'Verifying Voter Citizenship', icon:'🗳', pos:'support', issueKey:'election_security', issueStance:'support', text:'"needed to help ensure this standard is upheld."', evidence:'Statement, February 11, 2026.', source:{label:'womack.house.gov', url:'https://womack.house.gov/news/documentsingle.aspx?DocumentID=410546'} },
+      { topic:'Verifying Voter Citizenship', icon:'🗳', pos:'support', issueKey:'election_security', issueStance:'support', text:'Says "the law is clear that the only people eligible to vote in our federal elections are U.S. citizens," and backs citizenship safeguards "needed to help ensure this standard is upheld."', evidence:'Statement, February 11, 2026.', source:{label:'womack.house.gov', url:'https://womack.house.gov/news/documentsingle.aspx?DocumentID=410546'} },
       { topic:'Mental Health & Addiction', icon:'🧠', pos:'support', issueKey:'health_mental', issueStance:'support', text:'Voted for the SUPPORT for Patients and Communities Reauthorization Act (H.R. 2483), which reauthorizes federal opioid and substance-use-disorder treatment and prevention programs; it passed the House 366–57 on June 4, 2025.', evidence:'Recorded a yes vote on H.R. 2483, Roll Call 151, June 4, 2025.', source:{label:'House Clerk', url:'https://clerk.house.gov/Votes/2025151'} },
       { topic:'Education & Parental Rights', icon:'👪', pos:'support', issueKey:'edu_parental', issueStance:'support', text:'Voted for the Protection of Women and Girls in Sports Act (H.R. 28), which would amend Title IX so that eligibility for school and college athletic programs designated for women or girls is based on sex at birth; it passed the House 218–206 on January 14, 2025.', evidence:'Recorded a yes vote on H.R. 28, Roll Call 12, January 14, 2025.', source:{label:'House Clerk', url:'https://clerk.house.gov/Votes/202512'} },
       { topic:'Energy Production', icon:'⛽', pos:'support', issueKey:'enviro_energy', issueStance:'support', text:'Voted for the Protecting American Energy Production Act (H.R. 26), which bars a federal moratorium on hydraulic fracturing and affirms state primacy over it; it passed the House 226–188 on February 7, 2025.', evidence:'Recorded a yes vote on H.R. 26, Roll Call 35, February 7, 2025.', source:{label:'House Clerk', url:'https://clerk.house.gov/Votes/202535'} },
@@ -1463,7 +1463,7 @@
       { topic:'Second Amendment', icon:'🔫', pos:'support', issueKey:'gun_rights', issueStance:'support', text:'Opposes new restrictions on firearm purchase and possession, including expanded background checks for private transfers.', source:{label:'OnTheIssues', url:'https://ontheissues.org/House/Steve_Womack.htm'} },
       { topic:'Abortion', icon:'🤰', pos:'oppose', issueKey:'pro_life', issueStance:'oppose', text:'Holds an anti-abortion position, supports the Hyde Amendment barring federal abortion funding, and backs protections for infants who survive abortion.', source:{label:'OnTheIssues', url:'https://ontheissues.org/House/Steve_Womack.htm'} },
       // ── Congressional Checks & Balances (July 2026, verified) ──
-      { topic:'Power of the Purse', icon:'💵', pos:'support', issueKey:'power_of_purse', issueStance:'support', text:'"Article I grants the power of the purse to Congress"', evidence:'Joint statement on the GAO legal opinion, December 2018.', source:{label:'House Budget Committee', url:'https://democrats-budget.house.gov/news/press-releases/yarmuth-womack-respond-gao-s-legal-opinion-confirming-congress-s-power-purse'} },
+      { topic:'Power of the Purse', icon:'💵', pos:'support', issueKey:'power_of_purse', issueStance:'support', text:'As House Budget Committee chairman, said "Article I grants the power of the purse to Congress" when he and the committee\'s ranking member jointly sought a GAO opinion confirming that Congress, not the executive branch, controls federal spending.', evidence:'Joint statement on the GAO legal opinion, December 2018.', source:{label:'House Budget Committee', url:'https://democrats-budget.house.gov/news/press-releases/yarmuth-womack-respond-gao-s-legal-opinion-confirming-congress-s-power-purse'} },
       { topic:'Common Defense', icon:'🎖', pos:'support', issueKey:'strong_defense', issueStance:'support', text:'A retired Arkansas Army National Guard colonel who says "providing for the common defense is a national imperative," and moves defense appropriations he describes as restoring America\'s national defense capability and keeping troops "properly manned, trained, and equipped."', evidence:'Sits on the Appropriations Defense Subcommittee and chairs the West Point Board of Visitors; statement on committee passage of the Defense appropriations bill.', source:{label:'womack.house.gov', url:'https://womack.house.gov/news/documentsingle.aspx?DocumentID=399544'} },
       { topic:'America First Foreign Policy', icon:'🤝', pos:'oppose', issueKey:'america_first_fp', issueStance:'oppose', text:'Says "weakness inflames evil" and calls on "America, Europe, and NATO" to answer Russia\u2019s invasion with "strong, swift, and decisive consequences," concluding "we must stand unequivocally with the Ukrainian people."', evidence:'He described the invasion of a sovereign nation as unlawful and "a dangerous affront to the international community," argued the line on defending freedom and allies like Ukraine must not disappear, and cosponsored the NYET Act supporting Ukraine\u2019s defense.', source:{ label:'Rep. Steve Womack — Statement on Russia\u2019s Unprovoked Attack on Ukraine', url:'https://womack.house.gov/news/documentsingle.aspx?DocumentID=405264' } },
       { topic:'Israel & U.S. Aid', icon:'🇮🇱', pos:'support', issueKey:'israel_support', issueStance:'support',
@@ -1493,7 +1493,7 @@
       { topic:'Second Amendment', icon:'🔫', pos:'support', issueKey:'gun_rights', issueStance:'support', text:'Has received consistent "A" grades from the NRA Political Victory Fund and opposes expanded federal firearm background-check mandates.', source:{label:'Wikipedia', url:'https://en.wikipedia.org/wiki/Bruce_Westerman'} },
       { topic:'Abortion', icon:'🤰', pos:'oppose', issueKey:'pro_life', issueStance:'oppose', text:'Has stated "Life is a right. Abortion is not," and supported the June 2022 overturning of Roe v. Wade.', source:{label:'Wikipedia', url:'https://en.wikipedia.org/wiki/Bruce_Westerman'} },
       { topic:'Permitting Reform (NEPA)', icon:'✂️', pos:'support', issueKey:'permitting_reform', issueStance:'support', text:'Authored the bipartisan SPEED Act to narrow the scope of federal environmental reviews, set firm NEPA timelines, and cap the window for permit lawsuits, calling the existing process "a convoluted mess"; the House passed it 221–196 in December 2025.', evidence:'Statement on introducing the SPEED Act with Rep. Jared Golden, July 25, 2025; Natural Resources Committee approval, November 20, 2025.', source:{label:'House Committee on Natural Resources', url:'https://naturalresources.house.gov/news/documentsingle.aspx?DocumentID=418297'} },
-      { topic:'Federal Spending', icon:'✂️', pos:'support', issueKey:'cut_spending', issueStance:'support', text:'"Like every family and every business in America, we must balance our checkbooks and live within our means."', evidence:'The same column says "While it is easy to accept seemingly free goods and services, it is never truly free," and pledges "I will always fight for fiscal responsibility and advocate for a limited government."', source:{ label:'Rep. Bruce Westerman — America is Addicted to Spending', url:'https://westerman.house.gov/media-center/weekly-columns/america-addicted-spending' } },
+      { topic:'Federal Spending', icon:'✂️', pos:'support', issueKey:'cut_spending', issueStance:'support', text:'As a self-described "proponent of limited government and fiscal responsibility," argues in a column titled "America is Addicted to Spending" that "Americans are addicted to government programs and the spending required to keep them going" and that "Like every family and every business in America, we must balance our checkbooks and live within our means."', evidence:'The same column says "While it is easy to accept seemingly free goods and services, it is never truly free," and pledges "I will always fight for fiscal responsibility and advocate for a limited government."', source:{ label:'Rep. Bruce Westerman — America is Addicted to Spending', url:'https://westerman.house.gov/media-center/weekly-columns/america-addicted-spending' } },
       { topic:'Israel & U.S. Aid', icon:'🇮🇱', pos:'support', issueKey:'israel_support', issueStance:'support',
         text:'Cosponsored the Israel security supplemental providing emergency military assistance, calling the October 7 attacks "cruel, fueled by hatred, and purely evil," and writes that Israel is vital to regional stability and U.S. national security.',
         source:{label:'westerman.house.gov', url:'https://westerman.house.gov/media-center/press-releases/westerman-stands-israel'} },
@@ -1559,17 +1559,17 @@
       { topic:'Abortion', icon:'🤰', pos:'oppose', issueKey:'pro_life', issueStance:'oppose', text:'Opposes public funding of abortion providers and backs Mississippi\'s law allowing abortion only to save the life of the mother.', source:{label:'Campaign', url:'https://www.voteroneller.com/issues'} },
       { topic:'Second Amendment', icon:'🔫', pos:'support', issueKey:'gun_rights', issueStance:'support', text:'States "the Second Amendment must be defended," supports cross-jurisdiction concealed carry, and identifies as an NRA member.', source:{label:'Campaign', url:'https://www.voteroneller.com/issues'} },
       { topic:'Flood Control', icon:'💧', pos:'support', issueKey:'water_storage', issueStance:'support', text:'Wants the Yazoo Backwater Pumps completed, arguing repeated flooding damages homes, lowers property values, and shortens growing seasons in the Delta.', source:{label:'Mississippi Free Press', url:'https://www.mississippifreepress.org/ron-eller-2024-republican-candidate-for-mississippis-2nd-congressional-district-the-mfp-interview/'} },
-      { topic:'Energy', icon:'⚡', pos:'support', issueKey:'enviro_energy', issueStance:'support', text:'"clean coal, oil, natural gas, nuclear, hydroelectric, hydrogen, wind, and solar."', source:{label:'Campaign', url:'https://www.voteroneller.com/issues'} },
+      { topic:'Energy', icon:'⚡', pos:'support', issueKey:'enviro_energy', issueStance:'support', text:'Backs an all-of-the-above energy mix — "clean coal, oil, natural gas, nuclear, hydroelectric, hydrogen, wind, and solar."', source:{label:'Campaign', url:'https://www.voteroneller.com/issues'} },
     ],
     michael_guest: [ // Michael Guest — 🏛 U.S. Representative — Mississippi (3rd District)
-      { topic:'Codifying Pandemic Voting Changes', icon:'📬', pos:'oppose', issueKey:'voting_access', issueStance:'oppose', text:'"What\'s best for California and New York is not always best for the rest of the country."', evidence:'Statement, March 3, 2021.', source:{label:'guest.house.gov', url:'https://guest.house.gov/media/press-releases/guest-votes-against-politicians-act'} },
-      { topic:'Mail Ballot Eligibility Certification', icon:'📬', pos:'support', issueKey:'election_security', issueStance:'support', text:'"The foundation of any democracy is the trust that the people place in the process of the election,"', evidence:'Statement of December 9, 2020.', source:{label:'guest.house.gov', url:'https://guest.house.gov/media/press-releases/legislation-preserve-integrity-elections-add-new-cosponsor-congressman-guest'} },
+      { topic:'Codifying Pandemic Voting Changes', icon:'📬', pos:'oppose', issueKey:'voting_access', issueStance:'oppose', text:'"However, the 2020 election introduced America to an entirely new election process that relied on mail-in voting, a process that presents many potential pitfalls that we don\'t yet fully understand. We must set up provisions that protect our elections from natural human error, from the unknown risks of a new style of voting, and, most importantly, from those who desire to intentionally undermine our elections."', evidence:'Statement, March 3, 2021.', source:{"label":"guest.house.gov","url":"https://guest.house.gov/media/press-releases/legislation-preserve-integrity-elections-add-new-cosponsor-congressman-guest"} },
+      { topic:'Mail Ballot Eligibility Certification', icon:'📬', pos:'support', issueKey:'election_security', issueStance:'support', text:'"We must set up provisions that protect our elections from natural human error, from the unknown risks of a new style of voting, and, most importantly, from those who desire to intentionally undermine our elections."', evidence:'Statement of December 9, 2020.', source:{label:'guest.house.gov', url:'https://guest.house.gov/media/press-releases/legislation-preserve-integrity-elections-add-new-cosponsor-congressman-guest'} },
       { topic:'Healthcare Costs', icon:'💊', pos:'support', issueKey:'healthcare_market', issueStance:'support', text:'Voted for the Lower Health Care Premiums for All Americans Act (H.R. 6703), which expands association and individual-coverage health-plan options and adds pharmacy-benefit-manager transparency requirements; it passed the House 216–211 on December 17, 2025.', evidence:'Recorded a yes vote on H.R. 6703, Roll Call 349, December 17, 2025.', source:{label:'House Clerk', url:'https://clerk.house.gov/Votes/2025349'} },
       { topic:'Education & Parental Rights', icon:'👪', pos:'support', issueKey:'edu_parental', issueStance:'support', text:'Voted for the Protection of Women and Girls in Sports Act (H.R. 28), which would amend Title IX so that eligibility for school and college athletic programs designated for women or girls is based on sex at birth; it passed the House 218–206 on January 14, 2025.', evidence:'Recorded a yes vote on H.R. 28, Roll Call 12, January 14, 2025.', source:{label:'House Clerk', url:'https://clerk.house.gov/Votes/202512'} },
       { topic:'Energy Production', icon:'⛽', pos:'support', issueKey:'enviro_energy', issueStance:'support', text:'Voted for the Protecting American Energy Production Act (H.R. 26), which bars a federal moratorium on hydraulic fracturing and affirms state primacy over it; it passed the House 226–188 on February 7, 2025.', evidence:'Recorded a yes vote on H.R. 26, Roll Call 35, February 7, 2025.', source:{label:'House Clerk', url:'https://clerk.house.gov/Votes/202535'} },
       { topic:'Taxes & Cost of Living', icon:'💰', pos:'support', issueKey:'tax_middle_class', issueStance:'support', text:'Voted for H.R. 1, the 2025 reconciliation law, which extends the 2017 individual income-tax rates and other tax provisions; it passed the House 218–214 on July 3, 2025, and was signed into law.', evidence:'Recorded a yes vote on H.R. 1, Roll Call 190, July 3, 2025.', source:{label:'House Clerk', url:'https://clerk.house.gov/Votes/2025190'} },
       { topic:'Election Integrity', icon:'🗳', pos:'support', issueKey:'election_integrity', issueStance:'support', text:'Voted for the SAVE Act (H.R. 22), which would require documentary proof of citizenship to register to vote in federal elections; it passed the House 220–208 on April 10, 2025.', evidence:'Recorded a yes vote on H.R. 22, Roll Call 102, April 10, 2025.', source:{label:'House Clerk', url:'https://clerk.house.gov/Votes/2025102'} },
-      { topic:'Border Security', icon:'🛡', pos:'support', issueKey:'border_security', issueStance:'support', text:'"Congress must fill the gap of leadership created by the inaction of this Administration."', source:{label:'House.gov', url:'https://guest.house.gov/media/press-releases/congressman-guest-supports-critical-legislation-address-border-crisis'} },
+      { topic:'Border Security', icon:'🛡', pos:'support', issueKey:'border_security', issueStance:'support', text:'Says "our border is broken" and that "We must stop the flow of illegal drugs from pouring into our communities," arguing "Congress must fill the gap of leadership created by the inaction of this Administration." He chairs the Homeland Security Subcommittee on Border Security and Enforcement.', source:{label:'House.gov', url:'https://guest.house.gov/media/press-releases/congressman-guest-supports-critical-legislation-address-border-crisis'} },
       { topic:'Border Strategy', icon:'🛂', pos:'support', issueKey:'border_security', issueStance:'support', text:'Co-introduced the Comprehensive Southern Border Strategy Act requiring DHS to submit a border strategy to Congress to "gain operational control of every mile."', source:{label:'House.gov', url:'https://guest.house.gov/media/press-releases/guest-joins-kim-introduction-comprehensive-southern-border-strategy-act'} },
       { topic:'Government Ethics', icon:'🔍', pos:'support', issueKey:'gov_transparency', issueStance:'support', text:'Chairs the House Committee on Ethics, the panel charged with ensuring the integrity of the House, and has issued public statements in that role.', source:{label:'House.gov', url:'https://guest.house.gov/media/press-releases/statement-chairman-michael-guest-regarding-ethics-committees-release-report'} },
       { topic:'Abortion', icon:'🤰', pos:'oppose', issueKey:'pro_life', issueStance:'oppose', text:'Is a member of the congressional Pro-Life Caucus.', source:{label:'Wikipedia', url:'https://en.wikipedia.org/wiki/Michael_Guest_(politician)'} },
@@ -1703,7 +1703,7 @@
       { topic:'Campaign Finance', icon:'🚫', pos:'support', issueKey:'campaign_finance', issueStance:'support', text:'Pledges not to accept PAC money, running a grassroots campaign of individual donors and volunteers.', source:{label:'Campaign', url:'https://www.mitchelljacob.com/'} },
     ],
     stephanie_bice: [ // Stephanie Bice — 🏛 U.S. Representative — Oklahoma (5th District)
-      { topic:'Drop Boxes, Same-Day Registration & Absentee Rules', icon:'📮', pos:'oppose', issueKey:'voting_access', issueStance:'oppose', text:'"It would strip the notary requirement for absentee ballots and no longer require voter ID,"', evidence:'Weekly column, "Democrats\' Election Takeover Bill," January 19, 2022.', source:{label:'bice.house.gov', url:'https://bice.house.gov/media/weekly-columns/democrats-election-takeover-bill'} },
+      { topic:'Drop Boxes, Same-Day Registration & Absentee Rules', icon:'📮', pos:'oppose', issueKey:'voting_access', issueStance:'oppose', text:'"We must strengthen our election security, improve voter confidence, and ensure American citizens are the only ones voting. The President\'s decision to issue a veto threat for this legislation is deeply concerning."', evidence:'Weekly column, "Democrats\' Election Takeover Bill," January 19, 2022.', source:{"label":"bice.house.gov","url":"https://bice.house.gov/media/press-releases/bice-votes-pass-election-integrity-bill"} },
       { topic:'Access to Federal Citizenship Data', icon:'🔐', pos:'support', issueKey:'election_security', issueStance:'support', text:'"will strengthen our election administration, improve voter confidence, and ensure that American elections are ONLY for American citizens."', evidence:'Statement, July 11, 2024.', source:{label:'bice.house.gov', url:'https://bice.house.gov/media/press-releases/bice-votes-pass-election-integrity-bill'} },
       { topic:'Healthcare Costs', icon:'💊', pos:'support', issueKey:'healthcare_market', issueStance:'support', text:'Voted for the Lower Health Care Premiums for All Americans Act (H.R. 6703), which expands association and individual-coverage health-plan options and adds pharmacy-benefit-manager transparency requirements; it passed the House 216–211 on December 17, 2025.', evidence:'Recorded a yes vote on H.R. 6703, Roll Call 349, December 17, 2025.', source:{label:'House Clerk', url:'https://clerk.house.gov/Votes/2025349'} },
       { topic:'Education & Parental Rights', icon:'👪', pos:'support', issueKey:'edu_parental', issueStance:'support', text:'Voted for the Protection of Women and Girls in Sports Act (H.R. 28), which would amend Title IX so that eligibility for school and college athletic programs designated for women or girls is based on sex at birth; it passed the House 218–206 on January 14, 2025.', evidence:'Recorded a yes vote on H.R. 28, Roll Call 12, January 14, 2025.', source:{label:'House Clerk', url:'https://clerk.house.gov/Votes/202512'} },
@@ -1787,9 +1787,9 @@
     ],
     james_talarico: [ // James Talarico — U.S. Senate — 2026 Democratic Nominee (Texas)
       { topic:'Public Schools & Teacher Pay', icon:'🍎', pos:'support', issueKey:'public_schools', issueStance:'support', text:'Championed teacher pay and public-school funding, helping write a 2019 school-finance overhaul and capping pre-K class sizes.', evidence:'Passed the first cap on Texas pre-K class sizes.', source:{label:'jamestalarico.com — campaign issue page', url:'https://jamestalarico.com/issue/public-education/'}, sources:[{"type":"campaign issue page (own campaign site, jamestalarico.com)","label":"jamestalarico.com — campaign issue page","link":"https://jamestalarico.com/issue/public-education/","excerpt":"\"Overhauled Texas’s school finance system and invested over $6.5 billion into public schools for teacher pay raises, educator training, new literacy and math proficiency initiatives, and more.\" ... \"Passed the first-ever cap on Pre-K class sizes to reduce student-to-teacher ratios and give our youngest students more individualized attention.\"","weight":"strong"}] },
-      { topic:'Health Care & Costs', icon:'🏥', pos:'support', issueKey:'healthcare', issueStance:'support', text:'"It\'s time to take our fight for guaranteed health care to our nation\'s capital."', source:{label:'jamestalarico.com — Health Care, read 2026-12-30', url:'https://jamestalarico.com/issue/health-care/'}, sources:[{ type:'official campaign site', label:'jamestalarico.com — Health Care, read 2026-12-30', date:'2026-12-30', link:'https://jamestalarico.com/issue/health-care/', excerpt:'"It\'s time to take our fight for guaranteed health care to our nation\'s capital." ... "Because health care is a human right."' }] },
-      { topic:'Gun Safety', icon:'🦺', pos:'support', issueKey:'gun_safety', issueStance:'support', text:'"James Talarico will give law enforcement the resources it needs, protect the Second Amendment while passing universal background checks, and stop crime before it happens."', source:{label:'jamestalarico.com — campaign issue page', url:'https://jamestalarico.com/issue/public-safety-justice/'}, sources:[{"type":"campaign issue page (own campaign site, jamestalarico.com)","label":"jamestalarico.com — campaign issue page","link":"https://jamestalarico.com/issue/public-safety-justice/","excerpt":"\"James Talarico will give law enforcement the resources it needs, protect the Second Amendment while passing universal background checks, and stop crime before it happens.\" ... \"It means passing commonsense gun safety laws to keep firearms out of the hands of criminals.\"","weight":"strong"}] },
-      { topic:'Reproductive Rights', icon:'✊', pos:'support', issueKey:'pro_choice', issueStance:'support', text:'"Restore access to reproductive health care in Texas: Codify Roe v. Wade and protect access to contraception and IVF so that families can get the reproductive care they need and so that women are no longer dying needlessly due to Texas\' dangerous abortion ban."', source:{label:'jamestalarico.com — Health Care, read 2026-12-30', url:'https://jamestalarico.com/issue/health-care/'}, sources:[{ type:'official campaign site', label:'jamestalarico.com — Health Care, read 2026-12-30', date:'2026-12-30', link:'https://jamestalarico.com/issue/health-care/', excerpt:'"Restore access to reproductive health care in Texas: Codify Roe v. Wade and protect access to contraception and IVF so that families can get the reproductive care they need and so that women are no longer dying needlessly due to Texas\' dangerous abortion ban."' }] },
+      { topic:'Health Care & Costs', icon:'🏥', pos:'support', issueKey:'healthcare', issueStance:'support', text:'Campaigns on expanding health coverage and lowering costs in a state with the nation\'s highest uninsured rate.', source:{label:'jamestalarico.com — Health Care, read 2026-12-30', url:'https://jamestalarico.com/issue/health-care/'}, sources:[{ type:'official campaign site', label:'jamestalarico.com — Health Care, read 2026-12-30', date:'2026-12-30', link:'https://jamestalarico.com/issue/health-care/', excerpt:'"It\'s time to take our fight for guaranteed health care to our nation\'s capital." ... "Because health care is a human right."' }] },
+      { topic:'Gun Safety', icon:'🦺', pos:'support', issueKey:'gun_safety', issueStance:'support', text:'Backs stronger gun-safety measures.', source:{label:'jamestalarico.com — campaign issue page', url:'https://jamestalarico.com/issue/public-safety-justice/'}, sources:[{"type":"campaign issue page (own campaign site, jamestalarico.com)","label":"jamestalarico.com — campaign issue page","link":"https://jamestalarico.com/issue/public-safety-justice/","excerpt":"\"James Talarico will give law enforcement the resources it needs, protect the Second Amendment while passing universal background checks, and stop crime before it happens.\" ... \"It means passing commonsense gun safety laws to keep firearms out of the hands of criminals.\"","weight":"strong"}] },
+      { topic:'Reproductive Rights', icon:'✊', pos:'support', issueKey:'pro_choice', issueStance:'support', text:'Supports restoring reproductive rights.', source:{label:'jamestalarico.com — Health Care, read 2026-12-30', url:'https://jamestalarico.com/issue/health-care/'}, sources:[{ type:'official campaign site', label:'jamestalarico.com — Health Care, read 2026-12-30', date:'2026-12-30', link:'https://jamestalarico.com/issue/health-care/', excerpt:'"Restore access to reproductive health care in Texas: Codify Roe v. Wade and protect access to contraception and IVF so that families can get the reproductive care they need and so that women are no longer dying needlessly due to Texas\' dangerous abortion ban."' }] },
       // FLAGSTONE STANCE RECORD (Nov 2026) — the first stance written in the
       // locked schema (position · sources[type, date, link, excerpt, weight] ·
       // status), from the ground-truth record in
@@ -1816,9 +1816,9 @@
       // `groundTruth` names the record; the files themselves are not touched.
       { topic:"Cannabis Reform", icon:"🌿", pos:"support", issueKey:"cannabis_reform", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"james_talarico|cannabis_reform|gt-125",
-        text:"\"Legalize regulated marijuana for adults: Ensure law enforcement is focused on going after violent crime and not low-level marijuana offenses, expunge criminal arrest records related to marijuana use, and regulate…\"",
+        text:"\"I've filed legislation to legalize cannabis, expunge past marijuana convictions, and use the new tax revenue to fund early childhood education. #txlege pic.twitter.com/3Pi4TGvqM7 - James Talarico (@jamestalarico) April 20, 2021 BREAKING: Texas Republicans just banned all weed products in the state of Texas - including edibles and Delta 8.\"",
         detail:"Campaign claim, not a vote — jamestalarico.com — campaign issue page, 2026-10-12.",
-        source:{label:"jamestalarico.com — campaign issue page, 2026-10-12", url:"https://jamestalarico.com/issue/public-safety-justice/"},
+        source:{"label":"jamestalarico.com","url":"https://jamestalarico.com/issue/freedom-family-faith/"},
         sources:[
           { type:"campaign issue page (own campaign site, jamestalarico.com)", label:"jamestalarico.com — campaign issue page, 2026-10-12", date:"2026-10-12", link:"https://jamestalarico.com/issue/public-safety-justice/", excerpt:"\"Legalize regulated marijuana for adults: Ensure law enforcement is focused on going after violent crime and not low-level marijuana offenses, expunge criminal arrest records related to marijuana use, and regulate and impose taxes on its sale\"", weight:"strong" },
           { type:"campaign issue page (own campaign site, jamestalarico.com)", label:"jamestalarico.com — campaign issue page, 2026-10-12", date:"2026-10-12", link:"https://jamestalarico.com/issue/freedom-family-faith/", excerpt:"\"legalize regulated marijuana for adults so that we no longer put people behind bars for a substance that is already legal in half the country.\"", weight:"strong" },
@@ -1826,7 +1826,7 @@
         ] },
       { topic:"Affordable Child Care", icon:"🧸", pos:"support", issueKey:"child_care", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"james_talarico|child_care|gt-127",
-        text:"\"expand access to affordable child care so that no parent has to choose between continuing their career and starting a family.\"",
+        text:"Campaign issue page: “expand access to affordable child care so that no parent has to choose between continuing their career and starting a family.”",
         detail:"Campaign claim, not a vote — jamestalarico.com — campaign issue page, 2026-10-12.",
         source:{label:"jamestalarico.com — campaign issue page, 2026-10-12", url:"https://jamestalarico.com/issue/freedom-family-faith/"},
         sources:[
@@ -1836,7 +1836,7 @@
         ] },
       { topic:"School Choice & Education Freedom", icon:"🎓", pos:"oppose", issueKey:"school_choice", issueStance:"oppose", claim:'campaign',
         position:"oppose", status:'active', groundTruth:"james_talarico|school_choice|gt-004",
-        text:"\"He'll keep public money in public schools … Reject the voucher scams being pushed by billionaire mega-donors that defund public schools to subsidize private education for the wealthiest Americans.\"",
+        text:"Campaign issue page: “He’ll keep public money in public schools … Reject the voucher scams being pushed by billionaire mega-donors that defund public schools to subsidize private education for the wealthiest Americans.”",
         detail:"Campaign claim, not a vote — jamestalarico.com — campaign issue page.",
         source:{label:"jamestalarico.com — campaign issue page", url:"https://jamestalarico.com/issue/public-education/"},
         sources:[
@@ -1845,7 +1845,7 @@
         ] },
       { topic:"Lower Prescription Drug Prices", icon:"💉", pos:"support", issueKey:"health_drug_prices", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"james_talarico|health_drug_prices|gt-119",
-        text:"\"In the Senate, he'll protect Texans' health insurance and Medicaid, lower drug costs and medical debt\"",
+        text:"Campaign issue page: “In the Senate, he’ll protect Texans’ health insurance and Medicaid, lower drug costs and medical debt”",
         detail:"Campaign claim, not a vote — jamestalarico.com — campaign issue page, 2026-10-12.",
         source:{label:"jamestalarico.com — campaign issue page, 2026-10-12", url:"https://jamestalarico.com/issue/health-care/"},
         sources:[
@@ -1855,7 +1855,7 @@
         ] },
       { topic:"Expand Healthcare Access", icon:"🏥", pos:"support", issueKey:"healthcare", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"james_talarico|healthcare|gt-126",
-        text:"\"In the Senate, he'll protect Texans' health insurance and Medicaid\"",
+        text:"Campaign issue page: “In the Senate, he’ll protect Texans’ health insurance and Medicaid”",
         detail:"Campaign claim, not a vote — jamestalarico.com — campaign issue page, 2026-10-12.",
         source:{label:"jamestalarico.com — campaign issue page, 2026-10-12", url:"https://jamestalarico.com/issue/health-care/"},
         sources:[
@@ -1864,7 +1864,7 @@
         ] },
       { topic:"Get Money Out of Politics", icon:"💸", pos:"support", issueKey:"campaign_finance", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"james_talarico|campaign_finance|gt-121",
-        text:"\"His anti-corruption agenda bans super PACs and corporate PACs\"",
+        text:"Campaign issue page: “His anti-corruption agenda bans super PACs and corporate PACs”",
         detail:"Campaign claim, not a vote — jamestalarico.com — campaign issue page, 2026-10-12.",
         source:{label:"jamestalarico.com — campaign issue page, 2026-10-12", url:"https://jamestalarico.com/issue/corruption-democracy/"},
         sources:[
@@ -1872,7 +1872,7 @@
         ] },
       { topic:"Paid Family & Medical Leave", icon:"👶", pos:"support", issueKey:"paid_leave", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"james_talarico|paid_leave|gt-124",
-        text:"\"Ensure no Texan has to choose between their career and their family: Pass paid family leave legislation that would allow Americans to take time off work to bond with a new child or care for a seriously ill family…\"",
+        text:"Campaign issue page: “Ensure no Texan has to choose between their career and their family: Pass paid family leave legislation that would allow Americans to take time off work to bond with a new child or care for a seriously ill family…”",
         detail:"Campaign claim, not a vote — jamestalarico.com — campaign issue page, 2026-10-13.",
         source:{label:"jamestalarico.com — campaign issue page, 2026-10-13", url:"https://jamestalarico.com/issue/labor-business/"},
         sources:[
@@ -1882,7 +1882,7 @@
         ] },
       { topic:"Redistricting & Gerrymandering", icon:"🧩", pos:"support", issueKey:"redistricting_gerrymandering", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"james_talarico|redistricting_gerrymandering|gt-129",
-        text:"\"Ban partisan gerrymandering nationwide: Establish independent redistricting commissions so that voters can choose their politicians — not the other way around.\"",
+        text:"Campaign issue page: “the first set of legislation I will pursue in the U.S. Senate will be an anti-corruption package to ban super PACs and corporate PACs, ban partisan gerrymandering”",
         detail:"Campaign claim, not a vote — jamestalarico.com — campaign issue page, 2026-10-12.",
         source:{label:"jamestalarico.com — campaign issue page, 2026-10-12", url:"https://jamestalarico.com/issue/corruption-democracy/"},
         sources:[
@@ -1890,7 +1890,7 @@
         ] },
       { topic:"Protect Reproductive Rights", icon:"✊", pos:"support", issueKey:"pro_choice", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"james_talarico|pro_choice|gt-120",
-        text:"\"Restore access to reproductive health care in Texas: Codify Roe v. Wade and protect access to contraception and IVF so that families can get the reproductive care they need and so that women are no longer dying…\"",
+        text:"Campaign issue page: “Restore access to reproductive health care in Texas: Codify Roe v. Wade and protect access to contraception and IVF so that families can get the reproductive care they need and so that women are no longer dying…”",
         detail:"Campaign claim, not a vote — jamestalarico.com — campaign issue page, 2026-10-12.",
         source:{label:"jamestalarico.com — campaign issue page, 2026-10-12", url:"https://jamestalarico.com/issue/health-care/"},
         sources:[
@@ -1899,7 +1899,7 @@
         ] },
       { topic:"Protect Social Security & Medicare", icon:"👵", pos:"support", issueKey:"social_security", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"james_talarico|social_security|gt-128",
-        text:"\"Protect the retirement benefits working people have earned: Fight tooth and nail against attacks on Social Security and Medicare, ensure the wealthiest Americans pay their fair share into Social Security by…\"",
+        text:"Campaign issue page: “Protect the retirement benefits working people have earned: Fight tooth and nail against attacks on Social Security and Medicare, ensure the wealthiest Americans pay their fair share into Social Security by…”",
         detail:"Campaign claim, not a vote — jamestalarico.com — campaign issue page, 2026-10-13.",
         source:{label:"jamestalarico.com — campaign issue page, 2026-10-13", url:"https://jamestalarico.com/issue/labor-business/"},
         sources:[
@@ -1908,7 +1908,7 @@
         ] },
       { topic:"Ban Congressional Stock Trading", icon:"🚫", pos:"support", issueKey:"stock_trading_ban", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"james_talarico|stock_trading_ban|gt-122",
-        text:"\"bans stock trading by members of Congress … Ban Congressional stock trading: Ban Members of Congress from trading individual stocks, engaging in insider trading, and profiting from their positions.\"",
+        text:"Campaign issue page: “bans stock trading by members of Congress … Ban Congressional stock trading: Ban Members of Congress from trading individual stocks, engaging in insider trading, and profiting from their positions.”",
         detail:"Campaign claim, not a vote — jamestalarico.com — campaign issue page, 2026-10-12.",
         source:{label:"jamestalarico.com — campaign issue page, 2026-10-12", url:"https://jamestalarico.com/issue/corruption-democracy/"},
         sources:[
@@ -1916,7 +1916,7 @@
         ] },
       { topic:"Supreme Court Reform", icon:"⚖️", pos:"support", issueKey:"scotus_reform", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"james_talarico|scotus_reform|gt-131",
-        text:"\"Increase accountability for the Supreme Court: Implement term limits and a binding code of conduct for U.S. Supreme Court justices, including mandating rules for recusals, financial disclosures, and limitations on…\"",
+        text:"Campaign issue page: “Increase accountability for the Supreme Court: Implement term limits and a binding code of conduct for U.S. Supreme Court justices, including mandating rules for recusals, financial disclosures, and limitations on…”",
         detail:"Campaign claim, not a vote — jamestalarico.com — campaign issue page, 2026-10-12.",
         source:{label:"jamestalarico.com — campaign issue page, 2026-10-12", url:"https://jamestalarico.com/issue/corruption-democracy/"},
         sources:[
@@ -1924,7 +1924,7 @@
         ] },
       { topic:"Term Limits for Congress", icon:"⏳", pos:"support", issueKey:"term_limits", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"james_talarico|term_limits|gt-130",
-        text:"\"Institute term limits on Members of Congress: Implement term limits of six two-year terms in the House and two six-year terms in the Senate\"",
+        text:"Campaign issue page: “Institute term limits on Members of Congress: Implement term limits of six two-year terms in the House and two six-year terms in the Senate”",
         detail:"Campaign claim, not a vote — jamestalarico.com — campaign issue page, 2026-10-12.",
         source:{label:"jamestalarico.com — campaign issue page, 2026-10-12", url:"https://jamestalarico.com/issue/corruption-democracy/"},
         sources:[
@@ -1932,7 +1932,7 @@
         ] },
       { topic:"Expand Voting Access", icon:"📩", pos:"support", issueKey:"voting_access", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"james_talarico|voting_access|gt-132",
-        text:"\"Make it easier for citizens to participate in our elections: Pass the John Lewis Voting Rights Advancement Act to remove unnecessary barriers to registering to vote and casting a ballot.\"",
+        text:"Campaign issue page: “Make it easier for citizens to participate in our elections: Pass the John Lewis Voting Rights Advancement Act to remove unnecessary barriers to registering to vote and casting a ballot.”",
         detail:"Campaign claim, not a vote — jamestalarico.com — campaign issue page, 2026-10-12.",
         source:{label:"jamestalarico.com — campaign issue page, 2026-10-12", url:"https://jamestalarico.com/issue/corruption-democracy/"},
         sources:[
@@ -1940,7 +1940,7 @@
         ] },
       { topic:"Raise Wages & Protect Workers", icon:"🛠", pos:"support", issueKey:"econ_workers", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"james_talarico|econ_workers|gt-123",
-        text:"\"James Talarico will raise the minimum wage to $15, expand overtime, pass paid family leave, protect the freedom to unionize\"",
+        text:"Campaign issue page: “James Talarico will raise the minimum wage to $15, expand overtime, pass paid family leave, protect the freedom to unionize”",
         detail:"Campaign claim, not a vote — jamestalarico.com — campaign issue page, 2026-10-13.",
         source:{label:"jamestalarico.com — campaign issue page, 2026-10-13", url:"https://jamestalarico.com/issue/labor-business/"},
         sources:[
@@ -1949,32 +1949,32 @@
           { type:"social media post (his own X account, @jamestalarico)", label:"x.com — social media post, 2025-09-16", date:"2025-09-16", link:"https://x.com/jamestalarico/status/1968031323865616694", excerpt:"\"I joined the picket line with striking hotel workers in Houston.\" ... \"If you put in the hours, you shouldn’t be scraping by.\"", weight:"weak" },
         ] },
       { topic:"End the Iran War Without a Nuclear Iran", icon:"🕊", pos:"oppose", issueKey:"iran_hostilities", issueStance:"oppose", claim:'campaign',
-        text:"\"James Talarico will end the forever war in Iran that's driving up the cost of gas and groceries, keep Iran from getting a nuclear weapon, stand with our allies, and lead with moral clarity.\"",
+        text:"\"I will never vote to send someone's son or daughter to war to make oil executives richer. pic.twitter.com/wxBD9B60dS - James Talarico (@jamestalarico) January 5, 2026 Gas prices are surging because of this new war in Iran.\"",
         detail:"Campaign claim, not a vote — jamestalarico.com Foreign Policy, read 2026-12-30.",
-        source:{label:"jamestalarico.com — Foreign Policy, read 2026-12-30", date:"2026-12-30", link:"https://jamestalarico.com/issue/foreign-policy/", url:"https://jamestalarico.com/issue/foreign-policy/"},
+        source:{"label":"jamestalarico.com","date":"2026-12-30","link":"https://jamestalarico.com/issue/foreign-policy/","url":"https://jamestalarico.com/issue/energy-environment/"},
         sources:[
           { type:"official campaign site", label:"jamestalarico.com — Foreign Policy, read 2026-12-30", date:"2026-12-30", link:"https://jamestalarico.com/issue/foreign-policy/", excerpt:"\"James Talarico will end the forever war in Iran that's driving up the cost of gas and groceries, keep Iran from getting a nuclear weapon\"" }, {"type":"official campaign site","label":"jamestalarico.com — read 2027-01-01","date":"2027-01-01","link":"https://jamestalarico.com/issue/foreign-policy/","excerpt":"\"Find an end to this disastrous war that ensures Iran does not develop a nuclear weapon, supports the democracy movement, and stops costing American taxpayers hundreds of billions of dollars.\""}
         ] },
       { topic:"Keep Ukraine Free and Independent", icon:"🇺🇦", pos:"support", issueKey:"ukraine_policy", issueStance:"support", claim:'campaign',
-        text:"\"Ensure Ukraine remains free and independent: Support measures that enable America, Ukraine, and our European partners to negotiate from a position of strength to ensure Ukraine's long-term security, protect the stability of Europe, and hold Russia accountable for the cost of its aggression.\"",
+        text:"On Ukraine (primary source), the campaign listed as a Senate priority: \"Ensure Ukraine remains free and independent: Support measures that enable America, Ukraine, and our European partners to negotiate from a position of strength to ensure Ukraine's long-term security.\"",
         detail:"Campaign claim, not a vote — jamestalarico.com Foreign Policy, read 2026-12-30.",
         source:{label:"jamestalarico.com — Foreign Policy, read 2026-12-30", date:"2026-12-30", link:"https://jamestalarico.com/issue/foreign-policy/", url:"https://jamestalarico.com/issue/foreign-policy/"},
         sources:[
           { type:"official campaign site", label:"jamestalarico.com — Foreign Policy, read 2026-12-30", date:"2026-12-30", link:"https://jamestalarico.com/issue/foreign-policy/", excerpt:"\"Ensure Ukraine remains free and independent: Support measures that enable America, Ukraine, and our European partners to negotiate from a position of strength to ensure Ukraine's long-term security, protect the stability of Europe, and hold Russia accountable for the cost of its aggression.\"" },
         ] },
-      {"topic":"Secure the Border and Create Legal Pathways","icon":"⚖️","pos":"support","issueKey":"immig_balance","issueStance":"support","claim":"campaign","text":"\"Pass comprehensive immigration reform: Secure the border, make it easier to come here legally, and supercharge our economy.\"","detail":"Campaign claim, not a vote — jamestalarico.com, read 2026-12-31.","source":{"label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/immigration-border-security/","url":"https://jamestalarico.com/issue/immigration-border-security/"},"sources":[{"type":"official campaign site","label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/immigration-border-security/","excerpt":"\"Pass comprehensive immigration reform: Secure the border, make it easier to come here legally, and supercharge our economy.\""}]},
-      {"topic":"Pathways to Citizenship","icon":"🤝","pos":"support","issueKey":"immigration_reform","issueStance":"support","claim":"campaign","text":"\"Create a path to citizenship for the immigrants who have been here the longest and certain groups like spouses and DREAMers, while allowing those who recently arrived to apply for temporary work permits if they are filling a job that will help lower costs for Americans.\"","detail":"Campaign claim, not a vote — jamestalarico.com, read 2026-12-31.","source":{"label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/immigration-border-security/","url":"https://jamestalarico.com/issue/immigration-border-security/"},"sources":[{"type":"official campaign site","label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/immigration-border-security/","excerpt":"\"Create a path to citizenship for the immigrants who have been here the longest and certain groups like spouses and DREAMers, while allowing those who recently arrived to apply for temporary work permits if they are filling a job that will help lower costs for Americans.\""}]},
-      {"topic":"Crack Down on Drug Cartels","icon":"🚫","pos":"support","issueKey":"immig_fentanyl","issueStance":"support","claim":"campaign","text":"\"We should be cracking down on the cartels, not our communities.\"","detail":"Campaign claim, not a vote — jamestalarico.com, read 2026-12-31.","source":{"label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/immigration-border-security/","url":"https://jamestalarico.com/issue/immigration-border-security/"},"sources":[{"type":"official campaign site","label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/immigration-border-security/","excerpt":"\"We should be cracking down on the cartels, not our communities.\""}]},
-      {"topic":"All-of-the-Above Energy Strategy","icon":"⚡","pos":"support","issueKey":"enviro_energy","issueStance":"support","claim":"campaign","text":"\"James Talarico will weatherproof the grid, lower electric bills, and keep Texas the world's energy leader with an all-of-the-above strategy that protects good-paying oil and gas jobs and grows wind, solar, and geothermal.\"","detail":"Campaign claim, not a vote — jamestalarico.com, read 2026-12-31.","source":{"label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/energy-environment/","url":"https://jamestalarico.com/issue/energy-environment/"},"sources":[{"type":"official campaign site","label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/energy-environment/","excerpt":"\"James Talarico will weatherproof the grid, lower electric bills, and keep Texas the world’s energy leader with an all-of-the-above strategy that protects good-paying oil and gas jobs and grows wind, solar, and geothermal.\""}]},
-      {"topic":"Weatherproof the Texas Power Grid","icon":"🔌","pos":"support","issueKey":"grid_reliability","issueStance":"support","claim":"campaign","text":"\"Strengthen the Texas energy grid: Dedicate greater federal resources to help Texas weatherproof our power grid and update aging infrastructure, without letting energy companies off the hook for contributing their fair share.\"","detail":"Campaign claim, not a vote — jamestalarico.com, read 2026-12-31.","source":{"label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/energy-environment/","url":"https://jamestalarico.com/issue/energy-environment/"},"sources":[{"type":"official campaign site","label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/energy-environment/","excerpt":"\"Strengthen the Texas energy grid: Dedicate greater federal resources to help Texas weatherproof our power grid and update aging infrastructure, without letting energy companies off the hook for contributing their fair share.\""}]},
-      {"topic":"Accelerate Renewable Energy","icon":"🌱","pos":"support","issueKey":"climate_action","issueStance":"support","claim":"campaign","text":"\"Reinstate federal tax credits, loans, and other tools that diversify energy production and accelerate renewable energy development\"","detail":"Campaign claim, not a vote — jamestalarico.com, read 2026-12-31.","source":{"label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/energy-environment/","url":"https://jamestalarico.com/issue/energy-environment/"},"sources":[{"type":"official campaign site","label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/energy-environment/","excerpt":"\"Reinstate federal tax credits, loans, and other tools that diversify energy production and accelerate renewable energy development\""}]},
-      {"topic":"Strengthen Clean Air and Clean Water Laws","icon":"🌬️","pos":"support","issueKey":"air_quality","issueStance":"support","claim":"campaign","text":"\"Protect the air we breathe and the water we drink: Prioritize strengthening the Clean Air Act and the Clean Water Act.\"","detail":"Campaign claim, not a vote — jamestalarico.com, read 2026-12-31.","source":{"label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/energy-environment/","url":"https://jamestalarico.com/issue/energy-environment/"},"sources":[{"type":"official campaign site","label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/energy-environment/","excerpt":"\"Protect the air we breathe and the water we drink: Prioritize strengthening the Clean Air Act and the Clean Water Act.\""}]},
-      {"topic":"Protect Drinking Water","icon":"💧","pos":"support","issueKey":"water","issueStance":"support","claim":"campaign","text":"\"Protect the air we breathe and the water we drink: Prioritize strengthening the Clean Air Act and the Clean Water Act.\"","detail":"Campaign claim, not a vote — jamestalarico.com, read 2026-12-31.","source":{"label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/energy-environment/","url":"https://jamestalarico.com/issue/energy-environment/"},"sources":[{"type":"official campaign site","label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/energy-environment/","excerpt":"\"Protect the air we breathe and the water we drink: Prioritize strengthening the Clean Air Act and the Clean Water Act.\""}]},
-      {"topic":"Prepare Homes for Extreme Weather","icon":"🔥","pos":"support","issueKey":"disaster_resilience","issueStance":"support","claim":"campaign","text":"\"Cut red tape so more Texans can benefit from the Department of Energy's Weatherization Assistance Program, expand eligibility for FEMA's Pre-Disaster Mitigation Program to help fortify at-risk homes and businesses\"","detail":"Campaign claim, not a vote — jamestalarico.com, read 2026-12-31.","source":{"label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/energy-environment/","url":"https://jamestalarico.com/issue/energy-environment/"},"sources":[{"type":"official campaign site","label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/energy-environment/","excerpt":"\"Cut red tape so more Texans can benefit from the Department of Energy’s Weatherization Assistance Program, expand eligibility for FEMA’s Pre-Disaster Mitigation Program to help fortify at-risk homes and businesses\""}]},
-      {"topic":"Oppose the War in Venezuela","icon":"🇻🇪","pos":"oppose","issueKey":"venezuela_policy","issueStance":"oppose","claim":"campaign","text":"\"This new war in Venezuela is deeply corrupt.\"","detail":"Campaign claim, not a vote — jamestalarico.com, read 2026-12-31.","source":{"label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/energy-environment/","url":"https://jamestalarico.com/issue/energy-environment/"},"sources":[{"type":"official campaign site","label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/energy-environment/","excerpt":"\"This new war in Venezuela is deeply corrupt.\""}]},
-      {"topic":"Oppose Privatization of the VA","icon":"🎖","pos":"support","issueKey":"veterans","issueStance":"support","claim":"campaign","text":"\"Stand against efforts to privatize the VA, reverse the Trump Administration's mass terminations of federal veteran employees, and ensure veterans have access to housing, job training, career opportunities, and real pathways to stability when they come home.\"","detail":"Campaign claim, not a vote — jamestalarico.com, read 2027-01-01.","source":{"label":"jamestalarico.com — read 2027-01-01","date":"2027-01-01","link":"https://jamestalarico.com/issue/foreign-policy/","url":"https://jamestalarico.com/issue/foreign-policy/"},"sources":[{"type":"official campaign site","label":"jamestalarico.com — read 2027-01-01","date":"2027-01-01","link":"https://jamestalarico.com/issue/foreign-policy/","excerpt":"\"Stand against efforts to privatize the VA, reverse the Trump Administration’s mass terminations of federal veteran employees, and ensure veterans have access to housing, job training, career opportunities, and real pathways to stability when they come home.\""}]},
+      {"topic":"Secure the Border and Create Legal Pathways","icon":"⚖️","pos":"support","issueKey":"immig_balance","issueStance":"support","claim":"campaign","text":"\"ICE should be hunting down human traffickers, not moms and babies. pic.twitter.com/zOSbfusNAj - James Talarico (@jamestalarico) November 17, 2025 .@JamesTalarico: I think we should all come together and finally pass comprehensive immigration reform.\"","detail":"Campaign claim, not a vote — jamestalarico.com, read 2026-12-31.","source":{"label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/immigration-border-security/","url":"https://jamestalarico.com/issue/immigration-border-security/"},"sources":[{"type":"official campaign site","label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/immigration-border-security/","excerpt":"\"Pass comprehensive immigration reform: Secure the border, make it easier to come here legally, and supercharge our economy.\""}]},
+      {"topic":"Pathways to Citizenship","icon":"🤝","pos":"support","issueKey":"immigration_reform","issueStance":"support","claim":"campaign","text":"On James Talarico's campaign site (primary source), the page states: \"Create a path to citizenship for the immigrants who have been here the longest and certain groups like spouses and DREAMers, while allowing those who recently arrived to apply for temporary work permits if they are filling a job that will help lower costs for Americans.\"","detail":"Campaign claim, not a vote — jamestalarico.com, read 2026-12-31.","source":{"label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/immigration-border-security/","url":"https://jamestalarico.com/issue/immigration-border-security/"},"sources":[{"type":"official campaign site","label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/immigration-border-security/","excerpt":"\"Create a path to citizenship for the immigrants who have been here the longest and certain groups like spouses and DREAMers, while allowing those who recently arrived to apply for temporary work permits if they are filling a job that will help lower costs for Americans.\""}]},
+      {"topic":"Crack Down on Drug Cartels","icon":"🚫","pos":"support","issueKey":"immig_fentanyl","issueStance":"support","claim":"campaign","text":"On James Talarico's campaign site (primary source), the page states: \"We should be cracking down on the cartels, not our communities.\"","detail":"Campaign claim, not a vote — jamestalarico.com, read 2026-12-31.","source":{"label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/immigration-border-security/","url":"https://jamestalarico.com/issue/immigration-border-security/"},"sources":[{"type":"official campaign site","label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/immigration-border-security/","excerpt":"\"We should be cracking down on the cartels, not our communities.\""}]},
+      {"topic":"All-of-the-Above Energy Strategy","icon":"⚡","pos":"support","issueKey":"enviro_energy","issueStance":"support","claim":"campaign","text":"\"We're the energy leader of the world - and as Senator, I will work tirelessly to ensure our state not only maintains, but extends that innovative leadership for generations to come so that Texans always have access to reliable, affordable energy.\"","detail":"Campaign claim, not a vote — jamestalarico.com, read 2026-12-31.","source":{"label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/energy-environment/","url":"https://jamestalarico.com/issue/energy-environment/"},"sources":[{"type":"official campaign site","label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/energy-environment/","excerpt":"\"James Talarico will weatherproof the grid, lower electric bills, and keep Texas the world’s energy leader with an all-of-the-above strategy that protects good-paying oil and gas jobs and grows wind, solar, and geothermal.\""}]},
+      {"topic":"Weatherproof the Texas Power Grid","icon":"🔌","pos":"support","issueKey":"grid_reliability","issueStance":"support","claim":"campaign","text":"On James Talarico's campaign site (primary source), the page states: \"Strengthen the Texas energy grid: Dedicate greater federal resources to help Texas weatherproof our power grid and update aging infrastructure, without letting energy companies off the hook for contributing their fair share.\"","detail":"Campaign claim, not a vote — jamestalarico.com, read 2026-12-31.","source":{"label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/energy-environment/","url":"https://jamestalarico.com/issue/energy-environment/"},"sources":[{"type":"official campaign site","label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/energy-environment/","excerpt":"\"Strengthen the Texas energy grid: Dedicate greater federal resources to help Texas weatherproof our power grid and update aging infrastructure, without letting energy companies off the hook for contributing their fair share.\""}]},
+      {"topic":"Accelerate Renewable Energy","icon":"🌱","pos":"support","issueKey":"climate_action","issueStance":"support","claim":"campaign","text":"On James Talarico's campaign site (primary source), the page states: \"Reinstate federal tax credits, loans, and other tools that diversify energy production and accelerate renewable energy development\"","detail":"Campaign claim, not a vote — jamestalarico.com, read 2026-12-31.","source":{"label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/energy-environment/","url":"https://jamestalarico.com/issue/energy-environment/"},"sources":[{"type":"official campaign site","label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/energy-environment/","excerpt":"\"Reinstate federal tax credits, loans, and other tools that diversify energy production and accelerate renewable energy development\""}]},
+      {"topic":"Strengthen Clean Air and Clean Water Laws","icon":"🌬️","pos":"support","issueKey":"air_quality","issueStance":"support","claim":"campaign","text":"On James Talarico's campaign site (primary source), the page states: \"Protect the air we breathe and the water we drink: Prioritize strengthening the Clean Air Act and the Clean Water Act.\"","detail":"Campaign claim, not a vote — jamestalarico.com, read 2026-12-31.","source":{"label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/energy-environment/","url":"https://jamestalarico.com/issue/energy-environment/"},"sources":[{"type":"official campaign site","label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/energy-environment/","excerpt":"\"Protect the air we breathe and the water we drink: Prioritize strengthening the Clean Air Act and the Clean Water Act.\""}]},
+      {"topic":"Protect Drinking Water","icon":"💧","pos":"support","issueKey":"water","issueStance":"support","claim":"campaign","text":"On James Talarico's campaign site (primary source), the page states: \"Protect the air we breathe and the water we drink: Prioritize strengthening the Clean Air Act and the Clean Water Act.\"","detail":"Campaign claim, not a vote — jamestalarico.com, read 2026-12-31.","source":{"label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/energy-environment/","url":"https://jamestalarico.com/issue/energy-environment/"},"sources":[{"type":"official campaign site","label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/energy-environment/","excerpt":"\"Protect the air we breathe and the water we drink: Prioritize strengthening the Clean Air Act and the Clean Water Act.\""}]},
+      {"topic":"Prepare Homes for Extreme Weather","icon":"🔥","pos":"support","issueKey":"disaster_resilience","issueStance":"support","claim":"campaign","text":"On James Talarico's campaign site (primary source), the page states: \"Cut red tape so more Texans can benefit from the Department of Energy’s Weatherization Assistance Program, expand eligibility for FEMA’s Pre-Disaster Mitigation Program to help fortify at-risk homes and businesses\"","detail":"Campaign claim, not a vote — jamestalarico.com, read 2026-12-31.","source":{"label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/energy-environment/","url":"https://jamestalarico.com/issue/energy-environment/"},"sources":[{"type":"official campaign site","label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/energy-environment/","excerpt":"\"Cut red tape so more Texans can benefit from the Department of Energy’s Weatherization Assistance Program, expand eligibility for FEMA’s Pre-Disaster Mitigation Program to help fortify at-risk homes and businesses\""}]},
+      {"topic":"Oppose the War in Venezuela","icon":"🇻🇪","pos":"oppose","issueKey":"venezuela_policy","issueStance":"oppose","claim":"campaign","text":"On James Talarico's campaign site (primary source), the page states: \"This new war in Venezuela is deeply corrupt.\"","detail":"Campaign claim, not a vote — jamestalarico.com, read 2026-12-31.","source":{"label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/energy-environment/","url":"https://jamestalarico.com/issue/energy-environment/"},"sources":[{"type":"official campaign site","label":"jamestalarico.com — read 2026-12-31","date":"2026-12-31","link":"https://jamestalarico.com/issue/energy-environment/","excerpt":"\"This new war in Venezuela is deeply corrupt.\""}]},
+      {"topic":"Oppose Privatization of the VA","icon":"🎖","pos":"support","issueKey":"veterans","issueStance":"support","claim":"campaign","text":"On James Talarico's campaign site (primary source), the page states: \"Stand against efforts to privatize the VA, reverse the Trump Administration’s mass terminations of federal veteran employees, and ensure veterans have access to housing, job training, career opportunities, and real pathways to stability when they come home.\"","detail":"Campaign claim, not a vote — jamestalarico.com, read 2027-01-01.","source":{"label":"jamestalarico.com — read 2027-01-01","date":"2027-01-01","link":"https://jamestalarico.com/issue/foreign-policy/","url":"https://jamestalarico.com/issue/foreign-policy/"},"sources":[{"type":"official campaign site","label":"jamestalarico.com — read 2027-01-01","date":"2027-01-01","link":"https://jamestalarico.com/issue/foreign-policy/","excerpt":"\"Stand against efforts to privatize the VA, reverse the Trump Administration’s mass terminations of federal veteran employees, and ensure veterans have access to housing, job training, career opportunities, and real pathways to stability when they come home.\""}]},
       {"topic":"Deepen Cooperation with NATO","icon":"🛡️","pos":"support","issueKey":"nato_commitment","issueStance":"support","claim":"campaign","text":"On James Talarico's campaign site (primary source), the page states: \"Encourage more — not less — cooperation with our foreign allies as a means to promote human rights, build more resilient supply chains to combat inflation, prevent nuclear proliferation, and protect America’s interests both at home and abroad.\"","detail":"Campaign claim, not a vote — jamestalarico.com, read 2027-01-01.","source":{"label":"jamestalarico.com — read 2027-01-01","date":"2027-01-01","link":"https://jamestalarico.com/issue/foreign-policy/","url":"https://jamestalarico.com/issue/foreign-policy/"},"sources":[{"type":"official campaign site","label":"jamestalarico.com — read 2027-01-01","date":"2027-01-01","link":"https://jamestalarico.com/issue/foreign-policy/","excerpt":"\"Encourage more — not less — cooperation with our foreign allies as a means to promote human rights, build more resilient supply chains to combat inflation, prevent nuclear proliferation, and protect America’s interests both at home and abroad.\""}]},
-      {"topic":"Prevent Crime Through Community Services","icon":"🧠","pos":"support","issueKey":"health_mental","issueStance":"support","claim":"campaign","text":"\"Prioritize services like well-funded schools, youth programs, mental health care, and substance abuse treatment as critical investments to prevent crime before it happens.\"","detail":"Campaign claim, not a vote — jamestalarico.com, read 2027-01-01.","source":{"label":"jamestalarico.com — read 2027-01-01","date":"2027-01-01","link":"https://jamestalarico.com/issue/public-safety-justice/","url":"https://jamestalarico.com/issue/public-safety-justice/"},"sources":[{"type":"official campaign site","label":"jamestalarico.com — read 2027-01-01","date":"2027-01-01","link":"https://jamestalarico.com/issue/public-safety-justice/","excerpt":"\"Prioritize services like well-funded schools, youth programs, mental health care, and substance abuse treatment as critical investments to prevent crime before it happens.\""}]},
+      {"topic":"Prevent Crime Through Community Services","icon":"🧠","pos":"support","issueKey":"health_mental","issueStance":"support","claim":"campaign","text":"On James Talarico's campaign site (primary source), the page states: \"Prioritize services like well-funded schools, youth programs, mental health care, and substance abuse treatment as critical investments to prevent crime before it happens.\"","detail":"Campaign claim, not a vote — jamestalarico.com, read 2027-01-01.","source":{"label":"jamestalarico.com — read 2027-01-01","date":"2027-01-01","link":"https://jamestalarico.com/issue/public-safety-justice/","url":"https://jamestalarico.com/issue/public-safety-justice/"},"sources":[{"type":"official campaign site","label":"jamestalarico.com — read 2027-01-01","date":"2027-01-01","link":"https://jamestalarico.com/issue/public-safety-justice/","excerpt":"\"Prioritize services like well-funded schools, youth programs, mental health care, and substance abuse treatment as critical investments to prevent crime before it happens.\""}]},
     ],
     john_cornyn: [ // John Cornyn — U.S. Senate — 2026 Republican Candidate (Texas)
       { topic:'Gun Policy', icon:'⚖️', pos:'support', issueKey:'gun_balance', issueStance:'support', text:'Co-negotiated the 2022 Bipartisan Safer Communities Act after the Uvalde school shooting.', evidence:'Bipartisan Safer Communities Act enacted (2022).', source:{label:'Congress.gov', url:'https://www.congress.gov'} },
@@ -2167,7 +2167,7 @@
       { topic:'Climate & Clean Water', icon:'🌱', pos:'support', issueKey:'climate_action', issueStance:'support', text:'A former public-health official who ties clean water and a renewable-energy transition to his Flint-shaped record.', source:{label:'abdulforsenate.com — Money Out of Politics, read 2026-12-30', url:'https://abdulforsenate.com/priority/money-out-of-politics/'}, sources:[{ type:'official campaign site', label:'abdulforsenate.com — Money Out of Politics, read 2026-12-30', date:'2026-12-30', link:'https://abdulforsenate.com/priority/money-out-of-politics/', excerpt:'"That\'s why I\'ll fight for a pathway to 100% renewable energy. We will anchor it in massive investment in solar, wind, and battery storage, a modernized smart grid, and the energy efficiency upgrades that put money back in families\' pockets."' }] },
       { topic:'Money in Politics', icon:'💸', pos:'support', issueKey:'campaign_finance', issueStance:'support', text:'Rejects corporate PAC money and argues Democratic leadership has lost touch with its voters.', evidence:'Pledged to refuse corporate PAC contributions in both his 2018 and 2026 campaigns.', source:{label:'Michigan Advance', url:'https://michiganadvance.com/'}, sources:[{ type:'official campaign site', label:'abdulforsenate.com — Money Out of Politics, read 2026-12-30', date:'2026-12-30', link:'https://abdulforsenate.com/priority/money-out-of-politics/', excerpt:'"I believe that corporations and special interests shouldn\'t be able to buy elections. Period." ... "I support legislation to overturn the disastrous Citizens United Supreme Court decision."' }] },
       { topic:'Workers & Unions', icon:'🛠', pos:'support', issueKey:'econ_workers', issueStance:'support', text:'Runs as a labor populist; backed by the UAW and National Nurses United.', source:{label:'abdulforsenate.com — Money in Your Pocket, read 2026-12-30', url:'https://abdulforsenate.com/priority/money-in-your-pocket/'}, sources:[{ type:'official campaign site', label:'abdulforsenate.com — Money in Your Pocket, read 2026-12-30', date:'2026-12-30', link:'https://abdulforsenate.com/priority/money-in-your-pocket/', excerpt:'"I believe that every worker deserves the right to join a union and to earn a fair wage. And I believe that one good job should pay enough to raise a family."' }] },
-      { topic:'Foreign Military Aid', icon:'🕊', pos:'support', issueKey:'restraint', issueStance:'support', text:'"I don\'t know about you, but I don\'t pay my taxes to buy another country a bomb or a tank. That\'s Israel. That\'s Egypt. That\'s Saudi Arabia. That\'s Pakistan."', source:{label:'abdulforsenate.com — Money Out of Politics, read 2026-12-30', url:'https://abdulforsenate.com/priority/money-out-of-politics/'}, sources:[{ type:'official campaign site', label:'abdulforsenate.com — Money Out of Politics, read 2026-12-30', date:'2026-12-30', link:'https://abdulforsenate.com/priority/money-out-of-politics/', excerpt:'"I believe that in an era where our schools are crumbling and healthcare is unaffordable, we should be spending our taxpayer dollars here at home. That\'s why I oppose direct blank-check funding to foreign militaries–including Egypt, Israel, Saudi Arabia, the UAE, and others."' }] },
+      { topic:'Foreign Military Aid', icon:'🕊', pos:'support', issueKey:'restraint', issueStance:'support', text:'A vocal critic of U.S. foreign military aid, including aid to Israel.', source:{label:'abdulforsenate.com — Money Out of Politics, read 2026-12-30', url:'https://abdulforsenate.com/priority/money-out-of-politics/'}, sources:[{ type:'official campaign site', label:'abdulforsenate.com — Money Out of Politics, read 2026-12-30', date:'2026-12-30', link:'https://abdulforsenate.com/priority/money-out-of-politics/', excerpt:'"I believe that in an era where our schools are crumbling and healthcare is unaffordable, we should be spending our taxpayer dollars here at home. That\'s why I oppose direct blank-check funding to foreign militaries–including Egypt, Israel, Saudi Arabia, the UAE, and others."' }] },
       { topic:"End Hostilities with Iran", icon:"🕊", pos:"oppose", issueKey:"iran_hostilities", issueStance:"oppose", claim:'campaign',
         text:"On foreign policy (primary source), he wrote: \"I oppose the illegal and unjustifiable war in Iran and demand an immediate end to the hostilities.\"",
         detail:"Campaign claim, not a vote — abdulforsenate.com Money Out of Politics, read 2026-12-30.",
@@ -2183,7 +2183,7 @@
           { type:"official campaign site", label:"abdulforsenate.com — Money Out of Politics, read 2026-12-30", date:"2026-12-30", link:"https://abdulforsenate.com/priority/money-out-of-politics/", excerpt:"\"as in supporting Ukraine against Russian invasion–we find ourselves on the right side of justice.\"" },
         ] },
       { topic:"Arms Embargo on Israel", icon:"🇮🇱", pos:"oppose", issueKey:"israel_support", issueStance:"oppose", claim:'campaign',
-        text:"\"I don't know about you, but I don't pay my taxes to buy another country a bomb or a tank. That's Israel. That's Egypt. That's Saudi Arabia. That's Pakistan.\"",
+        text:"On military aid (primary source), he wrote: \"I support an immediate arms embargo on Israel and reject the false differentiation between 'offensive' and 'defensive' weapons.\"",
         detail:"Campaign claim, not a vote — abdulforsenate.com Money Out of Politics, read 2026-12-30.",
         source:{label:"abdulforsenate.com — Money Out of Politics, read 2026-12-30", date:"2026-12-30", link:"https://abdulforsenate.com/priority/money-out-of-politics/", url:"https://abdulforsenate.com/priority/money-out-of-politics/"},
         sources:[
@@ -2209,7 +2209,7 @@
       { topic:'Wants New Senate Leadership', icon:'⚖️', pos:'support', issueKey:'reform_balance', issueStance:'support', text:'Says she would not support Chuck Schumer as Senate Democratic leader, calling for a new generation of leadership.', evidence:'Publicly called for Schumer to step aside in 2025 after he advanced a Republican-backed stopgap spending bill.', source:{label:'The Hill', url:'https://thehill.com/'} },
     ],
     haley_stevens: [ // Haley Stevens — U.S. Senate — 2026 Democratic Candidate (Michigan)
-      { topic:'Voting Machine & Infrastructure Security', icon:'🔐', pos:'support', issueKey:'election_security', issueStance:'support', text:'"Security must be a priority at every step of our cherished democratic process."', evidence:'Statement on House passage of H.R. 2722, June 27, 2019.', source:{label:'stevens.house.gov', url:'https://stevens.house.gov/media/press-releases/rep-stevens-statement-passage-securing-americas-federal-elections-act'} },
+      { topic:'Voting Machine & Infrastructure Security', icon:'🔐', pos:'support', issueKey:'election_security', issueStance:'support', text:'Backed the SAFE Act, which funded replacement of outdated voting equipment, required paper-ballot systems, encouraged post-election audits and tightened vendor cybersecurity rules. "Our nation is facing a serious and ongoing national security threat from foreign adversaries," she said, noting that "Unfortunately, many Americans still cast their vote on machines with no paper record," that "paper ballots are still the most secure," and that "Security must be a priority at every step of our cherished democratic process."', evidence:'Statement on House passage of H.R. 2722, June 27, 2019.', source:{label:'stevens.house.gov', url:'https://stevens.house.gov/media/press-releases/rep-stevens-statement-passage-securing-americas-federal-elections-act'} },
       { topic:'Expanding Voting Rights', icon:'🗳', pos:'support', issueKey:'voting_access', issueStance:'support', text:'Cosponsored and voted for H.R. 1, saying it would revitalize democracy by "expanding voting rights, and strengthening ethics laws to combat the culture of corruption in Washington," and that Congress "must ensure that every American has a say in our political system."', evidence:'Cosponsor; statement on House passage of H.R. 1, March 3, 2021.', source:{label:'stevens.house.gov', url:'https://stevens.house.gov/media/press-releases/rep-stevens-votes-hr-1-people-act'} },
       { topic:'Manufacturing & Auto Jobs', icon:'🏭', pos:'support', issueKey:'econ_trade', issueStance:'support', text:'Centers her campaign on manufacturing and the auto industry, crediting the CHIPS and Science Act with billions in Michigan investment.', evidence:'Served as chief of staff to the Obama administration\'s federal Auto Task Force before entering Congress.', source:{label:'Ballotpedia', url:'https://ballotpedia.org/Haley_Stevens'} },
       { topic:'Israel & Foreign Policy', icon:'⚖️', pos:'support', issueKey:'israel_support', issueStance:'support', text:'Describes herself as a "proud pro-Israel Democrat" who calls Israel a strong ally; backed by pro-Israel groups.' },
@@ -2262,7 +2262,7 @@
       // (see its own note below).
       // ── Phase 3 · Wave 2 (first-class issue records) ──────────────────────────
       { topic:'Cryptocurrency & CBDC Policy', icon:'🪙', pos:'support', issueKey:'crypto_cbdc', issueStance:'support', text:'Ran on clear federal rules for digital assets and against a government-issued digital dollar. The platform he campaigned on says Republicans will "end Democrats\' unlawful and unAmerican Crypto crackdown and oppose the creation of a Central Bank Digital Currency," and commits to "defend the right to mine Bitcoin" and to protect self-custody of digital assets.', evidence:'2024 Republican Party Platform, adopted July 8, 2024 — digital-assets plank.', source:{label:'The American Presidency Project — 2024 Republican Party Platform', url:'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform'} },
-      { topic:'Mass Deportations & Interior Enforcement', icon:'🚨', pos:'support', issueKey:'deportations', issueStance:'support', text:"\"we will begin the process of returning millions and millions of criminal aliens back to the places from which they came.\"", evidence:"Inaugural Address, Jan. 20, 2025 (GovInfo DCPD-202500103); Address Before a Joint Session of the Congress, Mar. 4, 2025 (GovInfo DCPD-202500325).", source:{label:"GovInfo — Inaugural Address, Jan. 20, 2025 (DCPD-202500103)", url:"https://www.govinfo.gov/content/pkg/DCPD-202500103/html/DCPD-202500103.htm"},
+      { topic:'Mass Deportations & Interior Enforcement', icon:'🚨', pos:'support', issueKey:'deportations', issueStance:'support', text:"Promised mass deportation. In his Inaugural Address on Jan. 20, 2025, he said, \"we will begin the process of returning millions and millions of criminal aliens back to the places from which they came.\" In his Address Before a Joint Session of Congress on Mar. 4, 2025, he asked Congress for funding to \"complete the largest deportation operation in American history.\"", evidence:"Inaugural Address, Jan. 20, 2025 (GovInfo DCPD-202500103); Address Before a Joint Session of the Congress, Mar. 4, 2025 (GovInfo DCPD-202500325).", source:{label:"GovInfo — Inaugural Address, Jan. 20, 2025 (DCPD-202500103)", url:"https://www.govinfo.gov/content/pkg/DCPD-202500103/html/DCPD-202500103.htm"},
         sources:[
           { type:"address (GovInfo, Public Papers of the Presidents)", label:"GovInfo — Inaugural Address, Jan. 20, 2025 (DCPD-202500103)", date:"2025-01-20", link:"https://www.govinfo.gov/content/pkg/DCPD-202500103/html/DCPD-202500103.htm", excerpt:"\"we will begin the process of returning millions and millions of criminal aliens back to the places from which they came.\"" },
           { type:"address (GovInfo, Public Papers of the Presidents)", label:"GovInfo — Address Before a Joint Session of the Congress, Mar. 4, 2025 (DCPD-202500325)", date:"2025-03-04", link:"https://www.govinfo.gov/content/pkg/DCPD-202500325/html/DCPD-202500325.htm", excerpt:"\"complete the largest deportation operation in American history\"" },
@@ -2272,7 +2272,7 @@
           { type:"campaign website (Donald J. Trump campaign, archived)", label:"DonaldJTrump.com (archived) — 2016 campaign website: immigration, Sep. 29, 2016", date:"2016-09-29", link:"https://web.archive.org/web/20160929155137id_/https://www.donaldjtrump.com/policies/immigration/", excerpt:"All immigration laws will be enforced - we will triple the number of ICE agents." }
         ] },
       { topic:'Voter ID & Proof of Citizenship', icon:'🪪', pos:'support', issueKey:'voter_id', issueStance:'support', text:'"Voter I.D. Must Be Part of Every Single Vote. NO EXCEPTIONS!"', evidence:'2024 Republican Party Platform, adopted July 8, 2024 — elections chapter and core promise 19.', source:{label:'The American Presidency Project — 2024 Republican Party Platform', url:'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform'}, sources:[{ type:"social media post (own Truth Social account, @realDonaldTrump, archived by Trump's Truth)", label:"Trump's Truth — Truth Social post, 2025-08-30", date:"2025-08-30", link:"https://www.trumpstruth.org/statuses/32797", excerpt:"Voter I.D. Must Be Part of Every Single Vote. NO EXCEPTIONS!" }] },
-      { topic:'Cut Federal Spending (DOGE)', icon:'✂️', pos:'support', issueKey:'cut_spending', issueStance:'support', text:'"The White House Government Transparency Task Force continues to uncover stunning evidence proving … Waste, Fraud and Abuse in our Government."', evidence:'2024 Republican Party Platform, adopted July 8, 2024 — economy chapter.', source:{label:'The American Presidency Project — 2024 Republican Party Platform', url:'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform'},
+      { topic:'Cut Federal Spending (DOGE)', icon:'✂️', pos:'support', issueKey:'cut_spending', issueStance:'support', text:'Ran on shrinking federal spending as the route to a stable economy. The platform he campaigned on says Republicans "will immediately stabilize the Economy by slashing wasteful Government spending and promoting Economic Growth," and lists "reining in wasteful spending, cutting excessive Regulations" among the steps it promises against inflation.', evidence:'2024 Republican Party Platform, adopted July 8, 2024 — economy chapter.', source:{label:'The American Presidency Project — 2024 Republican Party Platform', url:'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform'},
         sources:[
       // ── President Donald J. Trump YouTube stance sweep, Wave 1 (Dec 20, 2026) — extra evidence ──
           { type:"address (YouTube, 2025 Joint Address to Congress: President Trump Addresses Joint Session of Congress, March 4, 2025)", label:"YouTube — President Donald J. Trump | 2025 Joint Address to Congress: President Trump Addresses Joint Session of Congress, March 4, 2025, Mar. 5, 2025 (at 41:12)", date:"2025-03-05", link:"https://www.youtube.com/watch?v=XkFKNkAEzQ8&t=2472", excerpt:"“will be ending the flagrant waste of taxpayer dollars and to that end I have created the brand new Department of government efficiency go perhaps you've heard of it perhaps which is headed by Elon Musk”" },
@@ -2291,7 +2291,7 @@
       // ── President Donald J. Trump YouTube stance sweep, Wave 1 (Dec 20, 2026) — extra evidence ──
           { type:"address (YouTube, 2026 State of the Union Address: FULL SPEECH: President Trump Delivers a Record-Breaking State of the Union Address - 02/24/26)", label:"YouTube — President Donald J. Trump | 2026 State of the Union Address: FULL SPEECH: President Trump Delivers a Record-Breaking State of the Union Address - 02/24/26, Feb. 25, 2026 (at 37:14)", date:"2026-02-25", link:"https://www.youtube.com/watch?v=WqMf4g-JGUQ&t=2234", excerpt:"“In addition, my plan requires maximum price transparency. That's a big deal.”" }
         ] },
-      { topic:'Domestic Energy Production', icon:'🛢', pos:'support', issueKey:'energy_production', issueStance:'support', text:'"we have something that no other manufacturing nation will ever have, the largest amount of oil and gas of any country on earth, and we are going to use it."', evidence:'Inaugural Address, Jan. 20, 2025, GovInfo DCPD-202500103.', source:{label:'GovInfo — Inaugural Address, Jan. 20, 2025 (DCPD-202500103)', url:'https://www.govinfo.gov/content/pkg/DCPD-202500103/html/DCPD-202500103.htm'},
+      { topic:'Domestic Energy Production', icon:'🛢', pos:'support', issueKey:'energy_production', issueStance:'support', text:'Promised to expand domestic oil and gas production. In his Inaugural Address on Jan. 20, 2025, he said, "that is why today I will also declare a national energy emergency. We will drill, baby, drill," and added, "we have something that no other manufacturing nation will ever have, the largest amount of oil and gas of any country on earth, and we are going to use it."', evidence:'Inaugural Address, Jan. 20, 2025, GovInfo DCPD-202500103.', source:{label:'GovInfo — Inaugural Address, Jan. 20, 2025 (DCPD-202500103)', url:'https://www.govinfo.gov/content/pkg/DCPD-202500103/html/DCPD-202500103.htm'},
           // ── Dec 20, 2026 White House 119th Congress release (matching the Dec 20 Facebook legislative roundup post): appended official evidence ──
         sources:[
       // ── President Donald J. Trump YouTube stance sweep, Wave 1 (Dec 20, 2026) — extra evidence ──
@@ -2348,7 +2348,7 @@
       { topic:'H.R.1: Tax Cuts', icon:'💵', pos:'support', issueKey:'lower_taxes', issueStance:'support', text:'Signed the One Big Beautiful Bill Act (July 4, 2025), making the 2017 individual tax rates permanent, adding new deductions, and funding border and defense — passed 51-50 in the Senate, with the Vice President breaking the 50-50 tie, and 218-214 in the House.', evidence:'Signed H.R.1 into law, July 4, 2025.', source:{label:'Congress.gov', url:'https://www.congress.gov/bill/119th-congress/house-bill/1'} },
       { topic:'Reducing the National Debt', icon:'📉', pos:'support', issueKey:'national_debt', issueStance:'support', text:'Campaigns on shrinking the federal debt through spending discipline, standing up the Department of Government Efficiency in his first days in office to cut federal spending and workforce and sending Congress a rescissions request to claw back money already appropriated.', evidence:'Signed the DOGE executive order (Jan. 20, 2025) and the Rescissions Act of 2025 into law.', source:{label:'WhiteHouse.gov', url:'https://www.whitehouse.gov/presidential-actions/2025/01/establishing-and-implementing-the-presidents-department-of-government-efficiency/'} },
       { topic:'H.R.1: Medicaid & SNAP', icon:'🏥', pos:'mixed', issueKey:'healthcare', issueStance:'mixed', text:'Offsets part of its cost with Medicaid and SNAP reductions the CBO estimates leave ~12M more people uninsured by 2034; supporters call them work requirements and program integrity.', evidence:'CBO coverage estimate for H.R.1, 2025.', source:{label:'CBS News', url:'https://www.cbsnews.com/news/hakeem-jeffries-speech-house-floor-record/'} },
-      { topic:'Birthright Citizenship & Courts', icon:'⚖️', pos:'oppose', issueKey:'birthright_citizenship', issueStance:'oppose', text:"\"ending birthright citizenship, which now comes to the fore. That was meant for the babies of slaves. It wasn't meant for people trying to scam the system and come into the country on a vacation.\"", evidence:"Remarks on the United States Supreme Court Decision on Nationwide Injunctions From Lower Federal Courts and an Exchange With Reporters, June 27, 2025 (GovInfo DCPD-202500722).", source:{label:"GovInfo — Remarks on the Supreme Court Decision on Nationwide Injunctions, June 27, 2025 (DCPD-202500722)", url:"https://www.govinfo.gov/content/pkg/DCPD-202500722/html/DCPD-202500722.htm"}, sources:[{ type:"campaign website (Donald J. Trump campaign, archived)", label:"DonaldJTrump.com (archived) — Agenda47 campaign page: agenda47 day one executive order ending citizenship for children of illegals and outlawing birth tourism, May 30, 2023", date:"2023-05-30", link:"https://web.archive.org/web/20230531101804id_/https://www.donaldjtrump.com/agenda47/agenda47-day-one-executive-order-ending-citizenship-for-children-of-illegals-and-outlawing-birth-tourism", excerpt:"As part of my plan to secure the border, on Day One of my new term in office, I will sign an executive order making clear to federal agencies that under the correct interpretation of the law, going forward, the future children of illegal aliens will not receive automatic U.S. citizenship" }] },
+      { topic:'Birthright Citizenship & Courts', icon:'⚖️', pos:'oppose', issueKey:'birthright_citizenship', issueStance:'oppose', text:"Opposes treating birthright citizenship as applying to children of people who entered the country unlawfully or as visitors. After the Supreme Court decision on nationwide injunctions, on June 27, 2025, he said of \"ending birthright citizenship, which now comes to the fore. That was meant for the babies of slaves. It wasn't meant for people trying to scam the system and come into the country on a vacation.\"", evidence:"Remarks on the United States Supreme Court Decision on Nationwide Injunctions From Lower Federal Courts and an Exchange With Reporters, June 27, 2025 (GovInfo DCPD-202500722).", source:{label:"GovInfo — Remarks on the Supreme Court Decision on Nationwide Injunctions, June 27, 2025 (DCPD-202500722)", url:"https://www.govinfo.gov/content/pkg/DCPD-202500722/html/DCPD-202500722.htm"}, sources:[{ type:"campaign website (Donald J. Trump campaign, archived)", label:"DonaldJTrump.com (archived) — Agenda47 campaign page: agenda47 day one executive order ending citizenship for children of illegals and outlawing birth tourism, May 30, 2023", date:"2023-05-30", link:"https://web.archive.org/web/20230531101804id_/https://www.donaldjtrump.com/agenda47/agenda47-day-one-executive-order-ending-citizenship-for-children-of-illegals-and-outlawing-birth-tourism", excerpt:"As part of my plan to secure the border, on Day One of my new term in office, I will sign an executive order making clear to federal agencies that under the correct interpretation of the law, going forward, the future children of illegal aliens will not receive automatic U.S. citizenship" }] },
       // ── Said-side unlock · the war/restraint cluster (Aug 2026, verified) ─────
       // Two rows were holding formal instruments that could not be read. Military
       // Restraint had four documents on file, every one of them pointing away from
@@ -2382,7 +2382,7 @@
       // so the row agrees with itself. Direction match measures direction, not
       // whether the reader approves of it, and a system that could only ever find
       // contradictions would not be measuring anything.
-      { topic:'Diplomacy & Restraint', icon:'🕊', pos:'support', issueKey:'restraint', issueStance:'support', text:'"My proudest legacy will be that of a peacemaker and unifier."', evidence:'Inaugural Address, Jan. 20, 2025, as printed in the Daily Compilation of Presidential Documents. The same passage commits to "again build the strongest military the world has ever seen," so the position is restraint in the use of force rather than a smaller military.', source:{label:'GovInfo — Daily Compilation of Presidential Documents, Inaugural Address of Jan. 20, 2025', url:'https://www.govinfo.gov/content/pkg/DCPD-202500103/html/DCPD-202500103.htm'} },
+      { topic:'Diplomacy & Restraint', icon:'🕊', pos:'support', issueKey:'restraint', issueStance:'support', text:'Returned to office promising to end wars rather than start them. In his second inaugural address he said "We will measure our success not only by the battles we win, but also by the wars that we end and, perhaps most importantly, the wars we never get into," and told the country "My proudest legacy will be that of a peacemaker and unifier."', evidence:'Inaugural Address, Jan. 20, 2025, as printed in the Daily Compilation of Presidential Documents. The same passage commits to "again build the strongest military the world has ever seen," so the position is restraint in the use of force rather than a smaller military.', source:{label:'GovInfo — Daily Compilation of Presidential Documents, Inaugural Address of Jan. 20, 2025', url:'https://www.govinfo.gov/content/pkg/DCPD-202500103/html/DCPD-202500103.htm'} },
       { topic:'Congress and War Powers', icon:'🏛', pos:'oppose', issueKey:'war_powers', issueStance:'oppose', text:'Says a President does not need Congress\'s permission to use military force, and picks his words to stay clear of the requirement. Speaking at a party fundraising dinner he said "They don\'t like the word \'war,\' because you\'re supposed to get approval, so I\'ll use the word \'military operation,\'" and two days later gave the reason plainly: "It\'s for legal reasons ... because as a military operation, I don\'t need any approvals."', evidence:'Remarks at the National Republican Congressional Committee dinner, March 25, 2026, and at the Future Investment Initiative Priority Summit two days later. Asked in May 2026 why he had never sought authorization, he answered that it was unnecessary "because it\'s never been sought before," and that "They consider it totally unconstitutional."', source:{label:'CBS News', url:'https://www.cbsnews.com/news/trump-says-he-doesnt-want-to-call-iran-conflict-a-war-because-of-need-for-congressional-approval/'} },
       // ── Ending the Ukraine war: his own words, filed under Diplomacy & Restraint (reviewed Dec 29, 2026) ──
       {"topic":"Ending the Ukraine War","icon":"🕊","pos":"support","issueKey":"restraint","issueStance":"support","text":"\"If I'm president, I will have that war settled in one day, 24 hours.\"","evidence":"Campaign statements at the May 10, 2023 CNN town hall and the June 27, 2024 presidential debate. His April 14, 2025 Truth Social post repeats the goal of stopping the war fast.","detail":"Stated position, not a vote — American Presidency Project (June 27, 2024) and CNN town hall transcript (May 10, 2023)","source":{"label":"The American Presidency Project — Atlanta Debate, June 27, 2024","url":"https://www.presidency.ucsb.edu/documents/presidential-debate-atlanta-georgia"},"sources":[{"type":"presidential debate transcript","label":"The American Presidency Project — Atlanta Debate, June 27, 2024","date":"2024-06-27","link":"https://www.presidency.ucsb.edu/documents/presidential-debate-atlanta-georgia","excerpt":"I will have that war settled between Putin and Zelenskyy as president-elect before I take office on January 20th. I'll have that war settled. People being killed so needlessly, so stupidly, and I will get it settled and I'll get it settled fast before I take office."},{"type":"town hall transcript","label":"CNN transcript — Republican town hall, May 10, 2023","date":"2023-05-10","link":"https://transcripts.cnn.com/show/se/date/2023-05-10/segment/01","excerpt":"If I'm president, I will have that war settled in one day, 24 hours."},{"type":"address (YouTube, 2025 Joint Address to Congress: President Trump Addresses Joint Session of Congress, March 4, 2025)","label":"YouTube — President Donald J. Trump | 2025 Joint Address to Congress: President Trump Addresses Joint Session of Congress, March 4, 2025, Mar. 5, 2025 (at 1:44:39)","date":"2025-03-05","link":"https://www.youtube.com/watch?v=XkFKNkAEzQ8&t=6279","excerpt":"“the United States has sent hundreds of billions of dollars to support Ukraine's defense with no security with no anything do you want to keep it going for another five years”"},{"type":"Truth Social post","label":"Truth Social post, April 14, 2025","date":"2025-04-14","link":"https://truthsocial.com/@realDonaldTrump/114336723764365914","excerpt":"I HAD NOTHING TO DO WITH THIS WAR, BUT AM WORKING DILIGENTLY TO GET THE DEATH AND DESTRUCTION TO STOP. … Now we have to get it to STOP, AND FAST."}]},
@@ -2451,7 +2451,7 @@
           { type:"address (YouTube, 2026 State of the Union Address: FULL SPEECH: President Trump Delivers a Record-Breaking State of the Union Address - 02/24/26)", label:"YouTube — President Donald J. Trump | 2026 State of the Union Address: FULL SPEECH: President Trump Delivers a Record-Breaking State of the Union Address - 02/24/26, Feb. 25, 2026 (at 1:27:51)", date:"2026-02-25", link:"https://www.youtube.com/watch?v=WqMf4g-JGUQ&t=5271", excerpt:"“designated these cartels as foreign terrorist organizations. And I declared illicit fentinol as a weapon of mass destruction.”" }
         ] },
       { topic:'Military Strength', icon:'🪖', pos:'support', issueKey:'strong_defense', issueStance:'support', text:'Ran on rebuilding the armed forces as the foundation of American security. The platform he campaigned on says its policy "must be to ensure that America\'s Military is the strongest and best-equipped in the World—and that our Government uses that great strength sparingly, and only in clear instances where our National Interests are threatened," commits to "rebuilding our Military and Alliances, countering China, defeating terrorism," and lists modernizing the armed forces and building a missile-defense shield over the country among its core promises.', evidence:'2024 Republican Party Platform, adopted July 8, 2024 — preamble and chapter ten; core promises 8 and 12.', source:{label:'The American Presidency Project — 2024 Republican Party Platform', url:'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform'}, sources:[{ type:"campaign website (Donald J. Trump campaign, archived)", label:"DonaldJTrump.com (archived) — Agenda47 campaign page: agenda47 rebuilding americas depleted military, July 18, 2023", date:"2023-07-18", link:"https://web.archive.org/web/20230719120044id_/https://www.donaldjtrump.com/agenda47/agenda47-rebuilding-americas-depleted-military", excerpt:"I will provide record funding for our military just as I did four great years, if you think about what we were able to do, four great years of rebuilding our military, and we rebuilt it bigger and better and stronger than ever before." }, { type:"campaign website (Donald J. Trump campaign, archived)", label:"DonaldJTrump.com (archived) — 2016 campaign website: national defense, Sep. 29, 2016", date:"2016-09-29", link:"https://web.archive.org/web/20160929155147id_/https://www.donaldjtrump.com/policies/national-defense/", excerpt:"Increase the size of the U.S. Army to 540,000 active duty soldiers, which the Army Chief of Staff says he needs to execute current missions." }, { type:"campaign website (Donald J. Trump campaign, archived)", label:"DonaldJTrump.com (archived) — Agenda47 campaign page: president trump will build a new missile defense shield, Feb. 2, 2023", date:"2023-02-02", link:"https://web.archive.org/web/20230520134228id_/https://www.donaldjtrump.com/agenda47/president-trump-will-build-a-new-missile-defense-shield", excerpt:"President Trump will build a state-of-the-art next-generation missile defense shield to defend America from missile attack." }, { type:"presidential message (The American Presidency Project)", label:"The American Presidency Project — Message on the 203rd Anniversary of the Monroe Doctrine, Dec. 2, 2026", date:"2026-12-02", link:"https://www.presidency.ucsb.edu/documents/message-the-203rd-anniversary-the-monroe-doctrine", excerpt:"As we mark the 203rd anniversary of the Monroe Doctrine, our Republic remains fully committed to standing firm against the encroachment of any international threat to our independence or interests, and under my leadership, we will continue to implement that historic doctrine for the advancement and protection of the American People." } ] },
-      { topic:'Election Security', icon:'🗳', pos:'support', issueKey:'election_integrity', issueStance:'support', text:'"It is the policy of my Administration to enforce those statutes and require that votes be cast and received by the election date established in law."', evidence:'2024 Republican Party Platform, adopted July 8, 2024 — chapter nine, plank 6; core promise 19.', source:{label:'The American Presidency Project — 2024 Republican Party Platform', url:'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform'},
+      { topic:'Election Security', icon:'🗳', pos:'support', issueKey:'election_integrity', issueStance:'support', text:'Ran on tightening how federal elections are administered and verified. The platform he campaigned on commits to "implement measures to secure our Elections," naming voter identification, sophisticated paper ballots and proof of citizenship, and repeats that commitment in its list of core promises.', evidence:'2024 Republican Party Platform, adopted July 8, 2024 — chapter nine, plank 6; core promise 19.', source:{label:'The American Presidency Project — 2024 Republican Party Platform', url:'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform'},
         // ── Dec 19, 2026 Truth Social post (White House Government Transparency Task Force): extra evidence on existing election_integrity card ──
         sources:[
           { type:'party platform (2024 Republican Party Platform, adopted July 8, 2024)', label:"The American Presidency Project — 2024 Republican Party Platform", date:'2024-07-08', link:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform", excerpt:"implement measures to secure our Elections" },
@@ -2459,7 +2459,7 @@
           { type:"official record (Federal Register)", label:"Federal Register — official document, Mar. 25, 2025", date:"2025-03-25", link:"https://www.federalregister.gov/documents/2025/03/28/2025-05523/preserving-and-protecting-the-integrity-of-american-elections", excerpt:"It is the policy of my Administration to enforce those statutes and require that votes be cast and received by the election date established in law." },
         ] },
       { topic:'Washington vs. the States', icon:'🗺', pos:'support', issueKey:'states_federal_power', issueStance:'support', text:'Ran on handing federal authority back to state governments. The platform he campaigned on says of schooling that "We are going to close the Department of Education in Washington, D.C. and send it back to the States, where it belongs, and let the States run our educational system as it should be run," and says of abortion that the question "has been given to the States and to a vote of the People."', evidence:'2024 Republican Party Platform, adopted July 8, 2024 — chapter seven, plank 9, and chapter nine, plank 4.', source:{label:'The American Presidency Project — 2024 Republican Party Platform', url:'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform'}, sources:[{ type:"campaign website (Donald J. Trump campaign, archived)", label:"DonaldJTrump.com (archived) — Agenda47 campaign page: agenda47 president trumps ten principles for great schools leading to great jobs, Sep. 13, 2023", date:"2023-09-13", link:"https://web.archive.org/web/20230915134043id_/https://www.donaldjtrump.com/agenda47/agenda47-president-trumps-ten-principles-for-great-schools-leading-to-great-jobs", excerpt:"President Trump pledges to close the Department of Education in Washington, D.C. and to send all education work and needs back to the States." }, { type:"campaign website (Donald J. Trump campaign, archived)", label:"DonaldJTrump.com (archived) — 2016 campaign website: health care, Sep. 29, 2016", date:"2016-09-29", link:"https://web.archive.org/web/20160929155128id_/https://www.donaldjtrump.com/policies/health-care/", excerpt:"Maximize flexibility for states via block grants so that local leaders can design and innovative their Medicaid programs to more appropriately serve their low-income citizens." }, { type:"official record (Federal Register)", label:"Federal Register — official document, Apr. 26, 2017", date:"2017-04-26", link:"https://www.federalregister.gov/documents/2017/05/01/2017-08905/enforcing-statutory-prohibitions-on-federal-control-of-education", excerpt:"It shall be the policy of the executive branch to protect and preserve State and local control over the curriculum, program of instruction, administration, and personnel of educational institutions, schools, and school systems, consistent with applicable law, including ESEA, as amended by ESSA, and ESEA's restrictions related to the Common Core State Standards developed under the Common Core State Standards Initiative." }, { type:"social media post (own X account, @realDonaldTrump)", label:"x.com — @realDonaldTrump post, Oct. 1, 2024", date:"2024-10-01", link:"https://x.com/realDonaldTrump/status/1841295548109955091", excerpt:"EVERYONE KNOWS I WOULD NOT SUPPORT A FEDERAL ABORTION BAN, UNDER ANY CIRCUMSTANCES, AND WOULD, IN FACT, VETO IT, BECAUSE IT IS UP TO THE STATES TO DECIDE BASED ON THE WILL OF THEIR VOTERS (THE WILL OF THE PEOPLE!)." }] },
-      { topic:'Middle-Class Tax Relief', icon:'💳', pos:'support', issueKey:'tax_middle_class', issueStance:'support', text:'"And we\'ll make the Trump tax cuts permanent; expand the child tax credit; and we will deliver no tax on tips, no tax on overtime, and no tax on Social Security for our great seniors."', evidence:'2024 Republican Party Platform, adopted July 8, 2024 — chapter three, plank 2; core promise 6.', source:{label:'The American Presidency Project — 2024 Republican Party Platform', url:'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform'}, sources:[{ type:"official record (GovInfo)", label:"GovInfo — DCPD-202500325, Mar. 4, 2025", date:"2025-03-04", link:"https://www.govinfo.gov/content/pkg/DCPD-202500325/html/DCPD-202500325.htm", excerpt:"And I also want to make interest payments on car loans tax deductible, but only if the car is made in America." }, { type:"official record (GovInfo)", label:"GovInfo — DCPD-202500721, June 26, 2025", date:"2025-06-26", link:"https://www.govinfo.gov/content/pkg/DCPD-202500721/html/DCPD-202500721.htm", excerpt:"And we'll make the Trump tax cuts permanent; expand the child tax credit; and we will deliver no tax on tips, no tax on overtime, and no tax on Social Security for our great seniors." }] },
+      { topic:'Middle-Class Tax Relief', icon:'💳', pos:'support', issueKey:'tax_middle_class', issueStance:'support', text:'Ran on locking in the household-level pieces of his first-term tax law. The platform he campaigned on says Republicans "will make permanent the provisions of the Trump Tax Cuts and Jobs Act that doubled the standard deduction, expanded the Child Tax Credit, and spurred Economic Growth for all Americans," promises to "eliminate Taxes on Tips for millions of Restaurant and Hospitality Workers, and pursue additional Tax Cuts," and lists "LARGE TAX CUTS FOR WORKERS, AND NO TAX ON TIPS!" among its core promises.', evidence:'2024 Republican Party Platform, adopted July 8, 2024 — chapter three, plank 2; core promise 6.', source:{label:'The American Presidency Project — 2024 Republican Party Platform', url:'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform'}, sources:[{ type:"official record (GovInfo)", label:"GovInfo — DCPD-202500325, Mar. 4, 2025", date:"2025-03-04", link:"https://www.govinfo.gov/content/pkg/DCPD-202500325/html/DCPD-202500325.htm", excerpt:"And I also want to make interest payments on car loans tax deductible, but only if the car is made in America." }, { type:"official record (GovInfo)", label:"GovInfo — DCPD-202500721, June 26, 2025", date:"2025-06-26", link:"https://www.govinfo.gov/content/pkg/DCPD-202500721/html/DCPD-202500721.htm", excerpt:"And we'll make the Trump tax cuts permanent; expand the child tax credit; and we will deliver no tax on tips, no tax on overtime, and no tax on Social Security for our great seniors." }] },
       { topic:'Help With the Cost of Children', icon:'👶', pos:'support', issueKey:'family_support', issueStance:'support', text:'Ran on tax relief aimed at what it costs to raise a family. The platform he campaigned on commits to making permanent the first-term provisions that "expanded the Child Tax Credit," and pledges elsewhere to "support unpaid Family Caregivers through Tax Credits and reduced red tape." Its route to family support is the tax code rather than direct benefits or paid leave, neither of which it addresses.', evidence:'2024 Republican Party Platform, adopted July 8, 2024 — chapter three, plank 2, and chapter six, plank 4.', source:{label:'The American Presidency Project — 2024 Republican Party Platform', url:'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform'}, sources:[{ type:"campaign website (Donald J. Trump campaign, archived)", label:"DonaldJTrump.com (archived) — Agenda47 campaign page: agenda47 a new quantum leap to revolutionize the american standard of living, Mar. 3, 2023", date:"2023-03-03", link:"https://web.archive.org/web/20230520132856id_/https://www.donaldjtrump.com/agenda47/agenda47-a-new-quantum-leap-to-revolutionize-the-american-standard-of-living", excerpt:"President Trump will ask Congress to provide young parents with “baby bonuses” to help launch a new baby boom." }] },
       { topic:'College Affordability', icon:'🎓', pos:'support', issueKey:'edu_college_cost', issueStance:'support', text:'Ran on bringing down what higher education costs. The platform he campaigned on says Republicans "will fire Radical Left accreditors, drive down Tuition costs, restore Due Process protections," and that "To reduce the cost of Higher Education, Republicans will support the creation of additional, drastically more affordable alternatives to a traditional four-year College degree." It is silent on the borrowing-and-debt side of the same question, which it neither promises to expand nor promises to cut.', evidence:'2024 Republican Party Platform, adopted July 8, 2024 — chapter four, plank 2, and chapter eight, plank 5.', source:{label:'The American Presidency Project — 2024 Republican Party Platform', url:'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform'} },
       { topic:'School Choice', icon:'🏫', pos:'support', issueKey:'school_choice', issueStance:'support', text:'Ran on letting families take public education money to whichever school they pick. The platform he campaigned on says "Republicans believe families should be empowered to choose the best Education for their children. We support Universal School Choice in every State in America. We will expand 529 Education Savings Accounts and support Homeschooling Families equally."', evidence:'2024 Republican Party Platform, adopted July 8, 2024 — chapter seven, plank 2.', source:{label:'The American Presidency Project — 2024 Republican Party Platform', url:'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform'}, sources:[{ type:"campaign website (Donald J. Trump campaign, archived)", label:"DonaldJTrump.com (archived) — 2016 campaign website: education, Sep. 29, 2016", date:"2016-09-29", link:"https://web.archive.org/web/20160929155100id_/https://www.donaldjtrump.com/policies/education/", excerpt:"Immediately add an additional federal investment of $20 billion towards school choice." }, { type:"campaign website (Donald J. Trump campaign, archived)", label:"DonaldJTrump.com (archived) — Agenda47 campaign page: president trumps plan to save american education and give power back to parents, Jan. 26, 2023", date:"2023-01-26", link:"https://web.archive.org/web/20230520141255id_/https://www.donaldjtrump.com/agenda47/president-trumps-plan-to-save-american-education-and-give-power-back-to-parents", excerpt:"Adopt a Parental Bill of Rights that includes complete curriculum transparency , and a form of universal school choice ." }, { type:"campaign website (Donald J. Trump campaign, archived)", label:"DonaldJTrump.com (archived) — Agenda47 campaign page: agenda47 president trumps pledge to homeschool families, Sep. 14, 2023", date:"2023-09-14", link:"https://web.archive.org/web/20230917005845id_/https://www.donaldjtrump.com/agenda47/agenda47-president-trumps-pledge-to-homeschool-families", excerpt:"So to support the growing homeschool movement, in my next term, I will immediately fight to allow homeschool parents the same incredible benefit--$10,000 a year per child, completely tax free to spend on costs associated with homeschool education." }] },
@@ -2506,7 +2506,7 @@
           { type:'court', label:'EWG: Supreme Court backs Bayer and Trump on limiting the right to sue, June 2026', date:'2026-06', link:'https://www.ewg.org/news-insights/news-release/2026/06/supreme-court-backs-bayer-and-trump-limiting-americans-right-sue', excerpt:'Supreme Court held that FIFRA preempts state failure-to-warn claims requiring a cancer warning beyond the EPA-approved label.' },
         ] },
       { topic:'Epstein Files', icon:'📂', pos:'oppose', issueKey:'epstein_files_transparency', issueStance:'oppose', claim:'campaign',
-        text:'"I am returning herewith without my approval H.R. 185, the Epstein Files Transparency Act II."',
+        text:'Changed position. In the 2024 campaign he said he would release the Epstein files: "Yeah. Yeah, I would," on Fox, and "I’d be inclined to do the Epstein. I’d have no problem with it," on the Lex Fridman podcast. In February 2026 he said, "I think it’s really time for the country to get onto something else… now that nothing came out about me."',
         evidence:'His 2024 campaign promise to release the files is the position his actions are scored against.',
         source:{label:'Fox News, full interview with Will Cain, June 2, 2024 (35:27)', url:'https://www.youtube.com/watch?v=HVKRNcQUbRY&t=2127s'},
         sources:[
@@ -2645,7 +2645,7 @@
       },
       // ── Donald Trump X & platform stance sweep, Batch 1 (Dec 19, 2026) ──
       { topic:"Control of the Civil Service", icon:"🗂", pos:"support", issueKey:"civil_service_control", issueStance:"support", claim:'campaign',
-        text:"\"I will wield that power very aggressively.\"",
+        text:"Pledged to restore the President's authority to remove federal bureaucrats he called rogue, and to use that power very aggressively. In a March 2023 video laying out his plan to “dismantle the deep state,” he said he would restore “the President's authority to remove rogue bureaucrats,” adding, “I will wield that power very aggressively.”",
         evidence:"Truth Social video, Mar. 22, 2023, archived by Trump's Truth.",
         source:{label:"Trump's Truth — Truth Social video, Mar. 22, 2023", url:"https://www.trumpstruth.org/statuses/15914"},
         sources:[
@@ -2655,7 +2655,7 @@
         ] },
       // ── Donald Trump X & platform stance sweep, Batch 1 (Dec 19, 2026) ──
       { topic:"No Tax on Tips", icon:"💵", pos:"support", issueKey:"no_tax_on_tips", issueStance:"support", claim:'campaign',
-        text:"\"we will deliver no tax on tips, no tax on overtime, and no tax on Social Security for our great seniors.\"",
+        text:"Ran on ending federal income tax on tips. The platform he campaigned on lists “LARGE TAX CUTS FOR WORKERS, AND NO TAX ON TIPS!” among its core promises and says, “We will eliminate Taxes on Tips for millions of Restaurant and Hospitality Workers.” In August 2024 he posted, “NO TAX ON TIPS!”",
         evidence:"2024 Republican Party Platform, adopted July 8, 2024 — core promise and tax chapter; X post, Aug. 25, 2024.",
         source:{label:"The American Presidency Project — 2024 Republican Party Platform", url:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"},
         sources:[
@@ -2665,7 +2665,7 @@
         ] },
       // ── Donald Trump X & platform stance sweep, Batch 1 (Dec 19, 2026) ──
       { topic:"Protect Social Security & Medicare", icon:"👵", pos:"support", issueKey:"social_security", issueStance:"support", claim:'campaign',
-        text:"\"With each action my Administration takes, it will protect both Medicare and Social Security for our seniors, who have paid into these programs for many decades and have earned the benefits they provide.\"",
+        text:"Ran on protecting Social Security and Medicare with no cuts and no change to the retirement age. The platform he campaigned on promises to “FIGHT FOR AND PROTECT SOCIAL SECURITY AND MEDICARE WITH NO CUTS, INCLUDING NO CHANGES TO THE RETIREMENT AGE,” and says, “President Trump has made absolutely clear that he will not cut one penny from Medicare or Social Security.”",
         evidence:"2024 Republican Party Platform, adopted July 8, 2024 — platform plank.",
         source:{label:"The American Presidency Project — 2024 Republican Party Platform", url:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"},
         sources:[
@@ -2812,7 +2812,7 @@
         ] },
       // ── Donald Trump X & platform stance sweep, Batch 2 (Dec 19, 2026) ──
       { topic:"Take Care of Veterans", icon:"🎖", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
-        text:"\"I have signed legislation that improves accountability at the Department of Veterans Affairs (VA) and provides additional funding for the Veterans Choice Program, which ensures veterans continue to receive care in their communities from providers they trust.\"",
+        text:"Ran on taking care of veterans, including homeless veterans and more choice in veterans' health care. The platform he campaigned on pledges to “use those savings to shelter and treat homeless Veterans” and says, “We will restore Trump Administration reforms to expand Veterans' Healthcare Choices, protect Whistleblowers, and hold accountable poorly performing employees not giving our Veterans the care they deserve.”",
         evidence:"2024 Republican Party Platform, adopted July 8, 2024 — platform plank.",
         source:{label:"The American Presidency Project — 2024 Republican Party Platform", url:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"},
         sources:[
@@ -2838,7 +2838,7 @@
         ] },
       // ── Donald Trump X & platform stance sweep, Batch 2 (Dec 19, 2026) ──
       { topic:"Faster Permits & Reviews", icon:"⏱", pos:"support", issueKey:"permitting_reform", issueStance:"support", claim:'campaign',
-        text:"\"generational permitting reform that naysayers said would never be possible.\"",
+        text:"Ran on streamlining permits for energy projects. The platform he campaigned on says, “Republicans will increase Energy Production across the board, streamline permitting, and end market-distorting restrictions on Oil, Natural Gas, and Coal.”",
         evidence:"2024 Republican Party Platform, adopted July 8, 2024 — platform plank.",
         source:{label:"The American Presidency Project — 2024 Republican Party Platform", url:"https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"},
         sources:[
@@ -2933,7 +2933,7 @@
         ] },
       // ── Donald Trump X & platform stance sweep, Batch 2 (Dec 19, 2026) ──
       { topic:"Yemen", icon:"🇾🇪", pos:"support", issueKey:"yemen_policy", issueStance:"support", claim:'campaign',
-        text:"\"We will use overwhelming lethal force until we have achieved our objective.\"",
+        text:"Ordered military action against the Houthis in Yemen to stop their attacks on shipping. In a March 2025 Truth Social post he wrote, “Today, I have ordered the United States Military to launch decisive and powerful Military action against the Houthi terrorists in Yemen,” and, “We will use overwhelming lethal force until we have achieved our objective.”",
         evidence:"Truth Social post, Mar. 15, 2025, archived by Trump's Truth.",
         source:{label:"Trump's Truth — Truth Social post, Mar. 15, 2025", url:"https://www.trumpstruth.org/statuses/30199"},
         sources:[
@@ -2949,7 +2949,7 @@
         ] },
       // ── Dec 20, 2026 White House 119th Congress release (matching the Dec 20 Facebook legislative roundup post) ──
       { topic:"National Parks & Public Lands (America the Beautiful Act)", icon:"🏔", pos:'support', issueKey:"lands_preserve", issueStance:'support',
-        text:"\"$3.6 billion over two years to improve national parks, public lands, and outdoor recreation infrastructure for future generations.\"",
+        text:"Backed the America the Beautiful Act, which the White House says provides “$3.6 billion over two years to improve national parks, public lands, and outdoor recreation infrastructure for future generations.”",
         evidence:"White House release on 119th Congress results, Dec. 20, 2026; H.R. 6703 cleared Congress Dec. 17, 2026.",
         source:{label:"The White House — 119th Congress results release, Dec. 20, 2026", url:"https://www.whitehouse.gov/releases/2026/12/president-trump-delivers-historic-results-in-the-119th-congress-caps-year-with-major-lame-duck-victories/"},
         sources:[
@@ -2959,7 +2959,7 @@
         ] },
       // ── Dec 20, 2026 White House 119th Congress release (matching the Dec 20 Facebook legislative roundup post) ──
       { topic:"Foster Care & Youth Aging Out (Fostering the Future Act)", icon:"🏠", pos:'support', issueKey:"family_support", issueStance:'support',
-        text:"\"opportunities for housing, education, workforce training, and support for young people aging out of foster care.\"",
+        text:"Backed the Fostering the Future Act, part of First Lady Melania Trump’s Fostering the Future initiative, which the White House says modernizes foster care programs and expands “opportunities for housing, education, workforce training, and support for young people aging out of foster care.”",
         evidence:"White House release on 119th Congress results, Dec. 20, 2026; H.R. 7432 passed the Senate without amendment Dec. 14, 2026.",
         source:{label:"The White House — 119th Congress results release, Dec. 20, 2026", url:"https://www.whitehouse.gov/releases/2026/12/president-trump-delivers-historic-results-in-the-119th-congress-caps-year-with-major-lame-duck-victories/"},
         sources:[
@@ -2968,7 +2968,7 @@
         ] },
       // ── Dec 20, 2026 White House 119th Congress release (matching the Dec 20 Facebook legislative roundup post) ──
       { topic:"Five-Year Farm Bill (Farm, Food, and National Security Act)", icon:"🌽", pos:'support', issueKey:"farm_programs", issueStance:'support',
-        text:"\"strengthens the agricultural safety net, invests in rural development and conservation, supports domestic energy production, and reinforces America's agricultural economy.\"",
+        text:"Backed the first comprehensive five-year Farm Bill since his first term, which the White House says “strengthens the agricultural safety net, invests in rural development and conservation, supports domestic energy production, and reinforces America’s agricultural economy.”",
         evidence:"White House release on 119th Congress results, Dec. 20, 2026; H.R. 11270 passed the Senate 88–9 and was presented to the President Dec. 18, 2026.",
         source:{label:"The White House — 119th Congress results release, Dec. 20, 2026", url:"https://www.whitehouse.gov/releases/2026/12/president-trump-delivers-historic-results-in-the-119th-congress-caps-year-with-major-lame-duck-victories/"},
         sources:[
@@ -3205,7 +3205,7 @@
         ] },
       // ── Trump flagship gap fill (Dec 27, 2026) — stated positions for record-only topics, from GovInfo presidential documents ──
       { topic:"USAID & Foreign Aid Cuts", icon:"🌍", pos:"support", issueKey:"usaid_foreign_aid", issueStance:"support",
-        text:"\"we have closed the USAID group to eliminate waste, fraud, and abuse, which was tremendous waste, fraud, and abuse.\"",
+        text:"Backs closing USAID and cutting foreign aid. Before a working lunch with African leaders on July 9, 2025, he said, \"we have closed the USAID group to eliminate waste, fraud, and abuse, which was tremendous waste, fraud, and abuse.\"",
         evidence:"Remarks Prior to a Working Lunch With African Leaders and an Exchange With Reporters, July 9, 2025 (GovInfo DCPD-202500757).",
         source:{label:"GovInfo — Remarks Prior to a Working Lunch With African Leaders, July 9, 2025 (DCPD-202500757)", url:"https://www.govinfo.gov/content/pkg/DCPD-202500757/html/DCPD-202500757.htm"},
         sources:[
@@ -3213,14 +3213,14 @@
           { type:"official record (Federal Register)", label:"Federal Register — official document, Jan. 20, 2025", date:"2025-01-20", link:"https://www.federalregister.gov/documents/2025/01/30/2025-02010/putting-america-first-in-international-environmental-agreements", excerpt:"The United States Ambassador to the United Nations, in collaboration with the Secretary of State and Secretary of the Treasury, shall immediately cease or revoke any purported financial commitment made by the United States under the United Nations Framework Convention on Climate Change." }
         ] },
       { topic:"Cut Waste, Not Services", icon:"🧹", pos:"support", issueKey:"gov_waste", issueStance:"support",
-        text:"\"we'll be ending the flagrant waste of taxpayer dollars.\"",
+        text:"Pledges to end waste of taxpayer dollars. In his Address Before a Joint Session of Congress on Mar. 4, 2025, he said, \"we'll be ending the flagrant waste of taxpayer dollars,\" and later, \"By slashing all of the fraud, waste, and theft we can find, we will defeat inflation.\"",
         evidence:"Address Before a Joint Session of the Congress, Mar. 4, 2025 (GovInfo DCPD-202500325).",
         source:{label:"GovInfo — Address Before a Joint Session of the Congress, Mar. 4, 2025 (DCPD-202500325)", url:"https://www.govinfo.gov/content/pkg/DCPD-202500325/html/DCPD-202500325.htm"},
         sources:[
           { type:"remarks (GovInfo, Public Papers of the Presidents)", label:"GovInfo — Address Before a Joint Session of the Congress, Mar. 4, 2025 (DCPD-202500325)", date:"2025-03-04", link:"https://www.govinfo.gov/content/pkg/DCPD-202500325/html/DCPD-202500325.htm", excerpt:"\"we'll be ending the flagrant waste of taxpayer dollars.\"" }
         ] },
       { topic:"Protect Medicaid", icon:"🏥", pos:"support", issueKey:"medicaid", issueStance:"support",
-        text:"\"We will always protect Social Security, Medicare, Medicaid.\"",
+        text:"Promises to protect Medicaid. Announcing his candidacy on June 16, 2015, he said, \"Save Medicare, Medicaid and Social Security without cuts. Have to do it.\" In his State of the Union Address on Feb. 24, 2026, he said, \"We will always protect Social Security, Medicare, Medicaid.\"",
         evidence:"Address Before a Joint Session of the Congress on the State of the Union, Feb. 24, 2026 (GovInfo DCPD-202600136).",
         source:{label:"GovInfo — State of the Union Address, Feb. 24, 2026 (DCPD-202600136)", url:"https://www.govinfo.gov/content/pkg/DCPD-202600136/html/DCPD-202600136.htm"},
         sources:[
@@ -3228,42 +3228,42 @@
           { type:"remarks (GovInfo, Public Papers of the Presidents)", label:"GovInfo — State of the Union Address, Feb. 24, 2026 (DCPD-202600136)", date:"2026-02-24", link:"https://www.govinfo.gov/content/pkg/DCPD-202600136/html/DCPD-202600136.htm", excerpt:"\"We will always protect Social Security, Medicare, Medicaid.\"" }
         ] },
       { topic:"Water Storage & Infrastructure", icon:"🚰", pos:"support", issueKey:"water_storage", issueStance:"support",
-        text:"\"And I released it. It was being sent out to the Pacific Ocean.\"",
+        text:"Says he acted to send more water to California. In remarks on domestic coal production on Apr. 8, 2025, he said, \"I released billions of gallons of water going in from upstate California, from the most northern parts of California,\" adding, \"And I released it. It was being sent out to the Pacific Ocean.\"",
         evidence:"Remarks on Domestic Coal Production, Apr. 8, 2025 (GovInfo DCPD-202500441).",
         source:{label:"GovInfo — Remarks on Domestic Coal Production, Apr. 8, 2025 (DCPD-202500441)", url:"https://www.govinfo.gov/content/pkg/DCPD-202500441/html/DCPD-202500441.htm"},
         sources:[
           { type:"remarks (GovInfo, Public Papers of the Presidents)", label:"GovInfo — Remarks on Domestic Coal Production, Apr. 8, 2025 (DCPD-202500441)", date:"2025-04-08", link:"https://www.govinfo.gov/content/pkg/DCPD-202500441/html/DCPD-202500441.htm", excerpt:"\"I released billions of gallons of water going in from upstate California, from the most northern parts of California.\"" }
         ] },
       { topic:"SNAP Food Assistance", icon:"🛒", pos:"oppose", issueKey:"snap_benefits", issueStance:"oppose",
-        text:"\"And in one year, we have lifted 2.4 million Americans—a record—off of food stamps.\"",
+        text:"Presents reducing food stamp rolls as an achievement rather than defending SNAP enrollment. In his State of the Union Address on Feb. 24, 2026, he said, \"And in one year, we have lifted 2.4 million Americans—a record—off of food stamps.\"",
         evidence:"Address Before a Joint Session of the Congress on the State of the Union, Feb. 24, 2026 (GovInfo DCPD-202600136).",
         source:{label:"GovInfo — State of the Union Address, Feb. 24, 2026 (DCPD-202600136)", url:"https://www.govinfo.gov/content/pkg/DCPD-202600136/html/DCPD-202600136.htm"},
         sources:[
           { type:"remarks (GovInfo, Public Papers of the Presidents)", label:"GovInfo — State of the Union Address, Feb. 24, 2026 (DCPD-202600136)", date:"2026-02-24", link:"https://www.govinfo.gov/content/pkg/DCPD-202600136/html/DCPD-202600136.htm", excerpt:"\"And in one year, we have lifted 2.4 million Americans—a record—off of food stamps.\"" }
         ] },
       { topic:"Help Small Businesses", icon:"🏪", pos:"support", issueKey:"econ_smallbiz", issueStance:"support",
-        text:"\"And to protect 2 million family farms and other small businesses, we're eliminating the estate tax—or the death tax.\"",
+        text:"Casts his tax changes as protecting small businesses. At an Independence Day celebration on July 4, 2025, he said, \"And to protect 2 million family farms and other small businesses, we're eliminating the estate tax—or the death tax.\"",
         evidence:"Remarks at an Independence Day Celebration With Military Families and Signing Ceremony for Tax Code Reform and Government Appropriations Legislation, July 4, 2025 (GovInfo DCPD-202500746).",
         source:{label:"GovInfo — Remarks at an Independence Day Celebration, July 4, 2025 (DCPD-202500746)", url:"https://www.govinfo.gov/content/pkg/DCPD-202500746/html/DCPD-202500746.htm"},
         sources:[
           { type:"remarks (GovInfo, Public Papers of the Presidents)", label:"GovInfo — Remarks at an Independence Day Celebration, July 4, 2025 (DCPD-202500746)", date:"2025-07-04", link:"https://www.govinfo.gov/content/pkg/DCPD-202500746/html/DCPD-202500746.htm", excerpt:"\"And to protect 2 million family farms and other small businesses, we're eliminating the estate tax—or the death tax.\"" }
         ] },
       { topic:"Protect Rural Hospitals", icon:"🚑", pos:"support", issueKey:"health_rural", issueStance:"support",
-        text:"\"We have great social programs. Fifty billion dollars going to rural hospitals.\"",
+        text:"Points to funding for rural hospitals as part of his agenda. At a dinner on Oct. 15, 2025, he said, \"We have great social programs. Fifty billion dollars going to rural hospitals.\"",
         evidence:"Remarks During a Ballroom Dinner, Oct. 15, 2025 (GovInfo DCPD-202501018).",
         source:{label:"GovInfo — Remarks During a Ballroom Dinner, Oct. 15, 2025 (DCPD-202501018)", url:"https://www.govinfo.gov/content/pkg/DCPD-202501018/html/DCPD-202501018.htm"},
         sources:[
           { type:"remarks (GovInfo, Public Papers of the Presidents)", label:"GovInfo — Remarks During a Ballroom Dinner, Oct. 15, 2025 (DCPD-202501018)", date:"2025-10-15", link:"https://www.govinfo.gov/content/pkg/DCPD-202501018/html/DCPD-202501018.htm", excerpt:"\"We have great social programs. Fifty billion dollars going to rural hospitals.\"" }
         ] },
       { topic:"Invest in Public Services", icon:"🏛", pos:"support", issueKey:"gov_services", issueStance:"support",
-        text:"\"And under this administration, we will always protect Social Security and Medicare.\"",
+        text:"Promises to protect Social Security and Medicare. In his State of the Union Address on Feb. 24, 2026, he said, \"And under this administration, we will always protect Social Security and Medicare.\"",
         evidence:"Address Before a Joint Session of the Congress on the State of the Union, Feb. 24, 2026 (GovInfo DCPD-202600136).",
         source:{label:"GovInfo — State of the Union Address, Feb. 24, 2026 (DCPD-202600136)", url:"https://www.govinfo.gov/content/pkg/DCPD-202600136/html/DCPD-202600136.htm"},
         sources:[
           { type:"remarks (GovInfo, Public Papers of the Presidents)", label:"GovInfo — State of the Union Address, Feb. 24, 2026 (DCPD-202600136)", date:"2026-02-24", link:"https://www.govinfo.gov/content/pkg/DCPD-202600136/html/DCPD-202600136.htm", excerpt:"\"And under this administration, we will always protect Social Security and Medicare.\"" }
         ] },
       { topic:"Innovation & Light Rules", icon:"🚀", pos:"support", issueKey:"tech_innovation", issueStance:"support",
-        text:"\"We want to keep it at the Federal Government level, so it's simple for the companies.\"",
+        text:"Wants technology rules kept simple for companies. At a roundtable with business leaders on Dec. 10, 2025, he said, \"Our administration is committed to total dominance in technology,\" and of AI rules, \"We want to keep it at the Federal Government level, so it's simple for the companies,\" adding, \"We want to make it as simple as possible, as easy.\"",
         evidence:"Remarks During a Roundtable Discussion With Business Leaders and an Exchange With Reporters, Dec. 10, 2025 (GovInfo DCPD-202501180).",
         source:{label:"GovInfo — Remarks During a Roundtable Discussion With Business Leaders, Dec. 10, 2025 (DCPD-202501180)", url:"https://www.govinfo.gov/content/pkg/DCPD-202501180/html/DCPD-202501180.htm"},
         sources:[
@@ -3311,7 +3311,7 @@
           { type:"campaign website (Donald J. Trump campaign, archived)", label:"DonaldJTrump.com (archived) — Agenda47 campaign page: president donald j trump free speech policy initiative, Dec. 15, 2022", date:"2022-12-15", link:"https://web.archive.org/web/20230520142409id_/https://www.donaldjtrump.com/agenda47/president-donald-j-trump-free-speech-policy-initiative", excerpt:"THIRD, upon my inauguration as president, I will ask Congress to send a bill to my desk revising Section 230 to get big online platforms out of censorship business." }
         ] },
       { topic:"Protect Medicare", icon:"🩺", pos:"support", issueKey:"medicare", issueStance:"support",
-        text:"\"With each action my Administration takes, it will protect both Medicare and Social Security for our seniors, who have paid into these programs for many decades and have earned the benefits they provide.\"",
+        text:"Pledges to protect Medicare. In the closing days of the 2020 campaign, he posted, \"We will end surprise medical billing, require price transparency, lower drug prices even more, protect Social Security and Medicare, and we will ALWAYS protect patients with pre-existing conditions!\"",
         evidence:"@realDonaldTrump on X, Oct. 28, 2020: \"protect Social Security and Medicare\".",
         detail:"Stated position, not a vote — x.com — @realDonaldTrump post, 2020-10-28",
         source:{label:"x.com — @realDonaldTrump post, Oct. 28, 2020", url:"https://x.com/realDonaldTrump/status/1321592957565202432"},
@@ -3420,7 +3420,7 @@
       // ── Promise Tracker primary-source card: Bring manufacturing jobs back — econ_workers [Exec-action Word-side blank] ──
       {"topic":"Bring Back American Manufacturing Jobs","icon":"🛠","pos":"support","issueKey":"econ_workers","issueStance":"support","text":"Pledged from the launch of his presidential campaign on June 16, 2015 to bring manufacturing jobs back to American workers, stating: \"We need a leader that can bring back our jobs, can bring back our manufacturing... I'll bring back our jobs from China, from Mexico, from Japan, from so many places.\"","evidence":"Campaign Announcement Speech, New York City, June 16, 2015: \"We need a leader that can bring back our jobs, can bring back our manufacturing... I'll bring back our jobs from China, from Mexico, from Japan, from so many places.\"","detail":"Stated position, not a vote — American Presidency Project (June 16, 2015)","source":{"label":"The American Presidency Project — Announcement Speech, June 16, 2015","url":"https://www.presidency.ucsb.edu/documents/remarks-announcing-candidacy-for-president-new-york-city"},"sources":[{"type":"official speech transcript","label":"The American Presidency Project — Announcement Speech, June 16, 2015","date":"2015-06-16","link":"https://www.presidency.ucsb.edu/documents/remarks-announcing-candidacy-for-president-new-york-city","excerpt":"We need a leader that can bring back our jobs, can bring back our manufacturing, can bring back our military, can take care of our vets. ... I'll bring back our jobs from China, from Mexico, from Japan, from so many places."}]},
       // ── Ukraine aid and Russia sanctions: mixed, his own words point both ways (reviewed Dec 29, 2026) ──
-      {"topic":"Aid to Ukraine and Sanctions on Russia","icon":"🇺🇦","pos":"mixed","issueKey":"ukraine_policy","issueStance":"mixed","text":"\"We will continue to supply weapons to NATO for NATO to do what they want with them.\"","evidence":"Fast settlement: CNN town hall, May 10, 2023, and Atlanta debate, June 27, 2024. Against continued U.S. war spending: Atlanta debate, June 27, 2024. For pressure on Russia: Truth Social post, March 7, 2025. For supplying weapons through NATO: Truth Social post, Sept. 23, 2025.","detail":"Stated position, not a vote — American Presidency Project (June 27, 2024) and his own Truth Social posts (2025)","source":{"label":"The American Presidency Project — Atlanta Debate, June 27, 2024","url":"https://www.presidency.ucsb.edu/documents/presidential-debate-atlanta-georgia"},"sources":[{"type":"presidential debate transcript","label":"The American Presidency Project — Atlanta Debate, June 27, 2024","date":"2024-06-27","link":"https://www.presidency.ucsb.edu/documents/presidential-debate-atlanta-georgia","excerpt":"I will have that war settled between Putin and Zelenskyy as president-elect before I take office on January 20th. I'll have that war settled. People being killed so needlessly, so stupidly, and I will get it settled and I'll get it settled fast before I take office."},{"type":"town hall transcript","label":"CNN transcript — Republican town hall, May 10, 2023","date":"2023-05-10","link":"https://transcripts.cnn.com/show/se/date/2023-05-10/segment/01","excerpt":"If I'm president, I will have that war settled in one day, 24 hours."},{"type":"presidential debate transcript","label":"The American Presidency Project — Atlanta Debate, June 27, 2024","date":"2024-06-27","link":"https://www.presidency.ucsb.edu/documents/presidential-debate-atlanta-georgia","excerpt":"I'm only saying, the money that we're spending on this war, and we shouldn't be spending, it should have never happened."},{"type":"Truth Social post","label":"Truth Social post, March 7, 2025","date":"2025-03-07","link":"https://truthsocial.com/@realDonaldTrump/114121576367163341","excerpt":"Based on the fact that Russia is absolutely “pounding” Ukraine on the battlefield right now, I am strongly considering large scale Banking Sanctions, Sanctions, and Tariffs on Russia until a Cease Fire and FINAL SETTLEMENT AGREEMENT ON PEACE IS REACHED."},{"type":"Truth Social post","label":"Truth Social post, Sept. 23, 2025","date":"2025-09-23","link":"https://truthsocial.com/@realDonaldTrump/115255130298104593","excerpt":"I think Ukraine, with the support of the European Union, is in a position to fight and WIN all of Ukraine back in its original form. … We will continue to supply weapons to NATO for NATO to do what they want with them."}]},
+      {"topic":"Aid to Ukraine and Sanctions on Russia","icon":"🇺🇦","pos":"mixed","issueKey":"ukraine_policy","issueStance":"mixed","text":"Promised a fast end to the Russia-Ukraine war, saying in the June 27, 2024 debate, \"I will have that war settled between Putin and Zelenskyy as president-elect before I take office on January 20th,\" and at a May 10, 2023 town hall, \"If I'm president, I will have that war settled in one day, 24 hours.\" Mixed on aid to Ukraine and pressure on Russia. In the June 27, 2024 debate he objected to \"the money that we're spending on this war, and we shouldn't be spending.\" In office, on March 7, 2025, he wrote that he was \"strongly considering large scale Banking Sanctions, Sanctions, and Tariffs on Russia until a Cease Fire and FINAL SETTLEMENT AGREEMENT ON PEACE IS REACHED.\" On Sept. 23, 2025 he wrote that Ukraine could \"fight and WIN all of Ukraine back\" with Europe's support, and that \"We will continue to supply weapons to NATO for NATO to do what they want with them.\" His own words point both ways, so this stays mixed.","evidence":"Fast settlement: CNN town hall, May 10, 2023, and Atlanta debate, June 27, 2024. Against continued U.S. war spending: Atlanta debate, June 27, 2024. For pressure on Russia: Truth Social post, March 7, 2025. For supplying weapons through NATO: Truth Social post, Sept. 23, 2025.","detail":"Stated position, not a vote — American Presidency Project (June 27, 2024) and his own Truth Social posts (2025)","source":{"label":"The American Presidency Project — Atlanta Debate, June 27, 2024","url":"https://www.presidency.ucsb.edu/documents/presidential-debate-atlanta-georgia"},"sources":[{"type":"presidential debate transcript","label":"The American Presidency Project — Atlanta Debate, June 27, 2024","date":"2024-06-27","link":"https://www.presidency.ucsb.edu/documents/presidential-debate-atlanta-georgia","excerpt":"I will have that war settled between Putin and Zelenskyy as president-elect before I take office on January 20th. I'll have that war settled. People being killed so needlessly, so stupidly, and I will get it settled and I'll get it settled fast before I take office."},{"type":"town hall transcript","label":"CNN transcript — Republican town hall, May 10, 2023","date":"2023-05-10","link":"https://transcripts.cnn.com/show/se/date/2023-05-10/segment/01","excerpt":"If I'm president, I will have that war settled in one day, 24 hours."},{"type":"presidential debate transcript","label":"The American Presidency Project — Atlanta Debate, June 27, 2024","date":"2024-06-27","link":"https://www.presidency.ucsb.edu/documents/presidential-debate-atlanta-georgia","excerpt":"I'm only saying, the money that we're spending on this war, and we shouldn't be spending, it should have never happened."},{"type":"Truth Social post","label":"Truth Social post, March 7, 2025","date":"2025-03-07","link":"https://truthsocial.com/@realDonaldTrump/114121576367163341","excerpt":"Based on the fact that Russia is absolutely “pounding” Ukraine on the battlefield right now, I am strongly considering large scale Banking Sanctions, Sanctions, and Tariffs on Russia until a Cease Fire and FINAL SETTLEMENT AGREEMENT ON PEACE IS REACHED."},{"type":"Truth Social post","label":"Truth Social post, Sept. 23, 2025","date":"2025-09-23","link":"https://truthsocial.com/@realDonaldTrump/115255130298104593","excerpt":"I think Ukraine, with the support of the European Union, is in a position to fight and WIN all of Ukraine back in its original form. … We will continue to supply weapons to NATO for NATO to do what they want with them."}]},
       // ── Promise Tracker primary-source card: Mexico will pay for the border wall — border_wall ──
       {"topic":"Southern Border Wall Paid by Mexico","icon":"🧱","pos":"support","issueKey":"border_wall","issueStance":"support","text":"Pledged in his June 16, 2015 campaign announcement speech to construct a southern border wall funded by Mexico: \"I will build a great, great wall on our southern border. And I will have Mexico pay for that wall.\"","evidence":"Campaign Announcement Speech, New York City, June 16, 2015: \"I would build a great wall, and nobody builds walls better than me, believe me, and I'll build them very inexpensively, I will build a great, great wall on our southern border. And I will have Mexico pay for that wall.\"","detail":"Stated position, not a vote — American Presidency Project (June 16, 2015)","source":{"label":"The American Presidency Project — Announcement Speech, June 16, 2015","url":"https://www.presidency.ucsb.edu/documents/remarks-announcing-candidacy-for-president-new-york-city"},"sources":[{"type":"official speech transcript","label":"The American Presidency Project — Announcement Speech, June 16, 2015","date":"2015-06-16","link":"https://www.presidency.ucsb.edu/documents/remarks-announcing-candidacy-for-president-new-york-city","excerpt":"I would build a great wall, and nobody builds walls better than me, believe me, and I'll build them very inexpensively, I will build a great, great wall on our southern border. And I will have Mexico pay for that wall."}, { type:"campaign website (Donald J. Trump campaign, archived)", label:"DonaldJTrump.com (archived) — 2016 campaign website: immigration, Sep. 29, 2016", date:"2016-09-29", link:"https://web.archive.org/web/20160929155137id_/https://www.donaldjtrump.com/policies/immigration/", excerpt:"Begin working on an impenetrable physical wall on the southern border, on day one. Mexico will pay for the wall." }]},
       // ── Promise Tracker primary-source card: Mexico will pay for the border wall — border_security ──
@@ -3430,9 +3430,9 @@
       // ── Promise Tracker primary-source card: Repeal and replace ACA with market choice — healthcare_market ──
       {"topic":"Market-Based Health Care Replacement for ACA","icon":"💊","pos":"support","issueKey":"healthcare_market","issueStance":"support","text":"Pledged to replace the Affordable Care Act mandate with market-based reforms expanding consumer choice and lowering costs, telling Congress on Feb. 28, 2017 that \"Mandating every American to buy Government-approved health insurance was never the right solution.\"","evidence":"Address Before a Joint Session of Congress, Feb. 28, 2017: \"Tonight I am also calling on this Congress to repeal and replace Obamacare with reforms that expand choice, increase access, lower costs, and at the same time, provide better health care.\"","detail":"Stated position, not a vote — American Presidency Project (Feb. 28, 2017)","source":{"label":"The American Presidency Project — Joint Session Address, Feb. 28, 2017","url":"https://www.presidency.ucsb.edu/documents/address-before-joint-session-the-congress-2"},"sources":[{"type":"official presidential address","label":"The American Presidency Project — Joint Session Address, Feb. 28, 2017","date":"2017-02-28","link":"https://www.presidency.ucsb.edu/documents/address-before-joint-session-the-congress-2","excerpt":"Tonight I am also calling on this Congress to repeal and replace Obamacare with reforms that expand choice, increase access, lower costs, and at the same time, provide better health care."}, { type:"campaign website (Donald J. Trump campaign, archived)", label:"DonaldJTrump.com (archived) — 2016 campaign website: healthcare reform, Dec. 31, 2016", date:"2016-12-31", link:"https://web.archive.org/web/20161231182319id_/https://www.donaldjtrump.com/positions/healthcare-reform", excerpt:"Allow individuals to fully deduct health insurance premium payments from their tax returns under the current tax system." }, { type:"campaign website (Donald J. Trump campaign, archived)", label:"DonaldJTrump.com (archived) — 2016 campaign website: health care, Sep. 29, 2016", date:"2016-09-29", link:"https://web.archive.org/web/20160929155128id_/https://www.donaldjtrump.com/policies/health-care/", excerpt:"Allow people to purchase insurance across state lines, in all 50 states, creating a dynamic market." }]},
       // ── Promise Tracker primary-source card: Bring prices down starting on day one — cost_living ──
-      {"topic":"Drive Everyday Prices Down Starting on Day One","icon":"🛒","pos":"support","issueKey":"cost_living","issueStance":"support","text":"\"Oil prices will drop precipitously, like everything else is dropping (but more!), when we WIN the war with Iran. Three Dollars a gallon, but ultimately, below Two Dollars a gallon.\"","evidence":"Campaign Rally in Wilkes-Barre, Pennsylvania, Aug. 17, 2024: \"Starting the day I take the Oath of Office, I will rapidly drive prices down and we will make America affordable again.\"","detail":"Stated position, not a vote — American Presidency Project (Aug. 17, 2024)","source":{"label":"The American Presidency Project — Wilkes-Barre Rally, Aug. 17, 2024","url":"https://www.presidency.ucsb.edu/documents/remarks-campaign-rally-wilkes-barre-pennsylvania"},"sources":[{"type":"official speech transcript","label":"The American Presidency Project — Wilkes-Barre Rally, Aug. 17, 2024","date":"2024-08-17","link":"https://www.presidency.ucsb.edu/documents/remarks-campaign-rally-wilkes-barre-pennsylvania","excerpt":"Starting the day I take the Oath of Office, I will rapidly drive prices down and we will make America affordable again."}, { type:"social media post (own Truth Social account, @realDonaldTrump, archived by Trump's Truth)", label:"Trump's Truth — Truth Social post, 2026-09-07", date:"2026-09-07", link:"https://www.trumpstruth.org/statuses/41630", excerpt:"Oil prices will drop precipitously, like everything else is dropping (but more!), when we WIN the war with Iran. Three Dollars a gallon, but ultimately, below Two Dollars a gallon." }, { type:"campaign website (Donald J. Trump campaign, archived)", label:"DonaldJTrump.com (archived) — Agenda47 campaign page: agenda47 a new quantum leap to revolutionize the american standard of living, Mar. 3, 2023", date:"2023-03-03", link:"https://web.archive.org/web/20230520132856id_/https://www.donaldjtrump.com/agenda47/agenda47-a-new-quantum-leap-to-revolutionize-the-american-standard-of-living", excerpt:"President Trump will lower the cost of living for all Americans." }, { type:"social media post (own X account, @realDonaldTrump)", label:"x.com — @realDonaldTrump post, Oct. 10, 2024", date:"2024-10-10", link:"https://x.com/realDonaldTrump/status/1844519386557628883", excerpt:"I will cut the price of ENERGY and ELECTRICITY in HALF within 12 months." }]},
+      {"topic":"Drive Everyday Prices Down Starting on Day One","icon":"🛒","pos":"support","issueKey":"cost_living","issueStance":"support","text":"Pledged at an Aug. 17, 2024 rally in Wilkes-Barre, Pennsylvania to lower everyday prices immediately upon taking office: \"Starting the day I take the Oath of Office, I will rapidly drive prices down and we will make America affordable again.\"","evidence":"Campaign Rally in Wilkes-Barre, Pennsylvania, Aug. 17, 2024: \"Starting the day I take the Oath of Office, I will rapidly drive prices down and we will make America affordable again.\"","detail":"Stated position, not a vote — American Presidency Project (Aug. 17, 2024)","source":{"label":"The American Presidency Project — Wilkes-Barre Rally, Aug. 17, 2024","url":"https://www.presidency.ucsb.edu/documents/remarks-campaign-rally-wilkes-barre-pennsylvania"},"sources":[{"type":"official speech transcript","label":"The American Presidency Project — Wilkes-Barre Rally, Aug. 17, 2024","date":"2024-08-17","link":"https://www.presidency.ucsb.edu/documents/remarks-campaign-rally-wilkes-barre-pennsylvania","excerpt":"Starting the day I take the Oath of Office, I will rapidly drive prices down and we will make America affordable again."}, { type:"social media post (own Truth Social account, @realDonaldTrump, archived by Trump's Truth)", label:"Trump's Truth — Truth Social post, 2026-09-07", date:"2026-09-07", link:"https://www.trumpstruth.org/statuses/41630", excerpt:"Oil prices will drop precipitously, like everything else is dropping (but more!), when we WIN the war with Iran. Three Dollars a gallon, but ultimately, below Two Dollars a gallon." }, { type:"campaign website (Donald J. Trump campaign, archived)", label:"DonaldJTrump.com (archived) — Agenda47 campaign page: agenda47 a new quantum leap to revolutionize the american standard of living, Mar. 3, 2023", date:"2023-03-03", link:"https://web.archive.org/web/20230520132856id_/https://www.donaldjtrump.com/agenda47/agenda47-a-new-quantum-leap-to-revolutionize-the-american-standard-of-living", excerpt:"President Trump will lower the cost of living for all Americans." }, { type:"social media post (own X account, @realDonaldTrump)", label:"x.com — @realDonaldTrump post, Oct. 10, 2024", date:"2024-10-10", link:"https://x.com/realDonaldTrump/status/1844519386557628883", excerpt:"I will cut the price of ENERGY and ELECTRICITY in HALF within 12 months." }]},
       // ── Promise Tracker primary-source card: Make 2017 individual tax cuts permanent — lower_taxes ──
-      {"topic":"Make the 2017 Trump Tax Cuts Permanent","icon":"💰","pos":"support","issueKey":"lower_taxes","issueStance":"support","text":"\"And we'll make the Trump tax cuts permanent; expand the child tax credit\"","evidence":"Campaign Rally in Wilkes-Barre, Pennsylvania, Aug. 17, 2024: \"To get economic relief to workers and families, I will make the Trump tax cuts permanent, and we will have no tax on tips.\"","detail":"Stated position, not a vote — American Presidency Project (Aug. 17, 2024)","source":{"label":"The American Presidency Project — Wilkes-Barre Rally, Aug. 17, 2024","url":"https://www.presidency.ucsb.edu/documents/remarks-campaign-rally-wilkes-barre-pennsylvania"},"sources":[{"type":"official speech transcript","label":"The American Presidency Project — Wilkes-Barre Rally, Aug. 17, 2024","date":"2024-08-17","link":"https://www.presidency.ucsb.edu/documents/remarks-campaign-rally-wilkes-barre-pennsylvania","excerpt":"To get economic relief to workers and families, I will make the Trump tax cuts permanent, and we will have no tax on tips."}, { type:"official record (GovInfo)", label:"GovInfo — DCPD-202500721, June 26, 2025", date:"2025-06-26", link:"https://www.govinfo.gov/content/pkg/DCPD-202500721/html/DCPD-202500721.htm", excerpt:"And we'll make the Trump tax cuts permanent; expand the child tax credit" }]},
+      {"topic":"Make the 2017 Trump Tax Cuts Permanent","icon":"💰","pos":"support","issueKey":"lower_taxes","issueStance":"support","text":"Pledged during his 2024 campaign to make the 2017 tax cuts permanent, stating at an Aug. 17, 2024 rally in Wilkes-Barre, Pennsylvania: \"To get economic relief to workers and families, I will make the Trump tax cuts permanent, and we will have no tax on tips.\"","evidence":"Campaign Rally in Wilkes-Barre, Pennsylvania, Aug. 17, 2024: \"To get economic relief to workers and families, I will make the Trump tax cuts permanent, and we will have no tax on tips.\"","detail":"Stated position, not a vote — American Presidency Project (Aug. 17, 2024)","source":{"label":"The American Presidency Project — Wilkes-Barre Rally, Aug. 17, 2024","url":"https://www.presidency.ucsb.edu/documents/remarks-campaign-rally-wilkes-barre-pennsylvania"},"sources":[{"type":"official speech transcript","label":"The American Presidency Project — Wilkes-Barre Rally, Aug. 17, 2024","date":"2024-08-17","link":"https://www.presidency.ucsb.edu/documents/remarks-campaign-rally-wilkes-barre-pennsylvania","excerpt":"To get economic relief to workers and families, I will make the Trump tax cuts permanent, and we will have no tax on tips."}, { type:"official record (GovInfo)", label:"GovInfo — DCPD-202500721, June 26, 2025", date:"2025-06-26", link:"https://www.govinfo.gov/content/pkg/DCPD-202500721/html/DCPD-202500721.htm", excerpt:"And we'll make the Trump tax cuts permanent; expand the child tax credit" }]},
       // ── Promise Tracker primary-source card: No tax on tips — no_tax_on_tips ──
       {"topic":"Eliminate Federal Income Tax on Tips","icon":"💵","pos":"support","issueKey":"no_tax_on_tips","issueStance":"support","text":"Pledged directly to voters on the 2024 campaign trail to eliminate federal tax on tips, stating on Aug. 17, 2024: \"To get economic relief to workers and families, I will make the Trump tax cuts permanent, and we will have no tax on tips.\"","evidence":"Campaign Rally in Wilkes-Barre, Pennsylvania, Aug. 17, 2024: \"To get economic relief to workers and families, I will make the Trump tax cuts permanent, and we will have no tax on tips.\"","detail":"Stated position, not a vote — American Presidency Project (Aug. 17, 2024)","source":{"label":"The American Presidency Project — Wilkes-Barre Rally, Aug. 17, 2024","url":"https://www.presidency.ucsb.edu/documents/remarks-campaign-rally-wilkes-barre-pennsylvania"},"sources":[{"type":"official speech transcript","label":"The American Presidency Project — Wilkes-Barre Rally, Aug. 17, 2024","date":"2024-08-17","link":"https://www.presidency.ucsb.edu/documents/remarks-campaign-rally-wilkes-barre-pennsylvania","excerpt":"To get economic relief to workers and families, I will make the Trump tax cuts permanent, and we will have no tax on tips."}]},
       // ── Promise Tracker primary-source card: Tax relief for workers and families — tax_middle_class ──
@@ -3605,7 +3605,7 @@
         ] },
       // ── Trump ledger: PolitiFact first-term #132, reverse Obama concessions to Cuba (Miami, Sept. 16, 2016) ──
       { topic:"Cuba Policy", icon:"🇨🇺", pos:"support", issueKey:"cuba_policy", issueStance:"support", claim:'campaign',
-        text:"\"For decades, the Communist regime of the Government of Cuba has waged a sustained campaign of subversion against the United States.\"",
+        text:"Promised to reverse President Obama's concessions to Cuba's government unless it met U.S. demands, including freedom for the Cuban people. At his Sept. 16, 2016 rally in Miami he said, \"all of the concessions that Barack Obama has granted the Castro Regime were done through executive order, which means the next President can reverse them – and that is what I will do, unless the Castro Regime meets our demands.\"",
         evidence:"Remarks at a rally at the James L. Knight Center, Miami, Fla., Sept. 16, 2016, The American Presidency Project transcript.",
         detail:"Stated position, not a vote — American Presidency Project, Sept. 16, 2016",
         source:{label:"The American Presidency Project — Remarks at a Rally at the James L. Knight Center in Miami, Florida, Sept. 16, 2016", url:"https://www.presidency.ucsb.edu/documents/remarks-rally-the-james-l-knight-center-miami-florida"},
@@ -3778,7 +3778,7 @@
         ] },
     ],
     cox: [
-      {"topic":"Water & Great Salt Lake","icon":"💧","pos":"support","issueKey":"water","issueStance":"support","text":"\"It also excludes areas of Tooele County and the West Desert outside the surveyed meander line of Great Salt Lake.\"","detail":"Actions that support saving the lake: issued the Nov. 3, 2022 Great Salt Lake Basin proclamation and a separate Dec. 21, 2026 proclamation suspending new surface and groundwater appropriations in Water Right Policy Areas 13, 15, and 16; signed the Great Salt Lake Commissioner Act (H.B. 491, 2023), Water Reuse Projects Amendments (H.B. 349, 2023), Utah Water Ways (H.B. 307, 2023), Great Salt Lake Revisions (H.B. 453, 2024), and Great Salt Lake Amendments (H.B. 446, 2025); and backed Utah's $30M US Magnesium bankruptcy water-rights buyout (2026). Actions that cut against saving the lake: signed H.B. 392 (Feb. 13, 2026), the three-judge panel law the state invoked to seek transfer of the Great Salt Lake public-trust lawsuit; recommended just $15M for direct Great Salt Lake restoration inside a $33.3B FY 2028 budget (Dec. 2, 2026); signed H.B. 285 (Mar. 24, 2025) water-infrastructure financing while Bear River Development plans that could deplete about 85,600 acre-feet a year upstream stay active; and the Dec. 21, 2026 West Desert proclamation suspended only new water rights and allowed limited exceptions, including mitigation plans that offset depletions. The Nov. 3, 2022 proclamation left out the West Desert outside the Great Salt Lake meander line; Stratos's site in Hansel Valley is in Water Right Policy Area 13, which Cox closed to new appropriations only on Dec. 21, 2026. On Apr. 30, 2026, Cox said every state has an obligation to allow these types of data centers to be built.","evidence":"Strongest video proof: PBS Utah, Apr. 30, 2026 (13:46): \"Again, saving the Great Salt Lake is not optional, and it will take a sustained effort from all of us.\" FOX 13, Dec. 17, 2026 (1:03), on the 2034 lake goal: \"it is an ambitious goal, but it's it's absolutely one we can accomplish and and one I'm not willing to give up on.\" PBS Utah, Aug. 20, 2026 (4:06): \"Compass Minerals has permanently dedicated over 200,000 acre feet of water each year to the lake.\" Record: proclamations Nov. 3, 2022 & Dec. 21, 2026; signed H.B. 491, H.B. 349, H.B. 307 (2023), H.B. 453 (2024), H.B. 446 (2025).","source":{"label":"governor.utah.gov","url":"https://governor.utah.gov/uncategorized/news-release-gov-cox-issues-proclamation-closing-additional-great-salt-lake-basin-areas-to-new-water-right-appropriations/"},"sources":[{"type":"official news release (governor.utah.gov)","label":"governor.utah.gov — Gov Cox issues proclamation closing Great Salt Lake basin to new water right appropriations, Nov. 3, 2022","date":"2022-11-03","link":"https://governor.utah.gov/uncategorized/gov-cox-issues-proclamation-closing-great-salt-lake-basin-to-new-water-right-appropriations/","excerpt":"\"It also excludes areas of Tooele County and the West Desert outside the surveyed meander line of Great Salt Lake.\""},{"type":"official water rights policy (Utah Division of Water Rights)","label":"Utah Division of Water Rights — Area 13 Water Rights Policies","date":"2026-12-21","link":"https://www.waterrights.utah.gov/wrinfo/policy/wrareas/area13.asp","excerpt":"Area 13 - Great Salt Lake Desert. Lists Hansel Valley among the areas with specific policies, and states that Proclamation 2026-01 suspended new appropriations within Water Right Policy Areas 13, 15, and 16 on December 21, 2026."},{"type":"official project page (MIDA)","label":"MIDA — Stratos Project Area, Box Elder County – Hansel Valley","date":"2026-04-24","link":"https://www.midaut.org/stratos","excerpt":"Stratos Project Area. Box Elder County – Hansel Valley."},{"type":"official news release (governor.utah.gov)","label":"governor.utah.gov — Gov. Cox issues proclamation closing additional Great Salt Lake basin areas to new water right appropriations, Dec. 21, 2026","date":"2026-12-21","link":"https://governor.utah.gov/uncategorized/news-release-gov-cox-issues-proclamation-closing-additional-great-salt-lake-basin-areas-to-new-water-right-appropriations/","excerpt":"\"Utah has made significant investments to protect the Great Salt Lake, and we need to preserve the water resources that support those efforts.\""},{"type":"news conference (YouTube, PBS Utah, Governor's Monthly News Conference [April 30, 2026])","label":"YouTube — PBS Utah | Governor's Monthly News Conference [April 30, 2026], Apr. 30, 2026 (at 13:46)","date":"2026-04-30","link":"https://www.youtube.com/watch?v=Zlyy6lEdwyI&t=826s","excerpt":"\"Again, saving the Great Salt Lake is not optional, and it will take a sustained effort from all of us.\""},{"type":"interview (YouTube, FOX 13 News Utah, Cox defends goal to raise Great Salt Lake water levels by 2034)","label":"YouTube — FOX 13 News Utah | Cox defends goal to raise Great Salt Lake water levels by 2034, Dec. 17, 2026 (at 1:03)","date":"2026-12-17","link":"https://www.youtube.com/watch?v=SIkXDA3DrvA&t=63s","excerpt":"\"No, it's it's not too ambitious. I I I really believe that we can make it happen.\" … \"it is an ambitious goal, but it's it's absolutely one we can accomplish and and one I'm not willing to give up on.\""},{"type":"news conference (YouTube, PBS Utah, Governor's Monthly News Conference [August 20, 2026])","label":"YouTube — PBS Utah | Governor's Monthly News Conference [August 20, 2026], Aug. 20, 2026 (at 4:00)","date":"2026-08-20","link":"https://www.youtube.com/watch?v=39Tm5Zqb7rM&t=240s","excerpt":"\"We have enormous needs with the Great Salt Lake as well, and yet real change is happening there. We have Compass Minerals has permanently dedicated over 200,000 acre feet of water each year to the lake.\""}]},
+      {"topic":"Water & Great Salt Lake","icon":"💧","pos":"support","issueKey":"water","issueStance":"support","text":"Has made saving the Great Salt Lake and statewide water conservation a defining priority of his governorship, stating in Dec. 2026: \"Utah has made significant investments to protect the Great Salt Lake, and we need to preserve the water resources that support those efforts.\"","detail":"Actions that support saving the lake: issued the Nov. 3, 2022 Great Salt Lake Basin proclamation and a separate Dec. 21, 2026 proclamation suspending new surface and groundwater appropriations in Water Right Policy Areas 13, 15, and 16; signed the Great Salt Lake Commissioner Act (H.B. 491, 2023), Water Reuse Projects Amendments (H.B. 349, 2023), Utah Water Ways (H.B. 307, 2023), Great Salt Lake Revisions (H.B. 453, 2024), and Great Salt Lake Amendments (H.B. 446, 2025); and backed Utah's $30M US Magnesium bankruptcy water-rights buyout (2026). Actions that cut against saving the lake: signed H.B. 392 (Feb. 13, 2026), the three-judge panel law the state invoked to seek transfer of the Great Salt Lake public-trust lawsuit; recommended just $15M for direct Great Salt Lake restoration inside a $33.3B FY 2028 budget (Dec. 2, 2026); signed H.B. 285 (Mar. 24, 2025) water-infrastructure financing while Bear River Development plans that could deplete about 85,600 acre-feet a year upstream stay active; and the Dec. 21, 2026 West Desert proclamation suspended only new water rights and allowed limited exceptions, including mitigation plans that offset depletions. The Nov. 3, 2022 proclamation left out the West Desert outside the Great Salt Lake meander line; Stratos's site in Hansel Valley is in Water Right Policy Area 13, which Cox closed to new appropriations only on Dec. 21, 2026. On Apr. 30, 2026, Cox said every state has an obligation to allow these types of data centers to be built.","evidence":"Strongest video proof: PBS Utah, Apr. 30, 2026 (13:46): \"Again, saving the Great Salt Lake is not optional, and it will take a sustained effort from all of us.\" FOX 13, Dec. 17, 2026 (1:03), on the 2034 lake goal: \"it is an ambitious goal, but it's it's absolutely one we can accomplish and and one I'm not willing to give up on.\" PBS Utah, Aug. 20, 2026 (4:06): \"Compass Minerals has permanently dedicated over 200,000 acre feet of water each year to the lake.\" Record: proclamations Nov. 3, 2022 & Dec. 21, 2026; signed H.B. 491, H.B. 349, H.B. 307 (2023), H.B. 453 (2024), H.B. 446 (2025).","source":{"label":"governor.utah.gov","url":"https://governor.utah.gov/uncategorized/news-release-gov-cox-issues-proclamation-closing-additional-great-salt-lake-basin-areas-to-new-water-right-appropriations/"},"sources":[{"type":"official news release (governor.utah.gov)","label":"governor.utah.gov — Gov Cox issues proclamation closing Great Salt Lake basin to new water right appropriations, Nov. 3, 2022","date":"2022-11-03","link":"https://governor.utah.gov/uncategorized/gov-cox-issues-proclamation-closing-great-salt-lake-basin-to-new-water-right-appropriations/","excerpt":"\"It also excludes areas of Tooele County and the West Desert outside the surveyed meander line of Great Salt Lake.\""},{"type":"official water rights policy (Utah Division of Water Rights)","label":"Utah Division of Water Rights — Area 13 Water Rights Policies","date":"2026-12-21","link":"https://www.waterrights.utah.gov/wrinfo/policy/wrareas/area13.asp","excerpt":"Area 13 - Great Salt Lake Desert. Lists Hansel Valley among the areas with specific policies, and states that Proclamation 2026-01 suspended new appropriations within Water Right Policy Areas 13, 15, and 16 on December 21, 2026."},{"type":"official project page (MIDA)","label":"MIDA — Stratos Project Area, Box Elder County – Hansel Valley","date":"2026-04-24","link":"https://www.midaut.org/stratos","excerpt":"Stratos Project Area. Box Elder County – Hansel Valley."},{"type":"official news release (governor.utah.gov)","label":"governor.utah.gov — Gov. Cox issues proclamation closing additional Great Salt Lake basin areas to new water right appropriations, Dec. 21, 2026","date":"2026-12-21","link":"https://governor.utah.gov/uncategorized/news-release-gov-cox-issues-proclamation-closing-additional-great-salt-lake-basin-areas-to-new-water-right-appropriations/","excerpt":"\"Utah has made significant investments to protect the Great Salt Lake, and we need to preserve the water resources that support those efforts.\""},{"type":"news conference (YouTube, PBS Utah, Governor's Monthly News Conference [April 30, 2026])","label":"YouTube — PBS Utah | Governor's Monthly News Conference [April 30, 2026], Apr. 30, 2026 (at 13:46)","date":"2026-04-30","link":"https://www.youtube.com/watch?v=Zlyy6lEdwyI&t=826s","excerpt":"\"Again, saving the Great Salt Lake is not optional, and it will take a sustained effort from all of us.\""},{"type":"interview (YouTube, FOX 13 News Utah, Cox defends goal to raise Great Salt Lake water levels by 2034)","label":"YouTube — FOX 13 News Utah | Cox defends goal to raise Great Salt Lake water levels by 2034, Dec. 17, 2026 (at 1:03)","date":"2026-12-17","link":"https://www.youtube.com/watch?v=SIkXDA3DrvA&t=63s","excerpt":"\"No, it's it's not too ambitious. I I I really believe that we can make it happen.\" … \"it is an ambitious goal, but it's it's absolutely one we can accomplish and and one I'm not willing to give up on.\""},{"type":"news conference (YouTube, PBS Utah, Governor's Monthly News Conference [August 20, 2026])","label":"YouTube — PBS Utah | Governor's Monthly News Conference [August 20, 2026], Aug. 20, 2026 (at 4:00)","date":"2026-08-20","link":"https://www.youtube.com/watch?v=39Tm5Zqb7rM&t=240s","excerpt":"\"We have enormous needs with the Great Salt Lake as well, and yet real change is happening there. We have Compass Minerals has permanently dedicated over 200,000 acre feet of water each year to the lake.\""}]},
       {"topic":"Water Storage & Infrastructure","icon":"🏗","pos":"support","issueKey":"water_storage","issueStance":"support","text":"Supports expanding Utah's Water Infrastructure Fund and statewide water-storage and agricultural water-optimization investments while balancing growth and Great Salt Lake inflows.","detail":"Signed H.B. 285 (Mar. 24, 2025) consolidating water loan repayments and transfers into the Water Infrastructure Fund; his Dec. 2, 2026 FY 2028 budget ($33.3B total) recommended $15M for statewide water infrastructure, $15M for Great Salt Lake restoration (targeting up to 100,000 acre-feet), and $15.4M for agricultural water optimization.","evidence":"Signed H.B. 285 (2025); FY 2028 budget recommendations (Dec. 2, 2026). Video: Washington Post Live, Jul. 8, 2021 (3:12): \"we also have to store more water.\"","source":{"label":"governor.utah.gov","url":"https://governor.utah.gov/uncategorized/news-release-gov-cox-unveils-fy28-budget-focused-on-affordability-strong-communities-and-opportunity-for-the-next-generation/"},"sources":[{"type":"official news release (governor.utah.gov)","label":"governor.utah.gov — Gov. Cox unveils FY28 budget, Dec. 2, 2026","date":"2026-12-02","link":"https://governor.utah.gov/uncategorized/news-release-gov-cox-unveils-fy28-budget-focused-on-affordability-strong-communities-and-opportunity-for-the-next-generation/","excerpt":"FY 2028 budget recommendations: $15M statewide water infrastructure, $15M Great Salt Lake restoration, $15.4M agricultural water optimization."},{"type":"interview (YouTube, Washington Post Live, Utah Gov. Spencer Cox discusses a spike in covid cases and severe drought)","label":"YouTube — Washington Post Live | Utah Gov. Spencer Cox discusses a spike in covid cases and severe drought (Full Stream 7/8), Jul. 8, 2021 (at 3:12)","date":"2021-07-08","link":"https://www.youtube.com/watch?v=wGiJHigwdMk&t=192s","excerpt":"\"in an arid state like utah we have to conserve water more but we also have to store more water\""}]},
       {"topic":"School Choice","icon":"🎓","pos":"support","issueKey":"school_choice","issueStance":"support","text":"Said at his Feb. 17, 2022 PBS Utah news conference: \"I am an advocate for choice. I'm a huge believer in choice.\" and \"I believe in vouchers.\"","detail":"H.B. 215 paired roughly $8,000 per-student scholarships with across-the-board teacher salary raises.","evidence":"PBS Utah Governor's Monthly News Conference, Feb. 17, 2022 (at 19:43): \"I am an advocate for choice. I'm a huge believer in choice.\" (at 21:13): \"I'm all in on vouchers... I believe in vouchers.\"","source":{"label":"YouTube, PBS Utah Governor's Monthly News Conference, Feb. 17, 2022 (at 19:43)","url":"https://www.youtube.com/watch?v=6XX2cnB8M04&t=1183s"}},
       {"topic":"Technology Guardrails","icon":"🚀","pos":"support","issueKey":"tech_balance","issueStance":"support","text":"Backs practical guardrails for AI and social media while preserving innovation. Signing his Oct. 2026 AI executive order, said: \"The choice between innovation and safety in government is a false one. AI represents a generational opportunity to better serve Utahns, but technology must always remain accountable to the people.\"","detail":"Signed the 2023 Social Media Regulation Act, then signed a 2024 revision narrowing it after legal challenges while keeping the minor-protection goal.","evidence":"Official Governor's Office Pro-Human AI executive order release (Oct. 6, 2026) and @GovCox X post (July 21, 2026).","source":{"label":"governor.utah.gov — Gov. Cox signs Pro-Human AI executive order, Oct. 6, 2026","url":"https://governor.utah.gov/uncategorized/news-release-gov-cox-signs-executive-order-establishing-utahs-pro-human-approach-to-ai-in-state-government/"}},
@@ -3786,7 +3786,7 @@
       {"topic":"Housing Affordability","icon":"🏗","pos":"support","issueKey":"housing_build","issueStance":"support","text":"\"This new division will help us better align state resources, local partnerships and private-sector innovation so we can build more homes, strengthen our neighborhoods and keep the Utah dream within reach for the next generation.\"","detail":"His \"Utah First Homes\" push leans on local zoning changes that have met resistance from some city governments.","source":{"label":"governor.utah.gov, Utah launches Division of Housing and Community Development to accelerate homebuilding, July 1, 2026","url":"https://governor.utah.gov/press/utah-launches-division-of-housing-and-community-development-to-accelerate-homebuilding/"}},
       {"topic":"Abortion","icon":"🕊","pos":"support","issueKey":"pro_life","issueStance":"support","text":"In a June 24, 2022 joint statement on the Supreme Court ruling overturning Roe v. Wade, said the administration has been \"dedicated to giving a voice to the most vulnerable in our society, including the unborn\" and called themselves \"pro-life advocates.\"","detail":"Utah's broader near-total trigger ban remains tied up in court; the clinic-licensing law restricts where procedures can be performed.","evidence":"Gov. Cox and Lt. Gov. Henderson joint statement, June 24, 2022. Earlier, as lieutenant governor in 2019: \"I oppose abortion, allowing only rare exceptions for rape, incest or life of the mother... I continue to be unapologetically pro-life.\"","source":{"label":"governor.utah.gov, Gov. Cox and Lt. Gov. Henderson joint statement on U.S. Supreme Court ruling, June 24, 2022","url":"https://governor.utah.gov/press/supreme-court-ruling/"}},
       {"topic":"Energy & \"Operation Gigawatt\"","icon":"⚡","pos":"support","issueKey":"enviro_energy","issueStance":"support","text":"Launched \"Operation Gigawatt,\" an initiative to double Utah's power production over ten years, leaning on new nuclear and geothermal generation plus expanded transmission.","evidence":"Unveiled Operation Gigawatt at the One Utah Summit, Oct. 8, 2024. Video: FOX 13, Oct. 8, 2024 (0:19): \"We need to double the power production in the state of Utah over the next 10 years.\"","source":{"label":"governor.utah.gov","url":"https://governor.utah.gov/press/news-release-gov-cox-unveils-operation-gigawatt/"},"sources":[{"type":"official news release (governor.utah.gov)","label":"governor.utah.gov — Gov. Cox unveils Operation Gigawatt, Oct. 8, 2024","date":"2024-10-08","link":"https://governor.utah.gov/press/news-release-gov-cox-unveils-operation-gigawatt/","excerpt":"Unveiled Operation Gigawatt at the One Utah Summit, Oct. 8, 2024."},{"type":"speech (YouTube, FOX 13 News Utah, Operation Gigawatt to boost Utah's energy supply with nuclear, geothermal power)","label":"YouTube — FOX 13 News Utah | 'Operation Gigawatt' to boost Utah's energy supply with nuclear, geothermal power, Oct. 8, 2024 (at 0:19)","date":"2024-10-08","link":"https://www.youtube.com/watch?v=FuE8BTUd51I&t=19s","excerpt":"\"We need to double the power production in the state of Utah over the next 10 years.\""}]},
-      {"topic":"Data Centers & AI Growth","icon":"🖥","pos":"support","issueKey":"datacenter_growth","issueStance":"support","detail":"The Nov. 3, 2022 proclamation left out the West Desert outside the Great Salt Lake meander line; Stratos's site in Hansel Valley is in Water Right Policy Area 13, which Cox closed to new appropriations only on Dec. 21, 2026.","text":"\"It also excludes areas of Tooele County and the West Desert outside the surveyed meander line of Great Salt Lake.\"","evidence":"Video: The Salt Lake Tribune, Apr. 30, 2026 (1:20): \"we have an obligation… to allow for these types of data centers to be built.\" FOX 13, Aug. 20, 2026 (0:33): \"we need major reform when it comes to myda.\" FOX 13, Dec. 17, 2026 (0:16): local communities \"should have a very strong say,\" and \"we're not giving away huge tax breaks.\"","source":{"label":"YouTube — Gov. Cox, Apr. 30, 2026 (at 1:20)","url":"https://www.youtube.com/watch?v=ATUxfN_lEVo&t=80s"},"sources":[{"type":"official news release (governor.utah.gov)","label":"governor.utah.gov — Gov Cox issues proclamation closing Great Salt Lake basin to new water right appropriations, Nov. 3, 2022","date":"2022-11-03","link":"https://governor.utah.gov/uncategorized/gov-cox-issues-proclamation-closing-great-salt-lake-basin-to-new-water-right-appropriations/","excerpt":"\"It also excludes areas of Tooele County and the West Desert outside the surveyed meander line of Great Salt Lake.\""},{"type":"official water rights policy (Utah Division of Water Rights)","label":"Utah Division of Water Rights — Area 13 Water Rights Policies","date":"2026-12-21","link":"https://www.waterrights.utah.gov/wrinfo/policy/wrareas/area13.asp","excerpt":"Area 13 - Great Salt Lake Desert. Lists Hansel Valley among the areas with specific policies, and states that Proclamation 2026-01 suspended new appropriations within Water Right Policy Areas 13, 15, and 16 on December 21, 2026."},{"type":"official project page (MIDA)","label":"MIDA — Stratos Project Area, Box Elder County – Hansel Valley","date":"2026-04-24","link":"https://www.midaut.org/stratos","excerpt":"Stratos Project Area. Box Elder County – Hansel Valley."},{"type":"interview (YouTube, The Salt Lake Tribune, Utah has an obligation to allow massive data center project, governor says)","label":"YouTube — The Salt Lake Tribune | Utah has an 'obligation' to allow massive data center project, governor says, Apr. 30, 2026 (at 1:20)","date":"2026-04-30","link":"https://www.youtube.com/watch?v=ATUxfN_lEVo&t=80s","excerpt":"\"And so we have an obligation. I think every state has an obligation when it comes to to this space to to allow for these types of data centers to be built in their states.\""},{"type":"news conference (YouTube, FOX 13 News Utah, Cox pushes MIDA reforms after data center blowup)","label":"YouTube — FOX 13 News Utah | Cox pushes MIDA reforms after data center blowup, Aug. 20, 2026 (at 0:33)","date":"2026-08-20","link":"https://www.youtube.com/watch?v=EASExFD5uLg&t=33s","excerpt":"\"The the process was not good and the myda process especially.\" … \"I think we need major reform when it comes to myda and I will be pushing for that reform moving forward again.\""},{"type":"interview (YouTube, FOX 13 News Utah, Utah Governor Supports Local Control Over Data Center Projects)","label":"YouTube — FOX 13 News Utah | Utah Governor Supports Local Control Over Data Center Projects, Dec. 17, 2026 (at 0:16)","date":"2026-12-17","link":"https://www.youtube.com/watch?v=ajz47dZhLqM&t=16s","excerpt":"\"Local communities, local counties, local cities should have a very strong say in uh in in the type of economic development that they want\" … \"we're not giving away huge tax breaks for companies that uh that don't need them\""}]},
+      {"topic":"Data Centers & AI Growth","icon":"🖥","pos":"support","issueKey":"datacenter_growth","issueStance":"support","detail":"The Nov. 3, 2022 proclamation left out the West Desert outside the Great Salt Lake meander line; Stratos's site in Hansel Valley is in Water Right Policy Area 13, which Cox closed to new appropriations only on Dec. 21, 2026.","text":"On Apr. 30, 2026, Cox backed allowing these types of data centers to be built, saying every state has an obligation to allow them and describing the Box Elder Stratos site as built for something like this. On Aug. 20, 2026, criticized the MIDA approval process and called for reform.","evidence":"Video: The Salt Lake Tribune, Apr. 30, 2026 (1:20): \"we have an obligation… to allow for these types of data centers to be built.\" FOX 13, Aug. 20, 2026 (0:33): \"we need major reform when it comes to myda.\" FOX 13, Dec. 17, 2026 (0:16): local communities \"should have a very strong say,\" and \"we're not giving away huge tax breaks.\"","source":{"label":"YouTube — Gov. Cox, Apr. 30, 2026 (at 1:20)","url":"https://www.youtube.com/watch?v=ATUxfN_lEVo&t=80s"},"sources":[{"type":"official news release (governor.utah.gov)","label":"governor.utah.gov — Gov Cox issues proclamation closing Great Salt Lake basin to new water right appropriations, Nov. 3, 2022","date":"2022-11-03","link":"https://governor.utah.gov/uncategorized/gov-cox-issues-proclamation-closing-great-salt-lake-basin-to-new-water-right-appropriations/","excerpt":"\"It also excludes areas of Tooele County and the West Desert outside the surveyed meander line of Great Salt Lake.\""},{"type":"official water rights policy (Utah Division of Water Rights)","label":"Utah Division of Water Rights — Area 13 Water Rights Policies","date":"2026-12-21","link":"https://www.waterrights.utah.gov/wrinfo/policy/wrareas/area13.asp","excerpt":"Area 13 - Great Salt Lake Desert. Lists Hansel Valley among the areas with specific policies, and states that Proclamation 2026-01 suspended new appropriations within Water Right Policy Areas 13, 15, and 16 on December 21, 2026."},{"type":"official project page (MIDA)","label":"MIDA — Stratos Project Area, Box Elder County – Hansel Valley","date":"2026-04-24","link":"https://www.midaut.org/stratos","excerpt":"Stratos Project Area. Box Elder County – Hansel Valley."},{"type":"interview (YouTube, The Salt Lake Tribune, Utah has an obligation to allow massive data center project, governor says)","label":"YouTube — The Salt Lake Tribune | Utah has an 'obligation' to allow massive data center project, governor says, Apr. 30, 2026 (at 1:20)","date":"2026-04-30","link":"https://www.youtube.com/watch?v=ATUxfN_lEVo&t=80s","excerpt":"\"And so we have an obligation. I think every state has an obligation when it comes to to this space to to allow for these types of data centers to be built in their states.\""},{"type":"news conference (YouTube, FOX 13 News Utah, Cox pushes MIDA reforms after data center blowup)","label":"YouTube — FOX 13 News Utah | Cox pushes MIDA reforms after data center blowup, Aug. 20, 2026 (at 0:33)","date":"2026-08-20","link":"https://www.youtube.com/watch?v=EASExFD5uLg&t=33s","excerpt":"\"The the process was not good and the myda process especially.\" … \"I think we need major reform when it comes to myda and I will be pushing for that reform moving forward again.\""},{"type":"interview (YouTube, FOX 13 News Utah, Utah Governor Supports Local Control Over Data Center Projects)","label":"YouTube — FOX 13 News Utah | Utah Governor Supports Local Control Over Data Center Projects, Dec. 17, 2026 (at 0:16)","date":"2026-12-17","link":"https://www.youtube.com/watch?v=ajz47dZhLqM&t=16s","excerpt":"\"Local communities, local counties, local cities should have a very strong say in uh in in the type of economic development that they want\" … \"we're not giving away huge tax breaks for companies that uh that don't need them\""}]},
       {"topic":"Data Centers & Water","icon":"💧","pos":"support","issueKey":"datacenter_water","issueStance":"support","text":"Said data centers should not add to Utah water use. On Apr. 30, 2026, defending the Stratos project, said: \"It's not taking additional water away from the Great Salt Lake.\" On May 29, 2026 said of residents worried about the lake: \"I share those concerns,\" and his executive order that day directed agencies to ensure data center development does not increase water consumption and that water quality is protected.","detail":"The Governor's Office FAQ on Stratos says the project would use a closed-loop chilling system combined with dry (air-based) cooling and that there is no continuous water draw. The September 2026 engineering report filed with Stratos's change application a55167 models 11 cooling towers with evaporative cooling, 986.55 acre-feet per year of total project depletion, of which 56.96 acre-feet is cooling-tower evaporation; the application seeks to divert up to 1,712 acre-feet.","evidence":"Signed the data-center standards executive order, May 29, 2026. Video: The Salt Lake Tribune, Apr. 30, 2026 (2:40): \"It's not taking additional water away from the Great Salt Lake.\" KSL, May 29, 2026 (1:38): \"They're concerned about the lake… I share those concerns.\"","source":{"label":"YouTube — Gov. Cox, Apr. 30, 2026 (at 2:40)","url":"https://www.youtube.com/watch?v=ATUxfN_lEVo&t=160s"},"sources":[{"type":"official FAQ (governor.utah.gov)","label":"governor.utah.gov — Frequently Asked Questions, Stratos Project Area","date":"2026-05-08","link":"https://governor.utah.gov/wp-content/uploads/FAQ-on-Stratos-Project.pdf","excerpt":"\"This project is fundamentally different and would use a closed-loop chilling system combined with dry (air-based) cooling. There is no continuous water draw.\""},{"type":"official water rights filing (Utah Division of Water Rights)","label":"Utah Division of Water Rights — Change Application a55167 and Water Mass Balance Assessment Report, received Oct. 15, 2026","date":"2026-10-15","link":"https://waterrights.utah.gov/docImport/0689/06893380.pdf","excerpt":"The application proposes diverting 4 CFS or 1,712 acre-feet in Hansel Valley. Its September 2026 water balance report models 11 data center cooling towers with evaporative cooling and total modeled hydrologic depletion of approximately 986.55 acre-feet per year, including 56.96 acre-feet per year from cooling-tower evaporation."},{"type":"executive order (governor.utah.gov)","label":"governor.utah.gov — Executive Order 2026-03, Establishing a Higher Bar for Data Center Development in Utah, May 29, 2026","date":"2026-05-29","link":"https://governor.utah.gov/wp-content/uploads/2026.05.29-EO-Higher-Bar-for-Data-Center-Development-1.pdf","excerpt":"\"Protect the Great Salt Lake and other water resources across the state by ensuring that water consumption is not increased and that water quality is protected\""},{"type":"interview (YouTube, The Salt Lake Tribune, Utah has an obligation to allow massive data center project, governor says)","label":"YouTube — The Salt Lake Tribune | Utah has an 'obligation' to allow massive data center project, governor says, Apr. 30, 2026 (at 2:40)","date":"2026-04-30","link":"https://www.youtube.com/watch?v=ATUxfN_lEVo&t=160s","excerpt":"\"This is a location where they have water available. It's not taking additional water away from the Great Salt Lake. It's taking water that would be used for other things and using it for a different purpose now.\""},{"type":"news conference (YouTube, KSL News Utah, Governor Cox signs executive order for establishing higher standards in data center development)","label":"YouTube — KSL News Utah | Governor Cox signs executive order for 'establishing higher standards' in data center development, May 29, 2026 (at 1:38)","date":"2026-05-29","link":"https://www.youtube.com/watch?v=IfVsB0-GsXw&t=98s","excerpt":"\"People are concerned about about data centers. They're they're concerned about the lake. They're concerned about resources and they should be concerned. I share those concerns. They're right.\""}]},
       {"topic":"Data Centers, Power & Ratepayers","icon":"⚡","pos":"support","issueKey":"datacenter_power","issueStance":"support","text":"Said data centers must supply their own power and not raise other customers' rates. On Apr. 30, 2026: \"we're not going to allow these data centers to take all of our power\" and \"they're going to have to build their own power supplies.\" His May 29, 2026 executive order directed agencies to ensure data center development does not shift new energy infrastructure costs onto existing households and businesses.","evidence":"Video: The Salt Lake Tribune, Apr. 30, 2026 (3:01): \"we're not going to allow these data centers to take all of our power\" and \"they're going to have to build their own power supplies.\"","source":{"label":"YouTube — Gov. Cox, Apr. 30, 2026 (at 3:01)","url":"https://www.youtube.com/watch?v=ATUxfN_lEVo&t=181s"},"sources":[{"type":"executive order (governor.utah.gov)","label":"governor.utah.gov — Executive Order 2026-03, Establishing a Higher Bar for Data Center Development in Utah, May 29, 2026","date":"2026-05-29","link":"https://governor.utah.gov/wp-content/uploads/2026.05.29-EO-Higher-Bar-for-Data-Center-Development-1.pdf","excerpt":"\"Utah is committed to protecting utility ratepayers by ensuring that data center development does not shift the costs of new energy infrastructure onto existing households and businesses\""},{"type":"interview (YouTube, The Salt Lake Tribune, Utah has an obligation to allow massive data center project, governor says)","label":"YouTube — The Salt Lake Tribune | Utah has an 'obligation' to allow massive data center project, governor says, Apr. 30, 2026 (at 3:01)","date":"2026-04-30","link":"https://www.youtube.com/watch?v=ATUxfN_lEVo&t=181s","excerpt":"\"we said we're not going to allow these data centers to take all of our power which will significantly increase the the power consumption and the power rates for the people of our state.\" … \"they're going to have to build their own power supplies.\""}]},
       {"topic":"Immigration & the National Guard","icon":"🛡","pos":"support","issueKey":"border_security","issueStance":"support","text":"Backs state cooperation with federal immigration enforcement against criminal illegal immigrants and securing the southern border. On Jan. 7, 2025, posted on X: \"The Biden Administration's immigration policies have been an unmitigated failure that continues to place humanitarian and public safety burdens on state and local leaders.\"","source":{"label":"@GovCox on X, Jan. 7, 2025","url":"https://x.com/GovCox/status/1876703926965481690"},"evidence":"His own X post (@GovCox, Jan. 7, 2025) and Governor's Office enforcement release (Nov. 26, 2024)."},
@@ -3805,7 +3805,7 @@
       {"topic":"Expand Energy Production","icon":"🛢","pos":"support","issueKey":"energy_production","issueStance":"support","text":"Calls for aggressively expanding Utah energy generation. Unveiling Operation Gigawatt on Oct. 8, 2024, said: \"Energy is the engine that drives our society forward. We need more energy at a time when our supply is decreasing. We will build upon Utah's 'any of the above' energy policy with a 'more of the above' approach by doubling our energy-generating capacity over the next 10 years.\"","evidence":"Official Governor's Office news release, Oct. 8, 2024, quoting Gov. Cox at the One Utah Summit.","source":{"label":"governor.utah.gov — Gov. Cox unveils Operation Gigawatt, Oct. 8, 2024","url":"https://governor.utah.gov/press/news-release-gov-cox-unveils-operation-gigawatt/"}},
       {"topic":"Nuclear Power","icon":"⚛️","pos":"support","issueKey":"nuclear_power","issueStance":"support","text":"Strongly backs expanding nuclear power in Utah. On Dec. 1, 2026, posted on X: \"Nuclear energy means reliable, affordable power, new opportunities for Utah workers and businesses, and stronger national security.\" In his 2025 State of the State address, pledged to deploy advanced nuclear reactors through Operation Gigawatt.","evidence":"His own X post (@GovCox, Dec. 1, 2026) and 2025 State of the State release (governor.utah.gov, Jan. 23, 2025).","source":{"label":"@GovCox on X, Dec. 1, 2026","url":"https://x.com/GovCox/status/2127840371422179828"}},
       {"topic":"Power Grid Reliability","icon":"🔌","pos":"support","issueKey":"grid_reliability","issueStance":"support","text":"Prioritizes baseload power and transmission expansion for grid reliability. In his Jan. 23, 2025 State of the State address, said: \"Together we will unleash Utah's immense energy resources and drive prices down, all while making our grid more secure and reliable.\"","evidence":"Official Governor's Office 2025 State of the State news release, Jan. 23, 2025.","source":{"label":"governor.utah.gov — 2025 State of the State (Built Here), Jan. 23, 2025","url":"https://governor.utah.gov/press/news-release-built-here-gov-cox-outlines-ambitious-plan-for-utahs-prosperity/"}},
-      {"topic":"Homelessness & Recovery","icon":"🏕","pos":"support","issueKey":"homeless","issueStance":"support","text":"\"no one should have to walk it alone.\"","evidence":"Official Governor's Office statements, Aug. 13, 2025 and Sept. 21, 2026.","source":{"label":"governor.utah.gov — Gov. Cox launches Recovery Utah Initiative, Sept. 21, 2026","url":"https://governor.utah.gov/press/gov-cox-launches-recovery-utah-initiative-executive-order-strengthens-coordination-to-help-utahns-access-treatment-recovery-support-and-long-term-stability/"}},
+      {"topic":"Homelessness & Recovery","icon":"🏕","pos":"support","issueKey":"homeless","issueStance":"support","text":"Backs state funding for homeless services paired with addiction treatment and public order. In an Aug. 13, 2025 joint statement, said: \"Over the past five years, the state has made the largest investment in homeless services in our state's history, spending more than $266 million on addressing homelessness.\" Launching Recovery Utah on Sept. 21, 2026, said: \"no one should have to walk it alone.\"","evidence":"Official Governor's Office statements, Aug. 13, 2025 and Sept. 21, 2026.","source":{"label":"governor.utah.gov — Gov. Cox launches Recovery Utah Initiative, Sept. 21, 2026","url":"https://governor.utah.gov/press/gov-cox-launches-recovery-utah-initiative-executive-order-strengthens-coordination-to-help-utahns-access-treatment-recovery-support-and-long-term-stability/"}},
       {"topic":"Mental Health & Addiction","icon":"🧠","pos":"support","issueKey":"health_mental","issueStance":"support","text":"Supports expanding mental health and addiction treatment across Utah. Ordering mental health leave for state workers on Oct. 12, 2021, said: \"As leaders, it is our responsibility to transform the ways we think about, talk about and address all forms of mental health challenges.\"","evidence":"Official Governor's Office news release, Oct. 12, 2021, and Recovery Utah release, Sept. 21, 2026.","source":{"label":"governor.utah.gov — Mental health leave executive order, Oct. 12, 2021","url":"https://governor.utah.gov/press/gov-cox-and-lt-gov-henderson-order-paid-leave-for-mental-health-treatment-and-education/"}},
       {"topic":"Medical Freedom & Vaccine Mandates","icon":"🩺","pos":"support","issueKey":"medical_freedom","issueStance":"support","text":"Opposed federal COVID-19 vaccine mandates on employers as an infringement on individual liberty. In a Sept. 17, 2021 joint statement, said: \"The president's unilateral decision to force American businesses to mandate COVID-19 vaccines as a condition of employment grossly exceeds his authority... we will do our part to uphold the principles of separation of powers and individual liberty.\"","evidence":"Official Governor's Office joint statement, Sept. 17, 2021.","source":{"label":"governor.utah.gov — Statement on federal vaccine mandates, Sept. 17, 2021","url":"https://governor.utah.gov/press/gov-cox-lt-gov-henderson-president-adams-and-speaker-wilson-respond-to-federal-government-vaccine-mandates/"}},
       {"topic":"Permitting Reform","icon":"⏱","pos":"support","issueKey":"permitting_reform","issueStance":"support","text":"Backs speeding up state and federal permitting for housing, energy, and infrastructure. On April 23, 2026, posted on X that federal efforts \"to streamline permitting and build major infrastructure projects\" are essential, after calling in his 2025 State of the State for streamlining permitting processes.","evidence":"His own X post (@GovCox, April 23, 2026) and White House Permitting Council MOU release (governor.utah.gov, May 22, 2026).","source":{"label":"@GovCox on X, April 23, 2026","url":"https://x.com/GovCox/status/2047402623226327220"}},
@@ -3822,7 +3822,7 @@
       {"topic":"Public Safety & Fentanyl Enforcement","icon":"🚔","pos":"support","issueKey":"tough_on_crime","issueStance":"support","text":"Supports strict enforcement against drug traffickers and maintaining public order. On Feb. 5, 2026, posted on X: \"Addressing homelessness means going after fentanyl traffickers while expanding treatment, recovery, and pathways back to stability.\" In an Aug. 13, 2025 statement, said: \"The state remains committed to enhancing public safety and maintaining order.\"","evidence":"His own X post (@GovCox, Feb. 5, 2026) and Governor's Office joint statement (Aug. 13, 2025).","source":{"label":"@GovCox on X, Feb. 5, 2026","url":"https://x.com/GovCox/status/2019537314083664105"}},
       {"topic":"Criminal Justice Diversion","icon":"🤝","pos":"support","issueKey":"justice_reform","issueStance":"support","text":"Supports treatment diversion options for low-level offenses alongside public safety. On Dec. 17, 2026, posted on X: \"We can make our neighborhoods safer while helping people rebuild their lives. Utah's new 25-bed Navigation Center in Salt Lake City gives law enforcement another option for individuals committing certain low-level offenses who are willing to enter mental health or substance use\" treatment.","evidence":"His own X post (@GovCox), Dec. 17, 2026.","source":{"label":"@GovCox on X, Dec. 17, 2026","url":"https://x.com/GovCox/status/2133651829292773404"}},
       {"topic":"Death Penalty","icon":"⚖️","pos":"support","issueKey":"death_penalty","issueStance":"support","text":"Supports retaining and using capital punishment in Utah for the worst crimes. At a Sept. 10, 2025 press conference, said: \"We will find you. We will try you and we will hold you accountable to the furthest extent of the law. And I just want to remind people that we still have the death penalty here in the state of Utah.\"","evidence":"Press conference video, Sept. 10, 2025.","source":{"label":"YouTube — Gov. Cox press conference on Charlie Kirk shooting, Sept. 10, 2025","url":"https://www.youtube.com/watch?v=DAPYnxQHrPk"}},
-      {"topic":"Refugee Resettlement","icon":"📋","pos":"support","issueKey":"immig_legal","issueStance":"support","text":"\"We are grateful to offer a safe landing place to 765 Afghans and recognize the new perspectives and compassion they will bring to our state.\"","evidence":"Official Governor's Office news release, Sept. 16, 2021.","source":{"label":"governor.utah.gov — Gov. Cox provides update on Afghan refugees coming to Utah, Sept. 16, 2021","url":"https://governor.utah.gov/press/gov-cox-provides-update-on-afghan-refugees-coming-to-utah/"}},
+      {"topic":"Refugee Resettlement","icon":"📋","pos":"support","issueKey":"immig_legal","issueStance":"support","text":"Welcomed legal refugee resettlement in Utah. On Sept. 16, 2021, announcing Utah would resettle 765 Afghan refugees, said: \"We are grateful to offer a safe landing place to 765 Afghans and recognize the new perspectives and compassion they will bring to our state.\"","evidence":"Official Governor's Office news release, Sept. 16, 2021.","source":{"label":"governor.utah.gov — Gov. Cox provides update on Afghan refugees coming to Utah, Sept. 16, 2021","url":"https://governor.utah.gov/press/gov-cox-provides-update-on-afghan-refugees-coming-to-utah/"}},
       {"topic":"Housing Affordability & Infrastructure","icon":"🏠","pos":"support","issueKey":"housing","issueStance":"support","text":"Backs state infrastructure grants and budget investments to lower home prices. On Dec. 28, 2026, posted on X: \"We're working hard to put homeownership within reach of more Utah families. One of the biggest barriers to building more affordable homes is the cost of the infrastructure needed to support them.\"","evidence":"His own X post (@GovCox, Dec. 28, 2026) and FY28 budget release (governor.utah.gov, Dec. 2, 2026).","source":{"label":"@GovCox on X, Dec. 28, 2026","url":"https://x.com/GovCox/status/2137621005149573516"}},
       {"topic":"Family & Child Care Support","icon":"🍼","pos":"support","issueKey":"family_support","issueStance":"support","text":"Backs giving parents flexibility and state support to raise young children. On Dec. 21, 2026, posted on X: \"Several years ago, Utah asked the federal government for greater flexibility to support families who choose to care for their young children at home. Today, HHS proposed giving states that option. This is welcome news. Parents know what's best for their children.\"","evidence":"His own X post (@GovCox, Dec. 21, 2026) and 2025 State of the State (\"When families win, Utah wins.\").","source":{"label":"@GovCox on X, Dec. 21, 2026","url":"https://x.com/GovCox/status/2135095485878943952"}},
       {"topic":"Public Lands & National Monuments","icon":"🏔","pos":"support","issueKey":"lands_preserve","issueStance":"support","text":"Says Utah values protecting natural and cultural treasures on public lands while favoring targeted boundaries over sprawling federal monument designations. On July 13, 2026, said: \"We deeply value these natural, cultural, and scientific treasures. The question has never been whether to protect them, but how to protect them best.\"","evidence":"Official Governor's Office news release, July 13, 2026.","source":{"label":"governor.utah.gov — The State of Utah Applauds National Monuments Modifications, July 13, 2026","url":"https://governor.utah.gov/press/the-state-of-utah-applauds-national-monuments-modifications/"}}
@@ -4883,7 +4883,7 @@
     ],
     jeffries: [ // Hakeem Jeffries — 🏛 U.S. House Minority Leader (D-NY)
       { topic:'Citizenship Verification & Voter Data', icon:'🗳', pos:'oppose', issueKey:'election_security', issueStance:'oppose', text:'Says "Republicans have adopted voter suppression as an electoral strategy. That\'s what the so-called SAVE Act is all about," and objects to citizenship checks run against state voter rolls: "This version, as I understand it, will actually give [DHS] the power to get" those records "from states across the country," asking "Who\'d want DHS and ICE...to have more data about the American people? It\'s outrageous."', evidence:'Remarks, February 9, 2026.', source:{label:'Fox News', url:'https://www.foxnews.com/politics/jeffries-accuses-republicans-voter-suppression-over-bill-requiring-voter-id-proof-citizenship'} },
-      { topic:'Voting Rights Act Restoration', icon:'🗳', pos:'support', issueKey:'voting_access', issueStance:'support', text:'"We will not rest until"', evidence:'Statement on the Supreme Court\'s April 2026 decision on federal preclearance.', source:{label:'democraticleader.house.gov', url:'https://democraticleader.house.gov/media/press-releases/leader-jeffries-statement-supreme-court-decision-eviscerating-voting-rights'} },
+      { topic:'Voting Rights Act Restoration', icon:'🗳', pos:'support', issueKey:'voting_access', issueStance:'support', text:'Presses for restoring federal preclearance review of state election changes, saying "We will not rest until" that protection "becomes the law of the land."', evidence:'Statement on the Supreme Court\'s April 2026 decision on federal preclearance.', source:{label:'democraticleader.house.gov', url:'https://democraticleader.house.gov/media/press-releases/leader-jeffries-statement-supreme-court-decision-eviscerating-voting-rights'} },
       { topic:'Record Speech vs. H.R.1', icon:'🗣', pos:'oppose', issueKey:'healthcare', issueStance:'oppose', text:'Gave the longest speech in House history — 8h44m on July 3, 2025 — against the One Big Beautiful Bill Act, calling it \'an immoral document\' and reading stories of its Medicaid/SNAP cuts. On The Weekly Show with Jon Stewart, February 6, 2025, he said, “we at least understand that access to high quality affordable health care is a right in the United States of America”', source:{label:'CBS News', url:'https://www.cbsnews.com/news/hakeem-jeffries-speech-house-floor-record/'},
         sources:[
           { type:"podcast (YouTube, The Weekly Show with Jon Stewart)", label:"YouTube — Hakeem Jeffries | The Weekly Show with Jon Stewart, Feb. 6, 2025 (at 23:25)", date:"2025-02-06", link:"https://youtu.be/MaGVdzgSaSQ?t=1405", excerpt:"\"we at least understand that access to high quality affordable health care is a right in the United States of America\"" }
@@ -5228,7 +5228,7 @@
         ] },
       // ── Leader Hakeem Jeffries × Massie-overlap stance sweep (Dec 25, 2026) ──
       { topic:'Countering China', icon:'🇨🇳', pos:'support', issueKey:'china_policy', issueStance:'support',
-        text:'"in a serious, sober and strategic manner to evaluate our relationship with the Chinese government and to address the rise of authoritarianism globally."',
+        text:'Said House Democrats would work with the new Select Committee on strategic competition with China “in a serious, sober and strategic manner to evaluate our relationship with the Chinese government and to address the rise of authoritarianism globally.”',
         evidence:'Statement on creation of the bipartisan Select Committee on the CCP, Jan. 10, 2023.',
         source:{label:'democraticleader.house.gov', url:'https://democraticleader.house.gov/media/press-releases/leader-jeffries-statement-creation-bipartisan-select-committee-strategic'},
         sources:[
@@ -5236,7 +5236,7 @@
         ] },
       // ── Leader Hakeem Jeffries × Massie-overlap stance sweep (Dec 25, 2026) ──
       { topic:'Domestic Energy Production', icon:'🛢', pos:'support', issueKey:'energy_production', issueStance:'support',
-        text:'"This landmark law lowers home and small business energy costs, creates good-paying union jobs and education opportunities and boosts domestic energy production."',
+        text:'Credits the Inflation Reduction Act, which he worked to pass, with lowering energy costs, creating union jobs and boosting domestic energy production.',
         evidence:'Official Energy and Environment issues page.',
         source:{label:'jeffries.house.gov', url:'https://jeffries.house.gov/energy-and-environment/'},
         sources:[
@@ -5252,7 +5252,7 @@
         ] },
       // ── Leader Hakeem Jeffries × Massie-overlap stance sweep (Dec 25, 2026) ──
       { topic:'FISA Section 702 Surveillance', icon:'🕵️', pos:'mixed', issueKey:'fisa_surveillance', issueStance:'mixed',
-        text:'"Section 702 is a critical foreign intelligence authority, but we cannot in good conscience vote for reauthorization without significant reforms to protect both national security and the constitutional privacy rights of Americans."',
+        text:'In a joint Democratic leadership statement, called Section 702 “a critical foreign intelligence authority” but said “we cannot in good conscience vote for reauthorization without significant reforms” to protect national security and Americans\' privacy rights.',
         evidence:'Joint House Democratic leadership statement on FISA Section 702, Jun. 11, 2026.',
         source:{label:'jeffries.house.gov', url:'https://jeffries.house.gov/2026/06/11/statement-from-house-democratic-leadership-and-ranking-members-himes-and-raskin-on-fisa-section-702/'},
         sources:[
@@ -5260,7 +5260,7 @@
         ] },
       // ── Leader Hakeem Jeffries × Massie-overlap stance sweep (Dec 25, 2026) ──
       { topic:'Oppose the Full-Year Spending Bill\'s Cuts', icon:'✂️', pos:'oppose', issueKey:'cut_spending', issueStance:'oppose',
-        text:'"It is a complete nonstarter."',
+        text:'With House Democratic leadership, backed “a four-week continuing resolution that keeps the government open” and called the full-year House Republican spending bill “a complete nonstarter,” saying it would hurt everyday Americans by cutting healthcare, nutritional assistance and veterans benefits.',
         evidence:'House Democratic leadership statement on government funding legislation, Mar. 12, 2025.',
         source:{label:'jeffries.house.gov', url:'https://jeffries.house.gov/2025/03/12/house-democratic-leadership-statement-on-government-funding-legislation/'},
         sources:[
@@ -5320,7 +5320,7 @@
         ] },
       // ── Leader Hakeem Jeffries × Wave 2 Massie-overlap stance sweep (Dec 25, 2026) ──
       { topic:'Pro-Life Protections', icon:'🕊', pos:'oppose', issueKey:'pro_life', issueStance:'oppose',
-        text:'"House Democrats are here to fight back with the Women\'s Health Protection Act and other legislative measures because we believe in a woman\'s freedom to make her own reproductive healthcare decisions. Period. Full stop."',
+        text:'Opposes abortion restrictions, saying House Democrats “believe in a woman’s freedom to make her own reproductive healthcare decisions. Period. Full stop,” and backs the Women\'s Health Protection Act against what he calls a march toward a nationwide abortion ban.',
         evidence:'Press conference marking three years since the Dobbs decision, Jun. 24, 2025.',
         source:{label:'jeffries.house.gov', url:'https://jeffries.house.gov/2025/06/24/leader-jeffries-three-years-since-the-dobbs-decision-house-democrats-believe-in-a-womans-freedom-to-make-her-own-reproductive-healthcare-decisions/'},
         sources:[
@@ -5344,7 +5344,7 @@
         ] },
       // ── Leader Hakeem Jeffries × Wave 2 Massie-overlap stance sweep (Dec 25, 2026) ──
       { topic:'Venezuela', icon:'🇻🇪', pos:'oppose', issueKey:'venezuela_policy', issueStance:'oppose',
-        text:'"The Trump administration has not sought congressional authorization for the use of military force and has failed to properly notify Congress in advance of the operation in Venezuela."',
+        text:'Objected that the administration “has not sought congressional authorization for the use of military force” in Venezuela, saying “the framers gave Congress the sole power to declare war” and demanding justification for “this unauthorized use of military force.”',
         evidence:'Statement on Trump administration actions in Venezuela, Jan. 3, 2026.',
         source:{label:'jeffries.house.gov', url:'https://jeffries.house.gov/2026/01/03/leader-jeffries-statement-on-trump-administration-actions-in-venezuela/'},
         sources:[
@@ -5353,7 +5353,7 @@
         ] },
       // ── Leader Hakeem Jeffries × Wave 2 Massie-overlap stance sweep (Dec 25, 2026) ──
       { topic:'Tariffs & Trade Authority', icon:'⚖️', pos:'support', issueKey:'tariffs_authority', issueStance:'support',
-        text:'"He has now imposed and backed away from his reckless tariffs and tax increases on multiple occasions, each time without authorization from Congress. This is unlawful, and it is unleashing harm on hardworking American taxpayers."',
+        text:'Joined a House Democrats\' amicus brief defending “Congress’s Article I exclusive legislative power to impose tariffs,” saying the President imposed tariffs “each time without authorization from Congress. This is unlawful.”',
         evidence:'Statement on the House Democrats\' Litigation Task Force amicus brief challenging IEEPA tariffs, May 13, 2025.',
         source:{label:'jeffries.house.gov', url:'https://jeffries.house.gov/2025/05/13/house-democrats-litigation-task-force-challenges-trumps-unlawful-chaotic-imposition-of-ieepa-tariffs/'},
         sources:[
@@ -6106,7 +6106,7 @@
         ] },
       // ── Speaker Mike Johnson × Massie-overlap stance sweep (Dec 25, 2026) ──
       { topic:'Balanced Budget Amendment', icon:'📜', pos:'support', issueKey:'balanced_budget_amendment', issueStance:'support',
-        text:'"a common-sense solution that will put us back on the right track and restore fiscal sanity to the Congress."',
+        text:'Took to the House floor in support of a balanced budget amendment, calling it “a common-sense solution that will put us back on the right track and restore fiscal sanity to the Congress.”',
         evidence:'House floor remarks in support of a balanced budget amendment, Apr. 12, 2018.',
         source:{label:'mikejohnson.house.gov', url:'https://mikejohnson.house.gov/news/documentsingle.aspx?DocumentID=546'},
         sources:[
@@ -6114,7 +6114,7 @@
         ] },
       // ── Speaker Mike Johnson × Massie-overlap stance sweep (Dec 25, 2026) ──
       { topic:'FISA Section 702 Surveillance', icon:'🕵️', pos:'support', issueKey:'fisa_surveillance', issueStance:'support',
-        text:'"It\'s critical we address these abuses because we don\'t want to be able to lose section 702 of FISA."',
+        text:'Backs keeping FISA Section 702 while adding reforms, saying “we don\'t want to be able to lose section 702 of FISA” because it is critical to intelligence and law enforcement. In an April 5, 2024 Dear Colleague letter he wrote that “the FBI terribly abused the FISA authority in recent years” and that the responsibility is to “maintain the tool but strictly prohibit future abuses.”',
         evidence:'Speaker\'s remarks on FISA reform, Apr. 10, 2024; Dear Colleague letter, Apr. 5, 2024.',
         source:{label:'speaker.gov', url:'https://www.speaker.gov/2024/04/10/speaker-johnson-the-fbi-failed-congress-must-vote-to-reform-fisa/'},
         sources:[
@@ -6123,7 +6123,7 @@
         ] },
       // ── Speaker Mike Johnson × Massie-overlap stance sweep (Dec 25, 2026) ──
       { topic:'USAID & Foreign Aid Cuts', icon:'🌍', pos:'support', issueKey:'usaid_foreign_aid', issueStance:'support',
-        text:'"This package eliminates $9 billion in unnecessary and wasteful spending at the State Department, USAID, and the Corporation for Public Broadcasting."',
+        text:'Backed the rescissions package that “eliminates $9 billion in unnecessary and wasteful spending at the State Department, USAID, and the Corporation for Public Broadcasting,” saying Americans should no longer fund more than $8 billion in overseas expenses he called outrageous.',
         evidence:'Speaker\'s statement on Senate passage of the rescissions package, Jul. 18, 2025.',
         source:{label:'mikejohnson.house.gov', url:'https://mikejohnson.house.gov/news/documentsingle.aspx?DocumentID=2650'},
         sources:[
@@ -6192,9 +6192,9 @@
         ] },
       // ── Speaker Mike Johnson × Wave 2 Massie-overlap stance sweep (Dec 25, 2026) ──
       { topic:'U.S. Military Support for Israel', icon:'🇮🇱', pos:'support', issueKey:'israel_military_aid', issueStance:'support',
-        text:'"Our supplemental package, which is fully offset, provides Israel with advanced weapons systems, supports the Iron Dome missile defense system, and replenishes American domestic defense stockpiles. This is necessary and critical assistance as Israel fights for its right to exist."',
+        text:'"With the passage of the Israel Security Assistance Support Act, we send a clear message of solidarity and support to Israel and demand the urgent delivery of defense weapons to our most important ally in the Middle East."',
         evidence:'Speaker\'s statement on passage of the Israel aid package, Nov. 2, 2023.',
-        source:{label:'speaker.gov', url:'https://www.speaker.gov/2023/11/02/speaker-johnson-applauds-bipartisan-passage-of-israel-aid-package/'},
+        source:{"label":"speaker.gov","url":"https://www.speaker.gov/2024/05/16/speaker-johnson-statement-on-house-passage-of-israel-security-assistance-support-act/"},
         sources:[
           { type:"official press release", label:"Speaker.gov — Speaker Johnson Applauds Bipartisan Passage of Israel Aid Package, Nov. 2, 2023", date:"2023-11-02", link:"https://www.speaker.gov/2023/11/02/speaker-johnson-applauds-bipartisan-passage-of-israel-aid-package/", excerpt:"\"Our supplemental package, which is fully offset, provides Israel with advanced weapons systems, supports the Iron Dome missile defense system, and replenishes American domestic defense stockpiles. This is necessary and critical assistance as Israel fights for its right to exist.\"" },
           { type:"official press release", label:"Speaker.gov — Statement on House Passage of the Israel Security Assistance Support Act, May 16, 2024", date:"2024-05-16", link:"https://www.speaker.gov/2024/05/16/speaker-johnson-statement-on-house-passage-of-israel-security-assistance-support-act/", excerpt:"\"Security assistance to Israel is an urgent priority that must not be delayed.\"" }
@@ -6210,7 +6210,7 @@
         ] },
       // ── Speaker Mike Johnson × Wave 2 Massie-overlap stance sweep (Dec 25, 2026) ──
       { topic:'End Sanctuary Cities', icon:'🚫', pos:'support', issueKey:'sanctuary_cities', issueStance:'support',
-        text:'"Today, House Republicans voted to end D.C.\'s sanctuary status and restore the rule of law in our nation\'s capital."',
+        text:'"While the Biden-Harris Administration was busy opening our borders to allow illegal aliens to flood into American communities, sanctuary cities were providing them with things like with free housing and healthcare – at the same time shielding them from federal law enforcement. Every municipality should obviously prioritize serving their own citizens instead of illegal aliens."',
         evidence:'Speaker\'s statement on House passage of the No Bailout for Sanctuary Cities Act, Sep. 20, 2024.',
         source:{label:'speaker.gov', url:'https://www.speaker.gov/2024/09/20/speaker-johnson-american-taxpayers-will-not-bail-out-sanctuary-cities/'},
         sources:[
@@ -6228,7 +6228,7 @@
         ] },
       // ── Speaker Mike Johnson × Wave 2 Massie-overlap stance sweep (Dec 25, 2026) ──
       { topic:'AI Safety Rules', icon:'🤖', pos:'oppose', issueKey:'ai_regulation', issueStance:'oppose',
-        text:'"We will win it if two things happen, if government resists the siren song of control and if industry steps up as our patriotic partner."',
+        text:'Favors a light regulatory touch on AI so the U.S. does not lose ground to China, summarizing the House commitment as “simplify and streamline where we can, regulate only where we must,” and saying America wins the AI race “if government resists the siren song of control.”',
         evidence:'Speaker\'s remarks at the Hill and Valley Forum, Mar. 24, 2026.',
         source:{label:'speaker.gov', url:'https://www.speaker.gov/2026/03/24/speaker-johnson-america-will-win-the-ai-race/'},
         sources:[
@@ -6237,7 +6237,7 @@
         ] },
       // ── Speaker Mike Johnson × Wave 2 Massie-overlap stance sweep (Dec 25, 2026) ──
       { topic:'Middle-Class Tax Relief', icon:'💵', pos:'support', issueKey:'tax_middle_class', issueStance:'support',
-        text:'"the legislation that we passed is going to benefit you. It\'s going to benefit all Americans, because as we noted, it was written for lower- and middle-class earners."',
+        text:'Champions the Working Families Tax Cuts, saying the bill “was written for lower- and middle-class earners,” and cites a 15% average tax cut for families earning between $15,000 and $80,000.',
         evidence:'Speaker\'s remarks at the House Republican leadership press conference, Sep. 3, 2025, and Tax Day press conference, Apr. 15, 2026.',
         source:{label:'speaker.gov', url:'https://www.speaker.gov/2026/04/15/speaker-johnson-this-tax-day-means-lower-taxes-bigger-refunds-and-more-money-in-the-pockets-of-hardworking-americans/'},
         sources:[
@@ -6246,7 +6246,7 @@
         ] },
       // ── Speaker Mike Johnson × Wave 2 Massie-overlap stance sweep (Dec 25, 2026) ──
       { topic:'Religious Liberty Focus', icon:'⛪', pos:'support', issueKey:'religious_liberty', issueStance:'support',
-        text:'"to speak freely without losing their tax-exempt status."',
+        text:'A former constitutional law litigator who has “long argued that the Johnson Amendment is unconstitutional,” welcoming an IRS consent judgment to restore churches\' right “to speak freely without losing their tax-exempt status.”',
         evidence:'Speaker\'s op-ed, “The True Meaning of The Separation of Church and State,” Jul. 12, 2025.',
         source:{label:'speaker.gov', url:'https://www.speaker.gov/2025/07/12/speaker-johnson-op-ed-the-true-meaning-of-the-separation-of-church-and-state/'},
         sources:[
@@ -6582,7 +6582,7 @@
       // db/section-219-ndaa-stated-2026-11.json. Filed first on israel_support so
       // the drawer's stated line reads it; no other card is edited.
       { topic:'Section 219 · U.S.–Israel Defense Tech', icon:'🇮🇱', pos:'oppose', issueKey:'israel_support', issueStance:'oppose', position:'oppose', status:'active',
-        text:'"Tomorrow, the House will vote on the NDAA, which includes a provision to merge parts of our military with the IDF."',
+        text:'Opposes Section 219 of the FY2027 NDAA (H.R. 8800), posting the night before the House vote that the bill "includes a provision to merge parts of our military with the IDF" and calling it "an existential threat to American sovereignty and democracy."',
         evidence:'Voted no on final passage of H.R. 8800, Roll Call 278, July 22, 2026; it passed 216–212 with Section 219 in the bill.',
         source:{label:'Rep. Alexandria Ocasio-Cortez on Bluesky, July 21, 2026', url:'https://bsky.app/profile/ocasio-cortez.house.gov/post/3mr742gcfrc2a'},
         sources:[
@@ -6918,7 +6918,7 @@
     scalise: [ // Steve Scalise — 🏛 House Majority Leader (R-LA)
       { topic:'Universal Background Checks', icon:'🦺', pos:'oppose', issueKey:'gun_safety', issueStance:'oppose', text:'Says the background-check bills "will make criminals out of law-abiding citizens," that Democrats "hide behind background checks" when "the background check system is already in place," and that California\'s universal checks "didn\'t reduce crime."', source:{label:'scalise.house.gov, March 27, 2019', url:'https://scalise.house.gov/media/press-releases/scalise-democrat-gun-control-legislation-makes-criminals-law-abiding-americans'} },
       { topic:'Voter Roll Maintenance', icon:'🗳', pos:'support', issueKey:'election_security', issueStance:'support', text:'Backed the ACE Act as "a really, really important step in the right direction of cleaning up our elections," summarizing the goal as making it "easier to vote and harder to cheat."', evidence:'Majority Leader remarks, July 12, 2023.', source:{label:'scalise.house.gov', url:'https://scalise.house.gov/press-releases/Let%E2%80%99s-Strengthen-the-Sanctity-of-the-Vote'} },
-      { topic:'Mailing Ballots From Voter Rolls', icon:'📬', pos:'oppose', issueKey:'voting_access', issueStance:'oppose', text:'"Don\'t go mail ballots to people that have been off the rolls for years, that have died, that have moved to other states."', evidence:'Remarks on the ACE Act, July 12, 2023.', source:{label:'scalise.house.gov', url:'https://scalise.house.gov/press-releases/Let%E2%80%99s-Strengthen-the-Sanctity-of-the-Vote'} },
+      { topic:'Mailing Ballots From Voter Rolls', icon:'📬', pos:'oppose', issueKey:'voting_access', issueStance:'oppose', text:'Opposes sending mail ballots off existing registration lists: "Don\'t go mail ballots to people that have been off the rolls for years, that have died, that have moved to other states."', evidence:'Remarks on the ACE Act, July 12, 2023.', source:{label:'scalise.house.gov', url:'https://scalise.house.gov/press-releases/Let%E2%80%99s-Strengthen-the-Sanctity-of-the-Vote'} },
       { topic:'Floor Leadership on H.R.1', icon:'💵', pos:'support', issueKey:'lower_taxes', issueStance:'support', text:'As Majority Leader, scheduled and drove floor passage of the One Big Beautiful Bill Act, which passed the House 218–214 on July 3, 2025, making the 2017 individual tax rates permanent.', evidence:'H.R. 1 passed the House 218–214, Roll Call 190, July 3, 2025.', source:{label:'House Clerk', url:'https://clerk.house.gov/Votes/2025190'} },
       { topic:'Domestic Energy Production', icon:'🛢', pos:'support', issueKey:'enviro_energy', issueStance:'support', text:'A Louisiana energy champion who has long pushed to expand American oil and gas production and speed permitting, framing cheaper energy as central to lowering costs.', evidence:'House Majority Leader; represents a Louisiana district built on oil and gas.', source:{label:'majorityleader.gov', url:'https://www.majorityleader.gov'} },
       { topic:'Oil & Gas Production', icon:'🛢', pos:'support', issueKey:'energy_production', issueStance:'support', text:'A Louisiana energy champion who has long pushed to expand American oil and gas production and speed permitting, framing cheaper energy as central to lowering costs.', evidence:'House Majority Leader; represents a Louisiana district built on oil and gas.', source:{label:'majorityleader.gov', url:'https://www.majorityleader.gov'} },
@@ -6991,7 +6991,7 @@
       { topic:'Gun Safety', icon:'🔫', pos:'support', issueKey:'gun_safety', issueStance:'support', text:'Supports stricter firearms laws, including universal background checks and limits on certain semi-automatic weapons.', source:{label:'clark.house.gov', url:'https://katherineclark.house.gov'} },
       // ── Congressional Checks & Balances (July 2026, verified) ──
       { topic:'Congress as a Check on the Executive', icon:'🏛', pos:'support', issueKey:'checks_balances', issueStance:'support', text:'As Minority Whip, argues Congress has to reclaim its constitutional role as a check on the executive branch instead of ceding spending and war decisions to the president.', evidence:'Leadership statement and floor remarks, March 4, 2026.', source:{label:'katherineclark.house.gov', url:'https://katherineclark.house.gov'} },
-      { topic:'Federal Spending', icon:'🛡️', pos:'oppose', issueKey:'cut_spending', issueStance:'oppose', text:'"Republicans eliminated the ACA tax credits and slashed $1 trillion from Medicaid, $500 billion from Medicare,"', evidence:'As Minority Whip she led a May 2025 discharge petition seeking to shield Medicaid and SNAP from cuts, and says "House Democrats are not giving up."', source:{ label:'Rep. Katherine Clark — Whip Clark Statement on the Senate Budget Vote', url:'https://katherineclark.house.gov/2025/11/whip-clark-statement-on-the-senate-budget-vote' } },
+      { topic:'Federal Spending', icon:'🛡️', pos:'oppose', issueKey:'cut_spending', issueStance:'oppose', text:'"A GOP budget that spikes health care premiums and everyday costs to fund tax cuts for billionaires is a grave betrayal of everyday Americans."', evidence:'As Minority Whip she led a May 2025 discharge petition seeking to shield Medicaid and SNAP from cuts, and says "House Democrats are not giving up."', source:{ label:'Rep. Katherine Clark — Whip Clark Statement on the Senate Budget Vote', url:'https://katherineclark.house.gov/2025/11/whip-clark-statement-on-the-senate-budget-vote' } },
       { topic:'America First Foreign Policy', icon:'🤝', pos:'oppose', issueKey:'america_first_fp', issueStance:'oppose', text:'Says the foreign aid budget bill "decimates American diplomacy, cuts desperately needed humanitarian aid," and reaffirms that the U.S. "should continue to have a strong strategic alliance with Israel," including its defensive systems.', evidence:'She called the Massie amendment "overly broad" because it "blocks all foreign aid to Israel, including humanitarian funding for Palestinian refugees and civilians in Gaza," while arguing separately that no country out of step with U.S. law and interests should get "a blank check for military aid."', source:{ label:'Rep. Katherine Clark — Whip Clark Statement on Massie Amendment to Foreign Aid Budget Bill', url:'https://katherineclark.house.gov/2026/07/15/whip-clark-statement-on-massie-amendment-to-gop-foreign-aid-budget-bill/' } },
       { topic:'Israel Aid & Conditions', icon:'🇮🇱', pos:'mixed', issueKey:'israel_support', issueStance:'mixed',
         text:'Opposed an amendment zeroing out all U.S. aid to Israel while arguing that "we should not provide a blank check for military aid to any country that does not comply with U.S. law, interests, and values."',
@@ -7037,7 +7037,7 @@
       { topic:'Tariff Authority & the Courts', icon:'⚖️', pos:'oppose', issueKey:'tariffs_authority', issueStance:'oppose', text:'Criticized the Supreme Court for striking down tariffs the president imposed under emergency powers, and backed re-imposing them under other executive authorities rather than seeking a vote of Congress.', evidence:'Statement on the Supreme Court IEEPA decision, February 20, 2026.', source:{label:'waysandmeans.house.gov', url:'https://waysandmeans.house.gov/2026/02/20/chairman-smith-slams-scotus-decision-on-ieepa'} },
       { topic:'Federal Spending', icon:'✂️', pos:'support', issueKey:'cut_spending', issueStance:'support', text:'"fighting waste, fraud, and abuse to save taxpayer money."', evidence:'In his budget views and estimates statement as Ways & Means chairman, he says Congress must "find ways to better save taxpayer money and put our nation\u2019s finances back on a fiscally responsible path."', source:{ label:'House Ways & Means — Chairman Smith Opening Statement, FY2025 Budget Views & Estimates', url:'https://waysandmeans.house.gov/2024/03/06/chairman-smith-opening-statement-fy-2025-budget-views-estimates/' } },
       { topic:'Israel & U.S. Aid', icon:'🇮🇱', pos:'support', issueKey:'israel_support', issueStance:'support',
-        text:'"protect taxpayers and stand with Israel, all in a fiscally responsible way."',
+        text:'Called Israel "one of our oldest allies and the sole democracy in the Middle East" and said the offset Israel funding bill let members "protect taxpayers and stand with Israel, all in a fiscally responsible way."',
         source:{label:'waysandmeans.house.gov', url:'https://waysandmeans.house.gov/2023/11/03/chairman-smith-applauds-passage-of-funding-to-support-israels-defense/'} },
     ],
     // ── National / federal figures · Batch 9 (July 2026, verified, sourced) ───────
@@ -7136,7 +7136,7 @@
           { type:"town hall (YouTube, Sen. Rand Paul Live Telephone Town Hall)", label:"YouTube — Rand Paul | Sen. Rand Paul Live Telephone Town Hall, Oct. 27, 2021 (at 25:51)", date:"2021-10-27", link:"https://youtu.be/V8Jh8upoj-w?t=1551", excerpt:"\"this does go against the fourth amendment this is an unreasonable search without a warrant\"" }
         ] },
       // ── Recent action (Batch 15, July 2026, verified) ──
-      { topic:'Oversight of COVID Origins', icon:'🔬', pos:'support', issueKey:'gov_transparency', issueStance:'support', text:'"The Royalty Transparency Act will allow more information to be seen by the public to ensure federal decision makers, and the policies they write, aren\'t being influenced by the royalty payments they receive."', source:{label:'paul.senate.gov', url:'https://www.paul.senate.gov'},
+      { topic:'Oversight of COVID Origins', icon:'🔬', pos:'support', issueKey:'gov_transparency', issueStance:'support', text:'As chairman of the Homeland Security and Governmental Affairs Committee, made investigating the origins of COVID-19 and pandemic-era decision-making a priority, pressing for records and referrals in what supporters call accountability and critics call politicized.', source:{label:'paul.senate.gov', url:'https://www.paul.senate.gov'},
         sources:[
           { type:"official website", label:"paul.senate.gov", link:"https://www.paul.senate.gov", excerpt:"As chairman of the Homeland Security and Governmental Affairs Committee, made investigating the origins of COVID-19 and pandemic-era decision-making a priority." },
           // ── Bookmark stance evidence (Dec 18, 2026): his official release on Senate passage of his Royalty Transparency Act, plus his own X post ──
@@ -7561,7 +7561,7 @@
           // ── Sen. Josh Hawley YouTube stance sweep (Dec 20, 2026) — extra evidence ──
           { type:"interview (YouTube, Axios AI+ Summit: \"No More Excuses\": Hawley demands action after Meta, YouTube liability rulings)", label:"YouTube — Sen. Josh Hawley | Axios AI+ Summit: \"No More Excuses\": Hawley demands action after Meta, YouTube liability rulings, Mar. 26, 2026 (at 13:18)", date:"2026-03-26", link:"https://www.youtube.com/watch?v=l__rMsICvVU&t=798", excerpt:"“That means I believe in antitrust enforcement. I hope we'll have more of it.”" }
         ] },
-      { topic:'Workers & Wages', icon:'👷', pos:'support', issueKey:'econ_workers', issueStance:'support', text:'"Most Americans today, whatever their religious beliefs, still agree that our economy should reflect our nation\'s deepest moral commitments. Scripture\'s injunctions to remember the poor, honor work, reject usury and protect the family still unite us across party and creed. Next year, Republicans would do well to remember that."', source:{label:'hawley.senate.gov', url:'https://www.hawley.senate.gov'},
+      { topic:'Workers & Wages', icon:'👷', pos:'support', issueKey:'econ_workers', issueStance:'support', text:'Has courted union workers, walked a picket line, and proposed capping credit-card interest rates at 10% — backing organized labor and a federal ceiling on consumer-lending rates.', source:{label:'hawley.senate.gov', url:'https://www.hawley.senate.gov'},
         sources:[
           // ── Facebook screenshot (Dec 20, 2026) of Hawley's Dec 19 post promoting his NYT op-ed "Republicans Need to Change Course" (hawley.senate.gov republication, Dec 17, 2026) ──
           { type:'official op-ed republication', label:'hawley.senate.gov — Hawley Op-Ed: Republican Leaders Need to Change Course (New York Times), 2026-12-17', date:'2026-12-17', link:'https://www.hawley.senate.gov/hawley-op-ed-republican-leaders-need-to-change-course/', excerpt:'“We must start by rebuilding the kind of economy in which working people can afford a home, kids and a decent family life on one wage. This is the politically wise thing to do. But above all, it’s a moral imperative.”', weight:'strong' },
@@ -7591,7 +7591,7 @@
       // ── Recent action (Batch 16, July 2026, verified) ──
       { topic:'Opposed the AI Moratorium', icon:'🤖', pos:'support', issueKey:'states_federal_power', issueStance:'support', text:'Opposed a proposed decade-long federal pause on state artificial-intelligence laws, calling it "really terrible policy" and saying states should be able to "try out different regimes that they think will work for their state" to protect consumers and children.', evidence:'Interview during the 2025 budget debate, in which he said the provision would reach the President\'s desk only over what he called firm opposition from him.', source:{label:'NOTUS', url:'https://www.notus.org/technology/senate-reconciliation-bill-ai-regulation-moratorium-hawley'} },
       // ── Recent action (Batch 17, July 2026, verified) ──
-      { topic:'Capping Credit-Card Interest', icon:'💳', pos:'support', issueKey:'econ_workers', issueStance:'support', text:'"Congress can also ease the burden of crushing credit card interest rates. … With rates hovering at a stunning 22 percent, we see more and more families trapped in a debt cycle that suppresses household spending and erodes quality of life. Mr. Trump has rightly proposed a 10 percent cap on these usurious rates. Many Democrats agree. I say let\'s get that done and deliver relief to over 100 million Americans in debt."', evidence:'Introduced a bipartisan 10% credit-card interest-rate cap with Sen. Sanders (2025).', source:{label:'hawley.senate.gov', url:'https://www.hawley.senate.gov'},
+      { topic:'Capping Credit-Card Interest', icon:'💳', pos:'support', issueKey:'econ_workers', issueStance:'support', text:'Teamed with Sen. Bernie Sanders in 2025 on a bipartisan bill to cap credit-card interest rates at 10%, an unusual left-right alliance reflecting his populist break with free-market orthodoxy on consumer finance.', evidence:'Introduced a bipartisan 10% credit-card interest-rate cap with Sen. Sanders (2025).', source:{label:'hawley.senate.gov', url:'https://www.hawley.senate.gov'},
         sources:[
           // ── Facebook screenshot (Dec 20, 2026) of Hawley's Dec 19 post promoting his NYT op-ed "Republicans Need to Change Course" (hawley.senate.gov republication, Dec 17, 2026) ──
           { type:'official op-ed republication', label:'hawley.senate.gov — Hawley Op-Ed: Republican Leaders Need to Change Course (New York Times), 2026-12-17', date:'2026-12-17', link:'https://www.hawley.senate.gov/hawley-op-ed-republican-leaders-need-to-change-course/', excerpt:'“Congress can also ease the burden of crushing credit card interest rates. … With rates hovering at a stunning 22 percent, we see more and more families trapped in a debt cycle that suppresses household spending and erodes quality of life. Mr. Trump has rightly proposed a 10 percent cap on these usurious rates. Many Democrats agree. I say let’s get that done and deliver relief to over 100 million Americans in debt.”', weight:'strong' },
@@ -7602,7 +7602,7 @@
         ] },
       // ── Dec 2026 NYT op-ed "Republicans Need to Change Course" (Facebook screenshot Dec 20, 2026; hawley.senate.gov, Dec 17, 2026) — new topic cards ──
       { topic:'First Union Contracts', icon:'🤝', pos:'support', issueKey:'union_rights', issueStance:'support',
-        text:'"puts a shot clock on getting a first contract done, enhancing bargaining power for labor."',
+        text:'Calls for "the first bipartisan labor bill in decades" and points to his Faster Labor Contracts Act, which passed the House in 2026 and "puts a shot clock on getting a first contract done, enhancing bargaining power for labor."',
         evidence:'New York Times op-ed "Josh Hawley: Republicans Need to Change Course," republished in full on hawley.senate.gov, December 17, 2026. The Faster Labor Contracts Act would require employers to begin bargaining within 10 days after workers vote to unionize, with mediation and then binding arbitration if no first contract is reached.',
         source:{label:'hawley.senate.gov — op-ed, December 17, 2026', url:'https://www.hawley.senate.gov/hawley-op-ed-republican-leaders-need-to-change-course/'},
         sources:[
@@ -7612,7 +7612,7 @@
           { type:"interview (YouTube, Better Bad Ideas w/Sean O'Brien | Ep. 2: Senator Josh Hawley)", label:"YouTube — Sen. Josh Hawley | Better Bad Ideas w/Sean O'Brien | Ep. 2: Senator Josh Hawley, Jan. 22, 2025 (at 51:53)", date:"2025-01-22", link:"https://www.youtube.com/watch?v=12zT582IjU8&t=3113", excerpt:"“it's things like let's protect collective bargaining rights”" }
         ] },
       { topic:'Pro-Family Economy', icon:'🍼', pos:'support', issueKey:'family_support', issueStance:'support',
-        text:'"Scripture\'s injunctions to remember the poor, honor work, reject usury and protect the family still unite us across party and creed."',
+        text:'Says being pro-family today "means fighting for an economy in which couples can afford to get married and start a family on a single income," and that Scripture’s call to protect the family still unites Americans across party and creed.',
         evidence:'New York Times op-ed "Josh Hawley: Republicans Need to Change Course," republished in full on hawley.senate.gov, December 17, 2026.',
         source:{label:'hawley.senate.gov — op-ed, December 17, 2026', url:'https://www.hawley.senate.gov/hawley-op-ed-republican-leaders-need-to-change-course/'},
         sources:[
@@ -8284,7 +8284,7 @@
         source:{label:'crockett.house.gov', url:'https://crockett.house.gov'} },
     ],
     khanna: [ // Ro Khanna — 🏛 U.S. Representative (D-CA)
-      { topic:'Paper Trails & Risk-Limiting Audits', icon:'🗳', pos:'support', issueKey:'election_security', issueStance:'support', text:'"Securing our democracy is not a partisan project."', evidence:'Washington Post op-ed, March 26, 2019, reposted on his House site.', source:{label:'khanna.house.gov', url:'https://khanna.house.gov/media/editorials/it-s-time-secure-2020-election'} },
+      { topic:'Paper Trails & Risk-Limiting Audits', icon:'🗳', pos:'support', issueKey:'election_security', issueStance:'support', text:'Co-wrote an op-ed with Michael McFaul and Alex Stamos arguing "we must act quickly and boldly to enhance the cybersecurity of our" election infrastructure, and backing requirements for "unhackable paper trails" and "risk-limiting audits across the United States." His framing: "Securing our democracy is not a partisan project."', evidence:'Washington Post op-ed, March 26, 2019, reposted on his House site.', source:{label:'khanna.house.gov', url:'https://khanna.house.gov/media/editorials/it-s-time-secure-2020-election'} },
       { topic:'Barriers to the Ballot', icon:'🗳', pos:'support', issueKey:'voting_access', issueStance:'support', text:'Co-authored an op-ed arguing that attacks on the right to the ballot "target communities of color, but also suppress the votes of women, people with disabilities, students, and the poor," and pressing the Senate to act: "we can\'t wait for another election cycle... to stop the American people from being denied the right to the ballot."', evidence:'Op-ed with Rev. William Barber, September 22, 2022.', source:{label:'khanna.house.gov', url:'https://khanna.house.gov/media/editorials/congress-has-duty-act-voting-rights-inequality-issues-ahead-midterms'},
         sources:[
           // ── Word vs Action pairing (Dec 20, 2026): official House roll calls, each checked against the clerk.house.gov roll-call XML ──
@@ -8704,7 +8704,7 @@
         ] },
       // ── Drug & Vaccine Liability (Dec 18, 2026): official House press release ──
       { topic:"Drug & Vaccine Liability", icon:"⚖️", pos:"support", issueKey:"pharma_liability", issueStance:"support", claim:'campaign',
-        text:"\"The PREP Act is medical malpractice martial law... Americans deserve the right to seek justice when injured by government-mandated products. The PREP Repeal Act will restore that right.\"",
+        text:"Introduced the PREP Repeal Act (H.R. 4388) to repeal federal PREP Act liability immunity for pandemic products: “The PREP Act is medical malpractice martial law... Americans deserve the right to seek justice when injured by government-mandated products. The PREP Repeal Act will restore that right.”",
         evidence:"Introduced H.R. 4388 on July 15, 2025 (referred to House Energy and Commerce; no floor vote yet) and cosponsored H.R. 1432 (LIABLE Act).",
         detail:"Campaign claim, not a vote — massie.house.gov — official press release, 2025-07-15.",
         source:{label:"massie.house.gov — official press release, 2025-07-15", url:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395737"},
@@ -8845,7 +8845,7 @@
         ] },
       { topic:"Congress as a Check on the Executive", icon:"⚖️", pos:"support", issueKey:"checks_balances", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"massie|checks_balances|gt-103",
-        text:"\"He is abusing the power of his office to ignore congressional war powers resolutions, to kidnap foreign leaders, and to intimidate critics of the Trump administration by retaliating against them for exercising…\"",
+        text:"Official press release: “He is abusing the power of his office to ignore congressional war powers resolutions, to kidnap foreign leaders, and to intimidate critics of the Trump administration by retaliating against them for exercising…”",
         detail:"Campaign claim, not a vote — massie.house.gov — official press release, 2026-09-15.",
         source:{label:"massie.house.gov — official press release, 2026-09-15", url:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395853"},
         sources:[
@@ -8916,9 +8916,9 @@
         ] },
       { topic:"Cut Federal Spending & Waste", icon:"✂️", pos:"support", issueKey:"cut_spending", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"massie|cut_spending|gt-086",
-        text:"\"Fix the Broken Appropriations Process … Congress has recklessly given up its Constitutionally delegated\"",
+        text:"\"We should write, debate, amend, and pass 12 separate appropriations bills as the law prescribes, so that if any one bill fails to pass, only 1/12th of the Federal government shuts down.\"",
         detail:"Campaign claim, not a vote — thomasmassie.com — campaign site.",
-        source:{label:"thomasmassie.com — campaign site", url:"https://www.thomasmassie.com/"},
+        source:{"label":"massie.house.gov","url":"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395231"},
         sources:[
           { type:"official House issues page (section)", label:"massie.house.gov — official House issues page", date:null, link:"https://massie.house.gov/issues/issue/?IssueID=112042", excerpt:"\"To learn more about my views on federal spending and the national debt, please contact my office.\"", weight:"mention" },
           { type:"campaign site (homepage issues section)", label:"thomasmassie.com — campaign site", date:null, link:"https://www.thomasmassie.com/", excerpt:"\"Fix the Broken Appropriations Process\" ... \"Congress has recklessly given up its Constitutionally delegated “power of the purse.” I’ve urged Speakers Boehner, Ryan, and Pelosi, McCarthy, and Johnson to return to regular order, and I have voted against every single one of their Omnibus funding bills they have passed.\"", weight:"strong" },
@@ -8944,7 +8944,7 @@
         ] },
       { topic:"America First Foreign Aid & Commitments", icon:"🌐", pos:"support", issueKey:"america_first_fp", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"massie|america_first_fp|gt-090",
-        text:"\"All American foreign aid programs should be ended, and that money should remain in the United States. Stopping the flow of Americans' tax dollars to foreign countries that fund abortions is a good first step to…\"",
+        text:"Official press release: “All American foreign aid programs should be ended, and that money should remain in the United States. Stopping the flow of Americans' tax dollars to foreign countries that fund abortions is a good first step to…”",
         detail:"Campaign claim, not a vote — massie.house.gov — official press release, 2025-09-11.",
         source:{label:"massie.house.gov — official press release, 2025-09-11", url:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395756"},
         sources:[
@@ -8971,7 +8971,7 @@
         ] },
       { topic:"Medical Freedom", icon:"🩺", pos:"support", issueKey:"medical_freedom", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"massie|medical_freedom|gt-094",
-        text:"\"So, why do we subject visitors who want to see their families to this COVID-19 double standard? The CDC's unscientific mandate is separating too many people from their families and has been doing so for far too…\"",
+        text:"Official press release: “So, why do we subject visitors who want to see their families to this COVID-19 double standard? The CDC's unscientific mandate is separating too many people from their families and has been doing so for far too…”",
         detail:"Campaign claim, not a vote — massie.house.gov — official press release, 2023-01-12.",
         source:{label:"massie.house.gov — official press release, 2023-01-12", url:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395511"},
         sources:[
@@ -9010,7 +9010,7 @@
         ] },
       { topic:"Privacy & Big-Tech Accountability", icon:"🔒", pos:"support", issueKey:"privacy_rights", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"massie|privacy_rights|gt-093",
-        text:"\"Defend the Constitution The Government has no right to be snooping without a warrant through your digital records and communications any more than they do through your filing cabinet at home.\"",
+        text:"Campaign site: “Defend the Constitution The Government has no right to be snooping without a warrant through your digital records and communications any more than they do through your filing cabinet at home.”",
         detail:"Campaign claim, not a vote — thomasmassie.com — campaign site.",
         source:{label:"thomasmassie.com — campaign site", url:"https://www.thomasmassie.com/"},
         sources:[
@@ -9036,7 +9036,7 @@
         ] },
       { topic:"Further U.S. Aid to Ukraine", icon:"🇺🇦", pos:"oppose", issueKey:"ukraine_aid", issueStance:"oppose", claim:'campaign',
         position:"oppose", status:'active', groundTruth:"massie|ukraine_aid|gt-002",
-        text:"\"Well, it's certainly the case that I don't want to send more aid to Ukraine.\"",
+        text:"Interview: “Well, it's certainly the case that I don't want to send more aid to Ukraine.”",
         detail:"Campaign claim, not a vote — responsiblestatecraft.org — interview, 2024-09-24.",
         source:{label:"responsiblestatecraft.org — interview, 2024-09-24", url:"https://responsiblestatecraft.org/massie-ukraine-casualty-numbers/"},
         sources:[
@@ -9270,7 +9270,7 @@
         ] },
       // ── Thomas Massie stance cards, Batch 2 (Dec 18, 2026) ──
       { topic:"D.C. Self-Rule (Home Rule)", icon:"🏛️", pos:"oppose", issueKey:"dc_home_rule", issueStance:"oppose", claim:'campaign',
-        text:"\"Congress has the authority to legislate in this area pursuant to Article I, Section 8, Clause 17 of the Constitution,\"",
+        text:"He introduced an amendment to block the District of Columbia from using funds to enforce its firearms registration and related gun laws, saying “Congress has the authority to legislate in this area pursuant to Article I, Section 8, Clause 17 of the Constitution,” and later introduced the D.C. Personal Protection Reciprocity Act to let out-of-state permit holders carry in D.C.",
         detail:"Campaign claim, not a vote — massie.house.gov — official press release, 2014-07-24.",
         source:{label:"massie.house.gov — official press release, 2014-07-24", url:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395146"},
         sources:[
@@ -9303,7 +9303,7 @@
         ] },
       // ── Thomas Massie stance cards, Batch 2 (Dec 18, 2026) ──
       { topic:"Strategic Engagement", icon:"⚖️", pos:"oppose", issueKey:"foreign_balance", issueStance:"oppose", claim:'campaign',
-        text:"\"America should not be the world's security blanket—especially when wealthy countries refuse to pay for their own defense.\"",
+        text:"His NATO Act would require the President to notify NATO of U.S. withdrawal; he said: “We should withdraw from NATO and use that money to defend our own country, not socialist countries,” and “America should not be the world’s security blanket—especially when wealthy countries refuse to pay for their own defense.”",
         detail:"Campaign claim, not a vote — massie.house.gov — official press release, 2025-12-09.",
         source:{label:"massie.house.gov — official press release, 2025-12-09", url:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395782"},
         sources:[
@@ -11014,9 +11014,9 @@
         ] },
       { topic:"Climate Action & Clean Energy", icon:"🌱", pos:"support", issueKey:"climate_action", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"sanders|climate_action|gt-110",
-        text:"\"Solar for All means lower utility bills, many thousands of good-paying jobs and real action to address the existential threat of climate change.\"",
+        text:"\"In the richest country in the history of the world, it is unacceptable that our nation's public housing is in a state of chronic disrepair. It is unacceptable that hundreds of millions of Americans are facing the disastrous impacts of climate change while the fossil fuel industry makes huge profits.\"",
         detail:"Campaign claim, not a vote — sanders.senate.gov — press release, 2025-08-05.",
-        source:{label:"sanders.senate.gov — press release, 2025-08-05", url:"https://www.sanders.senate.gov/press-releases/news-sanders-statement-on-trump-canceling-7-billion-for-solar-for-all/"},
+        source:{"label":"sanders.senate.gov","url":"https://www.sanders.senate.gov/press-releases/news-sanders-ocasio-cortez-ramirez-reintroduce-the-green-new-deal-for-public-housing-act/"},
         sources:[
           { type:"press release (own Senate office, statement, sanders.senate.gov)", label:"sanders.senate.gov — press release, 2025-08-05", date:"2025-08-05", link:"https://www.sanders.senate.gov/press-releases/news-sanders-statement-on-trump-canceling-7-billion-for-solar-for-all/", excerpt:"\"Solar for All means lower utility bills, many thousands of good-paying jobs and real action to address the existential threat of climate change.\" ... \"We will fight back to preserve this enormously important program.\"", weight:"strong" },
           { type:"press release (own Senate office, statement, sanders.senate.gov)", label:"sanders.senate.gov — press release, 2025-07-13", date:"2025-07-13", link:"https://www.sanders.senate.gov/press-releases/news-sanders-no-mr-president-climate-change-is-not-a-hoax/", excerpt:"\"In the midst of everything else going on, it’s easy to ignore the extraordinary planetary crisis we face from climate change. But we just can’t allow ourselves to do that.\"", weight:"strong" },
@@ -11028,7 +11028,7 @@
         position:"support", status:'active', groundTruth:"sanders|edu_college_cost|gt-111",
         text:"\"We are going to make public colleges and universities tuition free so that working class students can succeed and are not burdened with a lifetime of debt.\"",
         detail:"Campaign claim, not a vote — sanders.senate.gov — press release, 2025-05-21.",
-        source:{label:"sanders.senate.gov — press release, 2025-05-21", url:"https://www.sanders.senate.gov/press-releases/news-sanders-jayapal-colleagues-introduce-bill-to-make-public-colleges-and-universities-tuition-free/"},
+        source:{"label":"sanders.senate.gov — press release, 2025-05-21","url":"https://www.sanders.senate.gov/press-releases/news-sanders-jayapal-colleagues-introduce-bill-to-make-public-colleges-and-universities-tuition-free/"},
         sources:[
           { type:"press release (own Senate office, sanders.senate.gov)", label:"sanders.senate.gov — press release, 2025-05-21", date:"2025-05-21", link:"https://www.sanders.senate.gov/press-releases/news-sanders-jayapal-colleagues-introduce-bill-to-make-public-colleges-and-universities-tuition-free/", excerpt:"\"We are going to make public colleges and universities tuition free so that working class students can succeed and are not burdened with a lifetime of debt.\"", weight:"strong" },
           { type:"press release (own Senate office, sanders.senate.gov)", label:"sanders.senate.gov — press release, 2023-06-14", date:"2023-06-14", link:"https://www.sanders.senate.gov/press-releases/news-sanders-jayapal-and-colleagues-introduce-legislation-to-make-college-tuition-and-debt-free-for-working-families/", excerpt:"\"Today, this country tells young people to get the best education they can, and then saddles them for decades with crushing student loan debt. To my mind, that does not make any sense whatsoever,\" ... \"In the wealthiest country in the history of the world, a higher education should be a right for all, not a privilege for the few.\"", weight:"strong" },
@@ -11068,7 +11068,7 @@
         ] },
       { topic:"Peace Through Strength", icon:"🦅", pos:"oppose", issueKey:"strong_defense", issueStance:"oppose", claim:'campaign',
         position:"oppose", status:'active', groundTruth:"sanders|strong_defense|gt-117",
-        text:"\"Congress comes together, Democrats and Republicans, with minimal debate to support an exploding Pentagon budget which is now higher than the next 13 nations combined, and represents more than half of our discretionary…\"",
+        text:"Press release: “Congress comes together, Democrats and Republicans, with minimal debate to support an exploding Pentagon budget which is now higher than the next 13 nations combined, and represents more than half of our discretionary…” On The Weekly Show with Jon Stewart, December 5, 2024, he said, “the defense budget is bloated that many of the major defense contractors engage in fraud and waste massive cost overruns all right I have legislation in to cut military spending by 10%”",
         detail:"Campaign claim, not a vote — sanders.senate.gov — press release, 2021-11-17.",
         source:{label:"sanders.senate.gov — press release, 2021-11-17", url:"https://www.sanders.senate.gov/press-releases/prepared-remarks-sanders-senate-floor-speech-on-defense-spending-bill/"},
         sources:[
@@ -11099,7 +11099,7 @@
         ] },
       { topic:"Protect Reproductive Rights", icon:"✊", pos:"support", issueKey:"pro_choice", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"sanders|pro_choice|gt-118",
-        text:"\"In the year 2022 they have made the outrageous and reactionary assertion that women in our country should not be able to control their own bodies. This decision cannot be allowed to stand.\"",
+        text:"Press release: “In the year 2022 they have made the outrageous and reactionary assertion that women in our country should not be able to control their own bodies. This decision cannot be allowed to stand.” On This Past Weekend w/ Theo Von #524, August 13, 2024, he said, “women have a right to control their own bodies. All right. I don't want as a man somebody saying, \"Oh, Bernie, you know, you can't have a vasectomy. You can't do this. You can't.\" My business, not the governments.”",
         detail:"Campaign claim, not a vote — sanders.senate.gov — press release, 2022-06-24.",
         source:{label:"sanders.senate.gov — press release, 2022-06-24", url:"https://www.sanders.senate.gov/press-releases/news-sanders-calls-for-end-of-filibuster-to-codify-right-to-abortion/"},
         sources:[
@@ -11120,9 +11120,9 @@
         ] },
       { topic:"Protect American Jobs", icon:"🏭", pos:"support", issueKey:"econ_trade", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"sanders|econ_trade|gt-115",
-        text:"\"Targeted tariffs can be a powerful tool to stop corporations from outsourcing American jobs.\"",
+        text:"\"In my view, a re-negotiated NAFTA must stop the outsourcing of U.S. jobs, end the destructive race to the bottom, protect the environment, and lower the outrageously high price of prescription drugs.\"",
         detail:"Campaign claim, not a vote — sanders.senate.gov — press release, 2025-04-09.",
-        source:{label:"sanders.senate.gov — press release, 2025-04-09", url:"https://www.sanders.senate.gov/press-releases/news-sanders-statement-on-trump-tariff-announcement/"},
+        source:{"label":"sanders.senate.gov","url":"https://www.sanders.senate.gov/press-releases/sanders-statement-on-nafta-replacement/"},
         sources:[
           { type:"press release (own Senate office, statement, sanders.senate.gov)", label:"sanders.senate.gov — press release, 2025-04-09", date:"2025-04-09", link:"https://www.sanders.senate.gov/press-releases/news-sanders-statement-on-trump-tariff-announcement/", excerpt:"\"Targeted tariffs can be a powerful tool to stop corporations from outsourcing American jobs.\" ... \"But Trump’s chaotic across-the-board tariffs are not the way to do it.\" ... \"We need a coherent trade policy that puts working people first.\"", weight:"strong" },
           { type:"press release (own Senate office, prepared floor remarks, sanders.senate.gov)", label:"sanders.senate.gov — press release, 2020-01-15", date:"2020-01-15", link:"https://www.sanders.senate.gov/press-releases/sanders-opposes-trumps-usmca-full-statement/", excerpt:"\"There is no doubt in my mind that we need to fundamentally rewrite our disastrous trade agreements and create and protect good-paying American jobs, to improve the environment and combat climate change, and to stop the destructive race to the bottom.\"", weight:"strong" },
@@ -11152,7 +11152,7 @@
         ] },
       { topic:"Expand Healthcare Access", icon:"🏥", pos:"support", issueKey:"healthcare", issueStance:"support", claim:'campaign',
         position:"support", status:'active', groundTruth:"sanders|healthcare|gt-003",
-        text:"\"Every individual who is a resident of the United States is entitled to benefits for health care items and services under this Act.\"",
+        text:"Official press release: “today introduced the Medicare for All Act … health care is a human right, not a privilege and that we must end the international embarrassment of the United States being the only major country on earth that does…”",
         detail:"Campaign claim, not a vote — sanders.senate.gov — official press release, 2025-04-29.",
         source:{label:"sanders.senate.gov — official press release, 2025-04-29", url:"https://www.sanders.senate.gov/press-releases/news-sanders-jayapal-dingell-hundreds-of-health-care-workers-introduce-medicare-for-all/"},
         sources:[
@@ -11162,7 +11162,7 @@
         ] },
       { topic:"U.S. Military Support for Israel", icon:"🇮🇱", pos:"mixed", issueKey:"israel_military_aid", issueStance:"mixed", claim:'campaign',
         position:"mixed", status:'active', groundTruth:"sanders|israel_military_aid|gt-006",
-        text:"\"these resolutions are aimed at offensive weapons that have been used to devastating effect against civilians in Gaza and Lebanon. They would not affect any of the systems Israel uses to defend itself from incoming attacks.\"",
+        text:"U.S. military support for Israel: opposes certain offensive arms sales; leaves defensive systems alone and affirms Israel's right to self-defense. On FLAGRANT, May 19, 2025, he said, “I introduced legislation to say we're going to block the sale of certain military weaponry to Israel. I got 15 Democrats to support me. I got zero Republicans.”",
         detail:"Campaign claim, not a vote — sanders.senate.gov — floor speech, 2024-11-20.",
         source:{label:"sanders.senate.gov — floor speech, 2024-11-20", url:"https://www.sanders.senate.gov/press-releases/prepared-remarks-sanders-speech-on-senate-vote-to-block-offensive-arms-sales-to-israel/"},
         sources:[
@@ -11524,7 +11524,7 @@
       // medical_freedom, health_balance, gov_waste), so each lights up a comparison
       // surface the originals do not reach. Every topic string stays distinct, which
       // is what findStance() needs to keep all eleven cards reachable.
-      { topic:'Chronic Disease & Food', icon:'🥗', pos:'support', issueKey:'healthcare_costs', issueStance:'support', text:'"Make America Healthy Again"', evidence:'Confirmed HHS Secretary in February 2025; launched the MAHA initiative.', source:{label:'HHS — Make America Healthy Again', url:'https://www.hhs.gov/'},
+      { topic:'Chronic Disease & Food', icon:'🥗', pos:'support', issueKey:'healthcare_costs', issueStance:'support', text:'Built HHS around a "Make America Healthy Again" agenda targeting chronic disease, ultra-processed foods, and additives — pressing food makers to drop certain synthetic dyes and reorienting nutrition guidance.', evidence:'Confirmed HHS Secretary in February 2025; launched the MAHA initiative.', source:{label:'HHS — Make America Healthy Again', url:'https://www.hhs.gov/'},
         sources:[
       // ── Sec. Robert F. Kennedy Jr. YouTube stance sweep (Dec 20, 2026) — extra evidence ──
           { type:"interview (YouTube, This Past Weekend w/ Theo Von #639: Robert F. Kennedy Jr.)", label:"YouTube — Sec. Robert F. Kennedy Jr. | This Past Weekend w/ Theo Von #639: Robert F. Kennedy Jr., Feb. 12, 2026 (at 45:21)", date:"2026-02-12", link:"https://www.youtube.com/watch?v=yp8z-IaUmD0&t=2721", excerpt:"“70% of the food that our kids eat is ultra-processed food and it's just poison.”" }
@@ -12256,19 +12256,19 @@
         text:'States that "private property is a foundational, God-given right and essential to individual liberty," and puts protecting it at the center of her platform.',
         evidence:'Campaign issues page.', source:{label:'electjackielarson.com', url:'https://www.electjackielarson.com/issues'} },
       { topic:'Water & Farmland', icon:'💧', pos:'support', issueKey:'water', issueStance:'support',
-        text:'"Water rights and working farms are part of Utah\'s heritage and economic strength."',
+        text:'Campaigns on safeguarding water and agriculture: "Water rights and working farms are part of Utah\'s heritage and economic strength."',
         evidence:'Campaign issues page.', source:{label:'electjackielarson.com', url:'https://www.electjackielarson.com/issues'} },
       { topic:'Growth & Local Control', icon:'🏘', pos:'support', issueKey:'lands_local', issueStance:'support',
         text:'"must serve the people who already live here, not outside interests or top-down mandates."',
         evidence:'Campaign issues page.', source:{label:'electjackielarson.com', url:'https://www.electjackielarson.com/issues'} },
       { topic:'Spending & Accountability', icon:'🧹', pos:'support', issueKey:'gov_waste', issueStance:'support',
-        text:'"Government must live within its means and remain accountable to the people."',
+        text:'Runs on fiscal restraint under a plain standard: "Government must live within its means and remain accountable to the people."',
         evidence:'Campaign issues page.', source:{label:'electjackielarson.com', url:'https://www.electjackielarson.com/issues'} },
       { topic:'Parental Authority in Education', icon:'👪', pos:'support', issueKey:'edu_parental', issueStance:'support',
         text:'Backs strong public education paired with parental choice and local accountability, holding that "parents are the primary authority in the upbringing and education of their children."',
         evidence:'Campaign issues page.', source:{label:'electjackielarson.com', url:'https://www.electjackielarson.com/issues'} },
       { topic:'Families & Communities', icon:'👨‍👩‍👧', pos:'support', issueKey:'family_support', issueStance:'support',
-        text:'"A free society depends on strong families and morally grounded communities."',
+        text:'Frames family policy as a civic question: "A free society depends on strong families and morally grounded communities."',
         evidence:'Campaign issues page.', source:{label:'electjackielarson.com', url:'https://www.electjackielarson.com/issues'} },
     ],
     jeneanne_lock: [ // Jeneanne Lock — Utah House District 21 (2026 Democratic candidate, community organizer)
@@ -12900,7 +12900,7 @@
     josh_turek: [ // Josh Turek — U.S. Senate (Iowa) — elected Nov. 3, 2026; campaign claims only, no voting record
       { topic:'Restore Medicaid Funding', icon:'🏥', pos:'support', issueKey:'healthcare', issueStance:'support', claim:'campaign', text:'Turek pledged to "restore full funding for Medicaid" for Iowans at risk from the 2025 budget law and to protect and expand the Affordable Care Act.',
         detail:'Campaign claim, not a vote — Josh Turek for Iowa — Platform.', source:{label:'Josh Turek for Iowa — Platform', url:'https://turek4iowa.com/platform/'} },
-      { topic:'End Chaotic Tariffs', icon:'💵', pos:'support', issueKey:'tariffs_prices', issueStance:'support', claim:'campaign', text:'"chaotic tariffs that are sending farms toward a 1980s-style farm crisis."',
+      { topic:'End Chaotic Tariffs', icon:'💵', pos:'support', issueKey:'tariffs_prices', issueStance:'support', claim:'campaign', text:'Turek called for ending the "chaotic tariffs that are sending farms toward a 1980s-style farm crisis."',
         detail:'Campaign claim, not a vote — Josh Turek for Iowa — Platform.', source:{label:'Josh Turek for Iowa — Platform', url:'https://turek4iowa.com/platform/'} },
       { topic:'Congressional Stock Trading Ban', icon:'🚫', pos:'support', issueKey:'stock_trading_ban', issueStance:'support', claim:'campaign', text:'Turek pledged to "ban Members of Congress and their spouses from trading stock."',
         detail:'Campaign claim, not a vote — Josh Turek for Iowa — Platform.', source:{label:'Josh Turek for Iowa — Platform', url:'https://turek4iowa.com/platform/'} },
@@ -12922,15 +12922,15 @@
         detail:'Campaign claim, not a vote — Troy Jackson for Maine — Priorities.', source:{label:'Troy Jackson for Maine — Priorities', url:'https://www.jacksonformaine.com/priorities'} },
     ],
     juliana_stratton: [ // Juliana Stratton — U.S. Senate (Illinois) — elected Nov. 3, 2026; campaign claims only, no voting record
-      { topic:'End the Trade War', icon:'💵', pos:'support', issueKey:'tariffs_prices', issueStance:'support', claim:'campaign', text:'"Ending Trump\'s Trade War and Tax on Working Families"',
+      { topic:'End the Trade War', icon:'💵', pos:'support', issueKey:'tariffs_prices', issueStance:'support', claim:'campaign', text:'Stratton listed "Ending Trump\'s Trade War and Tax on Working Families" among her Senate priorities for making life more affordable.',
         detail:'Campaign claim, not a vote — Juliana Stratton for Senate — Priorities.', source:{label:'Juliana Stratton for Senate — Priorities', url:'https://www.julianastratton.com/issues'} },
-      { topic:'Medicare for All', icon:'🏥', pos:'support', issueKey:'healthcare', issueStance:'support', claim:'campaign', text:'"Securing Medicare for All"',
+      { topic:'Medicare for All', icon:'🏥', pos:'support', issueKey:'healthcare', issueStance:'support', claim:'campaign', text:'Stratton named "Securing Medicare for All" as a top Senate priority.',
         detail:'Campaign claim, not a vote — Juliana Stratton for Senate — Priorities.', source:{label:'Juliana Stratton for Senate — Priorities', url:'https://www.julianastratton.com/issues'} },
       { topic:'Middle-Class Tax Cut', icon:'💵', pos:'support', issueKey:'tax_middle_class', issueStance:'support', claim:'campaign', text:'Stratton backs a tax cut for the middle class funded by a tax increase on those making more than a million dollars a year.',
         detail:'Campaign claim, not a vote — Juliana Stratton for Senate — Priorities.', source:{label:'Juliana Stratton for Senate — Priorities', url:'https://www.julianastratton.com/issues'} },
       { topic:'$25 Minimum Wage', icon:'🛠', pos:'support', issueKey:'econ_workers', issueStance:'support', claim:'campaign', text:'Stratton pledged to fight for a $25 minimum wage.',
         detail:'Campaign claim, not a vote — Juliana Stratton for Senate — Priorities.', source:{label:'Juliana Stratton for Senate — Priorities', url:'https://www.julianastratton.com/issues'} },
-      { topic:'Common Sense Gun Safety', icon:'🦺', pos:'support', issueKey:'gun_safety', issueStance:'support', claim:'campaign', text:'"Passing Common Sense Gun Safety Laws"',
+      { topic:'Common Sense Gun Safety', icon:'🦺', pos:'support', issueKey:'gun_safety', issueStance:'support', claim:'campaign', text:'Stratton listed "Passing Common Sense Gun Safety Laws" among her Senate priorities.',
         detail:'Campaign claim, not a vote — Juliana Stratton for Senate — Priorities.', source:{label:'Juliana Stratton for Senate — Priorities', url:'https://www.julianastratton.com/issues'} },
     ],
     adam_hamilton: [ // Adam Hamilton — U.S. Senate (Kansas) — elected Nov. 3, 2026; campaign claims only, no voting record
@@ -12960,7 +12960,7 @@
     zach_dembo: [ // Zach Dembo — U.S. House (Kentucky 6th District) — elected Nov. 3, 2026; campaign claims only, no voting record
       { topic:'Tariffs and Prices', icon:'💵', pos:'support', issueKey:'tariffs_prices', issueStance:'support', claim:'campaign', text:'Calls tariffs "just taxes on our businesses," saying they hurt small businesses while working families can\'t afford groceries and the middle class is squeezed.',
         detail:'Campaign claim, not a vote — Zach Dembo for Congress — Priorities.', source:{label:'Zach Dembo for Congress — Priorities', url:'https://zachdembo.com/priorities/'} },
-      { topic:'Protect Medicaid', icon:'🏥', pos:'support', issueKey:'healthcare', issueStance:'support', claim:'campaign', text:'"hurts families, threatens our hospitals, and eliminates good-paying jobs."',
+      { topic:'Protect Medicaid', icon:'🏥', pos:'support', issueKey:'healthcare', issueStance:'support', claim:'campaign', text:'Notes one in three Kentuckians rely on Medicaid and says cutting it "hurts families, threatens our hospitals, and eliminates good-paying jobs."',
         detail:'Campaign claim, not a vote — Zach Dembo for Congress — Priorities.', source:{label:'Zach Dembo for Congress — Priorities', url:'https://zachdembo.com/priorities/'} },
       { topic:'Living Wage', icon:'🛠', pos:'support', issueKey:'econ_workers', issueStance:'support', claim:'campaign', text:'Says "everyone should make a living wage of at least $15 an hour," pointing to underpaid teachers, farmers, and custodians.',
         detail:'Campaign claim, not a vote — Zach Dembo for Congress — Priorities.', source:{label:'Zach Dembo for Congress — Priorities', url:'https://zachdembo.com/priorities/'} },
@@ -13063,15 +13063,15 @@
     // inferred from party. The set, each source and each race call are recorded in
     // db/newly-elected-state-legislative-stated-2026-11.json.
     theresa_brooks: [ // Theresa Brooks — Michigan State Senate (District 9) — elected Nov. 3, 2026; campaign claims only, no voting record
-      { topic:'Protect Access to Health Care', icon:'🏥', pos:'support', issueKey:'healthcare', issueStance:'support', claim:'campaign', text:'"Protect Access to Quality Health Care"',
+      { topic:'Protect Access to Health Care', icon:'🏥', pos:'support', issueKey:'healthcare', issueStance:'support', claim:'campaign', text:'Brooks lists "Protect Access to Quality Health Care" among the priorities she says she will fight for as State Senator.',
         detail:'Campaign claim, not a vote — Dr. Theresa Brooks for Senate — Priorities.', source:{label:'Dr. Theresa Brooks for Senate — Priorities', url:'https://www.drbrooksforsenate.com/issues'} },
-      { topic:'Prescription Costs', icon:'💉', pos:'support', issueKey:'health_drug_prices', issueStance:'support', claim:'campaign', text:'"Make Prescription Medications More Affordable"',
+      { topic:'Prescription Costs', icon:'💉', pos:'support', issueKey:'health_drug_prices', issueStance:'support', claim:'campaign', text:'Brooks lists "Make Prescription Medications More Affordable" as a campaign priority.',
         detail:'Campaign claim, not a vote — Dr. Theresa Brooks for Senate — Priorities.', source:{label:'Dr. Theresa Brooks for Senate — Priorities', url:'https://www.drbrooksforsenate.com/issues'} },
       { topic:'Child Care Costs', icon:'🧸', pos:'support', issueKey:'child_care', issueStance:'support', claim:'campaign', text:'Under child care, Brooks pledges to "Ease the Financial Burden of Care for Families."',
         detail:'Campaign claim, not a vote — Dr. Theresa Brooks for Senate — Priorities.', source:{label:'Dr. Theresa Brooks for Senate — Priorities', url:'https://www.drbrooksforsenate.com/issues'} },
-      { topic:'Strong Schools', icon:'🍎', pos:'support', issueKey:'public_schools', issueStance:'support', claim:'campaign', text:'"Invest in Strong Schools and Modern Infrastructure"',
+      { topic:'Strong Schools', icon:'🍎', pos:'support', issueKey:'public_schools', issueStance:'support', claim:'campaign', text:'Brooks lists "Invest in Strong Schools and Modern Infrastructure" as an education priority.',
         detail:'Campaign claim, not a vote — Dr. Theresa Brooks for Senate — Priorities.', source:{label:'Dr. Theresa Brooks for Senate — Priorities', url:'https://www.drbrooksforsenate.com/issues'} },
-      { topic:'Reproductive Health', icon:'✊', pos:'support', issueKey:'pro_choice', issueStance:'support', claim:'campaign', text:'"Protect and Strengthen Reproductive Health"',
+      { topic:'Reproductive Health', icon:'✊', pos:'support', issueKey:'pro_choice', issueStance:'support', claim:'campaign', text:'Brooks lists "Protect and Strengthen Reproductive Health" among her Senate priorities.',
         detail:'Campaign claim, not a vote — Dr. Theresa Brooks for Senate — Priorities.', source:{label:'Dr. Theresa Brooks for Senate — Priorities', url:'https://www.drbrooksforsenate.com/issues'} },
     ],
     jaime_churches: [ // Jaime Churches — Michigan State House (District 27) — elected Nov. 3, 2026; campaign claims only, no voting record
@@ -13127,7 +13127,7 @@
         detail:'Campaign claim, not a vote — Elect Sarah Pounds — Priorities.', source:{label:'Elect Sarah Pounds — Priorities', url:'https://www.electsarahpounds.com/priorities'} },
       { topic:'Housing People Can Afford', icon:'🏘', pos:'support', issueKey:'housing_support', issueStance:'support', claim:'campaign', text:'Pounds says families, seniors and young people "should be able to find a home they can afford" and pledges to broaden housing options.',
         detail:'Campaign claim, not a vote — Elect Sarah Pounds — Priorities.', source:{label:'Elect Sarah Pounds — Priorities', url:'https://www.electsarahpounds.com/priorities'} },
-      { topic:'Strong Public Schools', icon:'🍎', pos:'support', issueKey:'public_schools', issueStance:'support', claim:'campaign', text:'"Fully and predictably fund public schools"',
+      { topic:'Strong Public Schools', icon:'🍎', pos:'support', issueKey:'public_schools', issueStance:'support', claim:'campaign', text:'Pounds, a mother of four public-school students, pledges to "Fully and predictably fund public schools" and keep strong teachers.',
         detail:'Campaign claim, not a vote — Elect Sarah Pounds — Priorities.', source:{label:'Elect Sarah Pounds — Priorities', url:'https://www.electsarahpounds.com/priorities'} },
       { topic:'Good Jobs', icon:'🛠', pos:'support', issueKey:'econ_workers', issueStance:'support', claim:'campaign', text:'Pounds backs unions and prevailing wage, trades training, and protections for workers as AI and automation spread.',
         detail:'Campaign claim, not a vote — Elect Sarah Pounds — Priorities.', source:{label:'Elect Sarah Pounds — Priorities', url:'https://www.electsarahpounds.com/priorities'} },
@@ -13208,7 +13208,7 @@
     vinny_spotleson: [ // Vinny Spotleson — Nevada State Assembly (District 41) — elected Nov. 3, 2026; campaign claims only, no voting record
       { topic:'Light Rail for Las Vegas', icon:'🚆', pos:'support', issueKey:'transit', issueStance:'support', claim:'campaign', text:'Spotleson\'s issues page states "I support Light Rail in Las Vegas."',
         detail:'Campaign claim, not a vote — Vinny Spotleson for Assembly District 41 — Issues.', source:{label:'Vinny Spotleson for Assembly District 41 — Issues', url:'https://winwithvin.org/issues/'} },
-      { topic:'Homes, Not Corporate Buyers', icon:'🏘', pos:'support', issueKey:'housing_support', issueStance:'support', claim:'campaign', text:'"Stop Corporations from Buying Up All the Homes"',
+      { topic:'Homes, Not Corporate Buyers', icon:'🏘', pos:'support', issueKey:'housing_support', issueStance:'support', claim:'campaign', text:'Spotleson\'s issues page lists "Stop Corporations from Buying Up All the Homes" and "Everyone Deserves a Roof Over Their Head."',
         detail:'Campaign claim, not a vote — Vinny Spotleson for Assembly District 41 — Issues.', source:{label:'Vinny Spotleson for Assembly District 41 — Issues', url:'https://winwithvin.org/issues/'} },
       // Gap-fill (Nov 2026): further explicit claims re-read on the same campaign page.
       { topic:'Fighting Climate Change', icon:'🌱', pos:'support', issueKey:'climate_action', issueStance:'support', claim:'campaign', text:'Spotleson\'s issues page lists his video statement "Nevada can lead the world by example in Fighting Climate Change."',
@@ -13219,7 +13219,7 @@
     chris_ford: [ // Chris Ford — Minnesota State Senate (District 32) — elected Nov. 3, 2026; campaign claims only, no voting record
       { topic:'Combating Fraud', icon:'🔍', pos:'support', issueKey:'gov_transparency', issueStance:'support', claim:'campaign', text:'"We need to ban any politician convicted of fraud in Minnesota from running to be any elected official."',
         detail:'Campaign claim, not a vote — Chris Ford for MN — Priorities.', source:{label:'Chris Ford for MN — Priorities', url:'https://www.chrisfordformn.com/priorities'} },
-      { topic:'Make Life More Affordable', icon:'🏠', pos:'support', issueKey:'housing', issueStance:'support', claim:'campaign', text:'"capping late fees for utility bills and passing the Manufactured Home Park Residents bill of rights."',
+      { topic:'Make Life More Affordable', icon:'🏠', pos:'support', issueKey:'housing', issueStance:'support', claim:'campaign', text:'Ford calls for "capping late fees for utility bills and passing the Manufactured Home Park Residents bill of rights."',
         detail:'Campaign claim, not a vote — Chris Ford for MN — Priorities.', source:{label:'Chris Ford for MN — Priorities', url:'https://www.chrisfordformn.com/priorities'} },
       { topic:'Lower Healthcare Costs', icon:'💵', pos:'support', issueKey:'healthcare_costs', issueStance:'support', claim:'campaign', text:'"no family should have to choose between their health and their financial security."',
         detail:'Campaign claim, not a vote — Chris Ford for MN — Priorities.', source:{label:'Chris Ford for MN — Priorities', url:'https://www.chrisfordformn.com/priorities'} },
@@ -13262,7 +13262,7 @@
     // party. The set, each source, each race call and who was left out are
     // recorded in db/newly-elected-state-legislative-stated-2026-11-wave3.json.
     connie_casha: [ // Connie Casha — Tennessee State House (District 49) — elected Nov. 3, 2026; campaign claims only, no voting record
-      { topic:'Fully Funded Public Schools', icon:'🍎', pos:'support', issueKey:'public_schools', issueStance:'support', claim:'campaign', text:'"Fully funded public schools"',
+      { topic:'Fully Funded Public Schools', icon:'🍎', pos:'support', issueKey:'public_schools', issueStance:'support', claim:'campaign', text:'"I will fight for: Fully funded public schools Support for teachers Strong literacy and early learning Career & technical education Safe, well-resourced classrooms Our children deserve schools that prepare them for whatever comes next."',
         detail:'Campaign claim, not a vote — Connie Casha for Tennessee — Our Priorities.', source:{label:'Connie Casha for Tennessee — Our Priorities', url:'https://conniecasha4tndistrict-49.com/issues.html'} },
       { topic:'Affordable Child Care', icon:'🧸', pos:'support', issueKey:'child_care', issueStance:'support', claim:'campaign', text:'Casha calls for expanded child care scholarships and "Capping child care costs at 7% of family income."',
         detail:'Campaign claim, not a vote — Connie Casha for Tennessee — Our Priorities.', source:{label:'Connie Casha for Tennessee — Our Priorities', url:'https://conniecasha4tndistrict-49.com/issues.html'} },
@@ -13271,7 +13271,7 @@
       { topic:'Prescription Drug Costs', icon:'💉', pos:'support', issueKey:'health_drug_prices', issueStance:'support', claim:'campaign', text:'Among her health care priorities, Casha says she will fight for "Lower prescription drug costs."',
         detail:'Campaign claim, not a vote — Connie Casha for Tennessee — Our Priorities.', source:{label:'Connie Casha for Tennessee — Our Priorities', url:'https://conniecasha4tndistrict-49.com/issues.html'} },
       // Gap-fill (Nov 2026): further explicit claims re-read on the same campaign page.
-      { topic:'Mental Health Services', icon:'🧠', pos:'support', issueKey:'health_mental', issueStance:'support', claim:'campaign', text:'"Improved mental health services"',
+      { topic:'Mental Health Services', icon:'🧠', pos:'support', issueKey:'health_mental', issueStance:'support', claim:'campaign', text:'"I will fight for: Expanded health insurance access and preventive care Stronger maternal and family health services Improved mental health services Lower prescription drug costs Everyone deserves a health care system that puts people first."',
         detail:'Campaign claim, not a vote — Connie Casha for Tennessee — Our Priorities.', source:{label:'Connie Casha for Tennessee — Our Priorities', url:'https://conniecasha4tndistrict-49.com/issues.html'} },
     ],
     owen_farnsworth: [ // Owen Farnsworth — Tennessee State House (District 34) — elected Nov. 3, 2026; campaign claims only, no voting record
@@ -13287,7 +13287,7 @@
         detail:'Campaign claim, not a vote — Allie Phillips for TN State House District 75 — Platform.', source:{label:'Allie Phillips for TN State House District 75 — Platform', url:'https://www.alliep4tn.com/'} },
       { topic:'Against School Vouchers', icon:'🎒', pos:'oppose', issueKey:'school_choice', issueStance:'oppose', claim:'campaign', text:'Phillips says strong public schools "should not be undermined by voucher programs."',
         detail:'Campaign claim, not a vote — Allie Phillips for TN State House District 75 — Platform.', source:{label:'Allie Phillips for TN State House District 75 — Platform', url:'https://www.alliep4tn.com/'} },
-      { topic:'Workers and Unions', icon:'🛠', pos:'support', issueKey:'econ_workers', issueStance:'support', claim:'campaign', text:'"fair pay, safe workplaces, and the right to organize without retaliation."',
+      { topic:'Workers and Unions', icon:'🛠', pos:'support', issueKey:'econ_workers', issueStance:'support', claim:'campaign', text:'"As a Union Member, I believe workers deserve dignity and a voice on the job."',
         detail:'Campaign claim, not a vote — Allie Phillips for TN State House District 75 — Platform.', source:{label:'Allie Phillips for TN State House District 75 — Platform', url:'https://www.alliep4tn.com/'} },
       { topic:'Veterans\' Health Care', icon:'🎖', pos:'support', issueKey:'veterans', issueStance:'support', claim:'campaign', text:'"Veterans should be able to access quality healthcare when they need it and close to home."',
         detail:'Campaign claim, not a vote — Allie Phillips for TN State House District 75 — Platform.', source:{label:'Allie Phillips for TN State House District 75 — Platform', url:'https://www.alliep4tn.com/'} },
@@ -13371,9 +13371,9 @@
     samantha_wilcox: [ // Samantha R. Wilcox — Rhode Island State Senate (District 34) — elected Nov. 3, 2026; campaign claims only, no voting record
       { topic:'Rising Cost of Living', icon:'🛒', pos:'support', issueKey:'cost_living', issueStance:'support', claim:'campaign', text:'"Rising costs for housing, energy, and groceries are squeezing families."',
         detail:'Campaign claim, not a vote — Samantha Wilcox for State Senate District 34 — Issues.', source:{label:'Samantha Wilcox for State Senate District 34 — Issues', url:'https://samwilcoxforri.com/posts/'} },
-      { topic:'Protect Open Space', icon:'🌲', pos:'support', issueKey:'lands_preserve', issueStance:'support', claim:'campaign', text:'"Safeguard clean water, farmland, and open spaces for future generations."',
+      { topic:'Protect Open Space', icon:'🌲', pos:'support', issueKey:'lands_preserve', issueStance:'support', claim:'campaign', text:'Wilcox pledges to "Safeguard clean water, farmland, and open spaces for future generations."',
         detail:'Campaign claim, not a vote — Samantha Wilcox for State Senate District 34 — Issues.', source:{label:'Samantha Wilcox for State Senate District 34 — Issues', url:'https://samwilcoxforri.com/posts/'} },
-      { topic:'Transparent Government', icon:'🔍', pos:'support', issueKey:'gov_transparency', issueStance:'support', claim:'campaign', text:'"Transparent and Accountable Government"',
+      { topic:'Transparent Government', icon:'🔍', pos:'support', issueKey:'gov_transparency', issueStance:'support', claim:'campaign', text:'Wilcox lists "Transparent and Accountable Government" as a priority and promises to be responsive to constituents of all parties.',
         detail:'Campaign claim, not a vote — Samantha Wilcox for State Senate District 34 — Issues.', source:{label:'Samantha Wilcox for State Senate District 34 — Issues', url:'https://samwilcoxforri.com/posts/'} },
       // Gap-fill (Nov 2026): further explicit claims re-read on the same campaign page.
       { topic:'Reliable School Funding', icon:'🍎', pos:'support', issueKey:'public_schools', issueStance:'support', claim:'campaign', text:'Wilcox backs "Reliable State School Funding," saying predictable state aid would steady property taxes and give every community the resources for a quality education.',
@@ -13382,7 +13382,7 @@
         detail:'Campaign claim, not a vote — Samantha Wilcox for State Senate District 34 — Issues.', source:{label:'Samantha Wilcox for State Senate District 34 — Issues', url:'https://samwilcoxforri.com/posts/'} },
       { topic:'Mental Health Resources', icon:'🧠', pos:'support', issueKey:'health_mental', issueStance:'support', claim:'campaign', text:'Wilcox backs more mental health resources "By strengthening prevention, improving access, and reducing stigma."',
         detail:'Campaign claim, not a vote — Samantha Wilcox for State Senate District 34 — Issues.', source:{label:'Samantha Wilcox for State Senate District 34 — Issues', url:'https://samwilcoxforri.com/posts/'} },
-      { topic:'Roads & Bridges', icon:'🚧', pos:'support', issueKey:'infrastructure', issueStance:'support', claim:'campaign', text:'"Prioritize the maintenance and repair of critical infrastructure"',
+      { topic:'Roads & Bridges', icon:'🚧', pos:'support', issueKey:'infrastructure', issueStance:'support', claim:'campaign', text:'Wilcox would "Prioritize the maintenance and repair of critical infrastructure" so roads and bridges stay safe for residents, school buses and emergency vehicles.',
         detail:'Campaign claim, not a vote — Samantha Wilcox for State Senate District 34 — Issues.', source:{label:'Samantha Wilcox for State Senate District 34 — Issues', url:'https://samwilcoxforri.com/posts/'} },
     ],
     edward_stravato: [ // Edward W. Stravato — Rhode Island State House (District 42) — elected Nov. 3, 2026; campaign claims only, no voting record
@@ -13406,7 +13406,7 @@
         detail:'Campaign claim, not a vote — Zakary Pereira for RI House District 22 — Issues.', source:{label:'Zakary Pereira for RI House District 22 — Issues', url:'https://www.zakaryforri.com/issues'} },
       { topic:'First Responders', icon:'👮', pos:'support', issueKey:'back_police', issueStance:'support', claim:'campaign', text:'Pereira pledges to "recruit and retain the best first responders by supporting good pay and retirement benefits" for police, firefighters and EMTs.',
         detail:'Campaign claim, not a vote — Zakary Pereira for RI House District 22 — Issues.', source:{label:'Zakary Pereira for RI House District 22 — Issues', url:'https://www.zakaryforri.com/issues'} },
-      { topic:'Veterans\' Opportunity', icon:'🎖', pos:'support', issueKey:'veterans', issueStance:'support', claim:'campaign', text:'"will support apprenticeships and other career transition assistance for veterans returning to civilian life."',
+      { topic:'Veterans\' Opportunity', icon:'🎖', pos:'support', issueKey:'veterans', issueStance:'support', claim:'campaign', text:'Pereira "will support apprenticeships and other career transition assistance for veterans returning to civilian life."',
         detail:'Campaign claim, not a vote — Zakary Pereira for RI House District 22 — Issues.', source:{label:'Zakary Pereira for RI House District 22 — Issues', url:'https://www.zakaryforri.com/issues'} },
       { topic:'Senior Housing', icon:'🏗', pos:'support', issueKey:'housing_build', issueStance:'support', claim:'campaign', text:'Pereira would "offer incentives to developers who build one-floor condos, townhomes, 55-plus communities, and mixed-income senior developments."',
         detail:'Campaign claim, not a vote — Zakary Pereira for RI House District 22 — Issues.', source:{label:'Zakary Pereira for RI House District 22 — Issues', url:'https://www.zakaryforri.com/issues'} },
@@ -13424,14 +13424,14 @@
         detail:'Campaign claim, not a vote — Nancy Gregory for Idaho — Priorities.', source:{label:'Nancy Gregory for Idaho — Priorities', url:'https://nancygregory4idaho.com/priorities'} },
     ],
     brent_reinke: [ // Brent D. Reinke — Idaho State Senate (District 24) — elected Nov. 3, 2026; campaign claims only, no voting record
-      { topic:'Affordability for Families', icon:'🛒', pos:'support', issueKey:'cost_living', issueStance:'support', claim:'campaign', text:'"Fighting rising costs of living, keeping taxes low, and making sure tax dollars are used wisely."',
+      { topic:'Affordability for Families', icon:'🛒', pos:'support', issueKey:'cost_living', issueStance:'support', claim:'campaign', text:'Under "Affordability for Families," Reinke lists "Fighting rising costs of living, keeping taxes low, and making sure tax dollars are used wisely."',
         detail:'Campaign claim, not a vote — Brent Reinke for State Senate — Priorities.', source:{label:'Brent Reinke for State Senate — Priorities', url:'https://reinkeforidaho.com/'} },
       { topic:'Keep Taxes Low', icon:'💵', pos:'support', issueKey:'lower_taxes', issueStance:'support', claim:'campaign', text:'Reinke pledges to keep taxes low, listing "keeping taxes low, and making sure tax dollars are used wisely" among his priorities.',
         detail:'Campaign claim, not a vote — Brent Reinke for State Senate — Priorities.', source:{label:'Brent Reinke for State Senate — Priorities', url:'https://reinkeforidaho.com/'} },
-      { topic:'Support Local Law Enforcement', icon:'🚓', pos:'support', issueKey:'back_police', issueStance:'support', claim:'campaign', text:'"Supporting border security, local law enforcement, and strong public safety."',
+      { topic:'Support Local Law Enforcement', icon:'🚓', pos:'support', issueKey:'back_police', issueStance:'support', claim:'campaign', text:'Reinke\'s "Safe Communities" priority is "Supporting border security, local law enforcement, and strong public safety."',
         detail:'Campaign claim, not a vote — Brent Reinke for State Senate — Priorities.', source:{label:'Brent Reinke for State Senate — Priorities', url:'https://reinkeforidaho.com/'} },
       // Gap-fill (Nov 2026): further explicit claims re-read on the same campaign page.
-      { topic:'Border Security', icon:'🛡', pos:'support', issueKey:'border_security', issueStance:'support', claim:'campaign', text:'"Supporting border security, local law enforcement, and strong public safety."',
+      { topic:'Border Security', icon:'🛡', pos:'support', issueKey:'border_security', issueStance:'support', claim:'campaign', text:'Under safe communities, Reinke lists "Supporting border security, local law enforcement, and strong public safety."',
         detail:'Campaign claim, not a vote — Brent Reinke for State Senate — Priorities.', source:{label:'Brent Reinke for State Senate — Priorities', url:'https://reinkeforidaho.com/'} },
     ],
     casey_swensen: [ // Casey Swensen — Idaho State Senate (District 25) — elected Nov. 3, 2026; campaign claims only, no voting record
@@ -13446,7 +13446,7 @@
       // Gap-fill (Nov 2026): further explicit claims re-read on the same campaign page.
       { topic:'Affordable Housing', icon:'🏠', pos:'support', issueKey:'housing', issueStance:'support', claim:'campaign', text:'Swensen pledges: "I\'ll fight to support our small businesses, make housing affordable, and bring in good-paying jobs."',
         detail:'Campaign claim, not a vote — Casey Swensen for Idaho State Senate — Priorities.', source:{label:'Casey Swensen for Idaho State Senate — Priorities', url:'https://swensenforidaho.com/'} },
-      { topic:'Cost of Living', icon:'🛒', pos:'support', issueKey:'cost_living', issueStance:'support', claim:'campaign', text:'"Families are already stretched thin"',
+      { topic:'Cost of Living', icon:'🛒', pos:'support', issueKey:'cost_living', issueStance:'support', claim:'campaign', text:'Swensen says "Families are already stretched thin" and pledges to "ease the cost of living."',
         detail:'Campaign claim, not a vote — Casey Swensen for Idaho State Senate — Priorities.', source:{label:'Casey Swensen for Idaho State Senate — Priorities', url:'https://swensenforidaho.com/'} },
     ],
     // ── 2026 newly elected state legislators in Alaska, Montana, South Dakota, Vermont and Utah (Nov 2026)
@@ -13495,7 +13495,7 @@
         detail:'Campaign claim, not a vote — Jim Riley for HD 6 — Campaign Pillars (home page).', source:{label:'Jim Riley for HD 6 — Campaign Pillars (home page)', url:'https://www.jimrileyforhd6.com/'} },
       { topic:'Parents decide education', icon:'👪', pos:'support', issueKey:'edu_parental', issueStance:'support', claim:'campaign', text:'"empower parents to make the best decisions for their children."',
         detail:'Campaign claim, not a vote — Jim Riley for HD 6 — Campaign Pillars (home page).', source:{label:'Jim Riley for HD 6 — Campaign Pillars (home page)', url:'https://www.jimrileyforhd6.com/'} },
-      { topic:'No new taxes', icon:'💰', pos:'support', issueKey:'lower_taxes', issueStance:'support', claim:'campaign', text:'"opposes runaway spending or new taxes that hurt working families."',
+      { topic:'No new taxes', icon:'💰', pos:'support', issueKey:'lower_taxes', issueStance:'support', claim:'campaign', text:'Riley wants budget surpluses returned to the people and "opposes runaway spending or new taxes that hurt working families."',
         detail:'Campaign claim, not a vote — Jim Riley for HD 6 — Campaign Pillars (home page).', source:{label:'Jim Riley for HD 6 — Campaign Pillars (home page)', url:'https://www.jimrileyforhd6.com/'} },
       { topic:'Cutting red tape', icon:'✂️', pos:'support', issueKey:'gov_regulation', issueStance:'support', claim:'campaign', text:'Riley says the economy grows by unleashing the private sector, which means "cutting red tape, streamlining permits" and fewer government barriers.',
         detail:'Campaign claim, not a vote — Jim Riley for HD 6 — Campaign Pillars (home page).', source:{label:'Jim Riley for HD 6 — Campaign Pillars (home page)', url:'https://www.jimrileyforhd6.com/'} },
@@ -13511,7 +13511,7 @@
         detail:'Campaign claim, not a vote — Bianco For Montana — What Matters Most (home page).', source:{label:'Bianco For Montana — What Matters Most (home page)', url:'https://bianco4mt2026.com/'} },
       { topic:'Tough on crime', icon:'🚔', pos:'support', issueKey:'tough_on_crime', issueStance:'support', claim:'campaign', text:'Bianco lists "Tough on Crime" as one of the policies that matter most.',
         detail:'Campaign claim, not a vote — Bianco For Montana — What Matters Most (home page).', source:{label:'Bianco For Montana — What Matters Most (home page)', url:'https://bianco4mt2026.com/'} },
-      { topic:'Northern border security', icon:'🛡', pos:'support', issueKey:'border_security', issueStance:'support', claim:'campaign', text:'"Secure The Northern Border"',
+      { topic:'Northern border security', icon:'🛡', pos:'support', issueKey:'border_security', issueStance:'support', claim:'campaign', text:'Bianco lists "Secure The Northern Border" among her top policies.',
         detail:'Campaign claim, not a vote — Bianco For Montana — What Matters Most (home page).', source:{label:'Bianco For Montana — What Matters Most (home page)', url:'https://bianco4mt2026.com/'} },
     ],
     adam_bair: [ // Adam Bair — South Dakota State House (District 10) — elected Nov. 3, 2026; campaign claims only, no voting record
@@ -13519,7 +13519,7 @@
         detail:'Campaign claim, not a vote — Adam Bair For South Dakota District 10 — Issues.', source:{label:'Adam Bair For South Dakota District 10 — Issues', url:'https://adambairsouthdakota.com/issues/'} },
       { topic:'Expand homeownership programs', icon:'🔑', pos:'support', issueKey:'housing_first_time', issueStance:'support', claim:'campaign', text:'Bair says the state "should expand resources and opportunities for those seeking homeownership," building on existing programs.',
         detail:'Campaign claim, not a vote — Adam Bair For South Dakota District 10 — Issues.', source:{label:'Adam Bair For South Dakota District 10 — Issues', url:'https://adambairsouthdakota.com/issues/'} },
-      { topic:'Fund public schools', icon:'🍎', pos:'support', issueKey:'public_schools', issueStance:'support', claim:'campaign', text:'"should be viewed as an investment in our future, not an expense."',
+      { topic:'Fund public schools', icon:'🍎', pos:'support', issueKey:'public_schools', issueStance:'support', claim:'campaign', text:'Bair decries years of underfunding of public schools and says education "should be viewed as an investment in our future, not an expense."',
         detail:'Campaign claim, not a vote — Adam Bair For South Dakota District 10 — Issues.', source:{label:'Adam Bair For South Dakota District 10 — Issues', url:'https://adambairsouthdakota.com/issues/'} },
       { topic:'Opposes data centers', icon:'🖥', pos:'oppose', issueKey:'datacenter_growth', issueStance:'oppose', claim:'campaign', text:'"I am not interested in subjecting the people of South Dakota to the pollution, water loss, or utility bills that come with data centers."',
         detail:'Campaign claim, not a vote — Adam Bair For South Dakota District 10 — Issues.', source:{label:'Adam Bair For South Dakota District 10 — Issues', url:'https://adambairsouthdakota.com/issues/'} },
@@ -13527,7 +13527,7 @@
         detail:'Campaign claim, not a vote — Adam Bair For South Dakota District 10 — Issues.', source:{label:'Adam Bair For South Dakota District 10 — Issues', url:'https://adambairsouthdakota.com/issues/'} },
     ],
     ali_horsted: [ // Ali Rae Horsted — South Dakota State House (District 13) — elected Nov. 3, 2026; campaign claims only, no voting record
-      { topic:'Everyday affordability', icon:'🛒', pos:'support', issueKey:'cost_living', issueStance:'support', claim:'campaign', text:'"manage the costs of housing, energy, food, transportation, and other essentials."',
+      { topic:'Everyday affordability', icon:'🛒', pos:'support', issueKey:'cost_living', issueStance:'support', claim:'campaign', text:'Horsted backs policies that help families "manage the costs of housing, energy, food, transportation, and other essentials."',
         detail:'Campaign claim, not a vote — Ali for District 13 — Vision.', source:{label:'Ali for District 13 — Vision', url:'https://www.aliforsd.com/vision'} },
       { topic:'Affordable healthcare', icon:'💵', pos:'support', issueKey:'healthcare_costs', issueStance:'support', claim:'campaign', text:'Horsted wants people to get care "without facing unnecessary financial barriers," working toward accessible, affordable healthcare.',
         detail:'Campaign claim, not a vote — Ali for District 13 — Vision.', source:{label:'Ali for District 13 — Vision', url:'https://www.aliforsd.com/vision'} },
@@ -13548,7 +13548,7 @@
         detail:'Campaign claim, not a vote — June for South Dakota — The Issues.', source:{label:'June for South Dakota — The Issues', url:'https://juneforsd.com/issues/'} },
       { topic:'Work that pays', icon:'🛠', pos:'support', issueKey:'econ_workers', issueStance:'support', claim:'campaign', text:'CopperStad believes "hard work should be enough to build a decent life" and that full-time work should provide real stability.',
         detail:'Campaign claim, not a vote — June for South Dakota — The Issues.', source:{label:'June for South Dakota — The Issues', url:'https://juneforsd.com/issues/'} },
-      { topic:'Protect voting rights', icon:'🗳', pos:'support', issueKey:'voting_access', issueStance:'support', claim:'campaign', text:'"Every eligible voter deserves a straightforward path to the ballot box."',
+      { topic:'Protect voting rights', icon:'🗳', pos:'support', issueKey:'voting_access', issueStance:'support', claim:'campaign', text:'CopperStad criticizes new laws making registration harder and says "Every eligible voter deserves a straightforward path to the ballot box."',
         detail:'Campaign claim, not a vote — June for South Dakota — The Issues.', source:{label:'June for South Dakota — The Issues', url:'https://juneforsd.com/issues/'} },
     ],
     jeff_haylon: [ // Jeff Haylon — Vermont State House (District Rutland-9) — elected Nov. 3, 2026; campaign claims only, no voting record
@@ -13580,7 +13580,7 @@
         detail:'Campaign claim, not a vote — Kim Gleason for Vermont Senate — Kim\'s Priorities.', source:{label:'Kim Gleason for Vermont Senate — Kim\'s Priorities', url:'https://www.kimgleasonforvt.org/priorities'} },
       { topic:'Rural health access', icon:'🚑', pos:'support', issueKey:'health_rural', issueStance:'support', claim:'campaign', text:'Gleason wants to prioritize "both affordability and accessibility in our healthcare system, especially for rural Vermonters" like Grand Isle County.',
         detail:'Campaign claim, not a vote — Kim Gleason for Vermont Senate — Kim\'s Priorities.', source:{label:'Kim Gleason for Vermont Senate — Kim\'s Priorities', url:'https://www.kimgleasonforvt.org/priorities'} },
-      { topic:'Streamline housing growth', icon:'🏗', pos:'support', issueKey:'housing_build', issueStance:'support', claim:'campaign', text:'"We can streamline housing growth where development already exists"',
+      { topic:'Streamline housing growth', icon:'🏗', pos:'support', issueKey:'housing_build', issueStance:'support', claim:'campaign', text:'Gleason calls housing the biggest economic constraint and says "We can streamline housing growth where development already exists" while protecting farmland.',
         detail:'Campaign claim, not a vote — Kim Gleason for Vermont Senate — Kim\'s Priorities.', source:{label:'Kim Gleason for Vermont Senate — Kim\'s Priorities', url:'https://www.kimgleasonforvt.org/priorities'} },
       { topic:'No forced school mergers', icon:'🍎', pos:'support', issueKey:'public_schools', issueStance:'support', claim:'campaign', text:'"Forced mergers for our school districts are not the answer"',
         detail:'Campaign claim, not a vote — Kim Gleason for Vermont Senate — Kim\'s Priorities.', source:{label:'Kim Gleason for Vermont Senate — Kim\'s Priorities', url:'https://www.kimgleasonforvt.org/priorities'} },
@@ -13606,7 +13606,7 @@
         detail:'Campaign claim, not a vote — Elect Iva Williams — Priorities.', source:{label:'Elect Iva Williams — Priorities', url:'https://electivawilliams.com/priorities'} },
       { topic:'Collective bargaining rights', icon:'🛠', pos:'support', issueKey:'econ_workers', issueStance:'support', claim:'campaign', text:'"I stand firmly against any attempt by our legislature to undermine their right to collectively bargain"',
         detail:'Campaign claim, not a vote — Elect Iva Williams — Priorities.', source:{label:'Elect Iva Williams — Priorities', url:'https://electivawilliams.com/priorities'} },
-      { topic:'Data center moratorium', icon:'🖥', pos:'oppose', issueKey:'datacenter_growth', issueStance:'oppose', claim:'campaign', text:'"I also support an immediate data center moratorium"',
+      { topic:'Data center moratorium', icon:'🖥', pos:'oppose', issueKey:'datacenter_growth', issueStance:'oppose', claim:'campaign', text:'Williams opposes the proposed Box Elder County data center and says "I also support an immediate data center moratorium".',
         detail:'Campaign claim, not a vote — Elect Iva Williams — Priorities.', source:{label:'Elect Iva Williams — Priorities', url:'https://electivawilliams.com/priorities'} },
       { topic:'Protecting natural spaces', icon:'🏔', pos:'support', issueKey:'lands_preserve', issueStance:'support', claim:'campaign', text:'"I am fervently opposed to development that destroys our natural spaces"',
         detail:'Campaign claim, not a vote — Elect Iva Williams — Priorities.', source:{label:'Elect Iva Williams — Priorities', url:'https://electivawilliams.com/priorities'} },
@@ -13624,7 +13624,7 @@
     kevin_knoke: [ // Kevin Knoke — Wisconsin State Assembly (District 30) — elected Nov. 3, 2026; campaign claims only, no voting record
       { topic:'Affordable housing', icon:'🏠', pos:'support', issueKey:'housing', issueStance:'support', claim:'campaign', text:'"Affordable housing keeps communities strong by allowing workers, families, seniors, and young people to live where they work"',
         detail:'Campaign claim, not a vote — Kevin Knoke for Assembly — Issues.', source:{label:'Kevin Knoke for Assembly — Issues', url:'https://www.kevinknoke.com/issues'} },
-      { topic:'Rural healthcare access', icon:'🚑', pos:'support', issueKey:'health_rural', issueStance:'support', claim:'campaign', text:'"Accessible healthcare in Wisconsin, particularly rural areas"',
+      { topic:'Rural healthcare access', icon:'🚑', pos:'support', issueKey:'health_rural', issueStance:'support', claim:'campaign', text:'Knoke backs "Accessible healthcare in Wisconsin, particularly rural areas", so people "can receive quality care close to home".',
         detail:'Campaign claim, not a vote — Kevin Knoke for Assembly — Issues.', source:{label:'Kevin Knoke for Assembly — Issues', url:'https://www.kevinknoke.com/issues'} },
       { topic:'Fund public schools', icon:'🍎', pos:'support', issueKey:'public_schools', issueStance:'support', claim:'campaign', text:'Knoke says "adequately funding our public schools strengthens our community" and supports students with diverse needs.',
         detail:'Campaign claim, not a vote — Kevin Knoke for Assembly — Issues.', source:{label:'Kevin Knoke for Assembly — Issues', url:'https://www.kevinknoke.com/issues'} },
@@ -13650,17 +13650,17 @@
         detail:'Campaign claim, not a vote — Ben Gruber for State Assembly — Issues.', source:{label:'Ben Gruber for State Assembly — Issues', url:'https://www.ben-gruber.com/issues'} },
     ],
     ben_brist: [ // Ben Brist — Wisconsin State Assembly (District 61) — elected Nov. 3, 2026; campaign claims only, no voting record
-      { topic:'Bring down costs', icon:'🛒', pos:'support', issueKey:'cost_living', issueStance:'support', claim:'campaign', text:'"Ben will fight to bring down costs for working people"',
+      { topic:'Bring down costs', icon:'🛒', pos:'support', issueKey:'cost_living', issueStance:'support', claim:'campaign', text:'Brist says "Ben will fight to bring down costs for working people" and says state government should make life more affordable.',
         detail:'Campaign claim, not a vote — Brist for Assembly — Issues.', source:{label:'Brist for Assembly — Issues', url:'https://www.bristforassembly.com/issues'} },
       { topic:'Lower healthcare costs', icon:'💵', pos:'support', issueKey:'healthcare_costs', issueStance:'support', claim:'campaign', text:'Brist says he "will fight to bring down healthcare costs and expand healthcare access" and protect rural hospitals.',
         detail:'Campaign claim, not a vote — Brist for Assembly — Issues.', source:{label:'Brist for Assembly — Issues', url:'https://www.bristforassembly.com/issues'} },
-      { topic:'Fully fund public schools', icon:'🍎', pos:'support', issueKey:'public_schools', issueStance:'support', claim:'campaign', text:'"He will work to fully fund our public schools"',
+      { topic:'Fully fund public schools', icon:'🍎', pos:'support', issueKey:'public_schools', issueStance:'support', claim:'campaign', text:'Brist says "He will work to fully fund our public schools" and recruit and keep qualified teachers.',
         detail:'Campaign claim, not a vote — Brist for Assembly — Issues.', source:{label:'Brist for Assembly — Issues', url:'https://www.bristforassembly.com/issues'} },
       { topic:'Data centers pay their way', icon:'⚡', pos:'support', issueKey:'datacenter_power', issueStance:'support', claim:'campaign', text:'"The companies driving new electricity and water demand should pay for that infrastructure, not ratepayers."',
         detail:'Campaign claim, not a vote — Brist for Assembly — Issues.', source:{label:'Brist for Assembly — Issues', url:'https://www.bristforassembly.com/issues'} },
-      { topic:'Minimum wage and labor laws', icon:'🛠', pos:'support', issueKey:'econ_workers', issueStance:'support', claim:'campaign', text:'"He will fight to repeal unfair labor laws and increase the minimum wage."',
+      { topic:'Minimum wage and labor laws', icon:'🛠', pos:'support', issueKey:'econ_workers', issueStance:'support', claim:'campaign', text:'Brist says "He will fight to repeal unfair labor laws and increase the minimum wage."',
         detail:'Campaign claim, not a vote — Brist for Assembly — Issues.', source:{label:'Brist for Assembly — Issues', url:'https://www.bristforassembly.com/issues'} },
-      { topic:'Lower property taxes', icon:'🏡', pos:'support', issueKey:'property_tax', issueStance:'support', claim:'campaign', text:'"allowing local governments to bring down property taxes."',
+      { topic:'Lower property taxes', icon:'🏡', pos:'support', issueKey:'property_tax', issueStance:'support', claim:'campaign', text:'Brist would restore education funding and free local governments, "allowing local governments to bring down property taxes."',
         detail:'Campaign claim, not a vote — Brist for Assembly — Issues.', source:{label:'Brist for Assembly — Issues', url:'https://www.bristforassembly.com/issues'} },
     ],
     john_kroll: [ // John Kroll — Wisconsin State Assembly (District 85) — elected Nov. 3, 2026; campaign claims only, no voting record
@@ -13670,7 +13670,7 @@
         detail:'Campaign claim, not a vote — John Kroll for Assembly — Issues.', source:{label:'John Kroll for Assembly — Issues', url:'https://www.krollforwi.com/issues'} },
       { topic:'Lower prescription prices', icon:'💊', pos:'support', issueKey:'health_drug_prices', issueStance:'support', claim:'campaign', text:'"Wisconsin must expand access, lower premiums and prescription prices"',
         detail:'Campaign claim, not a vote — John Kroll for Assembly — Issues.', source:{label:'John Kroll for Assembly — Issues', url:'https://www.krollforwi.com/issues'} },
-      { topic:'Data centers pay their share', icon:'⚡', pos:'support', issueKey:'datacenter_power', issueStance:'support', claim:'campaign', text:'"pay their fair share to stop rising utility bills."',
+      { topic:'Data centers pay their share', icon:'⚡', pos:'support', issueKey:'datacenter_power', issueStance:'support', claim:'campaign', text:'Kroll would "End taxpayer handouts for Big Tech" and make them "pay their fair share to stop rising utility bills."',
         detail:'Campaign claim, not a vote — John Kroll for Assembly — Issues.', source:{label:'John Kroll for Assembly — Issues', url:'https://www.krollforwi.com/issues'} },
       { topic:'Protect drinking water', icon:'💧', pos:'support', issueKey:'water', issueStance:'support', claim:'campaign', text:'"We must protect our wells, streams, and lakes by holding polluters accountable, investing in conservation"',
         detail:'Campaign claim, not a vote — John Kroll for Assembly — Issues.', source:{label:'John Kroll for Assembly — Issues', url:'https://www.krollforwi.com/issues'} },
@@ -13705,11 +13705,11 @@
         detail:'Campaign claim, not a vote — Ben McAdams for IL State Senate 24 — The Platform.', source:{label:'Ben McAdams for IL State Senate 24 — The Platform', url:'https://www.mcadamsforil.com/platform'} },
       { topic:'Small-dollar matching', icon:'🗳', pos:'support', issueKey:'campaign_finance', issueStance:'support', claim:'campaign', text:'"would make Illinois politicians answerable to the people and not big donors."',
         detail:'Campaign claim, not a vote — Ben McAdams for IL State Senate 24 — The Platform.', source:{label:'Ben McAdams for IL State Senate 24 — The Platform', url:'https://www.mcadamsforil.com/platform'} },
-      { topic:'Ease property tax burden', icon:'🏡', pos:'support', issueKey:'property_tax', issueStance:'support', claim:'campaign', text:'"It\'s time that we ease the tax burden on the vast majority of Illinois households"',
+      { topic:'Ease property tax burden', icon:'🏡', pos:'support', issueKey:'property_tax', issueStance:'support', claim:'campaign', text:'McAdams calls property taxes regressive and says "It\'s time that we ease the tax burden on the vast majority of Illinois households".',
         detail:'Campaign claim, not a vote — Ben McAdams for IL State Senate 24 — The Platform.', source:{label:'Ben McAdams for IL State Senate 24 — The Platform', url:'https://www.mcadamsforil.com/platform'} },
       { topic:'Close corporate loopholes', icon:'🏢', pos:'support', issueKey:'econ_corp_account', issueStance:'support', claim:'campaign', text:'"By closing corporate tax loopholes and taxing billionaires, we ease the tax burden on everyday people"',
         detail:'Campaign claim, not a vote — Ben McAdams for IL State Senate 24 — The Platform.', source:{label:'Ben McAdams for IL State Senate 24 — The Platform', url:'https://www.mcadamsforil.com/platform'} },
-      { topic:'Regulate data centers', icon:'⚡', pos:'support', issueKey:'datacenter_power', issueStance:'support', claim:'campaign', text:'"any data center that is built is done in an environmentally sustainable way."',
+      { topic:'Regulate data centers', icon:'⚡', pos:'support', issueKey:'datacenter_power', issueStance:'support', claim:'campaign', text:'McAdams wants communities heard on data centers and says "any data center that is built is done in an environmentally sustainable way."',
         detail:'Campaign claim, not a vote — Ben McAdams for IL State Senate 24 — The Platform.', source:{label:'Ben McAdams for IL State Senate 24 — The Platform', url:'https://www.mcadamsforil.com/platform'} },
       { topic:'Green energy system', icon:'🌱', pos:'support', issueKey:'climate_action', issueStance:'support', claim:'campaign', text:'"Illinois needs to prepare by building a green energy system and economy for the future."',
         detail:'Campaign claim, not a vote — Ben McAdams for IL State Senate 24 — The Platform.', source:{label:'Ben McAdams for IL State Senate 24 — The Platform', url:'https://www.mcadamsforil.com/platform'} },
@@ -13725,23 +13725,23 @@
         detail:'Campaign claim, not a vote — Marsie for Illinois — Opportunity, Education, Healthcare.', source:{label:'Marsie for Illinois — Opportunity, Education, Healthcare', url:'https://www.marsieforillinois.info/'} },
     ],
     maria_peterson: [ // Maria Peterson — Illinois State House (District 52) — elected Nov. 3, 2026; campaign claims only, no voting record
-      { topic:'Middle-class tax relief', icon:'💵', pos:'support', issueKey:'tax_middle_class', issueStance:'support', claim:'campaign', text:'"Reforming Illinois\' regressive tax structure that hits middle-class families hardest while letting the wealthy off easy."',
+      { topic:'Middle-class tax relief', icon:'💵', pos:'support', issueKey:'tax_middle_class', issueStance:'support', claim:'campaign', text:'Peterson backs "Reforming Illinois’ regressive tax structure that hits middle-class families hardest while letting the wealthy off easy."',
         detail:'Campaign claim, not a vote — Maria for 52 — Where I Stand On The Issues.', source:{label:'Maria for 52 — Where I Stand On The Issues', url:'https://www.mariafor52.com/issues/'} },
-      { topic:'Affordable housing options', icon:'🏠', pos:'support', issueKey:'housing', issueStance:'support', claim:'campaign', text:'"Expanding affordable housing options"',
+      { topic:'Affordable housing options', icon:'🏠', pos:'support', issueKey:'housing', issueStance:'support', claim:'campaign', text:'Peterson backs "Expanding affordable housing options" so essential workers "can actually afford to live here."',
         detail:'Campaign claim, not a vote — Maria for 52 — Where I Stand On The Issues.', source:{label:'Maria for 52 — Where I Stand On The Issues', url:'https://www.mariafor52.com/issues/'} },
-      { topic:'Childcare subsidies and pre-K', icon:'🧸', pos:'support', issueKey:'child_care', issueStance:'support', claim:'campaign', text:'"Fighting for childcare subsidies and universal pre-K"',
+      { topic:'Childcare subsidies and pre-K', icon:'🧸', pos:'support', issueKey:'child_care', issueStance:'support', claim:'campaign', text:'Peterson commits to "Fighting for childcare subsidies and universal pre-K".',
         detail:'Campaign claim, not a vote — Maria for 52 — Where I Stand On The Issues.', source:{label:'Maria for 52 — Where I Stand On The Issues', url:'https://www.mariafor52.com/issues/'} },
-      { topic:'Stronger red flag laws', icon:'🛡', pos:'support', issueKey:'gun_safety', issueStance:'support', claim:'campaign', text:'"Strengthening Illinois\' red flag laws so that firearms can be temporarily removed from individuals in crisis"',
+      { topic:'Stronger red flag laws', icon:'🛡', pos:'support', issueKey:'gun_safety', issueStance:'support', claim:'campaign', text:'Peterson backs "Strengthening Illinois’ red flag laws so that firearms can be temporarily removed from individuals in crisis".',
         detail:'Campaign claim, not a vote — Maria for 52 — Where I Stand On The Issues.', source:{label:'Maria for 52 — Where I Stand On The Issues', url:'https://www.mariafor52.com/issues/'} },
-      { topic:'Abortion rights in the constitution', icon:'⚖️', pos:'support', issueKey:'pro_choice', issueStance:'support', claim:'campaign', text:'"Codifying the right to an abortion in the Illinois Constitution, so no future court can overturn it."',
+      { topic:'Abortion rights in the constitution', icon:'⚖️', pos:'support', issueKey:'pro_choice', issueStance:'support', claim:'campaign', text:'Peterson backs "Codifying the right to an abortion in the Illinois Constitution, so no future court can overturn it."',
         detail:'Campaign claim, not a vote — Maria for 52 — Where I Stand On The Issues.', source:{label:'Maria for 52 — Where I Stand On The Issues', url:'https://www.mariafor52.com/issues/'} },
-      { topic:'Clean energy', icon:'🌱', pos:'support', issueKey:'climate_action', issueStance:'support', claim:'campaign', text:'"Committing to clean energy—including solar, wind, and nuclear—to reduce emissions, increase reliability, and lower utility costs."',
+      { topic:'Clean energy', icon:'🌱', pos:'support', issueKey:'climate_action', issueStance:'support', claim:'campaign', text:'Peterson backs "Committing to clean energy—including solar, wind, and nuclear—to reduce emissions, increase reliability, and lower utility costs."',
         detail:'Campaign claim, not a vote — Maria for 52 — Where I Stand On The Issues.', source:{label:'Maria for 52 — Where I Stand On The Issues', url:'https://www.mariafor52.com/issues/'} },
     ],
     jessica_bichler: [ // Jessica Bichler — North Carolina State Senate (District 7) — elected Nov. 3, 2026; campaign claims only, no voting record
       { topic:'Fund public schools', icon:'🍎', pos:'support', issueKey:'public_schools', issueStance:'support', claim:'campaign', text:'"All North Carolinians have a constitutional right to a fully-funded, high-quality public education."',
         detail:'Campaign claim, not a vote — Jessica Bichler — Issues.', source:{label:'Jessica Bichler — Issues', url:'https://www.jessicabichler.com/issues'} },
-      { topic:'Public dollars for public schools', icon:'🎓', pos:'oppose', issueKey:'school_choice', issueStance:'oppose', claim:'campaign', text:'"Ensure public dollars are going to public schools"',
+      { topic:'Public dollars for public schools', icon:'🎓', pos:'oppose', issueKey:'school_choice', issueStance:'oppose', claim:'campaign', text:'Bichler opposes the voucher system and pledges to "Ensure public dollars are going to public schools".',
         detail:'Campaign claim, not a vote — Jessica Bichler — Issues.', source:{label:'Jessica Bichler — Issues', url:'https://www.jessicabichler.com/issues'} },
       { topic:'Raise the minimum wage', icon:'🛠', pos:'support', issueKey:'econ_workers', issueStance:'support', claim:'campaign', text:'"We must raise the minimum wage"',
         detail:'Campaign claim, not a vote — Jessica Bichler — Issues.', source:{label:'Jessica Bichler — Issues', url:'https://www.jessicabichler.com/issues'} },
@@ -13759,7 +13759,7 @@
         detail:'Campaign claim, not a vote — Lorenza M Wilkins — Platform.', source:{label:'Lorenza M Wilkins — Platform', url:'https://www.lorenzawilkinsfornc.com/about-3-1'} },
       { topic:'Mental health crisis', icon:'🧠', pos:'support', issueKey:'health_mental', issueStance:'support', claim:'campaign', text:'"There is a mental health crisis in North Carolina and here in Nash County"',
         detail:'Campaign claim, not a vote — Lorenza M Wilkins — Platform.', source:{label:'Lorenza M Wilkins — Platform', url:'https://www.lorenzawilkinsfornc.com/about-3-1'} },
-      { topic:'Affordability', icon:'🛒', pos:'support', issueKey:'cost_living', issueStance:'support', claim:'campaign', text:'"Improving affordability and shared prosperity for the working class."',
+      { topic:'Affordability', icon:'🛒', pos:'support', issueKey:'cost_living', issueStance:'support', claim:'campaign', text:'Wilkins\' platform leads with "Improving affordability and shared prosperity for the working class."',
         detail:'Campaign claim, not a vote — Lorenza M Wilkins — Platform.', source:{label:'Lorenza M Wilkins — Platform', url:'https://www.lorenzawilkinsfornc.com/about-3-1'} },
     ],
     winn_decker: [ // Winn Decker — North Carolina State House (District 37) — elected Nov. 3, 2026; campaign claims only, no voting record
@@ -13771,13 +13771,13 @@
         detail:'Campaign claim, not a vote — Winn Decker for North Carolina House District 37 — Winn on the issues.', source:{label:'Winn Decker for North Carolina House District 37 — Winn on the issues', url:'https://winn4nc.com/'} },
       { topic:'Reduce property taxes', icon:'🏡', pos:'support', issueKey:'property_tax', issueStance:'support', claim:'campaign', text:'"Reduce property taxes and make housing more affordable"',
         detail:'Campaign claim, not a vote — Winn Decker for North Carolina House District 37 — Winn on the issues.', source:{label:'Winn Decker for North Carolina House District 37 — Winn on the issues', url:'https://winn4nc.com/'} },
-      { topic:'Infrastructure for growth', icon:'🛣', pos:'support', issueKey:'infrastructure', issueStance:'support', claim:'campaign', text:'"Advocate for smarter development and infrastructure that keeps up with growth"',
+      { topic:'Infrastructure for growth', icon:'🛣', pos:'support', issueKey:'infrastructure', issueStance:'support', claim:'campaign', text:'Decker pledges to "Advocate for smarter development and infrastructure that keeps up with growth".',
         detail:'Campaign claim, not a vote — Winn Decker for North Carolina House District 37 — Winn on the issues.', source:{label:'Winn Decker for North Carolina House District 37 — Winn on the issues', url:'https://winn4nc.com/'} },
       { topic:'Fund first responders', icon:'🚓', pos:'support', issueKey:'back_police', issueStance:'support', claim:'campaign', text:'"Adequately fund law enforcement and first responders to keep our community safe"',
         detail:'Campaign claim, not a vote — Winn Decker for North Carolina House District 37 — Winn on the issues.', source:{label:'Winn Decker for North Carolina House District 37 — Winn on the issues', url:'https://winn4nc.com/'} },
     ],
     ken_mccool: [ // Ken McCool — North Carolina State House (District 105) — elected Nov. 3, 2026; campaign claims only, no voting record
-      { topic:'Against unregulated vouchers', icon:'🎓', pos:'oppose', issueKey:'school_choice', issueStance:'oppose', claim:'campaign', text:'"unregulated private school vouchers that leave public schools and rural communities behind."',
+      { topic:'Against unregulated vouchers', icon:'🎓', pos:'oppose', issueKey:'school_choice', issueStance:'oppose', claim:'campaign', text:'McCool faults "unregulated private school vouchers that leave public schools and rural communities behind."',
         detail:'Campaign claim, not a vote — McCool for NC — Priorities.', source:{label:'McCool for NC — Priorities', url:'https://www.kenmccool.com/priorities'} },
       { topic:'Fully fund public schools', icon:'🍎', pos:'support', issueKey:'public_schools', issueStance:'support', claim:'campaign', text:'"our children deserve a public education system that allows them to succeed and build a future for themselves."',
         detail:'Campaign claim, not a vote — McCool for NC — Priorities.', source:{label:'McCool for NC — Priorities', url:'https://www.kenmccool.com/priorities'} },
@@ -13829,19 +13829,19 @@
         detail:'Campaign claim, not a vote — Beth Fuller for Georgia — Policy Priorities.', source:{label:'Beth Fuller for Georgia — Policy Priorities', url:'https://www.bethfullerforgeorgia.com/policy-priorities'} },
       { topic:'Fully funded schools', icon:'🍎', pos:'support', issueKey:'public_schools', issueStance:'support', claim:'campaign', text:'Fuller pledges to "oppose policies that weaken Georgia\'s public education system" and modernize the funding formula.',
         detail:'Campaign claim, not a vote — Beth Fuller for Georgia — Policy Priorities.', source:{label:'Beth Fuller for Georgia — Policy Priorities', url:'https://www.bethfullerforgeorgia.com/policy-priorities'} },
-      { topic:'Public dollars, public schools', icon:'🎓', pos:'oppose', issueKey:'school_choice', issueStance:'oppose', claim:'campaign', text:'"Enact safeguards to ensure that public education tax dollars go to public schools"',
+      { topic:'Public dollars, public schools', icon:'🎓', pos:'oppose', issueKey:'school_choice', issueStance:'oppose', claim:'campaign', text:'Fuller would "Enact safeguards to ensure that public education tax dollars go to public schools".',
         detail:'Campaign claim, not a vote — Beth Fuller for Georgia — Policy Priorities.', source:{label:'Beth Fuller for Georgia — Policy Priorities', url:'https://www.bethfullerforgeorgia.com/policy-priorities'} },
       { topic:'Safe storage and background checks', icon:'🛡', pos:'support', issueKey:'gun_safety', issueStance:'support', claim:'campaign', text:'"Fight for mandatory safe storage legislation"',
         detail:'Campaign claim, not a vote — Beth Fuller for Georgia — Policy Priorities.', source:{label:'Beth Fuller for Georgia — Policy Priorities', url:'https://www.bethfullerforgeorgia.com/policy-priorities'} },
-      { topic:'Rein in corporate landlords', icon:'🏘', pos:'support', issueKey:'housing_support', issueStance:'support', claim:'campaign', text:'"Crack down on predatory corporate landlords and rent-gouging algorithms"',
+      { topic:'Rein in corporate landlords', icon:'🏘', pos:'support', issueKey:'housing_support', issueStance:'support', claim:'campaign', text:'Fuller pledges to "Crack down on predatory corporate landlords and rent-gouging algorithms".',
         detail:'Campaign claim, not a vote — Beth Fuller for Georgia — Policy Priorities.', source:{label:'Beth Fuller for Georgia — Policy Priorities', url:'https://www.bethfullerforgeorgia.com/policy-priorities'} },
-      { topic:'Data centers pay for upgrades', icon:'⚡', pos:'support', issueKey:'datacenter_power', issueStance:'support', claim:'campaign', text:'"ensuring corporations pay for infrastructure upgrades rather than straining community water and power resources."',
+      { topic:'Data centers pay for upgrades', icon:'⚡', pos:'support', issueKey:'datacenter_power', issueStance:'support', claim:'campaign', text:'Fuller would set data center efficiency standards, "ensuring corporations pay for infrastructure upgrades rather than straining community water and power resources."',
         detail:'Campaign claim, not a vote — Beth Fuller for Georgia — Policy Priorities.', source:{label:'Beth Fuller for Georgia — Policy Priorities', url:'https://www.bethfullerforgeorgia.com/policy-priorities'} },
     ],
     michelle_kang: [ // Michelle Kang — Georgia State House (District 99) — elected Nov. 3, 2026; campaign claims only, no voting record
-      { topic:'Universal background checks', icon:'🛡', pos:'support', issueKey:'gun_safety', issueStance:'support', claim:'campaign', text:'"Requiring background checks for all gun sales."',
+      { topic:'Universal background checks', icon:'🛡', pos:'support', issueKey:'gun_safety', issueStance:'support', claim:'campaign', text:'"As your representative, I will fight for commonsense gun safety measures by: Requiring background checks for all gun sales."',
         detail:'Campaign claim, not a vote — Michelle Kang for Georgia House District 99 — Platform.', source:{label:'Michelle Kang for Georgia House District 99 — Platform', url:'https://michellekangforga.com/2026-platform'} },
-      { topic:'Renter protections', icon:'🏘', pos:'support', issueKey:'housing_support', issueStance:'support', claim:'campaign', text:'"Protecting renters from unjust evictions and capping annual rent increases at 3%"',
+      { topic:'Renter protections', icon:'🏘', pos:'support', issueKey:'housing_support', issueStance:'support', claim:'campaign', text:'Kang backs "Protecting renters from unjust evictions and capping annual rent increases at 3%" for large corporate landlords.',
         detail:'Campaign claim, not a vote — Michelle Kang for Georgia House District 99 — Platform.', source:{label:'Michelle Kang for Georgia House District 99 — Platform', url:'https://michellekangforga.com/2026-platform'} },
       { topic:'Universal childcare', icon:'🧸', pos:'support', issueKey:'child_care', issueStance:'support', claim:'campaign', text:'"Childcare is not a luxury; it\'s a necessity for Georgia\'s working families."',
         detail:'Campaign claim, not a vote — Michelle Kang for Georgia House District 99 — Platform.', source:{label:'Michelle Kang for Georgia House District 99 — Platform', url:'https://michellekangforga.com/2026-platform'} },
@@ -13851,13 +13851,13 @@
         detail:'Campaign claim, not a vote — Michelle Kang for Georgia House District 99 — Platform.', source:{label:'Michelle Kang for Georgia House District 99 — Platform', url:'https://michellekangforga.com/2026-platform'} },
     ],
     john_lowndes: [ // John Lowndes — Florida State Senate (District 10) — elected Nov. 3, 2026; campaign claims only, no voting record
-      { topic:'Crack down on corruption', icon:'🔍', pos:'support', issueKey:'gov_transparency', issueStance:'support', claim:'campaign', text:'"John will work to crack down on corruption and stop special-interest giveaways in Tallahassee."',
+      { topic:'Crack down on corruption', icon:'🔍', pos:'support', issueKey:'gov_transparency', issueStance:'support', claim:'campaign', text:'Lowndes says "John will work to crack down on corruption and stop special-interest giveaways in Tallahassee."',
         detail:'Campaign claim, not a vote — John Lowndes For Florida Senate — Priorities.', source:{label:'John Lowndes For Florida Senate — Priorities', url:'https://www.johnlowndesforflorida.com/priorities'} },
-      { topic:'Property insurance relief', icon:'🛒', pos:'support', issueKey:'cost_living', issueStance:'support', claim:'campaign', text:'"John will work to hold insurance companies accountable"',
+      { topic:'Property insurance relief', icon:'🛒', pos:'support', issueKey:'cost_living', issueStance:'support', claim:'campaign', text:'Lowndes says "John will work to hold insurance companies accountable" and back reforms that reduce premiums.',
         detail:'Campaign claim, not a vote — John Lowndes For Florida Senate — Priorities.', source:{label:'John Lowndes For Florida Senate — Priorities', url:'https://www.johnlowndesforflorida.com/priorities'} },
-      { topic:'Protect the rural boundary', icon:'🏔', pos:'support', issueKey:'lands_preserve', issueStance:'support', claim:'campaign', text:'"He will preserve natural and public lands and regional water resources"',
+      { topic:'Protect the rural boundary', icon:'🏔', pos:'support', issueKey:'lands_preserve', issueStance:'support', claim:'campaign', text:'Lowndes says "He will preserve natural and public lands and regional water resources" and keep eastern Seminole County rural.',
         detail:'Campaign claim, not a vote — John Lowndes For Florida Senate — Priorities.', source:{label:'John Lowndes For Florida Senate — Priorities', url:'https://www.johnlowndesforflorida.com/priorities'} },
-      { topic:'No diverting tax dollars', icon:'🎓', pos:'oppose', issueKey:'school_choice', issueStance:'oppose', claim:'campaign', text:'"John will work to stop tax dollars from being diverted to unaccountable, corporate-run schools."',
+      { topic:'No diverting tax dollars', icon:'🎓', pos:'oppose', issueKey:'school_choice', issueStance:'oppose', claim:'campaign', text:'Lowndes says "John will work to stop tax dollars from being diverted to unaccountable, corporate-run schools."',
         detail:'Campaign claim, not a vote — John Lowndes For Florida Senate — Priorities.', source:{label:'John Lowndes For Florida Senate — Priorities', url:'https://www.johnlowndesforflorida.com/priorities'} },
       { topic:'Strengthen public education', icon:'🍎', pos:'support', issueKey:'public_schools', issueStance:'support', claim:'campaign', text:'Lowndes will "bring funding back to public schools" and "raise teacher pay".',
         detail:'Campaign claim, not a vote — John Lowndes For Florida Senate — Priorities.', source:{label:'John Lowndes For Florida Senate — Priorities', url:'https://www.johnlowndesforflorida.com/priorities'} },
@@ -13869,7 +13869,7 @@
         detail:'Campaign claim, not a vote — Eric Gray for State Representative District 35 — Issues.', source:{label:'Eric Gray for State Representative District 35 — Issues', url:'https://www.ericgrayforflorida.com/issues/'} },
       { topic:'Improve roads', icon:'🛣', pos:'support', issueKey:'infrastructure', issueStance:'support', claim:'campaign', text:'Gray wants development to align "with our infrastructure and environmental needs", including "improving roads".',
         detail:'Campaign claim, not a vote — Eric Gray for State Representative District 35 — Issues.', source:{label:'Eric Gray for State Representative District 35 — Issues', url:'https://www.ericgrayforflorida.com/issues/'} },
-      { topic:'Phase out septic systems', icon:'💧', pos:'support', issueKey:'water', issueStance:'support', claim:'campaign', text:'"safeguarding our waterways from contamination by phasing out septic systems."',
+      { topic:'Phase out septic systems', icon:'💧', pos:'support', issueKey:'water', issueStance:'support', claim:'campaign', text:'Gray backs "safeguarding our waterways from contamination by phasing out septic systems."',
         detail:'Campaign claim, not a vote — Eric Gray for State Representative District 35 — Issues.', source:{label:'Eric Gray for State Representative District 35 — Issues', url:'https://www.ericgrayforflorida.com/issues/'} },
       { topic:'Teacher pay increases', icon:'🍎', pos:'support', issueKey:'public_schools', issueStance:'support', claim:'campaign', text:'"The state legislature must invest in historic pay increases for teachers, administrators, and paraprofessionals"',
         detail:'Campaign claim, not a vote — Eric Gray for State Representative District 35 — Issues.', source:{label:'Eric Gray for State Representative District 35 — Issues', url:'https://www.ericgrayforflorida.com/issues/'} },
@@ -13890,7 +13890,7 @@
         detail:'Campaign claim, not a vote — Todd Delmay for Florida — On the Issues.', source:{label:'Todd Delmay for Florida — On the Issues', url:'https://delmayforflorida.com/issues/'} },
     ],
     lucia_baez_geller: [ // Lucia Báez-Geller — Florida State House (District 106) — elected Nov. 3, 2026; campaign claims only, no voting record
-      { topic:'Insurance and everyday costs', icon:'🛒', pos:'support', issueKey:'cost_living', issueStance:'support', claim:'campaign', text:'"Work to reduce skyrocketing property insurance premiums and address the rising cost of everyday life"',
+      { topic:'Insurance and everyday costs', icon:'🛒', pos:'support', issueKey:'cost_living', issueStance:'support', claim:'campaign', text:'Báez-Geller will "Work to reduce skyrocketing property insurance premiums and address the rising cost of everyday life".',
         detail:'Campaign claim, not a vote — Lucia Báez-Geller — On The Issues.', source:{label:'Lucia Báez-Geller — On The Issues', url:'https://luciabaezgeller.com/'} },
       { topic:'Defend public education', icon:'🍎', pos:'support', issueKey:'public_schools', issueStance:'support', claim:'campaign', text:'"Protect neighborhood public schools, support and respect our teachers"',
         detail:'Campaign claim, not a vote — Lucia Báez-Geller — On The Issues.', source:{label:'Lucia Báez-Geller — On The Issues', url:'https://luciabaezgeller.com/'} },
@@ -13940,7 +13940,7 @@
         detail:'Campaign claim, not a vote — Sarah Rogerson for NY Senate — Issues.', source:{label:'Sarah Rogerson for NY Senate — Issues', url:'https://www.sarahfornysenate.com/issues'} },
     ],
     chris_mccreight: [ // Chris McCreight — New York State Assembly (District 46) — elected Nov. 3, 2026; campaign claims only, no voting record
-      { topic:'No special deals for AI data centers', icon:'⚡', pos:'support', issueKey:'datacenter_power', issueStance:'support', claim:'campaign', text:'"Fight to lower residential customer bills and not give special deals to large corporate AI Data Centers."',
+      { topic:'No special deals for AI data centers', icon:'⚡', pos:'support', issueKey:'datacenter_power', issueStance:'support', claim:'campaign', text:'McCreight will "Fight to lower residential customer bills and not give special deals to large corporate AI Data Centers."',
         detail:'Campaign claim, not a vote — Chris McCreight — Issues.', source:{label:'Chris McCreight — Issues', url:'https://www.chrismccreight.com/issues'} },
       { topic:'Middle-class tax cuts', icon:'💵', pos:'support', issueKey:'tax_middle_class', issueStance:'support', claim:'campaign', text:'McCreight will fight to "cut taxes for working- and middle-class families" and provide rebates for seniors on fixed incomes.',
         detail:'Campaign claim, not a vote — Chris McCreight — Issues.', source:{label:'Chris McCreight — Issues', url:'https://www.chrismccreight.com/issues'} },
@@ -13948,15 +13948,15 @@
         detail:'Campaign claim, not a vote — Chris McCreight — Issues.', source:{label:'Chris McCreight — Issues', url:'https://www.chrismccreight.com/issues'} },
       { topic:'Bridge tolls for NYC transit', icon:'🚆', pos:'support', issueKey:'transit', issueStance:'support', claim:'campaign', text:'McCreight calls for more control over NYC\'s mass transit and "wants tolls collected on NYC bridges to go to NYC transit".',
         detail:'Campaign claim, not a vote — Chris McCreight — Issues.', source:{label:'Chris McCreight — Issues', url:'https://www.chrismccreight.com/issues'} },
-      { topic:'Against bail reform', icon:'🤝', pos:'oppose', issueKey:'justice_reform', issueStance:'oppose', claim:'campaign', text:'"Does not support the state\'s bail reform laws and wants judges to have more discretion in assigning bail."',
+      { topic:'Against bail reform', icon:'🤝', pos:'oppose', issueKey:'justice_reform', issueStance:'oppose', claim:'campaign', text:'McCreight "Does not support the state\'s bail reform laws and wants judges to have more discretion in assigning bail."',
         detail:'Campaign claim, not a vote — Chris McCreight — Issues.', source:{label:'Chris McCreight — Issues', url:'https://www.chrismccreight.com/issues'} },
-      { topic:'Gun safety and red flag laws', icon:'🦺', pos:'support', issueKey:'gun_safety', issueStance:'support', claim:'campaign', text:'"Champions common-sense gun safety legislation and fully funding red flag laws."',
+      { topic:'Gun safety and red flag laws', icon:'🦺', pos:'support', issueKey:'gun_safety', issueStance:'support', claim:'campaign', text:'McCreight "Champions common-sense gun safety legislation and fully funding red flag laws."',
         detail:'Campaign claim, not a vote — Chris McCreight — Issues.', source:{label:'Chris McCreight — Issues', url:'https://www.chrismccreight.com/issues'} },
     ],
     chloe_pierce: [ // Chloe Pierce — New York State Assembly (District 107) — elected Nov. 3, 2026; campaign claims only, no voting record
-      { topic:'Stop utility cost increases', icon:'🛒', pos:'support', issueKey:'cost_living', issueStance:'support', claim:'campaign', text:'"Stop utilities costs from increasing"',
+      { topic:'Stop utility cost increases', icon:'🛒', pos:'support', issueKey:'cost_living', issueStance:'support', claim:'campaign', text:'Pierce lists "Stop utilities costs from increasing" among her priorities for the district.',
         detail:'Campaign claim, not a vote — Chloe Pierce — Issues.', source:{label:'Chloe Pierce — Issues', url:'https://www.chloepierce.com/'} },
-      { topic:'Cost of housing', icon:'🏠', pos:'support', issueKey:'housing', issueStance:'support', claim:'campaign', text:'"Address the high cost of housing"',
+      { topic:'Cost of housing', icon:'🏠', pos:'support', issueKey:'housing', issueStance:'support', claim:'campaign', text:'Pierce pledges to "Address the high cost of housing" in the 107th District.',
         detail:'Campaign claim, not a vote — Chloe Pierce — Issues.', source:{label:'Chloe Pierce — Issues', url:'https://www.chloepierce.com/'} },
       { topic:'Schools and vocational education', icon:'🍎', pos:'support', issueKey:'public_schools', issueStance:'support', claim:'campaign', text:'"Invest in our schools and vocational education"',
         detail:'Campaign claim, not a vote — Chloe Pierce — Issues.', source:{label:'Chloe Pierce — Issues', url:'https://www.chloepierce.com/'} },
@@ -13964,13 +13964,13 @@
         detail:'Campaign claim, not a vote — Chloe Pierce — Issues.', source:{label:'Chloe Pierce — Issues', url:'https://www.chloepierce.com/'} },
       { topic:'Small businesses and jobs', icon:'🏪', pos:'support', issueKey:'econ_smallbiz', issueStance:'support', claim:'campaign', text:'"Support our small businesses and create jobs and economic opportunity"',
         detail:'Campaign claim, not a vote — Chloe Pierce — Issues.', source:{label:'Chloe Pierce — Issues', url:'https://www.chloepierce.com/'} },
-      { topic:'Land preservation', icon:'🏔', pos:'support', issueKey:'lands_preserve', issueStance:'support', claim:'campaign', text:'"She has also led work to strengthen land preservation and support New York agriculture"',
+      { topic:'Land preservation', icon:'🏔', pos:'support', issueKey:'lands_preserve', issueStance:'support', claim:'campaign', text:'Pierce says "She has also led work to strengthen land preservation and support New York agriculture".',
         detail:'Campaign claim, not a vote — Chloe Pierce — Issues.', source:{label:'Chloe Pierce — Issues', url:'https://www.chloepierce.com/'} },
     ],
     megan_coy: [ // Megan Coy — Ohio State House (District 17) — elected Nov. 3, 2026; campaign claims only, no voting record
-      { topic:'Universal health coverage', icon:'🏥', pos:'support', issueKey:'healthcare', issueStance:'support', claim:'campaign', text:'"HB 289: Establish Ohio Health Care Plan for universal health coverage"',
+      { topic:'Universal health coverage', icon:'🏥', pos:'support', issueKey:'healthcare', issueStance:'support', claim:'campaign', text:'Coy, a registered nurse, would support "HB 289: Establish Ohio Health Care Plan for universal health coverage".',
         detail:'Campaign claim, not a vote — Megan Coy for Ohio — Issues.', source:{label:'Megan Coy for Ohio — Issues', url:'https://www.coyforohio.com/'} },
-      { topic:'Fair School Funding Plan', icon:'🍎', pos:'support', issueKey:'public_schools', issueStance:'support', claim:'campaign', text:'"Megan will support reviewing the Fair School Funding Plan"',
+      { topic:'Fair School Funding Plan', icon:'🍎', pos:'support', issueKey:'public_schools', issueStance:'support', claim:'campaign', text:'Coy says "Megan will support reviewing the Fair School Funding Plan" left out of the FY2026-27 budget.',
         detail:'Campaign claim, not a vote — Megan Coy for Ohio — Issues.', source:{label:'Megan Coy for Ohio — Issues', url:'https://www.coyforohio.com/'} },
       { topic:'Targeted property tax relief', icon:'🏡', pos:'support', issueKey:'property_tax', issueStance:'support', claim:'campaign', text:'Coy backs "providing targeted property tax relief for those who need it most", citing pressure on seniors and working families.',
         detail:'Campaign claim, not a vote — Megan Coy for Ohio — Issues.', source:{label:'Megan Coy for Ohio — Issues', url:'https://www.coyforohio.com/'} },
@@ -14036,27 +14036,27 @@
         detail:'Campaign claim, not a vote — Mark Pinsley for PA Senate — The Issues.', source:{label:'Mark Pinsley for PA Senate — The Issues', url:'https://votemarkpinsley.com/issues/'} },
     ],
     chris_thomas_pa: [ // Chris Thomas — Pennsylvania State Senate (District 24) — elected Nov. 3, 2026; campaign claims only, no voting record
-      { topic:'No corporate PAC checks', icon:'🗳', pos:'support', issueKey:'campaign_finance', issueStance:'support', claim:'campaign', text:'"Stop Corporate PACs from writing campaign checks directly to candidates or parties."',
+      { topic:'No corporate PAC checks', icon:'🗳', pos:'support', issueKey:'campaign_finance', issueStance:'support', claim:'campaign', text:'Thomas would "Stop Corporate PACs from writing campaign checks directly to candidates or parties."',
         detail:'Campaign claim, not a vote — Chris Thomas for PA Senate — Platform.', source:{label:'Chris Thomas for PA Senate — Platform', url:'https://christhomas.vote/platform'} },
       { topic:'Ban legislator stock trading', icon:'📉', pos:'support', issueKey:'stock_trading_ban', issueStance:'support', claim:'campaign', text:'"Pennsylvania legislators shouldn\'t be allowed to trade individual stocks while serving in office."',
         detail:'Campaign claim, not a vote — Chris Thomas for PA Senate — Platform.', source:{label:'Chris Thomas for PA Senate — Platform', url:'https://christhomas.vote/platform'} },
       { topic:'Data centers supply their own power', icon:'⚡', pos:'support', issueKey:'datacenter_power', issueStance:'support', claim:'campaign', text:'"Data centers must be responsible for meeting their own energy needs."',
         detail:'Campaign claim, not a vote — Chris Thomas for PA Senate — Platform.', source:{label:'Chris Thomas for PA Senate — Platform', url:'https://christhomas.vote/platform'} },
-      { topic:'End surprise medical billing', icon:'💵', pos:'support', issueKey:'healthcare_costs', issueStance:'support', claim:'campaign', text:'"supports ending surprise medical billing so families aren\'t hit with unexpected, unaffordable costs."',
+      { topic:'End surprise medical billing', icon:'💵', pos:'support', issueKey:'healthcare_costs', issueStance:'support', claim:'campaign', text:'Thomas "supports ending surprise medical billing so families aren\'t hit with unexpected, unaffordable costs."',
         detail:'Campaign claim, not a vote — Chris Thomas for PA Senate — Platform.', source:{label:'Chris Thomas for PA Senate — Platform', url:'https://christhomas.vote/platform'} },
       { topic:'Raise the minimum wage', icon:'🛠', pos:'support', issueKey:'econ_workers', issueStance:'support', claim:'campaign', text:'"It is past time to raise the wage in Pennsylvania and ensure it keeps pace with the cost of living."',
         detail:'Campaign claim, not a vote — Chris Thomas for PA Senate — Platform.', source:{label:'Chris Thomas for PA Senate — Platform', url:'https://christhomas.vote/platform'} },
-      { topic:'Quality education everywhere', icon:'🍎', pos:'support', issueKey:'public_schools', issueStance:'support', claim:'campaign', text:'"Ensure every student has access to a high-quality education, regardless of their ZIP code"',
+      { topic:'Quality education everywhere', icon:'🍎', pos:'support', issueKey:'public_schools', issueStance:'support', claim:'campaign', text:'Thomas wants to "Ensure every student has access to a high-quality education, regardless of their ZIP code".',
         detail:'Campaign claim, not a vote — Chris Thomas for PA Senate — Platform.', source:{label:'Chris Thomas for PA Senate — Platform', url:'https://christhomas.vote/platform'} },
     ],
     bryan_allen: [ // Bryan Allen — Pennsylvania State House (District 18) — elected Nov. 3, 2026; campaign claims only, no voting record
       { topic:'Data centers and rate hikes', icon:'⚡', pos:'support', issueKey:'datacenter_power', issueStance:'support', claim:'campaign', text:'Allen says "no Pennsylvanian should be forced to absorb repeated rate hikes while energy-hungry data centers drive up costs".',
         detail:'Campaign claim, not a vote — Bryan Allen for PA — Platform.', source:{label:'Bryan Allen for PA — Platform', url:'https://www.bryanallenforpa.com/issues'} },
-      { topic:'Clean energy', icon:'🌱', pos:'support', issueKey:'climate_action', issueStance:'support', claim:'campaign', text:'"Lowering Energy Bills & Investing in Clean Energy"',
+      { topic:'Clean energy', icon:'🌱', pos:'support', issueKey:'climate_action', issueStance:'support', claim:'campaign', text:'Allen\'s platform commits to "Lowering Energy Bills & Investing in Clean Energy".',
         detail:'Campaign claim, not a vote — Bryan Allen for PA — Platform.', source:{label:'Bryan Allen for PA — Platform', url:'https://www.bryanallenforpa.com/issues'} },
       { topic:'A living wage', icon:'🛠', pos:'support', issueKey:'econ_workers', issueStance:'support', claim:'campaign', text:'"No one working full-time in Pennsylvania should be living in poverty."',
         detail:'Campaign claim, not a vote — Bryan Allen for PA — Platform.', source:{label:'Bryan Allen for PA — Platform', url:'https://www.bryanallenforpa.com/issues'} },
-      { topic:'High-quality education', icon:'🍎', pos:'support', issueKey:'public_schools', issueStance:'support', claim:'campaign', text:'"will fight to ensure every child gets the same high-quality education he wants for his own children."',
+      { topic:'High-quality education', icon:'🍎', pos:'support', issueKey:'public_schools', issueStance:'support', claim:'campaign', text:'Allen "will fight to ensure every child gets the same high-quality education he wants for his own children."',
         detail:'Campaign claim, not a vote — Bryan Allen for PA — Platform.', source:{label:'Bryan Allen for PA — Platform', url:'https://www.bryanallenforpa.com/issues'} },
     ],
     jeff_warren_pa: [ // Jeff Warren — Pennsylvania State House (District 137) — elected Nov. 3, 2026; campaign claims only, no voting record
@@ -14098,13 +14098,13 @@
     stephanie_guerrero_saenz: [ // Stephanie Guerrero Sáenz — Texas State House (District 34) — elected Nov. 3, 2026; campaign claims only, no voting record
       { topic:'Stronger public schools', icon:'🍎', pos:'support', issueKey:'public_schools', issueStance:'support', claim:'campaign', text:'Guerrero Sáenz is "fighting for stronger public schools, increased classroom funding, higher teacher pay".',
         detail:'Campaign claim, not a vote — Stephanie Guerrero Sáenz for HD 34 — Issues.', source:{label:'Stephanie Guerrero Sáenz for HD 34 — Issues', url:'https://www.stephanie4texas.com/'} },
-      { topic:'Lower prescription drug costs', icon:'💉', pos:'support', issueKey:'health_drug_prices', issueStance:'support', claim:'campaign', text:'"Stephanie supports lowering prescription drug costs"',
+      { topic:'Lower prescription drug costs', icon:'💉', pos:'support', issueKey:'health_drug_prices', issueStance:'support', claim:'campaign', text:'Guerrero Sáenz says "Stephanie supports lowering prescription drug costs" for Coastal Bend families.',
         detail:'Campaign claim, not a vote — Stephanie Guerrero Sáenz for HD 34 — Issues.', source:{label:'Stephanie Guerrero Sáenz for HD 34 — Issues', url:'https://www.stephanie4texas.com/'} },
       { topic:'Expand affordable healthcare', icon:'🏥', pos:'support', issueKey:'healthcare', issueStance:'support', claim:'campaign', text:'Guerrero Sáenz backs "protecting Medicare and Medicaid, and expanding access to affordable healthcare for every Texan".',
         detail:'Campaign claim, not a vote — Stephanie Guerrero Sáenz for HD 34 — Issues.', source:{label:'Stephanie Guerrero Sáenz for HD 34 — Issues', url:'https://www.stephanie4texas.com/'} },
       { topic:'Wages and the right to organize', icon:'🛠', pos:'support', issueKey:'econ_workers', issueStance:'support', claim:'campaign', text:'Guerrero Sáenz supports "raising the minimum wage, investing in job training, protecting workers\' rights to organize".',
         detail:'Campaign claim, not a vote — Stephanie Guerrero Sáenz for HD 34 — Issues.', source:{label:'Stephanie Guerrero Sáenz for HD 34 — Issues', url:'https://www.stephanie4texas.com/'} },
-      { topic:'Water security', icon:'💧', pos:'support', issueKey:'water', issueStance:'support', claim:'campaign', text:'"She supports investments in water security, resilient infrastructure"',
+      { topic:'Water security', icon:'💧', pos:'support', issueKey:'water', issueStance:'support', claim:'campaign', text:'Guerrero Sáenz says "She supports investments in water security, resilient infrastructure" for the Coastal Bend.',
         detail:'Campaign claim, not a vote — Stephanie Guerrero Sáenz for HD 34 — Issues.', source:{label:'Stephanie Guerrero Sáenz for HD 34 — Issues', url:'https://www.stephanie4texas.com/'} },
       { topic:'Protect bays and waterways', icon:'🏔', pos:'support', issueKey:'lands_preserve', issueStance:'support', claim:'campaign', text:'Guerrero Sáenz backs "protecting the bays, waterways, and natural resources that make the Coastal Bend unique".',
         detail:'Campaign claim, not a vote — Stephanie Guerrero Sáenz for HD 34 — Issues.', source:{label:'Stephanie Guerrero Sáenz for HD 34 — Issues', url:'https://www.stephanie4texas.com/'} },
@@ -14114,7 +14114,7 @@
         detail:'Campaign claim, not a vote — Oziel Ochoa Jr. — Priorities.', source:{label:'Oziel Ochoa Jr. — Priorities', url:'https://www.ochoafortx37.com/issues'} },
       { topic:'$15 minimum wage', icon:'🛠', pos:'support', issueKey:'econ_workers', issueStance:'support', claim:'campaign', text:'"Raise the Texas minimum wage to at least $15 an hour."',
         detail:'Campaign claim, not a vote — Oziel Ochoa Jr. — Priorities.', source:{label:'Oziel Ochoa Jr. — Priorities', url:'https://www.ochoafortx37.com/issues'} },
-      { topic:'Expand Medicaid', icon:'🏥', pos:'support', issueKey:'healthcare', issueStance:'support', claim:'campaign', text:'"Expand Medicaid so more working Texans can afford healthcare"',
+      { topic:'Expand Medicaid', icon:'🏥', pos:'support', issueKey:'healthcare', issueStance:'support', claim:'campaign', text:'Ochoa wants to "Expand Medicaid so more working Texans can afford healthcare".',
         detail:'Campaign claim, not a vote — Oziel Ochoa Jr. — Priorities.', source:{label:'Oziel Ochoa Jr. — Priorities', url:'https://www.ochoafortx37.com/issues'} },
       { topic:'Mental health services', icon:'🧠', pos:'support', issueKey:'health_mental', issueStance:'support', claim:'campaign', text:'"Expand mental health services and recruit more counselors"',
         detail:'Campaign claim, not a vote — Oziel Ochoa Jr. — Priorities.', source:{label:'Oziel Ochoa Jr. — Priorities', url:'https://www.ochoafortx37.com/issues'} },
@@ -14126,15 +14126,15 @@
     chris_jimenez: [ // Chris Jimenez — Texas State House (District 52) — elected Nov. 3, 2026; campaign claims only, no voting record
       { topic:'Lower property taxes', icon:'🏡', pos:'support', issueKey:'property_tax', issueStance:'support', claim:'campaign', text:'"Lower property taxes while protecting the funding our public schools need"',
         detail:'Campaign claim, not a vote — Chris Jimenez for Texas House District 52 — Priorities.', source:{label:'Chris Jimenez for Texas House District 52 — Priorities', url:'https://chrisjimenezforhd52.com/priorities'} },
-      { topic:'Repeal private school vouchers', icon:'🎓', pos:'oppose', issueKey:'school_choice', issueStance:'oppose', claim:'campaign', text:'"Fight to repeal private school vouchers and keep public dollars in public schools"',
+      { topic:'Repeal private school vouchers', icon:'🎓', pos:'oppose', issueKey:'school_choice', issueStance:'oppose', claim:'campaign', text:'Jimenez will "Fight to repeal private school vouchers and keep public dollars in public schools".',
         detail:'Campaign claim, not a vote — Chris Jimenez for Texas House District 52 — Priorities.', source:{label:'Chris Jimenez for Texas House District 52 — Priorities', url:'https://chrisjimenezforhd52.com/priorities'} },
       { topic:'More housing supply', icon:'🏗', pos:'support', issueKey:'housing_build', issueStance:'support', claim:'campaign', text:'"Make housing more affordable by increasing supply and reducing unnecessary permitting delays."',
         detail:'Campaign claim, not a vote — Chris Jimenez for Texas House District 52 — Priorities.', source:{label:'Chris Jimenez for Texas House District 52 — Priorities', url:'https://chrisjimenezforhd52.com/priorities'} },
-      { topic:'Expand Medicaid', icon:'🏥', pos:'support', issueKey:'healthcare', issueStance:'support', claim:'campaign', text:'"Expand Medicaid to bring our federal taxpayer dollars back to Texas"',
+      { topic:'Expand Medicaid', icon:'🏥', pos:'support', issueKey:'healthcare', issueStance:'support', claim:'campaign', text:'Jimenez wants to "Expand Medicaid to bring our federal taxpayer dollars back to Texas".',
         detail:'Campaign claim, not a vote — Chris Jimenez for Texas House District 52 — Priorities.', source:{label:'Chris Jimenez for Texas House District 52 — Priorities', url:'https://chrisjimenezforhd52.com/priorities'} },
       { topic:'Support first responders', icon:'👮', pos:'support', issueKey:'back_police', issueStance:'support', claim:'campaign', text:'"Give law enforcement and first responders the training, equipment, and support they need"',
         detail:'Campaign claim, not a vote — Chris Jimenez for Texas House District 52 — Priorities.', source:{label:'Chris Jimenez for Texas House District 52 — Priorities', url:'https://chrisjimenezforhd52.com/priorities'} },
-      { topic:'Data center water disclosure', icon:'💧', pos:'support', issueKey:'datacenter_water', issueStance:'support', claim:'campaign', text:'"Require data centers to publicly disclose their projected water use, electricity demand"',
+      { topic:'Data center water disclosure', icon:'💧', pos:'support', issueKey:'datacenter_water', issueStance:'support', claim:'campaign', text:'Jimenez would "Require data centers to publicly disclose their projected water use, electricity demand".',
         detail:'Campaign claim, not a vote — Chris Jimenez for Texas House District 52 — Priorities.', source:{label:'Chris Jimenez for Texas House District 52 — Priorities', url:'https://chrisjimenezforhd52.com/priorities'} },
     ],
     zach_herbert: [ // Zach Herbert — Texas State House (District 112) — elected Nov. 3, 2026; campaign claims only, no voting record
@@ -14155,9 +14155,9 @@
         detail:'Campaign claim, not a vote — Zach For Texas — Issues.', source:{label:'Zach For Texas — Issues', url:'https://zach4texas.com/issues/'} },
     ],
     zack_dunn: [ // Zack Dunn — Texas State House (District 121) — elected Nov. 3, 2026; campaign claims only, no voting record
-      { topic:'Veterans\' healthcare', icon:'🎖', pos:'support', issueKey:'veterans', issueStance:'support', claim:'campaign', text:'"Dunn will push to improve physical and mental healthcare for veterans"',
+      { topic:'Veterans\' healthcare', icon:'🎖', pos:'support', issueKey:'veterans', issueStance:'support', claim:'campaign', text:'Dunn says "Dunn will push to improve physical and mental healthcare for veterans".',
         detail:'Campaign claim, not a vote — Zack Dunn — Issues.', source:{label:'Zack Dunn — Issues', url:'https://zackdunn.com/'} },
-      { topic:'Police, fire and EMS resources', icon:'👮', pos:'support', issueKey:'back_police', issueStance:'support', claim:'campaign', text:'"He will ensure our police, fire, and EMS have the resources they need"',
+      { topic:'Police, fire and EMS resources', icon:'👮', pos:'support', issueKey:'back_police', issueStance:'support', claim:'campaign', text:'Dunn says "He will ensure our police, fire, and EMS have the resources they need".',
         detail:'Campaign claim, not a vote — Zack Dunn — Issues.', source:{label:'Zack Dunn — Issues', url:'https://zackdunn.com/'} },
       { topic:'Fund public schools', icon:'🍎', pos:'support', issueKey:'public_schools', issueStance:'support', claim:'campaign', text:'"Funding our public schools and investing in our teachers are vital steps"',
         detail:'Campaign claim, not a vote — Zack Dunn — Issues.', source:{label:'Zack Dunn — Issues', url:'https://zackdunn.com/'} },
@@ -14187,13 +14187,13 @@
     // The set, each source, each race call and who was left out are recorded in
     // db/newly-elected-state-legislative-stated-2026-11-wave7.json.
     amelia_gallitano: [ // Amelia Gallitano — Arizona State Senate (District 2) — elected Nov. 3, 2026; campaign claims only, no voting record
-      { topic:'Utility rate hikes', icon:'🛒', pos:'support', issueKey:'cost_living', issueStance:'support', claim:'campaign', text:'"protect families from unfair utility rate hikes so working families can get ahead, not fall behind."',
+      { topic:'Utility rate hikes', icon:'🛒', pos:'support', issueKey:'cost_living', issueStance:'support', claim:'campaign', text:'Gallitano will "protect families from unfair utility rate hikes so working families can get ahead, not fall behind."',
         detail:'Campaign claim, not a vote — Dr. Amelia Gallitano For Arizona — Priorities.', source:{label:'Dr. Amelia Gallitano For Arizona — Priorities', url:'https://www.ameliaforaz.com/amelias-priorities'} },
       { topic:'Lower health and drug costs', icon:'💵', pos:'support', issueKey:'healthcare_costs', issueStance:'support', claim:'campaign', text:'Gallitano says she "will work to lower healthcare and prescription drug costs, expand access to care".',
         detail:'Campaign claim, not a vote — Dr. Amelia Gallitano For Arizona — Priorities.', source:{label:'Dr. Amelia Gallitano For Arizona — Priorities', url:'https://www.ameliaforaz.com/amelias-priorities'} },
       { topic:'Address the housing shortage', icon:'🏗', pos:'support', issueKey:'housing_build', issueStance:'support', claim:'campaign', text:'Gallitano lists "address the housing shortage" among the steps she will take so families "can get ahead".',
         detail:'Campaign claim, not a vote — Dr. Amelia Gallitano For Arizona — Priorities.', source:{label:'Dr. Amelia Gallitano For Arizona — Priorities', url:'https://www.ameliaforaz.com/amelias-priorities'} },
-      { topic:'Fully fund public schools', icon:'🍎', pos:'support', issueKey:'public_schools', issueStance:'support', claim:'campaign', text:'"Arizona\'s public schools are underfunded and stretched thin."',
+      { topic:'Fully fund public schools', icon:'🍎', pos:'support', issueKey:'public_schools', issueStance:'support', claim:'campaign', text:'Gallitano "will fight to fully fund public schools, raise teacher pay", saying "Arizona\'s public schools are underfunded and stretched thin."',
         detail:'Campaign claim, not a vote — Dr. Amelia Gallitano For Arizona — Priorities.', source:{label:'Dr. Amelia Gallitano For Arizona — Priorities', url:'https://www.ameliaforaz.com/amelias-priorities'} },
       { topic:'Affordable, accessible care', icon:'🏥', pos:'support', issueKey:'healthcare', issueStance:'support', claim:'campaign', text:'"Healthcare should be affordable and accessible for every Arizona family."',
         detail:'Campaign claim, not a vote — Dr. Amelia Gallitano For Arizona — Priorities.', source:{label:'Dr. Amelia Gallitano For Arizona — Priorities', url:'https://www.ameliaforaz.com/amelias-priorities'} },
@@ -14209,9 +14209,9 @@
         detail:'Campaign claim, not a vote — Amy Slavensky for Assembly 2026 — What I Stand For.', source:{label:'Amy Slavensky for Assembly 2026 — What I Stand For', url:'https://www.amyslavensky.com/'} },
       { topic:'Cut housing red tape', icon:'🏗', pos:'support', issueKey:'housing_build', issueStance:'support', claim:'campaign', text:'"I will work to cut red tape blocking housing production"',
         detail:'Campaign claim, not a vote — Amy Slavensky for Assembly 2026 — What I Stand For.', source:{label:'Amy Slavensky for Assembly 2026 — What I Stand For', url:'https://www.amyslavensky.com/'} },
-      { topic:'Rental subsidies', icon:'🏘', pos:'support', issueKey:'housing_support', issueStance:'support', claim:'campaign', text:'"provide rental subsidies to prevent homelessness, and speed up affordable housing production."',
+      { topic:'Rental subsidies', icon:'🏘', pos:'support', issueKey:'housing_support', issueStance:'support', claim:'campaign', text:'"On housing, I will work to cut red tape blocking housing production, provide rental subsidies to prevent homelessness, and speed up affordable housing production."',
         detail:'Campaign claim, not a vote — Amy Slavensky for Assembly 2026 — What I Stand For.', source:{label:'Amy Slavensky for Assembly 2026 — What I Stand For', url:'https://www.amyslavensky.com/'} },
-      { topic:'No medical bankruptcy', icon:'💵', pos:'support', issueKey:'healthcare_costs', issueStance:'support', claim:'campaign', text:'"protecting Californians from being bankrupted by healthcare costs, and expanding mental health services."',
+      { topic:'No medical bankruptcy', icon:'💵', pos:'support', issueKey:'healthcare_costs', issueStance:'support', claim:'campaign', text:'"On healthcare, I will prioritize preventive care, protecting Californians from being bankrupted by healthcare costs, and expanding mental health services."',
         detail:'Campaign claim, not a vote — Amy Slavensky for Assembly 2026 — What I Stand For.', source:{label:'Amy Slavensky for Assembly 2026 — What I Stand For', url:'https://www.amyslavensky.com/'} },
       { topic:'Pay teachers what they deserve', icon:'🍎', pos:'support', issueKey:'public_schools', issueStance:'support', claim:'campaign', text:'"we must pay public school teachers and staff what they deserve and invest in early childhood and career technical education."',
         detail:'Campaign claim, not a vote — Amy Slavensky for Assembly 2026 — What I Stand For.', source:{label:'Amy Slavensky for Assembly 2026 — What I Stand For', url:'https://www.amyslavensky.com/'} },
@@ -14233,13 +14233,13 @@
     leila_namvar: [ // Leila Namvar — California State Assembly (District 47) — elected Nov. 3, 2026; campaign claims only, no voting record
       { topic:'Lower everyday costs', icon:'🛒', pos:'support', issueKey:'cost_living', issueStance:'support', claim:'campaign', text:'Namvar "will make lowering everyday costs her top priority in Sacramento, cracking down on price gouging".',
         detail:'Campaign claim, not a vote — Leila Namvar for Assembly District 47 — Issues.', source:{label:'Leila Namvar for Assembly District 47 — Issues', url:'https://www.leilanamvar.com/issues'} },
-      { topic:'Lower healthcare costs', icon:'💵', pos:'support', issueKey:'healthcare_costs', issueStance:'support', claim:'campaign', text:'"will lower costs by expanding preventive care, increasing price transparency, and holding insurers and drug companies accountable."',
+      { topic:'Lower healthcare costs', icon:'💵', pos:'support', issueKey:'healthcare_costs', issueStance:'support', claim:'campaign', text:'Namvar "will lower costs by expanding preventive care, increasing price transparency, and holding insurers and drug companies accountable."',
         detail:'Campaign claim, not a vote — Leila Namvar for Assembly District 47 — Issues.', source:{label:'Leila Namvar for Assembly District 47 — Issues', url:'https://www.leilanamvar.com/issues'} },
       { topic:'Cut housing red tape', icon:'🏗', pos:'support', issueKey:'housing_build', issueStance:'support', claim:'campaign', text:'Namvar "has worked to cut the red tape that slows housing construction and drives up costs".',
         detail:'Campaign claim, not a vote — Leila Namvar for Assembly District 47 — Issues.', source:{label:'Leila Namvar for Assembly District 47 — Issues', url:'https://www.leilanamvar.com/issues'} },
-      { topic:'Renting and owning within reach', icon:'🏘', pos:'support', issueKey:'housing_support', issueStance:'support', claim:'campaign', text:'"push to increase the supply of affordable housing and make both renting and homeownership more attainable for working families."',
+      { topic:'Renting and owning within reach', icon:'🏘', pos:'support', issueKey:'housing_support', issueStance:'support', claim:'campaign', text:'Namvar will "push to increase the supply of affordable housing and make both renting and homeownership more attainable for working families."',
         detail:'Campaign claim, not a vote — Leila Namvar for Assembly District 47 — Issues.', source:{label:'Leila Namvar for Assembly District 47 — Issues', url:'https://www.leilanamvar.com/issues'} },
-      { topic:'Take on special interests', icon:'🛡', pos:'support', issueKey:'econ_corp_account', issueStance:'support', claim:'campaign', text:'"She will stand up to lobbyists and greedy corporations jacking up your costs."',
+      { topic:'Take on special interests', icon:'🛡', pos:'support', issueKey:'econ_corp_account', issueStance:'support', claim:'campaign', text:'Namvar says "She will stand up to lobbyists and greedy corporations jacking up your costs."',
         detail:'Campaign claim, not a vote — Leila Namvar for Assembly District 47 — Issues.', source:{label:'Leila Namvar for Assembly District 47 — Issues', url:'https://www.leilanamvar.com/issues'} },
       { topic:'Protect abortion rights', icon:'⚖️', pos:'support', issueKey:'pro_choice', issueStance:'support', claim:'campaign', text:'Namvar\'s page says "she will always protect women\'s reproductive freedom" and cites her Planned Parenthood endorsement.',
         detail:'Campaign claim, not a vote — Leila Namvar for Assembly District 47 — Issues.', source:{label:'Leila Namvar for Assembly District 47 — Issues', url:'https://www.leilanamvar.com/issues'} },
@@ -14253,7 +14253,7 @@
         detail:'Campaign claim, not a vote — Elect Ben Christly — My Values.', source:{label:'Elect Ben Christly — My Values', url:'https://www.electbenchristly.com/values'} },
       { topic:'Affordable care in every corner', icon:'🏥', pos:'support', issueKey:'healthcare', issueStance:'support', claim:'campaign', text:'"We need to make healthcare affordable and accessible in every corner of our district"',
         detail:'Campaign claim, not a vote — Elect Ben Christly — My Values.', source:{label:'Elect Ben Christly — My Values', url:'https://www.electbenchristly.com/values'} },
-      { topic:'Make Washington affordable', icon:'🛒', pos:'support', issueKey:'cost_living', issueStance:'support', claim:'campaign', text:'"practical, common-sense solutions that make Washington more affordable and give people a fair chance to get ahead."',
+      { topic:'Make Washington affordable', icon:'🛒', pos:'support', issueKey:'cost_living', issueStance:'support', claim:'campaign', text:'"Small businesses are the backbone of our local economy, and I will fight to make Washington a more small-business-friendly state where local entrepreneurs have the opportunity to grow and succeed."',
         detail:'Campaign claim, not a vote — Elect Ben Christly — My Values.', source:{label:'Elect Ben Christly — My Values', url:'https://www.electbenchristly.com/values'} },
       { topic:'Small-business-friendly state', icon:'🏪', pos:'support', issueKey:'econ_smallbiz', issueStance:'support', claim:'campaign', text:'"I will fight to make Washington a more small-business-friendly state"',
         detail:'Campaign claim, not a vote — Elect Ben Christly — My Values.', source:{label:'Elect Ben Christly — My Values', url:'https://www.electbenchristly.com/values'} },
@@ -14403,7 +14403,7 @@
     rebecca_whiting: [ // Rebecca Whiting — 2026 Libertarian nominee, U.S. Senate (Minnesota); campaign claims only, no voting record
       { topic:'No Wars Abroad', icon:'🕊', pos:'support', issueKey:'restraint', issueStance:'support', claim:'campaign', text:'Says that unless the United States is attacked, it has no business using its military in foreign countries.',
         detail:'Campaign claim, not a vote — Whiting for Senate (campaign site).', source:{label:'Whiting for Senate (campaign site)', url:'https://whiting4senate.us/'} },
-      { topic:'Deregulate', icon:'✂️', pos:'support', issueKey:'gov_regulation', issueStance:'support', claim:'campaign', text:'"Deregulate. Deregulate. Deregulate."',
+      { topic:'Deregulate', icon:'✂️', pos:'support', issueKey:'gov_regulation', issueStance:'support', claim:'campaign', text:'Campaigns on deregulation: “Deregulate. Deregulate. Deregulate.”',
         detail:'Campaign claim, not a vote — Whiting for Senate (campaign site).', source:{label:'Whiting for Senate (campaign site)', url:'https://whiting4senate.us/'} },
       { topic:'Taxes', icon:'💰', pos:'support', issueKey:'lower_taxes', issueStance:'support', claim:'campaign', text:'Calls taxation theft.',
         detail:'Campaign claim, not a vote — Whiting for Senate (campaign site).', source:{label:'Whiting for Senate (campaign site)', url:'https://whiting4senate.us/'} },
@@ -16175,7 +16175,7 @@
       { topic:'Agriculture & Rural Economy', icon:'🌾', pos:'support', issueKey:'rural_ag', issueStance:'support', text:'From a farm state, works on the Farm Bill, biofuels, and rural broadband, and warns that trade retaliation from tariffs hits Minnesota farmers\' export markets.', source:{label:'klobuchar.senate.gov', url:'https://www.klobuchar.senate.gov/public/index.cfm/news-releases'} },
       // ── Bookmark stance cards (Dec 19, 2026): official Senate press release on Farm Bill passage, plus her own X post ──
       { topic:"Farm Bill & Farm Programs", icon:"🌽", pos:"support", issueKey:"farm_programs", issueStance:"support", claim:'campaign',
-        text:"\"Today, the Senate delivered the first bipartisan Farm Bill in eight years that builds new markets for farmers, protects voluntary conservation programs, delivers year-round E15, and invests in rural communities… a five year farm bill provides much-needed certainty for Minnesota farmers, ranchers, rural communities, and families.\"",
+        text:"\"Today, the Senate delivered the first bipartisan Farm Bill in eight years that builds new markets for farmers, protects voluntary conservation programs, delivers year-round E15, and invests in rural communities.\"",
         detail:"Campaign claim, not a vote — klobuchar.senate.gov — official press release, 2026-12-18.",
         source:{label:"klobuchar.senate.gov — official press release, 2026-12-18", url:"https://www.klobuchar.senate.gov/public/index.cfm/2026/12/klobuchar-boozman-applaud-senate-passage-of-the-farm-bill"},
         sources:[
@@ -16193,7 +16193,7 @@
     ],
     slotkin: [ // Elissa Slotkin — 🛡 U.S. Senator (D-MI)
       { topic:'Ballots & Voting Machines at the Polls', icon:'🛡', pos:'support', issueKey:'election_security', issueStance:'support', text:'"Our legislation prevents President Trump from weaponizing our military and armed federal officers to interfere in our elections."', evidence:'Press release, June 18, 2026.', source:{label:'slotkin.senate.gov', url:'https://www.slotkin.senate.gov/2026/06/18/slotkin-leads-purple-state-senators-on-bill-to-stop-trump-from-using-military-or-federal-law-enforcement-to-interfere-with-elections/'} },
-      { topic:'Vote by Mail & the Postal Service', icon:'📮', pos:'support', issueKey:'voting_access', issueStance:'support', text:'"This proposed rule risks disenfranchising millions of voters."', evidence:'Second letter to the Postmaster General, June 25, 2026.', source:{label:'slotkin.senate.gov', url:'https://www.slotkin.senate.gov/2026/06/25/slotkin-and-peters-demand-usps-abandon-proposed-rule-carrying-out-president-trumps-illegal-executive-order-restricting-vote-by-mail/'} },
+      { topic:'Vote by Mail & the Postal Service', icon:'📮', pos:'support', issueKey:'voting_access', issueStance:'support', text:'"Just this month, the President has tried to put out rules following an Executive Order (EO) where he\'s trying to frankly prevent mail in voting. But he\'s trying to say that the U.S. Postal Service should have a role in deciding who gets to vote by mail."', evidence:'Second letter to the Postmaster General, June 25, 2026.', source:{"label":"govinfo.gov","url":"https://www.govinfo.gov/content/pkg/CHRG-119shrg64122/html/CHRG-119shrg64122.htm"} },
       { topic:'Border Enforcement', icon:'🛂', pos:'mixed', issueKey:'border_security', issueStance:'mixed', text:'A former CIA analyst who backs stronger border enforcement and more agents and technology, while supporting a legal pathway and criticizing family separation — positioning herself between the two poles of the debate.', evidence:'Delivered the Democratic response to President Trump\'s March 2025 joint address to Congress.', source:{label:'slotkin.senate.gov', url:'https://www.slotkin.senate.gov/'} },
       { topic:'Israel\'s Security, With Conditions', icon:'🇮🇱', pos:'mixed', issueKey:'israel_support', issueStance:'mixed', text:'Supports Israel\'s right to defend itself and its missile-defense funding while calling for humanitarian access and adherence to U.S. law on civilian harm — backing the alliance but not unconditional aid.', source:{label:'slotkin.senate.gov', url:'https://www.slotkin.senate.gov/'} },
       { topic:'Manufacturing & Auto Trade', icon:'🏭', pos:'mixed', issueKey:'econ_trade', issueStance:'mixed', text:'From an auto state, supports targeted trade tools to protect U.S. manufacturing and counter China, while warning that broad tariffs raise costs for automakers and consumers.', source:{label:'slotkin.senate.gov', url:'https://www.slotkin.senate.gov/'} },
@@ -16228,7 +16228,7 @@
       { topic:'Israel’s Right of Self-Defense', icon:'🇮🇱', pos:'support', issueKey:'israel_support', issueStance:'support', text:'Argues Israel is held to benchmarks no other ally faces, and says the United States should give “our ally what it needs to win its war with Hamas” rather than ration the help.', source:{label:'Wicker Senate Office', url:'https://www.wicker.senate.gov/2024/4/wicker-reaffirms-israel-s-right-to-self-defense'} },
       // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
       { topic:"Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_policy", issueStance:"support", claim:'campaign',
-        text:"\"Yes, our European allies are doing more, as they should. Together, we can increase the pressure on Putin and bring a faster, more just end to this war.\"",
+        text:"\"I am wearing on my lapel, as I do most days, the United States flag and the Ukrainian flag to demonstrate my support and to emphasize to people who see me my view that it's in the best interest of America and of the American people for the United States and for this Senate and this Congress to support the effort in Ukraine to defend themselves and their people against Russia's aggression.\"",
         detail:"Campaign claim, not a vote — wicker.senate.gov — official press release with floor speech as delivered, 2026-11-16.",
         source:{label:"wicker.senate.gov — official press release with floor speech as delivered, 2026-11-16", url:"https://www.wicker.senate.gov/2026/11/16/chairman-wicker-delivers-speech-on-putins-military-failures/"},
         sources:[
@@ -16244,7 +16244,7 @@
       { topic:'Support for Israel', icon:'🇮🇱', pos:'support', issueKey:'israel_support', issueStance:'support', text:'A vocal supporter of Israel and its U.S. security aid, framing the alliance as a moral and strategic commitment and backing post-Oct. 7 assistance.', source:{label:'timscott.senate.gov', url:'https://www.scott.senate.gov/media-center/press-releases'} },
     ],
     brian_mast: [ // Brian Mast — 🎖 House Foreign Affairs Chair (R-FL)
-      { topic:'Photo ID & Citizenship Verification', icon:'🗳', pos:'support', issueKey:'election_security', issueStance:'support', text:'"requires every state to confirm U.S. citizenship when someone first registers to vote."', evidence:'Blog post, March 17, 2026.', source:{label:'mast.house.gov', url:'https://mast.house.gov/2026/3/protecting'} },
+      { topic:'Photo ID & Citizenship Verification', icon:'🗳', pos:'support', issueKey:'election_security', issueStance:'support', text:'Backs the SAVE America Act, which he describes as a measure that "requires a photo ID to vote" and "requires every state to confirm U.S. citizenship when someone first registers to vote." He argues that "our system doesn\'t consistently require proof of citizenship, leaving room for error."', evidence:'Blog post, March 17, 2026.', source:{label:'mast.house.gov', url:'https://mast.house.gov/2026/3/protecting'} },
       { topic:'Support for Israel', icon:'🇮🇱', pos:'support', issueKey:'israel_support', issueStance:'support', text:'An Army combat veteran who lost both legs in Afghanistan, Mast is among Congress\'s most outspoken supporters of Israel and its U.S. aid, and as Foreign Affairs chair prioritizes weapons transfers and backing after Oct. 7.', evidence:'Chairs the House committee with jurisdiction over foreign aid and arms exports.', source:{label:'House Foreign Affairs Committee', url:'https://foreignaffairs.house.gov/'} },
       { topic:'Foreign Aid Scrutiny', icon:'🌐', pos:'mixed', issueKey:'america_first_fp', issueStance:'mixed', text:'Pairs strong support for Israel with skepticism of open-ended foreign aid elsewhere, pushing audits and conditions on other assistance under an "America First" framework.', source:{label:'mast.house.gov', url:'https://mast.house.gov/media/press-releases'} },
       { topic:'Ukraine Aid Conditions', icon:'🇺🇦', pos:'mixed', issueKey:'foreign_balance', issueStance:'mixed', text:'More cautious on Ukraine than on Israel, Mast has emphasized oversight, accountability, and a defined end-state as conditions for continued U.S. support.', source:{label:'mast.house.gov', url:'https://mast.house.gov/media/press-releases'} },
@@ -16280,7 +16280,7 @@
       { topic:'Border Security', icon:'🛂', pos:'support', issueKey:'border_security', issueStance:'support', text:'Supports stricter enforcement, more detention and removal capacity, and tighter asylum rules, tying the border to drug and crime concerns.', source:{label:'johnkennedy.senate.gov', url:'https://www.kennedy.senate.gov/public/press-releases'} },
       { topic:'Tariffs & Consumer Prices', icon:'🛒', pos:'mixed', issueKey:'tariffs_prices', issueStance:'mixed', text:'Supports getting tough on China but has publicly warned that broad tariffs can be passed on to American consumers, a caution he balances against the case for reshoring.', source:{label:'johnkennedy.senate.gov', url:'https://www.kennedy.senate.gov/public/press-releases'} },
       // ── Dec 20, 2026 Facebook post of his Fox News Sunday clip (same text on his official X account): new National Defense card ──
-      { topic:'National Defense — Funding the Military', icon:'🎖', pos:'support', issueKey:'strong_defense', issueStance:'support', text:'"And please bring us a supplemental appropriations bill to provide more money for defense. They need it now."', evidence:'Official X post, Dec. 20, 2026, sharing his Fox News Sunday interview after the Senate failed to advance the annual defense authorization bill.', source:{label:'X — @SenJohnKennedy, Dec. 20, 2026', url:'https://x.com/SenJohnKennedy/status/2134771308127015078'},
+      { topic:'National Defense — Funding the Military', icon:'🎖', pos:'support', issueKey:'strong_defense', issueStance:'support', text:'Says funding the military is the top priority, posting from his Fox News Sunday interview: “Priority number one is to fund our military — we’ve got to. Peace through weakness never works.”', evidence:'Official X post, Dec. 20, 2026, sharing his Fox News Sunday interview after the Senate failed to advance the annual defense authorization bill.', source:{label:'X — @SenJohnKennedy, Dec. 20, 2026', url:'https://x.com/SenJohnKennedy/status/2134771308127015078'},
         sources:[
           {"type": "official X post (matching the Dec 20, 2026 Facebook post of his Fox News Sunday clip)", "label": "X — @SenJohnKennedy, “Priority number one is to fund our military — we’ve got to. Peace through weakness never works.”, 2026-12-20", "date": "2026-12-20", "link": "https://x.com/SenJohnKennedy/status/2134771308127015078", "excerpt": "“Priority number one is to fund our military — we’ve got to. Peace through weakness never works.”"},
           {"type": "official Senate press release (floor speech)", "label": "kennedy.senate.gov — “Kennedy urges Congress to prioritize defense in year-end legislative push: ‘Send us an NDAA’,” 2026-12-16", "date": "2026-12-16", "link": "https://www.kennedy.senate.gov/2026/12/16/kennedy-urges-congress-to-prioritize-defense-in-year-end-legislative-push-send-us-an-ndaa/", "excerpt": "“And please bring us a supplemental appropriations bill to provide more money for defense. They need it now.”"}
@@ -16383,7 +16383,7 @@
       { topic:'Housing Affordability', icon:'🏠', pos:'support', issueKey:'housing_build', issueStance:'support', text:'Pushes federal support to boost housing supply and address California\'s affordability and homelessness crisis.', source:{label:'schiff.senate.gov', url:'https://www.schiff.senate.gov/news/press-releases/'} },
       // ── Dec 16, 2026 Senate floor objection to the Dalilah Law (named in Sen. Banks’s Dec 20, 2026 Facebook post): new Border Security / immigration card ──
       { topic:'Immigrant Truck Drivers & CDLs', icon:'🚛', pos:'oppose', issueKey:'border_security', issueStance:'oppose', claim:'campaign',
-        text:'"depriving thousands of good, capable, legal and safe drivers of their livelihoods is not the answer. Depriving Dreamers of their ability to get a CDL is not the answer."',
+        text:'Objected on the Senate floor when Sen. Jim Banks asked for unanimous consent to pass the Dalilah Law, which would bar states from issuing commercial driver’s licenses to illegal immigrants and require CDL tests in English. Schiff argued the broader crackdown targets lawfully work-authorized immigrant drivers: “This effort would remove over 190,000 qualified, experienced, lawful, and work-authorized drivers from our nation’s workforce,” and “depriving thousands of good, capable, legal and safe drivers of their livelihoods is not the answer. Depriving Dreamers of their ability to get a CDL is not the answer.”',
         evidence:'Official Senate press release, Dec. 16, 2026, with the transcript of his floor objection. A unanimous-consent objection is not a recorded vote.',
         detail:'Campaign claim, not a vote — schiff.senate.gov — official press release with floor transcript, 2026-12-16.',
         source:{label:'schiff.senate.gov — WATCH: Sen. Schiff Blocks Attempt to Deprive Commercial Truck Drivers of Livelihoods, Dec. 16, 2026', url:'https://www.schiff.senate.gov/news/press-releases/watch-sen-schiff-blocks-attempt-to-deprive-commercial-truck-drivers-of-livelihoods/'},
@@ -16409,7 +16409,7 @@
       { topic:'Appropriations & Spending', icon:'🧾', pos:'oppose', issueKey:'gov_balance', issueStance:'oppose', text:'As the top Democrat on House Appropriations, DeLauro defends domestic and safety-net funding and has been among the sharpest critics of the administration\'s rescissions and deep discretionary cuts, calling them an unlawful end-run around Congress\'s power of the purse.', evidence:'Ranking Member of the House Appropriations Committee.', source:{label:'House Appropriations Committee (Democrats)', url:'https://democrats-appropriations.house.gov/'} },
       { topic:'Child Tax Credit & Families', icon:'👨‍👩‍👧', pos:'support', issueKey:'family_support', issueStance:'support', text:'The longtime champion of an expanded, monthly Child Tax Credit, DeLauro frames it as the most effective tool to cut child poverty.', source:{label:'delauro.house.gov', url:'https://delauro.house.gov/media-center/press-releases'} },
       { topic:'Prescription Drug Prices', icon:'💊', pos:'support', issueKey:'health_drug_prices', issueStance:'support', text:'Backs Medicare drug-price negotiation and capping out-of-pocket costs, and has fought to protect that authority in appropriations fights.', source:{label:'delauro.house.gov', url:'https://delauro.house.gov/media-center/press-releases'} },
-      { topic:'Trade & Workers', icon:'🏭', pos:'mixed', issueKey:'econ_trade', issueStance:'mixed', text:'"America is overdue for a worker-centered approach to trade that delivers benefits to everyone—not just those at the very top."', source:{label:'delauro.house.gov', url:'https://delauro.house.gov/media-center/press-releases/delauro-introduces-resolution-outlining-democratic-worker-centered'} },
+      { topic:'Trade & Workers', icon:'🏭', pos:'mixed', issueKey:'econ_trade', issueStance:'mixed', text:'A longtime skeptic of free-trade deals on labor and wage grounds, DeLauro favors trade enforcement that protects American workers over broad liberalization.', source:{"label":"delauro.house.gov","url":"https://delauro.house.gov/media-center/press-releases"} },
       { topic:'Healthcare', icon:'⚕️', pos:'support', issueKey:'healthcare', issueStance:'support', text:'Defends the Affordable Care Act and its subsidies and opposes Medicaid cuts, framing coverage as a cost-of-living issue.', source:{label:'delauro.house.gov', url:'https://delauro.house.gov/media-center/press-releases'} },
       { topic:'What Patients Pay for Medicine', icon:'💊', pos:'support', issueKey:'healthcare_costs', issueStance:'support', text:'Argues drug makers are “reaping record profits” while “American families struggle to make ends meet and afford lifesaving care,” and wants Americans able to buy the same medicines at the prices other wealthy countries pay.', source:{label:'Rep. Rosa DeLauro — press release', url:'https://delauro.house.gov/media-center/press-releases/blumenthal-delauro-introduce-affordable-and-safe-prescription-drug'} },
     ],
@@ -16481,7 +16481,7 @@
       { topic:'Support for Israel', icon:'🇮🇱', pos:'support', issueKey:'israel_support', issueStance:'support', text:'A consistent supporter of Israel and its U.S. security aid and of a strong national defense.', source:{label:'britt.senate.gov', url:'https://www.britt.senate.gov/news/'} },
       // ── Stopping Insider Trading Act (Dec 18, 2026): official Senate press release ──
       { topic:'Ban Congressional Stock Trading', icon:'🚫', pos:'support', issueKey:'stock_trading_ban', issueStance:'support', claim:'campaign',
-        text:'"This legislation would make sure that no member of Congress or senior governmental official, or their spouses or dependent children could buy new stocks in publicly traded companies while they hold office."',
+        text:'Spoke on the Senate floor urging colleagues to pass the Stopping Insider Trading Act, which she introduced with Sen. Pete Ricketts: “This legislation would make sure that no member of Congress or senior governmental official, or their spouses or dependent children could buy new stocks in publicly traded companies while they hold office.” She added that the bill “places meaningful restrictions on the ability of members of Congress and other senior government officials to sell stock or other covered investments.”',
         evidence:'Dec 18, 2026 Senate floor remarks, released by her office; she said she is “extremely disappointed” that Democratic colleagues had repeatedly blocked the bill from moving forward, and pledged to keep trying.',
         detail:'Campaign claim, not a vote — britt.senate.gov — official press release, 2026-12-18.',
         source:{label:'britt.senate.gov — official press release, 2026-12-18', url:'https://www.britt.senate.gov/news/press-releases/u-s-senator-katie-britt-urges-colleagues-to-pass-the-stopping-insider-trading-act/'},
@@ -16504,7 +16504,7 @@
     banks: [
       // ── Drug & Vaccine Liability (Dec 18, 2026): official Senate press release ──
       { topic:"Drug & Vaccine Liability", icon:"⚖️", pos:"oppose", issueKey:"pharma_liability", issueStance:"oppose", claim:'campaign',
-        text:"\"People who have been seriously injured by a COVID vaccine should have a fair chance to make their case... Our bipartisan bill reforms this kangaroo court into a real remedy for the vaccine injured.\"",
+        text:"Introduced the Vaccine Injury Protection Act (S. 5905) with Sen. Tim Kaine to modernize the VICP and expand COVID-19 vaccine compensation while maintaining vaccine manufacturer liability protections: “People who have been seriously injured by a COVID vaccine should have a fair chance to make their case... Our bipartisan bill reforms this kangaroo court into a real remedy for the vaccine injured.”",
         evidence:"Introduced S. 5905 on Dec 10, 2026 (referred to Senate Finance); release states the bill modernizes compensation while maintaining liability protections to facilitate vaccine supply.",
         detail:"Campaign claim, not a vote — banks.senate.gov — official press release, 2026-12-10.",
         source:{label:"banks.senate.gov — official press release, 2026-12-10", url:"https://www.banks.senate.gov/news/press-releases/senator-banks-introduces-bill-to-reform-vaccine-compensation/"},
@@ -16513,7 +16513,7 @@
           { type:"congress.gov", label:"S. 5905 (119th) — Vaccine Injury Protection Act", date:"2026-12-10", link:"https://www.congress.gov/bill/119th-congress/senate-bill/5905" }
         ] }, // Jim Banks — 🦅 U.S. Senator (R-IN)
       { topic:'China & Trade', icon:'🐉', pos:'support', issueKey:'tariffs_china', issueStance:'support', text:'A leading China hawk, Banks backs tariffs, investment limits, and decoupling from Beijing in critical sectors, framing economic pressure as national security.', source:{label:'banks.senate.gov', url:'https://www.banks.senate.gov/news/press-releases'} },
-      { topic:'Defense & Israel', icon:'🛡', pos:'support', issueKey:'strong_defense', issueStance:'support', text:'"It supports our men and women in uniform; it advances many of our weapons and technologies that we need to keep America safe; and the Democrats killed it; almost every democrat voted against the NDAA, the annual defense bill. For the first time in 65 years, that this bipartisan bill didn\'t pass. … I know what our men and women in uniform go through, and they deserve the best, the best weapons and technology to keep us safe, and they deserve pay increases, and the democrats denied that last night."', source:{label:'banks.senate.gov', url:'https://www.banks.senate.gov/news/press-releases'},
+      { topic:'Defense & Israel', icon:'🛡', pos:'support', issueKey:'strong_defense', issueStance:'support', text:'A Navy veteran, Banks supports higher defense spending and robust aid to Israel, and a hard line on Iran.', source:{label:'banks.senate.gov', url:'https://www.banks.senate.gov/news/press-releases'},
         // ── Dec 20, 2026 Facebook post (same text on his official X account): extra evidence on existing strong_defense card ──
         sources:[
           { type:'social media post (own X account, @SenatorBanks; matching the Dec 20, 2026 Facebook post)', label:'X — @SenatorBanks, Dec. 20, 2026', date:'2026-12-20', link:'https://x.com/SenatorBanks/status/2134734431269343613', excerpt:'“Our men and women in uniform deserve the best. The NDAA gave them the best weapons. The NDAA gave them the best tech. The NDAA gave them pay increases. This bill was common sense, but for the FIRST TIME IN 65 YEARS, Democrats killed it anyway, and they did it all for politics.”', weight:'strong' },
@@ -16586,7 +16586,7 @@
       // db/ndaa-fy27-multiyear-industrial-base-stated-2026-11.json. Filed first on
       // strong_defense so the drawer's stated line reads it; no other card is edited.
       { topic:'Multiyear Procurement · FY2027 NDAA', icon:'🛩', pos:'support', issueKey:'strong_defense', issueStance:'support', position:'support', status:'active',
-        text:'"A multiyear procurement authorization for the F-35 and F-15EX fighters would lock in production stability, reduce cost per aircraft, and supercharge our defense industrial base."',
+        text:'Co-sponsored the Airpower Acceleration Act behind the F-35 and F-15EX multiyear procurement authorities in the FY2027 NDAA (S. 4784 Sections 132 and 133), writing with Sen. Ted Budd that "a multiyear procurement authorization for the F-35 and F-15EX fighters would lock in production stability."',
         evidence:'Sections 132 and 133 let the Defense Department sign multiyear contracts for both fighters; the House bill carries them as Sections 162 and 161. No vote has addressed them. She voted no when cloture on taking up S. 4784 failed 50–46 on July 14, 2026.',
         source:{label:'shaheen.senate.gov, May 5, 2026', url:'https://www.shaheen.senate.gov/news/press/icymi-shaheen-and-budd-pen-wall-street-journal-op-ed-underscoring-need-for-senators-bipartisan-three-bill-package-to-enhance-american-airpower-boost-defense-industrial-base'},
         sources:[
@@ -16676,7 +16676,7 @@
     chip_roy: [
       // ── Drug & Vaccine Liability (Dec 18, 2026): official House press release ──
       { topic:"Drug & Vaccine Liability", icon:"⚖️", pos:"support", issueKey:"pharma_liability", issueStance:"support", claim:'campaign',
-        text:"\"The COVID-19 vaccine is the most liability-protected vaccine on the market right now. To date, only 50 injury cases have been opened and paid out, despite hundreds of millions of doses administered.\"",
+        text:"Reintroduced the LIABLE Act (H.R. 1432) to strip federal lawsuit immunity from COVID-19 vaccine manufacturers: “The COVID-19 vaccine is the most liability-protected vaccine on the market right now. To date, only 50 injury cases have been opened and paid out, despite hundreds of millions of doses administered.”",
         evidence:"Introduced H.R. 1432 on Feb 18, 2025 with 11 cosponsors (referred to House Judiciary; no floor vote yet).",
         detail:"Campaign claim, not a vote — roy.house.gov — official press release, 2025-02-19.",
         source:{label:"roy.house.gov — official press release, 2025-02-19", url:"https://roy.house.gov/media/press-releases/rep-roy-re-introduces-legislation-remove-federal-liability-protections-covid"},
@@ -16822,7 +16822,7 @@
       {"topic":"Youth Poisoning Protection Act","icon":"🎗️","pos":"support","issueKey":"health_mental","issueStance":"support","claim":"campaign","text":"\"Every child's life is precious and we must ensure that laws protecting our kids are up to date to address emerging deadly hazards,\"","evidence":"Official Senate press release, December 9, 2026, quoting Duckworth on her bipartisan Youth Poisoning Protection Act, which bans high-concentration sodium nitrite from public sale to help prevent youth suicide.","detail":"Stated position, not a vote — duckworth.senate.gov — Duckworth-led bipartisan legislation to prevent youth suicide passes House, set to become law, Dec. 9, 2026.","source":{"label":"duckworth.senate.gov — Duckworth-led bipartisan legislation to prevent youth suicide passes House, set to become law, Dec. 9, 2026","url":"https://www.duckworth.senate.gov/news/press-releases/duckworth-led-bipartisan-legislation-to-prevent-youth-suicide-passes-house-set-to-become-law"},"sources":[{"type":"official press release (duckworth.senate.gov), quoting Sen. Duckworth","label":"duckworth.senate.gov — Duckworth-led bipartisan legislation to prevent youth suicide passes House, set to become law, Dec. 9, 2026","date":"2026-12-09","link":"https://www.duckworth.senate.gov/news/press-releases/duckworth-led-bipartisan-legislation-to-prevent-youth-suicide-passes-house-set-to-become-law","excerpt":"“Every child’s life is precious and we must ensure that laws protecting our kids are up to date to address emerging deadly hazards,” said Duckworth. “High-concentration sodium nitrite is a textbook example of a deadly product that should never be sold to consumers—let alone to children. With our bipartisan bill now passing Congress and on its way to becoming law, this lethal substance will finally come off the shelves and our kids will be safer for it.”"},{"type":"official press release (duckworth.senate.gov), quoting Sen. Duckworth","label":"duckworth.senate.gov — Duckworth-Hoeven bipartisan aviation health and safety bills pass Congress, set to become law, Dec. 2026","date":"2026-12-09","link":"https://www.duckworth.senate.gov/news/press-releases/duckworth-hoeven-bipartisan-bills-to-support-the-health-of-our-aviation-workforce-and-strengthen-aviation-safety-pass-congress-set-to-become-law","excerpt":"“Our aviation system depends on the well-being of our pilots and air traffic controllers, who operate under an immense amount of stress. Their careers should never be threatened because they weren’t properly informed about which medications they’re allowed to take, or simply sought the mental health care they need,” said Duckworth. “These two bipartisan, commonsense bills will help make it easier for those in our aviation workforce to take care of themselves without fearing for their job security—while also sending this important message to future recruits. Now that they’ve passed Congress, the President must swiftly sign them into law so we can address bureaucratic shortcomings within the FAA, dismantle the dangerous culture of silence surrounding mental health in the aviation industry and ultimately make our skies safer.”"}]},
       {"topic":"Ban High-Concentration Sodium Nitrite","icon":"🚫","pos":"support","issueKey":"food_drug_safety","issueStance":"support","claim":"campaign","text":"\"High-concentration sodium nitrite is a textbook example of a deadly product that should never be sold to consumers—let alone to children.\"","evidence":"Official Senate press release, December 9, 2026, quoting Duckworth on her bipartisan Youth Poisoning Protection Act, which bans high-concentration sodium nitrite from public sale to help prevent youth suicide.","detail":"Stated position, not a vote — duckworth.senate.gov — Duckworth-led bipartisan legislation to prevent youth suicide passes House, set to become law, Dec. 9, 2026.","source":{"label":"duckworth.senate.gov — Duckworth-led bipartisan legislation to prevent youth suicide passes House, set to become law, Dec. 9, 2026","url":"https://www.duckworth.senate.gov/news/press-releases/duckworth-led-bipartisan-legislation-to-prevent-youth-suicide-passes-house-set-to-become-law"},"sources":[{"type":"official press release (duckworth.senate.gov), quoting Sen. Duckworth","label":"duckworth.senate.gov — Duckworth-led bipartisan legislation to prevent youth suicide passes House, set to become law, Dec. 9, 2026","date":"2026-12-09","link":"https://www.duckworth.senate.gov/news/press-releases/duckworth-led-bipartisan-legislation-to-prevent-youth-suicide-passes-house-set-to-become-law","excerpt":"“Every child’s life is precious and we must ensure that laws protecting our kids are up to date to address emerging deadly hazards,” said Duckworth. “High-concentration sodium nitrite is a textbook example of a deadly product that should never be sold to consumers—let alone to children. With our bipartisan bill now passing Congress and on its way to becoming law, this lethal substance will finally come off the shelves and our kids will be safer for it.”"}]},
       {"topic":"Leave Parity for Public Health Service Officers","icon":"🗓️","pos":"support","issueKey":"paid_leave","issueStance":"support","claim":"campaign","text":"\"When disease or disaster strikes, our nation's Public Health Service officers are on the front lines helping keep the American people safe and out of harm's way. There's no reason they shouldn't have the same leave benefits that officers of the Army, Navy or any of our other uniformed services do,\"","evidence":"Official Senate press release, December 4, 2026, quoting Duckworth on the Uniformed Services Leave Parity Act, which gives U.S. Public Health Service officers the same leave benefits as members of the Armed Forces.","detail":"Stated position, not a vote — duckworth.senate.gov — Duckworth-Murkowski-Houlahan-Bacon leave benefits bill passes Congress, set to become law, Dec. 4, 2026.","source":{"label":"duckworth.senate.gov — Duckworth-Murkowski-Houlahan-Bacon leave benefits bill passes Congress, set to become law, Dec. 4, 2026","url":"https://www.duckworth.senate.gov/news/press-releases/duckworth-murkowski-houlahan-bacon-bipartisan-bill-to-provide-public-health-crisis-responders-with-essential-leave-benefits-passes-congress-set-to-become-law"},"sources":[{"type":"official press release (duckworth.senate.gov), quoting Sen. Duckworth","label":"duckworth.senate.gov — Duckworth-Murkowski-Houlahan-Bacon leave benefits bill passes Congress, set to become law, Dec. 4, 2026","date":"2026-12-04","link":"https://www.duckworth.senate.gov/news/press-releases/duckworth-murkowski-houlahan-bacon-bipartisan-bill-to-provide-public-health-crisis-responders-with-essential-leave-benefits-passes-congress-set-to-become-law","excerpt":"“When disease or disaster strikes, our nation’s Public Health Service officers are on the front lines helping keep the American people safe and out of harm’s way. There’s no reason they shouldn’t have the same leave benefits that officers of the Army, Navy or any of our other uniformed services do,” said Duckworth. “This was a true bipartisan, bicameral effort to help ensure these devoted health professionals have equal access to the benefits they deserve, and I urge the President to sign it swiftly into law.”"}]},
-      {"topic":"Farm Bill Relief & Year-Round E15","icon":"🌾","pos":"support","issueKey":"rural_ag","issueStance":"support","claim":"campaign","text":"\"a major victory that will help lower gas costs, support our farmers and drive economic opportunity throughout the Midwest.\"","evidence":"Official Senate press release, December 21, 2026, quoting Duckworth on the Farm Bill, which delays SNAP cuts for two years and establishes year-round E15 sales.","detail":"Stated position, not a vote — duckworth.senate.gov — Key Duckworth priorities included in bipartisan Farm Bill, Dec. 21, 2026.","source":{"label":"duckworth.senate.gov — Key Duckworth priorities included in bipartisan Farm Bill, Dec. 21, 2026","url":"https://www.duckworth.senate.gov/press-release/key-duckworth-priorities-included-in-bipartisan-farm-bill-including-relief-to-farmers-delay-of-trumps-cruel-snap-cuts-and-year-round-sale-of-e15/"},"sources":[{"type":"official press release (duckworth.senate.gov), quoting Sen. Duckworth","label":"duckworth.senate.gov — Key Duckworth priorities included in bipartisan Farm Bill, Dec. 21, 2026","date":"2026-12-21","link":"https://www.duckworth.senate.gov/press-release/key-duckworth-priorities-included-in-bipartisan-farm-bill-including-relief-to-farmers-delay-of-trumps-cruel-snap-cuts-and-year-round-sale-of-e15/","excerpt":"“After two years of needless uncertainty and chaos, this bipartisan Farm Bill will deliver much-needed relief to farmers and families who have been desperate for a lifeline under Donald Trump’s disastrous policies,” said Duckworth. “In this Farm Bill, Democrats worked hard to prevent states from shouldering the cost of the President’s draconian SNAP cuts and save millions from being kicked off their benefits. Additionally, after years of pushing, this legislation will establish the year-round sale of E15—a major victory that will help lower gas costs, support our farmers and drive economic opportunity throughout the Midwest. But this is only the beginning. In the new year, Democrats are laser-focused on delivering even more relief and finishing what we started: Repealing all of Trump’s SNAP cuts and ending his illegal war that is hurting our farmers, families and servicemembers alike.”"}]},
+      {"topic":"Farm Bill Relief & Year-Round E15","icon":"🌾","pos":"support","issueKey":"rural_ag","issueStance":"support","claim":"campaign","text":"Said: “After two years of needless uncertainty and chaos, this bipartisan Farm Bill will deliver much-needed relief to farmers and families who have been desperate for a lifeline,” and that year-round E15 is “a major victory that will help lower gas costs, support our farmers and drive economic opportunity throughout the Midwest.”","evidence":"Official Senate press release, December 21, 2026, quoting Duckworth on the Farm Bill, which delays SNAP cuts for two years and establishes year-round E15 sales.","detail":"Stated position, not a vote — duckworth.senate.gov — Key Duckworth priorities included in bipartisan Farm Bill, Dec. 21, 2026.","source":{"label":"duckworth.senate.gov — Key Duckworth priorities included in bipartisan Farm Bill, Dec. 21, 2026","url":"https://www.duckworth.senate.gov/press-release/key-duckworth-priorities-included-in-bipartisan-farm-bill-including-relief-to-farmers-delay-of-trumps-cruel-snap-cuts-and-year-round-sale-of-e15/"},"sources":[{"type":"official press release (duckworth.senate.gov), quoting Sen. Duckworth","label":"duckworth.senate.gov — Key Duckworth priorities included in bipartisan Farm Bill, Dec. 21, 2026","date":"2026-12-21","link":"https://www.duckworth.senate.gov/press-release/key-duckworth-priorities-included-in-bipartisan-farm-bill-including-relief-to-farmers-delay-of-trumps-cruel-snap-cuts-and-year-round-sale-of-e15/","excerpt":"“After two years of needless uncertainty and chaos, this bipartisan Farm Bill will deliver much-needed relief to farmers and families who have been desperate for a lifeline under Donald Trump’s disastrous policies,” said Duckworth. “In this Farm Bill, Democrats worked hard to prevent states from shouldering the cost of the President’s draconian SNAP cuts and save millions from being kicked off their benefits. Additionally, after years of pushing, this legislation will establish the year-round sale of E15—a major victory that will help lower gas costs, support our farmers and drive economic opportunity throughout the Midwest. But this is only the beginning. In the new year, Democrats are laser-focused on delivering even more relief and finishing what we started: Repealing all of Trump’s SNAP cuts and ending his illegal war that is hurting our farmers, families and servicemembers alike.”"}]},
       {"topic":"Protect SNAP Benefits","icon":"🥫","pos":"support","issueKey":"snap_benefits","issueStance":"support","claim":"campaign","text":"\"In this Farm Bill, Democrats worked hard to prevent states from shouldering the cost of the President's draconian SNAP cuts and save millions from being kicked off their benefits. Additionally, after years of pushing, this legislation will establish the year-round sale of E15—a major victory that will help lower gas costs, support our farmers and drive economic opportunity throughout the Midwest. But this is only the beginning. In the new year, Democrats are laser-focused on delivering even more relief and finishing what we started: Repealing all of Trump's SNAP cuts and ending his illegal war that is hurting our farmers, families and servicemembers alike.\"","evidence":"Official Senate press release, December 21, 2026, quoting Duckworth on the Farm Bill, which delays SNAP cuts for two years and establishes year-round E15 sales.","detail":"Stated position, not a vote — duckworth.senate.gov — Key Duckworth priorities included in bipartisan Farm Bill, Dec. 21, 2026.","source":{"label":"duckworth.senate.gov — Key Duckworth priorities included in bipartisan Farm Bill, Dec. 21, 2026","url":"https://www.duckworth.senate.gov/press-release/key-duckworth-priorities-included-in-bipartisan-farm-bill-including-relief-to-farmers-delay-of-trumps-cruel-snap-cuts-and-year-round-sale-of-e15/"},"sources":[{"type":"official press release (duckworth.senate.gov), quoting Sen. Duckworth","label":"duckworth.senate.gov — Key Duckworth priorities included in bipartisan Farm Bill, Dec. 21, 2026","date":"2026-12-21","link":"https://www.duckworth.senate.gov/press-release/key-duckworth-priorities-included-in-bipartisan-farm-bill-including-relief-to-farmers-delay-of-trumps-cruel-snap-cuts-and-year-round-sale-of-e15/","excerpt":"“After two years of needless uncertainty and chaos, this bipartisan Farm Bill will deliver much-needed relief to farmers and families who have been desperate for a lifeline under Donald Trump’s disastrous policies,” said Duckworth. “In this Farm Bill, Democrats worked hard to prevent states from shouldering the cost of the President’s draconian SNAP cuts and save millions from being kicked off their benefits. Additionally, after years of pushing, this legislation will establish the year-round sale of E15—a major victory that will help lower gas costs, support our farmers and drive economic opportunity throughout the Midwest. But this is only the beginning. In the new year, Democrats are laser-focused on delivering even more relief and finishing what we started: Repealing all of Trump’s SNAP cuts and ending his illegal war that is hurting our farmers, families and servicemembers alike.”"}]},
       {"topic":"Rural Health Care Access","icon":"🏥","pos":"support","issueKey":"health_rural","issueStance":"support","claim":"campaign","text":"\"The VA must ensure it's doing everything possible to fulfill its core mission of providing timely, high-quality care to our heroes—regardless of where they live. Our bill would help ensure Veterans who live in rural communities can more easily access VA care, while reinforcing VA as the medical center home, and I'm proud it passed through committee. Now the Senate should expeditiously pass our commonsense, bipartisan bill that would enhance access to VA care for millions of rural Veterans.\"","evidence":"Official Senate press release, March 19, 2026, quoting Duckworth on her Improving Access to Care for Rural Veterans Act, which would require VA agreements with civilian medical facilities in rural areas.","detail":"Stated position, not a vote — duckworth.senate.gov — Duckworth-Blackburn bill to improve access to care for rural veterans passes committee, Mar. 19, 2026.","source":{"label":"duckworth.senate.gov — Duckworth-Blackburn bill to improve access to care for rural veterans passes committee, Mar. 19, 2026","url":"https://www.duckworth.senate.gov/press-release/duckworth-blackburn-bill-to-improve-access-to-care-for-rural-veterans-passes-committee/"},"sources":[{"type":"official press release (duckworth.senate.gov), quoting Sen. Duckworth","label":"duckworth.senate.gov — Duckworth-Blackburn bill to improve access to care for rural veterans passes committee, Mar. 19, 2026","date":"2026-03-19","link":"https://www.duckworth.senate.gov/press-release/duckworth-blackburn-bill-to-improve-access-to-care-for-rural-veterans-passes-committee/","excerpt":"“Far too many rural Veterans—including in Illinois—don’t have adequate access to VA care in their communities, which forces them to travel unacceptably long distances or wait prolonged periods of time to see providers to receive the care they need and have earned through their service,” said Duckworth. “The VA must ensure it’s doing everything possible to fulfill its core mission of providing timely, high-quality care to our heroes—regardless of where they live. Our bill would help ensure Veterans who live in rural communities can more easily access VA care, while reinforcing VA as the medical center home, and I’m proud it passed through committee. Now the Senate should expeditiously pass our commonsense, bipartisan bill that would enhance access to VA care for millions of rural Veterans.”"}]},
       {"topic":"Equal Representation for D.C.","icon":"🏛","pos":"support","issueKey":"dc_statehood","issueStance":"support","claim":"campaign","text":"\"I'm proud to join Senator Van Hollen, Senator Durbin and my colleagues in introducing this bill that would help right this injustice by providing D.C. residents with the same democratic representation that other Americans enjoy.\"","detail":"Official Senate press release, not a vote — duckworth.senate.gov, 2025-01-22.","source":{"label":"duckworth.senate.gov — 2025-01-22","date":"2025-01-22","link":"https://www.duckworth.senate.gov/press-release/duckworth-durbin-join-van-hollen-and-colleagues-in-introducing-dc-statehood-bill/","url":"https://www.duckworth.senate.gov/press-release/duckworth-durbin-join-van-hollen-and-colleagues-in-introducing-dc-statehood-bill/"},"sources":[{"type":"official Senate press release","label":"duckworth.senate.gov — 2025-01-22","date":"2025-01-22","link":"https://www.duckworth.senate.gov/press-release/duckworth-durbin-join-van-hollen-and-colleagues-in-introducing-dc-statehood-bill/","excerpt":"\"I’m proud to join Senator Van Hollen, Senator Durbin and my colleagues in introducing this bill that would help right this injustice by providing D.C. residents with the same democratic representation that other Americans enjoy.\""}]},
@@ -17003,7 +17003,7 @@
         ] },
       // ── Bookmark stance (Dec 19, 2026): official Senate press release on the override, plus his own X post ──
       { topic:"Epstein Files Transparency", icon:"📂", pos:"support", issueKey:"epstein_files_transparency", issueStance:"support", claim:'campaign',
-        text:"\"I fought to pass this legislation because state attorneys general, lawmakers, and survivors need the power to take the Trump DOJ to court for withholding critical records… survivors in our state and across the country deserve justice.\"",
+        text:"\"I fought to pass this legislation because state attorneys general, lawmakers, and survivors need the power to take the Trump DOJ to court for withholding critical records. Epstein abused women and girls at his Zorro Ranch in New Mexico, and survivors in our state and across the country deserve justice.\"",
         detail:"Campaign claim, not a vote — lujan.senate.gov — official press release, 2026-12-17.",
         source:{label:"lujan.senate.gov — official press release, 2026-12-17", url:"https://www.lujan.senate.gov/newsroom/press-releases/lujan-merkley-successfully-lead-override-of-trumps-veto-of-their-bipartisan-epstein-files-transparency-bill/"},
         sources:[
@@ -17041,7 +17041,7 @@
         ] },
     ],
     clyburn: [ // Jim Clyburn — 🗳 U.S. Representative (D-SC)
-      { topic:'Citizenship-Proof Rules & Fraud Claims', icon:'🔍', pos:'oppose', issueKey:'election_security', issueStance:'oppose', text:'"To investigate these claims, we are seeking information regarding confirmed incidents of voter fraud."', evidence:'Joint letter and release, January 25, 2017.', source:{label:'clyburn.house.gov', url:'https://clyburn.house.gov/cummings-brady-and-clyburn-demand-proof-of-unsubstantiated-republican-claims-of-voter-fraud/'} },
+      { topic:'Citizenship-Proof Rules & Fraud Claims', icon:'🔍', pos:'oppose', issueKey:'election_security', issueStance:'oppose', text:'Joined Reps. Cummings and Brady in a letter to election officials in all 50 states that treated claims of widespread fraud as unproven: "To investigate these claims, we are seeking information regarding confirmed incidents of voter fraud." The same members had opened an inquiry into an Election Assistance Commission move to add a citizenship-proof requirement to the federal registration form in Alabama, Georgia, and Kansas — an action a federal judge later halted.', evidence:'Joint letter and release, January 25, 2017.', source:{label:'clyburn.house.gov', url:'https://clyburn.house.gov/cummings-brady-and-clyburn-demand-proof-of-unsubstantiated-republican-claims-of-voter-fraud/'} },
       { topic:'Voting Rights', icon:'🗳', pos:'support', issueKey:'voting_access', issueStance:'support', text:'A senior House Democrat and former majority whip, Clyburn is a leading advocate for restoring federal ballot-access protections and widening access to the polls.', evidence:'Former House Majority Whip.', source:{label:'clyburn.house.gov', url:'https://clyburn.house.gov/press-releases'} },
       { topic:'Rural Infrastructure & Broadband', icon:'📶', pos:'support', issueKey:'broadband', issueStance:'support', text:'Author of a rural-broadband initiative, Clyburn focuses on high-speed internet, water, and infrastructure for rural and underserved communities.', source:{label:'clyburn.house.gov', url:'https://clyburn.house.gov/press-releases'} },
       { topic:'Healthcare', icon:'⚕️', pos:'support', issueKey:'healthcare', issueStance:'support', text:'Defends the ACA and Medicaid and rural-hospital funding.', source:{label:'clyburn.house.gov', url:'https://clyburn.house.gov/press-releases'} },
@@ -17119,7 +17119,7 @@
       { topic:'Disclosing Political Spending', icon:'🔦', pos:'support', issueKey:'gov_transparency', issueStance:'support', text:'Argues there is “no place in democracy for secret expenditures by special interests to buy our elections,” and wants groups spending on campaigns to name donors above $10,000.', source:{label:'Merkley Senate Office', url:'https://www.merkley.senate.gov/merkley-wyden-colleagues-reintroduce-updated-disclose-act-to-end-corrupting-influence-of-dark-money-in-american-elections/'} },
       // ── Bookmark stance (Dec 19, 2026): official Senate press release on the override, plus his own X post ──
       { topic:"Epstein Files Transparency", icon:"📂", pos:"support", issueKey:"epstein_files_transparency", issueStance:"support", claim:'campaign',
-        text:"\"This law gives us the tools to hold the Epstein Class accountable for using their influence, money, and connections to cover up horrific crimes by Jeffrey Epstein and his associates.\"",
+        text:"Co-led the Epstein Files Transparency Act II in the Senate. After Congress overrode the veto he said: “With the Epstein Files Transparency Act II now law, we’re one step closer to delivering the transparency and justice that the American public is demanding… This law gives us the tools to hold the Epstein Class accountable.” Earlier that day he posted that after the House’s 415-5 override, “Now the Senate needs to get the job done. We’re in this fight until the end.”",
         detail:"Campaign claim, not a vote — merkley.senate.gov — official press release, 2026-12-17.",
         source:{label:"merkley.senate.gov — official press release, 2026-12-17", url:"https://www.merkley.senate.gov/merkley-lujan-successfully-lead-override-of-trumps-veto-of-their-bipartisan-epstein-files-transparency-bill/"},
         sources:[
@@ -17437,7 +17437,7 @@
       { topic:'Economy & Manufacturing', icon:'🏭', pos:'support', issueKey:'econ_growth', issueStance:'support', text:'From Wisconsin, focuses on manufacturing, workforce, and lowering costs.', source:{label:'steil.house.gov', url:'https://steil.house.gov/media/press-releases'} },
     ],
     maxine_waters: [ // Maxine Waters — 🏦 House Financial Services Ranking Member (D-CA)
-      { topic:'Mail-In Ballot Access', icon:'📬', pos:'support', issueKey:'voting_access', issueStance:'support', text:'"in America, presidents do not choose voters. Voters choose their presidents."', evidence:'Statement of May 28, 2026.', source:{label:'waters.house.gov', url:'https://waters.house.gov/media-center/press-releases/congresswoman-maxine-waters-blasts-trump-administration-efforts-to-abuse-americans-personal-data-and-control-elections'} },
+      { topic:'Mail-In Ballot Access', icon:'📬', pos:'support', issueKey:'voting_access', issueStance:'support', text:'Opposes the 2026 executive order on election administration, saying it is "aimed at making it harder for Americans to use mail-in ballots" and "directing federal agencies to determine who can and can\'t vote." Her summary: "in America, presidents do not choose voters. Voters choose their presidents."', evidence:'Statement of May 28, 2026.', source:{label:'waters.house.gov', url:'https://waters.house.gov/media-center/press-releases/congresswoman-maxine-waters-blasts-trump-administration-efforts-to-abuse-americans-personal-data-and-control-elections'} },
       { topic:'Digital Assets & Crypto', icon:'🪙', pos:'mixed', issueKey:'crypto_cbdc', issueStance:'mixed', text:'The top Democrat on the House Financial Services Committee, Waters has negotiated on stablecoin and crypto-market bills while insisting on strong consumer protections — wary of frameworks she views as too weak.', evidence:'Ranking Member of the House Financial Services Committee.', source:{label:'waters.house.gov', url:'https://waters.house.gov/media/press-releases'} },
       { topic:'Housing', icon:'🏠', pos:'support', issueKey:'housing', issueStance:'support', text:'A longtime housing advocate, Waters pushes federal investment in affordable housing, homelessness programs, and tenant protections.', source:{label:'waters.house.gov', url:'https://waters.house.gov/media/press-releases'} },
       { topic:'Consumer Protection', icon:'🛡', pos:'support', issueKey:'econ_corp_account', issueStance:'support', text:'A defender of the Consumer Financial Protection Bureau and of Wall Street oversight and accountability.', source:{label:'waters.house.gov', url:'https://waters.house.gov/media/press-releases'} },
@@ -17512,7 +17512,7 @@
       { topic:'AI & Tech', icon:'🤖', pos:'support', issueKey:'tech_balance', issueStance:'support', text:'Has proposed a new federal agency to oversee AI and digital platforms and backs guardrails and competition.', source:{label:'bennet.senate.gov', url:'https://www.bennet.senate.gov/public/index.cfm/press-releases'} },
       { topic:'Agriculture & Child Tax Credit', icon:'🌾', pos:'support', issueKey:'rural_ag', issueStance:'support', text:'On Agriculture and Finance, works on rural Colorado, water, and expanding the child tax credit.', source:{label:'bennet.senate.gov', url:'https://www.bennet.senate.gov/public/index.cfm/press-releases'} },
       { topic:'Permanent Expanded Child Credit', icon:'👪', pos:'support', issueKey:'family_support', issueStance:'support', text:'Says the expanded child credit “cut America’s childhood poverty in half” and argues it should be made permanent, fully refundable, and paid out monthly rather than allowed to shrink back.', source:{label:'Bennet Senate Office', url:'https://www.bennet.senate.gov/2025/04/11/icymi-bennet-house-and-senate-colleagues-introduce-permanent-child-tax-credit-and-earned-income-tax-credit-expansion/'} },
-      {"topic":"Deliver Ukraine Security Assistance","icon":"🇺🇦","pos":"support","issueKey":"ukraine_policy","issueStance":"support","claim":"campaign","text":"\"Ukraine's armed forces need and deserve continued American support, and Congress has provided the resources to deliver it\"","detail":"Official Senate press release, not a vote — bennet.senate.gov, 2026-11-12.","source":{"label":"bennet.senate.gov — 2026-11-12","date":"2026-11-12","link":"https://www.bennet.senate.gov/2026/11/12/bennet-costa-colleagues-press-administration-to-expedite-delivery-of-ukraine-aid/","url":"https://www.bennet.senate.gov/2026/11/12/bennet-costa-colleagues-press-administration-to-expedite-delivery-of-ukraine-aid/"},"sources":[{"type":"official Senate press release","label":"bennet.senate.gov — 2026-11-12","date":"2026-11-12","link":"https://www.bennet.senate.gov/2026/11/12/bennet-costa-colleagues-press-administration-to-expedite-delivery-of-ukraine-aid/","excerpt":"\"Ukraine’s armed forces need and deserve continued American support, and Congress has provided the resources to deliver it\""}]},
+      {"topic":"Deliver Ukraine Security Assistance","icon":"🇺🇦","pos":"support","issueKey":"ukraine_policy","issueStance":"support","claim":"campaign","text":"On bennet.senate.gov (primary source), the official page states: \"Ukraine’s armed forces need and deserve continued American support, and Congress has provided the resources to deliver it\"","detail":"Official Senate press release, not a vote — bennet.senate.gov, 2026-11-12.","source":{"label":"bennet.senate.gov — 2026-11-12","date":"2026-11-12","link":"https://www.bennet.senate.gov/2026/11/12/bennet-costa-colleagues-press-administration-to-expedite-delivery-of-ukraine-aid/","url":"https://www.bennet.senate.gov/2026/11/12/bennet-costa-colleagues-press-administration-to-expedite-delivery-of-ukraine-aid/"},"sources":[{"type":"official Senate press release","label":"bennet.senate.gov — 2026-11-12","date":"2026-11-12","link":"https://www.bennet.senate.gov/2026/11/12/bennet-costa-colleagues-press-administration-to-expedite-delivery-of-ukraine-aid/","excerpt":"\"Ukraine’s armed forces need and deserve continued American support, and Congress has provided the resources to deliver it\""}]},
     ],
     steny_hoyer: [ // Steny Hoyer — 🏛 U.S. Representative (D-MD)
       { topic:'Paper Ballots & Voting System Security', icon:'🔐', pos:'support', issueKey:'election_security', issueStance:'support', text:'Says "Nothing is more important to our democracy than ensuring that every American can safely and securely cast a ballot," and backs requiring individual, durable, voter-verified paper ballots, barring election systems from being connected to the internet or wireless technologies, funding state election infrastructure and tightening vendor accountability.', evidence:'Statement as Majority Leader, June 27, 2019.', source:{label:'leaderarchive-hoyer.house.gov', url:'https://leaderarchive-hoyer.house.gov/content/hoyer-statement-safe-act'} },
@@ -17577,7 +17577,7 @@
       { topic:'Israel’s Qualitative Military Edge', icon:'🇮🇱', pos:'support', issueKey:'israel_support', issueStance:'support', text:'Calls Israel “the legitimate homeland of the Jewish people and our strongest and closest ally in the Middle East,” and says the United States must stay committed to helping it preserve its military edge.', source:{label:'Ricketts Senate Office', url:'https://www.ricketts.senate.gov/news/press-releases/ricketts-statement-on-israeli-presidents-speech/'} },
       // ── Stopping Insider Trading Act (Dec 9, 2026): official Senate press release ──
       { topic:'Ban Congressional Stock Trading', icon:'🚫', pos:'support', issueKey:'stock_trading_ban', issueStance:'support', claim:'campaign',
-        text:'"Public service is a privilege, not a profit center… We are here to serve the American people, not to line our own pocketbooks."',
+        text:'Introduced the Stopping Insider Trading Act, which would prohibit members of Congress, the President, the Vice President, and Supreme Court justices from buying publicly traded stocks while in office, expanding his March 2026 Stop Insider Trading Act: “Public service is a privilege, not a profit center… We are here to serve the American people, not to line our own pocketbooks.”',
         evidence:'The release says the bill would extend restrictions to the President, Vice President, Supreme Court justices, their spouses, and dependent children; prohibit covered officials, their spouses, and dependent children from purchasing any new stocks in publicly traded companies; require public notice 7 to 14 days before an intended sale; and set a penalty of $2,000 or 10% of the investment value, whichever is greater, plus forfeiture of any net gain. Sen. Katie Britt and five other Senate Republicans co-sponsored it.',
         detail:'Campaign claim, not a vote — ricketts.senate.gov — official press release, 2026-12-09.',
         source:{label:'ricketts.senate.gov — official press release, 2026-12-09', url:'https://www.ricketts.senate.gov/news/press-releases/ricketts-leads-the-stopping-insider-trading-act/'},
@@ -17719,11 +17719,11 @@
       { topic:'Ukraine Aid', icon:'🇺🇦', pos:'support', issueKey:'foreign_balance', issueStance:'support', text:'Backs robust military aid to Ukraine and standing with NATO allies against Russian aggression.', source:{label:'moulton.house.gov', url:'https://moulton.house.gov/media-center/press-releases'} },
       { topic:'AI & Emerging Tech', icon:'🤖', pos:'support', issueKey:'tech_balance', issueStance:'support', text:'Focuses on AI, autonomous systems, and their national-security implications, backing guardrails and U.S. leadership.', source:{label:'moulton.house.gov', url:'https://moulton.house.gov/media-center/press-releases'} },
       { topic:'Epstein Files & Forced Disclosure', icon:'🔍', pos:'support', issueKey:'gov_transparency', issueStance:'support',
-        text:'"We want to vote on this, let us vote on it, Mr. Speaker."',
+        text:'Wants the Epstein files released, saying "a lot of the American people think it\'s ridiculous that the rich and powerful get protected and that\'s obviously what\'s going on here," and pressing the point directly: "We want to vote on this, let us vote on it, Mr. Speaker."',
         evidence:'He argued the House should not have left for recess with the matter unresolved — "There\'s a lot of work to do, we shouldn\'t be home."',
         source:{label:'NBC10 Boston', url:'https://www.nbcboston.com/news/politics/moutlon-jeffrey-epstein-files-house-recess/3776390/'} },
       { topic:'ICE Funding & Deportation Standards', icon:'🚨', pos:'oppose', issueKey:'deportations', issueStance:'oppose',
-        text:'"No more blank checks for an agency"',
+        text:'Says "I refuse to fund ICE" — "No more blank checks for an agency" he argues has killed people it encountered — and frames the money as a tradeoff against health care for the same taxpayers.',
         evidence:'He objects that watering down "the requirement to actually convict somebody" undermines due process, warning that someone "who is actually innocent but charged with a crime like shoplifting could be arrested and deported."',
         source:{label:'moulton.house.gov', url:'https://moulton.house.gov/news/press-releases/moulton-homeland-security-appropriations-bill-fy26-no-more-blank-checks-agency'} },
       { topic:'Border Security & Enforcement Values', icon:'🛂', pos:'mixed', issueKey:'border_security', issueStance:'mixed',
@@ -17749,7 +17749,7 @@
       // db/ndaa-fy27-multiyear-industrial-base-stated-2026-11.json. Filed first on
       // strong_defense so the drawer's stated line reads it; no other card is edited.
       { topic:'Multiyear Procurement · FY2027 NDAA', icon:'🛩', pos:'support', issueKey:'strong_defense', issueStance:'support', position:'support', status:'active',
-        text:'"Congress must do its job and pass the NDAA with a multiyear procurement provision that accelerates F-15EX production, strengthens our air defenses, and ensures we have no gap in our operational or training capabilities."',
+        text:'Wrote the Airpower Acceleration Act behind the F-15EX multiyear procurement authority in the FY2027 NDAA (S. 4784 Section 133; H.R. 8800 Section 161), saying "Congress must do its job and pass the NDAA with a multiyear procurement provision that accelerates F-15EX production."',
         evidence:'Section 133 lets the Defense Department sign multiyear F-15EX contracts once it certifies the contractor can reach an inventory of at least 268 aircraft by 2035. No vote has addressed it. He voted yes when cloture on taking up S. 4784 failed 50–46 on July 14, 2026.',
         source:{label:'budd.senate.gov, Aug. 20, 2026', url:'https://www.budd.senate.gov/2026/08/20/senator-budd-secures-f-15ex-aircraft-for-seymour-johnson-air-force-base/'},
         sources:[
@@ -17826,7 +17826,7 @@
       // from; see db/ndaa-fy27-right-to-repair-stated-2026-11.json. Filed first on
       // strong_defense so the drawer's stated line reads it; no other card is edited.
       { topic:'Military Right to Repair · FY2027 NDAA', icon:'🔧', pos:'support', issueKey:'right_to_repair', issueStance:'support', position:'support', status:'active',
-        text:'"This amendment cuts red tape, closes loopholes, and helps ensure our warfighters can do the jobs we\'ve asked them to do."',
+        text:'Led the amendment that became Section 861 of the FY2027 NDAA (H.R. 8800), making government purpose rights the default for the technical data and software the Pentagon buys, saying "servicemembers should have the tools and the ability to fix and maintain the equipment they rely on."',
         evidence:'The House Armed Services Committee adopted the Goodlander–Harrigan amendment by voice vote on June 4, 2026, with no recorded vote. She voted no on final passage of H.R. 8800, Roll Call 278, July 22, 2026; it passed 216–212 with Section 861 in the bill.',
         source:{label:'goodlander.house.gov, June 5, 2026', url:'https://goodlander.house.gov/media/press-releases/house-armed-services-committee-adopts-goodlander-led-bipartisan-amendment-to-strengthen-militarys-right-to-repair-its-own-equipment/'},
         sources:[
@@ -17883,7 +17883,7 @@
       // db/ndaa-fy27-multiyear-industrial-base-stated-2026-11.json. Filed first on
       // strong_defense so the drawer's stated line reads it; no other card is edited.
       { topic:'Multiyear Procurement · FY2027 NDAA', icon:'⚓', pos:'support', issueKey:'strong_defense', issueStance:'support', position:'support', status:'active',
-        text:'"This year\'s mark provides multi-year procurement for up to 15 Arleigh Burke destroyers and for multiple John Lewis-class oilers, and for the E-2D advanced Hawkeye aircraft."',
+        text:'Presented the House Seapower mark that became Sections 123 and 124 of the FY2027 NDAA (H.R. 8800), saying it "provides multi-year procurement for up to 15 Arleigh Burke destroyers and for multiple John Lewis-class oilers."',
         evidence:'Section 123 bars any contract change that raises a destroyer\'s target price by more than 10 percent; Section 124 limits termination liability to funds obligated. The Senate bill has no counterpart. No separate vote was cast on them. He voted no on final passage of H.R. 8800, Roll Call 278, July 22, 2026; it passed 216–212.',
         source:{label:'courtney.house.gov, June 4, 2026', url:'https://courtney.house.gov/media-center/press-releases/courtney-statement-delivered-fy27-ndaa-full-committee-markup'},
         sources:[
@@ -17898,7 +17898,7 @@
       { topic:'Market Healthcare', icon:'⚕️', pos:'support', issueKey:'healthcare_market', issueStance:'support', text:'Favors market-based healthcare and entitlement reforms aimed at long-term solvency over new federal programs.', source:{label:'hern.house.gov', url:'https://hern.house.gov/press/'} },
     ],
     nancy_mace: [ // Nancy Mace — ⚖️ U.S. Representative (R-SC)
-      { topic:'Voter Roll Vetting', icon:'🗂', pos:'support', issueKey:'election_security', issueStance:'support', text:'"Arizona\'s uncovering of nearly 100,000 voter registration errors is a wake-up call for election security."', evidence:'Press release, September 18, 2024.', source:{label:'mace.house.gov', url:'https://mace.house.gov/media/press-releases/congresswoman-mace-calls-stronger-election-security-across-united-states-amid'} },
+      { topic:'Voter Roll Vetting', icon:'🗂', pos:'support', issueKey:'election_security', issueStance:'support', text:'Treated Arizona\'s registration audit as a national warning: "Arizona\'s uncovering of nearly 100,000 voter registration errors is a wake-up call for election security." She argued "Every state should thoroughly vet their voter rolls to make sure only eligible citizens and eligible voters are casting ballots," adding "We owe it to the American people to ensure each vote is legal, secure, and counted fairly."', evidence:'Press release, September 18, 2024.', source:{label:'mace.house.gov', url:'https://mace.house.gov/media/press-releases/congresswoman-mace-calls-stronger-election-security-across-united-states-amid'} },
       { topic:'Women\'s Sports & Single-Sex Spaces', icon:'🚺', pos:'oppose', issueKey:'rights_balance', issueStance:'oppose', text:'Mace has become a leading House voice for restricting transgender women from women’s sports and single-sex spaces, framing it as protecting women’s spaces.', evidence:'Member of the House Oversight and Armed Services committees.', source:{label:'mace.house.gov', url:'https://mace.house.gov/media/press-releases'} },
       { topic:'Government Oversight', icon:'🔎', pos:'support', issueKey:'gov_transparency', issueStance:'support', text:'On the Oversight Committee, presses government accountability, transparency, and spending investigations.', source:{label:'mace.house.gov', url:'https://mace.house.gov/media/press-releases'} },
       { topic:'Border Security', icon:'🛂', pos:'support', issueKey:'border_security', issueStance:'support', text:'Backs stronger border enforcement and stopping fentanyl trafficking.', source:{label:'mace.house.gov', url:'https://mace.house.gov/media/press-releases'} },
@@ -17964,7 +17964,7 @@
       { topic:'Reproductive Rights', icon:'⚖️', pos:'support', issueKey:'pro_choice', issueStance:'support', text:'Backs protecting abortion access and reproductive rights.', source:{label:'mcbride.house.gov', url:'https://mcbride.house.gov/media/press-releases'} },
       { topic:'Workers & Economy', icon:'🏭', pos:'support', issueKey:'econ_workers', issueStance:'support', text:'Focuses on lowering costs, jobs, and protections for working families.', source:{label:'mcbride.house.gov', url:'https://mcbride.house.gov/media/press-releases'} },
       { topic:'Paid Family and Medical Leave', icon:'👪', pos:'support', issueKey:'family_support', issueStance:'support', text:'Says “paid family and medical leave is about dignity, plain and simple,” arguing a parent should be able to welcome a newborn or care for a dying spouse without falling behind on rent or groceries.', source:{label:'McBride House Office', url:'https://mcbride.house.gov/media/press-releases/one-month-until-paid-family-medical-leave-comes-delaware'} },
-      { topic:'Premium Costs for Delaware Families', icon:'💊', pos:'support', issueKey:'healthcare_costs', issueStance:'support', text:'"Delawareans deserve better than a government that increases their costs while taking away the lifelines that keep them afloat."', source:{label:'Rep. Sarah McBride — press release', url:'https://mcbride.house.gov/media/press-releases/rep-mcbride-sounds-alarm-rising-costs-delaware-families'} },
+      { topic:'Premium Costs for Delaware Families', icon:'💊', pos:'support', issueKey:'healthcare_costs', issueStance:'support', text:'"Because after a Thanksgiving season where so many families felt the strain, the message from Delaware is clear: we need solutions, not tariffs and cuts to health care, but policies that make life more affordable."', source:{label:'Rep. Sarah McBride — press release', url:'https://mcbride.house.gov/media/press-releases/rep-mcbride-sounds-alarm-rising-costs-delaware-families'} },
     ],
     jake_auchincloss: [ // Jake Auchincloss — 💻 U.S. Representative (D-MA)
       { topic:'AI & Emerging Tech', icon:'🤖', pos:'mixed', issueKey:'tech_balance', issueStance:'mixed', text:'A leading Democratic voice on AI, Auchincloss backs U.S. innovation and competitiveness while calling for targeted guardrails on the highest-risk uses.', evidence:'Marine Corps veteran; member of the House Financial Services and Transportation committees.', source:{label:'auchincloss.house.gov', url:'https://auchincloss.house.gov/media/press-releases'} },
@@ -19912,7 +19912,7 @@
     gregory_murphy: [ // Greg Murphy — U.S. Representative (NC-3); PD-339 (Dec 16, 2026), own release or post
       // ── PD-339 rep stance batch (Dec 16, 2026): the member's own post or release; scripts/test-pd339-stance-batch.mjs ──
       { topic:"Prior Authorization Reform", icon:"📋", pos:"support", issueKey:"prior_auth_reform", issueStance:"support", claim:'campaign',
-        text:"\"we must protect the physician-in-the-loop … patients are not merely numbers on a spreadsheet.\"",
+        text:"Co-introduced the Protecting Patients from Automated Denials Act, which sets safeguards on AI in Medicare Advantage prior authorization: “we must protect the physician-in-the-loop … patients are not merely numbers on a spreadsheet.”",
         evidence:"He voted Yea on the House amendment to H.R. 2290 (Roll no. 356, 358-6, Dec 14, 2026), whose Sec. 222 sets prior authorization rules for Medicare Advantage plans.",
         detail:"Campaign claim, not a vote — murphy.house.gov — official press release, 2026-07-16.",
         source:{label:"murphy.house.gov — official press release, 2026-07-16", url:"https://murphy.house.gov/media/press-releases/murphy-co-introduces-bipartisan-legislation-prevent-ai-increasing-prior"},
@@ -19921,7 +19921,7 @@
         ] },
     ],
     vivek_ramaswamy: [ // Vivek Ramaswamy — Ohio governor candidate (2026); campaign claims only
-      { topic:'Most affordable state', icon:'🛒', pos:'support', issueKey:'cost_living', issueStance:'support', claim:'campaign', text:'"the most affordable state in America where families get ahead, not fall behind."',
+      { topic:'Most affordable state', icon:'🛒', pos:'support', issueKey:'cost_living', issueStance:'support', claim:'campaign', text:'His plan says he wants Ohio to be "the most affordable state in America where families get ahead, not fall behind."',
         detail:'Campaign claim, not a vote — Vivek for Ohio — The Plan.', source:{label:'Vivek for Ohio — The Plan', url:'https://vivekforohio.com/the-plan/'} },
       { topic:'Property taxes', icon:'🏦', pos:'support', issueKey:'prop_tax', issueStance:'support', claim:'campaign', text:'He pledges to "slash property taxes immediately to protect families, seniors, and homeowners from being priced out of their communities."',
         detail:'Campaign claim, not a vote — Vivek for Ohio — The Plan.', source:{label:'Vivek for Ohio — The Plan', url:'https://vivekforohio.com/the-plan/'} },
@@ -19971,9 +19971,9 @@
         detail:'Campaign claim, not a vote — NHPR interview with John E. Sununu (Aug. 28, 2026).', source:{label:'NHPR interview with John E. Sununu (Aug. 28, 2026)', url:'https://www.nhpr.org/politics/2026-08-28/senate-primary-conversations-john-sununu-nh-newhampshire-midterms-elections-2026'} },
     ],
     victoria_broderick: [ // Victoria Broderick — Tennessee U.S. House candidate (District 4, 2026); campaign claims only
-      { topic:'Universal health care', icon:'🏥', pos:'support', issueKey:'healthcare', issueStance:'support', claim:'campaign', text:'"Universal Healthcare is a must."',
+      { topic:'Universal health care', icon:'🏥', pos:'support', issueKey:'healthcare', issueStance:'support', claim:'campaign', text:'Her issues page says "Universal Healthcare is a must."',
         detail:'Campaign claim, not a vote — Victoria Broderick for Tennessee — Issues.', source:{label:'Victoria Broderick for Tennessee — Issues', url:'https://www.victoria4tennessee.org/issues'} },
-      { topic:'Affordable housing', icon:'🏘', pos:'support', issueKey:'housing_support', issueStance:'support', claim:'campaign', text:'"Affordable Housing should be available for every tax payer."',
+      { topic:'Affordable housing', icon:'🏘', pos:'support', issueKey:'housing_support', issueStance:'support', claim:'campaign', text:'Her issues page says "Affordable Housing should be available for every tax payer."',
         detail:'Campaign claim, not a vote — Victoria Broderick for Tennessee — Issues.', source:{label:'Victoria Broderick for Tennessee — Issues', url:'https://www.victoria4tennessee.org/issues'} },
       { topic:'Taxes on billionaires', icon:'⚖️', pos:'support', issueKey:'wealth_inequality_tax_fairness', issueStance:'support', claim:'campaign', text:'She calls for "a tax system where billionaires pay their fair share because the rest of us already are."',
         detail:'Campaign claim, not a vote — Victoria Broderick for Tennessee — Issues.', source:{label:'Victoria Broderick for Tennessee — Issues', url:'https://www.victoria4tennessee.org/issues'} },
@@ -19994,7 +19994,7 @@
           { type:"official House issues page", label:"loudermilk.house.gov — official House issues page", date:null, link:"https://loudermilk.house.gov/issues-legislation/balanced-budget/", excerpt:"\"This responsible approach to budgeting should be mandatory at the federal level as well\" ... \"I have joined together with other conservatives in proposing a much-needed balanced budget amendment to the U.S. Constitution.\"" },
         ] },
       { topic:"Border Security", icon:"🛡", pos:"support", issueKey:"border_security", issueStance:"support", claim:'campaign',
-        text:"\"If enacted, it would revoke 'catch and release' policies passed by the Biden Administration, resume construction of the border wall, increase the number of border patrol agents and give them higher pay\"",
+        text:"\"To alleviate the ongoing crisis created by the President's failure to take action, my House Republican colleagues and I passed H.R. 2, the Secure the Border Act, in May, 2023, during the 118th Congress.\"",
         detail:"Campaign claim, not a vote — loudermilk.house.gov — official House issues page.",
         source:{label:"loudermilk.house.gov — official House issues page", url:"https://loudermilk.house.gov/issues-legislation/homeland-security/"},
         sources:[
@@ -20008,7 +20008,7 @@
           { type:"official House issues page", label:"loudermilk.house.gov — official House issues page", date:null, link:"https://loudermilk.house.gov/issues-legislation/education/", excerpt:"\"I have consistently voted in favor of legislation to keep educational authority in the hands of parents, students, and local communities, rather than the federal government.\"" },
         ] },
       { topic:"Domestic Energy Production", icon:"🛢", pos:"support", issueKey:"energy_production", issueStance:"support", claim:'campaign',
-        text:"\"Our nation's energy strategy must embrace domestic production and use emerging technologies that spark innovation\"",
+        text:"On his Energy page: “Our nation’s energy strategy must embrace domestic production,” and the goal is to “achieve true energy independence.”",
         detail:"Campaign claim, not a vote — loudermilk.house.gov — official House issues page.",
         source:{label:"loudermilk.house.gov — official House issues page", url:"https://loudermilk.house.gov/issues-legislation/energy/"},
         sources:[
@@ -20017,7 +20017,7 @@
     ],
     john_moolenaar: [ // John Moolenaar — U.S. Representative (MI-2); zero-stance backfill Batch 1 (Dec 17, 2026), own official page or release
       { topic:"The National Debt", icon:"📉", pos:"support", issueKey:"national_debt", issueStance:"support", claim:'campaign',
-        text:"\"We must find a way to get the federal government's spending under control and restore confidence in our economy.\"",
+        text:"On his Budget page: “We must find a way to get the federal government's spending under control and restore confidence in our economy.”",
         detail:"Campaign claim, not a vote — moolenaar.house.gov — official House issues page.",
         source:{label:"moolenaar.house.gov — official House issues page", url:"https://moolenaar.house.gov/issues/budget"},
         sources:[
@@ -20047,14 +20047,14 @@
     ],
     jeff_hurd: [ // Jeff Hurd — U.S. Representative (CO-3); zero-stance backfill Batch 1 (Dec 17, 2026), own official page or release
       { topic:"Tariffs & Trade Authority", icon:"⚖️", pos:"support", issueKey:"tariffs_authority", issueStance:"support", claim:'campaign',
-        text:"\"Article I gives Congress the authority to regulate commerce with foreign nations and to levy tariffs … Strong trade policy requires durability, transparency, and Congressional accountability.\"",
+        text:"Explaining his vote on H.J.Res. 72: “Article I gives Congress the authority to regulate commerce with foreign nations and to levy tariffs … Strong trade policy requires durability, transparency, and Congressional accountability.”",
         detail:"Campaign claim, not a vote — hurd.house.gov — official press release, 2026-02-19.",
         source:{label:"hurd.house.gov — official press release, 2026-02-19", url:"https://hurd.house.gov/media/press-releases/congressman-jeff-hurd-releases-statement-hjres72"},
         sources:[
           { type:"official press release", label:"hurd.house.gov — official press release, 2026-02-19", date:"2026-02-19", link:"https://hurd.house.gov/media/press-releases/congressman-jeff-hurd-releases-statement-hjres72", excerpt:"\"Article I gives Congress the authority to regulate commerce with foreign nations and to levy tariffs.\" ... \"Strong trade policy requires durability, transparency, and Congressional accountability.\"" },
         ] },
       { topic:"Water Storage & Infrastructure", icon:"🚰", pos:"support", issueKey:"water_storage", issueStance:"support", claim:'campaign',
-        text:"\"In the West, water means survival.\"",
+        text:"Urged Congress to override the veto of H.R. 131, the Finish the Arkansas Valley Conduit Act, to deliver safe drinking water to rural southeastern Colorado: “In the West, water means survival.”",
         evidence:"He spoke on the House floor on Jan 12, 2026 urging an override of the veto of H.R. 131.",
         detail:"Campaign claim, not a vote — hurd.house.gov — official press release, 2026-01-12.",
         source:{label:"hurd.house.gov — official press release, 2026-01-12", url:"https://hurd.house.gov/media/press-releases/rep-hurd-stands-rural-colorado-and-third-district-urges-override-arkansas"},
@@ -20122,7 +20122,7 @@
           { type:"official House issues page", label:"stanton.house.gov — official House issues page", date:null, link:"https://stanton.house.gov/issues/reforming-our-immigration-system", excerpt:"\"That starts with strong border security and passing meaningful immigration reform.\" ... \"I’m leading legislation to improve U.S. Customs and Border Protection’s ability to hire, recruit, and retain agents\"" },
         ] },
       { topic:"Water Conservation", icon:"💧", pos:"support", issueKey:"water", issueStance:"support", claim:'campaign',
-        text:"\"We have to prepare for a hotter, drier future by protecting our water for future generations.\"",
+        text:"\"Through smart water management and targeted infrastructure investments, I'm working to secure the future of our water supply--and even lower your energy costs in the process.\"",
         detail:"Campaign claim, not a vote — stanton.house.gov — official House issues page.",
         source:{label:"stanton.house.gov — official House issues page", url:"https://stanton.house.gov/issues/protecting-our-water-and-climate"},
         sources:[
@@ -20154,7 +20154,7 @@
     ],
     brittany_pettersen: [ // Brittany Pettersen — U.S. Representative (CO-7); zero-stance backfill Batch 1 (Dec 17, 2026), own official page or release
       { topic:"Congress and War Powers", icon:"🏛", pos:"support", issueKey:"war_powers", issueStance:"support", claim:'campaign',
-        text:"\"joined two war powers resolutions to restore Congress' constitutional check on the president's power to wage war.\"",
+        text:"Said she backed “the War Powers resolution to reign in our rogue president,” and the release says she “joined two war powers resolutions to restore Congress' constitutional check on the president's power to wage war.”",
         detail:"Campaign claim, not a vote — pettersen.house.gov — official press release, 2026-12-11.",
         source:{label:"pettersen.house.gov — official press release, 2026-12-11", url:"https://pettersen.house.gov/news/documentsingle.aspx?DocumentID=2035"},
         sources:[
@@ -20177,7 +20177,7 @@
     ],
     austin_scott: [ // Austin Scott — U.S. Representative (GA-8); zero-stance backfill Batch 1 (Dec 17, 2026), own official page or release
       { topic:"Farm Bill & Farm Programs", icon:"🌽", pos:"support", issueKey:"farm_programs", issueStance:"support", claim:'campaign',
-        text:"\"This is a major win for America's growers, ranchers, and all of rural America.\"",
+        text:"On House passage of H.R. 7567, the Farm, Food, and National Security Act of 2026: the bill “completes the long-delayed Farm Bill process,” and “This is a major win for America’s growers, ranchers, and all of rural America.”",
         detail:"Campaign claim, not a vote — austinscott.house.gov — official press release, 2026-04-30.",
         source:{label:"austinscott.house.gov — official press release, 2026-04-30", url:"https://austinscott.house.gov/2026/4/rep-austin-scott-applauds-final-passage-of-the-farm-food-and-national-security-act-of-2026"},
         sources:[
@@ -20203,7 +20203,7 @@
     // and is marked claim:'campaign' (a stated position, not a vote). Nothing is inferred from party.
     nicholas_begich: [ // Nicholas J. Begich III — U.S. Representative (AK-AL); zero-stance backfill Batch 2 (Dec 17, 2026), own official page or release
       { topic:"Faster Permits & Reviews", icon:"⏱", pos:"support", issueKey:"permitting_reform", issueStance:"support", claim:'campaign',
-        text:"\"If we can't permit it, we can't build it.\"",
+        text:"In his Dec. 1, 2026 statement on House passage of a federal permitting overhaul, he said “comprehensive permitting reform is paramount to unlocking Alaska’s resource potential” and “If we can’t permit it, we can’t build it.”",
         detail:"Campaign claim, not a vote — begich.house.gov — official press release, 2026-12-01.",
         source:{label:"begich.house.gov — official press release, 2026-12-01", url:"https://begich.house.gov/media/press-releases/congressman-begich-votes-pass-landmark-permitting-reform-legislation"},
         sources:[
@@ -20226,7 +20226,7 @@
           { type:"official press release", label:"barrymoore.house.gov — official press release, 2026-06-03", date:"2026-06-03", link:"https://barrymoore.house.gov/media/press-releases/rep-barry-moore-introduces-blast-act-ban-members-congress-lobbying", excerpt:"\"legislation that would prohibit Members of Congress from lobbying Congress after leaving office\" ... \"Washington has a trust problem, and the revolving door between Congress and K Street is a big reason why\"" },
         ] },
       { topic:"Ban Congressional Stock Trading", icon:"🚫", pos:"support", issueKey:"stock_trading_ban", issueStance:"support", claim:'campaign',
-        text:"\"That's why I've fought to ban Members of Congress from trading stocks.\"",
+        text:"In the same release he said: “That’s why I’ve fought to ban Members of Congress from trading stocks.”",
         detail:"Campaign claim, not a vote — barrymoore.house.gov — official press release, 2026-06-03.",
         source:{label:"barrymoore.house.gov — official press release, 2026-06-03", url:"https://barrymoore.house.gov/media/press-releases/rep-barry-moore-introduces-blast-act-ban-members-congress-lobbying"},
         sources:[
@@ -20256,7 +20256,7 @@
           { type:"official press release", label:"figures.house.gov — official press release, 2026-09-01", date:"2026-09-01", link:"https://figures.house.gov/media/press-releases/figures-introduces-bill-reverse-trump-administrations-decision-lower-student", excerpt:"\"My bill gets rid of the federal student loan limits set by H.R. 1 and will help ensure that graduate and professional education are realistic options for all deserving students.\"" },
         ] },
       { topic:"Lower College & Trade Costs", icon:"🎓", pos:"support", issueKey:"edu_college_cost", issueStance:"support", claim:'campaign',
-        text:"\"the full cost of higher education and training opportunities for the dependents of educators, first responders, and social workers.\"",
+        text:"His Public Service Educational Assistance Act would cover “the full cost of higher education and training opportunities for the dependents of educators, first responders, and social workers.”",
         detail:"Campaign claim, not a vote — figures.house.gov — official press release, 2026-09-24.",
         source:{label:"figures.house.gov — official press release, 2026-09-24", url:"https://figures.house.gov/media/press-releases/figures-booker-hayes-ezell-introduce-bipartisan-bill-cover-college-and-trade"},
         sources:[
@@ -20279,7 +20279,7 @@
     ],
     mike_rogers_al: [ // Mike Rogers — U.S. Representative (AL-03); zero-stance backfill Batch 2 (Dec 17, 2026), own official page or release
       { topic:"Pro-Life Protections", icon:"🕊", pos:"support", issueKey:"pro_life", issueStance:"support", claim:'campaign',
-        text:"\"I remain firmly on the side of life\"",
+        text:"Supporting the Pregnant Students’ Rights Act and the Supporting Pregnant and Parenting Women and Families Act, he said: “I remain firmly on the side of life” and “I will always defend the lives of the most innocent among us.”",
         detail:"Campaign claim, not a vote — mikerogers.house.gov — official press release, 2026-01-23.",
         source:{label:"mikerogers.house.gov — official press release, 2026-01-23", url:"https://mikerogers.house.gov/news/documentsingle.aspx?DocumentID=4095"},
         sources:[
@@ -20293,7 +20293,7 @@
           { type:"official press release", label:"mikerogers.house.gov — official press release, 2026-05-14", date:"2026-05-14", link:"https://mikerogers.house.gov/news/documentsingle.aspx?DocumentID=4124", excerpt:"\"Support for law enforcement has long been a bedrock issue for me throughout my time in Congress\"" },
         ] },
       { topic:"Peace Through Strength", icon:"🦅", pos:"support", issueKey:"strong_defense", issueStance:"support", claim:'campaign',
-        text:"\"Our national security depends on a ready, capable, and well-equipped fighting force backed by a robust and innovative defense industrial base.\"",
+        text:"As Armed Services Committee chairman, on House passage of the FY27 NDAA (H.R. 8800): “Our national security depends on a ready, capable, and well-equipped fighting force backed by a robust and innovative defense industrial base.”",
         detail:"Campaign claim, not a vote — mikerogers.house.gov — official press release, 2026-07-23.",
         source:{label:"mikerogers.house.gov — official press release, 2026-07-23", url:"https://mikerogers.house.gov/news/documentsingle.aspx?DocumentID=4128"},
         sources:[
@@ -20316,14 +20316,14 @@
           { type:"official House issues page", label:"aderholt.house.gov — official House issues page", date:null, link:"https://aderholt.house.gov/issues/family-values", excerpt:"\"I also wholeheartedly believe that we should look for ways to curb and stop abortions in the United States.\"" },
         ] },
       { topic:"Expand Domestic Energy Production", icon:"🛢", pos:"support", issueKey:"energy_production", issueStance:"support", claim:'campaign',
-        text:"\"First, domestic energy production needs to be increased. This includes oil, natural gas and clean coal technologies.\"",
+        text:"On his Energy page: “First, domestic energy production needs to be increased. This includes oil, natural gas and clean coal technologies.”",
         detail:"Campaign claim, not a vote — aderholt.house.gov — official House issues page.",
         source:{label:"aderholt.house.gov — official House issues page", url:"https://aderholt.house.gov/issues/energy"},
         sources:[
           { type:"official House issues page", label:"aderholt.house.gov — official House issues page", date:null, link:"https://aderholt.house.gov/issues/energy", excerpt:"\"First, domestic energy production needs to be increased. This includes oil, natural gas and clean coal technologies.\"" },
         ] },
       { topic:"Strong Border & Enforcement", icon:"🛡", pos:"support", issueKey:"border_security", issueStance:"support", claim:'campaign',
-        text:"\"To effectively deal with the immigration concerns in the United States we must, first and foremost, control our borders.\"",
+        text:"\"I believe the American people will only deal with reform if they are convinced that the borders are secure first.\"",
         detail:"Campaign claim, not a vote — aderholt.house.gov — official House issues page.",
         source:{label:"aderholt.house.gov — official House issues page", url:"https://aderholt.house.gov/issues/immigration"},
         sources:[
@@ -20332,7 +20332,7 @@
     ],
     dale_strong: [ // Dale W. Strong — U.S. Representative (AL-05); zero-stance backfill Batch 2 (Dec 17, 2026), own official page or release
       { topic:"Protect Gun Rights", icon:"🔫", pos:"support", issueKey:"gun_rights", issueStance:"support", claim:'campaign',
-        text:"\"I will never waiver or compromise on this stance.\"",
+        text:"\"As a lifetime member of the National Rifle Association, I believe the Second Amendment protects the entire Bill of Rights.\"",
         detail:"Campaign claim, not a vote — strong.house.gov — official House issues page.",
         source:{label:"strong.house.gov — official House issues page", url:"https://strong.house.gov/issues/gun-rights"},
         sources:[
@@ -20346,14 +20346,14 @@
           { type:"official House issues page", label:"strong.house.gov — official House issues page", date:null, link:"https://strong.house.gov/issues/education", excerpt:"\"I remain committed to standing up for the rights of parents and the important role they play in their children’s education.\"" },
         ] },
       { topic:"Foreign Farmland Ownership", icon:"🌾", pos:"support", issueKey:"foreign_farmland_ownership", issueStance:"support", claim:'campaign',
-        text:"\"We must ensure our adversaries do not interfere with our food and fiber market by owning American agricultural land.\"",
+        text:"\"We need to stop importing foreign cotton from other countries.\"",
         detail:"Campaign claim, not a vote — strong.house.gov — official House issues page.",
-        source:{label:"strong.house.gov — official House issues page", url:"https://strong.house.gov/issues/agriculture"},
+        source:{"label":"govinfo.gov","url":"https://www.govinfo.gov/content/pkg/CHRG-119hhrg65761/html/CHRG-119hhrg65761.htm"},
         sources:[
           { type:"official House issues page", label:"strong.house.gov — official House issues page", date:null, link:"https://strong.house.gov/issues/agriculture", excerpt:"\"Protecting America’s Agricultural Land from Foreign Harm Act\" ... \"We must ensure our adversaries do not interfere with our food and fiber market by owning American agricultural land.\"" },
         ] },
       { topic:"Peace Through Strength", icon:"🦅", pos:"support", issueKey:"strong_defense", issueStance:"support", claim:'campaign',
-        text:"\"we must continue to ensure that our warfighters are equipped with the best available tools and resources.\"",
+        text:"\"I came to Congress to protect and defend our national security, and I recognize that safeguarding our national security requires a strong national defense.\"",
         detail:"Campaign claim, not a vote — strong.house.gov — official House issues page.",
         source:{label:"strong.house.gov — official House issues page", url:"https://strong.house.gov/issues/national-defense"},
         sources:[
@@ -20362,14 +20362,14 @@
     ],
     terri_sewell: [ // Terri A. Sewell — U.S. Representative (AL-07); zero-stance backfill Batch 2 (Dec 17, 2026), own official page or release
       { topic:"Expand Voting Access", icon:"📩", pos:"support", issueKey:"voting_access", issueStance:"support", claim:'campaign',
-        text:"\"Our democracy is strongest when every American can make their voice heard.\"",
+        text:"\"As a daughter of Selma, I'm proud to be leading the fight for voting rights in Congress.\"",
         detail:"Campaign claim, not a vote — sewell.house.gov — official House issues page.",
         source:{label:"sewell.house.gov — official House issues page", url:"https://sewell.house.gov/voting-rights"},
         sources:[
           { type:"official House issues page", label:"sewell.house.gov — official House issues page", date:null, link:"https://sewell.house.gov/voting-rights", excerpt:"\"My bill, the John R. Lewis Voting Rights Advancement Act, would restore the full protections of the Voting Rights Act\" ... \"Our democracy is strongest when every American can make their voice heard.\"" },
         ] },
       { topic:"Medicaid & SNAP Work Requirements", icon:"📝", pos:"oppose", issueKey:"safety_net_work_requirements", issueStance:"oppose", claim:'campaign',
-        text:"\"The overnight loss of health coverage for millions of Americans on January 1st is a catastrophe that we can and must avoid.\"",
+        text:"In a letter she co-led, members urged Congress to “repeal the so-called Medicaid work requirements from H.R. 1” in the December stopgap funding bill, warning of “the overnight loss of health coverage for millions of Americans on January 1st.”",
         detail:"Campaign claim, not a vote — sewell.house.gov — official press release, 2026-12-02.",
         source:{label:"sewell.house.gov — official press release, 2026-12-02", url:"https://sewell.house.gov/2026/12/reps-sewell-and-ocasio-cortez-lead-100-democrats-in-demand-to-repeal-republicans-medicaid-work-reporting-requirements-in-december-continuing-resolution"},
         sources:[
@@ -20383,7 +20383,7 @@
           { type:"official press release", label:"sewell.house.gov — official press release, 2026-12-15", date:"2026-12-15", link:"https://sewell.house.gov/2026/12/rep-sewell-celebrates-historic-fda-approval-of-first-multi-cancer-early-detection-test-calls-on-cms-to-advance-medicare-coverage", excerpt:"\"the legislation creates a pathway for Medicare coverage of FDA-approved MCED screening tests\" ... \"Today’s FDA approval of the first multi-cancer early detection test is a historic milestone in the fight against cancer\"" },
         ] },
       { topic:"Protect Medicare", icon:"🩺", pos:"support", issueKey:"medicare", issueStance:"support", claim:'campaign',
-        text:"\"By establishing a $5,000 annual cap on out-of-pocket costs in traditional Medicare, this bill will provide meaningful relief and greater financial certainty for seniors and their families.\"",
+        text:"Co-introducing the Medicare Cost Cap Act, she said: “By establishing a $5,000 annual cap on out-of-pocket costs in traditional Medicare, this bill will provide meaningful relief and greater financial certainty for seniors and their families.”",
         detail:"Campaign claim, not a vote — sewell.house.gov — official press release, 2026-11-17.",
         source:{label:"sewell.house.gov — official press release, 2026-11-17", url:"https://sewell.house.gov/2026/11/reps-sewell-and-dingell-introduce-legislation-to-cap-out-of-pocket-medicare-costs-lower-healthcare-costs-for-seniors"},
         sources:[
@@ -20399,7 +20399,7 @@
           { type:"official House issues page", label:"schweikert.house.gov — official House issues page", date:null, link:"https://schweikert.house.gov/issues/budget-the-deficit/", excerpt:"\"Government overspending is creating a huge burden of debt that threatens the economic well-being of our children.\" ... \"force Washington to live within its means\"" },
         ] },
       { topic:"Protect Gun Rights", icon:"🔫", pos:"support", issueKey:"gun_rights", issueStance:"support", claim:'campaign',
-        text:"\"Overly aggressive gun control laws tend to penalize lawful gun owners and law-abiding citizens, not the criminals set on using those guns with ill intention.\"",
+        text:"On his Second Amendment page: “Overly aggressive gun control laws tend to penalize lawful gun owners and law-abiding citizens, not the criminals set on using those guns with ill intention.”",
         detail:"Campaign claim, not a vote — schweikert.house.gov — official House issues page.",
         source:{label:"schweikert.house.gov — official House issues page", url:"https://schweikert.house.gov/issues/second-amendment/"},
         sources:[
@@ -20413,7 +20413,7 @@
           { type:"official House issues page", label:"schweikert.house.gov — official House issues page", date:null, link:"https://schweikert.house.gov/issues/tax-reform/", excerpt:"\"I was proud to help write the Tax Cuts and Jobs Act\" ... \"It is imperative for us to be promoting pro-growth policies like tax cuts to help drive economic growth\"" },
         ] },
       { topic:"Market-Based Healthcare", icon:"💊", pos:"support", issueKey:"healthcare_market", issueStance:"support", claim:'campaign',
-        text:"\"Americans need more choices and a competitive insurance marketplace, not mandates.\"",
+        text:"\"I believe every American should have full control of their health care, not bureaucrats in Washington, D.C. It is my goal to improve care for every American by expanding access to information so consumers can truly understand and compare the cost of care, while fostering a system that makes the price of health care transparent and supports competition to control costs.\"",
         detail:"Campaign claim, not a vote — schweikert.house.gov — official House issues page.",
         source:{label:"schweikert.house.gov — official House issues page", url:"https://schweikert.house.gov/issues/health-care/"},
         sources:[
@@ -20528,7 +20528,7 @@
     paul_gosar: [
       // ── Drug & Vaccine Liability (Dec 18, 2026): official House press release ──
       { topic:"Drug & Vaccine Liability", icon:"⚖️", pos:"support", issueKey:"pharma_liability", issueStance:"support", claim:'campaign',
-        text:"\"Current immunity provisions unfairly shielding Big Pharma from the harms caused by their products prevents those injured by vaccines to pursue a civil lawsuit in state or federal court... Accountability does not weaken science, it strengthens it.\"",
+        text:"Introduced the End the Vaccine Carveout Act (H.R. 4668) and co-led the PREP Repeal Act (H.R. 4388): “Current immunity provisions unfairly shielding Big Pharma from the harms caused by their products prevents those injured by vaccines to pursue a civil lawsuit in state or federal court... Accountability does not weaken science, it strengthens it.”",
         evidence:"Introduced H.R. 4668 on July 23, 2025 (30 cosponsors) and original cosponsor of H.R. 4388 (PREP Repeal Act); no floor vote yet.",
         detail:"Campaign claim, not a vote — gosar.house.gov — official press release, 2025-07-24.",
         source:{label:"gosar.house.gov — official press release, 2025-07-24", url:"https://gosar.house.gov/news/documentsingle.aspx?DocumentID=9001"},
@@ -20699,14 +20699,14 @@
     ],
     mark_desaulnier: [ // Mark DeSaulnier — U.S. Representative (CA-10); zero-stance backfill Batch 3 (Dec 17, 2026), own official page
       { topic:"Gun Violence Prevention", icon:"🦺", pos:"support", issueKey:"gun_safety", issueStance:"support", claim:'campaign',
-        text:"\"The common sense reforms we have made in California are working, and Congressman DeSaulnier is leading the way to bring them to the national level to make our families, schools, and communities safer\"",
+        text:"On his official Gun Violence Prevention page, his office states: “The common sense reforms we have made in California are working, and Congressman DeSaulnier is leading the way to bring them to the national level to make our families, schools, and communities safer.”",
         detail:"Campaign claim, not a vote — desaulnier.house.gov — official issue page, read 2026-12-17.",
         source:{label:"desaulnier.house.gov — official issue page, read 2026-12-17", url:"https://desaulnier.house.gov/issues/gun-violence-prevention"},
         sources:[
           { type:"official issue page", label:"desaulnier.house.gov — official issue page, read 2026-12-17", date:"2026-12-17", link:"https://desaulnier.house.gov/issues/gun-violence-prevention", excerpt:"\"The common sense reforms we have made in California are working, and Congressman DeSaulnier is leading the way to bring them to the national level to make our families, schools, and communities safer\"" },
         ] },
       { topic:"Health Care Access", icon:"🏥", pos:"support", issueKey:"healthcare", issueStance:"support", claim:'campaign',
-        text:"\"In the wealthiest country in the world, no American should go without access to quality, affordable health insurance and health care.\"",
+        text:"On his official Health Care page, his office states: “In the wealthiest country in the world, no American should go without access to quality, affordable health insurance and health care.”",
         detail:"Campaign claim, not a vote — desaulnier.house.gov — official issue page, read 2026-12-17.",
         source:{label:"desaulnier.house.gov — official issue page, read 2026-12-17", url:"https://desaulnier.house.gov/issues/health-care"},
         sources:[
@@ -20880,7 +20880,7 @@
           { type:"official press release", label:"kiley.house.gov — official press release, 2026-09-19", date:"2026-09-19", link:"https://kiley.house.gov/posts/rep-kiley-responds-to-president-trumps-media-access-bill", excerpt:"\"It’s a constitutional issue, a First Amendment right, and a foundation of our democracy.\"" },
         ] },
       { topic:"Keep the Department of Education", icon:"🍎", pos:"support", issueKey:"public_schools", issueStance:"support", claim:'campaign',
-        text:"\"oppose any effort to shut it down or remove the core K-12 programs that support teachers and students.\"",
+        text:"Voting against a bill to move core K-12 functions out of the Education Department on July 16, 2026, he said: “Shutting down the Department of Education is the wrong thing for our country,” and said he would “oppose any effort to shut it down or remove the core K-12 programs that support teachers and students.”",
         detail:"Campaign claim, not a vote — kiley.house.gov — official press release, 2026-07-16.",
         source:{label:"kiley.house.gov — official press release, 2026-07-16", url:"https://kiley.house.gov/posts/rep-kiley-votes-against-dismantling-department-of-education"},
         sources:[
@@ -20897,7 +20897,7 @@
           { type:"official press release", label:"pelosi.house.gov — official press release, 2026-11-10", date:"2026-11-10", link:"https://pelosi.house.gov/news/press-releases/pelosi-castor-introduce-bill-help-aging-veterans-veterans-disabilities-stay", excerpt:"\"Veteran homelessness is a challenge to the conscience of our nation. No person who served our nation in uniform should be forced to sleep on our streets because the support they earned and deserve is out of reach\"" },
         ] },
       { topic:"Affordable Care Act", icon:"🧾", pos:"support", issueKey:"aca_subsidies", issueStance:"support", claim:'campaign',
-        text:"\"securing the promise of quality, affordable health care for all.\"",
+        text:"In her farewell floor speech on Dec. 8, 2026, she named children’s “health and well-being, with our landmark Affordable Care Act,” and said the country still faces the challenge of “securing the promise of quality, affordable health care for all.”",
         detail:"Campaign claim, not a vote — pelosi.house.gov — official press release, 2026-12-08.",
         source:{label:"pelosi.house.gov — official press release, 2026-12-08", url:"https://pelosi.house.gov/news/press-releases/transcript-pelosi-farewell-floor-speech"},
         sources:[
@@ -20920,7 +20920,7 @@
           { type:"official House issues page", label:"panetta.house.gov — official issue page, read 2026-12-17", date:"2026-12-17", link:"https://panetta.house.gov/issues/agriculture", excerpt:"\"I'll continue my work investing in the future of agriculture in our country and in our own community, strengthening the hand of our producers, working to ensure national and global food security, ensuring funding and access to critical nutrition programs, and upholding our responsibility to the beauty and bounty of our home that we so cherish.\"" },
         ] },
       { topic:"Congress Controls Tariff Authority", icon:"⚖️", pos:"support", issueKey:"tariffs_authority", issueStance:"support", claim:'campaign',
-        text:"\"Let's be clear: tariffs are taxes—taxes paid by Americans.\"",
+        text:"On his official checks and balances page, he writes: \"Let’s be clear: tariffs are taxes—taxes paid by Americans.\" He adds that he introduced the Reclaim Trade Powers Act to restore Congress’s authority over trade.",
         detail:"Campaign claim, not a vote — panetta.house.gov — official issue page, read 2026-12-17.",
         source:{label:"panetta.house.gov — official issue page, read 2026-12-17", url:"https://panetta.house.gov/issues/protecting-our-check-and-balances"},
         sources:[
@@ -20943,9 +20943,9 @@
           { type:"official press release", label:"fong.house.gov — official press release, 2026-12-01", date:"2026-12-01", link:"https://fong.house.gov/media/press-releases/fong-votes-pass-bipartisan-permitting-reform-lower-costs-and-build-more", excerpt:"\"Permitting delays make everything more expensive, holding back critical infrastructure, and hurting families across the Central Valley\" ... \"I'll keep fighting to make it easier to build in America and lower costs for hardworking California families.\"" },
         ] },
       { topic:"Domestic Energy Production", icon:"🛢", pos:"support", issueKey:"energy_production", issueStance:"support", claim:'campaign',
-        text:"\"I applaud this decision and I look forward to working with Interior to implement it.\"",
+        text:"\"By setting clear deadlines, limiting unnecessary litigation, and streamlining permitting requirements that have held back critical energy production, we will be able to build more, lower costs, create jobs, secure our water supply, and strengthen America's energy supply chain.\"",
         detail:"Campaign claim, not a vote — fong.house.gov — official press release, 2026-12-04.",
-        source:{label:"fong.house.gov — official press release, 2026-12-04", url:"https://fong.house.gov/media/press-releases/fong-applauds-interior-rule-lower-costs-and-advance-american-energy-dominance"},
+        source:{"label":"fong.house.gov","url":"https://fong.house.gov/media/press-releases/fong-votes-pass-bipartisan-permitting-reform-lower-costs-and-build-more"},
         sources:[
           { type:"official press release", label:"fong.house.gov — official press release, 2026-12-04", date:"2026-12-04", link:"https://fong.house.gov/media/press-releases/fong-applauds-interior-rule-lower-costs-and-advance-american-energy-dominance", excerpt:"\"A stable, affordable energy supply depends on a reliable supply chain.\" ... \"I applaud this decision and I look forward to working with Interior to implement it.\"" },
         ] },
@@ -21012,7 +21012,7 @@
           { type:"official House issues page", label:"obernolte.house.gov — official issue page, read 2026-12-17", date:"2026-12-17", link:"https://obernolte.house.gov/issues/budget", excerpt:"\"America’s skyrocketing national debt is one of the largest current threats to our nation’s economy.\" ... \"I am dedicated to finding solutions that will balance the federal budget, lower government spending, and rein in our national debt.\"" },
         ] },
       { topic:"Secure the Southern Border", icon:"🛡", pos:"support", issueKey:"border_security", issueStance:"support", claim:'campaign',
-        text:"\"It is critical that we work to secure our southern border and stop the flow of illegal immigrants, drugs, and human trafficking into the United States.\"",
+        text:"On his official Immigration & Border Security page, his office says: “It is critical that we work to secure our southern border and stop the flow of illegal immigrants, drugs, and human trafficking into the United States.”",
         detail:"Campaign claim, not a vote — obernolte.house.gov — official issue page, read 2026-12-17.",
         source:{label:"obernolte.house.gov — official issue page, read 2026-12-17", url:"https://obernolte.house.gov/issues/immigration-border-security"},
         sources:[
@@ -21028,7 +21028,7 @@
     ],
     salud_carbajal: [ // Salud O. Carbajal — U.S. Representative (CA-24); zero-stance backfill Batch 4 (Dec 17, 2026), own official page or release
       { topic:"Climate Action", icon:"🌱", pos:"support", issueKey:"climate_action", issueStance:"support", claim:'campaign',
-        text:"\"the single largest investment in climate action in American history.\"",
+        text:"On his official Environment and Energy page, he says: “I believe we cannot afford inaction on the most significant challenge of our time,” and notes he helped pass the Inflation Reduction Act, “the single largest investment in climate action in American history.”",
         detail:"Campaign claim, not a vote — carbajal.house.gov — official issue page, read 2026-12-17.",
         source:{label:"carbajal.house.gov — official issue page, read 2026-12-17", url:"https://carbajal.house.gov/issues/issue/?IssueID=15122"},
         sources:[
@@ -21088,7 +21088,7 @@
           { type:"official House issues page", label:"juliabrownley.house.gov — official issue page, read 2026-12-17", date:"2026-12-17", link:"https://juliabrownley.house.gov/issues/gun-violence-prevention/", excerpt:"\"Congress must improve our nation’s gun safety laws.\" ... \"I support strengthening background checks on gun purchases, reinstating the assault weapons ban, and prohibiting high-capacity magazines\"" },
         ] },
       { topic:"Veterans' Health Care & Benefits", icon:"🎖", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
-        text:"\"caring for our veterans by ensuring they all receive timely, high-quality healthcare and benefits they have earned and deserve.\"",
+        text:"\"Both here in Ventura County and at the national level, I have made it my priority to put our nation's veterans first.\"",
         detail:"Campaign claim, not a vote — juliabrownley.house.gov — official issue page, read 2026-12-17.",
         source:{label:"juliabrownley.house.gov — official issue page, read 2026-12-17", url:"https://juliabrownley.house.gov/issues/veterans-issues/"},
         sources:[
@@ -21127,7 +21127,7 @@
           { type:"official press release", label:"chu.house.gov — official press release, 2026-12-02", date:"2026-12-02", link:"https://chu.house.gov/media-center/press-releases/reps-chu-menendez-landsman-introduce-legislation-require-human-review", excerpt:"\"It is unacceptable that seniors and patients battling serious illnesses could be denied lifesaving medical care because an insurance company's AI algorithm decided they don't need it\"" },
         ] },
       { topic:"Community Support for Students", icon:"🍎", pos:"support", issueKey:"public_schools", issueStance:"support", claim:'campaign',
-        text:"\"The DIPLOMA Act will help bring schools, families, and community partners together to ensure every child has access to the resources, support, and opportunities they need to succeed.\"",
+        text:"Reintroducing the DIPLOMA Act, she said: “As a former educator, I know that students are much more likely to struggle in the classroom when their basic needs aren’t being met,” and “The DIPLOMA Act will help bring schools, families, and community partners together to ensure every child has access to the resources, support, and opportunities they need to succeed.”",
         detail:"Campaign claim, not a vote — chu.house.gov — official press release, 2026-11-19.",
         source:{label:"chu.house.gov — official press release, 2026-11-19", url:"https://chu.house.gov/media-center/press-releases/rep-chu-sen-booker-reintroduce-diploma-act-strengthen-school-and"},
         sources:[
@@ -21159,7 +21159,7 @@
     ],
     laura_friedman: [ // Laura Friedman — U.S. Representative (CA-30); zero-stance backfill Batch 4 (Dec 17, 2026), own official page or release
       { topic:"Refunds for Tariff Costs", icon:"💵", pos:"support", issueKey:"tariffs_prices", issueStance:"support", claim:'campaign',
-        text:"\"will make sure that America's small businesses are paid back every single cent that was taken from them by Trump's illegal tariffs.\"",
+        text:"Co-leading the RELIEF Act on Feb. 20, 2026, she said: “The Supreme Court finally ruled what we all knew to be true: these tariff taxes are illegal,” and that the bill “will make sure that America’s small businesses are paid back every single cent that was taken from them by Trump’s illegal tariffs.”",
         detail:"Campaign claim, not a vote — friedman.house.gov — official press release, 2026-02-20.",
         source:{label:"friedman.house.gov — official press release, 2026-02-20", url:"https://friedman.house.gov/media/press-releases/release-friedman-co-leads-bill-provide-automatic-refunds-illegal-tariff-taxes"},
         sources:[
@@ -21182,7 +21182,7 @@
     ],
     gilbert_cisneros: [ // Gilbert Ray Cisneros, Jr. — U.S. Representative (CA-31); zero-stance backfill Batch 4 (Dec 17, 2026), own official page or release
       { topic:"Small Business Federal Contracts", icon:"🏪", pos:"support", issueKey:"econ_smallbiz", issueStance:"support", claim:'campaign',
-        text:"\"Small businesses are critical to our economy and they deserve a fair shot in the federal marketplace.\"",
+        text:"Introducing a small business contracting bill on Oct. 1, 2026, he said: “Small businesses are critical to our economy and they deserve a fair shot in the federal marketplace.”",
         detail:"Campaign claim, not a vote — cisneros.house.gov — official press release, 2026-10-01.",
         source:{label:"cisneros.house.gov — official press release, 2026-10-01", url:"https://cisneros.house.gov/media/press-releases/rep-cisneros-and-commissioner-hernandez-introduce-bill-strengthen-small"},
         sources:[
@@ -21238,7 +21238,7 @@
           { type:"official House issues page", label:"torres.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://torres.house.gov/issue/health-care", excerpt:"\"I believe everyone should have access to quality and affordable health care and that federal health policy should strive to eliminate any disparities that exist in our health care system.\" ... \"While the Affordable Care Act isn't perfect, I oppose efforts to repeal it and take away health insurance for millions of Americans.\"" },
         ] },
       { topic:"Veterans' Care & Housing", icon:"🎖️", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
-        text:"\"The long wait-times that have plagued the Veterans Health Administration (VHA) are simply unacceptable.\"",
+        text:"On her official Veterans page, she writes that veterans \"were willing to put their lives on the line to protect the liberties that we hold dear, and it is our responsibility to ensure they return home to a nation that provides opportunities for them and their families,\" and \"The long wait-times that have plagued the Veterans Health Administration (VHA) are simply unacceptable.\"",
         detail:"Campaign claim, not a vote — torres.house.gov — official issue page, read 2026-12-18.",
         source:{label:"torres.house.gov — official issue page, read 2026-12-18", url:"https://torres.house.gov/issue/veterans"},
         sources:[
@@ -21263,14 +21263,14 @@
       { topic:"Protecting the Amazon Rainforest", icon:"🌳", pos:"support", issueKey:"climate_action", issueStance:"support", claim:'campaign',
         text:"\"By deepening U.S.-Brazil cooperation, we can better protect this vital ecosystem while promoting security, stability, and economic opportunity throughout the region.\"",
         detail:"Campaign claim, not a vote — kamlager-dove.house.gov — official press release, 2026-12-04.",
-        source:{label:"kamlager-dove.house.gov — official press release, 2026-12-04", url:"https://kamlager-dove.house.gov/media/press-releases/kamlager-dove-salazar-reintroduce-bipartisan-bill-combat-crime-counter"},
+        source:{"label":"kamlager-dove.house.gov — official press release, 2026-12-04","url":"https://kamlager-dove.house.gov/media/press-releases/kamlager-dove-salazar-reintroduce-bipartisan-bill-combat-crime-counter"},
         sources:[
           { type:"official press release", label:"kamlager-dove.house.gov — official press release, 2026-12-04", date:"2026-12-04", link:"https://kamlager-dove.house.gov/media/press-releases/kamlager-dove-salazar-reintroduce-bipartisan-bill-combat-crime-counter", excerpt:"\"Protecting the Amazon is essential to global efforts to combat climate change\" ... \"By deepening U.S.-Brazil cooperation, we can better protect this vital ecosystem while promoting security, stability, and economic opportunity throughout the region.\"" },
         ] },
     ],
     linda_sanchez: [ // Linda T. Sánchez — U.S. Representative (CA-38); zero-stance backfill Batch 5 (Dec 18, 2026), own official page or release
       { topic:"Health Care as a Right & the ACA", icon:"🏥", pos:"support", issueKey:"healthcare", issueStance:"support", claim:'campaign',
-        text:"\"Thanks to the Affordable Care Act (ACA), we've made this fundamental right a reality.\"",
+        text:"\"MEDICARE I am proud to have helped pass the Affordable Care Act and the improvements it made to Medicare.\"",
         detail:"Campaign claim, not a vote — lindasanchez.house.gov — official issue page, read 2026-12-18.",
         source:{label:"lindasanchez.house.gov — official issue page, read 2026-12-18", url:"https://lindasanchez.house.gov/issues/health-care"},
         sources:[
@@ -21284,7 +21284,7 @@
           { type:"official House issues page", label:"lindasanchez.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://lindasanchez.house.gov/issues/immigration", excerpt:"\"the undocumented population that has been living and contrib uting to our communities for decades\" ... \"I am proud to support a pathway for Dreamers to become full citizens of the only country they have ever known.\"" },
         ] },
       { topic:"Fair Credit Reporting for Service Members", icon:"🎖️", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
-        text:"\"on their credit report that occurred while they were serving in a combat zone or aboard a U.S. vessel.\"",
+        text:"\"I am committed to ensuring veterans in California get the benefits they have earned.\"",
         detail:"Campaign claim, not a vote — lindasanchez.house.gov — official issue page, read 2026-12-18.",
         source:{label:"lindasanchez.house.gov — official issue page, read 2026-12-18", url:"https://lindasanchez.house.gov/issues/veterans"},
         sources:[
@@ -21300,7 +21300,7 @@
           { type:"official House issues page", label:"youngkim.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://youngkim.house.gov/issues/economy/", excerpt:"\"we must ensure that the federal government is cutting red tape and not increasing taxes on our small and medium-sized businesses so we can return to pre-pandemic economic growth.\" ... \"As a Californian, I have experienced how burdensome regulations and high taxes can cripple our local economy.\"" },
         ] },
       { topic:"Legal Immigration & Secure Borders", icon:"🛂", pos:"support", issueKey:"border_security", issueStance:"support", claim:'campaign',
-        text:"\"Any path towards immigration reform should ensure that our border and America's other points of entry are secure, and Customs and Border Patrol has the latest technology so they can effectively do their job.\"",
+        text:"\"However, I believe that individuals who want to come into our country must do so through legal means.\"",
         detail:"Campaign claim, not a vote — youngkim.house.gov — official issue page, read 2026-12-18.",
         source:{label:"youngkim.house.gov — official issue page, read 2026-12-18", url:"https://youngkim.house.gov/issues/immigration/"},
         sources:[
@@ -21316,14 +21316,14 @@
     ],
     ken_calvert: [ // Ken Calvert — U.S. Representative (CA-41); zero-stance backfill Batch 5 (Dec 18, 2026), own official page or release
       { topic:"More Water Storage & Supply", icon:"💧", pos:"support", issueKey:"water_storage", issueStance:"support", claim:'campaign',
-        text:"\"Significant investments are needed to improve our water infrastructure, including additional surface and groundwater storage, a comprehensive Bay Delta solution and water use efficiency.\"",
+        text:"\"I believe that California must address its water imbalance by increasing water supplies and taking appropriate measures to reduce water demand.\"",
         detail:"Campaign claim, not a vote — calvert.house.gov — official issue page, read 2026-12-18.",
         source:{label:"calvert.house.gov — official issue page, read 2026-12-18", url:"https://calvert.house.gov/issues/water"},
         sources:[
           { type:"official House issues page", label:"calvert.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://calvert.house.gov/issues/water", excerpt:"\"I believe that California must address its water imbalance by increasing water supplies and taking appropriate measures to reduce water demand.\" ... \"Significant investments are needed to improve our water infrastructure, including additional surface and groundwater storage, a comprehensive Bay Delta solution and water use efficiency.\"" },
         ] },
       { topic:"Border Fence & Mandatory E-Verify", icon:"🛂", pos:"support", issueKey:"border_security", issueStance:"support", claim:'campaign',
-        text:"\"worked steadily to expand E-Verify and make It mandatory for all employers in the U.S.\"",
+        text:"\"I believe we should complete the fence along our southern border with a physical barrier where possible, and state-of-the-art technology where it is not.\"",
         detail:"Campaign claim, not a vote — calvert.house.gov — official issue page, read 2026-12-18.",
         source:{label:"calvert.house.gov — official issue page, read 2026-12-18", url:"https://calvert.house.gov/issues/homeland-security-and-illegal-immigration"},
         sources:[
@@ -21353,7 +21353,7 @@
           { type:"official House issues page", label:"barragan.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://barragan.house.gov/issues/healthcare/", excerpt:"\"Healthcare is a fundamental right.\" ... \"Throughout my time in Congress, I have consistently fought on behalf of the Affordable Care Act.\"" },
         ] },
       { topic:"Affordable Housing & Homeless Veterans", icon:"🏠", pos:"support", issueKey:"housing", issueStance:"support", claim:'campaign',
-        text:"\"the Housing Homeless Veterans Act to address our veteran homeless problem by directing housing vouchers for homeless veterans to areas of the country where they are needed most.\"",
+        text:"On her official Housing & Homelessness page, she writes: \"It is essential that Congress take actions to support, preserve, and build affordable housing,\" and describes introducing \"the Housing Homeless Veterans Act to address our veteran homeless problem by directing housing vouchers for homeless veterans to areas of the country where they are needed most.\"",
         detail:"Campaign claim, not a vote — barragan.house.gov — official issue page, read 2026-12-18.",
         source:{label:"barragan.house.gov — official issue page, read 2026-12-18", url:"https://barragan.house.gov/issues/housing-homeless/"},
         sources:[
@@ -21392,7 +21392,7 @@
           { type:"official press release", label:"correa.house.gov — official press release, 2026-11-19", date:"2026-11-19", link:"https://correa.house.gov/news/press-releases/correa-opposes-usda-effort-to-kick-6-million-americans-off-food-assistance", excerpt:"\"I am committed to fighting for every senior, disabled person, veteran, and family in Orange County, and that means canceling these cuts and bringing down costs to make sure every American can afford to keep food on the table\"" },
         ] },
       { topic:"Medical Cannabis Research for Veterans", icon:"🎖️", pos:"support", issueKey:"cannabis_reform", issueStance:"support", claim:'campaign',
-        text:"\"With the opioid crisis raging across America, it is imperative to the health and safety of our veterans that we find alternative treatments for chronic pain and service-related injuries,\"",
+        text:"Reintroducing the VA Medicinal Cannabis Research Act on Oct. 1, 2026, he said: \"With the opioid crisis raging across America, it is imperative to the health and safety of our veterans that we find alternative treatments for chronic pain and service-related injuries,\" and \"It's time the VA did a formal study and began recognizing that cannabis can play a safe role in our veterans' healthcare.\"",
         detail:"Campaign claim, not a vote — correa.house.gov — official press release, 2026-10-01.",
         source:{label:"correa.house.gov — official press release, 2026-10-01", url:"https://correa.house.gov/news/press-releases/correa-bergman-introduce-bill-to-find-alternatives-for-dangerous-opioids-harming-veteran-communities"},
         sources:[
@@ -21408,7 +21408,7 @@
     ],
     dave_min: [ // Dave Min — U.S. Representative (CA-47); zero-stance backfill Batch 5 (Dec 18, 2026), own official page or release
       { topic:"Federal Codification of Roe v. Wade", icon:"⚖️", pos:"support", issueKey:"pro_choice", issueStance:"support", claim:'campaign',
-        text:"\"Women, not politicians, should be responsible for making their own healthcare decisions.\"",
+        text:"\"I will continue to stand steadfastly against the Trump administration's draconian attacks on women's healthcare and reproductive rights.\"",
         detail:"Campaign claim, not a vote — min.house.gov — official issue page, read 2026-12-18.",
         source:{label:"min.house.gov — official issue page, read 2026-12-18", url:"https://min.house.gov/issues/reproductive-rights-0"},
         sources:[
@@ -21431,14 +21431,14 @@
     ],
     darrell_issa: [ // Darrell Issa — U.S. Representative (CA-48); zero-stance backfill Batch 5 (Dec 18, 2026), own official page or release
       { topic:"Recognizing Women Combat Veterans", icon:"🎖️", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
-        text:"\"literally hundreds of other brave women service members were asked to volunteer for the most dangerous missions, did so without hesitation, and now need us to set this right.\"",
+        text:"Reintroducing The Jax Act on Nov. 18, 2025, he said: \"The Jax Act isn't just about amending personnel files. It's about telling the truth, recognizing courage under fire, and fighting for those who fought for all of us,\" and \"literally hundreds of other brave women service members were asked to volunteer for the most dangerous missions, did so without hesitation, and now need us to set this right.\"",
         detail:"Campaign claim, not a vote — issa.house.gov — official press release, 2025-11-18.",
         source:{label:"issa.house.gov — official press release, 2025-11-18", url:"https://issa.house.gov/media/press-releases/issa-reintroduces-landmark-legislation-finally-acknowledge-womens-service"},
         sources:[
           { type:"official press release", label:"issa.house.gov — official press release, 2025-11-18", date:"2025-11-18", link:"https://issa.house.gov/media/press-releases/issa-reintroduces-landmark-legislation-finally-acknowledge-womens-service", excerpt:"\"The Jax Act isn't just about amending personnel files. It's about telling the truth, recognizing courage under fire, and fighting for those who fought for all of us\" ... \"literally hundreds of other brave women service members were asked to volunteer for the most dangerous missions, did so without hesitation, and now need us to set this right.\"" },
         ] },
       { topic:"Service Members' Right to Sue Over Malpractice", icon:"⚖️", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
-        text:"\"It's about recognizing that service members who are victimized by medical malpractice in a DOD facility are deserving of the opportunities to pursue the kind of justice that is currently denied to them,\"",
+        text:"Reintroducing the HERO Act on Dec. 16, 2025, he said: \"It's about recognizing that service members who are victimized by medical malpractice in a DOD facility are deserving of the opportunities to pursue the kind of justice that is currently denied to them,\" and \"Congress has previously worked to correct this obvious wrong within our system, but it isn't fixed yet.\"",
         detail:"Campaign claim, not a vote — issa.house.gov — official press release, 2025-12-16.",
         source:{label:"issa.house.gov — official press release, 2025-12-16", url:"https://issa.house.gov/media/press-releases/representatives-issa-hudson-reintroduce-hero-act-service-member-victims"},
         sources:[
@@ -21454,14 +21454,14 @@
     ],
     mike_levin: [ // Mike Levin — U.S. Representative (CA-49); zero-stance backfill Batch 5 (Dec 18, 2026), own official page or release
       { topic:"Action on the Climate Crisis", icon:"🌎", pos:"support", issueKey:"climate_action", issueStance:"support", claim:'campaign',
-        text:"\"Rep. Levin believes we must take aggressive action now to limit the worst effects on our planet and preserve our natural resources for future generations.\"",
+        text:"On his official Climate Change & Natural Resources page, he writes that \"the climate crisis is the defining issue of our time,\" and \"Rep. Levin believes we must take aggressive action now to limit the worst effects on our planet and preserve our natural resources for future generations.\"",
         detail:"Campaign claim, not a vote — levin.house.gov — official issue page, read 2026-12-18.",
         source:{label:"levin.house.gov — official issue page, read 2026-12-18", url:"https://levin.house.gov/issues/climate-change-natural-resources-0"},
         sources:[
           { type:"official House issues page", label:"levin.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://levin.house.gov/issues/climate-change-natural-resources-0", excerpt:"\"the climate crisis is the defining issue of our time.\" ... \"Rep. Levin believes we must take aggressive action now to limit the worst effects on our planet and preserve our natural resources for future generations.\"" },
         ] },
       { topic:"Strengthening the Affordable Care Act", icon:"🏥", pos:"support", issueKey:"healthcare", issueStance:"support", claim:'campaign',
-        text:"\"All Americans should have access to affordable, quality health care, and one of Rep. Levin's priorities is strengthening the Affordable Care Act (ACA) to expand access and lower costs.\"",
+        text:"On his official Health Care page, he writes: \"All Americans should have access to affordable, quality health care, and one of Rep. Levin's priorities is strengthening the Affordable Care Act (ACA) to expand access and lower costs.\"",
         detail:"Campaign claim, not a vote — levin.house.gov — official issue page, read 2026-12-18.",
         source:{label:"levin.house.gov — official issue page, read 2026-12-18", url:"https://levin.house.gov/issues/health"},
         sources:[
@@ -21477,21 +21477,21 @@
     ],
     scott_peters: [ // Scott H. Peters — U.S. Representative (CA-50); zero-stance backfill Batch 5 (Dec 18, 2026), own official page or release
       { topic:"Reducing Climate Pollution", icon:"🌎", pos:"support", issueKey:"climate_action", issueStance:"support", claim:'campaign',
-        text:"\"To protect San Diegans and the nation from the worst consequences of climate change, we must rapidly reduce greenhouse gas emissions.\"",
+        text:"On his official Climate, Energy & Environment page, the text says: \"Scott is dedicated to combating climate change and building clean energy,\" and \"To protect San Diegans and the nation from the worst consequences of climate change, we must rapidly reduce greenhouse gas emissions.\"",
         detail:"Campaign claim, not a vote — scottpeters.house.gov — official issue page, read 2026-12-18.",
         source:{label:"scottpeters.house.gov — official issue page, read 2026-12-18", url:"https://scottpeters.house.gov/issues/climate-energy-environment"},
         sources:[
           { type:"official House issues page", label:"scottpeters.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://scottpeters.house.gov/issues/climate-energy-environment", excerpt:"\"Scott is dedicated to combating climate change and building clean energy.\" ... \"To protect San Diegans and the nation from the worst consequences of climate change, we must rapidly reduce greenhouse gas emissions.\"" },
         ] },
       { topic:"Streamlining Permitting for Clean Energy", icon:"✂️", pos:"support", issueKey:"permitting_reform", issueStance:"support", claim:'campaign',
-        text:"\"Scott is leading the fight to pass comprehensive reforms to streamline the review process for good projects while maintaining sound environmental analysis and community input.\"",
+        text:"On the same page, the text says: \"Currently our overburdensome regulatory and permitting processes cause significant delays to clean energy, infrastructure, and even nature restoration projects,\" and \"Scott is leading the fight to pass comprehensive reforms to streamline the review process for good projects while maintaining sound environmental analysis and community input.\"",
         detail:"Campaign claim, not a vote — scottpeters.house.gov — official issue page, read 2026-12-18.",
         source:{label:"scottpeters.house.gov — official issue page, read 2026-12-18", url:"https://scottpeters.house.gov/issues/climate-energy-environment"},
         sources:[
           { type:"official House issues page", label:"scottpeters.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://scottpeters.house.gov/issues/climate-energy-environment", excerpt:"\"Currently our overburdensome regulatory and permitting processes cause significant delays to clean energy, infrastructure, and even nature restoration projects.\" ... \"Scott is leading the fight to pass comprehensive reforms to streamline the review process for good projects while maintaining sound environmental analysis and community input.\"" },
         ] },
       { topic:"Universal Background Checks", icon:"🔫", pos:"support", issueKey:"gun_safety", issueStance:"support", claim:'campaign',
-        text:"\"Congress can prevent these tragedies if it implements universal background checks, bans weapons of war, and prohibits suspected terrorists and domestic abusers from purchasing firearms.\"",
+        text:"On his official Gun Reform page, the text says: \"It is past time for commonsense gun safety laws that protect our communities and keep guns out of the hands of those who may harm us,\" and \"Congress can prevent these tragedies if it implements universal background checks, bans weapons of war, and prohibits suspected terrorists and domestic abusers from purchasing firearms.\"",
         detail:"Campaign claim, not a vote — scottpeters.house.gov — official issue page, read 2026-12-18.",
         source:{label:"scottpeters.house.gov — official issue page, read 2026-12-18", url:"https://scottpeters.house.gov/issues/gun-reform"},
         sources:[
@@ -21530,7 +21530,7 @@
           { type:"official House issues page", label:"vargas.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://vargas.house.gov/issues/combating-climate-change", excerpt:"\"I'm working to combat climate change to make sure we're addressing this threat to our communities and our economy head-on; safeguarding clean air and water; creating good-paying clean energy jobs; and protecting our planet for future generations.\"" },
         ] },
       { topic:"Gun Violence Prevention Laws", icon:"🔫", pos:"support", issueKey:"gun_safety", issueStance:"support", claim:'campaign',
-        text:"\"to pass legislation to reinstate the Assault Weapons Ban and get deadly weapons of war off our streets.\"",
+        text:"\"In 2022, I voted with my colleagues in the Democratic-led House of Representatives to pass legislation to reinstate the Assault Weapons Ban and get deadly weapons of war off our streets.\"",
         detail:"Campaign claim, not a vote — vargas.house.gov — official issue page, read 2026-12-18.",
         source:{label:"vargas.house.gov — official issue page, read 2026-12-18", url:"https://vargas.house.gov/issues/gun-violence-prevention"},
         sources:[
@@ -21569,14 +21569,14 @@
     ],
     jason_crow: [ // Jason Crow — U.S. Representative (CO-06); zero-stance backfill Batch 5 (Dec 18, 2026), own official page or release
       { topic:"Gun Violence Prevention Laws", icon:"🔫", pos:"support", issueKey:"gun_safety", issueStance:"support", claim:'campaign',
-        text:"\"Enacting common-sense laws -- policies that are supported by a huge majority of Americans -- can help reduce violent crime and make our communities, schools, and homes safer.\"",
+        text:"\"When I was elected to this seat, I promised Coloradans that I would fight to protect our community from gun violence.\"",
         detail:"Campaign claim, not a vote — crow.house.gov — official issue page, read 2026-12-18.",
-        source:{label:"crow.house.gov — official issue page, read 2026-12-18", url:"https://crow.house.gov/issues/gun-violence-prevention"},
+        source:{"label":"crow.house.gov","url":"https://crow.house.gov/media/press-releases/congressman-jason-crow-helps-pass-first-comprehensive-gun-safety-reform-in-30-years"},
         sources:[
           { type:"official House issues page", label:"crow.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://crow.house.gov/issues/gun-violence-prevention", excerpt:"\"As a hunter, gun owner, and former Army Ranger, Jason knows we don't have to choose between Second Amendment protections and safer communities.\" ... \"Enacting common-sense laws -- policies that are supported by a huge majority of Americans -- can help reduce violent crime and make our communities, schools, and homes safer.\"" },
         ] },
       { topic:"Cracking Down on Dark Money", icon:"🗳️", pos:"support", issueKey:"campaign_finance", issueStance:"support", claim:'campaign',
-        text:"\"He is fighting to crack down on dark money in politics, strengthen ethics rules, and restore trust in government.\"",
+        text:"On his official Fighting Corruption page, the text says: \"Jason believes government should work for hardworking people — not billionaires and corporate special interests,\" and \"He is fighting to crack down on dark money in politics, strengthen ethics rules, and restore trust in government.\"",
         detail:"Campaign claim, not a vote — crow.house.gov — official issue page, read 2026-12-18.",
         source:{label:"crow.house.gov — official issue page, read 2026-12-18", url:"https://crow.house.gov/issues/fighting-corruption"},
         sources:[
@@ -21629,21 +21629,21 @@
     // and is marked claim:'campaign' (a stated position, not a vote). Nothing is inferred from party.
     john_larson: [ // John B. Larson — U.S. Representative (CT-01); zero-stance backfill Batch 6 (Dec 18, 2026), own official page or release
       { topic:"Protecting & Enhancing Social Security", icon:"👵", pos:"support", issueKey:"social_security", issueStance:"support", claim:'campaign',
-        text:"\"It is Congress' responsibility to keep that promise and to safeguard Social Security for all Americans.\"",
+        text:"On his official Social Security page, his office writes: \"It is Congress' responsibility to keep that promise and to safeguard Social Security for all Americans.\" and that Larson \"is leading the charge to not just protect but enhance Social Security.\"",
         detail:"Campaign claim, not a vote — larson.house.gov — official issue page, read 2026-12-18.",
         source:{label:"larson.house.gov — official issue page, read 2026-12-18", url:"https://larson.house.gov/issues/social-security"},
         sources:[
           { type:"official House issues page", label:"larson.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://larson.house.gov/issues/social-security", excerpt:"\"It is Congress' responsibility to keep that promise and to safeguard Social Security for all Americans.\" ... \"is leading the charge to not just protect but enhance Social Security.\"" },
         ] },
       { topic:"Gun Violence Prevention", icon:"🔫", pos:"support", issueKey:"gun_safety", issueStance:"support", claim:'campaign',
-        text:"\"Rep. Larson believes more must be done to enact stronger, comprehensive, and commonsense gun violence prevention measures.\"",
+        text:"On his official Gun Violence Prevention page, his office writes that \"Rep. Larson believes more must be done to enact stronger, comprehensive, and commonsense gun violence prevention measures.\"",
         detail:"Campaign claim, not a vote — larson.house.gov — official issue page, read 2026-12-18.",
         source:{label:"larson.house.gov — official issue page, read 2026-12-18", url:"https://larson.house.gov/issues/gun-violence-prevention"},
         sources:[
           { type:"official House issues page", label:"larson.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://larson.house.gov/issues/gun-violence-prevention", excerpt:"\"Rep. Larson believes more must be done to enact stronger, comprehensive, and commonsense gun violence prevention measures.\"" },
         ] },
       { topic:"Protecting Abortion Access", icon:"⚖️", pos:"support", issueKey:"pro_choice", issueStance:"support", claim:'campaign',
-        text:"\"Rep. Larson has championed first-of-its-kind legislation to protect the right to abortion access,\"",
+        text:"On his official Reproductive Rights page, his office writes that \"Rep. Larson has championed first-of-its-kind legislation to protect the right to abortion access,\" and that after Dobbs he is fighting to \"ensure that every woman has the right to an abortion.\"",
         detail:"Campaign claim, not a vote — larson.house.gov — official issue page, read 2026-12-18.",
         source:{label:"larson.house.gov — official issue page, read 2026-12-18", url:"https://larson.house.gov/issues/reproductive-rights"},
         sources:[
@@ -21667,7 +21667,7 @@
           { type:"official House issues page", label:"hayes.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://hayes.house.gov/nutrition", excerpt:"\"she has been a leading advocate for increased SNAP benefits\" ... \"expand automatic eligibility for school meals, streamline access to the WIC program, make the Summer-EBT program permanent and national\"" },
         ] },
       { topic:"Background Checks & Safe Storage", icon:"🔫", pos:"support", issueKey:"gun_safety", issueStance:"support", claim:'campaign',
-        text:"\"She has supported legislation for universal background checks, community violence prevention funding, and safe storage.\"",
+        text:"On her official Gun Violence Prevention page, her office writes: \"The Congresswoman has been a strong proponent of commonsense gun laws that keeps our communities safe.\" and \"She has supported legislation for universal background checks, community violence prevention funding, and safe storage.\"",
         detail:"Campaign claim, not a vote — hayes.house.gov — official issue page, read 2026-12-18.",
         source:{label:"hayes.house.gov — official issue page, read 2026-12-18", url:"https://hayes.house.gov/gun-violence-prevention"},
         sources:[
@@ -21706,7 +21706,7 @@
     ],
     neal_dunn: [ // Neal P. Dunn — U.S. Representative (FL-02); zero-stance backfill Batch 6 (Dec 18, 2026), own official page or release
       { topic:"Veterans' Care", icon:"🎖️", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
-        text:"\"Our veterans have fought to secure our freedoms; they shouldn't have to continue to fight the bureaucrats in Washington when they get back.\"",
+        text:"On his official Veterans page, he writes: \"As a veteran of the U.S. Army, ensuring our men and women in uniform get the support they need is one of my top priorities in Congress.\" and \"Our veterans have fought to secure our freedoms; they shouldn’t have to continue to fight the bureaucrats in Washington when they get back.\"",
         detail:"Campaign claim, not a vote — dunn.house.gov — official issue page, read 2026-12-18.",
         source:{label:"dunn.house.gov — official issue page, read 2026-12-18", url:"https://dunn.house.gov/issues/issue/?IssueID=14890"},
         sources:[
@@ -21729,21 +21729,21 @@
     ],
     aaron_bean: [ // Aaron Bean — U.S. Representative (FL-04); zero-stance backfill Batch 6 (Dec 18, 2026), own official page or release
       { topic:"Fiscal Responsibility & Cutting Spending", icon:"📉", pos:"support", issueKey:"cut_spending", issueStance:"support", claim:'campaign',
-        text:"\"Congressman Bean is answering that call, fighting to restore fiscal responsibility, cut wasteful spending, and ensure the government works for the people, not bureaucrats in Washington.\"",
+        text:"On his official Key Issues page, his office writes that \"Congressman Bean is answering that call, fighting to restore fiscal responsibility, cut wasteful spending, and ensure the government works for the people, not bureaucrats in Washington.\"",
         detail:"Campaign claim, not a vote — bean.house.gov — official issue page, read 2026-12-18.",
         source:{label:"bean.house.gov — official issue page, read 2026-12-18", url:"https://bean.house.gov/about/key-issues"},
         sources:[
           { type:"official House issues page", label:"bean.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://bean.house.gov/about/key-issues", excerpt:"\"Congressman Bean is answering that call, fighting to restore fiscal responsibility, cut wasteful spending, and ensure the government works for the people, not bureaucrats in Washington.\"" },
         ] },
       { topic:"School Choice & Parents' Say", icon:"🏫", pos:"support", issueKey:"school_choice", issueStance:"support", claim:'campaign',
-        text:"\"Congressman Bean believes parents should have the final say in their children's education and that students deserve a safe, high-quality learning environment.\"",
+        text:"On his official Key Issues page, his office writes: \"Congressman Bean believes parents should have the final say in their children’s education and that students deserve a safe, high-quality learning environment.\" and \"He has been a leading advocate for school choice in the House, ensuring families have real options.\"",
         detail:"Campaign claim, not a vote — bean.house.gov — official issue page, read 2026-12-18.",
         source:{label:"bean.house.gov — official issue page, read 2026-12-18", url:"https://bean.house.gov/about/key-issues"},
         sources:[
           { type:"official House issues page", label:"bean.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://bean.house.gov/about/key-issues", excerpt:"\"Congressman Bean believes parents should have the final say in their children’s education and that students deserve a safe, high-quality learning environment.\" ... \"He has been a leading advocate for school choice in the House, ensuring families have real options.\"" },
         ] },
       { topic:"Keeping Taxes Low", icon:"💵", pos:"support", issueKey:"lower_taxes", issueStance:"support", claim:'campaign',
-        text:"\"He believes Northeast Floridians know how to spend their hard-earned dollars better than the government, and he has long fought to keep taxes low, reduce overregulation, and create opportunities for small businesses and American workers.\"",
+        text:"On his official Key Issues page, his office writes: \"He believes Northeast Floridians know how to spend their hard-earned dollars better than the government, and he has long fought to keep taxes low, reduce overregulation, and create opportunities for small businesses and American workers.\"",
         detail:"Campaign claim, not a vote — bean.house.gov — official issue page, read 2026-12-18.",
         source:{label:"bean.house.gov — official issue page, read 2026-12-18", url:"https://bean.house.gov/about/key-issues"},
         sources:[
@@ -21759,7 +21759,7 @@
           { type:"official House issues page", label:"rutherford.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://rutherford.house.gov/issues/economy", excerpt:"\"I was proud to support the passage of the Tax Cuts and Jobs Act of 2017, which has unleashed unprecedented economic growth in the United States.\" ... \"cut taxes for families and small businesses\"" },
         ] },
       { topic:"Moratorium on Offshore Drilling off Florida", icon:"🛢️", pos:"oppose", issueKey:"offshore_drilling", issueStance:"oppose", claim:'campaign',
-        text:"\"would create a 10-year moratorium on oil and gas exploration off Florida's coasts.\"",
+        text:"On his official Environment page, he writes that his work includes \"my work to ban offshore drilling off the coast of Florida,\" and describes his bill that \"would create a 10-year moratorium on oil and gas exploration off Florida's coasts.\"",
         detail:"Campaign claim, not a vote — rutherford.house.gov — official issue page, read 2026-12-18.",
         source:{label:"rutherford.house.gov — official issue page, read 2026-12-18", url:"https://rutherford.house.gov/issues/environment"},
         sources:[
@@ -21775,7 +21775,7 @@
     ],
     cory_mills: [ // Cory Mills — U.S. Representative (FL-07); zero-stance backfill Batch 6 (Dec 18, 2026), own official page or release
       { topic:"Concealed Carry Reciprocity for Active-Duty Troops", icon:"🔫", pos:"support", issueKey:"gun_rights", issueStance:"support", claim:'campaign',
-        text:"\"They should not face hurdles of conflicting state laws when it comes to their ability to protect themselves and others here at home.\"",
+        text:"Introducing a bill for nationwide concealed carry reciprocity for active-duty troops on May 27, 2026, he said: \"Our men and women in uniform are highly trained, disciplined, and trusted to defend our nation,\" and \"They should not face hurdles of conflicting state laws when it comes to their ability to protect themselves and others here at home.\"",
         detail:"Campaign claim, not a vote — mills.house.gov — official press release, 2026-05-27.",
         source:{label:"mills.house.gov — official press release, 2026-05-27", url:"https://mills.house.gov/media/press-releases/congressman-cory-mills-introduces-legislation-establish-concealed-carry"},
         sources:[
@@ -21789,7 +21789,7 @@
           { type:"official press release", label:"mills.house.gov — official press release, 2026-02-13", date:"2026-02-13", link:"https://mills.house.gov/media/press-releases/congressman-cory-mills-introduces-hilton-act-prohibit-federal-contracts", excerpt:"\"Our law enforcement officers deserve respect, not political targeting\" ... \"If a business chooses to discriminate against those who enforce our laws, it should not expect to do business with the federal government.\"" },
         ] },
       { topic:"Military Readiness & Defense", icon:"🛡️", pos:"support", issueKey:"strong_defense", issueStance:"support", claim:'campaign',
-        text:"\"As a combat veteran, I know firsthand that our military's greatest advantage is the men and women who volunteer to serve.\"",
+        text:"Supporting the FY27 defense bill on July 24, 2026, his release says: \"As a combat veteran, I know firsthand that our military’s greatest advantage is the men and women who volunteer to serve.\" and \"Weakness does not prevent war, it invites further aggression.\"",
         detail:"Campaign claim, not a vote — mills.house.gov — official press release, 2026-07-24.",
         source:{label:"mills.house.gov — official press release, 2026-07-24", url:"https://mills.house.gov/media/press-releases/congressman-mills-supports-fy27-national-defense-authorization-act"},
         sources:[
@@ -21813,7 +21813,7 @@
           { type:"official House issues page", label:"haridopolos.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://haridopolos.house.gov/issues/immigration-0", excerpt:"\"A nation without borders is not a nation at all.\" ... \"I am committed to restoring law and order by securing the border, strengthening immigration enforcement, and ending policies that incentivize illegal immigration.\"" },
         ] },
       { topic:"Veterans' Health Care & Benefits", icon:"🎖️", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
-        text:"\"Our nation has a sacred obligation to ensure the men and women who served in uniform receive timely health care, reliable benefits, and the respect they deserve.\"",
+        text:"\"Whether it's improving access to VA services, cutting through federal red tape, supporting military families, or helping veterans transition into civilian life, I will always stand with those who defended our freedoms.\"",
         detail:"Campaign claim, not a vote — haridopolos.house.gov — official issue page, read 2026-12-18.",
         source:{label:"haridopolos.house.gov — official issue page, read 2026-12-18", url:"https://haridopolos.house.gov/issues/veterans-0"},
         sources:[
@@ -21849,21 +21849,21 @@
     ],
     darren_soto: [ // Darren Soto — U.S. Representative (FL-09); zero-stance backfill Batch 6 (Dec 18, 2026), own official page or release
       { topic:"Protecting the ACA, Medicare & Medicaid", icon:"🏥", pos:"support", issueKey:"healthcare", issueStance:"support", claim:'campaign',
-        text:"\"Congressman Soto is committed to protecting healthcare and fighting cuts to the Affordable Care Act (ACA), Medicare, and Medicaid.\"",
+        text:"On his official Healthcare page, his office writes: \"Congressman Soto is committed to protecting healthcare and fighting cuts to the Affordable Care Act (ACA), Medicare, and Medicaid.\" and \"Congressman Soto is fighting to reinstate the ACA Premium Tax Credit, as 4.6 million Floridians face skyrocketing costs.\"",
         detail:"Campaign claim, not a vote — soto.house.gov — official issue page, read 2026-12-18.",
         source:{label:"soto.house.gov — official issue page, read 2026-12-18", url:"https://soto.house.gov/issues/health"},
         sources:[
           { type:"official House issues page", label:"soto.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://soto.house.gov/issues/health", excerpt:"\"Congressman Soto is committed to protecting healthcare and fighting cuts to the Affordable Care Act (ACA), Medicare, and Medicaid.\" ... \"Congressman Soto is fighting to reinstate the ACA Premium Tax Credit, as 4.6 million Floridians face skyrocketing costs.\"" },
         ] },
       { topic:"Increasing Social Security Benefits", icon:"👵", pos:"support", issueKey:"social_security", issueStance:"support", claim:'campaign',
-        text:"\"He is a proud sponsor of the Social Security 2100 Act to increase Social Security benefits and make the critical system financially stable throughout the 21st Century.\"",
+        text:"On his official Seniors page, his office writes: \"Congressman Soto is dedicated to helping our seniors access the Social Security and Medicare benefits they deserve.\" and \"He is a proud sponsor of the Social Security 2100 Act to increase Social Security benefits and make the critical system financially stable throughout the 21st Century.\"",
         detail:"Campaign claim, not a vote — soto.house.gov — official issue page, read 2026-12-18.",
         source:{label:"soto.house.gov — official issue page, read 2026-12-18", url:"https://soto.house.gov/issues/seniors-0"},
         sources:[
           { type:"official House issues page", label:"soto.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://soto.house.gov/issues/seniors-0", excerpt:"\"Congressman Soto is dedicated to helping our seniors access the Social Security and Medicare benefits they deserve.\" ... \"He is a proud sponsor of the Social Security 2100 Act to increase Social Security benefits and make the critical system financially stable throughout the 21st Century.\"" },
         ] },
       { topic:"Affordable Housing", icon:"🏠", pos:"support", issueKey:"housing", issueStance:"support", claim:'campaign',
-        text:"\"As Central Florida continues to grow, creating affordable housing opportunities remains a top priority for Congressman Soto.\"",
+        text:"On his official Affordable Housing page, his office writes: \"As Central Florida continues to grow, creating affordable housing opportunities remains a top priority for Congressman Soto.\"",
         detail:"Campaign claim, not a vote — soto.house.gov — official issue page, read 2026-12-18.",
         source:{label:"soto.house.gov — official issue page, read 2026-12-18", url:"https://soto.house.gov/issues/housing"},
         sources:[
@@ -21877,7 +21877,7 @@
           { type:"official House press release", label:"soto.house.gov — official House press release, 2025-05-28", date:"2025-05-28", link:"https://soto.house.gov/media/press-releases/soto-announces-over-335-million-fy25-airport-infrastructure-grants-orlando", excerpt:"\"Thanks to our Infrastructure Law, we’ve helped secure millions in federal investments to modernize our airports—supporting safer, more efficient travel while meeting the demands of one of the fastest-growing regions in the country,\"" },
         ] },
       { topic:"Expanding VA Health Care & Burn-Pit Support for Veterans", icon:"🎖", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
-        text:"\"Congressman Soto is a strong advocate for Central Florida veterans and service members. During the 117th Congress, he supported the PACT Act to ensure veterans exposed to toxic burn pits get the care they need.\"",
+        text:"On his official House Issues page under Military & Veterans (single primary source), his office states: \"Congressman Soto is a strong advocate for Central Florida veterans and service members. During the 117th Congress, he supported the PACT Act to ensure veterans exposed to toxic burn pits get the care they need.\"",
         detail:"Official House issues page, not a vote — soto.house.gov (single source), read 2026-12-18.",
         source:{label:"soto.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://soto.house.gov/issues"},
         sources:[
@@ -21909,21 +21909,21 @@
     ],
     gus_bilirakis: [ // Gus M. Bilirakis — U.S. Representative (FL-12); zero-stance backfill Batch 6 (Dec 18, 2026), own official page or release
       { topic:"Veterans' Services & GI Bill", icon:"🎖️", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
-        text:"\"has worked throughout his tenure to ensure veterans receive quality and timely services while promoting transparency and accountability throughout the VA.\"",
+        text:"On his official Veterans page, his office writes: \"Congressman Bilirakis has always demonstrated an unwavering commitment to advocating on behalf of Veterans and their families in Congress.\" and that he \"has worked throughout his tenure to ensure veterans receive quality and timely services while promoting transparency and accountability throughout the VA.\"",
         detail:"Campaign claim, not a vote — bilirakis.house.gov — official issue page, read 2026-12-18.",
         source:{label:"bilirakis.house.gov — official issue page, read 2026-12-18", url:"https://bilirakis.house.gov/issues/veterans"},
         sources:[
           { type:"official House issues page", label:"bilirakis.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://bilirakis.house.gov/issues/veterans", excerpt:"\"Congressman Bilirakis has always demonstrated an unwavering commitment to advocating on behalf of Veterans and their families in Congress.\" ... \"has worked throughout his tenure to ensure veterans receive quality and timely services while promoting transparency and accountability throughout the VA.\"" },
         ] },
       { topic:"All-of-the-Above Energy", icon:"🛢️", pos:"support", issueKey:"energy_production", issueStance:"support", claim:'campaign',
-        text:"\"energy strategy that includes increasing domestic production, providing incentives for the development of renewable resources, and promoting conservation.\"",
+        text:"On his official Environment, Energy Production, and Infrastructure page, his office writes: \"Congressman Bilirakis firmly supports an \"all of the above\" energy strategy that includes increasing domestic production, providing incentives for the development of renewable resources, and promoting conservation.\"",
         detail:"Campaign claim, not a vote — bilirakis.house.gov — official issue page, read 2026-12-18.",
         source:{label:"bilirakis.house.gov — official issue page, read 2026-12-18", url:"https://bilirakis.house.gov/issues/environment-energy-production-and-infrastructure"},
         sources:[
           { type:"official House issues page", label:"bilirakis.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://bilirakis.house.gov/issues/environment-energy-production-and-infrastructure", excerpt:"\"Congressman Bilirakis firmly supports an \"all of the above\" energy strategy that includes increasing domestic production, providing incentives for the development of renewable resources, and promoting conservation.\"" },
         ] },
       { topic:"Balanced Budget Amendment", icon:"📉", pos:"support", issueKey:"balanced_budget_amendment", issueStance:"support", claim:'campaign',
-        text:"\"A Balanced Budget Amendment would restrain the unchecked growth in federal spending and force the American government to live within its means, just as families and\"",
+        text:"On his official Economic Policy page, his office writes: \"A Balanced Budget Amendment would restrain the unchecked growth in federal spending and force the American government to live within its means, just as families and\"",
         detail:"Campaign claim, not a vote — bilirakis.house.gov — official issue page, read 2026-12-18.",
         source:{label:"bilirakis.house.gov — official issue page, read 2026-12-18", url:"https://bilirakis.house.gov/issues/economic-policy"},
         sources:[
@@ -21932,21 +21932,21 @@
     ],
     kathy_castor: [ // Kathy Castor — U.S. Representative (FL-14); zero-stance backfill Batch 6 (Dec 18, 2026), own official page or release
       { topic:"Affordable Care Act & Pre-Existing Conditions", icon:"🏥", pos:"support", issueKey:"healthcare", issueStance:"support", claim:'campaign',
-        text:"\"She helped to draft the landmark Affordable Care Act that passed in 2010,\"",
+        text:"On her official Health Care page, her office writes that \"She helped to draft the landmark Affordable Care Act that passed in 2010,\" and \"she has worked tirelessly against weakening new patient protections, especially for neighbors with pre-existing conditions.\"",
         detail:"Campaign claim, not a vote — castor.house.gov — official issue page, read 2026-12-18.",
         source:{label:"castor.house.gov — official issue page, read 2026-12-18", url:"https://castor.house.gov/issues/issue/?IssueID=2559"},
         sources:[
           { type:"official House issues page", label:"castor.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://castor.house.gov/issues/issue/?IssueID=2559", excerpt:"\"She helped to draft the landmark Affordable Care Act that passed in 2010\" ... \"she has worked tirelessly against weakening new patient protections, especially for neighbors with pre-existing conditions\"" },
         ] },
       { topic:"Renewable Energy & Conservation", icon:"🌎", pos:"support", issueKey:"climate_action", issueStance:"support", claim:'campaign',
-        text:"\"Rep. Castor believes that America should be committed to renewable energy and energy conservation, and has fought to restore funding that has been slashed from these initiatives.\"",
+        text:"\"We need to know what the impact of the heating climate is going to be so we can prepare. And we need to save energy.\"",
         detail:"Campaign claim, not a vote — castor.house.gov — official issue page, read 2026-12-18.",
-        source:{label:"castor.house.gov — official issue page, read 2026-12-18", url:"https://castor.house.gov/issues/issue/?IssueID=3584"},
+        source:{"label":"govinfo.gov","url":"https://www.govinfo.gov/content/pkg/CHRG-119hhrg61790/html/CHRG-119hhrg61790.htm"},
         sources:[
           { type:"official House issues page", label:"castor.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://castor.house.gov/issues/issue/?IssueID=3584", excerpt:"\"Rep. Castor believes that America should be committed to renewable energy and energy conservation, and has fought to restore funding that has been slashed from these initiatives.\"" },
         ] },
       { topic:"Pathway to Citizenship", icon:"🛂", pos:"support", issueKey:"immigration_reform", issueStance:"support", claim:'campaign',
-        text:"\"Rep. Castor has been a staunch advocate of immigration reform that provides a fair pathway to citizenship.\"",
+        text:"On her official Immigration page, her office writes: \"Rep. Castor has been a staunch advocate of immigration reform that provides a fair pathway to citizenship.\"",
         detail:"Campaign claim, not a vote — castor.house.gov — official issue page, read 2026-12-18.",
         source:{label:"castor.house.gov — official issue page, read 2026-12-18", url:"https://castor.house.gov/issues/issue/?IssueID=99507"},
         sources:[
@@ -22015,7 +22015,7 @@
           { type:"official House issues page", label:"steube.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://steube.house.gov/issues/second-amendment/", excerpt:"\"The Second Amendment is a right fundamental to a free society and the protection of liberty in America.\" ... \"Throughout my tenure in Congress, I have supported legislation that protects our God-given right to self-defense, and I oppose any efforts that infringe upon these rights and violate the Constitution.\"" },
         ] },
       { topic:"Protecting Unborn Life", icon:"⚖️", pos:"support", issueKey:"pro_life", issueStance:"support", claim:'campaign',
-        text:"\"Taxpayer dollars should not be used to support abortion in any circumstances.\"",
+        text:"On his official Life & Values page, he writes: \"I am a staunch defender of the right to life,\" and \"Taxpayer dollars should not be used to support abortion in any circumstances.\"",
         detail:"Campaign claim, not a vote — steube.house.gov — official issue page, read 2026-12-18.",
         source:{label:"steube.house.gov — official issue page, read 2026-12-18", url:"https://steube.house.gov/issues/life-values/"},
         sources:[
@@ -22024,7 +22024,7 @@
     ],
     c_franklin: [ // Scott Franklin — U.S. Representative (FL-18); zero-stance backfill Batch 6 (Dec 18, 2026), own official page or release
       { topic:"Veterans' Care & Benefits", icon:"🎖️", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
-        text:"\"Our former service members deserve access to quality care and benefits in a timely and consistent manner.\"",
+        text:"On his official Veterans page, he writes: \"As a 26-year Navy veteran, I understand the challenges our veterans face.\" and \"Our former service members deserve access to quality care and benefits in a timely and consistent manner.\"",
         detail:"Campaign claim, not a vote — franklin.house.gov — official issue page, read 2026-12-18.",
         source:{label:"franklin.house.gov — official issue page, read 2026-12-18", url:"https://franklin.house.gov/issues/issue/?IssueID=14890"},
         sources:[
@@ -22087,21 +22087,21 @@
     // and is marked claim:'campaign' (a stated position, not a vote). Nothing is inferred from party.
     jared_moskowitz: [ // Jared Moskowitz; zero-stance backfill Batch 7 (Dec 18, 2026), own official page or release
       { topic:"Gun Safety & Red Flag Laws", icon:"🔫", pos:"support", issueKey:"gun_safety", issueStance:"support", claim:'campaign',
-        text:"\"giving law enforcement the power to take away firearms from those too dangerous to responsibly possess them.\"",
+        text:"On his official Gun Violence Prevention & School Safety page, his office highlights his work on legislation: \"raising the age to buy guns from 18 to 21 and putting in place \"red flag laws\" giving law enforcement the power to take away firearms from those too dangerous to responsibly possess them.\"",
         detail:"Campaign claim, not a vote — moskowitz.house.gov — official issue page, read 2026-12-18.",
         source:{label:"moskowitz.house.gov — official issue page, read 2026-12-18", url:"https://moskowitz.house.gov/gun-violence-prevention-school-safety"},
         sources:[
           { type:"official House issues page", label:"moskowitz.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://moskowitz.house.gov/gun-violence-prevention-school-safety", excerpt:"\"raising the age to buy guns from 18 to 21 and putting in place \"red flag laws\" giving law enforcement the power to take away firearms from those too dangerous to responsibly possess them.\"" },
         ] },
       { topic:"U.S. Military Aid to Israel", icon:"🌍", pos:"support", issueKey:"israel_military_aid", issueStance:"support", claim:'campaign',
-        text:"\"Moskowitz supports continuing U.S. military assistance to Israel and keeping the U.S. embassy in Jerusalem.\"",
+        text:"On his official Israel page, his office writes: \"Moskowitz supports continuing U.S. military assistance to Israel and keeping the U.S. embassy in Jerusalem.\"",
         detail:"Campaign claim, not a vote — moskowitz.house.gov — official issue page, read 2026-12-18.",
         source:{label:"moskowitz.house.gov — official issue page, read 2026-12-18", url:"https://moskowitz.house.gov/israel"},
         sources:[
           { type:"official House issues page", label:"moskowitz.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://moskowitz.house.gov/israel", excerpt:"\"Moskowitz supports continuing U.S. military assistance to Israel and keeping the U.S. embassy in Jerusalem.\"" },
         ] },
       { topic:"Cost of Living & Affordability", icon:"💵", pos:"support", issueKey:"cost_living", issueStance:"support", claim:'campaign',
-        text:"\"In Congress, he'll fight to bring down the cost of living, address economic hardship and housing issues that have impacted the state.\"",
+        text:"On his official Cost of Living page, his office writes: \"In Congress, he'll fight to bring down the cost of living, address economic hardship and housing issues that have impacted the state.\"",
         detail:"Campaign claim, not a vote — moskowitz.house.gov — official issue page, read 2026-12-18.",
         source:{label:"moskowitz.house.gov — official issue page, read 2026-12-18", url:"https://moskowitz.house.gov/cost-of-living"},
         sources:[
@@ -22110,21 +22110,21 @@
     ],
     frederica_wilson: [ // Frederica S. Wilson; zero-stance backfill Batch 7 (Dec 18, 2026), own official page or release
       { topic:"Universal Healthcare & ACA", icon:"🏥", pos:"support", issueKey:"healthcare", issueStance:"support", claim:'campaign',
-        text:"\"Congresswoman Frederica Wilson strongly believes in every American's access to quality and comprehensive healthcare, no matter what their socioeconomic status may be.\"",
+        text:"On her official Affordable Health Care page, her office writes: \"Congresswoman Frederica Wilson strongly believes in every American's access to quality and comprehensive healthcare, no matter what their socioeconomic status may be.\" and \"She co-sponsored the Medicare for All bill in line with this philosophy.\"",
         detail:"Campaign claim, not a vote — wilson.house.gov — official issue page, read 2026-12-18.",
         source:{label:"wilson.house.gov — official issue page, read 2026-12-18", url:"https://wilson.house.gov/issues/affordable-health-care"},
         sources:[
           { type:"official House issues page", label:"wilson.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://wilson.house.gov/issues/affordable-health-care", excerpt:"\"Congresswoman Frederica Wilson strongly believes in every American's access to quality and comprehensive healthcare, no matter what their socioeconomic status may be.\" ... \"She co-sponsored the Medicare for All bill in line with this philosophy.\"" },
         ] },
       { topic:"Offshore Oil Drilling", icon:"🌊", pos:"oppose", issueKey:"offshore_drilling", issueStance:"oppose", claim:'campaign',
-        text:"\"She pledges to protect our shorelines from the dangers posed by offshore oil drilling and to protect the Endangered Species Act from politically motivated attacks.\"",
+        text:"On her official Climate and Environment page, her office writes: \"She pledges to protect our shorelines from the dangers posed by offshore oil drilling and to protect the Endangered Species Act from politically motivated attacks.\"",
         detail:"Campaign claim, not a vote — wilson.house.gov — official issue page, read 2026-12-18.",
         source:{label:"wilson.house.gov — official issue page, read 2026-12-18", url:"https://wilson.house.gov/issues/climate-and-environment"},
         sources:[
           { type:"official House issues page", label:"wilson.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://wilson.house.gov/issues/climate-and-environment", excerpt:"\"She pledges to protect our shorelines from the dangers posed by offshore oil drilling and to protect the Endangered Species Act from politically motivated attacks.\"" },
         ] },
       { topic:"Public & Affordable Housing", icon:"🏠", pos:"support", issueKey:"housing_support", issueStance:"support", claim:'campaign',
-        text:"\"Congresswoman Wilson has been proud to stand up for public housing options. It's a travesty that no federal funds have gone toward new public housing in recent decades. It's time to reverse this trend.\"",
+        text:"On her official Housing page, her office writes: \"Congresswoman Wilson has been proud to stand up for public housing options. It's a travesty that no federal funds have gone toward new public housing in recent decades. It's time to reverse this trend.\"",
         detail:"Campaign claim, not a vote — wilson.house.gov — official issue page, read 2026-12-18.",
         source:{label:"wilson.house.gov — official issue page, read 2026-12-18", url:"https://wilson.house.gov/issues/housing"},
         sources:[
@@ -22253,7 +22253,7 @@
           { type:"official House issues page", label:"buddycarter.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://buddycarter.house.gov/Issues/Issue/?IssueID=14888", excerpt:"\"I won't back down when it comes to supporting the Second Amendment. Efforts to expand gun control and restrict access to legal gun use have proven ineffective in reducing crime.\"" },
         ] },
       { topic:"Pro-Life Protections", icon:"⚖️", pos:"support", issueKey:"pro_life", issueStance:"support", claim:'campaign',
-        text:"\"It's time for the United States Congress to stand up for those who cannot stand up for themselves and pass permanent federal legislation that will protect the most innocent of lives.\"",
+        text:"\"I strongly believe life starts at conception and support the sanctity of human life.\"",
         detail:"Campaign claim, not a vote — buddycarter.house.gov — official issue page, read 2026-12-18.",
         source:{label:"buddycarter.house.gov — official issue page, read 2026-12-18", url:"https://buddycarter.house.gov/Issues/Issue/?IssueID=14891"},
         sources:[
@@ -22269,14 +22269,14 @@
           { type:"official press release", label:"bishop.house.gov — official press release, 2025-12-11", date:"2025-12-11", link:"https://bishop.house.gov/media-center/press-releases/congressman-bishop-helps-introduce-bipartisan-legislation-to-lower-prescription-drug-costs-protect-healthcare-access", excerpt:"\"The largest PBMs today exercise significant power over what drugs are available, at what price, and what pharmacies that patients can use to access their prescribed medications – all with very little accountability or transparency,\"" },
         ] },
       { topic:"Combat-Wounded Veterans Benefits", icon:"🎖️", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
-        text:"\"If you were wounded fighting for this country, you should not lose pay because of it,\"",
+        text:"In a November 13, 2026 press release on the Major Richard Star Act (H.R. 2102), he said: \"If you were wounded fighting for this country, you should not lose pay because of it,\" supporting full concurrent receipt of retirement and disability pay for combat-wounded veterans.",
         detail:"Campaign claim, not a vote — bishop.house.gov — official press release, 2026-11-13.",
         source:{label:"bishop.house.gov — official press release, 2026-11-13", url:"https://bishop.house.gov/media-center/press-releases/congressman-bishop-votes-to-end-penalty-on-combat-wounded-veterans"},
         sources:[
           { type:"official press release", label:"bishop.house.gov — official press release, 2026-11-13", date:"2026-11-13", link:"https://bishop.house.gov/media-center/press-releases/congressman-bishop-votes-to-end-penalty-on-combat-wounded-veterans", excerpt:"\"If you were wounded fighting for this country, you should not lose pay because of it,\"" },
         ] },
       { topic:"Military Family Stability", icon:"🪖", pos:"support", issueKey:"military_pay_families", issueStance:"support", claim:'campaign',
-        text:"\"By instructing the Defense Department to review PCS frequency, not only are we ensuring that we do our best to reduce waste and improve efficiency as well as retention, but also we are creating greater stability for our military families\"",
+        text:"In a November 20, 2025 press release introducing the STAY Act (H.R. 6146), he said: \"By instructing the Defense Department to review PCS frequency, not only are we ensuring that we do our best to reduce waste and improve efficiency as well as retention, but also we are creating greater stability for our military families\"",
         detail:"Campaign claim, not a vote — bishop.house.gov — official press release, 2025-11-20.",
         source:{label:"bishop.house.gov — official press release, 2025-11-20", url:"https://bishop.house.gov/media-center/press-releases/bishop-kiggans-introduce-bipartisan-stay-act-to-improve-military-family-stability-by-reducing-moves"},
         sources:[
@@ -22285,7 +22285,7 @@
     ],
     brian_jack: [ // Brian Jack; zero-stance backfill Batch 7 (Dec 18, 2026), own official page or release
       { topic:"Border Enforcement & Laken Riley Act", icon:"🛂", pos:"support", issueKey:"border_security", issueStance:"support", claim:'campaign',
-        text:"\"The Laken Riley Act will protect Georgians by requiring Immigration and Customs Enforcement (ICE) to immediately detain and remove illegal aliens who commit theft offenses.\"",
+        text:"In a January 7, 2025 press release on the Laken Riley Act (H.R. 29), he said: \"During my campaign, I promised to strengthen law enforcement's ability to secure our border.\" and \"The Laken Riley Act will protect Georgians by requiring Immigration and Customs Enforcement (ICE) to immediately detain and remove illegal aliens who commit theft offenses.\"",
         detail:"Campaign claim, not a vote — jack.house.gov — official press release, 2025-01-07.",
         source:{label:"jack.house.gov — official press release, 2025-01-07", url:"https://jack.house.gov/media/press-releases/congressman-brian-jack-commends-house-passage-laken-riley-act"},
         sources:[
@@ -22308,14 +22308,14 @@
     ],
     hank_johnson: [ // Henry C. "Hank" Johnson, Jr.; zero-stance backfill Batch 7 (Dec 18, 2026), own official page or release
       { topic:"Universal Background Checks", icon:"🔫", pos:"support", issueKey:"gun_safety", issueStance:"support", claim:'campaign',
-        text:"\"Congressman Johnson supports legislation that would establish universal background checks.\"",
+        text:"On his official Gun Violence Prevention page, his office writes: \"Congressman Johnson is a strong supporter of gun reform legislation.\" and \"Congressman Johnson supports legislation that would establish universal background checks.\"",
         detail:"Campaign claim, not a vote — hankjohnson.house.gov — official issue page, read 2026-12-18.",
         source:{label:"hankjohnson.house.gov — official issue page, read 2026-12-18", url:"https://hankjohnson.house.gov/issues/gunviolenceprevention"},
         sources:[
           { type:"official House issues page", label:"hankjohnson.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://hankjohnson.house.gov/issues/gunviolenceprevention", excerpt:"\"Congressman Johnson is a strong supporter of gun reform legislation.\" ... \"Congressman Johnson supports legislation that would establish universal background checks.\"" },
         ] },
       { topic:"Affordable Care Act & Health Access", icon:"🏥", pos:"support", issueKey:"healthcare", issueStance:"support", claim:'campaign',
-        text:"\"He has consistently advocated for the Affordable Care Act (ACA), which expanded Medicaid, provided coverage for young adults, and capped lifetime health benefits limits, bringing critical resources to Georgians.\"",
+        text:"On his official Health Care page, his office writes: \"Congressman Johnson is committed to ensuring that every American has access to affordable, quality health care.\" and \"He has consistently advocated for the Affordable Care Act (ACA), which expanded Medicaid, provided coverage for young adults, and capped lifetime health benefits limits, bringing critical resources to Georgians.\"",
         detail:"Campaign claim, not a vote — hankjohnson.house.gov — official issue page, read 2026-12-18.",
         source:{label:"hankjohnson.house.gov — official issue page, read 2026-12-18", url:"https://hankjohnson.house.gov/issues/healthcare"},
         sources:[
@@ -22331,21 +22331,21 @@
     ],
     nikema_williams: [ // Nikema Williams; zero-stance backfill Batch 7 (Dec 18, 2026), own official page or release
       { topic:"Federal Reserve Independence", icon:"🏦", pos:"support", issueKey:"fed_independence", issueStance:"support", claim:'campaign',
-        text:"\"This sham committee demonstrates your effort to fire Governor Cook at any cost, without legitimate cause. There is nothing impartial about that, and no one is fooled. We urge you to call off your effort to remove Federal Reserve Governor Lisa Cook.\"",
+        text:"In an October 28, 2026 press release on a letter she led defending Federal Reserve Governor Lisa Cook, the letter states: \"This sham committee demonstrates your effort to fire Governor Cook at any cost, without legitimate cause. There is nothing impartial about that, and no one is fooled. We urge you to call off your effort to remove Federal Reserve Governor Lisa Cook.\"",
         detail:"Campaign claim, not a vote — nikemawilliams.house.gov — official press release, 2026-10-28.",
         source:{label:"nikemawilliams.house.gov — official press release, 2026-10-28", url:"https://nikemawilliams.house.gov/posts/congresswoman-nikema-williams-condemns-trumps-continued-effort-to-remove-federal-reserve-governor-lisa-cook"},
         sources:[
           { type:"official press release", label:"nikemawilliams.house.gov — official press release, 2026-10-28", date:"2026-10-28", link:"https://nikemawilliams.house.gov/posts/congresswoman-nikema-williams-condemns-trumps-continued-effort-to-remove-federal-reserve-governor-lisa-cook", excerpt:"\"This sham committee demonstrates your effort to fire Governor Cook at any cost, without legitimate cause. There is nothing impartial about that, and no one is fooled. We urge you to call off your effort to remove Federal Reserve Governor Lisa Cook.\"" },
         ] },
       { topic:"Reproductive Health Care Access", icon:"⚖️", pos:"support", issueKey:"pro_choice", issueStance:"support", claim:'campaign',
-        text:"\"Resolved, That the House of Representatives condemns the application or use of criminal laws to punish people for the outcomes of their pregnancies; affirms that people deserve access to high-quality health care without fear of reprisal or punishment; condemns the criminalization of providing or supporting access to essential health care;\"",
+        text:"\"People have died because of abortion bans, and Black women and other marginalized communities are bearing the greatest burden. No one should have to fear criminalization or risk their life to get the health care they need.\"",
         detail:"Campaign claim, not a vote — nikemawilliams.house.gov — official press release, 2026-11-12.",
         source:{label:"nikemawilliams.house.gov — official press release, 2026-11-12", url:"https://nikemawilliams.house.gov/posts/congresswoman-nikema-williams-continues-leadership-to-protect-access-to-sexual-and-reproductive-health-care-2"},
         sources:[
           { type:"official press release", label:"nikemawilliams.house.gov — official press release, 2026-11-12", date:"2026-11-12", link:"https://nikemawilliams.house.gov/posts/congresswoman-nikema-williams-continues-leadership-to-protect-access-to-sexual-and-reproductive-health-care-2", excerpt:"\"Resolved, That the House of Representatives condemns the application or use of criminal laws to punish people for the outcomes of their pregnancies; affirms that people deserve access to high-quality health care without fear of reprisal or punishment; condemns the criminalization of providing or supporting access to essential health care;\"" },
         ] },
       { topic:"Medicaid Work Requirements", icon:"🏥", pos:"oppose", issueKey:"safety_net_work_requirements", issueStance:"oppose", claim:'campaign',
-        text:"\"The overnight loss of health coverage for millions of Americans on January 1st is a catastrophe that we can and must avoid. We urge you to repeal the so-called Medicaid work requirements from H.R. 1 in the Continuing Resolution to fund the government past December 11, 2026,\"",
+        text:"In a December 2, 2026 press release on a letter she joined demanding repeal of Medicaid work reporting requirements, the lawmakers wrote: \"The overnight loss of health coverage for millions of Americans on January 1st is a catastrophe that we can and must avoid. We urge you to repeal the so-called Medicaid work requirements from H.R. 1 in the Continuing Resolution to fund the government past December 11, 2026,\"",
         detail:"Campaign claim, not a vote — nikemawilliams.house.gov — official press release, 2026-12-02.",
         source:{label:"nikemawilliams.house.gov — official press release, 2026-12-02", url:"https://nikemawilliams.house.gov/posts/congresswoman-nikema-williams-demands-repeal-to-republicans-medicaid-work-reporting-requirements-in-december-continuing-resolution"},
         sources:[
@@ -22359,7 +22359,7 @@
           { type:"official House press release", label:"nikemawilliams.house.gov — official House press release, 2026-09-04", date:"2026-09-04", link:"https://nikemawilliams.house.gov/posts/congresswoman-nikema-williams-reintroduces-legislation-to-increase-access-to-child-care", excerpt:"\"As a mama, I know how critical early education and childcare are to the future of our children and the well-being of our families. We are in the midst of a childcare crisis. Too many working families in Georgia and across the country are struggling to find affordable, high-quality care for their children.\"" },
         ] },
       { topic:"Protecting SNAP Food Assistance Access", icon:"🛒", pos:"support", issueKey:"snap_benefits", issueStance:"support", claim:'campaign',
-        text:"\"Your call to force all SNAP recipients to reapply is troubling. This would overrule federal law and existing state processes, jeopardizing the families that count on SNAP to feed their loved ones.\"",
+        text:"In a November 18, 2025 official House press release opposing a USDA proposal requiring all SNAP recipients to reapply (single primary source), she and colleagues wrote: \"Your call to force all SNAP recipients to reapply is troubling. This would overrule federal law and existing state processes, jeopardizing the families that count on SNAP to feed their loved ones.\"",
         detail:"Official House press release, not a vote — nikemawilliams.house.gov (single source), 2025-11-18.",
         source:{label:"nikemawilliams.house.gov — official House press release, 2025-11-18", date:"2025-11-18", link:"https://nikemawilliams.house.gov/posts/congresswoman-nikema-williams-leads-opposition-to-usda-plan-requiring-all-snap-recipients-to-reapply"},
         sources:[
@@ -22488,7 +22488,7 @@
           { type:"official press release", label:"fuller.house.gov — official press release, 2026-07-21", date:"2026-07-21", link:"https://fuller.house.gov/media/press-releases/congressman-fuller-votes-to-pass-the-main-street-act-for-northwest-georgia-s-hometown-banks", excerpt:"\"Greater access to capital allows small businesses to grow and create more jobs. I'm working to make Northwest Georgia's economy the most vibrant it can possibly be, and it starts with strengthening our community banks,\"" },
         ] },
       { topic:"PFAS Drinking Water Cleanup", icon:"💧", pos:"support", issueKey:"water", issueStance:"support", claim:'campaign',
-        text:"\"My family has been in North Georgia for eight generations. I have sat in rooms in Northwest Georgia with people who are afraid of their own water,\"",
+        text:"In a July 21, 2026 press release on PFAS drinking water cleanup funding, he said: \"My family has been in North Georgia for eight generations. I have sat in rooms in Northwest Georgia with people who are afraid of their own water,\" and \"This vote was not complicated. I voted to keep the cleanup money flowing into Northwest Georgia.\"",
         detail:"Campaign claim, not a vote — fuller.house.gov — official press release, 2026-07-21.",
         source:{label:"fuller.house.gov — official press release, 2026-07-21", url:"https://fuller.house.gov/media/press-releases/congressman-fuller-votes-to-keep-pfas-cleanup-money-flowing-and-keep-the-government-funded-by-passing-hr-9770-the-continuing-appropriations-act"},
         sources:[
@@ -22530,7 +22530,7 @@
           { type:"official press release", label:"tokuda.house.gov — official press release, 2026-09-03", date:"2026-09-03", link:"https://tokuda.house.gov/media/press-releases/rep-tokuda-introduces-bipartisan-reh-20-to-strengthen-rural-hospitals", excerpt:"\"Too many rural hospitals are on the brink of closure, forcing them to make impossible choices about which essential services they can afford to keep. Rural America already struggles with access to healthcare, and I’ve seen firsthand how difficult that reality is for hospitals in Hawai’i, where the cost of delivering care is often significantly higher,\"" },
         ] },
       { topic:"AI Chip Export Controls on China", icon:"🌏", pos:"support", issueKey:"china_policy", issueStance:"support", claim:'campaign',
-        text:"\"Retaining the most advanced AI chips for domestic use, along with allies and partners, is an effective way to slow down China's AI progress and strengthen America's economic and national security advantages.\"",
+        text:"In a joint letter urging strict export controls on advanced AI chips ahead of talks with China, she and colleagues wrote: \"Retaining the most advanced AI chips for domestic use, along with allies and partners, is an effective way to slow down China’s AI progress and strengthen America’s economic and national security advantages.\"",
         detail:"Campaign claim, not a vote — tokuda.house.gov — official press release, 2026-09-23.",
         source:{label:"tokuda.house.gov — official press release, 2026-09-23", url:"https://tokuda.house.gov/media/press-releases/rep-tokuda-urges-president-trump-to-protect-americas-ai-advantage-ahead-of-bilateral-talks-with-china"},
         sources:[
@@ -22583,7 +22583,7 @@
           { type:"official press release", label:"feenstra.house.gov — official press release, 2026-05-21", date:"2026-05-21", link:"https://feenstra.house.gov/media/press-releases/feenstra-introduces-legislation-extend-rural-hospital-program", excerpt:"\"With a proven track record, this program provides rural hospitals with the financial stability needed to sustain health care services in our communities and ensure patients continue to have access to quality care close to home.\"" },
         ] },
       { topic:"Cutting Wasteful Federal Spending", icon:"💰", pos:"support", issueKey:"cut_spending", issueStance:"support", claim:'campaign',
-        text:"\"Randy is committed to standing up for American taxpayers. He is fighting against reckless, wasteful spending and working to enact fiscally responsible policies as a member of the House Committee on the Budget.\"",
+        text:"On his official Budget & Spending issues page, his office writes: \"Randy is committed to standing up for American taxpayers. He is fighting against reckless, wasteful spending and working to enact fiscally responsible policies as a member of the House Committee on the Budget.\"",
         detail:"Campaign claim, not a vote — feenstra.house.gov — official issue page, read 2026-12-18.",
         source:{label:"feenstra.house.gov — official issue page, read 2026-12-18", url:"https://feenstra.house.gov/issues/budget-spending"},
         sources:[
@@ -22592,21 +22592,21 @@
     ],
     jonathan_jackson: [ // Jonathan L. Jackson; zero-stance backfill Batch 8 (Dec 18, 2026), own official page or release
       { topic:"Healthcare Access & Medicare for All", icon:"🏥", pos:"support", issueKey:"healthcare", issueStance:"support", claim:'campaign',
-        text:"\"Congressman Jonathan L. Jackson has always firmly believed that healthcare should be a fundamental human right, accessible to all, rather than a privilege reserved for a few.\"",
+        text:"\"We're going to fight for healthcare for all. We can afford it; it's a function of political will.\"",
         detail:"Campaign claim, not a vote — jonathanjackson.house.gov — official issue page, read 2026-12-18.",
         source:{label:"jonathanjackson.house.gov — official issue page, read 2026-12-18", url:"https://jonathanjackson.house.gov/issues/health"},
         sources:[
           { type:"official House issues page", label:"jonathanjackson.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://jonathanjackson.house.gov/issues/health", excerpt:"\"Congressman Jonathan L. Jackson has always firmly believed that healthcare should be a fundamental human right, accessible to all, rather than a privilege reserved for a few.\"" },
         ] },
       { topic:"Corporate Accountability & Shrinkflation", icon:"🏢", pos:"support", issueKey:"econ_corp_account", issueStance:"support", claim:'campaign',
-        text:"\"During his first term in office, he supported measures to fight inflation, raise the minimum wage, and support small businesses. He cosponsored the Shrinkflation Prevention Act, which aims to hold corporations accountable for the deceptive business practice known as\"",
+        text:"On his official Economy issues page, his office writes: \"During his first term in office, he supported measures to fight inflation, raise the minimum wage, and support small businesses. He cosponsored the Shrinkflation Prevention Act, which aims to hold corporations accountable for the deceptive business practice known as \"shrinkflation\",\"",
         detail:"Campaign claim, not a vote — jonathanjackson.house.gov — official issue page, read 2026-12-18.",
         source:{label:"jonathanjackson.house.gov — official issue page, read 2026-12-18", url:"https://jonathanjackson.house.gov/issues/economy"},
         sources:[
           { type:"official House issues page", label:"jonathanjackson.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://jonathanjackson.house.gov/issues/economy", excerpt:"\"During his first term in office, he supported measures to fight inflation, raise the minimum wage, and support small businesses. He cosponsored the Shrinkflation Prevention Act, which aims to hold corporations accountable for the deceptive business practice known as \"shrinkflation\",\"" },
         ] },
       { topic:"Affordable Housing Supply", icon:"🏠", pos:"support", issueKey:"housing_support", issueStance:"support", claim:'campaign',
-        text:"\"Congressman Jackson has cosponsored the Government Agencies Affordable Housing Conversion Act, a measure aimed at repurposing underutilized government facilities into affordable housing.\"",
+        text:"On his official Housing issues page, his office writes: \"Congressman Jackson has cosponsored the Government Agencies Affordable Housing Conversion Act, a measure aimed at repurposing underutilized government facilities into affordable housing.\"",
         detail:"Campaign claim, not a vote — jonathanjackson.house.gov — official issue page, read 2026-12-18.",
         source:{label:"jonathanjackson.house.gov — official issue page, read 2026-12-18", url:"https://jonathanjackson.house.gov/issues/housing"},
         sources:[
@@ -22737,7 +22737,7 @@
           { type:"official House issues page", label:"schneider.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://schneider.house.gov/issues/gun-violence", excerpt:"\"We can come together to reduce gun violence with commonsense action, while at the same time respecting and protecting the Second Amendment rights of gun owners.\"" },
         ] },
       { topic:"Affordable Care Act & Healthcare Costs", icon:"🏥", pos:"support", issueKey:"healthcare", issueStance:"support", claim:'campaign',
-        text:"\"I believe that access to affordable, quality health care is our right, not a privilege reserved for only a few. We need to fix the Affordable Care Act, building on its successes, fixing its flaws, and looking for new and innovative ways to improve health outcomes while lowering individual and national costs.\"",
+        text:"\"I believe that access to affordable, quality health care is our right, not a privilege reserved for only a few.\"",
         detail:"Campaign claim, not a vote — schneider.house.gov — official issue page, read 2026-12-18.",
         source:{label:"schneider.house.gov — official issue page, read 2026-12-18", url:"https://schneider.house.gov/issues/health-care"},
         sources:[
@@ -22859,7 +22859,7 @@
           { type:"official press release", label:"lahood.house.gov — official press release, 2026-12-11", date:"2026-12-11", link:"https://lahood.house.gov/2026/12/11/lahood-supports-passage-of-farm-bill-in-the-house/", excerpt:"\"Agriculture is the number one industry in Illinois, making a strong Farm Bill essential to the success of our state and rural economies,\"" },
         ] },
       { topic:"Tax Modernization for Americans Abroad", icon:"🧾", pos:"support", issueKey:"lower_taxes", issueStance:"support", claim:'campaign',
-        text:"\"Americans choose to live and work abroad for any number of reasons, but doing so should not mean facing unnecessarily complicated and costly tax requirements,\"",
+        text:"Introducing legislation to modernize tax rules for Americans living overseas, he said: \"Americans choose to live and work abroad for any number of reasons, but doing so should not mean facing unnecessarily complicated and costly tax requirements,\"",
         detail:"Campaign claim, not a vote — lahood.house.gov — official press release, 2026-12-16.",
         source:{label:"lahood.house.gov — official press release, 2026-12-16", url:"https://lahood.house.gov/2026/12/16/lahood-young-introduce-legislation-to-modernize-tax-system-for-americans-living-overseas/"},
         sources:[
@@ -22891,27 +22891,27 @@
     ],
     frank_mrvan: [ // Frank J. Mrvan; zero-stance backfill Batch 8 (Dec 18, 2026), own official page or release
       { topic:"Improving Access to Affordable Healthcare", icon:"🏥", pos:"support", issueKey:"healthcare", issueStance:"support", claim:'campaign',
-        text:"\"Rep. Mrvan understands the struggles of vulnerable individuals and families, including the elderly who have been in need of assistance paying for prescription drugs, pregnant women in need of care, children who have been victims of sexual exploitation, and veterans who have been in need of mental health services.\"",
+        text:"On his official Improving Access to Affordable Healthcare issues page, his office writes: \"Rep. Mrvan understands the struggles of vulnerable individuals and families, including the elderly who have been in need of assistance paying for prescription drugs, pregnant women in need of care, children who have been victims of sexual exploitation, and veterans who have been in need of mental health services.\"",
         detail:"Campaign claim, not a vote — mrvan.house.gov — official issue page, read 2026-12-18.",
         source:{label:"mrvan.house.gov — official issue page, read 2026-12-18", url:"https://mrvan.house.gov/issues/improving-access-affordable-healthcare"},
         sources:[
           { type:"official House issues page", label:"mrvan.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://mrvan.house.gov/issues/improving-access-affordable-healthcare", excerpt:"\"Rep. Mrvan understands the struggles of vulnerable individuals and families, including the elderly who have been in need of assistance paying for prescription drugs, pregnant women in need of care, children who have been victims of sexual exploitation, and veterans who have been in need of mental health services.\"" },
         ] },
       { topic:"Organized Labor & Union Rights", icon:"🛠️", pos:"support", issueKey:"union_rights", issueStance:"support", claim:'campaign',
-        text:"\"Congressman Mrvan knows that organized labor is the foundation of the strength of the Northwest Indiana economy.\"",
+        text:"On his official Supporting Organized Labor issues page, his office writes: \"Congressman Mrvan knows that organized labor is the foundation of the strength of the Northwest Indiana economy.\"",
         detail:"Campaign claim, not a vote — mrvan.house.gov — official issue page, read 2026-12-18.",
         source:{label:"mrvan.house.gov — official issue page, read 2026-12-18", url:"https://mrvan.house.gov/issues/supporting-organized-labor"},
         sources:[
           { type:"official House issues page", label:"mrvan.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://mrvan.house.gov/issues/supporting-organized-labor", excerpt:"\"Congressman Mrvan knows that organized labor is the foundation of the strength of the Northwest Indiana economy.\"" },
         ] },
       { topic:"Public Schools & Education Funding", icon:"🎓", pos:"support", issueKey:"public_schools", issueStance:"support", claim:'campaign',
-        text:"\"Rep. Mrvan is an active supporter of public schools, teachers, and students.\"",
+        text:"On his official Expanding Educational Opportunities issues page, his office writes: \"Rep. Mrvan is an active supporter of public schools, teachers, and students.\"",
         detail:"Campaign claim, not a vote — mrvan.house.gov — official issue page, read 2026-12-18.",
         source:{label:"mrvan.house.gov — official issue page, read 2026-12-18", url:"https://mrvan.house.gov/issues/expanding-educational-opportunities"},
         sources:[
           { type:"official House issues page", label:"mrvan.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://mrvan.house.gov/issues/expanding-educational-opportunities", excerpt:"\"Rep. Mrvan is an active supporter of public schools, teachers, and students.\"" },
         ] },
-      {"topic":"Congress Must Authorize War with Iran","icon":"⚔️","pos":"support","issueKey":"iran_hostilities","issueStance":"support","claim":"campaign","text":"\"Iran's pursuit of nuclear weapons poses a serious threat to the United States, our allies, and stability in the Middle East, but under our Constitution, the authority to declare war rests solely with Congress, not the President acting alone.\"","detail":"Official House press release, not a vote — mrvan.house.gov, 2026-03-05.","source":{"label":"mrvan.house.gov — 2026-03-05","date":"2026-03-05","link":"https://mrvan.house.gov/media/press-releases/mrvan-statement-iran-war-powers-resolution","url":"https://mrvan.house.gov/media/press-releases/mrvan-statement-iran-war-powers-resolution"},"sources":[{"type":"official House press release","label":"mrvan.house.gov — 2026-03-05","date":"2026-03-05","link":"https://mrvan.house.gov/media/press-releases/mrvan-statement-iran-war-powers-resolution","excerpt":"\"Iran’s pursuit of nuclear weapons poses a serious threat to the United States, our allies, and stability in the Middle East, but under our Constitution, the authority to declare war rests solely with Congress, not the President acting alone.\""}]},
+      {"topic":"Congress Must Authorize War with Iran","icon":"⚔️","pos":"support","issueKey":"iran_hostilities","issueStance":"support","claim":"campaign","text":"On mrvan.house.gov (primary source), the official page states: \"Iran’s pursuit of nuclear weapons poses a serious threat to the United States, our allies, and stability in the Middle East, but under our Constitution, the authority to declare war rests solely with Congress, not the President acting alone.\"","detail":"Official House press release, not a vote — mrvan.house.gov, 2026-03-05.","source":{"label":"mrvan.house.gov — 2026-03-05","date":"2026-03-05","link":"https://mrvan.house.gov/media/press-releases/mrvan-statement-iran-war-powers-resolution","url":"https://mrvan.house.gov/media/press-releases/mrvan-statement-iran-war-powers-resolution"},"sources":[{"type":"official House press release","label":"mrvan.house.gov — 2026-03-05","date":"2026-03-05","link":"https://mrvan.house.gov/media/press-releases/mrvan-statement-iran-war-powers-resolution","excerpt":"\"Iran’s pursuit of nuclear weapons poses a serious threat to the United States, our allies, and stability in the Middle East, but under our Constitution, the authority to declare war rests solely with Congress, not the President acting alone.\""}]},
     ],
     // ── Zero-stance backfill, Batch 9 (Dec 18, 2026): sitting House members with no stance cards.
     // Each card quotes the member's own official House issues page or press release, read on 2026-12-18,
@@ -22925,7 +22925,7 @@
           { type:"official House issues page", label:"yakym.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://yakym.house.gov/issues/helping-hoosier-farmers", excerpt:"\"Agriculture is vital to Indiana's economy, a more than $31 billion industry that accounts for nearly 200,000 jobs here in the Hoosier State. We grow some of the best product anywhere in the world right here in Indiana's Second District. I am focused on farms and fighting for the families who run them.\"" },
         ] },
       { topic:"Cutting Federal Red Tape & Regulation", icon:"📋", pos:"oppose", issueKey:"gov_regulation", issueStance:"oppose", claim:'campaign',
-        text:"\"Every rule and regulation comes with a price tag, and Hoosiers are the ones left on the hook to pay it. So I've rolled up my sleeves and gone to work cutting the red tape that increases costs for families and keeps Hoosier businesses from growing, hiring, and thriving.\"",
+        text:"On his official Cutting Red Tape issues page, he writes: \"Every rule and regulation comes with a price tag, and Hoosiers are the ones left on the hook to pay it. So I've rolled up my sleeves and gone to work cutting the red tape that increases costs for families and keeps Hoosier businesses from growing, hiring, and thriving.\"",
         detail:"Campaign claim, not a vote — yakym.house.gov — official issue page, read 2026-12-18.",
         source:{label:"yakym.house.gov — official issue page, read 2026-12-18", url:"https://yakym.house.gov/issues/cutting-red-tape"},
         sources:[
@@ -23070,7 +23070,7 @@
           { type:"official press release", label:"houchin.house.gov — official press release, 2026-11-19", date:"2026-11-19", link:"https://houchin.house.gov/media/press-releases/houchin-introduces-bill-increase-parental-control-over-screen-based", excerpt:"\"Parents know their kids best, and they should have a real say in how much of the school day their children spend staring at a screen,\"" },
         ] },
       { topic:"Rooting Out Federal Waste & Spending Accountability", icon:"✂️", pos:"support", issueKey:"cut_spending", issueStance:"support", claim:'campaign',
-        text:"\"Since coming to Washington, I have made it my mission to root out waste, fraud, and abuse across the federal government,\"",
+        text:"Introducing the RECEIPTS Act to track taxpayer dollars, she said: \"Since coming to Washington, I have made it my mission to root out waste, fraud, and abuse across the federal government,\"",
         detail:"Campaign claim, not a vote — houchin.house.gov — official press release, 2026-11-24.",
         source:{label:"houchin.house.gov — official press release, 2026-11-24", url:"https://houchin.house.gov/media/press-releases/houchin-introduces-receipts-act-ensure-accountability-taxpayer-dollars"},
         sources:[
@@ -23185,7 +23185,7 @@
     ],
     morgan_mcgarvey: [ // Morgan McGarvey; zero-stance backfill Batch 9 (Dec 18, 2026), own official page or release
       { topic:"Federal Gun Violence Prevention Legislation", icon:"⚖️", pos:"support", issueKey:"gun_safety", issueStance:"support", claim:'campaign',
-        text:"\"An active member of the Gun Violence Prevention Task Force, Congressman McGarvey has made it a top priority to address gun violence in our communities and work to pass common-sense gun legislation at the federal level.\"",
+        text:"On his official Gun Violence Prevention issues page, his office writes: \"An active member of the Gun Violence Prevention Task Force, Congressman McGarvey has made it a top priority to address gun violence in our communities and work to pass common-sense gun legislation at the federal level.\"",
         detail:"Campaign claim, not a vote — mcgarvey.house.gov — official issue page, read 2026-12-18.",
         source:{label:"mcgarvey.house.gov — official issue page, read 2026-12-18", url:"https://mcgarvey.house.gov/issues/gun-violence-prevention"},
         sources:[
@@ -23373,21 +23373,21 @@
     ],
     lori_trahan: [ // Lori Trahan; zero-stance backfill Batch 10 (Dec 18, 2026), own official issue pages
       { topic:"Federal Infrastructure Investment", icon:"🌉", pos:"support", issueKey:"infrastructure", issueStance:"support", claim:'campaign',
-        text:"\"Congresswoman Trahan was a proud supporter of the Bipartisan Infrastructure Plan, which provides billions in funding for infrastructure improvements\"",
+        text:"On her official Infrastructure issues page, she writes: \"Congresswoman Trahan was a proud supporter of the Bipartisan Infrastructure Plan, which provides billions in funding for infrastructure improvements\"",
         detail:"Campaign claim, not a vote — trahan.house.gov — official issue page, read 2026-12-18.",
         source:{label:"trahan.house.gov — official issue page, read 2026-12-18", url:"https://trahan.house.gov/issues/issue/?IssueID=15043"},
         sources:[
           { type:"official House issues page", label:"trahan.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://trahan.house.gov/issues/issue/?IssueID=15043", excerpt:"\"Congresswoman Trahan was a proud supporter of the Bipartisan Infrastructure Plan, which provides billions in funding for infrastructure improvements\"" },
         ] },
       { topic:"Federal Gun Violence Prevention Legislation", icon:"🛡️", pos:"support", issueKey:"gun_safety", issueStance:"support", claim:'campaign',
-        text:"\"As a mother, Congresswoman Trahan believes Congress must answer Americans' call for action on gun violence – not the gun lobby's call to maintain the status quo.\"",
+        text:"On her official Gun Reform issues page, she writes: \"As a mother, Congresswoman Trahan believes Congress must answer Americans’ call for action on gun violence – not the gun lobby’s call to maintain the status quo.\"",
         detail:"Campaign claim, not a vote — trahan.house.gov — official issue page, read 2026-12-18.",
         source:{label:"trahan.house.gov — official issue page, read 2026-12-18", url:"https://trahan.house.gov/issues/issue/?IssueID=15000"},
         sources:[
           { type:"official House issues page", label:"trahan.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://trahan.house.gov/issues/issue/?IssueID=15000", excerpt:"\"As a mother, Congresswoman Trahan believes Congress must answer Americans’ call for action on gun violence – not the gun lobby’s call to maintain the status quo.\"" },
         ] },
       { topic:"Quality, Affordable Health Care Access", icon:"🏥", pos:"support", issueKey:"healthcare_costs", issueStance:"support", claim:'campaign',
-        text:"\"Congresswoman Trahan firmly believes that access to quality, affordable healthcare is a basic human right and that in the wealthiest nation on earth, no one should worry that getting sick could mean bankruptcy for their families.\"",
+        text:"On her official Healthcare issues page, she writes: \"Congresswoman Trahan firmly believes that access to quality, affordable healthcare is a basic human right and that in the wealthiest nation on earth, no one should worry that getting sick could mean bankruptcy for their families.\"",
         detail:"Campaign claim, not a vote — trahan.house.gov — official issue page, read 2026-12-18.",
         source:{label:"trahan.house.gov — official issue page, read 2026-12-18", url:"https://trahan.house.gov/issues/issue/?IssueID=14997"},
         sources:[
@@ -23396,21 +23396,21 @@
     ],
     sarah_elfreth: [ // Sarah Elfreth; zero-stance backfill Batch 10 (Dec 18, 2026), own official issue pages
       { topic:"Lowering Child Care Costs & Supporting Working Families", icon:"👶", pos:"support", issueKey:"child_care", issueStance:"support", claim:'campaign',
-        text:"\"Congresswoman Elfreth, a proud daughter of a union family, understands the needs of hardworking families and the transformational power of a good job. She has fought to reduce the barriers that prevent families from achieving economic opportunity, including bringing down the cost of child care and reducing the burden of student loans.\"",
+        text:"On her official Economy issues page, she writes: \"Congresswoman Elfreth, a proud daughter of a union family, understands the needs of hardworking families and the transformational power of a good job. She has fought to reduce the barriers that prevent families from achieving economic opportunity, including bringing down the cost of child care and reducing the burden of student loans.\"",
         detail:"Campaign claim, not a vote — elfreth.house.gov — official issue page, read 2026-12-18.",
         source:{label:"elfreth.house.gov — official issue page, read 2026-12-18", url:"https://elfreth.house.gov/issues/economy"},
         sources:[
           { type:"official House issues page", label:"elfreth.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://elfreth.house.gov/issues/economy", excerpt:"\"She has fought to reduce the barriers that prevent families from achieving economic opportunity, including bringing down the cost of child care and reducing the burden of student loans.\"" },
         ] },
       { topic:"Climate Action & Chesapeake Bay Conservation", icon:"🌿", pos:"support", issueKey:"climate_action", issueStance:"support", claim:'campaign',
-        text:"\"As the Vice Ranking Member of the Natural Resources Committee, Congresswoman Elfreth is determined to combat the climate crisis by leading meaningful action in environmental restoration and protection\"",
+        text:"On her official Environment issues page, she writes: \"As the Vice Ranking Member of the Natural Resources Committee, Congresswoman Elfreth is determined to combat the climate crisis by leading meaningful action in environmental restoration and protection\"",
         detail:"Campaign claim, not a vote — elfreth.house.gov — official issue page, read 2026-12-18.",
         source:{label:"elfreth.house.gov — official issue page, read 2026-12-18", url:"https://elfreth.house.gov/issues/environment"},
         sources:[
           { type:"official House issues page", label:"elfreth.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://elfreth.house.gov/issues/environment", excerpt:"\"As the Vice Ranking Member of the Natural Resources Committee, Congresswoman Elfreth is determined to combat the climate crisis by leading meaningful action in environmental restoration and protection\"" },
         ] },
       { topic:"Background Checks & Assault Weapons Restrictions", icon:"🛡️", pos:"support", issueKey:"gun_safety", issueStance:"support", claim:'campaign',
-        text:"\"Congresswoman Elfreth believes in common-sense gun safety measures that will protect our schools, workplaces, streets, places of worship, and community gatherings. She is committed to expanding background checks, banning assault weapons, cracking down on ghost guns, and removing illegal firearms in our communities.\"",
+        text:"On her official Gun Violence Prevention issues page, she writes: \"Congresswoman Elfreth believes in common-sense gun safety measures that will protect our schools, workplaces, streets, places of worship, and community gatherings. She is committed to expanding background checks, banning assault weapons, cracking down on ghost guns, and removing illegal firearms in our communities.\"",
         detail:"Campaign claim, not a vote — elfreth.house.gov — official issue page, read 2026-12-18.",
         source:{label:"elfreth.house.gov — official issue page, read 2026-12-18", url:"https://elfreth.house.gov/issues/gun-violence-prevention"},
         sources:[
@@ -23426,7 +23426,7 @@
         ] },
       // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
       { topic:"Further U.S. Aid to Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_aid", issueStance:"support", claim:'campaign',
-        text:"\"Elfreth was also the first member to press the Secretary on the $400 million for the Ukraine Security Assistance Initiative, which Republican majorities on both Senate and House Armed Services Committees had authorized. Hegseth announced the release of that funding in response to the Congresswoman's line of questioning.\"",
+        text:"She posted: “At the House Armed Services Committee hearing, I used my time to ensure Secretary Hegseth committed to finally releasing the $400 million for Ukraine that Congress bipartisanly authorized. This is a critical step forward in our nation’s support for our democratic ally and the security of Europe.” Her office’s release says the Secretary announced the release of that funding in response to her questioning.",
         detail:"Campaign claim, not a vote — elfreth.house.gov — official press release, 2026-04-30.",
         source:{label:"elfreth.house.gov — official press release, 2026-04-30", url:"https://elfreth.house.gov/media/press-releases/elfreth-questions-hegseth-sexual-assault-prevention-support-ukraine-global"},
         sources:[
@@ -23466,7 +23466,7 @@
           { type:"official House press release", label:"mcclaindelaney.house.gov — official press release, 2026-12-11", date:"2026-12-11", link:"https://mcclaindelaney.house.gov/media/press-releases/mcclain-delaney-votes-yes-bipartisan-farm-bill-secures-wins-maryland-farmers", excerpt:"\"House Democrats have since secured significant victories, including protections for food assistance for 29 million Americans and critical investments in conservation, agricultural research, and local food procurement.\"" },
         ] },
       { topic:"Federal Agency Data Privacy & Accountability", icon:"🔒", pos:"support", issueKey:"gov_transparency", issueStance:"support", claim:'campaign',
-        text:"\"Over the last two years, numerous federal agencies have shown a blatant disregard for the privacy and security of the public's personal information, going so far as to potentially violate long-standing data privacy requirements established under the Privacy Act of 1974\"",
+        text:"\"While DOGE may have ceased operations, the consequences of its actions continue to ripple out in all directions. My bill would strengthen the Privacy Act, give people stronger legal tools to challenge improper data disclosures, and make sure agencies account for how they share personal information.\"",
         detail:"Campaign claim, not a vote — mcclaindelaney.house.gov — official press release, 2026-12-03.",
         source:{label:"mcclaindelaney.house.gov — official press release, 2026-12-03", url:"https://mcclaindelaney.house.gov/media/press-releases/representative-april-mcclain-delaney-introduces-bill-strengthen-privacy"},
         sources:[
@@ -23505,7 +23505,7 @@
           { type:"official House press release", label:"bergman.house.gov — official press release, 2026-11-24", date:"2026-11-24", link:"https://bergman.house.gov/news/documentsingle.aspx?DocumentID=1550", excerpt:"\"Our Northern Michigan and Upper Peninsula communities have endured two devastating storms in less than a year. Landowners have done everything the federal government has asked of them - documented the damage, hosted site visits, submitted applications, and waited patiently. Now, they’re being told the funding simply isn’t there. That’s unacceptable.\"" },
         ] },
       { topic:"Protecting 340B Drug Discounts for Rural Hospitals", icon:"🏥", pos:"support", issueKey:"health_rural", issueStance:"support", claim:'campaign',
-        text:"\"In areas like Northern Michigan and the Upper Peninsula, where many hospitals and health centers operate on thin – and sometimes negative – financial margins, savings generated through the 340B Program are critical to keeping facilities open and ensuring patients can access the care they need.\"",
+        text:"In a Nov. 11, 2026 official press release introducing the bipartisan Safety Net Provider Drug Pricing Protection Act (H.R. 10919), his office writes: \"In areas like Northern Michigan and the Upper Peninsula, where many hospitals and health centers operate on thin – and sometimes negative – financial margins, savings generated through the 340B Program are critical to keeping facilities open and ensuring patients can access the care they need.\"",
         detail:"Campaign claim, not a vote — bergman.house.gov — official press release, 2026-11-11.",
         source:{label:"bergman.house.gov — official press release, 2026-11-11", url:"https://bergman.house.gov/news/documentsingle.aspx?DocumentID=1544"},
         sources:[
@@ -23521,14 +23521,14 @@
           { type:"official House issues page", label:"huizenga.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://huizenga.house.gov/issues/issue/?IssueID=24025", excerpt:"\"From family farms to larger processing facilities, Michigan’s Fourth Congressional District is home to the world’s hardest working agricultural producers. Our local agricultural industry drives our regional economy, feeds families throughout our nation, and is recognized across the globe.\"" },
         ] },
       { topic:"Fiscal Discipline & Curbing Federal Spending", icon:"💰", pos:"support", issueKey:"cut_spending", issueStance:"support", claim:'campaign',
-        text:"\"Families across the nation understand what it means to make tough choices each day about what they can and cannot afford. As a small business owner, Congressman Huizenga understands this principle is one of the most basic tenets of business as well.\"",
+        text:"On his official Budget and Spending issues page, he writes: \"Families across the nation understand what it means to make tough choices each day about what they can and cannot afford. As a small business owner, Congressman Huizenga understands this principle is one of the most basic tenets of business as well.\"",
         detail:"Campaign claim, not a vote — huizenga.house.gov — official issue page, read 2026-12-18.",
         source:{label:"huizenga.house.gov — official issue page, read 2026-12-18", url:"https://huizenga.house.gov/issues/issue/?IssueID=23459"},
         sources:[
           { type:"official House issues page", label:"huizenga.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://huizenga.house.gov/issues/issue/?IssueID=23459", excerpt:"\"Families across the nation understand what it means to make tough choices each day about what they can and cannot afford. As a small business owner, Congressman Huizenga understands this principle is one of the most basic tenets of business as well.\"" },
         ] },
       { topic:"Local & Parental Control Over Education", icon:"🎓", pos:"support", issueKey:"school_choice", issueStance:"support", claim:'campaign',
-        text:"\"Congressman Huizenga supports an approach to education that re-establishes local control. Our teachers, school administrators, parents and neighbors are the best qualified to make decisions regarding the education of our children.\"",
+        text:"On his official Education issues page, he writes: \"Congressman Huizenga supports an approach to education that re-establishes local control. Our teachers, school administrators, parents and neighbors are the best qualified to make decisions regarding the education of our children.\"",
         detail:"Campaign claim, not a vote — huizenga.house.gov — official issue page, read 2026-12-18.",
         source:{label:"huizenga.house.gov — official issue page, read 2026-12-18", url:"https://huizenga.house.gov/issues/issue/?IssueID=24024"},
         sources:[
@@ -23614,7 +23614,7 @@
     ],
     valerie_foushee: [ // Valerie P. Foushee; zero-stance backfill Batch 10 (Dec 18, 2026), own official press releases
       { topic:"AI Bill of Rights & Addressing AI Risks", icon:"🤖", pos:"support", issueKey:"tech_balance", issueStance:"support", claim:'campaign',
-        text:"\"Our country will not fully benefit from AI unless the existential risks facing the American people are addressed with urgency\"",
+        text:"\"Our AI Bill of Rights proposes a rights-based framework for artificial intelligence grounded in the protection of Americans' civil rights and civil liberties. While this Administration and House Republicans have failed to put American workers first, establish guardrails for advanced AI systems, or safeguard children and families from the harmful effects of AI, House Democrats have a plan.\"",
         detail:"Campaign claim, not a vote — foushee.house.gov — official press release, read 2026-12-18.",
         source:{label:"foushee.house.gov — official press release, read 2026-12-18", url:"https://foushee.house.gov/media/press-releases/speaker-designate-jeffries-house-democratic-commission-on-ai-and-the-innovation-economy-release-ai-bill-of-rights"},
         sources:[
@@ -23700,21 +23700,21 @@
     ],
     mark_harris: [ // Mark Harris; zero-stance backfill Batch 10 (Dec 18, 2026), own official issue pages
       { topic:"Reducing Regulatory Burdens on Farmers", icon:"🌾", pos:"support", issueKey:"rural_ag", issueStance:"support", claim:'campaign',
-        text:"\"Agriculture is the backbone of America, and a way of life across much of North Carolina's 8th District. Yet, farmers face unnecessary and overly burdensome government regulations and tax policy that too often stifles growth. Congressman Harris is committed to advancing policies that reduce regulatory burdens, promote innovation, and empower the agricultural sector.\"",
+        text:"On his official Agriculture issues page, he writes: \"Agriculture is the backbone of America, and a way of life across much of North Carolina’s 8th District. Yet, farmers face unnecessary and overly burdensome government regulations and tax policy that too often stifles growth. Congressman Harris is committed to advancing policies that reduce regulatory burdens, promote innovation, and empower the agricultural sector.\"",
         detail:"Campaign claim, not a vote — markharris.house.gov — official issue page, read 2026-12-18.",
         source:{label:"markharris.house.gov — official issue page, read 2026-12-18", url:"https://markharris.house.gov/issues/agriculture"},
         sources:[
           { type:"official House issues page", label:"markharris.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://markharris.house.gov/issues/agriculture", excerpt:"\"Congressman Harris is committed to advancing policies that reduce regulatory burdens, promote innovation, and empower the agricultural sector.\"" },
         ] },
       { topic:"Cutting Red Tape & Empowering Small Businesses", icon:"📋", pos:"oppose", issueKey:"gov_regulation", issueStance:"oppose", claim:'campaign',
-        text:"\"A strong economy starts with free enterprise, low taxes, and hard work—not more government programs. Congressman Harris believes in unleashing American potential by getting Washington out of the way. That means cutting red tape, eliminating job-killing regulations, and restoring pro-growth policies that empower small businesses to hire, innovate, and thrive.\"",
+        text:"On his official Economy and Jobs issues page, he writes: \"A strong economy starts with free enterprise, low taxes, and hard work—not more government programs. Congressman Harris believes in unleashing American potential by getting Washington out of the way. That means cutting red tape, eliminating job-killing regulations, and restoring pro-growth policies that empower small businesses to hire, innovate, and thrive.\"",
         detail:"Campaign claim, not a vote — markharris.house.gov — official issue page, read 2026-12-18.",
         source:{label:"markharris.house.gov — official issue page, read 2026-12-18", url:"https://markharris.house.gov/issues/economy-and-jobs"},
         sources:[
           { type:"official House issues page", label:"markharris.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://markharris.house.gov/issues/economy-and-jobs", excerpt:"\"That means cutting red tape, eliminating job-killing regulations, and restoring pro-growth policies that empower small businesses to hire, innovate, and thrive.\"" },
         ] },
       { topic:"Prioritizing Border Security & Immigration Enforcement", icon:"🛡️", pos:"support", issueKey:"border_security", issueStance:"support", claim:'campaign',
-        text:"\"As a member of the House Judiciary Committee, Congressman Harris is fully committed to prioritizing border security, restoring law and order, and protecting American citizens, including North Carolina residents\"",
+        text:"On his official Border and Immigration issues page, he writes: \"As a member of the House Judiciary Committee, Congressman Harris is fully committed to prioritizing border security, restoring law and order, and protecting American citizens, including North Carolina residents\"",
         detail:"Campaign claim, not a vote — markharris.house.gov — official issue page, read 2026-12-18.",
         source:{label:"markharris.house.gov — official issue page, read 2026-12-18", url:"https://markharris.house.gov/issues/border-and-immigration"},
         sources:[
@@ -23776,7 +23776,7 @@
         ] },
       // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
       { topic:"Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_policy", issueStance:"support", claim:'campaign',
-        text:"\"The letters were cosigned by Representatives Frank Pallone (NJ-06), Bonnie Watson Coleman (NJ-12), Josh Gottheimer (NJ-05), LaMonica McIver (NJ-10), Herbert Conaway (NJ-03), Donald Norcross (NJ-01), and Nellie Pou (NJ-09).\"",
+        text:"On the fourth anniversary of Russia’s invasion, he posted: “Ukraine is defending its people, its democracy, and its right to exist. I will continue to stand with Ukraine and our allies, because our security at home is strengthened when we defend freedom abroad.” In November 2026 he opposed letting Russian fuel into New Jersey ports: “Putin relies on Russian fuel sales to fund his war of aggression against Ukraine, and we will not allow New Jersey ports to become a cog in his war machine.” He cosigned the New Jersey delegation’s November 2026 letters warning that importing Russian diesel violates federal law and betrays Ukraine.",
         detail:"Campaign claim, not a vote — x.com — social media post, 2026-02-24.",
         source:{label:"x.com — social media post, 2026-02-24", url:"https://x.com/DonaldNorcross/status/2026324999900991583"},
         sources:[
@@ -23793,7 +23793,7 @@
     // pipeline quote and source as evidence (curated cards replace pipeline cards on the same issue key).
     darline_graham: [ // Darline Graham — U.S. Senator (South Carolina); thin federal officials backfill (Dec 18, 2026)
       { topic:"Data Centers, Power & Ratepayers", icon:"⚡", pos:"support", issueKey:"datacenter_power", issueStance:"support", claim:'campaign',
-        text:"\"Data centers should have to pay for any new energy infrastructure they need and that's the standard set forth by the Ratepayer Protection Act.\"",
+        text:"Cosponsored the Ratepayer Protection Act (S. 5028) and said after Senate Democrats blocked it: \"Data centers should have to pay for any new energy infrastructure they need and that’s the standard set forth by the Ratepayer Protection Act.\" She added that \"local communities are actively involved in any decision whether to bring data centers to their community because they know what’s best.\"",
         detail:"Stated position, not a vote — dgraham.senate.gov — official press release, 2026-10-01.",
         source:{label:"dgraham.senate.gov — official press release, 2026-10-01", url:"https://www.dgraham.senate.gov/press-releases/senator-graham-democrats-failed-to-protect-south-carolinians-and-americans-from-rising-energy-costs-borne-by-data-centers"},
         sources:[
@@ -23831,7 +23831,7 @@
     ],
     jonathan_tomkins: [ // Jonathan S. “JKT” Kreiss-Tomkins — Governor of Alaska; thin federal officials backfill (Dec 18, 2026)
       { topic:"Invest in Public Schools", icon:"🍎", pos:"support", issueKey:"public_schools", issueStance:"support", claim:'campaign',
-        text:"\"Fully fund our schools and reverse the decline of public education in Alaska.\"",
+        text:"His FY2028 baseline budget restores public education funding: \"On the campaign trail, I made a commitment to fully fund our public schools. Today, we’re delivering on that promise.\" His official platform calls to \"Fully fund our schools and reverse the decline of public education in Alaska.\"",
         detail:"Stated position, not a vote — gov.alaska.gov — official budget release, 2026-12-15, and official platform page. Extra evidence on his existing pipeline card on this topic.",
         source:{label:"gov.alaska.gov — FY2028 baseline budget release, 2026-12-15", url:"https://gov.alaska.gov/governor-kreiss-tomkins-releases-fy2028-baseline-budget-restoring-public-education-funding/"},
         sources:[
@@ -23840,28 +23840,28 @@
           { type:"official government page (existing pipeline card)", label:"gov.alaska.gov — official government page", date:"", link:"https://gov.alaska.gov/", excerpt:"\"In the House, he worked across party lines to support public schools, protect Alaska’s fisheries, and invest in roads and harbors.\"" },
         ] },
       { topic:"Build More Housing", icon:"🏗", pos:"support", issueKey:"housing_build", issueStance:"support", claim:'campaign',
-        text:"\"Bring down the cost of housing by cutting red tape so we can build affordable homes where Alaskans need them most.\"",
+        text:"On his official platform: \"Bring down the cost of housing by cutting red tape so we can build affordable homes where Alaskans need them most.\" He also calls for unlocking state land near Alaska cities for housing and expedited permitting.",
         detail:"Stated position, not a vote — gov.alaska.gov — official platform page, read 2026-12-18.",
         source:{label:"gov.alaska.gov — JKT's Platform for Alaska", url:"https://gov.alaska.gov/platform/"},
         sources:[
           { type:"official government platform page", label:"gov.alaska.gov — JKT's Platform for Alaska", date:"2026-11-29", link:"https://gov.alaska.gov/platform/", excerpt:"\"Bring down the cost of housing by cutting red tape so we can build affordable homes where Alaskans need them most.\"" },
         ] },
       { topic:"Protect Medicaid Expansion", icon:"🏥", pos:"support", issueKey:"medicaid", issueStance:"support", claim:'campaign',
-        text:"\"Protect Medicaid expansion.\"",
+        text:"Under \"Support Healthcare Access\" on his official platform, he lists: \"Protect Medicaid expansion.\"",
         detail:"Stated position, not a vote — gov.alaska.gov — official platform page, read 2026-12-18.",
         source:{label:"gov.alaska.gov — JKT's Platform for Alaska", url:"https://gov.alaska.gov/platform/"},
         sources:[
           { type:"official government platform page", label:"gov.alaska.gov — JKT's Platform for Alaska", date:"2026-11-29", link:"https://gov.alaska.gov/platform/", excerpt:"\"Protect Medicaid expansion.\"" },
         ] },
       { topic:"Data Centers Pay Their Own Power Costs", icon:"⚡", pos:"support", issueKey:"datacenter_power", issueStance:"support", claim:'campaign',
-        text:"\"Make data centers pay the full cost of their electricity, without any direct or indirect subsidies from existing ratepayers. Prevent financial risk from being shifted to the public.\"",
+        text:"On his official platform, under regulating data centers and AI: \"Make data centers pay the full cost of their electricity, without any direct or indirect subsidies from existing ratepayers. Prevent financial risk from being shifted to the public.\" He also backed a moratorium on new data centers until the legislature passes comprehensive regulation.",
         detail:"Stated position, not a vote — gov.alaska.gov — official platform page, read 2026-12-18.",
         source:{label:"gov.alaska.gov — JKT's Platform for Alaska", url:"https://gov.alaska.gov/platform/"},
         sources:[
           { type:"official government platform page", label:"gov.alaska.gov — JKT's Platform for Alaska", date:"2026-11-29", link:"https://gov.alaska.gov/platform/", excerpt:"\"Make data centers pay the full cost of their electricity, without any direct or indirect subsidies from existing ratepayers. Prevent financial risk from being shifted to the public.\"" },
         ] },
       { topic:"Rebuild the Alaska Marine Highway System", icon:"🚧", pos:"support", issueKey:"infrastructure", issueStance:"support", claim:'campaign',
-        text:"\"Rebuild the ferry system. Support adequate funding. Build a new generation of mainline vessels, financed by GO bonds.\"",
+        text:"His official platform says: \"Rebuild the ferry system. Support adequate funding. Build a new generation of mainline vessels, financed by GO bonds.\" His FY2028 baseline budget adds $7 million to increase Alaska Marine Highway System service.",
         detail:"Stated position, not a vote — gov.alaska.gov — official platform page and FY2028 baseline budget release, 2026-12-15.",
         source:{label:"gov.alaska.gov — JKT's Platform for Alaska", url:"https://gov.alaska.gov/platform/"},
         sources:[
@@ -23869,7 +23869,7 @@
           { type:"official press release", label:"gov.alaska.gov — FY2028 baseline budget release, 2026-12-15", date:"2026-12-15", link:"https://gov.alaska.gov/governor-kreiss-tomkins-releases-fy2028-baseline-budget-restoring-public-education-funding/", excerpt:"The baseline budget also includes an additional $7 million to increase service on the Alaska Marine Highway System (AMHS)." },
         ] },
       { topic:"Get Corporate Money Out of Politics", icon:"💸", pos:"support", issueKey:"campaign_finance", issueStance:"support", claim:'campaign',
-        text:"\"Get corporate money out of politics: remove political spending power from the list of powers the State of Alaska grants its corporations.\"",
+        text:"Under \"Better Government; NO Corruption\" on his official platform: \"Get corporate money out of politics: remove political spending power from the list of powers the State of Alaska grants its corporations.\" He also calls to \"Reinstitute campaign contribution limits for state elections.\"",
         detail:"Stated position, not a vote — gov.alaska.gov — official platform page, read 2026-12-18.",
         source:{label:"gov.alaska.gov — JKT's Platform for Alaska", url:"https://gov.alaska.gov/platform/"},
         sources:[
@@ -23892,7 +23892,7 @@
           { type:"official press release (Department of Justice)", label:"justice.gov — official press release, 2026-04-24", date:"2026-04-24", link:"https://www.justice.gov/opa/pr/justice-department-takes-actions-strengthen-federal-death-penalty", excerpt:"\"The prior administration failed in its duty to protect the American people by refusing to pursue and carry out the ultimate punishment against the most dangerous criminals, including terrorists, child murderers, and cop killers.\"" },
         ] },
       { topic:"End Sanctuary Policies", icon:"🚫", pos:"support", issueKey:"sanctuary_cities", issueStance:"support", claim:'campaign',
-        text:"\"Counties may not deliberately interfere with our efforts to remove illegal aliens and arrest criminals — Washtenaw's sanctuary policies will not stand.\"",
+        text:"On a Justice Department lawsuit against Washtenaw County, Michigan: \"Counties may not deliberately interfere with our efforts to remove illegal aliens and arrest criminals — Washtenaw’s sanctuary policies will not stand.\" The release says he \"has vowed to continue bringing litigation to end sanctuary policies nationwide.\"",
         detail:"Stated position, not a vote — justice.gov — official press release, 2026-04-10, issued while he was Acting Attorney General.",
         source:{label:"justice.gov — official press release, 2026-04-10", url:"https://www.justice.gov/opa/pr/justice-department-files-lawsuit-against-washtenaw-county-michigan-interfering-federal-0"},
         sources:[
@@ -24061,7 +24061,7 @@
     ],
     josh_riley: [ // Josh Riley; zero-stance backfill Batch 11 (Dec 18, 2026), official House priorities pages
       { topic:"Cracking Down on Corporate Price Gouging", icon:"🏛️", pos:"support", issueKey:"econ_corp_account", issueStance:"support", claim:'campaign',
-        text:"\"Working families in Upstate New York are getting squeezed from every direction. That's why Josh is working across the aisle to take on the special interests, lower costs, and make life a little easier for you.\"",
+        text:"On his official House priorities page on bringing down costs (single primary source), he writes: \"Working families in Upstate New York are getting squeezed from every direction. That’s why Josh is working across the aisle to take on the special interests, lower costs, and make life a little easier for you.\"",
         detail:"Official House priorities page, not a vote — riley.house.gov (single source), read 2026-12-18.",
         source:{label:"riley.house.gov — official priorities page, read 2026-12-18", date:"2026-12-18", link:"https://riley.house.gov/priorities/bringing-down-costs/"},
         sources:[
@@ -24091,7 +24091,7 @@
           { type:"official House issues page", label:"tonko.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://tonko.house.gov/Issues/Issue/?IssueID=15247", excerpt:"\"Families and communities in our district and beyond continue to grapple with the shattering impact of the overdose crisis. We are losing too many loved ones each year.\"" },
         ] },
       { topic:"Family Farms & Farm Bill Programs", icon:"🌾", pos:"support", issueKey:"farm_programs", issueStance:"support", claim:'campaign',
-        text:"\"While our family farms are the backbone of the rural economy, they also provide food security for our kitchen tables... we must work together to ensure our local family farms are aware of and have the tools to access programs that support our rural businesses.\"",
+        text:"On his official House Agriculture issue page (single primary source), he writes: \"While our family farms are the backbone of the rural economy, they also provide food security for our kitchen tables... we must work together to ensure our local family farms are aware of and have the tools to access programs that support our rural businesses.\"",
         detail:"Official House issues page, not a vote — tonko.house.gov (single source), read 2026-12-18.",
         source:{label:"tonko.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://tonko.house.gov/Issues/Issue/?IssueID=10135"},
         sources:[
@@ -24116,14 +24116,14 @@
     ],
     john_mannion: [ // John W. Mannion; zero-stance backfill Batch 11 (Dec 18, 2026), official House issues pages
       { topic:"Expanding Affordable Housing Supply", icon:"🏠", pos:"support", issueKey:"housing_support", issueStance:"support", claim:'campaign',
-        text:"\"Tackling the housing crisis through efforts to make owning and renting a home more affordable and through expanding the housing supply\"",
+        text:"On his official House Affordability issue page (single primary source), he highlights cosponsoring the American Affordability Act for \"Tackling the housing crisis through efforts to make owning and renting a home more affordable and through expanding the housing supply.\"",
         detail:"Official House issues page, not a vote — mannion.house.gov (single source), read 2026-12-18.",
         source:{label:"mannion.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://mannion.house.gov/issues/affordability"},
         sources:[
           { type:"official House issues page", label:"mannion.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://mannion.house.gov/issues/affordability", excerpt:"\"Tackling the housing crisis through efforts to make owning and renting a home more affordable and through expanding the housing supply\"" },
         ] },
       { topic:"Supporting New York Dairy & Family Farms", icon:"🌾", pos:"support", issueKey:"rural_ag", issueStance:"support", claim:'campaign',
-        text:"\"the bipartisan Whole Milk for Healthy Kids Act, a bill that expands milk choices in schools while also supporting NY-22 dairy farms.\"",
+        text:"On his official House Agriculture issue page (single primary source), he highlights serving on the House Agriculture Committee and bipartisan Dairy Caucus and cosponsoring \"the bipartisan Whole Milk for Healthy Kids Act, a bill that expands milk choices in schools while also supporting NY-22 dairy farms.\"",
         detail:"Official House issues page, not a vote — mannion.house.gov (single source), read 2026-12-18.",
         source:{label:"mannion.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://mannion.house.gov/issues/agriculture"},
         sources:[
@@ -24169,7 +24169,7 @@
           { type:"official House issues page", label:"tenney.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://tenney.house.gov/issues/second-amendment-plan", excerpt:"\"For more than 200 years, sportsmen, hunters, and lawful gun owners have embraced our Second Amendment rights, which we all share as Americans.\"" },
         ] },
       { topic:"Border Security & Federal Immigration Enforcement", icon:"🛂", pos:"support", issueKey:"border_security", issueStance:"support", claim:'campaign',
-        text:"\"U.S. Customs and Border Protection (CBP), U.S. Immigration and Customs Enforcement (ICE), and other federal agencies have taken immediate action to stop illegal immigration, drug and weapons trafficking, and criminal gang activity from entering our communities.\"",
+        text:"\"Securing our Borders Voted to Pass S. 2, the Secure America Act: On June 9, 2026, I voted to pass this historic bill that provided nearly $70 billion for U.S. Customs and Border Protection (CBP), Immigration and Customs Enforcement (ICE), Homeland Security Investigations (HSI), and other related programs through Fiscal Year (FY) 2029.\"",
         detail:"Official House issues page, not a vote — tenney.house.gov (single source), read 2026-12-18.",
         source:{label:"tenney.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://tenney.house.gov/issues/border-security-plan"},
         sources:[
@@ -24185,7 +24185,7 @@
     ],
     michael_rulli: [ // Michael A. Rulli; zero-stance backfill Batch 11 (Dec 18, 2026), official House press releases
       { topic:"Rural Community Health Centers & Medicare Payments", icon:"🏥", pos:"support", issueKey:"health_rural", issueStance:"support", claim:'campaign',
-        text:"\"In communities across Eastern Ohio, they are often the only option families and seniors have.\"",
+        text:"In a Sept. 16, 2026 official House press release (single primary source), he said: \"Community health centers are the backbone of rural healthcare in Ohio’s 6th District,\" adding, \"In communities across Eastern Ohio, they are often the only option families and seniors have.\"",
         detail:"Official House press release, not a vote — rulli.house.gov (single source), Sep 16, 2026, read 2026-12-18.",
         source:{label:"rulli.house.gov — official House press release, Sep 16, 2026", date:"2026-09-16", link:"https://rulli.house.gov/2026/09/16/rulli-introduces-bill-to-strengthen-medicare-payments-for-community-health-centers/"},
         sources:[
@@ -24199,7 +24199,7 @@
           { type:"official House press release", label:"rulli.house.gov — official House press release, Sep 16, 2026", date:"2026-09-16", link:"https://rulli.house.gov/2026/09/16/rulli-introduces-bill-to-prevent-foreign-censors-from-infringing-on-first-amendment/", excerpt:"\"Foreign bureaucrats do not get to decide what Americans can say.\"" },
         ] },
       { topic:"Curbing Federal Regulatory Overreach on Small Pharmacists", icon:"📋", pos:"oppose", issueKey:"gov_regulation", issueStance:"oppose", claim:'campaign',
-        text:"\"Compounding pharmacists, many of them small business owners who have served their communities for decades, are being crushed by yet another out-of-touch regulation that ultimately hurts patients.\"",
+        text:"In a May 13, 2026 official House press release on the PEAT Act (single primary source), he said: \"Compounding pharmacists, many of them small business owners who have served their communities for decades, are being crushed by yet another out-of-touch regulation that ultimately hurts patients.\"",
         detail:"Official House press release, not a vote — rulli.house.gov (single source), May 13, 2026, read 2026-12-18.",
         source:{label:"rulli.house.gov — official House press release, May 13, 2026", date:"2026-05-13", link:"https://rulli.house.gov/2026/05/13/rulli-bill-will-keep-natural-thyroid-on-shelves-ahead-of-august-deadline/"},
         sources:[
@@ -24277,14 +24277,14 @@
     ],
     cliff_bentz: [ // Cliff Bentz; zero-stance backfill Batch 11 (Dec 18, 2026), official House press releases
       { topic:"Extending Rural & Community Health Care Funding", icon:"🏥", pos:"support", issueKey:"health_rural", issueStance:"support", claim:'campaign',
-        text:"\"Continuing the funding for those health care programs contained in this bill is necessary if people in my district are to have access to the health care services they need.\"",
+        text:"In a Dec. 16, 2026 official House press release (single primary source), he said: \"Continuing the funding for those health care programs contained in this bill is necessary if people in my district are to have access to the health care services they need.\"",
         detail:"Official House press release, not a vote — bentz.house.gov (single source), Dec 16, 2026, read 2026-12-18.",
         source:{label:"bentz.house.gov — official House press release, Dec 16, 2026", date:"2026-12-16", link:"https://bentz.house.gov/media/press-releases/congressman-bentz-votes-to-extend-critical-health-care-programs-and-improve-care-access"},
         sources:[
           { type:"official House press release", label:"bentz.house.gov — official House press release, Dec 16, 2026", date:"2026-12-16", link:"https://bentz.house.gov/media/press-releases/congressman-bentz-votes-to-extend-critical-health-care-programs-and-improve-care-access", excerpt:"\"Continuing the funding for those health care programs contained in this bill is necessary if people in my district are to have access to the health care services they need.\"" },
         ] },
       { topic:"Farm Bill Support for Oregon Ranchers & Farmers", icon:"🌾", pos:"support", issueKey:"farm_programs", issueStance:"support", claim:'campaign',
-        text:"\"This bill, if passed by the Senate and signed by the President, will be incredibly impactful for Oregon's ranchers and farmers. Congressman Cliff Bentz (R-OR) has been a vocal supporter of this bill and voted YES for its passage.\"",
+        text:"In a Dec. 14, 2026 official House press release on the Farm, Food, and National Security Act of 2026 (single primary source), his office wrote: \"This bill, if passed by the Senate and signed by the President, will be incredibly impactful for Oregon’s ranchers and farmers. Congressman Cliff Bentz (R-OR) has been a vocal supporter of this bill and voted YES for its passage.\"",
         detail:"Official House press release, not a vote — bentz.house.gov (single source), Dec 14, 2026, read 2026-12-18.",
         source:{label:"bentz.house.gov — official House press release, Dec 14, 2026", date:"2026-12-14", link:"https://bentz.house.gov/media/press-releases/congressman-bentz-votes-yes-to-support-and-protect-american-farmers"},
         sources:[
@@ -24314,7 +24314,7 @@
           { type:"official House press release", label:"bynum.house.gov — official House press release, Dec 9, 2026", date:"2026-12-09", link:"https://bynum.house.gov/media/press-releases/bynums-effort-secure-critical-funding-oregon-hospital-heads-presidents-desk", excerpt:"\"Telling rural families to drive further for care isn’t an option – I was never going to let that happen,\" ... \"I’ve been fighting since day one to keep our rural hospitals’ doors open.\"" },
         ] },
       { topic:"Opposing Permitting Rollbacks That Undercut Environmental Protections", icon:"🌿", pos:"oppose", issueKey:"permitting_reform", issueStance:"oppose", claim:'campaign',
-        text:"\"But this bill misses the real problem and presents a false choice between our environment and our economy.\"",
+        text:"In a Dec. 1, 2026 official House press release explaining her vote against BAAJA (single primary source), she said: \"Oregon needs more jobs and more power on the grid, and I came to Congress to help build it,\" adding, \"But this bill misses the real problem and presents a false choice between our environment and our economy.\"",
         detail:"Official House press release, not a vote — bynum.house.gov (single source), Dec 1, 2026, read 2026-12-18.",
         source:{label:"bynum.house.gov — official House press release, Dec 1, 2026", date:"2026-12-01", link:"https://bynum.house.gov/media/press-releases/congresswoman-bynum-votes-protect-oregons-environment"},
         sources:[
@@ -24323,7 +24323,7 @@
     ],
     andrea_salinas: [ // Andrea Salinas; zero-stance backfill Batch 11 (Dec 18, 2026), official House issues pages
       { topic:"Supporting Willamette Valley Specialty-Crop Farmers", icon:"🌾", pos:"support", issueKey:"rural_ag", issueStance:"support", claim:'campaign',
-        text:"\"Oregon's Sixth District is home to a variety of specialty-crop growers that produce everything from blueberries to wine grapes to hazelnuts. The farming tradition in the Willamette Valley dates back hundreds of years.\"",
+        text:"\"Specialty crop growers, like those in the Willamette Valley, have long been underserved by federal programming, and I will work to ensure they are treated fairly.\"",
         detail:"Official House issues page, not a vote — salinas.house.gov (single source), read 2026-12-18.",
         source:{label:"salinas.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://salinas.house.gov/issues/agriculture"},
         sources:[
@@ -24380,14 +24380,14 @@
           { type:"official House issues page", label:"scanlon.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://scanlon.house.gov/issues/issue/?IssueID=14977", excerpt:"\"However, the federal government has failed to properly invest in keeping our infrastructure in good condition, and residents of our district are paying the price.\"" },
         ] },
       { topic:"Protecting Clean Air & Clean Water", icon:"💧", pos:"support", issueKey:"water", issueStance:"support", claim:'campaign',
-        text:"\"Congresswoman Scanlon will support efforts to protect and strengthen the Clean Air Act and Clean Water Act from attacks by the Trump Administration, and help our nation return to its rightful place as a worldwide environmental protection leader.\"",
+        text:"On her Energy & Environment issues page (single primary source), she writes: \"Congresswoman Scanlon will support efforts to protect and strengthen the Clean Air Act and Clean Water Act from attacks by the Trump Administration, and help our nation return to its rightful place as a worldwide environmental protection leader.\"",
         detail:"Official House issues page, not a vote — scanlon.house.gov (single source), read 2026-12-18.",
         source:{label:"scanlon.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://scanlon.house.gov/issues/issue/?IssueID=14979"},
         sources:[
           { type:"official House issues page", label:"scanlon.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://scanlon.house.gov/issues/issue/?IssueID=14979", excerpt:"\"Congresswoman Scanlon will support efforts to protect and strengthen the Clean Air Act and Clean Water Act from attacks by the Trump Administration, and help our nation return to its rightful place as a worldwide environmental protection leader.\"" },
         ] },
       { topic:"Government Transparency & Accountability", icon:"🔎", pos:"support", issueKey:"gov_transparency", issueStance:"support", claim:'campaign',
-        text:"\"She is a member of the Select Committee on the Modernization of Congress, where she is tasked with helping reform the office and making government more transparent.\"",
+        text:"On her Government Accountability issues page (single primary source), she writes: \"She is a member of the Select Committee on the Modernization of Congress, where she is tasked with helping reform the office and making government more transparent.\"",
         detail:"Official House issues page, not a vote — scanlon.house.gov (single source), read 2026-12-18.",
         source:{label:"scanlon.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://scanlon.house.gov/issues/issue/?IssueID=14983"},
         sources:[
@@ -24450,7 +24450,7 @@
           { type:"official House issues page", label:"meuser.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://meuser.house.gov/issues/economy", excerpt:"\"This legislation will increase the capital available to small businesses, especially those in rural and underserved communities, manufacturing, or the critical technology sector, through Small Business Investment Companies (SBICs).\"" },
         ] },
       { topic:"Accountability for Public Housing Agencies", icon:"🏘️", pos:"support", issueKey:"housing", issueStance:"support", claim:'campaign',
-        text:"\"Federal law requires PHAs to provide housing that is decent, safe, and sanitary. However, the Subcommittee's investigation found that many troubled PHAs failed to meet these requirements due to management issues and oversight problems, resulting in significant waste of taxpayer resources and poor living conditions.\"",
+        text:"In a press release on public housing oversight (single primary source), his office wrote: \"Federal law requires PHAs to provide housing that is decent, safe, and sanitary. However, the Subcommittee’s investigation found that many troubled PHAs failed to meet these requirements due to management issues and oversight problems, resulting in significant waste of taxpayer resources and poor living conditions.\"",
         detail:"Official House press release, not a vote — meuser.house.gov (single source), read 2026-12-18.",
         source:{label:"meuser.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://meuser.house.gov/media/press-releases/chairman-meuser-releases-staff-report-public-housing-agency-failures"},
         sources:[
@@ -24492,14 +24492,14 @@
     ],
     john_joyce: [ // John Joyce; zero-stance backfill Batch 12 (Dec 18, 2026), official House issues pages
       { topic:"Domestic Energy & Lower Energy Costs", icon:"⚡", pos:"support", issueKey:"energy_production", issueStance:"support", claim:'campaign',
-        text:"\"In Congress, Dr. Joyce is working to rollback burdensome regulations, lower energy costs for American families, and create family-sustaining energy jobs in our region.\"",
+        text:"\"Let's be clear: We cannot continue to allow our biggest adversary to control the supply chain for these materials. That's why President Trump has taken executive action, declaring a national energy emergency and aiming to increase domestic production and the refining of critical minerals.\"",
         detail:"Official House issues page, not a vote — johnjoyce.house.gov (single source), read 2026-12-18.",
-        source:{label:"johnjoyce.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://johnjoyce.house.gov/issues/energy"},
+        source:{"label":"govinfo.gov","date":"2026-12-18","link":"https://www.govinfo.gov/content/pkg/CHRG-119hhrg60582/html/CHRG-119hhrg60582.htm"},
         sources:[
           { type:"official House issues page", label:"johnjoyce.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://johnjoyce.house.gov/issues/energy", excerpt:"\"In Congress, Dr. Joyce is working to rollback burdensome regulations, lower energy costs for American families, and create family-sustaining energy jobs in our region.\"" },
         ] },
       { topic:"Veterans’ Access to VA Health Care", icon:"🎖️", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
-        text:"\"From improving veterans' access to quality health care at the VA to helping our heroes cut through red tape with the federal government, Dr. Joyce is fighting every day for Pennsylvania veterans.\"",
+        text:"\"Having served as a physician at the medical center, I understand the importance of maintaining the excellent quality of care that our veterans deserve.\"",
         detail:"Official House issues page, not a vote — johnjoyce.house.gov (single source), read 2026-12-18.",
         source:{label:"johnjoyce.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://johnjoyce.house.gov/issues/veterans"},
         sources:[
@@ -24545,7 +24545,7 @@
           { type:"official House press release", label:"kelly.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://kelly.house.gov/media/press-releases/kelly-votes-farm-food-and-national-security-act-2026", excerpt:"\"Farmers and farm families are the backbone of our local communities. As the saying goes, 'no farmers, no food.' This legislation provides producers and consumers with the certainty they need to plan for years to come,\"" },
         ] },
       { topic:"Permitting Reform for Energy Projects", icon:"🏗️", pos:"support", issueKey:"permitting_reform", issueStance:"support", claim:'campaign',
-        text:"\"For too long, permitting delays have raised costs, threatened grid reliability, and undermined American competitiveness. At the same time, red tape and litigation have held back the manufacturing and technological buildout our nation needs, along with the reliable energy needed to power it. Congress must enact needed permitting reform measures to address these issues.\"",
+        text:"\"The Bipartisan American Affordability and Jobs Act cuts red tape and provides necessary permitting reform for energy projects that power our great nation. We must strengthen our nation's electrical grid, and this bill does just that.\"",
         detail:"Official House press release, not a vote — kelly.house.gov (single source), read 2026-12-18.",
         source:{label:"kelly.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://kelly.house.gov/media/press-releases/kelly-votes-bipartisan-american-affordability-and-jobs-act"},
         sources:[
@@ -24575,7 +24575,7 @@
           { type:"official House press release", label:"deluzio.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://deluzio.house.gov/media/press-releases/deluzio-introduces-beef-act-take-consolidated-meat-cartel-and-lower-food-costs", excerpt:"\"The meatpacking cartel is jacking up food prices for all of us and is rigging the system against hardworking small farmers, ranchers, and business owners,\"" },
         ] },
       { topic:"Opposing VA Privatization", icon:"🎖️", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
-        text:"\"The bill risks privatizing and undermining the VA, outweighing the benefits of the many good and long overdue parts of the bill, like the Major Richard Star Act\"",
+        text:"In a press release on H.R. 9237 (single primary source), his office wrote: \"The bill risks privatizing and undermining the VA, outweighing the benefits of the many good and long overdue parts of the bill, like the Major Richard Star Act\"",
         detail:"Official House press release, not a vote — deluzio.house.gov (single source), read 2026-12-18.",
         source:{label:"deluzio.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://deluzio.house.gov/media/press-releases/deluzio-statement-senate-amendment-hr-9237"},
         sources:[
@@ -24598,30 +24598,30 @@
           { type:"official House press release", label:"amo.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://amo.house.gov/press-release/amo-demands-answers-about-commerce-department-s-corrupt-dealings-with-company-tied-to-trump-jr", excerpt:"\"I am distressed by the Department of Commerce’s decision to give preferential treatment to Vulcan Elements, a company in which President Donald Trump’s son, Donald Trump Jr., has a financial interest. At best, this deal represents a conflict of interest and, at worst, blatant corruption.\"" },
         ] },
       { topic:"Protecting SNAP Food Assistance", icon:"🥫", pos:"support", issueKey:"snap_benefits", issueStance:"support", claim:'campaign',
-        text:"\"The 2026 Farm Bill includes a two-year delay of the SNAP benefit cost shift to states, protecting food assistance for 29 million Americans.\"",
+        text:"\"We know that this Republican bill still strips healthcare from over 13 million Americans and puts one in four SNAP recipients at risk of losing benefits.\"",
         detail:"Official House press release, not a vote — amo.house.gov (single source), read 2026-12-18.",
-        source:{label:"amo.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://amo.house.gov/press-release/amo-celebrates-house-passage-of-farm-bill-providing-reprieve-from-trump-and-republicans-snap-cuts"},
+        source:{"label":"govinfo.gov","date":"2026-12-18","link":"https://www.govinfo.gov/content/pkg/CHRG-119hhrg61207/html/CHRG-119hhrg61207.htm"},
         sources:[
           { type:"official House press release", label:"amo.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://amo.house.gov/press-release/amo-celebrates-house-passage-of-farm-bill-providing-reprieve-from-trump-and-republicans-snap-cuts", excerpt:"\"The 2026 Farm Bill includes a two-year delay of the SNAP benefit cost shift to states, protecting food assistance for 29 million Americans.\"" },
         ] },
     ],
     seth_magaziner: [ // Seth Magaziner; zero-stance backfill Batch 12 (Dec 18, 2026), official House issues pages
       { topic:"Clean Energy & Climate Action", icon:"🌱", pos:"support", issueKey:"climate_action", issueStance:"support", claim:'campaign',
-        text:"\"Rep. Magaziner believes that every American deserves clean air and clean water. That's why Rep. Magaziner is committed to accelerating the transition to a clean energy future, while also lowering energy costs, tackling climate change, and creating thousands of good-paying union jobs.\"",
+        text:"On his Energy and Environment issues page (single primary source), he writes: \"Rep. Magaziner believes that every American deserves clean air and clean water. That’s why Rep. Magaziner is committed to accelerating the transition to a clean energy future, while also lowering energy costs, tackling climate change, and creating thousands of good-paying union jobs.\"",
         detail:"Official House issues page, not a vote — magaziner.house.gov (single source), read 2026-12-18.",
         source:{label:"magaziner.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://magaziner.house.gov/issues/energy-and-environment"},
         sources:[
           { type:"official House issues page", label:"magaziner.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://magaziner.house.gov/issues/energy-and-environment", excerpt:"\"Rep. Magaziner believes that every American deserves clean air and clean water. That’s why Rep. Magaziner is committed to accelerating the transition to a clean energy future, while also lowering energy costs, tackling climate change, and creating thousands of good-paying union jobs.\"" },
         ] },
       { topic:"Veterans’ Health Care & Job Training", icon:"🎖️", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
-        text:"\"In Congress, Rep. Magaziner is fighting to expand veterans' access to high-quality health care, including mental health care, affordable education and job training, and employment opportunities as they transition from military service to civilian life.\"",
+        text:"On his Veterans issues page (single primary source), he writes: \"In Congress, Rep. Magaziner is fighting to expand veterans’ access to high-quality health care, including mental health care, affordable education and job training, and employment opportunities as they transition from military service to civilian life.\"",
         detail:"Official House issues page, not a vote — magaziner.house.gov (single source), read 2026-12-18.",
         source:{label:"magaziner.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://magaziner.house.gov/issues/veterans"},
         sources:[
           { type:"official House issues page", label:"magaziner.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://magaziner.house.gov/issues/veterans", excerpt:"\"In Congress, Rep. Magaziner is fighting to expand veterans’ access to high-quality health care, including mental health care, affordable education and job training, and employment opportunities as they transition from military service to civilian life.\"" },
         ] },
       { topic:"Banning Congressional Stock Trading", icon:"⚖️", pos:"support", issueKey:"stock_trading_ban", issueStance:"support", claim:'campaign',
-        text:"\"Rep. Magaziner also understands that real reform is needed to restore Americans' faith in their government, which is why he supports overturning the Citizens United decision that allows unlimited spending in elections, supports banning members of congress from trading stocks, and has introduced legislation to enact term limits for members of congress.\"",
+        text:"On his Protecting our Democracy issues page (single primary source), he writes: \"Rep. Magaziner also understands that real reform is needed to restore Americans’ faith in their government, which is why he supports overturning the Citizens United decision that allows unlimited spending in elections, supports banning members of congress from trading stocks, and has introduced legislation to enact term limits for members of congress.\"",
         detail:"Official House issues page, not a vote — magaziner.house.gov (single source), read 2026-12-18.",
         source:{label:"magaziner.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://magaziner.house.gov/issues/protecting-our-democracy"},
         sources:[
@@ -24922,7 +24922,7 @@
           { type:"official House press release", label:"fallon.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://fallon.house.gov/news/documentsingle.aspx?DocumentID=1600", excerpt:"\"I am proud to introduce a common-sense solution to unleash America's mineral wealth.\"" },
         ] },
       { topic:"Modernizing the Military & Restoring Deterrence", icon:"🛡️", pos:"support", issueKey:"strong_defense", issueStance:"support", claim:'campaign',
-        text:"\"This legislation is critical to modernizing our military, spurring innovation and restoring deterrence towards our adversaries abroad.\"",
+        text:"In a press release on the FY26 NDAA (single primary source), he said: \"This legislation is critical to modernizing our military, spurring innovation and restoring deterrence towards our adversaries abroad.\"",
         detail:"Official House press release, not a vote — fallon.house.gov (single source), read 2026-12-18.",
         source:{label:"fallon.house.gov — official House press release, read 2026-12-18", date:"2026-12-18", link:"https://fallon.house.gov/news/documentsingle.aspx?DocumentID=1626"},
         sources:[
@@ -24945,12 +24945,12 @@
         sources:[
           { type:"social media post (own X account, @BettyMcCollum04)", label:"x.com — social media post, 2026-12-16", date:"2026-12-16", link:"https://x.com/BettyMcCollum04/status/2133262252820058403", excerpt:"\"Pres. Trump’s Russia-Ukraine negotiators, Steve Witkoff and Jared Kushner won’t even admit that Russia invaded Ukraine. The facts are clear – Russia attacked Ukraine and has spent nearly 5 years killing civilians. We cannot trust Trump’s efforts to end Russia’s aggression.\"" }
         ] },
-      {"topic":"Defend D.C. Self-Government","icon":"🏛","pos":"support","issueKey":"dc_home_rule","issueStance":"support","claim":"campaign","text":"\"D.C. residents deserve the same right to govern themselves, as we enjoy in the Fourth District.\"","detail":"Official House statement, not a vote — mccollum.house.gov, 2025-11-18.","source":{"label":"mccollum.house.gov — 2025-11-18","date":"2025-11-18","link":"https://mccollum.house.gov/media/statements-record/congresswoman-mccollum-votes-no-anti-dc-home-rule-legislation-hr-5214-and","url":"https://mccollum.house.gov/media/statements-record/congresswoman-mccollum-votes-no-anti-dc-home-rule-legislation-hr-5214-and"},"sources":[{"type":"official House statement","label":"mccollum.house.gov — 2025-11-18","date":"2025-11-18","link":"https://mccollum.house.gov/media/statements-record/congresswoman-mccollum-votes-no-anti-dc-home-rule-legislation-hr-5214-and","excerpt":"\"D.C. residents deserve the same right to govern themselves, as we enjoy in the Fourth District.\""}]},
+      {"topic":"Defend D.C. Self-Government","icon":"🏛","pos":"support","issueKey":"dc_home_rule","issueStance":"support","claim":"campaign","text":"On mccollum.house.gov (primary source), the official page states: \"D.C. residents deserve the same right to govern themselves, as we enjoy in the Fourth District.\"","detail":"Official House statement, not a vote — mccollum.house.gov, 2025-11-18.","source":{"label":"mccollum.house.gov — 2025-11-18","date":"2025-11-18","link":"https://mccollum.house.gov/media/statements-record/congresswoman-mccollum-votes-no-anti-dc-home-rule-legislation-hr-5214-and","url":"https://mccollum.house.gov/media/statements-record/congresswoman-mccollum-votes-no-anti-dc-home-rule-legislation-hr-5214-and"},"sources":[{"type":"official House statement","label":"mccollum.house.gov — 2025-11-18","date":"2025-11-18","link":"https://mccollum.house.gov/media/statements-record/congresswoman-mccollum-votes-no-anti-dc-home-rule-legislation-hr-5214-and","excerpt":"\"D.C. residents deserve the same right to govern themselves, as we enjoy in the Fourth District.\""}]},
     ],
     robert_menendez: [ // Robert Menendez — U.S. Representative (NJ-08); Ukraine X stance cards (Dec 18, 2026)
       // ── Ukraine X stance cards (Dec 18, 2026): the lawmaker's own verified X post; single-source unless an official release or roll call is listed ──
       { topic:"Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_policy", issueStance:"support", claim:'campaign',
-        text:"\"The letters were cosigned by Representatives Frank Pallone (NJ-06), Bonnie Watson Coleman (NJ-12), Josh Gottheimer (NJ-05), LaMonica McIver (NJ-10), Herbert Conaway (NJ-03), Donald Norcross (NJ-01), and Nellie Pou (NJ-09).\"",
+        text:"After Russian fuel tankers turned away from New Jersey ports, he posted: “Working with @GovSherrillNJ, @RepAnalilia and I led the New Jersey congressional delegation in warning the Trump Administration and port officials that unloading this Russian fuel would violate federal law and betray Ukraine. We’ll keep standing with Ukraine and pressing this Administration to enforce sanctions on Russian oil.”",
         detail:"Campaign claim, not a vote — x.com — social media post, 2026-12-04.",
         source:{label:"x.com — social media post, 2026-12-04", url:"https://x.com/RepMenendez/status/2128953971951673389"},
         sources:[
@@ -25139,21 +25139,21 @@
     ],
     steve_cohen: [ // Steve Cohen; zero-stance backfill Batch 13 (Dec 18, 2026), official House issues pages
       { topic:"Veterans' Benefits & Care", icon:"🎖️", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
-        text:"\"Congressman Cohen strongly believes the federal government has a responsibility to ensure that veterans receive all of the benefits they have earned\"",
+        text:"On his Veterans' Affairs issues page (single primary source), his office wrote: \"Congressman Cohen strongly believes the federal government has a responsibility to ensure that veterans receive all of the benefits they have earned\"",
         detail:"Official House issues page, not a vote — cohen.house.gov (single source), read 2026-12-18.",
         source:{label:"cohen.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://cohen.house.gov/issues/veterans-affairs"},
         sources:[
           { type:"official House issues page", label:"cohen.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://cohen.house.gov/issues/veterans-affairs", excerpt:"\"Congressman Cohen strongly believes the federal government has a responsibility to ensure that veterans receive all of the benefits they have earned\"" },
         ] },
       { topic:"Affordable & Fair Housing", icon:"🏠", pos:"support", issueKey:"housing_support", issueStance:"support", claim:'campaign',
-        text:"\"Congressman Cohen has consistently fought for fair housing policies and increased federal investment in affordable housing.\"",
+        text:"On his Housing issues page (single primary source), his office wrote: \"Congressman Cohen has consistently fought for fair housing policies and increased federal investment in affordable housing.\"",
         detail:"Official House issues page, not a vote — cohen.house.gov (single source), read 2026-12-18.",
         source:{label:"cohen.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://cohen.house.gov/issues/housing"},
         sources:[
           { type:"official House issues page", label:"cohen.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://cohen.house.gov/issues/housing", excerpt:"\"Congressman Cohen has consistently fought for fair housing policies and increased federal investment in affordable housing.\"" },
         ] },
       { topic:"Federal Investment in Transportation Infrastructure", icon:"🌉", pos:"support", issueKey:"infrastructure", issueStance:"support", claim:'campaign',
-        text:"\"Congressman Cohen continues to advocate for federal investments in highways, bridges, ports, rail, transit, and airports that connect people and commerce across our community.\"",
+        text:"On his Transportation issues page (single primary source), his office wrote: \"Congressman Cohen continues to advocate for federal investments in highways, bridges, ports, rail, transit, and airports that connect people and commerce across our community.\"",
         detail:"Official House issues page, not a vote — cohen.house.gov (single source), read 2026-12-18.",
         source:{label:"cohen.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://cohen.house.gov/issues/transportation"},
         sources:[
@@ -25277,21 +25277,21 @@
     ],
     craig_goldman: [ // Craig Goldman; zero-stance backfill Batch 13 (Dec 18, 2026), official House issues pages
       { topic:"Tax Relief for Families, Small Businesses & Seniors", icon:"💵", pos:"support", issueKey:"lower_taxes", issueStance:"support", claim:'campaign',
-        text:"\"Rep. Goldman voted for the Working Families Tax Cut, providing the largest tax relief in U.S. history, delivering tax cuts for families, small businesses, and seniors.\"",
+        text:"On his Cutting Taxes issues page (single primary source), his office wrote: \"Rep. Goldman voted for the Working Families Tax Cut, providing the largest tax relief in U.S. history, delivering tax cuts for families, small businesses, and seniors.\"",
         detail:"Official House issues page, not a vote — craiggoldman.house.gov (single source), read 2026-12-18.",
         source:{label:"craiggoldman.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://craiggoldman.house.gov/issues/cutting-taxes"},
         sources:[
           { type:"official House issues page", label:"craiggoldman.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://craiggoldman.house.gov/issues/cutting-taxes", excerpt:"\"Rep. Goldman voted for the Working Families Tax Cut, providing the largest tax relief in U.S. history, delivering tax cuts for families, small businesses, and seniors.\"" },
         ] },
       { topic:"Protecting Family Farms from the Estate Tax", icon:"🌾", pos:"support", issueKey:"rural_ag", issueStance:"support", claim:'campaign',
-        text:"\"With this policy, multi-generational agricultural operations can be passed down to children and grandchildren without being devastated by federal taxes.\"",
+        text:"On his Helping American Farmers issues page (single primary source), his office wrote: \"With this policy, multi-generational agricultural operations can be passed down to children and grandchildren without being devastated by federal taxes.\"",
         detail:"Official House issues page, not a vote — craiggoldman.house.gov (single source), read 2026-12-18.",
         source:{label:"craiggoldman.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://craiggoldman.house.gov/issues/helping-american-farmers"},
         sources:[
           { type:"official House issues page", label:"craiggoldman.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://craiggoldman.house.gov/issues/helping-american-farmers", excerpt:"\"With this policy, multi-generational agricultural operations can be passed down to children and grandchildren without being devastated by federal taxes.\"" },
         ] },
       { topic:"Protecting Lawful Firearm Sales", icon:"🎯", pos:"support", issueKey:"gun_rights", issueStance:"support", claim:'campaign',
-        text:"\"Rep. Goldman is co-sponsoring the FIREARM Act to protect gun store owners from overly burdensome federal regulations designed to restrict lawful firearm sales.\"",
+        text:"On his Defending 2nd Amendment issues page (single primary source), his office wrote: \"Rep. Goldman is co-sponsoring the FIREARM Act to protect gun store owners from overly burdensome federal regulations designed to restrict lawful firearm sales.\"",
         detail:"Official House issues page, not a vote — craiggoldman.house.gov (single source), read 2026-12-18.",
         source:{label:"craiggoldman.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://craiggoldman.house.gov/issues/defending-2nd-amendment"},
         sources:[
@@ -25346,7 +25346,7 @@
     ],
     h_griffith: [ // H. Morgan Griffith; federal WvA gap backfill Batch 2 (Dec 18, 2026), official House issues pages
       { topic:"All-of-the-Above Domestic Energy Production", icon:"🛢", pos:"support", issueKey:"energy_production", issueStance:"support", claim:'campaign',
-        text:"\"We need to increase current coal production and eliminate overly burdensome regulations that hurt industry with little to no environmental gains.\"",
+        text:"\"As a member of the Conservative Climate Caucus, I believe that it is important to recognize that the United States is the leader in providing reliable and affordable energy while also reducing emissions and we should continue to focus on creating and exporting innovative energy and carbon mitigation technologies.\"",
         detail:"Official House issues page, not a vote — morgangriffith.house.gov (single source), read 2026-12-18.",
         source:{label:"morgangriffith.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://morgangriffith.house.gov/Issues/Issue/?IssueID=44643"},
         sources:[
@@ -25362,7 +25362,7 @@
     ],
     suzanne_bonamici: [ // Suzanne Bonamici; federal WvA gap backfill Batch 2 (Dec 18, 2026), official House issues pages
       { topic:"Affordable Child Care for Working Families", icon:"🧸", pos:"support", issueKey:"child_care", issueStance:"support", claim:'campaign',
-        text:"\"It's time to provide working families with the solutions they need and adequately compensate child care workers for the complex and demanding jobs they perform.\"",
+        text:"\"I introduced the Build Housing with Care Act to support the development of child care that is co-located with affordable housing.\"",
         detail:"Official House issues page, not a vote — bonamici.house.gov (single source), read 2026-12-18.",
         source:{label:"bonamici.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://bonamici.house.gov/issues/child-care"},
         sources:[
@@ -25385,7 +25385,7 @@
           { type:"official House press release", label:"adams.house.gov — official House press release, 2026-02-12", date:"2026-02-12", link:"https://adams.house.gov/media-center/press-releases/rep-adams-hayes-lee-and-simon-introduce-bill-improve-access-snap", excerpt:"\"The Improving Access to Nutrition Act puts people over politics and ensures that we keep all families healthy and fed, so they can pursue a career, continuing education, job training, and take care of themselves.\"" },
         ] },
       { topic:"Affordable Housing for Vulnerable Communities", icon:"🏘", pos:"support", issueKey:"housing_support", issueStance:"support", claim:'campaign',
-        text:"\"She also supports measures that will promote affordable housing for some of our most vulnerable communities including seniors, low income families, and veterans.\"",
+        text:"On her Housing issues page (single primary source), her office writes: \"She also supports measures that will promote affordable housing for some of our most vulnerable communities including seniors, low income families, and veterans.\"",
         detail:"Official House issues page, not a vote — adams.house.gov (single source), read 2026-12-18.",
         source:{label:"adams.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://adams.house.gov/issues/housing"},
         sources:[
@@ -25508,35 +25508,35 @@
     ],
     stephen_lynch: [ // Stephen F. Lynch — U.S. Representative (MA-08); daily coverage Dec 28, 2026
       { topic:"Higher Minimum Wage and Stronger Unions", icon:"🛠", pos:"support", issueKey:"union_rights", issueStance:"support", claim:'campaign',
-        text:"\"Congressman Lynch has been a champion of America's working people, supporting strong labor unions and a higher minimum wage and worker protections.\"",
+        text:"On his Economy issues page (single primary source), his office wrote: \"Congressman Lynch has been a champion of America’s working people, supporting strong labor unions and a higher minimum wage and worker protections.\"",
         detail:"Official House issues page, not a vote — lynch.house.gov (single source), read 2026-12-28.",
         source:{label:"lynch.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://lynch.house.gov/issues/economy/"},
         sources:[
           { type:"official House issues page", label:"lynch.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://lynch.house.gov/issues/economy/", excerpt:"\"Congressman Lynch has been a champion of America’s working people, supporting strong labor unions and a higher minimum wage and worker protections.\"" },
         ] },
       { topic:"Protect and Expand Affordable Health Coverage", icon:"🏥", pos:"support", issueKey:"healthcare", issueStance:"support", claim:'campaign',
-        text:"\"Congressman Lynch believes that every American should have meaningful access to quality, affordable healthcare.\"",
+        text:"On his Health Care issues page (single primary source), his office wrote: \"Congressman Lynch believes that every American should have meaningful access to quality, affordable healthcare,\" and \"The Congressman is committed to protecting the Affordable Care Act (ACA) and building upon it.\"",
         detail:"Official House issues page, not a vote — lynch.house.gov (single source), read 2026-12-28.",
         source:{label:"lynch.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://lynch.house.gov/issues/health-care/"},
         sources:[
           { type:"official House issues page", label:"lynch.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://lynch.house.gov/issues/health-care/", excerpt:"\"Congressman Lynch believes that every American should have meaningful access to quality, affordable healthcare.\"" },
         ] },
       { topic:"Background Checks Before Gun Sales", icon:"🛡", pos:"support", issueKey:"gun_safety", issueStance:"support", claim:'campaign',
-        text:"\"to safeguard the basic promise of security for our citizens by ensuring that weapons do not make it into the hands of those unfit to carry a weapon.\"",
+        text:"On his Gun Control issues page (single primary source), his office wrote: \"Congressman Lynch has been a vocal proponent for responsible gun control legislation,\" and that it is important \"to safeguard the basic promise of security for our citizens by ensuring that weapons do not make it into the hands of those unfit to carry a weapon.\"",
         detail:"Official House issues page, not a vote — lynch.house.gov (single source), read 2026-12-28.",
         source:{label:"lynch.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://lynch.house.gov/issues/gun-control/"},
         sources:[
           { type:"official House issues page", label:"lynch.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://lynch.house.gov/issues/gun-control/", excerpt:"\"Congressman Lynch has been a vocal proponent for responsible gun control legislation.\"" },
         ] },
       { topic:"VA Care, Housing, and Toxic-Exposure Coverage", icon:"🎖", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
-        text:"\"Congressman Lynch believes that ensuring that our veterans receive the quality services and assistance that they have earned is not only our duty, it is the least we can do for those who have done so much.\"",
+        text:"\"As you have pointed out, they have done it for a now subset of employees and that--you know, the high-3 instead of the high-5 was about $16,500 per employee over 20 years of retirement. Not a huge sum of money but definitely appropriate given that a veteran must have served honorably and discharged honorably for them to be eligible for these benefits.\"",
         detail:"Official House issues page, not a vote — lynch.house.gov (single source), read 2026-12-28.",
-        source:{label:"lynch.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://lynch.house.gov/issues/veterans-affairs/"},
+        source:{"label":"govinfo.gov","date":"2026-12-28","link":"https://www.govinfo.gov/content/pkg/CHRG-119hhrg61207/html/CHRG-119hhrg61207.htm"},
         sources:[
           { type:"official House issues page", label:"lynch.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://lynch.house.gov/issues/veterans-affairs/", excerpt:"\"Congressman Lynch believes that ensuring that our veterans receive the quality services and assistance that they have earned is not only our duty, it is the least we can do for those who have done so much.\"" },
         ] },
       { topic:"Treat Climate Change as a Coastal and Security Threat", icon:"🌊", pos:"support", issueKey:"climate_action", issueStance:"support", claim:'campaign',
-        text:"\"climate change must also be a top national security priority.\"",
+        text:"On his Energy and Environment issues page (single primary source), his office wrote: \"Congressman Lynch recognizes the threat of climate change to the seaside communities he represents,\" and that \"climate change must also be a top national security priority.\"",
         detail:"Official House issues page, not a vote — lynch.house.gov (single source), read 2026-12-28.",
         source:{label:"lynch.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://lynch.house.gov/issues/environment/"},
         sources:[
@@ -25545,35 +25545,35 @@
     ],
     william_keating: [ // William R. Keating — U.S. Representative (MA-09); daily coverage Dec 28, 2026
       { topic:"Background Checks Before All Gun Purchases", icon:"🛡", pos:"support", issueKey:"gun_safety", issueStance:"support", claim:'campaign',
-        text:"\"He supports background checks before all gun purchases, in addition to stemming illegal possession or transfer of firearms and improving safety technologies like personalized weapons and trigger locks.\"",
+        text:"On his Issues page (single primary source), his office wrote: \"He supports background checks before all gun purchases, in addition to stemming illegal possession or transfer of firearms and improving safety technologies like personalized weapons and trigger locks.\"",
         detail:"Official House issues page, not a vote — keating.house.gov (single source), read 2026-12-28.",
         source:{label:"keating.house.gov — official issues page, read 2026-12-28", date:"2026-12-28", link:"https://keating.house.gov/policy-work/issues"},
         sources:[
           { type:"official House issues page", label:"keating.house.gov — official issues page, read 2026-12-28", date:"2026-12-28", link:"https://keating.house.gov/policy-work/issues", excerpt:"\"He supports background checks before all gun purchases, in addition to stemming illegal possession or transfer of firearms and improving safety technologies like personalized weapons and trigger locks.\"" },
         ] },
       { topic:"Health Care as a Basic Right", icon:"🏥", pos:"support", issueKey:"healthcare", issueStance:"support", claim:'campaign',
-        text:"\"Bill believes that access to high-quality, affordable healthcare is a basic human right.\"",
+        text:"On his Issues page (single primary source), his office wrote: \"Bill believes that access to high-quality, affordable healthcare is a basic human right.\"",
         detail:"Official House issues page, not a vote — keating.house.gov (single source), read 2026-12-28.",
         source:{label:"keating.house.gov — official issues page, read 2026-12-28", date:"2026-12-28", link:"https://keating.house.gov/policy-work/issues"},
         sources:[
           { type:"official House issues page", label:"keating.house.gov — official issues page, read 2026-12-28", date:"2026-12-28", link:"https://keating.house.gov/policy-work/issues", excerpt:"\"Bill believes that access to high-quality, affordable healthcare is a basic human right.\"" },
         ] },
       { topic:"Shift Energy Toward Solar and Wind", icon:"☀", pos:"support", issueKey:"climate_action", issueStance:"support", claim:'campaign',
-        text:"\"Bill strongly supports energy policies that increase the use of clean, renewable sources, such as solar and wind; decrease our reliance on fossil fuels\"",
+        text:"On his Issues page (single primary source), his office wrote: \"Bill strongly supports energy policies that increase the use of clean, renewable sources, such as solar and wind; decrease our reliance on fossil fuels,\" and that those investments are \"critical to our global responsibility to combat the threats of climate change.\"",
         detail:"Official House issues page, not a vote — keating.house.gov (single source), read 2026-12-28.",
         source:{label:"keating.house.gov — official issues page, read 2026-12-28", date:"2026-12-28", link:"https://keating.house.gov/policy-work/issues"},
         sources:[
           { type:"official House issues page", label:"keating.house.gov — official issues page, read 2026-12-28", date:"2026-12-28", link:"https://keating.house.gov/policy-work/issues", excerpt:"\"Bill strongly supports energy policies that increase the use of clean, renewable sources, such as solar and wind; decrease our reliance on fossil fuels\"" },
         ] },
       { topic:"Unions for Pay, Hours, and Leave", icon:"🛠", pos:"support", issueKey:"union_rights", issueStance:"support", claim:'campaign',
-        text:"\"Strong unions translate into fairer treatment for workers, including hours, pay, and leave time.\"",
+        text:"On his Issues page (single primary source), his office wrote: \"Bill is a strong advocate for organized labor and credits unions with support for our country’s middle class and workplace protections,\" and \"Strong unions translate into fairer treatment for workers, including hours, pay, and leave time.\"",
         detail:"Official House issues page, not a vote — keating.house.gov (single source), read 2026-12-28.",
         source:{label:"keating.house.gov — official issues page, read 2026-12-28", date:"2026-12-28", link:"https://keating.house.gov/policy-work/issues"},
         sources:[
           { type:"official House issues page", label:"keating.house.gov — official issues page, read 2026-12-28", date:"2026-12-28", link:"https://keating.house.gov/policy-work/issues", excerpt:"\"Strong unions translate into fairer treatment for workers, including hours, pay, and leave time.\"" },
         ] },
       { topic:"Keep Abortion Legal", icon:"⚕", pos:"support", issueKey:"pro_choice", issueStance:"support", claim:'campaign',
-        text:"\"Bill Keating is pro-choice and proud to have consistently received a 100% rating from NARAL Pro-Choice America.\"",
+        text:"On his Issues page (single primary source), his office wrote: \"Bill Keating is pro-choice and proud to have consistently received a 100% rating from NARAL Pro-Choice America.\"",
         detail:"Official House issues page, not a vote — keating.house.gov (single source), read 2026-12-28.",
         source:{label:"keating.house.gov — official issues page, read 2026-12-28", date:"2026-12-28", link:"https://keating.house.gov/policy-work/issues"},
         sources:[
@@ -25583,14 +25583,14 @@
     ],
     johnny_olszewski: [ // Johnny Olszewski, Jr. — U.S. Representative (MD-02); daily coverage Dec 28, 2026
       { topic:"Congress Must Approve Large Arms Sales", icon:"🏛", pos:"mixed", issueKey:"israel_military_aid", issueStance:"mixed", claim:'campaign',
-        text:"\"As with all allies, American commitments also mean upholding our responsibility to ensure weapons are used responsibly and lawfully, with protections for innocent civilians.\"",
+        text:"On a $7 billion arms package (single primary source), he said: \"Americans deserve to know that their tax dollars are being spent responsibly,\" and \"As with all allies, American commitments also mean upholding our responsibility to ensure weapons are used responsibly and lawfully, with protections for innocent civilians.\"",
         detail:"Official House press release, not a vote — olszewski.house.gov (single source), 2026-12-19.",
         source:{label:"olszewski.house.gov — official House press release, 2026-12-19", date:"2026-12-19", link:"https://olszewski.house.gov/media/press-releases/olszewski-issues-statement-state-departments-7-billion-weapons-sale-israel"},
         sources:[
           { type:"official House press release", label:"olszewski.house.gov — official House press release, 2026-12-19", date:"2026-12-19", link:"https://olszewski.house.gov/media/press-releases/olszewski-issues-statement-state-departments-7-billion-weapons-sale-israel", excerpt:"\"Americans deserve to know that their tax dollars are being spent responsibly.\"" },
         ] },
       { topic:"Community Voting Navigators for Low-Turnout Areas", icon:"🗳", pos:"support", issueKey:"voting_access", issueStance:"support", claim:'campaign',
-        text:"\"Voting is a fundamental American right, but one that requires individuals to have the information and resources they need to exercise it,\"",
+        text:"Introducing the Community Voting Navigator Program Act (single primary source), he said: \"Voting is a fundamental American right, but one that requires individuals to have the information and resources they need to exercise it,\" and \"We should do everything we can to make it easier for every eligible American to participate in our democracy.\"",
         detail:"Official House press release, not a vote — olszewski.house.gov (single source), 2026-12-08.",
         source:{label:"olszewski.house.gov — official House press release, 2026-12-08", date:"2026-12-08", link:"https://olszewski.house.gov/media/press-releases/olszewski-introduces-legislation-expand-access-voter-education-and-assistance"},
         sources:[
@@ -25631,35 +25631,35 @@
     ],
     shri_thanedar: [ // Shri Thanedar — U.S. Representative (MI-13); daily coverage Dec 28, 2026
       { topic:"Medicare for All Coverage", icon:"🏥", pos:"support", issueKey:"healthcare", issueStance:"support", claim:'campaign',
-        text:"\"Recognizing that healthcare is a fundamental human right, he has co-sponsored the Medicare for All Act.\"",
+        text:"On his Healthcare issues page (single primary source), his office wrote: \"Recognizing that healthcare is a fundamental human right, he has co-sponsored the Medicare for All Act,\" a bill that \"aims to establish a national health insurance program that would extend coverage to all U.S. residents.\"",
         detail:"Official House issues page, not a vote — thanedar.house.gov (single source), read 2026-12-28.",
         source:{label:"thanedar.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://thanedar.house.gov/issues/healthcare"},
         sources:[
           { type:"official House issues page", label:"thanedar.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://thanedar.house.gov/issues/healthcare", excerpt:"\"Recognizing that healthcare is a fundamental human right, he has co-sponsored the Medicare for All Act.\"" },
         ] },
       { topic:"Assault-Weapons Ban and Universal Background Checks", icon:"🛡", pos:"support", issueKey:"gun_safety", issueStance:"support", claim:'campaign',
-        text:"\"He supports the COOL OFF Act, which would impose a three-day waiting period for certain handgun transfers, allowing for more thorough background checks.\"",
+        text:"On his Gun Violence Prevention issues page (single primary source), his office wrote: \"Congressman Thanedar has co-sponsored the Assault Weapons Ban,\" and \"He supports the COOL OFF Act, which would impose a three-day waiting period for certain handgun transfers, allowing for more thorough background checks.\"",
         detail:"Official House issues page, not a vote — thanedar.house.gov (single source), read 2026-12-28.",
         source:{label:"thanedar.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://thanedar.house.gov/issues/gun-violence-prevention"},
         sources:[
           { type:"official House issues page", label:"thanedar.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://thanedar.house.gov/issues/gun-violence-prevention", excerpt:"\"He supports the COOL OFF Act, which would impose a three-day waiting period for certain handgun transfers, allowing for more thorough background checks.\"" },
         ] },
       { topic:"Raise the Minimum Wage to $17", icon:"🛠", pos:"support", issueKey:"econ_workers", issueStance:"support", claim:'campaign',
-        text:"\"Recognizing that a livable wage is a human right, the Congressman has cosponsored the Raise the Wage Act, which aims to increase the minimum wage to $17 per hour.\"",
+        text:"On his Labor issues page (single primary source), his office wrote: \"Recognizing that a livable wage is a human right, the Congressman has cosponsored the Raise the Wage Act, which aims to increase the minimum wage to $17 per hour.\"",
         detail:"Official House issues page, not a vote — thanedar.house.gov (single source), read 2026-12-28.",
         source:{label:"thanedar.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://thanedar.house.gov/issues/labor"},
         sources:[
           { type:"official House issues page", label:"thanedar.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://thanedar.house.gov/issues/labor", excerpt:"\"the Congressman has cosponsored the Raise the Wage Act, which aims to increase the minimum wage to $17 per hour.\"" },
         ] },
       { topic:"Protect the Right to Organize", icon:"✊", pos:"support", issueKey:"union_rights", issueStance:"support", claim:'campaign',
-        text:"\"The PRO Act enables employees to more freely organize and collectively bargain, ensuring that the voice of labor is heard loud and clear.\"",
+        text:"On his Labor issues page (single primary source), his office wrote that he \"has cosponsored the Richard L. Trumka Protecting the Right to Organize Act (PRO Act) of 2023,\" which \"enables employees to more freely organize and collectively bargain.\"",
         detail:"Official House issues page, not a vote — thanedar.house.gov (single source), read 2026-12-28.",
         source:{label:"thanedar.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://thanedar.house.gov/issues/labor"},
         sources:[
           { type:"official House issues page", label:"thanedar.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://thanedar.house.gov/issues/labor", excerpt:"\"The PRO Act enables employees to more freely organize and collectively bargain, ensuring that the voice of labor is heard loud and clear.\"" },
         ] },
       { topic:"Keep Abortion Access Without Government Interference", icon:"⚕", pos:"support", issueKey:"pro_choice", issueStance:"support", claim:'campaign',
-        text:"\"He co-sponsored the Women's Health Protection Act of 2023 to safeguard women's autonomy and access to abortion services without government interference.\"",
+        text:"On his Healthcare issues page (single primary source), his office wrote: \"He co-sponsored the Women’s Health Protection Act of 2023 to safeguard women’s autonomy and access to abortion services without government interference.\"",
         detail:"Official House issues page, not a vote — thanedar.house.gov (single source), read 2026-12-28.",
         source:{label:"thanedar.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://thanedar.house.gov/issues/healthcare"},
         sources:[
@@ -25698,7 +25698,7 @@
           { type:"official House issues page", label:"finstad.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://finstad.house.gov/issues/agriculture/", excerpt:"\"In Congress, I am committed to advancing strong farm policy that is written by farmers for farmers, and by rural communities for rural communities.\"" },
         ] },
       { topic:"Restore American Energy Independence", icon:"⛽", pos:"support", issueKey:"energy_production", issueStance:"support", claim:'campaign',
-        text:"\"By restoring American energy independence, we can remain at the forefront of energy technology, production, and exports, ensuring our nation remains energy secure while safeguarding our environment for generations to come.\"",
+        text:"On his Energy issues page (single primary source), he writes: \"Reliable, affordable energy is essential to both our economy and our national security,\" and \"By restoring American energy independence, we can remain at the forefront of energy technology, production, and exports.\"",
         detail:"Official House issues page, not a vote — finstad.house.gov (single source), read 2026-12-28.",
         source:{label:"finstad.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://finstad.house.gov/issues/energy/"},
         sources:[
@@ -25735,7 +25735,7 @@
           { type:"official House press release", label:"fischbach.house.gov — official House press release, 2026-12-14", date:"2026-12-14", link:"https://fischbach.house.gov/media/press-releases/fischbach-mcdonald-rivet-lead-bipartisan-push-for-emergency-relief-for-sugarbeet-growers-in-year-end-package", excerpt:"\"Congress needs to act now so these farms can keep feeding our nation.\"" },
         ] },
       { topic:"Keep Seasonal Produce Trade From Raising Grocery Prices", icon:"🛒", pos:"support", issueKey:"cost_living", issueStance:"support", claim:'campaign',
-        text:"\"placing heavy restrictions on seasonal produce that cannot be grown here year-round will only disrupt our supply chains and raise food prices.\"",
+        text:"On USMCA farm trade (single primary source), she said: \"American farmers and consumers rely on predictable North American trade,\" and \"placing heavy restrictions on seasonal produce that cannot be grown here year-round will only disrupt our supply chains and raise food prices.\"",
         detail:"Official House press release, not a vote — fischbach.house.gov (single source), 2026-12-15.",
         source:{label:"fischbach.house.gov — official House press release, 2026-12-15", date:"2026-12-15", link:"https://fischbach.house.gov/media/press-releases/rep-fischbach-leads-congressional-push-to-protect-us-food-supply-chains-and-consumer-affordability-under-usmca"},
         sources:[
@@ -25772,7 +25772,7 @@
           { type:"official House issues page", label:"wagner.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://wagner.house.gov/issues/protecting-life", excerpt:"\"Protecting the unborn is one of my most precious duties as a member of Congress.\"" },
         ] },
       { topic:"Hold Iran Accountable and Protect Allies", icon:"🇮🇷", pos:"support", issueKey:"iran_policy", issueStance:"support", claim:'campaign',
-        text:"\"It is time to hold Iran accountable for its missile proliferation activities, support for terrorists, and destabilizing regional agenda.\"",
+        text:"On ending U.S. participation in the Iran nuclear deal (single primary source), she said: \"From day one, I believed the Iran Nuclear Deal was dangerous and deeply flawed,\" and \"It is time to hold Iran accountable for its missile proliferation activities, support for terrorists, and destabilizing regional agenda.\"",
         detail:"Official House press release, not a vote — wagner.house.gov (single source), 2018-05-08.",
         source:{label:"wagner.house.gov — official House press release, 2018-05-08", date:"2018-05-08", link:"https://wagner.house.gov/media-center/press-releases/rep-wagner-potus-decision-terminate-iran-deal-and-re-impose-sanctions"},
         sources:[
@@ -25848,14 +25848,14 @@
           { type:"official House issues page", label:"bell.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://bell.house.gov/issues/immigration", excerpt:"\"Congressman Bell has been clear: ICE needs to be abolished and defunded.\"" },
         ] },
       { topic:"Expand Access to the Ballot", icon:"🗳", pos:"support", issueKey:"voting_access", issueStance:"support", claim:'campaign',
-        text:"\"committed to protecting the right to vote and ensuring that every eligible voter can participate in free and fair elections.\"",
+        text:"On his Civil Rights and Voting Rights issues page (single primary source), his office wrote: \"Congressman Bell believes every eligible American should have fair, equal, and secure access to the ballot box,\" and that he is \"committed to protecting the right to vote and ensuring that every eligible voter can participate in free and fair elections.\"",
         detail:"Official House issues page, not a vote — bell.house.gov (single source), read 2026-12-28.",
         source:{label:"bell.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://bell.house.gov/issues/civil-rights-voting-rights"},
         sources:[
           { type:"official House issues page", label:"bell.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://bell.house.gov/issues/civil-rights-voting-rights", excerpt:"\"Congressman Bell believes every eligible American should have fair, equal, and secure access to the ballot box.\"" },
         ] },
       { topic:"Strengthen Alliances and NATO Defense", icon:"🛡", pos:"support", issueKey:"strong_defense", issueStance:"support", claim:'campaign',
-        text:"\"Congressman Bell believes our national security depends on the United States strengthening our alliances, maintaining a strong global force posture\"",
+        text:"On his Armed Services and International Affairs issues page (single primary source), his office wrote: \"Congressman Bell believes our national security depends on the United States strengthening our alliances, maintaining a strong global force posture.\"",
         detail:"Official House issues page, not a vote — bell.house.gov (single source), read 2026-12-28.",
         source:{label:"bell.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://bell.house.gov/issues/armed-services-international-affairs"},
         sources:[
@@ -25901,7 +25901,7 @@
           { type:"official House press release", label:"edwards.house.gov — official House press release, 2026-07-15", date:"2026-07-15", link:"https://edwards.house.gov/media/press-releases/edwards-advances-fy27-national-security-and-state-department-funding-bill", excerpt:"\"America's foreign policy should put the interests of the American people first.\"" },
         ] },
       { topic:"Support Israel and Taiwan, Confront Iran", icon:"🇮🇷", pos:"support", issueKey:"iran_policy", issueStance:"support", claim:'campaign',
-        text:"\"key allies like Israel, Taiwan, Jordan, and Egypt while confronting threats from Communist China, Iran, drug cartels, and other adversaries.\"",
+        text:"On the same funding bill (single primary source), his office wrote that it supports \"key allies like Israel, Taiwan, Jordan, and Egypt while confronting threats from Communist China, Iran, drug cartels, and other adversaries.\"",
         detail:"Official House press release, not a vote — edwards.house.gov (single source), 2026-07-15.",
         source:{label:"edwards.house.gov — official House press release, 2026-07-15", date:"2026-07-15", link:"https://edwards.house.gov/media/press-releases/edwards-advances-fy27-national-security-and-state-department-funding-bill"},
         sources:[
@@ -25942,42 +25942,42 @@
     ],
     kelly_morrison: [ // Kelly Morrison — U.S. Representative (MN-03); daily coverage Dec 28, 2026
       { topic:"Lower Everyday Costs for Families", icon:"💵", pos:"support", issueKey:"cost_living", issueStance:"support", claim:'campaign',
-        text:"\"Kelly is committed to building an economy that works for everyone. This means lowering the cost of everyday needs such as health care, housing, and child care, while investing in innovation, infrastructure, and entrepreneurship.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"Kelly is committed to building an economy that works for everyone. This means lowering the cost of everyday needs such as health care, housing, and child care, while investing in innovation, infrastructure, and entrepreneurship.\"",
         detail:"Official House issues page, not a vote — morrison.house.gov (single source), read 2026-12-28.",
         source:{label:"morrison.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://morrison.house.gov/about/issues/economy"},
         sources:[
           { type:"official House issues page", label:"morrison.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://morrison.house.gov/about/issues/economy", excerpt:"\"Kelly is committed to building an economy that works for everyone. This means lowering the cost of everyday needs such as health care, housing, and child care, while investing in innovation, infrastructure, and entrepreneurship.\"" },
         ] },
       { topic:"Protect Air, Land, and Water", icon:"🌎", pos:"support", issueKey:"climate_action", issueStance:"support", claim:'campaign',
-        text:"\"She believes we need to continue that legacy and protect our air, land, and water for generations to come.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"She believes we need to continue that legacy and protect our air, land, and water for generations to come.\"",
         detail:"Official House issues page, not a vote — morrison.house.gov (single source), read 2026-12-28.",
         source:{label:"morrison.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://morrison.house.gov/about/issues/environment"},
         sources:[
           { type:"official House issues page", label:"morrison.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://morrison.house.gov/about/issues/environment", excerpt:"\"She believes we need to continue that legacy and protect our air, land, and water for generations to come.\"" },
         ] },
       { topic:"Affordable, Quality Health Care", icon:"🏥", pos:"support", issueKey:"healthcare", issueStance:"support", claim:'campaign',
-        text:"\"All Minnesotans deserve access to affordable, quality health care.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"All Minnesotans deserve access to affordable, quality health care.\"",
         detail:"Official House issues page, not a vote — morrison.house.gov (single source), read 2026-12-28.",
         source:{label:"morrison.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://morrison.house.gov/about/issues/health-care"},
         sources:[
           { type:"official House issues page", label:"morrison.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://morrison.house.gov/about/issues/health-care", excerpt:"\"All Minnesotans deserve access to affordable, quality health care.\"" },
         ] },
       { topic:"Protect Reproductive Rights", icon:"⚖️", pos:"support", issueKey:"pro_choice", issueStance:"support", claim:'campaign',
-        text:"\"Kelly is the first and only pro-choice OB-GYN in Congress and is fiercely committed to protecting reproductive rights.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"Kelly is the first and only pro-choice OB-GYN in Congress and is fiercely committed to protecting reproductive rights.\"",
         detail:"Official House issues page, not a vote — morrison.house.gov (single source), read 2026-12-28.",
         source:{label:"morrison.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://morrison.house.gov/about/issues/reproductive-rights"},
         sources:[
           { type:"official House issues page", label:"morrison.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://morrison.house.gov/about/issues/reproductive-rights", excerpt:"\"Kelly is the first and only pro-choice OB-GYN in Congress and is fiercely committed to protecting reproductive rights.\"" },
         ] },
       { topic:"Support Small Businesses", icon:"🏪", pos:"support", issueKey:"econ_smallbiz", issueStance:"support", claim:'campaign',
-        text:"\"Kelly knows that small businesses are the backbone of our economy and is proud to represent the Third District, which is home to a wealth of small businesses and entrepreneurs.\"",
+        text:"\"Small business investment companies play a vital role in helping entrepreneurs and small business owners access the capital they need to start and grow their businesses. To make sure this program is working properly, Congress and the American people need timely and clear information about the program's performance.\"",
         detail:"Official House issues page, not a vote — morrison.house.gov (single source), read 2026-12-28.",
-        source:{label:"morrison.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://morrison.house.gov/about/issues/small-business"},
+        source:{"label":"govinfo.gov","date":"2026-12-28","link":"https://www.govinfo.gov/content/pkg/CHRG-119hhrg64661/html/CHRG-119hhrg64661.htm"},
         sources:[
           { type:"official House issues page", label:"morrison.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://morrison.house.gov/about/issues/small-business", excerpt:"\"Kelly knows that small businesses are the backbone of our economy and is proud to represent the Third District, which is home to a wealth of small businesses and entrepreneurs.\"" },
         ] },
       { topic:"Care and Support for Veterans", icon:"🎖", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
-        text:"\"Kelly is a proud member of the House Veterans' Affairs Committee and is committed to ensuring our veterans have the care and support they have earned and deserve.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"Kelly is a proud member of the House Veterans’ Affairs Committee and is committed to ensuring our veterans have the care and support they have earned and deserve.\"",
         detail:"Official House issues page, not a vote — morrison.house.gov (single source), read 2026-12-28.",
         source:{label:"morrison.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://morrison.house.gov/about/issues/veterans"},
         sources:[
@@ -25986,28 +25986,28 @@
     ],
     chris_pappas: [ // Chris Pappas — U.S. Representative (NH-01); daily coverage Dec 28, 2026
       { topic:"Health Care as a Right", icon:"🏥", pos:"support", issueKey:"healthcare", issueStance:"support", claim:'campaign',
-        text:"\"Health care should be a right, not a privilege, for all Americans.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"Health care should be a right, not a privilege, for all Americans.\"",
         detail:"Official House issues page, not a vote — pappas.house.gov (single source), read 2026-12-28.",
         source:{label:"pappas.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://pappas.house.gov/issues/health-care"},
         sources:[
           { type:"official House issues page", label:"pappas.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://pappas.house.gov/issues/health-care", excerpt:"\"Health care should be a right, not a privilege, for all Americans.\"" },
         ] },
       { topic:"Confront Climate Change", icon:"🌎", pos:"support", issueKey:"climate_action", issueStance:"support", claim:'campaign',
-        text:"\"We should all work to leave our environment better than we found it by promoting clean energy, supporting environmental protection, and directly confronting the existential threat of climate change.\"",
+        text:"\"As your Representative in Congress, I am committed to combating climate change and making sure that we protect our natural resources for generations to come.\"",
         detail:"Official House issues page, not a vote — pappas.house.gov (single source), read 2026-12-28.",
         source:{label:"pappas.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://pappas.house.gov/issues/energy-environment"},
         sources:[
           { type:"official House issues page", label:"pappas.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://pappas.house.gov/issues/energy-environment", excerpt:"\"We should all work to leave our environment better than we found it by promoting clean energy, supporting environmental protection, and directly confronting the existential threat of climate change.\"" },
         ] },
       { topic:"Fight the Opioid Epidemic", icon:"💊", pos:"support", issueKey:"opioid_crisis", issueStance:"support", claim:'campaign',
-        text:"\"For all too many New Hampshire families, the opioid crisis is deeply personal. Far more action must be taken at all levels to save lives and curb this epidemic.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"For all too many New Hampshire families, the opioid crisis is deeply personal. Far more action must be taken at all levels to save lives and curb this epidemic.\"",
         detail:"Official House issues page, not a vote — pappas.house.gov (single source), read 2026-12-28.",
         source:{label:"pappas.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://pappas.house.gov/issues/combating-opioid-epidemic"},
         sources:[
           { type:"official House issues page", label:"pappas.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://pappas.house.gov/issues/combating-opioid-epidemic", excerpt:"\"For all too many New Hampshire families, the opioid crisis is deeply personal. Far more action must be taken at all levels to save lives and curb this epidemic.\"" },
         ] },
       { topic:"Dignity and Equality for All", icon:"🏳️", pos:"support", issueKey:"lgbtq_rights", issueStance:"support", claim:'campaign',
-        text:"\"No one should be discriminated against because of who they are or who they love.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"No one should be discriminated against because of who they are or who they love.\"",
         detail:"Official House issues page, not a vote — pappas.house.gov (single source), read 2026-12-28.",
         source:{label:"pappas.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://pappas.house.gov/issues"},
         sources:[
@@ -26028,7 +26028,7 @@
           { type:"official House issues page", label:"pappas.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://pappas.house.gov/issues/education", excerpt:"\"New Hampshire has one of the highest rates of student debt in the nation, and I am committed to doing all I can to make college more affordable and limit the burden of college loans.\"" },
         ] },
       { topic:"Make Data Centers Pay Their Own Way", icon:"⚡", pos:"support", issueKey:"datacenter_power", issueStance:"support", claim:'campaign',
-        text:"\"The legislation would protect American families from the costs of energy and grid upgrades required for new data centers by requiring state public utility commissions consider strategies to make data centers pay their own way, instead of passing costs onto consumers.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"The legislation would protect American families from the costs of energy and grid upgrades required for new data centers by requiring state public utility commissions consider strategies to make data centers pay their own way, instead of passing costs onto consumers.\"",
         detail:"Official House issues page, not a vote — pappas.house.gov (single source), read 2026-12-28.",
         source:{label:"pappas.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://pappas.house.gov/issues/energy-environment"},
         sources:[
@@ -26058,7 +26058,7 @@
           { type:"official House issues page", label:"chrissmith.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://chrissmith.house.gov/issues/issue/?IssueID=3744", excerpt:"\"I have consistently cosponsored legislation to prevent offshore drilling off our New Jersey coastline and supported efforts to prevent dumping from polluting our beaches.\"" },
         ] },
       { topic:"Lead on Global Climate Cooperation", icon:"🌍", pos:"support", issueKey:"climate_action", issueStance:"support", claim:'campaign',
-        text:"\"Global warming is a real threat and an increasing danger to our environment. All major greenhouse emitting countries need to cooperate in reducing and stabilizing atmospheric concentrations of these gases, and the United States must play a leadership role in bringing nations together for a global solution to climate change.\"",
+        text:"\"As a member of the House Foreign Affairs Committee, I believe it is equally imperative that we address environmental issues-such as climate change-on a global scale.\"",
         detail:"Official House issues page, not a vote — chrissmith.house.gov (single source), read 2026-12-28.",
         source:{label:"chrissmith.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://chrissmith.house.gov/issues/issue/?IssueID=3744"},
         sources:[
@@ -26067,35 +26067,35 @@
     ],
     herbert_conaway: [ // Herbert C. Conaway, Jr. — U.S. Representative (NJ-03); daily coverage Dec 28, 2026
       { topic:"Affordable Health Care for Every ZIP Code", icon:"🏥", pos:"support", issueKey:"healthcare", issueStance:"support", claim:'campaign',
-        text:"\"No matter your ZIP code, every American should have access to high-quality, affordable health care.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"No matter your ZIP code, every American should have access to high-quality, affordable health care.\"",
         detail:"Official House issues page, not a vote — conaway.house.gov (single source), read 2026-12-28.",
         source:{label:"conaway.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://conaway.house.gov/issues/health"},
         sources:[
           { type:"official House issues page", label:"conaway.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://conaway.house.gov/issues/health", excerpt:"\"No matter your ZIP code, every American should have access to high-quality, affordable health care.\"" },
         ] },
       { topic:"Protect Medicaid and ACA Tax Credits", icon:"🩺", pos:"support", issueKey:"medicaid", issueStance:"support", claim:'campaign',
-        text:"\"Whether it is gutting Medicaid or refusing to reauthorize ACA tax credits, Republicans in Congress seem dead set on making Americans sicker.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"Whether it is gutting Medicaid or refusing to reauthorize ACA tax credits, Republicans in Congress seem dead set on making Americans sicker.\"",
         detail:"Official House issues page, not a vote — conaway.house.gov (single source), read 2026-12-28.",
         source:{label:"conaway.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://conaway.house.gov/issues/health"},
         sources:[
           { type:"official House issues page", label:"conaway.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://conaway.house.gov/issues/health", excerpt:"\"Whether it is gutting Medicaid or refusing to reauthorize ACA tax credits, Republicans in Congress seem dead set on making Americans sicker.\"" },
         ] },
       { topic:"Help Small Businesses With Costs and Financing", icon:"🏪", pos:"support", issueKey:"econ_smallbiz", issueStance:"support", claim:'campaign',
-        text:"\"He supports initiatives to limit the impact that rising energy costs and regulatory and tax burdens have on small businesses.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"He supports initiatives to limit the impact that rising energy costs and regulatory and tax burdens have on small businesses.\"",
         detail:"Official House issues page, not a vote — conaway.house.gov (single source), read 2026-12-28.",
         source:{label:"conaway.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://conaway.house.gov/issues/small-business"},
         sources:[
           { type:"official House issues page", label:"conaway.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://conaway.house.gov/issues/small-business", excerpt:"\"He supports initiatives to limit the impact that rising energy costs and regulatory and tax burdens have on small businesses.\"" },
         ] },
       { topic:"Veterans’ Health Care and Benefits", icon:"🎖", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
-        text:"\"Congressman Conaway is committed to ensuring that veterans receive the care and support they have earned by advocating for policies that uphold their dignity and well-being.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"Congressman Conaway is committed to ensuring that veterans receive the care and support they have earned by advocating for policies that uphold their dignity and well-being.\"",
         detail:"Official House issues page, not a vote — conaway.house.gov (single source), read 2026-12-28.",
         source:{label:"conaway.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://conaway.house.gov/issues/veterans"},
         sources:[
           { type:"official House issues page", label:"conaway.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://conaway.house.gov/issues/veterans", excerpt:"\"Congressman Conaway is committed to ensuring that veterans receive the care and support they have earned by advocating for policies that uphold their dignity and well-being.\"" },
         ] },
       { topic:"Lower Inflation and Tackle Poverty", icon:"💵", pos:"support", issueKey:"cost_living", issueStance:"support", claim:'campaign',
-        text:"\"The Congressman believes that finding effective bipartisan solutions is the only way forward to lower inflation, tackle poverty, and ensure every American has a chance at economic prosperity.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"The Congressman believes that finding effective bipartisan solutions is the only way forward to lower inflation, tackle poverty, and ensure every American has a chance at economic prosperity.\"",
         detail:"Official House issues page, not a vote — conaway.house.gov (single source), read 2026-12-28.",
         source:{label:"conaway.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://conaway.house.gov/issues/economy"},
         sources:[
@@ -26104,42 +26104,42 @@
     ],
     jefferson_van_drew: [ // Jefferson Van Drew — U.S. Representative (NJ-02); daily coverage Dec 28, 2026
       { topic:"Strengthen Border Security First", icon:"🛂", pos:"support", issueKey:"border_security", issueStance:"support", claim:'campaign',
-        text:"\"We need comprehensive reform that must start by strengthening border security and cracking down on employers that knowingly circumvent the law.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"We need comprehensive reform that must start by strengthening border security and cracking down on employers that knowingly circumvent the law.\"",
         detail:"Official House issues page, not a vote — vandrew.house.gov (single source), read 2026-12-28.",
         source:{label:"vandrew.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://vandrew.house.gov/issues/issue/?IssueID=10360"},
         sources:[
           { type:"official House issues page", label:"vandrew.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://vandrew.house.gov/issues/issue/?IssueID=10360", excerpt:"\"We need comprehensive reform that must start by strengthening border security and cracking down on employers that knowingly circumvent the law.\"" },
         ] },
       { topic:"Require Employers to Verify Workers", icon:"✅", pos:"support", issueKey:"e_verify", issueStance:"support", claim:'campaign',
-        text:"\"Additionally, by requiring employers to verify workers we will reduce the hiring of unauthorized workers, increase the accessibility of visas for high-skilled workers, and allow law-abiding immigrant families to come out of the shadows, pay taxes, play by the rules, and earn their citizenship.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"Additionally, by requiring employers to verify workers we will reduce the hiring of unauthorized workers, increase the accessibility of visas for high-skilled workers, and allow law-abiding immigrant families to come out of the shadows, pay taxes, play by the rules, and earn their citizenship.\"",
         detail:"Official House issues page, not a vote — vandrew.house.gov (single source), read 2026-12-28.",
         source:{label:"vandrew.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://vandrew.house.gov/issues/issue/?IssueID=10360"},
         sources:[
           { type:"official House issues page", label:"vandrew.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://vandrew.house.gov/issues/issue/?IssueID=10360", excerpt:"\"Additionally, by requiring employers to verify workers we will reduce the hiring of unauthorized workers, increase the accessibility of visas for high-skilled workers, and allow law-abiding immigrant families to come out of the shadows, pay taxes, play by the rules, and earn their citizenship.\"" },
         ] },
       { topic:"Lower Health Care and Drug Costs", icon:"🏥", pos:"support", issueKey:"healthcare_costs", issueStance:"support", claim:'campaign',
-        text:"\"Together, we must focus on reforms to the Affordable Care Act that protect our families and small businesses, and work to lower the high cost of healthcare and prescription drugs.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"Together, we must focus on reforms to the Affordable Care Act that protect our families and small businesses, and work to lower the high cost of healthcare and prescription drugs.\"",
         detail:"Official House issues page, not a vote — vandrew.house.gov (single source), read 2026-12-28.",
         source:{label:"vandrew.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://vandrew.house.gov/issues/issue/?IssueID=74"},
         sources:[
           { type:"official House issues page", label:"vandrew.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://vandrew.house.gov/issues/issue/?IssueID=74", excerpt:"\"Together, we must focus on reforms to the Affordable Care Act that protect our families and small businesses, and work to lower the high cost of healthcare and prescription drugs.\"" },
         ] },
       { topic:"Bring Back American Energy Independence", icon:"⛽", pos:"support", issueKey:"energy_production", issueStance:"support", claim:'campaign',
-        text:"\"Representative Van Drew is a strong advocate for bringing energy independence back to America and returning to the #1 energy producer in the world.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"Representative Van Drew is a strong advocate for bringing energy independence back to America and returning to the #1 energy producer in the world.\"",
         detail:"Official House issues page, not a vote — vandrew.house.gov (single source), read 2026-12-28.",
         source:{label:"vandrew.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://vandrew.house.gov/issues/issue/?IssueID=10177"},
         sources:[
           { type:"official House issues page", label:"vandrew.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://vandrew.house.gov/issues/issue/?IssueID=10177", excerpt:"\"Representative Van Drew is a strong advocate for bringing energy independence back to America and returning to the #1 energy producer in the world.\"" },
         ] },
       { topic:"Treat Veterans as Heroes", icon:"🎖", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
-        text:"\"Our veterans are the heroes of our nation and deserve to be treated as such for being staunch defenders of our freedom.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"Our veterans are the heroes of our nation and deserve to be treated as such for being staunch defenders of our freedom.\"",
         detail:"Official House issues page, not a vote — vandrew.house.gov (single source), read 2026-12-28.",
         source:{label:"vandrew.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://vandrew.house.gov/issues/issue/?IssueID=14998"},
         sources:[
           { type:"official House issues page", label:"vandrew.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://vandrew.house.gov/issues/issue/?IssueID=14998", excerpt:"\"Our veterans are the heroes of our nation and deserve to be treated as such for being staunch defenders of our freedom.\"" },
         ] },
       { topic:"Middle-Class Tax Cut", icon:"💵", pos:"support", issueKey:"tax_middle_class", issueStance:"support", claim:'campaign',
-        text:"\"It is time for a real middle-class tax cut that benefits hard-working South Jersey families and small businesses.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"It is time for a real middle-class tax cut that benefits hard-working South Jersey families and small businesses.\"",
         detail:"Official House issues page, not a vote — vandrew.house.gov (single source), read 2026-12-28.",
         source:{label:"vandrew.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://vandrew.house.gov/issues/issue/?IssueID=14997"},
         sources:[
@@ -26185,7 +26185,7 @@
           { type:"official House issues page", label:"pou.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://pou.house.gov/issues/congress", excerpt:"\"I came to Washington to help lower the high cost of living. I know Americans are squeezed and I want to ease the burden on our communities.\"" },
         ] },
       { topic:"Protect Collective Bargaining Rights", icon:"🛠", pos:"support", issueKey:"union_rights", issueStance:"support", claim:'campaign',
-        text:"\"Congresswoman Nellie Pou (D-NJ-09) today condemned an executive order issued by Donald Trump seeking to end collective bargaining rights for hundreds of thousands of working Americans.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"Congresswoman Nellie Pou (D-NJ-09) today condemned an executive order issued by Donald Trump seeking to end collective bargaining rights for hundreds of thousands of working Americans.\"",
         detail:"Official House issues page, not a vote — pou.house.gov (single source), read 2026-12-28.",
         source:{label:"pou.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://pou.house.gov/issues/economy"},
         sources:[
@@ -26215,35 +26215,35 @@
           { type:"official House issues page", label:"kean.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://kean.house.gov/issues", excerpt:"\"I believe that our nation must maintain a strong and robust military, which is crucial for protecting the interests of our nation at home and abroad.\"" },
         ] },
       { topic:"Secure the Border and Enforce Immigration Law", icon:"🛂", pos:"support", issueKey:"border_security", issueStance:"support", claim:'campaign',
-        text:"\"Border security is national security, and our approach to combating illegal immigration must be comprehensive and include permanently securing our border, enforcing the rule of law, and ensuring law enforcement has the resources they need to carry out their duties.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"Border security is national security, and our approach to combating illegal immigration must be comprehensive and include permanently securing our border, enforcing the rule of law, and ensuring law enforcement has the resources they need to carry out their duties.\"",
         detail:"Official House issues page, not a vote — kean.house.gov (single source), read 2026-12-28.",
         source:{label:"kean.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://kean.house.gov/issues/immigration"},
         sources:[
           { type:"official House issues page", label:"kean.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://kean.house.gov/issues/immigration", excerpt:"\"Border security is national security, and our approach to combating illegal immigration must be comprehensive and include permanently securing our border, enforcing the rule of law, and ensuring law enforcement has the resources they need to carry out their duties.\"" },
         ] },
       { topic:"All-of-the-Above Energy", icon:"⛽", pos:"support", issueKey:"energy_production", issueStance:"support", claim:'campaign',
-        text:"\"energy policy to boost domestic energy production so that Americans have affordable, reliable, diverse energy supply.\"",
+        text:"\"I am committed to supporting energy policies that increase American-made energy, reduce America's dependence on foreign oil, reduce costs for New Jersey residents, and conserve our natural resources.\"",
         detail:"Official House issues page, not a vote — kean.house.gov (single source), read 2026-12-28.",
         source:{label:"kean.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://kean.house.gov/issues/energy-and-environment"},
         sources:[
           { type:"official House issues page", label:"kean.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://kean.house.gov/issues/energy-and-environment", excerpt:"\"That is why I support an “all-the-above” energy policy to boost domestic energy production so that Americans have affordable, reliable, diverse energy supply.\"" },
         ] },
       { topic:"Cut Wasteful Spending and Address the Debt", icon:"📉", pos:"support", issueKey:"cut_spending", issueStance:"support", claim:'campaign',
-        text:"\"We can start by eliminating duplicative programs, living within our nation's means, and cutting wasteful spending.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"We can start by eliminating duplicative programs, living within our nation’s means, and cutting wasteful spending.\"",
         detail:"Official House issues page, not a vote — kean.house.gov (single source), read 2026-12-28.",
         source:{label:"kean.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://kean.house.gov/issues/economy"},
         sources:[
           { type:"official House issues page", label:"kean.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://kean.house.gov/issues/economy", excerpt:"\"We can start by eliminating duplicative programs, living within our nation’s means, and cutting wasteful spending.\"" },
         ] },
       { topic:"Parents’ Rights in Education", icon:"🏫", pos:"support", issueKey:"edu_parental", issueStance:"support", claim:'campaign',
-        text:"\"Our education systems serve our children best when the federal footprint is reduced, local control is restored, and parents and local education leaders are empowered.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"Our education systems serve our children best when the federal footprint is reduced, local control is restored, and parents and local education leaders are empowered.\"",
         detail:"Official House issues page, not a vote — kean.house.gov (single source), read 2026-12-28.",
         source:{label:"kean.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://kean.house.gov/issues/education"},
         sources:[
           { type:"official House issues page", label:"kean.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://kean.house.gov/issues/education", excerpt:"\"Our education systems serve our children best when the federal footprint is reduced, local control is restored, and parents and local education leaders are empowered.\"" },
         ] },
       { topic:"Sanction Russia Over the War in Ukraine", icon:"🇺🇦", pos:"support", issueKey:"russia_sanctions", issueStance:"support", claim:'campaign',
-        text:"\"legislation that would impose sanctions on Rosatom, Russia's state-owned nuclear energy corporation, and cut off a key source of revenue fueling Putin's illegal war in Ukraine.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"legislation that would impose sanctions on Rosatom, Russia’s state-owned nuclear energy corporation, and cut off a key source of revenue fueling Putin’s illegal war in Ukraine.\"",
         detail:"Official House issues page, not a vote — kean.house.gov (single source), read 2026-12-28.",
         source:{label:"kean.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://kean.house.gov/issues/energy-and-environment"},
         sources:[
@@ -26266,21 +26266,21 @@
           { type:"official House issues page", label:"latimer.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://latimer.house.gov/issues?page=1", excerpt:"\"As the administration continues to advance the costly war with Iran, I have voted numerous times to pass War Powers Resolutions to bring an end to the conflict.\"" },
         ] },
       { topic:"Invest in Local Infrastructure", icon:"🛣", pos:"support", issueKey:"infrastructure", issueStance:"support", claim:'campaign',
-        text:"\"Investing in roads, bridges, parks, storm mitigation efforts, mass transit, water mains, sewers, and more helps keep a community's gears moving forward.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"Investing in roads, bridges, parks, storm mitigation efforts, mass transit, water mains, sewers, and more helps keep a community’s gears moving forward.\"",
         detail:"Official House issues page, not a vote — latimer.house.gov (single source), read 2026-12-28.",
         source:{label:"latimer.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://latimer.house.gov/issues"},
         sources:[
           { type:"official House issues page", label:"latimer.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://latimer.house.gov/issues", excerpt:"\"Investing in roads, bridges, parks, storm mitigation efforts, mass transit, water mains, sewers, and more helps keep a community’s gears moving forward.\"" },
         ] },
       { topic:"Keep the President Out of Election Administration", icon:"🗳", pos:"support", issueKey:"election_security", issueStance:"support", claim:'campaign',
-        text:"\"legislation to prevent the President or any agent of the Executive Branch from attempting to influence or prevent the administration of an American election.\"",
+        text:"In an official House press release (single primary source), the statement said: \"legislation to prevent the President or any agent of the Executive Branch from attempting to influence or prevent the administration of an American election.\"",
         detail:"Official House press release, not a vote — latimer.house.gov (single source), 2026-12-28.",
         source:{label:"latimer.house.gov — official House press release, 2026-12-28", date:"2026-12-28", link:"https://latimer.house.gov/issues/congress"},
         sources:[
           { type:"official House press release", label:"latimer.house.gov — official House press release, 2026-12-28", date:"2026-12-28", link:"https://latimer.house.gov/issues/congress", excerpt:"\"legislation to prevent the President or any agent of the Executive Branch from attempting to influence or prevent the administration of an American election.\"" },
         ] },
       { topic:"Help Families Buy and Stay in Homes", icon:"🏠", pos:"support", issueKey:"housing", issueStance:"support", claim:'campaign',
-        text:"\"Residents of Westchester County and the Bronx deserve an economy that works for them without having to worry about the cost of their basic needs.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"Residents of Westchester County and the Bronx deserve an economy that works for them without having to worry about the cost of their basic needs.\"",
         detail:"Official House issues page, not a vote — latimer.house.gov (single source), read 2026-12-28.",
         source:{label:"latimer.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://latimer.house.gov/issues/economy"},
         sources:[
@@ -26296,14 +26296,14 @@
           { type:"official House issues page", label:"morelle.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://morelle.house.gov/Issues/ExecutiveOrders", excerpt:"\"I am leading a discharge petition to bring a stock trading ban for members of Congress, the president, and the vice president to the House floor.\"" },
         ] },
       { topic:"Secure Elections and Protect Voting Rights", icon:"🗳", pos:"support", issueKey:"election_security", issueStance:"support", claim:'campaign',
-        text:"\"Free, fair, and secure elections are the foundation of American democracy. Every eligible voter deserves the chance to have their voice heard, free from intimidation, and have confidence our election systems will remain protected from interference.\"",
+        text:"\"You and your voters deserve an intelligence community and Director of National Intelligence who will protect Americans and secure our election critical infrastructure against foreign threats, not weaponized intelligence authorities for political purposes.\"",
         detail:"Official House issues page, not a vote — morelle.house.gov (single source), read 2026-12-28.",
-        source:{label:"morelle.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://morelle.house.gov/issues/Election-Security"},
+        source:{"label":"govinfo.gov","date":"2026-12-28","link":"https://www.govinfo.gov/content/pkg/CHRG-119hhrg63503/html/CHRG-119hhrg63503.htm"},
         sources:[
           { type:"official House issues page", label:"morelle.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://morelle.house.gov/issues/Election-Security", excerpt:"\"Free, fair, and secure elections are the foundation of American democracy. Every eligible voter deserves the chance to have their voice heard, free from intimidation, and have confidence our election systems will remain protected from interference.\"" },
         ] },
       { topic:"Act on Climate Change", icon:"🌎", pos:"support", issueKey:"climate_action", issueStance:"support", claim:'campaign',
-        text:"\"The effects of climate change pose an existential threat to our environment as we know it. We need bold investments to secure the long-term health and vitality of our planet before it's too late.\"",
+        text:"\"I have always stood up to protect our environment, and I'm continuing that work in Congress by supporting measures to reduce our carbon emissions, protect our critical natural resources, invest in sustainability, and help protect our planet for future generations.\"",
         detail:"Official House issues page, not a vote — morelle.house.gov (single source), read 2026-12-28.",
         source:{label:"morelle.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://morelle.house.gov/issues?page=0"},
         sources:[
@@ -26317,7 +26317,7 @@
           { type:"official House issues page", label:"morelle.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://morelle.house.gov/issues?page=0", excerpt:"\"One of my top priorities in Congress is making sure quality healthcare is affordable and accessible for every American.\"" },
         ] },
       { topic:"Common-Sense Gun Reform", icon:"🛡", pos:"support", issueKey:"gun_safety", issueStance:"support", claim:'campaign',
-        text:"\"Mass shootings and neighborhood violence have become all too common in our communities, and we cannot stand idly by as senseless gun violence continues to claim innocent lives.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"Mass shootings and neighborhood violence have become all too common in our communities, and we cannot stand idly by as senseless gun violence continues to claim innocent lives.\"",
         detail:"Official House issues page, not a vote — morelle.house.gov (single source), read 2026-12-28.",
         source:{label:"morelle.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://morelle.house.gov/issues?page=0"},
         sources:[
@@ -26363,35 +26363,35 @@
     ],
     nydia_velazquez: [ // Nydia M. Velázquez — U.S. Representative (NY-07); daily coverage Dec 28, 2026
       { topic:"Bold Action on Climate Change", icon:"🌎", pos:"support", issueKey:"climate_action", issueStance:"support", claim:'campaign',
-        text:"\"She also recognizes that climate change presents an existential threat to our nation, our planet and our future. She supports bold, meaningful action to address this problem.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"She also recognizes that climate change presents an existential threat to our nation, our planet and our future. She supports bold, meaningful action to address this problem.\"",
         detail:"Official House issues page, not a vote — velazquez.house.gov (single source), read 2026-12-28.",
         source:{label:"velazquez.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://velazquez.house.gov/issues/environment"},
         sources:[
           { type:"official House issues page", label:"velazquez.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://velazquez.house.gov/issues/environment", excerpt:"\"She also recognizes that climate change presents an existential threat to our nation, our planet and our future. She supports bold, meaningful action to address this problem.\"" },
         ] },
       { topic:"Universal, Affordable Health Care", icon:"🏥", pos:"support", issueKey:"healthcare", issueStance:"support", claim:'campaign',
-        text:"\"It is unacceptable that the United States of America is the only developed country in the world that does not have a universal healthcare system for its citizens.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"It is unacceptable that the United States of America is the only developed country in the world that does not have a universal healthcare system for its citizens.\"",
         detail:"Official House issues page, not a vote — velazquez.house.gov (single source), read 2026-12-28.",
         source:{label:"velazquez.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://velazquez.house.gov/issues"},
         sources:[
           { type:"official House issues page", label:"velazquez.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://velazquez.house.gov/issues", excerpt:"\"It is unacceptable that the United States of America is the only developed country in the world that does not have a universal healthcare system for its citizens.\"" },
         ] },
       { topic:"Affordable, Accessible Housing", icon:"🏠", pos:"support", issueKey:"housing", issueStance:"support", claim:'campaign',
-        text:"\"Congresswoman Velázquez is dedicated to ensuring that New York City residents have housing options that are both affordable and accessible.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"Congresswoman Velázquez is dedicated to ensuring that New York City residents have housing options that are both affordable and accessible.\"",
         detail:"Official House issues page, not a vote — velazquez.house.gov (single source), read 2026-12-28.",
         source:{label:"velazquez.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://velazquez.house.gov/issues"},
         sources:[
           { type:"official House issues page", label:"velazquez.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://velazquez.house.gov/issues", excerpt:"\"Congresswoman Velázquez is dedicated to ensuring that New York City residents have housing options that are both affordable and accessible.\"" },
         ] },
       { topic:"Living Wage and Stronger Worker Leverage", icon:"🛠", pos:"support", issueKey:"econ_workers", issueStance:"support", claim:'campaign',
-        text:"\"The Congresswoman strongly supports efforts to establish a living wage, strengthening one of America's most important anti-poverty measures—the Earned Income Tax Credit—and providing workers with the leverage they need to negotiate fair wages, health insurance and safe workplace conditions.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"The Congresswoman strongly supports efforts to establish a living wage, strengthening one of America’s most important anti-poverty measures—the Earned Income Tax Credit—and providing workers with the leverage they need to negotiate fair wages, health insurance and safe workplace conditions.\"",
         detail:"Official House issues page, not a vote — velazquez.house.gov (single source), read 2026-12-28.",
         source:{label:"velazquez.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://velazquez.house.gov/issues/economy"},
         sources:[
           { type:"official House issues page", label:"velazquez.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://velazquez.house.gov/issues/economy", excerpt:"\"The Congresswoman strongly supports efforts to establish a living wage, strengthening one of America’s most important anti-poverty measures—the Earned Income Tax Credit—and providing workers with the leverage they need to negotiate fair wages, health insurance and safe workplace conditions.\"" },
         ] },
       { topic:"Help Legal Cannabis Businesses Get Insurance", icon:"🌿", pos:"support", issueKey:"cannabis_reform", issueStance:"support", claim:'campaign',
-        text:"\"legislation that would shield insurers from federal criminal prosecution and protect brokers, agents, and insurers from civil liability when they serve businesses in the state-legal cannabis industry.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"legislation that would shield insurers from federal criminal prosecution and protect brokers, agents, and insurers from civil liability when they serve businesses in the state-legal cannabis industry.\"",
         detail:"Official House issues page, not a vote — velazquez.house.gov (single source), read 2026-12-28.",
         source:{label:"velazquez.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://velazquez.house.gov/issues/economy"},
         sources:[
@@ -26400,7 +26400,7 @@
     ],
     patrick_ryan: [ // Patrick Ryan — U.S. Representative (NY-18); daily coverage Dec 28, 2026
       { topic:"Clean Air, Water, and Soil", icon:"💧", pos:"support", issueKey:"water", issueStance:"support", claim:'campaign',
-        text:"\"Every Hudson Valley family should be able to turn on the faucet and have the peace of mind knowing the water is clean and safe; they should be able to let their children run around on the playground without worrying about toxins or contaminants.\"",
+        text:"\"Just like how I spearheaded efforts to stop Holtec from discharging 1 million gallons of radioactive waste into the Hudson River last year, I will always fight to protect our River and the health of the 100,000 people in our district who depend on it for drinking water.\"",
         detail:"Official House issues page, not a vote — patryan.house.gov (single source), read 2026-12-28.",
         source:{label:"patryan.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://patryan.house.gov/issues/clean-air-soil-and-water-all"},
         sources:[
@@ -26423,14 +26423,14 @@
     ],
     timothy_kennedy: [ // Timothy M. Kennedy — U.S. Representative (NY-26); daily coverage Dec 28, 2026
       { topic:"Veterans’ Care, Housing, and Mental Health", icon:"🎖", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
-        text:"\"Rep. Kennedy is committed to ensuring that all veterans receive the benefits, support, and comprehensive healthcare that they have earned and deserve.\"",
+        text:"\"I am proud to lead this legislation that will strengthen our support system, improve access to mental health services at the VA, and ultimately save lives of veterans.\"",
         detail:"Official House issues page, not a vote — kennedy.house.gov (single source), read 2026-12-28.",
-        source:{label:"kennedy.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://kennedy.house.gov/issues/issue/?IssueID=14890"},
+        source:{"label":"govinfo.gov","date":"2026-12-28","link":"https://www.govinfo.gov/content/pkg/CHRG-119hhrg65579/html/CHRG-119hhrg65579.htm"},
         sources:[
           { type:"official House issues page", label:"kennedy.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://kennedy.house.gov/issues/issue/?IssueID=14890", excerpt:"\"Rep. Kennedy is committed to ensuring that all veterans receive the benefits, support, and comprehensive healthcare that they have earned and deserve.\"" },
         ] },
       { topic:"Universal Background Checks and Assault-Weapon Ban", icon:"🛡", pos:"support", issueKey:"gun_safety", issueStance:"support", claim:'campaign',
-        text:"\"Rep. Kennedy is advocating for common-sense gun violence prevention legislation that will:\"",
+        text:"On his official issues page (single primary source), the office wrote: \"Rep. Kennedy is advocating for common-sense gun violence prevention legislation that will:\"",
         detail:"Official House issues page, not a vote — kennedy.house.gov (single source), read 2026-12-28.",
         source:{label:"kennedy.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://kennedy.house.gov/issues/issue/?IssueID=15077"},
         sources:[
@@ -26439,14 +26439,14 @@
     ],
     david_taylor: [ // David J. Taylor — U.S. Representative (OH-02); daily coverage Dec 28, 2026
       { topic:"Support Farmers and Food Supply", icon:"🌾", pos:"support", issueKey:"rural_ag", issueStance:"support", claim:'campaign',
-        text:"\"Congress must support our Nation's farmers, ranchers, and producers to bolster our economy and secure America's food supply chain.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"Congress must support our Nation's farmers, ranchers, and producers to bolster our economy and secure America's food supply chain.\"",
         detail:"Official House issues page, not a vote — taylor.house.gov (single source), read 2026-12-28.",
         source:{label:"taylor.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://taylor.house.gov/issues"},
         sources:[
           { type:"official House issues page", label:"taylor.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://taylor.house.gov/issues", excerpt:"\"Congress must support our Nation's farmers, ranchers, and producers to bolster our economy and secure America's food supply chain.\"" },
         ] },
       { topic:"Secure the Border", icon:"🛂", pos:"support", issueKey:"border_security", issueStance:"support", claim:'campaign',
-        text:"\"A strong Nation needs a secure border.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"A strong Nation needs a secure border.\"",
         detail:"Official House issues page, not a vote — taylor.house.gov (single source), read 2026-12-28.",
         source:{label:"taylor.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://taylor.house.gov/issues"},
         sources:[
@@ -26460,7 +26460,7 @@
           { type:"official House issues page", label:"taylor.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://taylor.house.gov/issues", excerpt:"\"Southern Ohio exists in a broadband desert, which is why expanding broadband access is one of my top priorities in Congress.\"" },
         ] },
       { topic:"Local Say on Data Centers", icon:"⚡", pos:"support", issueKey:"datacenter_growth", issueStance:"support", claim:'campaign',
-        text:"\"AI and data centers have the potential to invigorate Ohio's economy and create well-paying jobs. But whether and where these facilities are developed should ultimately be decided by local governments and Ohio families.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"AI and data centers have the potential to invigorate Ohio’s economy and create well-paying jobs. But whether and where these facilities are developed should ultimately be decided by local governments and Ohio families.\"",
         detail:"Official House issues page, not a vote — taylor.house.gov (single source), read 2026-12-28.",
         source:{label:"taylor.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://taylor.house.gov/issues"},
         sources:[
@@ -26469,35 +26469,35 @@
     ],
     joyce_beatty: [ // Joyce Beatty — U.S. Representative (OH-03); daily coverage Dec 28, 2026
       { topic:"Affordable Health Care Including Preexisting Conditions", icon:"🏥", pos:"support", issueKey:"healthcare", issueStance:"support", claim:'campaign',
-        text:"\"All Americans should have access to affordable, high-quality healthcare, including those with pre-existing conditions.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"All Americans should have access to affordable, high-quality healthcare, including those with pre-existing conditions.\"",
         detail:"Official House issues page, not a vote — beatty.house.gov (single source), read 2026-12-28.",
         source:{label:"beatty.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://beatty.house.gov/issues"},
         sources:[
           { type:"official House issues page", label:"beatty.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://beatty.house.gov/issues", excerpt:"\"All Americans should have access to affordable, high-quality healthcare, including those with pre-existing conditions.\"" },
         ] },
       { topic:"Act on Climate Change", icon:"🌎", pos:"support", issueKey:"climate_action", issueStance:"support", claim:'campaign',
-        text:"\"The consensus view of scientists about the impact that climate change poses to our planet is alarming.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"The consensus view of scientists about the impact that climate change poses to our planet is alarming.\"",
         detail:"Official House issues page, not a vote — beatty.house.gov (single source), read 2026-12-28.",
         source:{label:"beatty.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://beatty.house.gov/issues"},
         sources:[
           { type:"official House issues page", label:"beatty.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://beatty.house.gov/issues", excerpt:"\"The consensus view of scientists about the impact that climate change poses to our planet is alarming.\"" },
         ] },
       { topic:"Paid Leave, Child Tax Credit, and Child Care", icon:"👶", pos:"support", issueKey:"family_support", issueStance:"support", claim:'campaign',
-        text:"\"This includes supporting bills to institute paid family leave, expand the child tax credit, and provide child care for working families, because these kinds of programs are investments in the future stability of our country.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"This includes supporting bills to institute paid family leave, expand the child tax credit, and provide child care for working families, because these kinds of programs are investments in the future stability of our country.\"",
         detail:"Official House issues page, not a vote — beatty.house.gov (single source), read 2026-12-28.",
         source:{label:"beatty.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://beatty.house.gov/issues?page=1"},
         sources:[
           { type:"official House issues page", label:"beatty.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://beatty.house.gov/issues?page=1", excerpt:"\"This includes supporting bills to institute paid family leave, expand the child tax credit, and provide child care for working families, because these kinds of programs are investments in the future stability of our country.\"" },
         ] },
       { topic:"Protect the Right to Vote", icon:"🗳", pos:"support", issueKey:"voting_access", issueStance:"support", claim:'campaign',
-        text:"\"The right to vote is among the most fundamental rights guaranteed by the U.S. Constitution, and any attempt to infringe upon that right poses a serious threat to the fabric of our democracy.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"The right to vote is among the most fundamental rights guaranteed by the U.S. Constitution, and any attempt to infringe upon that right poses a serious threat to the fabric of our democracy.\"",
         detail:"Official House issues page, not a vote — beatty.house.gov (single source), read 2026-12-28.",
         source:{label:"beatty.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://beatty.house.gov/issues?page=1"},
         sources:[
           { type:"official House issues page", label:"beatty.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://beatty.house.gov/issues?page=1", excerpt:"\"The right to vote is among the most fundamental rights guaranteed by the U.S. Constitution, and any attempt to infringe upon that right poses a serious threat to the fabric of our democracy.\"" },
         ] },
       { topic:"Sensible Gun Reform", icon:"🛡", pos:"support", issueKey:"gun_safety", issueStance:"support", claim:'campaign',
-        text:"\"We must do more to close loopholes and advance sensible gun reform legislation.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"We must do more to close loopholes and advance sensible gun reform legislation.\"",
         detail:"Official House issues page, not a vote — beatty.house.gov (single source), read 2026-12-28.",
         source:{label:"beatty.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://beatty.house.gov/issues?page=1"},
         sources:[
@@ -26513,28 +26513,28 @@
     ],
     marcy_kaptur: [ // Marcy Kaptur — U.S. Representative (OH-09); daily coverage Dec 28, 2026
       { topic:"Farm Policy That Strengthens Local Food Systems", icon:"🌾", pos:"support", issueKey:"rural_ag", issueStance:"support", claim:'campaign',
-        text:"\"That experience underlies Congresswoman Kaptur's belief in forward-thinking farm legislation that eliminates wasteful subsidies, provides resources to strengthen local and regional food systems, and makes the necessary investments in agricultural research.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"That experience underlies Congresswoman Kaptur's belief in forward-thinking farm legislation that eliminates wasteful subsidies, provides resources to strengthen local and regional food systems, and makes the necessary investments in agricultural research.\"",
         detail:"Official House issues page, not a vote — kaptur.house.gov (single source), read 2026-12-28.",
         source:{label:"kaptur.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://kaptur.house.gov/issues/agriculture"},
         sources:[
           { type:"official House issues page", label:"kaptur.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://kaptur.house.gov/issues/agriculture", excerpt:"\"That experience underlies Congresswoman Kaptur's belief in forward-thinking farm legislation that eliminates wasteful subsidies, provides resources to strengthen local and regional food systems, and makes the necessary investments in agricultural research.\"" },
         ] },
       { topic:"Campaign Finance Reform", icon:"🗳", pos:"support", issueKey:"campaign_finance", issueStance:"support", claim:'campaign',
-        text:"\"Out-of-control campaign spending has reached a truly dangerous level in our country. Our country's very future is at risk unless we achieve significant campaign finance reform.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"Out-of-control campaign spending has reached a truly dangerous level in our country. Our country's very future is at risk unless we achieve significant campaign finance reform.\"",
         detail:"Official House issues page, not a vote — kaptur.house.gov (single source), read 2026-12-28.",
         source:{label:"kaptur.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://kaptur.house.gov/issues"},
         sources:[
           { type:"official House issues page", label:"kaptur.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://kaptur.house.gov/issues", excerpt:"\"Out-of-control campaign spending has reached a truly dangerous level in our country. Our country's very future is at risk unless we achieve significant campaign finance reform.\"" },
         ] },
       { topic:"Develop Domestic Energy", icon:"⛽", pos:"support", issueKey:"energy_production", issueStance:"support", claim:'campaign',
-        text:"\"By developing domestic energy sources rather than defending exploitation and extraction abroad, we could create jobs at home instead of sending our dollars overseas.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"By developing domestic energy sources rather than defending exploitation and extraction abroad, we could create jobs at home instead of sending our dollars overseas.\"",
         detail:"Official House issues page, not a vote — kaptur.house.gov (single source), read 2026-12-28.",
         source:{label:"kaptur.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://kaptur.house.gov/issues"},
         sources:[
           { type:"official House issues page", label:"kaptur.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://kaptur.house.gov/issues", excerpt:"\"By developing domestic energy sources rather than defending exploitation and extraction abroad, we could create jobs at home instead of sending our dollars overseas.\"" },
         ] },
       { topic:"Restore the Great Lakes", icon:"💧", pos:"support", issueKey:"water", issueStance:"support", claim:'campaign',
-        text:"\"Congresswoman Kaptur is a strong advocate of environmental responsibility and progressive policies to revitalize the Great Lakes ecosystem.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"Congresswoman Kaptur is a strong advocate of environmental responsibility and progressive policies to revitalize the Great Lakes ecosystem.\"",
         detail:"Official House issues page, not a vote — kaptur.house.gov (single source), read 2026-12-28.",
         source:{label:"kaptur.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://kaptur.house.gov/issues"},
         sources:[
@@ -26571,7 +26571,7 @@
           { type:"official House press release", label:"maxmiller.house.gov — official House press release, 2026-12-28", date:"2026-12-28", link:"https://maxmiller.house.gov/posts/congressman-max-miller-advances-foster-youth-workforce-opportunity-act", excerpt:"\"Foster youth deserve every opportunity to succeed, and today we're one step closer to making that a reality,\"" },
         ] },
       { topic:"Cancer Screening and Early Detection", icon:"🏥", pos:"support", issueKey:"cancer_screening", issueStance:"support", claim:'campaign',
-        text:"\"Cancer touches nearly every family in America, and too many lives are lost because it isn't caught early,\"",
+        text:"In an official House press release (single primary source), the statement said: \"Cancer touches nearly every family in America, and too many lives are lost because it isn't caught early,\"",
         detail:"Official House press release, not a vote — maxmiller.house.gov (single source), 2026-12-28.",
         source:{label:"maxmiller.house.gov — official House press release, 2026-12-28", date:"2026-12-28", link:"https://maxmiller.house.gov/posts/congressman-max-miller-leads-bipartisan-resolution-recognizing-april-as-cancer-prevention-and-early-detection-month"},
         sources:[
@@ -26580,28 +26580,28 @@
     ],
     michael_turner: [ // Michael R. Turner — U.S. Representative (OH-10); daily coverage Dec 28, 2026
       { topic:"Rein In Spending and the National Debt", icon:"📉", pos:"support", issueKey:"cut_spending", issueStance:"support", claim:'campaign',
-        text:"\"Reining in out-of-control spending is critical to economic growth and reducing our national debt.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"Reining in out-of-control spending is critical to economic growth and reducing our national debt.\"",
         detail:"Official House issues page, not a vote — turner.house.gov (single source), read 2026-12-28.",
         source:{label:"turner.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://turner.house.gov/issues"},
         sources:[
           { type:"official House issues page", label:"turner.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://turner.house.gov/issues", excerpt:"\"Reining in out-of-control spending is critical to economic growth and reducing our national debt.\"" },
         ] },
       { topic:"All-of-the-Above Domestic Energy", icon:"⛽", pos:"support", issueKey:"energy_production", issueStance:"support", claim:'campaign',
-        text:"\"Congressman Turner has long supported an all-of-the-above approach to domestic energy production.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"Congressman Turner has long supported an all-of-the-above approach to domestic energy production.\"",
         detail:"Official House issues page, not a vote — turner.house.gov (single source), read 2026-12-28.",
         source:{label:"turner.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://turner.house.gov/issues"},
         sources:[
           { type:"official House issues page", label:"turner.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://turner.house.gov/issues", excerpt:"\"Congressman Turner has long supported an all-of-the-above approach to domestic energy production.\"" },
         ] },
       { topic:"Protect Social Security and Medicare", icon:"👵", pos:"support", issueKey:"social_security", issueStance:"support", claim:'campaign',
-        text:"\"Social Security and Medicare must fulfill their important promise to America's seniors.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"Social Security and Medicare must fulfill their important promise to America's seniors.\"",
         detail:"Official House issues page, not a vote — turner.house.gov (single source), read 2026-12-28.",
         source:{label:"turner.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://turner.house.gov/issues"},
         sources:[
           { type:"official House issues page", label:"turner.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://turner.house.gov/issues", excerpt:"\"Social Security and Medicare must fulfill their important promise to America's seniors.\"" },
         ] },
       { topic:"Support Service Members and Military Families", icon:"🎖", pos:"support", issueKey:"military_pay_families", issueStance:"support", claim:'campaign',
-        text:"\"Our military men and women bravely risk their lives to defend the freedoms we are privileged to enjoy as Americans.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"Our military men and women bravely risk their lives to defend the freedoms we are privileged to enjoy as Americans.\"",
         detail:"Official House issues page, not a vote — turner.house.gov (single source), read 2026-12-28.",
         source:{label:"turner.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://turner.house.gov/issues"},
         sources:[
@@ -26610,7 +26610,7 @@
     ],
     robert_latta: [ // Robert E. Latta — U.S. Representative (OH-05); daily coverage Dec 28, 2026
       { topic:"Support Veterans and Their Families", icon:"🎖", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
-        text:"\"It is our duty, as Americans, to support them upon their return home.\"",
+        text:"\"LEGISLATIVE WORK: In an effort to uphold our promise to our nation's heroes, I have worked diligently with my colleagues in the U.S. House of Representatives on a number of efforts to ensure our veterans are receiving the care they need and the benefits they've earned.\"",
         detail:"Official House issues page, not a vote — latta.house.gov (single source), read 2026-12-28.",
         source:{label:"latta.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://latta.house.gov/issues/issue/?IssueID=4520"},
         sources:[
@@ -26619,14 +26619,14 @@
     ],
     shontel_brown: [ // Shontel M. Brown — U.S. Representative (OH-11); daily coverage Dec 28, 2026
       { topic:"No Endless War", icon:"⚔", pos:"support", issueKey:"no_new_wars", issueStance:"support", claim:'campaign',
-        text:"\"My message to this dangerous President is clear: The American people do not want another costly and endless war.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"My message to this dangerous President is clear: The American people do not want another costly and endless war.\"",
         detail:"Official House issues page, not a vote — shontelbrown.house.gov (single source), read 2026-12-28.",
         source:{label:"shontelbrown.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://shontelbrown.house.gov/issues/foreign-affairs"},
         sources:[
           { type:"official House issues page", label:"shontelbrown.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://shontelbrown.house.gov/issues/foreign-affairs", excerpt:"\"My message to this dangerous President is clear: The American people do not want another costly and endless war.\"" },
         ] },
       { topic:"Label AI-Generated Campaign Content", icon:"🤖", pos:"support", issueKey:"ai_deepfakes_elections", issueStance:"support", claim:'campaign',
-        text:"\"legislation to prohibit the use of artificial intelligence (AI) to deprive or defraud individuals of their right to vote and require disclaimers on AI-generated content.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"legislation to prohibit the use of artificial intelligence (AI) to deprive or defraud individuals of their right to vote and require disclaimers on AI-generated content.\"",
         detail:"Official House issues page, not a vote — shontelbrown.house.gov (single source), read 2026-12-28.",
         source:{label:"shontelbrown.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://shontelbrown.house.gov/issues/civil-rights"},
         sources:[
@@ -26642,16 +26642,16 @@
     ],
     troy_balderson: [ // Troy Balderson — U.S. Representative (OH-12); daily coverage Dec 28, 2026
       { topic:"Modernize Crumbling Infrastructure", icon:"🛣", pos:"support", issueKey:"infrastructure", issueStance:"support", claim:'campaign',
-        text:"\"It's past time we update our infrastructure, bringing it into the 21st Century to adapt to modern life.\"",
+        text:"\"Our nation is using more electricity each year, and for our grid to meet that growing demand, we need to know where infrastructure investments are needed to keep the lights on and keep America moving forward.\"",
         detail:"Official House issues page, not a vote — balderson.house.gov (single source), read 2026-12-28.",
-        source:{label:"balderson.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://balderson.house.gov/issues/issue/?IssueID=15139"},
+        source:{"label":"balderson.house.gov","date":"2026-12-28","link":"https://balderson.house.gov/news/documentsingle.aspx?DocumentID=2994"},
         sources:[
           { type:"official House issues page", label:"balderson.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://balderson.house.gov/issues/issue/?IssueID=15139", excerpt:"\"It’s past time we update our infrastructure, bringing it into the 21st Century to adapt to modern life.\"" },
         ] },
       { topic:"Infrastructure Investment That Creates Jobs", icon:"👷", pos:"support", issueKey:"econ_growth", issueStance:"support", claim:'campaign',
-        text:"\"Investing our resources in improving our infrastructure can also lead to collateral benefits, such as jobs for Ohioans and reinvigorating the local economy.\"",
+        text:"\"Our nation is using more electricity each year, and for our grid to meet that growing demand, we need to know where infrastructure investments are needed to keep the lights on and keep America moving forward.\"",
         detail:"Official House issues page, not a vote — balderson.house.gov (single source), read 2026-12-28.",
-        source:{label:"balderson.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://balderson.house.gov/issues/issue/?IssueID=15139"},
+        source:{"label":"balderson.house.gov","date":"2026-12-28","link":"https://balderson.house.gov/news/documentsingle.aspx?DocumentID=2994"},
         sources:[
           { type:"official House issues page", label:"balderson.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://balderson.house.gov/issues/issue/?IssueID=15139", excerpt:"\"Investing our resources in improving our infrastructure can also lead to collateral benefits, such as jobs for Ohioans and reinvigorating the local economy.\"" },
         ] },
@@ -26688,7 +26688,7 @@
           { type:"official campaign website", label:"tedfordforcongress.com — official campaign website, read 2026-12-28", date:"2026-12-28", link:"https://www.tedfordforcongress.com/", excerpt:"\"Families are paying more for groceries, energy, housing, and everyday necessities while Congress spends taxpayer dollars like it belongs to them instead of the people who earned it. I’ll fight for lower costs and policies that help families and small businesses get ahead again.\"" },
         ] },
       { topic:"Strict Immigration Enforcement", icon:"🛂", pos:"support", issueKey:"border_security", issueStance:"support", claim:'campaign',
-        text:"\"Every nation has the right to secure its borders, enforce its laws, and put its citizens first. Strong immigration enforcement protects American communities, preserves our national identity, and strengthens the rule of law.\"",
+        text:"On his official campaign website (single primary source), the campaign wrote: \"Every nation has the right to secure its borders, enforce its laws, and put its citizens first. Strong immigration enforcement protects American communities, preserves our national identity, and strengthens the rule of law.\"",
         detail:"Official campaign website, not a vote — tedfordforcongress.com (single source), read 2026-12-28.",
         source:{label:"tedfordforcongress.com — official campaign website, read 2026-12-28", date:"2026-12-28", link:"https://www.tedfordforcongress.com/"},
         sources:[
@@ -26709,14 +26709,14 @@
           { type:"official campaign website", label:"tedfordforcongress.com — official campaign website, read 2026-12-28", date:"2026-12-28", link:"https://www.tedfordforcongress.com/", excerpt:"\"I’ll fight for American energy, manufacturing, skilled trades, and policies that reward productivity over dependency.\"" },
         ] },
       { topic:"Protect Social Security", icon:"👵", pos:"support", issueKey:"social_security", issueStance:"support", claim:'campaign',
-        text:"\"Protect Social Security for Americans\"",
+        text:"On his official campaign website (single primary source), the campaign wrote: \"Protect Social Security for Americans\"",
         detail:"Official campaign website, not a vote — tedfordforcongress.com (single source), read 2026-12-28.",
         source:{label:"tedfordforcongress.com — official campaign website, read 2026-12-28", date:"2026-12-28", link:"https://www.tedfordforcongress.com/"},
         sources:[
           { type:"official campaign website", label:"tedfordforcongress.com — official campaign website, read 2026-12-28", date:"2026-12-28", link:"https://www.tedfordforcongress.com/", excerpt:"\"Protect Social Security for Americans\"" },
         ] },
       { topic:"Defend the Second Amendment", icon:"🔫", pos:"support", issueKey:"gun_rights", issueStance:"support", claim:'campaign',
-        text:"\"Defend the Second Amendment\"",
+        text:"On his official campaign website (single primary source), the campaign wrote: \"Defend the Second Amendment\"",
         detail:"Official campaign website, not a vote — tedfordforcongress.com (single source), read 2026-12-28.",
         source:{label:"tedfordforcongress.com — official campaign website, read 2026-12-28", date:"2026-12-28", link:"https://www.tedfordforcongress.com/"},
         sources:[
@@ -26725,42 +26725,42 @@
     ],
     maxine_dexter: [ // Maxine Dexter — U.S. Representative (OR-03); daily coverage Dec 28, 2026
       { topic:"Treat Climate Change as an Existential Threat", icon:"🌎", pos:"support", issueKey:"climate_action", issueStance:"support", claim:'campaign',
-        text:"\"The climate crisis is an existential threat. Oregonians know all too well how climate-fueled disasters can wreak havoc on our communities, from deadly wildfires to extreme freezes.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"The climate crisis is an existential threat. Oregonians know all too well how climate-fueled disasters can wreak havoc on our communities, from deadly wildfires to extreme freezes.\"",
         detail:"Official House issues page, not a vote — dexter.house.gov (single source), read 2026-12-28.",
         source:{label:"dexter.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://dexter.house.gov/issues"},
         sources:[
           { type:"official House issues page", label:"dexter.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://dexter.house.gov/issues", excerpt:"\"The climate crisis is an existential threat. Oregonians know all too well how climate-fueled disasters can wreak havoc on our communities, from deadly wildfires to extreme freezes.\"" },
         ] },
       { topic:"Equal Access to the Ballot Box", icon:"🗳", pos:"support", issueKey:"voting_access", issueStance:"support", claim:'campaign',
-        text:"\"Congresswoman Maxine Dexter is committed to protecting our democratic institutions, defending the Constitution, and ensuring that every American has equal access to the ballot box.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"Congresswoman Maxine Dexter is committed to protecting our democratic institutions, defending the Constitution, and ensuring that every American has equal access to the ballot box.\"",
         detail:"Official House issues page, not a vote — dexter.house.gov (single source), read 2026-12-28.",
         source:{label:"dexter.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://dexter.house.gov/issues"},
         sources:[
           { type:"official House issues page", label:"dexter.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://dexter.house.gov/issues", excerpt:"\"Congresswoman Maxine Dexter is committed to protecting our democratic institutions, defending the Constitution, and ensuring that every American has equal access to the ballot box.\"" },
         ] },
       { topic:"Affordable, High-Quality Health Care", icon:"🏥", pos:"support", issueKey:"healthcare", issueStance:"support", claim:'campaign',
-        text:"\"She knows that for our communities to thrive, every single person must have easy access to high-quality, affordable health care.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"She knows that for our communities to thrive, every single person must have easy access to high-quality, affordable health care.\"",
         detail:"Official House issues page, not a vote — dexter.house.gov (single source), read 2026-12-28.",
         source:{label:"dexter.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://dexter.house.gov/issues"},
         sources:[
           { type:"official House issues page", label:"dexter.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://dexter.house.gov/issues", excerpt:"\"She knows that for our communities to thrive, every single person must have easy access to high-quality, affordable health care.\"" },
         ] },
       { topic:"Safe, Affordable Housing", icon:"🏠", pos:"support", issueKey:"housing", issueStance:"support", claim:'campaign',
-        text:"\"Representative Maxine Dexter believes that safe, abundant, affordable housing is the bedrock of healthy, thriving communities.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"Representative Maxine Dexter believes that safe, abundant, affordable housing is the bedrock of healthy, thriving communities.\"",
         detail:"Official House issues page, not a vote — dexter.house.gov (single source), read 2026-12-28.",
         source:{label:"dexter.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://dexter.house.gov/issues"},
         sources:[
           { type:"official House issues page", label:"dexter.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://dexter.house.gov/issues", excerpt:"\"Representative Maxine Dexter believes that safe, abundant, affordable housing is the bedrock of healthy, thriving communities.\"" },
         ] },
       { topic:"Defund and Dismantle ICE", icon:"🛂", pos:"oppose", issueKey:"deportations", issueStance:"oppose", claim:'campaign',
-        text:"\"Dexter supports defunding and dismantling ICE. She believes our immigration system must be centered on humanity, due process, and dignity—not chaos and cruelty.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"Dexter supports defunding and dismantling ICE. She believes our immigration system must be centered on humanity, due process, and dignity—not chaos and cruelty.\"",
         detail:"Official House issues page, not a vote — dexter.house.gov (single source), read 2026-12-28.",
         source:{label:"dexter.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://dexter.house.gov/issues"},
         sources:[
           { type:"official House issues page", label:"dexter.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://dexter.house.gov/issues", excerpt:"\"Dexter supports defunding and dismantling ICE. She believes our immigration system must be centered on humanity, due process, and dignity—not chaos and cruelty.\"" },
         ] },
       { topic:"Bodily Autonomy in Health Decisions", icon:"⚖️", pos:"support", issueKey:"pro_choice", issueStance:"support", claim:'campaign',
-        text:"\"As a woman, mother, and physician, Congresswoman Maxine Dexter fundamentally believes that every single person has the right to make health care decisions about their own bodies.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"As a woman, mother, and physician, Congresswoman Maxine Dexter fundamentally believes that every single person has the right to make health care decisions about their own bodies.\"",
         detail:"Official House issues page, not a vote — dexter.house.gov (single source), read 2026-12-28.",
         source:{label:"dexter.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://dexter.house.gov/issues"},
         sources:[
@@ -26783,14 +26783,14 @@
           { type:"official House press release", label:"hoyle.house.gov — official House press release, 2026-12-28", date:"2026-12-28", link:"https://hoyle.house.gov/media/press-releases/rep-val-hoyle-forces-a-vote-on-and-supports-the-major-richard-star-act", excerpt:"\"Budgets are a statement of values, and we made clear today that veterans' benefits should not subtract from each other,\"" },
         ] },
       { topic:"Keep Clean Drinking Water After Disasters", icon:"🚰", pos:"support", issueKey:"disaster_resilience", issueStance:"support", claim:'campaign',
-        text:"\"When a natural disaster strikes, the last thing coastal Oregonians should have to worry about is whether or not they will have clean drinking water,\"",
+        text:"In an official House press release (single primary source), the statement said: \"When a natural disaster strikes, the last thing coastal Oregonians should have to worry about is whether or not they will have clean drinking water,\"",
         detail:"Official House press release, not a vote — hoyle.house.gov (single source), 2026-12-28.",
         source:{label:"hoyle.house.gov — official House press release, 2026-12-28", date:"2026-12-28", link:"https://hoyle.house.gov/media/press-releases/wyden-merkley-hoyle-announce-over-146-million-to-seismically-upgrade-water-infrastructure-in-newport"},
         sources:[
           { type:"official House press release", label:"hoyle.house.gov — official House press release, 2026-12-28", date:"2026-12-28", link:"https://hoyle.house.gov/media/press-releases/wyden-merkley-hoyle-announce-over-146-million-to-seismically-upgrade-water-infrastructure-in-newport", excerpt:"\"When a natural disaster strikes, the last thing coastal Oregonians should have to worry about is whether or not they will have clean drinking water,\"" },
         ] },
       { topic:"Support Oregon Farms and Fisheries", icon:"🌾", pos:"support", issueKey:"rural_ag", issueStance:"support", claim:'campaign',
-        text:"\"Our fisheries and farms deliver incredible products all around the world and are the lifeblood of our communities,\"",
+        text:"In an official House press release (single primary source), the statement said: \"Our fisheries and farms deliver incredible products all around the world and are the lifeblood of our communities,\"",
         detail:"Official House press release, not a vote — hoyle.house.gov (single source), 2026-12-28.",
         source:{label:"hoyle.house.gov — official House press release, 2026-12-28", date:"2026-12-28", link:"https://hoyle.house.gov/media/press-releases/oregon-delegation-celebrates-federal-support-for-oregons-hazelnut-seafood-industries"},
         sources:[
@@ -26813,7 +26813,7 @@
           { type:"official House press release", label:"dean.house.gov — official House press release, 2026-10-01", date:"2026-10-01", link:"https://dean.house.gov/2026/10/congresswoman-dean-senator-schatz-reintroduce-bill-to-remove-criminal-history-questions-from-college-applications", excerpt:"\"Every student deserves the chance to claim their education — and people who have made mistakes in the past and are looking for a fresh start are no exception,\"" },
         ] },
       { topic:"Rebuild After Floods and Natural Disasters", icon:"🌊", pos:"support", issueKey:"disaster_resilience", issueStance:"support", claim:'campaign',
-        text:"\"Hurricane Ida devastated homes, municipal buildings, and businesses in our region — and as we continue to recover from Ida and as Pennsylvania confronts more frequent natural disasters, we must reinvest in our infrastructure\"",
+        text:"In an official House press release (single primary source), the statement said: \"Hurricane Ida devastated homes, municipal buildings, and businesses in our region — and as we continue to recover from Ida and as Pennsylvania confronts more frequent natural disasters, we must reinvest in our infrastructure\"",
         detail:"Official House press release, not a vote — dean.house.gov (single source), 2026-11-01.",
         source:{label:"dean.house.gov — official House press release, 2026-11-01", date:"2026-11-01", link:"https://dean.house.gov/2026/11/rep-dean-announces-fema-grant-to-protect-local-homes-from-future-flooding"},
         sources:[
@@ -26850,7 +26850,7 @@
           { type:"official House press release", label:"vanduyne.house.gov — official House press release, 2026-12-01", date:"2026-12-01", link:"https://vanduyne.house.gov/2026/12/days-before-christmas-democrats-vote-to-deny-tax-relief-for-texas-panhandle-wildfire-victims", excerpt:"\"Families and ranchers across the Texas Panhandle have already lost homes, livestock, businesses, and livelihoods. They should not have to fight just to keep the disaster relief they need to rebuild,\"" },
         ] },
       { topic:"Protect Creators’ Work From AI Misuse", icon:"🤖", pos:"support", issueKey:"ai_regulation", issueStance:"support", claim:'campaign',
-        text:"\"Creators and artists have been sounding the alarm about the misuse of their work and identities by AI systems,\"",
+        text:"In an official House press release (single primary source), the statement said: \"Creators and artists have been sounding the alarm about the misuse of their work and identities by AI systems,\"",
         detail:"Official House press release, not a vote — vanduyne.house.gov (single source), 2026-06-01.",
         source:{label:"vanduyne.house.gov — official House press release, 2026-06-01", date:"2026-06-01", link:"https://vanduyne.house.gov/2026/6/reps-van-duyne-clarke-and-foushee-introduce-bipartisan-creator-act-to-protect-creators-with-visual-artistic-protections"},
         sources:[
@@ -26887,7 +26887,7 @@
           { type:"official House press release", label:"gill.house.gov — official House press release, 2026-12-28", date:"2026-12-28", link:"https://gill.house.gov/media/press-releases/rep-gill-introduces-bill-protect-american-homebuyers", excerpt:"\"Taxpayer-backed mortgage programs exist to help Americans, not subsidize aliens competing in an already unaffordable market.\"" },
         ] },
       { topic:"Crack Down on Catalytic Converter Theft", icon:"🚔", pos:"support", issueKey:"tough_on_crime", issueStance:"support", claim:'campaign',
-        text:"\"The Deputy Darren Almendarez Act gives law enforcement real tools to go after these criminals and address this nationwide epidemic.\"",
+        text:"In an official House press release (single primary source), the statement said: \"The Deputy Darren Almendarez Act gives law enforcement real tools to go after these criminals and address this nationwide epidemic.\"",
         detail:"Official House press release, not a vote — gill.house.gov (single source), 2026-12-28.",
         source:{label:"gill.house.gov — official House press release, 2026-12-28", date:"2026-12-28", link:"https://gill.house.gov/media/press-releases/reps-gill-and-correa-introduce-deputy-darren-almendarez-act"},
         sources:[
@@ -26940,14 +26940,14 @@
     ],
     henry_cuellar: [ // Henry Cuellar — U.S. Representative (TX-28); daily coverage Dec 28, 2026
       { topic:"Invest in Schools, Teachers, and Students", icon:"🏫", pos:"support", issueKey:"public_schools", issueStance:"support", claim:'campaign',
-        text:"\"Congressman Cuellar believes education is an investment in the future of our nation. By providing necessary resources, such as student aid, he helps ensure South Texas students are afforded an education leading to professional success and the development of well-rounded individuals.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"Congressman Cuellar believes education is an investment in the future of our nation. By providing necessary resources, such as student aid, he helps ensure South Texas students are afforded an education leading to professional success and the development of well-rounded individuals.\"",
         detail:"Official House issues page, not a vote — cuellar.house.gov (single source), read 2026-12-28.",
         source:{label:"cuellar.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://cuellar.house.gov/issues/issue/?IssueID=45897"},
         sources:[
           { type:"official House issues page", label:"cuellar.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://cuellar.house.gov/issues/issue/?IssueID=45897", excerpt:"\"Congressman Cuellar believes education is an investment in the future of our nation. By providing necessary resources, such as student aid, he helps ensure South Texas students are afforded an education leading to professional success and the development of well-rounded individuals.\"" },
         ] },
       { topic:"College Affordability and Student Aid", icon:"🎓", pos:"support", issueKey:"edu_college_cost", issueStance:"support", claim:'campaign',
-        text:"\"He continues to ensure ample funding for underrepresented public schools, protecting low-income and at-risk students, and promote college affordability, creating a high-skilled, 21st-century workforce prepared for the rigors of a competitive global marketplace.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"He continues to ensure ample funding for underrepresented public schools, protecting low-income and at-risk students, and promote college affordability, creating a high-skilled, 21st-century workforce prepared for the rigors of a competitive global marketplace.\"",
         detail:"Official House issues page, not a vote — cuellar.house.gov (single source), read 2026-12-28.",
         source:{label:"cuellar.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://cuellar.house.gov/issues/issue/?IssueID=45897"},
         sources:[
@@ -26956,7 +26956,7 @@
     ],
     john_carter: [ // John R. Carter — U.S. Representative (TX-31); daily coverage Dec 28, 2026
       { topic:"Expand Career and Technical Education", icon:"🛠", pos:"support", issueKey:"public_schools", issueStance:"support", claim:'campaign',
-        text:"\"Expanding career and technical education opportunities provides skilled workers to fill the gaps in our workforce, and it also gives students an opportunity to follow their own path to success.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"Expanding career and technical education opportunities provides skilled workers to fill the gaps in our workforce, and it also gives students an opportunity to follow their own path to success.\"",
         detail:"Official House issues page, not a vote — carter.house.gov (single source), read 2026-12-28.",
         source:{label:"carter.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://carter.house.gov/issues/issue/?IssueID=14891"},
         sources:[
@@ -26965,7 +26965,7 @@
     ],
     lloyd_doggett: [ // Lloyd Doggett — U.S. Representative (TX-37); daily coverage Dec 28, 2026
       { topic:"Support Public Schools and Educators", icon:"🏫", pos:"support", issueKey:"public_schools", issueStance:"support", claim:'campaign',
-        text:"\"Our public schools are vital for both individual opportunity and our continued economic promise.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"Our public schools are vital for both individual opportunity and our continued economic promise.\"",
         detail:"Official House issues page, not a vote — doggett.house.gov (single source), read 2026-12-28.",
         source:{label:"doggett.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://doggett.house.gov/issues"},
         sources:[
@@ -26979,14 +26979,14 @@
           { type:"official House issues page", label:"doggett.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://doggett.house.gov/issues", excerpt:"\"As the Chair and Founder of the House Affordable Prescription Drug Task Force, I am committed to bringing more oversight and transparency to drug pricing and supporting legislative and administrative solutions so that more families can afford the medicine they need.\"" },
         ] },
       { topic:"Fair, Humane Immigration System", icon:"🛂", pos:"support", issueKey:"immigration_reform", issueStance:"support", claim:'campaign',
-        text:"\"Our immigration system should reflect American values of fairness, dignity, and opportunity—not fear, cruelty, or political gamesmanship. Instead of building walls, we should be building bridges—connecting families, strengthening communities, and growing our economy.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"Our immigration system should reflect American values of fairness, dignity, and opportunity—not fear, cruelty, or political gamesmanship. Instead of building walls, we should be building bridges—connecting families, strengthening communities, and growing our economy.\"",
         detail:"Official House issues page, not a vote — doggett.house.gov (single source), read 2026-12-28.",
         source:{label:"doggett.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://doggett.house.gov/issues"},
         sources:[
           { type:"official House issues page", label:"doggett.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://doggett.house.gov/issues", excerpt:"\"Our immigration system should reflect American values of fairness, dignity, and opportunity—not fear, cruelty, or political gamesmanship. Instead of building walls, we should be building bridges—connecting families, strengthening communities, and growing our economy.\"" },
         ] },
       { topic:"Recognize Climate Change in Extreme Weather", icon:"🌎", pos:"support", issueKey:"climate_action", issueStance:"support", claim:'campaign',
-        text:"\"You do not have to be a scientist to recognize the role of climate change in the extreme weather we currently experience.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"You do not have to be a scientist to recognize the role of climate change in the extreme weather we currently experience.\"",
         detail:"Official House issues page, not a vote — doggett.house.gov (single source), read 2026-12-28.",
         source:{label:"doggett.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://doggett.house.gov/issues"},
         sources:[
@@ -27002,21 +27002,21 @@
     ],
     marc_veasey: [ // Marc A. Veasey — U.S. Representative (TX-33); daily coverage Dec 28, 2026
       { topic:"Protect the Affordable Care Act", icon:"🏥", pos:"support", issueKey:"healthcare", issueStance:"support", claim:'campaign',
-        text:"\"In this appointment, Rep.Veasey is working to protect the ACA for two million Texans and Americans nationwide, advance America's leadership on clean energy and energy security, restore net neutrality, and ensure families have access to clean water and air for generations to come.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"In this appointment, Rep.Veasey is working to protect the ACA for two million Texans and Americans nationwide, advance America's leadership on clean energy and energy security, restore net neutrality, and ensure families have access to clean water and air for generations to come.\"",
         detail:"Official House issues page, not a vote — veasey.house.gov (single source), read 2026-12-28.",
         source:{label:"veasey.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://veasey.house.gov/issues"},
         sources:[
           { type:"official House issues page", label:"veasey.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://veasey.house.gov/issues", excerpt:"\"In this appointment, Rep.Veasey is working to protect the ACA for two million Texans and Americans nationwide, advance America's leadership on clean energy and energy security, restore net neutrality, and ensure families have access to clean water and air for generations to come.\"" },
         ] },
       { topic:"Restore Net Neutrality", icon:"📡", pos:"support", issueKey:"net_neutrality", issueStance:"support", claim:'campaign',
-        text:"\"restore net neutrality, and ensure families have access to clean water and air for generations to come.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"restore net neutrality, and ensure families have access to clean water and air for generations to come.\"",
         detail:"Official House issues page, not a vote — veasey.house.gov (single source), read 2026-12-28.",
         source:{label:"veasey.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://veasey.house.gov/issues"},
         sources:[
           { type:"official House issues page", label:"veasey.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://veasey.house.gov/issues", excerpt:"\"restore net neutrality, and ensure families have access to clean water and air for generations to come.\"" },
         ] },
       { topic:"Comprehensive Immigration Reform", icon:"🛂", pos:"support", issueKey:"immigration_reform", issueStance:"support", claim:'campaign',
-        text:"\"As a Member of the U.S. House of Representatives, Congressman Veasey is committed to creating jobs, encouraging economic growth, improving public education, supporting the passage of comprehensive immigration reform, promoting health and wellness, and ensuring access to quality healthcare.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"As a Member of the U.S. House of Representatives, Congressman Veasey is committed to creating jobs, encouraging economic growth, improving public education, supporting the passage of comprehensive immigration reform, promoting health and wellness, and ensuring access to quality healthcare.\"",
         detail:"Official House issues page, not a vote — veasey.house.gov (single source), read 2026-12-28.",
         source:{label:"veasey.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://veasey.house.gov/issues"},
         sources:[
@@ -27039,7 +27039,7 @@
           { type:"official House press release", label:"cloud.house.gov — official House press release, 2026-12-28", date:"2026-12-28", link:"https://cloud.house.gov/posts/release-congressman-cloud-joins-x-energy-and-dow-as-nrc-issues-historic-construction-permit-for-seadrift-nuclear-project", excerpt:"\"This permit will bring jobs, a stronger manufacturing base on the Gulf Coast, and energy built right here at home. Seadrift can power American industry for generations, and this is only the beginning for advanced nuclear\"" },
         ] },
       { topic:"Help Family Farms Sell Fresh Eggs Locally", icon:"🌾", pos:"support", issueKey:"rural_ag", issueStance:"support", claim:'campaign',
-        text:"\"Small, family-owned farms are the backbone of our local agricultural economy,\"",
+        text:"In an official House press release (single primary source), the statement said: \"Small, family-owned farms are the backbone of our local agricultural economy,\"",
         detail:"Official House press release, not a vote — cloud.house.gov (single source), 2026-11-30.",
         source:{label:"cloud.house.gov — official House press release, 2026-11-30", date:"2026-11-30", link:"https://cloud.house.gov/posts/release-congressman-cloud-introduces-the-egg-grower-grading-modernization-act-eggs-act"},
         sources:[
@@ -27048,7 +27048,7 @@
       { topic:"Protect Life Within State Borders", icon:"⚖️", pos:"support", issueKey:"pro_life", issueStance:"support", claim:'campaign',
         text:"\"Every state has the right to protect life within its borders,\"",
         detail:"Official House press release, not a vote — cloud.house.gov (single source), 2026-12-02.",
-        source:{label:"cloud.house.gov — official House press release, 2026-12-02", date:"2026-12-02", link:"https://cloud.house.gov/posts/release-congressman-cloud-leads-members-of-congress-urging-supreme-court-to-hear-states-challenge-to-abortion-pill-shield-laws"},
+        source:{"label":"cloud.house.gov — official House press release, 2026-12-02","date":"2026-12-02","link":"https://cloud.house.gov/posts/release-congressman-cloud-leads-members-of-congress-urging-supreme-court-to-hear-states-challenge-to-abortion-pill-shield-laws"},
         sources:[
           { type:"official House press release", label:"cloud.house.gov — official House press release, 2026-12-02", date:"2026-12-02", link:"https://cloud.house.gov/posts/release-congressman-cloud-leads-members-of-congress-urging-supreme-court-to-hear-states-challenge-to-abortion-pill-shield-laws", excerpt:"\"Every state has the right to protect life within its borders,\"" },
         ] },
@@ -27062,7 +27062,7 @@
     ],
     pete_sessions: [ // Pete Sessions — U.S. Representative (TX-17); daily coverage Dec 28, 2026
       { topic:"Care and Benefits for Veterans", icon:"🎖", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
-        text:"\"Veterans of our armed services deserve our nation's gratitude, support, and care.\"",
+        text:"\"I commit my efforts in Congress to ensure our former servicemen and women receive care and benefits that reflect the country's appreciation for their sacrifice.\"",
         detail:"Official House issues page, not a vote — sessions.house.gov (single source), read 2026-12-28.",
         source:{label:"sessions.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://sessions.house.gov/issues"},
         sources:[
@@ -27092,35 +27092,35 @@
     ],
     sylvia_garcia: [ // Sylvia R. Garcia — U.S. Representative (TX-29); daily coverage Dec 28, 2026
       { topic:"Living Wage and Union Rights", icon:"🛠", pos:"support", issueKey:"union_rights", issueStance:"support", claim:'campaign',
-        text:"\"Congresswoman Garcia believes that every worker, regardless of their industry, has the right to earn a fair and living wage, join a union, collectively bargain, and safely work free from hazards or harassment.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"Congresswoman Garcia believes that every worker, regardless of their industry, has the right to earn a fair and living wage, join a union, collectively bargain, and safely work free from hazards or harassment.\"",
         detail:"Official House issues page, not a vote — sylviagarcia.house.gov (single source), read 2026-12-28.",
         source:{label:"sylviagarcia.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://sylviagarcia.house.gov/issues"},
         sources:[
           { type:"official House issues page", label:"sylviagarcia.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://sylviagarcia.house.gov/issues", excerpt:"\"Congresswoman Garcia believes that every worker, regardless of their industry, has the right to earn a fair and living wage, join a union, collectively bargain, and safely work free from hazards or harassment.\"" },
         ] },
       { topic:"Clean Air and Clean Water in Houston", icon:"💧", pos:"support", issueKey:"water", issueStance:"support", claim:'campaign',
-        text:"\"Throughout her career in public service, Congresswoman Garcia has been fighting for clean air and clean water in the greater Houston area.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"Throughout her career in public service, Congresswoman Garcia has been fighting for clean air and clean water in the greater Houston area.\"",
         detail:"Official House issues page, not a vote — sylviagarcia.house.gov (single source), read 2026-12-28.",
         source:{label:"sylviagarcia.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://sylviagarcia.house.gov/issues"},
         sources:[
           { type:"official House issues page", label:"sylviagarcia.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://sylviagarcia.house.gov/issues", excerpt:"\"Throughout her career in public service, Congresswoman Garcia has been fighting for clean air and clean water in the greater Houston area.\"" },
         ] },
       { topic:"Expand Access to Health Care", icon:"🏥", pos:"support", issueKey:"healthcare", issueStance:"support", claim:'campaign',
-        text:"\"Congresswoman Sylvia R. Garcia understands that improving and expanding access to care is a top priority for the 29th District of Texas.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"Congresswoman Sylvia R. Garcia understands that improving and expanding access to care is a top priority for the 29th District of Texas.\"",
         detail:"Official House issues page, not a vote — sylviagarcia.house.gov (single source), read 2026-12-28.",
         source:{label:"sylviagarcia.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://sylviagarcia.house.gov/issues"},
         sources:[
           { type:"official House issues page", label:"sylviagarcia.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://sylviagarcia.house.gov/issues", excerpt:"\"Congresswoman Sylvia R. Garcia understands that improving and expanding access to care is a top priority for the 29th District of Texas.\"" },
         ] },
       { topic:"Gun Safety", icon:"🛡", pos:"support", issueKey:"gun_safety", issueStance:"support", claim:'campaign',
-        text:"\"Congresswoman Sylvia Garcia has heard her constituents' calls for gun safety and is committed to fighting the gun violence epidemic that plagues our nation.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"Congresswoman Sylvia Garcia has heard her constituents' calls for gun safety and is committed to fighting the gun violence epidemic that plagues our nation.\"",
         detail:"Official House issues page, not a vote — sylviagarcia.house.gov (single source), read 2026-12-28.",
         source:{label:"sylviagarcia.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://sylviagarcia.house.gov/issues"},
         sources:[
           { type:"official House issues page", label:"sylviagarcia.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://sylviagarcia.house.gov/issues", excerpt:"\"Congresswoman Sylvia Garcia has heard her constituents' calls for gun safety and is committed to fighting the gun violence epidemic that plagues our nation.\"" },
         ] },
       { topic:"Fair, Humane Immigration Reform", icon:"🛂", pos:"support", issueKey:"immigration_reform", issueStance:"support", claim:'campaign',
-        text:"\"Congresswoman Garcia is a strong supporter of reforming our broken immigration system and creating one that is more fair, humane, and orderly.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"Congresswoman Garcia is a strong supporter of reforming our broken immigration system and creating one that is more fair, humane, and orderly.\"",
         detail:"Official House issues page, not a vote — sylviagarcia.house.gov (single source), read 2026-12-28.",
         source:{label:"sylviagarcia.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://sylviagarcia.house.gov/issues"},
         sources:[
@@ -27136,14 +27136,14 @@
           { type:"official House issues page", label:"nehls.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://nehls.house.gov/issues", excerpt:"\"Throughout my 30 years in law enforcement, I’ve seen first-hand the human and monetary cost of high recidivism rates and our broken criminal justice system.\"" },
         ] },
       { topic:"Stop Unchecked Illegal Immigration", icon:"🛂", pos:"support", issueKey:"border_security", issueStance:"support", claim:'campaign',
-        text:"\"This unchecked immigration presents an unprecedented threat to our nation's health and security.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"This unchecked immigration presents an unprecedented threat to our nation’s health and security.\"",
         detail:"Official House issues page, not a vote — nehls.house.gov (single source), read 2026-12-28.",
         source:{label:"nehls.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://nehls.house.gov/issues"},
         sources:[
           { type:"official House issues page", label:"nehls.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://nehls.house.gov/issues", excerpt:"\"This unchecked immigration presents an unprecedented threat to our nation’s health and security.\"" },
         ] },
       { topic:"Provide for the Common Defense", icon:"🛡", pos:"support", issueKey:"strong_defense", issueStance:"support", claim:'campaign',
-        text:"\"It is the duty of Congress to provide for the common defense of the United States and ensure that America's uniformed men and women receive the best support possible to carry out their mission to keep us safe.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"It is the duty of Congress to provide for the common defense of the United States and ensure that America’s uniformed men and women receive the best support possible to carry out their mission to keep us safe.\"",
         detail:"Official House issues page, not a vote — nehls.house.gov (single source), read 2026-12-28.",
         source:{label:"nehls.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://nehls.house.gov/issues"},
         sources:[
@@ -27159,21 +27159,21 @@
     ],
     veronica_escobar: [ // Veronica Escobar — U.S. Representative (TX-16); daily coverage Dec 28, 2026
       { topic:"Tax Policy That Prioritizes Working Families", icon:"💵", pos:"support", issueKey:"tax_middle_class", issueStance:"support", claim:'campaign',
-        text:"\"Congresswoman Escobar believes tax policies should prioritize working families and small businesses, not billionaires and corporations.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"Congresswoman Escobar believes tax policies should prioritize working families and small businesses, not billionaires and corporations.\"",
         detail:"Official House issues page, not a vote — escobar.house.gov (single source), read 2026-12-28.",
         source:{label:"escobar.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://escobar.house.gov/issues/issue/?IssueID=15488"},
         sources:[
           { type:"official House issues page", label:"escobar.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://escobar.house.gov/issues/issue/?IssueID=15488", excerpt:"\"Congresswoman Escobar believes tax policies should prioritize working families and small businesses, not billionaires and corporations.\"" },
         ] },
       { topic:"Raise the Minimum Wage", icon:"🛠", pos:"support", issueKey:"minimum_wage", issueStance:"support", claim:'campaign',
-        text:"\"This legislation would gradually raise the minimum wage to $17 by 2030 and give roughly 22 million Americans a long-overdue raise.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"This legislation would gradually raise the minimum wage to $17 by 2030 and give roughly 22 million Americans a long-overdue raise.\"",
         detail:"Official House issues page, not a vote — escobar.house.gov (single source), read 2026-12-28.",
         source:{label:"escobar.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://escobar.house.gov/issues/issue/?IssueID=15488"},
         sources:[
           { type:"official House issues page", label:"escobar.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://escobar.house.gov/issues/issue/?IssueID=15488", excerpt:"\"This legislation would gradually raise the minimum wage to $17 by 2030 and give roughly 22 million Americans a long-overdue raise.\"" },
         ] },
       { topic:"Expand the Child Tax Credit", icon:"👶", pos:"support", issueKey:"child_tax_credit", issueStance:"support", claim:'campaign',
-        text:"\"This legislation would increase the value of the Child Tax Credit (CTC) from the current level of $2,000 per child to $6,360 for newborns, $4,320 for children ages one through six, and $3,600 for children age six through 17.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"This legislation would increase the value of the Child Tax Credit (CTC) from the current level of $2,000 per child to $6,360 for newborns, $4,320 for children ages one through six, and $3,600 for children age six through 17.\"",
         detail:"Official House issues page, not a vote — escobar.house.gov (single source), read 2026-12-28.",
         source:{label:"escobar.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://escobar.house.gov/issues/issue/?IssueID=15488"},
         sources:[
@@ -27182,28 +27182,28 @@
     ],
     vicente_gonzalez: [ // Vicente Gonzalez — U.S. Representative (TX-34); daily coverage Dec 28, 2026
       { topic:"All-of-the-Above Energy", icon:"⛽", pos:"support", issueKey:"energy_production", issueStance:"support", claim:'campaign',
-        text:"\"Congressman Gonzalez supports an all-the-above approach to energy and understands the importance of American energy not only to power our cars and homes, but also as a national security issue and a job creator.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"Congressman Gonzalez supports an all-the-above approach to energy and understands the importance of American energy not only to power our cars and homes, but also as a national security issue and a job creator.\"",
         detail:"Official House issues page, not a vote — gonzalez.house.gov (single source), read 2026-12-28.",
         source:{label:"gonzalez.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://gonzalez.house.gov/issues"},
         sources:[
           { type:"official House issues page", label:"gonzalez.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://gonzalez.house.gov/issues", excerpt:"\"Congressman Gonzalez supports an all-the-above approach to energy and understands the importance of American energy not only to power our cars and homes, but also as a national security issue and a job creator.\"" },
         ] },
       { topic:"Crop Insurance and Farm Disaster Aid", icon:"🌾", pos:"support", issueKey:"farm_programs", issueStance:"support", claim:'campaign',
-        text:"\"Congressman Gonzalez has a proven record of supporting agricultural research, trade assistance, and robust crop insurance and disaster assistance programs that offer farmers and ranchers the resources to succeed.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"Congressman Gonzalez has a proven record of supporting agricultural research, trade assistance, and robust crop insurance and disaster assistance programs that offer farmers and ranchers the resources to succeed.\"",
         detail:"Official House issues page, not a vote — gonzalez.house.gov (single source), read 2026-12-28.",
         source:{label:"gonzalez.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://gonzalez.house.gov/issues"},
         sources:[
           { type:"official House issues page", label:"gonzalez.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://gonzalez.house.gov/issues", excerpt:"\"Congressman Gonzalez has a proven record of supporting agricultural research, trade assistance, and robust crop insurance and disaster assistance programs that offer farmers and ranchers the resources to succeed.\"" },
         ] },
       { topic:"Quality Education From Nursery School On", icon:"🏫", pos:"support", issueKey:"public_schools", issueStance:"support", claim:'campaign',
-        text:"\"Congressman Gonzalez firmly believes that children are the future and that all children deserve a quality education from nursery school to college and beyond.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"Congressman Gonzalez firmly believes that children are the future and that all children deserve a quality education from nursery school to college and beyond.\"",
         detail:"Official House issues page, not a vote — gonzalez.house.gov (single source), read 2026-12-28.",
         source:{label:"gonzalez.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://gonzalez.house.gov/issues"},
         sources:[
           { type:"official House issues page", label:"gonzalez.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://gonzalez.house.gov/issues", excerpt:"\"Congressman Gonzalez firmly believes that children are the future and that all children deserve a quality education from nursery school to college and beyond.\"" },
         ] },
       { topic:"Lower Education Costs and Expand Child Care", icon:"👶", pos:"support", issueKey:"child_care", issueStance:"support", claim:'campaign',
-        text:"\"He also supports reducing barriers for folks entering and moving up in the workforce, such as lowering the cost of education and increasing access to childcare.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"He also supports reducing barriers for folks entering and moving up in the workforce, such as lowering the cost of education and increasing access to childcare.\"",
         detail:"Official House issues page, not a vote — gonzalez.house.gov (single source), read 2026-12-28.",
         source:{label:"gonzalez.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://gonzalez.house.gov/issues"},
         sources:[
@@ -27212,7 +27212,7 @@
     ],
     wesley_hunt: [ // Wesley Hunt — U.S. Representative (TX-38); daily coverage Dec 28, 2026
       { topic:"Protect Sanctions Against Russia", icon:"🇷🇺", pos:"support", issueKey:"russia_sanctions", issueStance:"support", claim:'campaign',
-        text:"\"It's time for Congress to close this loophole and join the European Union and the United Kingdom in protecting sanctions against Russia and the companies that comply with them.\"",
+        text:"In an official House press release (single primary source), the statement said: \"It's time for Congress to close this loophole and join the European Union and the United Kingdom in protecting sanctions against Russia and the companies that comply with them.\"",
         detail:"Official House press release, not a vote — hunt.house.gov (single source), 2026-12-28.",
         source:{label:"hunt.house.gov — official House press release, 2026-12-28", date:"2026-12-28", link:"https://hunt.house.gov/media/press-releases/immediate-release-congressman-wesley-hunt-introduces-parl-act"},
         sources:[
@@ -27221,14 +27221,14 @@
     ],
     ben_cline: [ // Ben Cline — U.S. Representative (VA-06); daily coverage Dec 28, 2026
       { topic:"Free-Market Health Care With Preexisting Protections", icon:"🏥", pos:"support", issueKey:"healthcare_market", issueStance:"support", claim:'campaign',
-        text:"\"With the rise in premiums and deductibles and the ever-increasing cost of prescription drugs, Congressman Cline has made it a priority to address America's healthcare issues using effective, free-market solutions, while protecting patients with preexisting conditions.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"With the rise in premiums and deductibles and the ever-increasing cost of prescription drugs, Congressman Cline has made it a priority to address America’s healthcare issues using effective, free-market solutions, while protecting patients with preexisting conditions.\"",
         detail:"Official House issues page, not a vote — cline.house.gov (single source), read 2026-12-28.",
         source:{label:"cline.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://cline.house.gov/issues/issue/?IssueID=74"},
         sources:[
           { type:"official House issues page", label:"cline.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://cline.house.gov/issues/issue/?IssueID=74", excerpt:"\"With the rise in premiums and deductibles and the ever-increasing cost of prescription drugs, Congressman Cline has made it a priority to address America’s healthcare issues using effective, free-market solutions, while protecting patients with preexisting conditions.\"" },
         ] },
       { topic:"Affordable, Accessible Health Marketplace", icon:"💊", pos:"support", issueKey:"healthcare_costs", issueStance:"support", claim:'campaign',
-        text:"\"Congressman Cline believes it is a priority that Congress foster affordability and accessibility in the healthcare marketplace in a way that both parties can endorse and that is consistent with the entrepreneurial spirit of our nation.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"Congressman Cline believes it is a priority that Congress foster affordability and accessibility in the healthcare marketplace in a way that both parties can endorse and that is consistent with the entrepreneurial spirit of our nation.\"",
         detail:"Official House issues page, not a vote — cline.house.gov (single source), read 2026-12-28.",
         source:{label:"cline.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://cline.house.gov/issues/issue/?IssueID=74"},
         sources:[
@@ -27237,7 +27237,7 @@
     ],
     donald_beyer: [ // Donald S. Beyer, Jr. — U.S. Representative (VA-08); daily coverage Dec 28, 2026
       { topic:"Lead the Congressional Response to AI", icon:"🤖", pos:"support", issueKey:"ai_regulation", issueStance:"support", claim:'campaign',
-        text:"\"New AI technologies are evolving rapidly, and one of my main tasks has been leading the way on the response.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"New AI technologies are evolving rapidly, and one of my main tasks has been leading the way on the response.\"",
         detail:"Official House issues page, not a vote — beyer.house.gov (single source), read 2026-12-28.",
         source:{label:"beyer.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://beyer.house.gov/issues/issue/?IssueID=15231"},
         sources:[
@@ -27260,14 +27260,14 @@
           { type:"official House press release", label:"vindman.house.gov — official House press release, 2026-10-13", date:"2026-10-13", link:"https://vindman.house.gov/2026/10/13/vindman-takes-fight-against-nextera-dominion-merger-directly-to-virginia-scc-hearing/", excerpt:"\"Virginians are already paying too much to keep the lights on, and the last thing hardworking families need is a merger that could send their utility bills even higher,\"" },
         ] },
       { topic:"Keep the Roadless Rule", icon:"🌲", pos:"support", issueKey:"lands_preserve", issueStance:"support", claim:'campaign',
-        text:"\"We urge the Department to withdraw this dangerous proposal and maintain the Roadless Area Conservation Rule of 2001 in its entirety.\"",
+        text:"In an official House press release (single primary source), the statement said: \"We urge the Department to withdraw this dangerous proposal and maintain the Roadless Area Conservation Rule of 2001 in its entirety.\"",
         detail:"Official House press release, not a vote — vindman.house.gov (single source), 2026-10-06.",
         source:{label:"vindman.house.gov — official House press release, 2026-10-06", date:"2026-10-06", link:"https://vindman.house.gov/2026/10/06/vindman-stands-up-for-roadless-rule-to-protect-virginias-natural-resources-local-economies/"},
         sources:[
           { type:"official House press release", label:"vindman.house.gov — official House press release, 2026-10-06", date:"2026-10-06", link:"https://vindman.house.gov/2026/10/06/vindman-stands-up-for-roadless-rule-to-protect-virginias-natural-resources-local-economies/", excerpt:"\"We urge the Department to withdraw this dangerous proposal and maintain the Roadless Area Conservation Rule of 2001 in its entirety.\"" },
         ] },
       { topic:"Learn Military Readiness Lessons From Ukraine", icon:"🇺🇦", pos:"support", issueKey:"ukraine_policy", issueStance:"support", claim:'campaign',
-        text:"\"During my visit to Ukraine, I saw firsthand how the Ukrainians are rapidly adapting to a battlefield where drones and electronic warfare are changing how wars are fought,\"",
+        text:"In an official House press release (single primary source), the statement said: \"During my visit to Ukraine, I saw firsthand how the Ukrainians are rapidly adapting to a battlefield where drones and electronic warfare are changing how wars are fought,\"",
         detail:"Official House press release, not a vote — vindman.house.gov (single source), 2026-10-07.",
         source:{label:"vindman.house.gov — official House press release, 2026-10-07", date:"2026-10-07", link:"https://vindman.house.gov/2026/10/07/vindman-krishnamoorthi-introduce-legislation-to-strengthen-u-s-military-readiness-through-lessons-from-ukraine/"},
         sources:[
@@ -27276,49 +27276,49 @@
     ],
     james_walkinshaw: [ // James R. Walkinshaw — U.S. Representative (VA-11); daily coverage Dec 28, 2026
       { topic:"Lower Drug Prices and Cap Seniors’ Costs", icon:"💊", pos:"support", issueKey:"health_drug_prices", issueStance:"support", claim:'campaign',
-        text:"\"He is advocating for policies to lower the cost of prescription drugs, including empowering Medicare to negotiate drug prices and capping out-of-pocket costs for seniors.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"He is advocating for policies to lower the cost of prescription drugs, including empowering Medicare to negotiate drug prices and capping out-of-pocket costs for seniors.\"",
         detail:"Official House issues page, not a vote — walkinshaw.house.gov (single source), read 2026-12-28.",
         source:{label:"walkinshaw.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://walkinshaw.house.gov/affordability/"},
         sources:[
           { type:"official House issues page", label:"walkinshaw.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://walkinshaw.house.gov/affordability/", excerpt:"\"He is advocating for policies to lower the cost of prescription drugs, including empowering Medicare to negotiate drug prices and capping out-of-pocket costs for seniors.\"" },
         ] },
       { topic:"Federal Action on Climate and Clean Energy", icon:"🌎", pos:"support", issueKey:"climate_action", issueStance:"support", claim:'campaign',
-        text:"\"In Congress, James supports bold federal action to mobilize federal investments in cheap clean energy, climate resilience, and green jobs.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"In Congress, James supports bold federal action to mobilize federal investments in cheap clean energy, climate resilience, and green jobs.\"",
         detail:"Official House issues page, not a vote — walkinshaw.house.gov (single source), read 2026-12-28.",
         source:{label:"walkinshaw.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://walkinshaw.house.gov/climate-change/"},
         sources:[
           { type:"official House issues page", label:"walkinshaw.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://walkinshaw.house.gov/climate-change/", excerpt:"\"In Congress, James supports bold federal action to mobilize federal investments in cheap clean energy, climate resilience, and green jobs.\"" },
         ] },
       { topic:"Oppose Expanded Offshore Drilling", icon:"🛢", pos:"oppose", issueKey:"offshore_drilling", issueStance:"oppose", claim:'campaign',
-        text:"\"Walkinshaw opposes reckless efforts to expand offshore drilling that threaten our coasts, our environment, and our economy -- which is why he cosponsored the Defend our Coast Act.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"Walkinshaw opposes reckless efforts to expand offshore drilling that threaten our coasts, our environment, and our economy -- which is why he cosponsored the Defend our Coast Act.\"",
         detail:"Official House issues page, not a vote — walkinshaw.house.gov (single source), read 2026-12-28.",
         source:{label:"walkinshaw.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://walkinshaw.house.gov/climate-change/"},
         sources:[
           { type:"official House issues page", label:"walkinshaw.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://walkinshaw.house.gov/climate-change/", excerpt:"\"Walkinshaw opposes reckless efforts to expand offshore drilling that threaten our coasts, our environment, and our economy -- which is why he cosponsored the Defend our Coast Act.\"" },
         ] },
       { topic:"Health Care as a Human Right", icon:"🏥", pos:"support", issueKey:"healthcare", issueStance:"support", claim:'campaign',
-        text:"\"Congressman Walkinshaw believes that health care is a human right, not a privilege reserved for the wealthy or well-connected.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"Congressman Walkinshaw believes that health care is a human right, not a privilege reserved for the wealthy or well-connected.\"",
         detail:"Official House issues page, not a vote — walkinshaw.house.gov (single source), read 2026-12-28.",
         source:{label:"walkinshaw.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://walkinshaw.house.gov/protecting-healthcare/"},
         sources:[
           { type:"official House issues page", label:"walkinshaw.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://walkinshaw.house.gov/protecting-healthcare/", excerpt:"\"Congressman Walkinshaw believes that health care is a human right, not a privilege reserved for the wealthy or well-connected.\"" },
         ] },
       { topic:"Ban Assault Weapons and Require Universal Checks", icon:"🛡", pos:"support", issueKey:"gun_safety", issueStance:"support", claim:'campaign',
-        text:"\"In Congress, he supports legislation to ban assault weapons and high-capacity magazines, close the Charleston loophole, require background checks on all gun sales, and oppose federal concealed carry mandates that override state protections.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"In Congress, he supports legislation to ban assault weapons and high-capacity magazines, close the Charleston loophole, require background checks on all gun sales, and oppose federal concealed carry mandates that override state protections.\"",
         detail:"Official House issues page, not a vote — walkinshaw.house.gov (single source), read 2026-12-28.",
         source:{label:"walkinshaw.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://walkinshaw.house.gov/reducing-gun-violence/"},
         sources:[
           { type:"official House issues page", label:"walkinshaw.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://walkinshaw.house.gov/reducing-gun-violence/", excerpt:"\"In Congress, he supports legislation to ban assault weapons and high-capacity magazines, close the Charleston loophole, require background checks on all gun sales, and oppose federal concealed carry mandates that override state protections.\"" },
         ] },
       { topic:"Veterans’ Care, Benefits, and Respect", icon:"🎖", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
-        text:"\"In Congress, James will fight to ensure that veterans and their families receive the care, benefits, and respect they have earned.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"In Congress, James will fight to ensure that veterans and their families receive the care, benefits, and respect they have earned.\"",
         detail:"Official House issues page, not a vote — walkinshaw.house.gov (single source), read 2026-12-28.",
         source:{label:"walkinshaw.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://walkinshaw.house.gov/veterans/"},
         sources:[
           { type:"official House issues page", label:"walkinshaw.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://walkinshaw.house.gov/veterans/", excerpt:"\"In Congress, James will fight to ensure that veterans and their families receive the care, benefits, and respect they have earned.\"" },
         ] },
       { topic:"Protect the Civil Service From Mass Cuts", icon:"🏛", pos:"oppose", issueKey:"federal_workforce_cuts", issueStance:"oppose", claim:'campaign',
-        text:"\"On his first day in Congress, James introduced the Limit on Sweeping Executive Reorganization Act, legislation requiring any President who seeks to cut the federal workforce by five percent or an agency budget by ten percent to first come to Congress for an up or down vote.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"On his first day in Congress, James introduced the Limit on Sweeping Executive Reorganization Act, legislation requiring any President who seeks to cut the federal workforce by five percent or an agency budget by ten percent to first come to Congress for an up or down vote.\"",
         detail:"Official House issues page, not a vote — walkinshaw.house.gov (single source), read 2026-12-28.",
         source:{label:"walkinshaw.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://walkinshaw.house.gov/federal-employees/"},
         sources:[
@@ -27334,7 +27334,7 @@
           { type:"official House issues page", label:"kiggans.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://kiggans.house.gov/issues/", excerpt:"\"I am proud to support policies in Congress that empower Virginia’s farmers and agriculture industry.\"" },
         ] },
       { topic:"Fund a Robust, Modern Military", icon:"🛡", pos:"support", issueKey:"strong_defense", issueStance:"support", claim:'campaign',
-        text:"\"To deter rising threats and maintain the longstanding global peace our nation has experienced since the end of World War II, we must continue to provide the Department of Defense the funding needed to maintain a robust and modern military.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"To deter rising threats and maintain the longstanding global peace our nation has experienced since the end of World War II, we must continue to provide the Department of Defense the funding needed to maintain a robust and modern military.\"",
         detail:"Official House issues page, not a vote — kiggans.house.gov (single source), read 2026-12-28.",
         source:{label:"kiggans.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://kiggans.house.gov/issues/"},
         sources:[
@@ -27385,7 +27385,7 @@
           { type:"official House press release", label:"mcclellan.house.gov — official House press release, 2026-06-17", date:"2026-06-17", link:"https://mcclellan.house.gov/2026/06/17/mcclellan-delivers-federal-water-infrastructure-funding-to-tri-cities/", excerpt:"\"The water pipes that carry the water, whether it's wastewater, whether it is drinking water, they're old and need to be replaced, some over a hundred years old,\"" },
         ] },
       { topic:"Rural Hospitals and Medicaid Access", icon:"🏥", pos:"support", issueKey:"health_rural", issueStance:"support", claim:'campaign',
-        text:"\"The economic harm from losing a hospital in a rural community is beyond just the healthcare needs and the healthcare access. Businesses don't want to move into communities that don't have hospitals,\"",
+        text:"In an official House press release (single primary source), the statement said: \"The economic harm from losing a hospital in a rural community is beyond just the healthcare needs and the healthcare access. Businesses don't want to move into communities that don't have hospitals,\"",
         detail:"Official House press release, not a vote — mcclellan.house.gov (single source), 2026-08-21.",
         source:{label:"mcclellan.house.gov — official House press release, 2026-08-21", date:"2026-08-21", link:"https://mcclellan.house.gov/2026/08/21/mcclellan-sounds-alarm-over-federal-healthcare-cuts-impacting-hundreds-of-thousands/"},
         sources:[
@@ -27431,7 +27431,7 @@
     ],
     robert_wittman: [ // Robert J. Wittman — U.S. Representative (VA-01); daily coverage Dec 28, 2026
       { topic:"Secure the Border and Enforce Immigration Law", icon:"🛂", pos:"support", issueKey:"border_security", issueStance:"support", claim:'campaign',
-        text:"\"Securing our borders is essential to protecting our communities, defending our national security, and upholding the rule of law.\"",
+        text:"\"I remain committed to securing the border, enforcing our laws, and ensuring our legal immigration programs operate fairly and effectively.\"",
         detail:"Official House priorities page, not a vote — wittman.house.gov (single source), read 2026-12-28.",
         source:{label:"wittman.house.gov — official priorities page, read 2026-12-28", date:"2026-12-28", link:"https://wittman.house.gov/priorities/border-security"},
         sources:[
@@ -27445,7 +27445,7 @@
           { type:"official House priorities page", label:"wittman.house.gov — official priorities page, read 2026-12-28", date:"2026-12-28", link:"https://wittman.house.gov/priorities/second-amendment", excerpt:"\"As a gun owner, I believe the Second Amendment protects an individual’s right to keep and bear arms.\"" },
         ] },
       { topic:"Keep Guns From Criminals and Strengthen School Safety", icon:"🏫", pos:"support", issueKey:"school_safety", issueStance:"support", claim:'campaign',
-        text:"\"That means preventing criminals from acquiring firearms, enforcing the laws already on the books, helping law enforcement identify and respond to warning signs of violence, strengthening school security, and expanding access to mental and behavioral health services.\"",
+        text:"\"Throughout my time in Congress, I have supported legislation to improve the accuracy and completeness of the National Instant Criminal Background Check System, help schools and law enforcement prevent and respond to potential violence, and provide additional resources for mental health and behavioral services.\"",
         detail:"Official House priorities page, not a vote — wittman.house.gov (single source), read 2026-12-28.",
         source:{label:"wittman.house.gov — official priorities page, read 2026-12-28", date:"2026-12-28", link:"https://wittman.house.gov/priorities/second-amendment"},
         sources:[
@@ -27454,7 +27454,7 @@
     ],
     becca_balint: [ // Becca Balint — U.S. Representative (VT-AL); daily coverage Dec 28, 2026
       { topic:"Mental Health Care Without Stigma", icon:"🧠", pos:"support", issueKey:"health_mental", issueStance:"support", claim:'campaign',
-        text:"\"Everyone should have access to affordable and comprehensive health care, including mental health care.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"Everyone should have access to affordable and comprehensive health care, including mental health care.\"",
         detail:"Official House issues page, not a vote — balint.house.gov (single source), read 2026-12-28.",
         source:{label:"balint.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://balint.house.gov/issues/issue/?IssueID=14904"},
         sources:[
@@ -27470,28 +27470,28 @@
           { type:"official House issues page", label:"newhouse.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://newhouse.house.gov/issues", excerpt:"\"As a third-generation farmer, I understand how important agriculture is for families, jobs, and trade in Central Washington.\"" },
         ] },
       { topic:"Parental Role in Education", icon:"🏫", pos:"support", issueKey:"edu_parental", issueStance:"support", claim:'campaign',
-        text:"\"Across the nation, we are seeing a concerning rise in parents being kept out of the loop when decisions are made about their own children.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"Across the nation, we are seeing a concerning rise in parents being kept out of the loop when decisions are made about their own children.\"",
         detail:"Official House issues page, not a vote — newhouse.house.gov (single source), read 2026-12-28.",
         source:{label:"newhouse.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://newhouse.house.gov/issues"},
         sources:[
           { type:"official House issues page", label:"newhouse.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://newhouse.house.gov/issues", excerpt:"\"Across the nation, we are seeing a concerning rise in parents being kept out of the loop when decisions are made about their own children.\"" },
         ] },
       { topic:"All-of-the-Above Energy", icon:"⛽", pos:"support", issueKey:"energy_production", issueStance:"support", claim:'campaign',
-        text:"\"If the United States is to be at the forefront of energy production and innovation, our federal policy must take a page out of Central Washington's book and aggressively pursue an\"",
+        text:"On his official issues page (single primary source), the office wrote: \"If the United States is to be at the forefront of energy production and innovation, our federal policy must take a page out of Central Washington’s book and aggressively pursue an “all-of-the-above” energy approach.\"",
         detail:"Official House issues page, not a vote — newhouse.house.gov (single source), read 2026-12-28.",
         source:{label:"newhouse.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://newhouse.house.gov/issues"},
         sources:[
           { type:"official House issues page", label:"newhouse.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://newhouse.house.gov/issues", excerpt:"\"If the United States is to be at the forefront of energy production and innovation, our federal policy must take a page out of Central Washington’s book and aggressively pursue an “all-of-the-above” energy approach.\"" },
         ] },
       { topic:"Keep Fentanyl Out of Communities", icon:"💊", pos:"support", issueKey:"immig_fentanyl", issueStance:"support", claim:'campaign',
-        text:"\"Communities across Central Washington have been devastated by the epidemic of synthetic opioids like fentanyl—the leading cause of death for people ages 18-45 in the United States.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"Communities across Central Washington have been devastated by the epidemic of synthetic opioids like fentanyl—the leading cause of death for people ages 18-45 in the United States.\"",
         detail:"Official House issues page, not a vote — newhouse.house.gov (single source), read 2026-12-28.",
         source:{label:"newhouse.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://newhouse.house.gov/issues"},
         sources:[
           { type:"official House issues page", label:"newhouse.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://newhouse.house.gov/issues", excerpt:"\"Communities across Central Washington have been devastated by the epidemic of synthetic opioids like fentanyl—the leading cause of death for people ages 18-45 in the United States.\"" },
         ] },
       { topic:"Clean Up Hanford Nuclear Waste", icon:"☢", pos:"support", issueKey:"nuclear_waste_storage", issueStance:"support", claim:'campaign',
-        text:"\"The federal government now has a legal and moral obligation to clean up the legacy of nuclear waste.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"The federal government now has a legal and moral obligation to clean up the legacy of nuclear waste.\"",
         detail:"Official House issues page, not a vote — newhouse.house.gov (single source), read 2026-12-28.",
         source:{label:"newhouse.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://newhouse.house.gov/issues"},
         sources:[
@@ -27523,14 +27523,14 @@
           { type:"official House issues page", label:"vanorden.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://vanorden.house.gov/issues?page=1", excerpt:"\"Let me be explicitly clear: I will always protect seniors’ benefits, including Social Security and Medicare.\"" },
         ] },
       { topic:"Support Farmers Without Unnecessary Regulation", icon:"🌾", pos:"support", issueKey:"rural_ag", issueStance:"support", claim:'campaign',
-        text:"\"We must set up an environment for our agriculture producers to have access to the resources they need and complete their jobs without unnecessary regulatory barriers.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"We must set up an environment for our agriculture producers to have access to the resources they need and complete their jobs without unnecessary regulatory barriers.\"",
         detail:"Official House issues page, not a vote — vanorden.house.gov (single source), read 2026-12-28.",
         source:{label:"vanorden.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://vanorden.house.gov/issues/agriculture"},
         sources:[
           { type:"official House issues page", label:"vanorden.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://vanorden.house.gov/issues/agriculture", excerpt:"\"We must set up an environment for our agriculture producers to have access to the resources they need and complete their jobs without unnecessary regulatory barriers.\"" },
         ] },
       { topic:"Help Wisconsin Dairy Farmers", icon:"🥛", pos:"support", issueKey:"farm_programs", issueStance:"support", claim:'campaign',
-        text:"\"Wisconsin is America's Dairyland, and our farmers work incredibly hard to develop and distribute their products throughout the nation.\"",
+        text:"\"I'm committed to making sure our dairy farmers are set up for success, which is why I introduced the Dairy Business Innovation Act to allocate additional dollars to the USDA Dairy Business Innovation Initiatives to support dairy businesses in the development, production, marketing, and distribution of their products.\"",
         detail:"Official House issues page, not a vote — vanorden.house.gov (single source), read 2026-12-28.",
         source:{label:"vanorden.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://vanorden.house.gov/issues/agriculture"},
         sources:[
@@ -27564,7 +27564,7 @@
     ],
     thomas_tiffany: [ // Thomas P. Tiffany — U.S. Representative (WI-07); daily coverage Dec 28, 2026
       { topic:"Stop Punishing Wisconsin for Outside Ozone Pollution", icon:"🌫", pos:"support", issueKey:"air_quality", issueStance:"support", claim:'campaign',
-        text:"\"Wisconsin communities should not be financially punished for pollution they did not create,\"",
+        text:"In an official House press release (single primary source), the statement said: \"Wisconsin communities should not be financially punished for pollution they did not create,\"",
         detail:"Official House press release, not a vote — tiffany.house.gov (single source), 2026-12-28.",
         source:{label:"tiffany.house.gov — official House press release, 2026-12-28", date:"2026-12-28", link:"https://tiffany.house.gov/media/press-releases/wisconsin-congressmen-introduce-fair-air-standards-act-addressing-ozone"},
         sources:[
@@ -27610,7 +27610,7 @@
     ],
     carol_miller: [ // Carol D. Miller — U.S. Representative (WV-01); daily coverage Dec 28, 2026
       { topic:"Rural Health Residencies", icon:"🏥", pos:"support", issueKey:"health_rural", issueStance:"support", claim:'campaign',
-        text:"\"Funding is used to expand and improve access to health care in rural areas, supporting start-up costs to create new rural residency programs, including Rural Track Programs (RTPs), in qualifying medical specialties.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"Funding is used to expand and improve access to health care in rural areas, supporting start-up costs to create new rural residency programs, including Rural Track Programs (RTPs), in qualifying medical specialties.\"",
         detail:"Official House issues page, not a vote — miller.house.gov (single source), read 2026-12-28.",
         source:{label:"miller.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://miller.house.gov/issues/health-0"},
         sources:[
@@ -27619,7 +27619,7 @@
     ],
     riley_moore: [ // Riley M. Moore — U.S. Representative (WV-02); daily coverage Dec 28, 2026
       { topic:"Appalachian Regional Commission Funding", icon:"🏔", pos:"support", issueKey:"rural_ag", issueStance:"support", claim:'campaign',
-        text:"\"ARC is an invaluable resource for West Virginia that creates jobs, combats addiction, trains our workforce, and improves our state's infrastructure.\"",
+        text:"On his official issues page (single primary source), the office wrote: \"ARC is an invaluable resource for West Virginia that creates jobs, combats addiction, trains our workforce, and improves our state's infrastructure.\"",
         detail:"Official House issues page, not a vote — rileymoore.house.gov (single source), read 2026-12-28.",
         source:{label:"rileymoore.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://rileymoore.house.gov/issues/education"},
         sources:[
@@ -27628,28 +27628,28 @@
     ],
     harriet_hageman: [ // Harriet M. Hageman — U.S. Representative (WY-AL); daily coverage Dec 28, 2026
       { topic:"Cut Spending, Not Raise Taxes", icon:"📉", pos:"support", issueKey:"cut_spending", issueStance:"support", claim:'campaign',
-        text:"\"We are not taxed too little; we spend too much.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"We are not taxed too little; we spend too much.\"",
         detail:"Official House issues page, not a vote — hageman.house.gov (single source), read 2026-12-28.",
         source:{label:"hageman.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://hageman.house.gov/issues/economy"},
         sources:[
           { type:"official House issues page", label:"hageman.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://hageman.house.gov/issues/economy", excerpt:"\"We are not taxed too little; we spend too much.\"" },
         ] },
       { topic:"Border Security Is National Security", icon:"🛂", pos:"support", issueKey:"border_security", issueStance:"support", claim:'campaign',
-        text:"\"Border security is national security, and the Biden Administration's self-created border crisis is one of the greatest threats facing our country.\"",
+        text:"\"As a member of the House Judiciary Committee, I have jurisdiction over the enforcement of our immigration laws and helped the House of Representatives pass H.R. 2, the Secure the Border Act, the strongest border security bill in American history.\"",
         detail:"Official House issues page, not a vote — hageman.house.gov (single source), read 2026-12-28.",
         source:{label:"hageman.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://hageman.house.gov/issues/border-security"},
         sources:[
           { type:"official House issues page", label:"hageman.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://hageman.house.gov/issues/border-security", excerpt:"\"Border security is national security, and the Biden Administration’s self-created border crisis is one of the greatest threats facing our country.\"" },
         ] },
       { topic:"Coal, Oil, Gas, and Uranium for Energy Security", icon:"⛽", pos:"support", issueKey:"energy_production", issueStance:"support", claim:'campaign',
-        text:"\"Legacy energy sources such as coal, oil, gas, and uranium can meet our demands, and Wyoming is blessed with an abundance of these energy resources.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"Legacy energy sources such as coal, oil, gas, and uranium can meet our demands, and Wyoming is blessed with an abundance of these energy resources.\"",
         detail:"Official House issues page, not a vote — hageman.house.gov (single source), read 2026-12-28.",
         source:{label:"hageman.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://hageman.house.gov/issues/energy"},
         sources:[
           { type:"official House issues page", label:"hageman.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://hageman.house.gov/issues/energy", excerpt:"\"Legacy energy sources such as coal, oil, gas, and uranium can meet our demands, and Wyoming is blessed with an abundance of these energy resources.\"" },
         ] },
       { topic:"Stand With Wyoming Farmers and Ranchers", icon:"🌾", pos:"support", issueKey:"rural_ag", issueStance:"support", claim:'campaign',
-        text:"\"Wyoming's farmers and ranchers feed the nation.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"Wyoming’s farmers and ranchers feed the nation.\"",
         detail:"Official House issues page, not a vote — hageman.house.gov (single source), read 2026-12-28.",
         source:{label:"hageman.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://hageman.house.gov/issues/agriculture"},
         sources:[
@@ -27663,7 +27663,7 @@
           { type:"official House issues page", label:"hageman.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://hageman.house.gov/issues/military-and-veterans", excerpt:"\"I am also working to ensure our military is used in ways that put America first – with Congress’ approval, as the Constitution dictates.\"" },
         ] },
       { topic:"Rein In the Administrative State", icon:"🏛", pos:"support", issueKey:"gov_regulation", issueStance:"support", claim:'campaign',
-        text:"\"For too long, Washington, D.C. has delegated authority to unelected bureaucrats in a manner that jeopardizes our Constitution.\"",
+        text:"On her official issues page (single primary source), the office wrote: \"For too long, Washington, D.C. has delegated authority to unelected bureaucrats in a manner that jeopardizes our Constitution.\"",
         detail:"Official House issues page, not a vote — hageman.house.gov (single source), read 2026-12-28.",
         source:{label:"hageman.house.gov — official issue page, read 2026-12-28", date:"2026-12-28", link:"https://hageman.house.gov/issues/administrative-state"},
         sources:[
@@ -27678,10 +27678,10 @@
       {"topic":"Housing Agenda","icon":"🏠","pos":"support","issueKey":"housing","issueStance":"support","claim":"campaign","text":"\"We have a national housing shortage, but Utah is really at the forefront of that.\"","evidence":"Back Channel Utah Ep. 28 interview, December 18, 2026, about 20:48, naming housing as a top issue he is working on.","detail":"Stated position, not a vote — Back Channel Utah — Ep. 28 transcript, Ben McAdams, Dec. 18, 2026 (at 20:48).","source":{"label":"Back Channel Utah — Ep. 28 transcript, Ben McAdams, Dec. 18, 2026 (at 20:48)","url":"https://backchannelutah.com/ben-mcadams-on-returning-to-congress-housing-and-finding-common-ground/"},"sources":[{"type":"interview transcript (Back Channel Utah Ep. 28 with Marty Carpenter, Dec. 18, 2026), Ben McAdams speaking","label":"Back Channel Utah — Ep. 28 transcript, Ben McAdams, Dec. 18, 2026 (at 20:48)","date":"2026-12-18","link":"https://backchannelutah.com/ben-mcadams-on-returning-to-congress-housing-and-finding-common-ground/","excerpt":"\"The issues that I'm looking to work on: um, the one that I heard about a lot is housing. ... So I'm working on a, a housing agenda.\""},{"type":"signed compact (Utah Housing Solutions Compact, Dec. 16, 2026), signed by Congressman-elect Ben McAdams","label":"Utah Housing Solutions Compact (signed compact), Dec. 16, 2026","date":"2026-12-16","link":"https://utahnewsdispatch.com/wp-content/uploads/2026/12/Utah-Housing-Solutions-Compact-12.16.26.pdf","excerpt":"\"We need more homes of more kinds at more prices, and we need to get them to the market faster. We need the affordable homes already standing to stay affordable and in good repair.\" ... \"Federal rules should be clear, coordinated, relevant to the community and timely, reducing cost and delay while upholding fair housing and essential protections.\""},{"type":"interview transcript (Back Channel Utah Ep. 28 with Marty Carpenter, Dec. 18, 2026), Ben McAdams speaking","label":"Back Channel Utah — Ep. 28 transcript, Ben McAdams, Dec. 18, 2026 (at 23:06)","date":"2026-12-18","link":"https://backchannelutah.com/ben-mcadams-on-returning-to-congress-housing-and-finding-common-ground/","excerpt":"\"our focus needs to be on working with anybody who wants to move forward solutions that will benefit the American people. And so again, with housing, I'm, I'm working on legislation. I'm already reaching out to Republican colleagues to build bipartisan support\""}]},
       {"topic":"Save the Great Salt Lake","icon":"🌊","pos":"support","issueKey":"great_salt_lake","issueStance":"support","claim":"campaign","text":"\"This is about the air we breathe, it's the place we call home. Um, we have to save the Great Salt Lake.\"","evidence":"Back Channel Utah Ep. 28 interview, December 18, 2026, about 20:48, on legislation he is preparing for the Great Salt Lake.","detail":"Stated position, not a vote — Back Channel Utah — Ep. 28 transcript, Ben McAdams, Dec. 18, 2026 (at 20:48).","source":{"label":"Back Channel Utah — Ep. 28 transcript, Ben McAdams, Dec. 18, 2026 (at 20:48)","url":"https://backchannelutah.com/ben-mcadams-on-returning-to-congress-housing-and-finding-common-ground/"},"sources":[{"type":"interview transcript (Back Channel Utah Ep. 28 with Marty Carpenter, Dec. 18, 2026), Ben McAdams speaking","label":"Back Channel Utah — Ep. 28 transcript, Ben McAdams, Dec. 18, 2026 (at 20:48)","date":"2026-12-18","link":"https://backchannelutah.com/ben-mcadams-on-returning-to-congress-housing-and-finding-common-ground/","excerpt":"\"The Great Salt Lake—I had a call just this morning on some legislation that I'm excited about uh relating to the Great Salt Lake. This is about the air we breathe, it's the place we call home. Um, we have to save the Great Salt Lake.\""}]},
       {"topic":"Save the Great Salt Lake","icon":"💧","pos":"support","issueKey":"water","issueStance":"support","claim":"campaign","text":"\"This is about the air we breathe, it's the place we call home. Um, we have to save the Great Salt Lake.\"","evidence":"Back Channel Utah Ep. 28 interview, December 18, 2026, about 20:48, on legislation he is preparing for the Great Salt Lake.","detail":"Stated position, not a vote — Back Channel Utah — Ep. 28 transcript, Ben McAdams, Dec. 18, 2026 (at 20:48).","source":{"label":"Back Channel Utah — Ep. 28 transcript, Ben McAdams, Dec. 18, 2026 (at 20:48)","url":"https://backchannelutah.com/ben-mcadams-on-returning-to-congress-housing-and-finding-common-ground/"},"sources":[{"type":"interview transcript (Back Channel Utah Ep. 28 with Marty Carpenter, Dec. 18, 2026), Ben McAdams speaking","label":"Back Channel Utah — Ep. 28 transcript, Ben McAdams, Dec. 18, 2026 (at 20:48)","date":"2026-12-18","link":"https://backchannelutah.com/ben-mcadams-on-returning-to-congress-housing-and-finding-common-ground/","excerpt":"\"The Great Salt Lake—I had a call just this morning on some legislation that I'm excited about uh relating to the Great Salt Lake. This is about the air we breathe, it's the place we call home. Um, we have to save the Great Salt Lake.\""}]},
-      {"topic":"Standing Up to Corruption","icon":"🔍","pos":"support","issueKey":"gov_transparency","issueStance":"support","claim":"campaign","text":"\"my priority is going to be housing, it's going to be the Great Salt Lake, it's going to be standing up to corruption.\"","evidence":"Back Channel Utah Ep. 28 interview, December 18, 2026, about 36:04, listing housing, the Great Salt Lake and standing up to corruption as his priorities.","detail":"Stated position, not a vote — Back Channel Utah — Ep. 28 transcript, Ben McAdams, Dec. 18, 2026 (at 36:04).","source":{"label":"Back Channel Utah — Ep. 28 transcript, Ben McAdams, Dec. 18, 2026 (at 36:04)","url":"https://backchannelutah.com/ben-mcadams-on-returning-to-congress-housing-and-finding-common-ground/"},"sources":[{"type":"interview transcript (Back Channel Utah Ep. 28 with Marty Carpenter, Dec. 18, 2026), Ben McAdams speaking","label":"Back Channel Utah — Ep. 28 transcript, Ben McAdams, Dec. 18, 2026 (at 36:04)","date":"2026-12-18","link":"https://backchannelutah.com/ben-mcadams-on-returning-to-congress-housing-and-finding-common-ground/","excerpt":"\"here's my priorities: my priority is going to be housing, it's going to be the Great Salt Lake, it's going to be standing up to corruption.\""}]},
-      {"topic":"AI Guardrails","icon":"🤖","pos":"support","issueKey":"ai_regulation","issueStance":"support","claim":"campaign","text":"\"Are we going to set the guardrails that make sure that the, the prosperity and benefits that could come from AI accrue to everybody, or to just a few wealthy people,\"","evidence":"Back Channel Utah Ep. 28 interview, December 18, 2026, about 17:37, on setting guardrails for AI.","detail":"Stated position, not a vote — Back Channel Utah — Ep. 28 transcript, Ben McAdams, Dec. 18, 2026 (at 17:37).","source":{"label":"Back Channel Utah — Ep. 28 transcript, Ben McAdams, Dec. 18, 2026 (at 17:37)","url":"https://backchannelutah.com/ben-mcadams-on-returning-to-congress-housing-and-finding-common-ground/"},"sources":[{"type":"interview transcript (Back Channel Utah Ep. 28 with Marty Carpenter, Dec. 18, 2026), Ben McAdams speaking","label":"Back Channel Utah — Ep. 28 transcript, Ben McAdams, Dec. 18, 2026 (at 17:37)","date":"2026-12-18","link":"https://backchannelutah.com/ben-mcadams-on-returning-to-congress-housing-and-finding-common-ground/","excerpt":"\"Are we going to set the guardrails that make sure that the, the prosperity and benefits that could come from AI accrue to everybody, or to just a few wealthy people, you know, trillionaires? ... I want to be at the forefront of these decisions and making sure that the, the potential benefits that come from this disruptive technology um accrue to the benefit of the American people, not just to a few.\""}]},
+      {"topic":"Standing Up to Corruption","icon":"🔍","pos":"support","issueKey":"gov_transparency","issueStance":"support","claim":"campaign","text":"Listing his priorities, said: “my priority is going to be housing, it's going to be the Great Salt Lake, it's going to be standing up to corruption.” Earlier he described corruption as “the diversion of power for the benefit of people who are in positions of power.”","evidence":"Back Channel Utah Ep. 28 interview, December 18, 2026, about 36:04, listing housing, the Great Salt Lake and standing up to corruption as his priorities.","detail":"Stated position, not a vote — Back Channel Utah — Ep. 28 transcript, Ben McAdams, Dec. 18, 2026 (at 36:04).","source":{"label":"Back Channel Utah — Ep. 28 transcript, Ben McAdams, Dec. 18, 2026 (at 36:04)","url":"https://backchannelutah.com/ben-mcadams-on-returning-to-congress-housing-and-finding-common-ground/"},"sources":[{"type":"interview transcript (Back Channel Utah Ep. 28 with Marty Carpenter, Dec. 18, 2026), Ben McAdams speaking","label":"Back Channel Utah — Ep. 28 transcript, Ben McAdams, Dec. 18, 2026 (at 36:04)","date":"2026-12-18","link":"https://backchannelutah.com/ben-mcadams-on-returning-to-congress-housing-and-finding-common-ground/","excerpt":"\"here's my priorities: my priority is going to be housing, it's going to be the Great Salt Lake, it's going to be standing up to corruption.\""}]},
+      {"topic":"AI Guardrails","icon":"🤖","pos":"support","issueKey":"ai_regulation","issueStance":"support","claim":"campaign","text":"Asked: “Are we going to set the guardrails that make sure that the, the prosperity and benefits that could come from AI accrue to everybody, or to just a few wealthy people,” and said he wants to make sure the benefits “accrue to the benefit of the American people, not just to a few.”","evidence":"Back Channel Utah Ep. 28 interview, December 18, 2026, about 17:37, on setting guardrails for AI.","detail":"Stated position, not a vote — Back Channel Utah — Ep. 28 transcript, Ben McAdams, Dec. 18, 2026 (at 17:37).","source":{"label":"Back Channel Utah — Ep. 28 transcript, Ben McAdams, Dec. 18, 2026 (at 17:37)","url":"https://backchannelutah.com/ben-mcadams-on-returning-to-congress-housing-and-finding-common-ground/"},"sources":[{"type":"interview transcript (Back Channel Utah Ep. 28 with Marty Carpenter, Dec. 18, 2026), Ben McAdams speaking","label":"Back Channel Utah — Ep. 28 transcript, Ben McAdams, Dec. 18, 2026 (at 17:37)","date":"2026-12-18","link":"https://backchannelutah.com/ben-mcadams-on-returning-to-congress-housing-and-finding-common-ground/","excerpt":"\"Are we going to set the guardrails that make sure that the, the prosperity and benefits that could come from AI accrue to everybody, or to just a few wealthy people, you know, trillionaires? ... I want to be at the forefront of these decisions and making sure that the, the potential benefits that come from this disruptive technology um accrue to the benefit of the American people, not just to a few.\""}]},
       {"topic":"Build Housing Faster, Cut Red Tape","icon":"🏗️","pos":"support","issueKey":"housing_build","issueStance":"support","claim":"campaign","text":"\"I've spent years arguing that this country makes it way too hard and too slow to build what we need: housing above all,\"","evidence":"His own Substack post, November 30, 2026, arguing the country makes it too hard and too slow to build housing and supporting narrowly drawn streamlining of reviews.","detail":"Stated position, not a vote — Ben McAdams on Substack — “Streamlining, Not Gutting,” Nov. 30, 2026.","source":{"label":"Ben McAdams on Substack — “Streamlining, Not Gutting,” Nov. 30, 2026","url":"https://benmcadamsut.substack.com/p/streamlining-is-not-gutting"},"sources":[{"type":"Substack post by Ben McAdams, “Streamlining, Not Gutting”","label":"Ben McAdams on Substack — “Streamlining, Not Gutting,” Nov. 30, 2026","date":"2026-11-30","link":"https://benmcadamsut.substack.com/p/streamlining-is-not-gutting","excerpt":"\"I've spent years arguing that this country makes it way too hard and too slow to build what we need: housing above all... So I'm not afraid of cutting red tape. I've asked for it.\""},{"type":"signed compact (Utah Housing Solutions Compact, Dec. 16, 2026), signed by Congressman-elect Ben McAdams","label":"Utah Housing Solutions Compact (signed compact), Dec. 16, 2026","date":"2026-12-16","link":"https://utahnewsdispatch.com/wp-content/uploads/2026/12/Utah-Housing-Solutions-Compact-12.16.26.pdf","excerpt":"\"We need more homes of more kinds at more prices, and we need to get them to the market faster. We need the affordable homes already standing to stay affordable and in good repair.\" ... \"Federal rules should be clear, coordinated, relevant to the community and timely, reducing cost and delay while upholding fair housing and essential protections.\""}]},
-      {"topic":"Streamline Reviews, Don't Gut Protections","icon":"📋","pos":"support","issueKey":"permitting_reform","issueStance":"support","claim":"campaign","text":"\"too much gutting and not nearly enough streamlining.\"","evidence":"His own Substack post, November 30, 2026, arguing the country makes it too hard and too slow to build housing and supporting narrowly drawn streamlining of reviews.","detail":"Stated position, not a vote — Ben McAdams on Substack — “Streamlining, Not Gutting,” Nov. 30, 2026.","source":{"label":"Ben McAdams on Substack — “Streamlining, Not Gutting,” Nov. 30, 2026","url":"https://benmcadamsut.substack.com/p/streamlining-is-not-gutting"},"sources":[{"type":"Substack post by Ben McAdams, “Streamlining, Not Gutting”","label":"Ben McAdams on Substack — “Streamlining, Not Gutting,” Nov. 30, 2026","date":"2026-11-30","link":"https://benmcadamsut.substack.com/p/streamlining-is-not-gutting","excerpt":"\"I've spent years arguing that this country makes it way too hard and too slow to build what we need: housing above all... So I'm not afraid of cutting red tape. I've asked for it.\""}]},
+      {"topic":"Streamline Reviews, Don't Gut Protections","icon":"📋","pos":"support","issueKey":"permitting_reform","issueStance":"support","claim":"campaign","text":"Wrote: “Streamlining means eliminating duplicate reviews, setting firm deadlines, and ending the paperwork that keeps good projects stuck for years. Gutting means throwing out the protections themselves,” arguing a permitting bill did “too much gutting and not nearly enough streamlining.”","evidence":"His own Substack post, November 30, 2026, arguing the country makes it too hard and too slow to build housing and supporting narrowly drawn streamlining of reviews.","detail":"Stated position, not a vote — Ben McAdams on Substack — “Streamlining, Not Gutting,” Nov. 30, 2026.","source":{"label":"Ben McAdams on Substack — “Streamlining, Not Gutting,” Nov. 30, 2026","url":"https://benmcadamsut.substack.com/p/streamlining-is-not-gutting"},"sources":[{"type":"Substack post by Ben McAdams, “Streamlining, Not Gutting”","label":"Ben McAdams on Substack — “Streamlining, Not Gutting,” Nov. 30, 2026","date":"2026-11-30","link":"https://benmcadamsut.substack.com/p/streamlining-is-not-gutting","excerpt":"\"I've spent years arguing that this country makes it way too hard and too slow to build what we need: housing above all... So I'm not afraid of cutting red tape. I've asked for it.\""}]},
       {"topic":"Keep Public Lands Public","icon":"🏞️","pos":"support","issueKey":"lands_keep_public","issueStance":"support","claim":"campaign","text":"\"Those places belong to every American, and I believe we have a sacred obligation to be wise stewards over these lands until we hand them to our kids and grandkids.\"","evidence":"His own Substack post, November 30, 2026, on protecting Utah's public lands.","detail":"Stated position, not a vote — Ben McAdams on Substack — “Streamlining, Not Gutting,” Nov. 30, 2026.","source":{"label":"Ben McAdams on Substack — “Streamlining, Not Gutting,” Nov. 30, 2026","url":"https://benmcadamsut.substack.com/p/streamlining-is-not-gutting"},"sources":[{"type":"Substack post by Ben McAdams, “Streamlining, Not Gutting”","label":"Ben McAdams on Substack — “Streamlining, Not Gutting,” Nov. 30, 2026","date":"2026-11-30","link":"https://benmcadamsut.substack.com/p/streamlining-is-not-gutting","excerpt":"\"Those places belong to every American, and I believe we have a sacred obligation to be wise stewards over these lands until we hand them to our kids and grandkids.\""}]},
       {"topic":"Stewardship of Public Lands","icon":"🌲","pos":"support","issueKey":"lands_preserve","issueStance":"support","claim":"campaign","text":"\"belong to every American, and I believe we have a sacred obligation to be wise stewards over these lands until we hand them to our kids and grandkids.\"","evidence":"His own Substack post, November 30, 2026, on protecting Utah's public lands.","detail":"Stated position, not a vote — Ben McAdams on Substack — “Streamlining, Not Gutting,” Nov. 30, 2026.","source":{"label":"Ben McAdams on Substack — “Streamlining, Not Gutting,” Nov. 30, 2026","url":"https://benmcadamsut.substack.com/p/streamlining-is-not-gutting"},"sources":[{"type":"Substack post by Ben McAdams, “Streamlining, Not Gutting”","label":"Ben McAdams on Substack — “Streamlining, Not Gutting,” Nov. 30, 2026","date":"2026-11-30","link":"https://benmcadamsut.substack.com/p/streamlining-is-not-gutting","excerpt":"\"Those places belong to every American, and I believe we have a sacred obligation to be wise stewards over these lands until we hand them to our kids and grandkids.\""}]},
       {"topic":"Data Centers Pay Their Own Power Costs","icon":"⚡","pos":"support","issueKey":"datacenter_power","issueStance":"support","claim":"campaign","text":"\"Big data centers would have to pay the full cost of the power and grid upgrades they need, instead of sticking families with the bill. That's a real win, and it should be in whatever final deal comes together.\"","evidence":"His own Substack post, November 30, 2026, praising a provision requiring big data centers to pay their full power and grid costs.","detail":"Stated position, not a vote — Ben McAdams on Substack — “Streamlining, Not Gutting,” Nov. 30, 2026.","source":{"label":"Ben McAdams on Substack — “Streamlining, Not Gutting,” Nov. 30, 2026","url":"https://benmcadamsut.substack.com/p/streamlining-is-not-gutting"},"sources":[{"type":"Substack post by Ben McAdams, “Streamlining, Not Gutting”","label":"Ben McAdams on Substack — “Streamlining, Not Gutting,” Nov. 30, 2026","date":"2026-11-30","link":"https://benmcadamsut.substack.com/p/streamlining-is-not-gutting","excerpt":"\"Big data centers would have to pay the full cost of the power and grid upgrades they need, instead of sticking families with the bill. That's a real win\""}]},
@@ -27707,7 +27707,7 @@
           { type:"official campaign site", label:"bradbarker.com — Positions & Legislation, read 2026-12-29", date:"2026-12-29", link:"https://bradbarker.com/positions-legislation/", excerpt:"\"We must reform Montana’s Tax Code to reduce the reliance and burden on residential property taxes.\"" },
         ] },
       { topic:"Protect Second Amendment Rights", icon:"🔫", pos:"support", issueKey:"gun_rights", issueStance:"support", claim:'campaign',
-        text:"\"PRO SECOND AMENDMENT.\"",
+        text:"On his beliefs page (single primary source), he wrote: \"PRO SECOND AMENDMENT.\"",
         detail:"Campaign claim, not a vote — bradbarker.com What Brad Believes (single source), read 2026-12-29.",
         source:{label:"bradbarker.com — What Brad Believes, read 2026-12-29", date:"2026-12-29", link:"https://bradbarker.com/what-brad-believes/", url:"https://bradbarker.com/what-brad-believes/"},
         sources:[
@@ -27744,7 +27744,7 @@
           { type:"official campaign site", label:"baumformontana.com — About Denise Baum, read 2026-12-29", date:"2026-12-29", link:"https://baumformontana.com/about/", excerpt:"\"Access to mental health services such as the Comprehensive School and Community Treatment (CSCT) program should be easier, not harder.\"" },
         ] },
       { topic:"Conserve Public Lands and Wildlife", icon:"🏔", pos:"support", issueKey:"lands_preserve", issueStance:"support", claim:'campaign',
-        text:"\"continue to advocate for ethical wildlife management and land conservation efforts to preserve access and enjoyment for generations to come.\"",
+        text:"On conservation (single primary source), she wrote: \"in order to preserve and protect our public lands we must remove the influence of special interests from our wildlife management decisions,\" and she will \"continue to advocate for ethical wildlife management and land conservation efforts to preserve access and enjoyment for generations to come.\"",
         detail:"Campaign claim, not a vote — baumformontana.com About page (single source), read 2026-12-29.",
         source:{label:"baumformontana.com — About Denise Baum, read 2026-12-29", date:"2026-12-29", link:"https://baumformontana.com/about/", url:"https://baumformontana.com/about/"},
         sources:[
@@ -27829,28 +27829,28 @@
     ],
     ellis_mt: [ // Janet Ellis — Montana State Senator; daily coverage Dec 29, 2026
       { topic:"Fund Public Education", icon:"🍎", pos:"support", issueKey:"public_schools", issueStance:"support", claim:'campaign',
-        text:"\"education wins on higher teacher pay and more support for young learners.\"",
+        text:"On her 2025 Legislature page (single primary source), her campaign wrote that she focused on \"Funding Public Education,\" with \"education wins on higher teacher pay and more support for young learners.\"",
         detail:"Campaign claim, not a vote — janetellis4mt.com 2025 Legislature (single source), read 2026-12-29.",
         source:{label:"janetellis4mt.com — 2025 Legislature, read 2026-12-29", date:"2026-12-29", link:"https://janetellis4mt.com/experience-matters/", url:"https://janetellis4mt.com/experience-matters/"},
         sources:[
           { type:"official campaign site", label:"janetellis4mt.com — 2025 Legislature, read 2026-12-29", date:"2026-12-29", link:"https://janetellis4mt.com/experience-matters/", excerpt:"\"Funding Public Education. Legislators delivered clear results for Montana’s students, families, and teachers in 2025, with education wins on higher teacher pay and more support for young learners.\"" },
         ] },
       { topic:"Reauthorize Medicaid Coverage", icon:"🏥", pos:"support", issueKey:"medicaid", issueStance:"support", claim:'campaign',
-        text:"\"Reauthorized Medicaid for more than 90,000 working Montanans. This reauthorization is especially important for veterans, low-income workers, and rural communities (and their healthcare clinics).\"",
+        text:"On Medicaid (single primary source), her campaign wrote: \"Reauthorized Medicaid for more than 90,000 working Montanans. This reauthorization is especially important for veterans, low-income workers, and rural communities (and their healthcare clinics).\"",
         detail:"Campaign claim, not a vote — janetellis4mt.com 2025 Legislature (single source), read 2026-12-29.",
         source:{label:"janetellis4mt.com — 2025 Legislature, read 2026-12-29", date:"2026-12-29", link:"https://janetellis4mt.com/experience-matters/", url:"https://janetellis4mt.com/experience-matters/"},
         sources:[
           { type:"official campaign site", label:"janetellis4mt.com — 2025 Legislature, read 2026-12-29", date:"2026-12-29", link:"https://janetellis4mt.com/experience-matters/", excerpt:"\"Reauthorized Medicaid for more than 90,000 working Montanans.\"" },
         ] },
       { topic:"Defend Reproductive Rights", icon:"✊", pos:"support", issueKey:"pro_choice", issueStance:"support", claim:'campaign',
-        text:"\"Defending Reproductive Rights. In spite of the fact that Montanans spoke clearly in November 2024 when CI-128 passed, the ballot measure that affirms Montanans' constitutional right to privacy and access to abortion care, many bills were introduced in 2025 attacking abortion rights.\"",
+        text:"On reproductive rights (single primary source), her campaign wrote: \"Defending Reproductive Rights. In spite of the fact that Montanans spoke clearly in November 2024 when CI-128 passed, the ballot measure that affirms Montanans’ constitutional right to privacy and access to abortion care, many bills were introduced in 2025 attacking abortion rights.\"",
         detail:"Campaign claim, not a vote — janetellis4mt.com 2025 Legislature (single source), read 2026-12-29.",
         source:{label:"janetellis4mt.com — 2025 Legislature, read 2026-12-29", date:"2026-12-29", link:"https://janetellis4mt.com/experience-matters/", url:"https://janetellis4mt.com/experience-matters/"},
         sources:[
           { type:"official campaign site", label:"janetellis4mt.com — 2025 Legislature, read 2026-12-29", date:"2026-12-29", link:"https://janetellis4mt.com/experience-matters/", excerpt:"\"Defending Reproductive Rights.\"" },
         ] },
       { topic:"Property Tax Relief on Homes and Long-Term Rentals", icon:"🏡", pos:"support", issueKey:"prop_tax", issueStance:"support", claim:'campaign',
-        text:"\"Property Tax Relief. Legislators successfully passed a series of bills to reduce property taxes on primary residences and long-term rentals.\"",
+        text:"On property taxes (single primary source), her campaign wrote that she focused on \"Property Tax Relief. Legislators successfully passed a series of bills to reduce property taxes on primary residences and long-term rentals.\"",
         detail:"Campaign claim, not a vote — janetellis4mt.com 2025 Legislature (single source), read 2026-12-29.",
         source:{label:"janetellis4mt.com — 2025 Legislature, read 2026-12-29", date:"2026-12-29", link:"https://janetellis4mt.com/experience-matters/", url:"https://janetellis4mt.com/experience-matters/"},
         sources:[
@@ -28044,7 +28044,7 @@
           { type:"official campaign site", label:"tomfranceformontana.com — read 2026-12-30", date:"2026-12-30", link:"https://tomfranceformontana.com/advocacy/", excerpt:"\"It will always be my highest priority to keep public lands in public hands.\"" },
         ] },
       { topic:"Quality Health Care for All", icon:"🏥", pos:"support", issueKey:"healthcare", issueStance:"support", claim:'campaign',
-        text:"\"The Legislature must ensure quality health care is available to all.\"",
+        text:"On Tom France's campaign site (primary source), the page states: \"The Legislature must ensure quality health care is available to all.\"",
         detail:"Campaign claim, not a vote — tomfranceformontana.com, read 2026-12-30.",
         source:{label:"tomfranceformontana.com — read 2026-12-30", date:"2026-12-30", link:"https://tomfranceformontana.com/advocacy/", url:"https://tomfranceformontana.com/advocacy/"},
         sources:[
@@ -28072,7 +28072,7 @@
           { type:"official campaign site", label:"tomfranceformontana.com — read 2026-12-30", date:"2026-12-30", link:"https://tomfranceformontana.com/advocacy/", excerpt:"\"In addition to expanding this program I also support providing a housing tax credit for developers that build affordable housing.\"" },
         ] },
       { topic:"Strong Public Education", icon:"🍎", pos:"support", issueKey:"public_schools", issueStance:"support", claim:'campaign',
-        text:"\"We need a strong public education system, from pre-school through college and university.\"",
+        text:"\"I believe that investing in our children's education is building for a bright future.\"",
         detail:"Campaign claim, not a vote — tomfranceformontana.com, read 2026-12-30.",
         source:{label:"tomfranceformontana.com — read 2026-12-30", date:"2026-12-30", link:"https://tomfranceformontana.com/advocacy/", url:"https://tomfranceformontana.com/advocacy/"},
         sources:[
@@ -28132,42 +28132,42 @@
     ],
     kortum_mt: [ // Kelly Kortum — Montana State Representative (HD 64); daily coverage Dec 30, 2026
       { topic:"Health Care as a Human Right", icon:"🏥", pos:"support", issueKey:"healthcare", issueStance:"support", claim:'campaign',
-        text:"\"Everyday Montanans should be able to keep their families healthy without worrying about crushing medical debt and bankruptcy.\"",
+        text:"On Kelly Kortum's campaign site (primary source), the page states: \"Healthcare is a human right.\" ... \"Everyday Montanans should be able to keep their families healthy without worrying about crushing medical debt and bankruptcy.\"",
         detail:"Campaign claim, not a vote — kellyformt.com, read 2026-12-30.",
         source:{label:"kellyformt.com — read 2026-12-30", date:"2026-12-30", link:"https://kellyformt.com/", url:"https://kellyformt.com/"},
         sources:[
           { type:"official campaign site", label:"kellyformt.com — read 2026-12-30", date:"2026-12-30", link:"https://kellyformt.com/", excerpt:"\"Healthcare is a human right.\" ... \"Everyday Montanans should be able to keep their families healthy without worrying about crushing medical debt and bankruptcy.\"" },
         ] },
       { topic:"Affordable Housing Where People Work", icon:"🏘", pos:"support", issueKey:"housing", issueStance:"support", claim:'campaign',
-        text:"\"Our state must enact housing policy that fosters a vibrant community and strong economy.\"",
+        text:"On Kelly Kortum's campaign site (primary source), the page states: \"Montanans deserve to live in the community in which they work.\" ... \"Our state must enact housing policy that fosters a vibrant community and strong economy.\"",
         detail:"Campaign claim, not a vote — kellyformt.com, read 2026-12-30.",
         source:{label:"kellyformt.com — read 2026-12-30", date:"2026-12-30", link:"https://kellyformt.com/", url:"https://kellyformt.com/"},
         sources:[
           { type:"official campaign site", label:"kellyformt.com — read 2026-12-30", date:"2026-12-30", link:"https://kellyformt.com/", excerpt:"\"Montanans deserve to live in the community in which they work.\" ... \"Our state must enact housing policy that fosters a vibrant community and strong economy.\"" },
         ] },
       { topic:"Keep Public Lands Public", icon:"🏔", pos:"support", issueKey:"lands_keep_public", issueStance:"support", claim:'campaign',
-        text:"\"Privatizing public lands is theft from future generations.\"",
+        text:"On Kelly Kortum's campaign site (primary source), the page states: \"Privatizing public lands is theft from future generations.\"",
         detail:"Campaign claim, not a vote — kellyformt.com, read 2026-12-30.",
         source:{label:"kellyformt.com — read 2026-12-30", date:"2026-12-30", link:"https://kellyformt.com/", url:"https://kellyformt.com/"},
         sources:[
           { type:"official campaign site", label:"kellyformt.com — read 2026-12-30", date:"2026-12-30", link:"https://kellyformt.com/", excerpt:"\"Privatizing public lands is theft from future generations.\"" },
         ] },
       { topic:"Defend Voting Rights", icon:"🗳", pos:"support", issueKey:"voting_access", issueStance:"support", claim:'campaign',
-        text:"\"Voting is an essential right of all American citizens and we must exercise and defend that right to remain a free and democratic nation.\"",
+        text:"On Kelly Kortum's campaign site (primary source), the page states: \"Voting is an essential right of all American citizens and we must exercise and defend that right to remain a free and democratic nation.\"",
         detail:"Campaign claim, not a vote — kellyformt.com, read 2026-12-30.",
         source:{label:"kellyformt.com — read 2026-12-30", date:"2026-12-30", link:"https://kellyformt.com/", url:"https://kellyformt.com/"},
         sources:[
           { type:"official campaign site", label:"kellyformt.com — read 2026-12-30", date:"2026-12-30", link:"https://kellyformt.com/", excerpt:"\"Voting is an essential right of all American citizens and we must exercise and defend that right to remain a free and democratic nation.\"" },
         ] },
       { topic:"Keep the Internet Open and Neutral", icon:"🌐", pos:"support", issueKey:"net_neutrality", issueStance:"support", claim:'campaign',
-        text:"\"The Internet must be free, open, and neutral.\"",
+        text:"On Kelly Kortum's campaign site (primary source), the page states: \"The Internet must be free, open, and neutral.\"",
         detail:"Campaign claim, not a vote — kellyformt.com, read 2026-12-30.",
         source:{label:"kellyformt.com — read 2026-12-30", date:"2026-12-30", link:"https://kellyformt.com/", url:"https://kellyformt.com/"},
         sources:[
           { type:"official campaign site", label:"kellyformt.com — read 2026-12-30", date:"2026-12-30", link:"https://kellyformt.com/", excerpt:"\"The Internet must be free, open, and neutral.\"" },
         ] },
       { topic:"Quality Public Education", icon:"🍎", pos:"support", issueKey:"public_schools", issueStance:"support", claim:'campaign',
-        text:"\"Public education is our best investment in American democracy and prosperity, so we must make sure its doors are open to all.\"",
+        text:"On Kelly Kortum's campaign site (primary source), the page states: \"Public education is our best investment in American democracy and prosperity, so we must make sure its doors are open to all.\"",
         detail:"Campaign claim, not a vote — kellyformt.com, read 2026-12-30.",
         source:{label:"kellyformt.com — read 2026-12-30", date:"2026-12-30", link:"https://kellyformt.com/", url:"https://kellyformt.com/"},
         sources:[
@@ -28204,7 +28204,7 @@
           { type:"official campaign site", label:"brianclose4montana.net — read 2026-12-30", date:"2026-12-30", link:"https://brianclose4montana.net/", excerpt:"\"Retain Medicaid Expansion\"" },
         ] },
       { topic:"Fully Fund Public Education", icon:"🍎", pos:"support", issueKey:"public_schools", issueStance:"support", claim:'campaign',
-        text:"\"Fully Fund Public Education\"",
+        text:"On Brian Close's campaign site (primary source), the page states: \"Fully Fund Public Education\"",
         detail:"Campaign claim, not a vote — brianclose4montana.net, read 2026-12-30.",
         source:{label:"brianclose4montana.net — read 2026-12-30", date:"2026-12-30", link:"https://brianclose4montana.net/", url:"https://brianclose4montana.net/"},
         sources:[
@@ -28220,28 +28220,28 @@
     ],
     bogner_mt: [ // Ken Bogner — Montana State Senator (SD 18); daily coverage Dec 30, 2026
       { topic:"Election Integrity and Post-Election Audits", icon:"🗳", pos:"support", issueKey:"election_integrity", issueStance:"support", claim:'campaign',
-        text:"\"Ken has successfully passed legislation to prohibit foreign adversaries from buying our land, to ensure all Montana voting precincts are subject to post-election audits, and to protect individual privacy rights from government surveillance.\"",
+        text:"On Ken Bogner's campaign site (primary source), the page states: \"Ken has successfully passed legislation to prohibit foreign adversaries from buying our land, to ensure all Montana voting precincts are subject to post-election audits, and to protect individual privacy rights from government surveillance.\"",
         detail:"Campaign claim, not a vote — kennethbogner.com, read 2026-12-30.",
         source:{label:"kennethbogner.com — read 2026-12-30", date:"2026-12-30", link:"https://kennethbogner.com/about", url:"https://kennethbogner.com/about"},
         sources:[
           { type:"official campaign site", label:"kennethbogner.com — read 2026-12-30", date:"2026-12-30", link:"https://kennethbogner.com/about", excerpt:"\"Ken has successfully passed legislation to prohibit foreign adversaries from buying our land, to ensure all Montana voting precincts are subject to post-election audits, and to protect individual privacy rights from government surveillance.\"" },
         ] },
       { topic:"Privacy from Government Surveillance", icon:"🔒", pos:"support", issueKey:"privacy_rights", issueStance:"support", claim:'campaign',
-        text:"\"to protect individual privacy rights from government surveillance.\"",
+        text:"On Ken Bogner's campaign site (primary source), the page states: \"to protect individual privacy rights from government surveillance.\"",
         detail:"Campaign claim, not a vote — kennethbogner.com, read 2026-12-30.",
         source:{label:"kennethbogner.com — read 2026-12-30", date:"2026-12-30", link:"https://kennethbogner.com/about", url:"https://kennethbogner.com/about"},
         sources:[
           { type:"official campaign site", label:"kennethbogner.com — read 2026-12-30", date:"2026-12-30", link:"https://kennethbogner.com/about", excerpt:"\"to protect individual privacy rights from government surveillance.\"" },
         ] },
       { topic:"Medical Freedom", icon:"⚕️", pos:"support", issueKey:"medical_freedom", issueStance:"support", claim:'campaign',
-        text:"\"he has fought for election integrity, parental rights, and medical freedom.\"",
+        text:"On Ken Bogner's campaign site (primary source), the page states: \"he has fought for election integrity, parental rights, and medical freedom.\"",
         detail:"Campaign claim, not a vote — kennethbogner.com, read 2026-12-30.",
         source:{label:"kennethbogner.com — read 2026-12-30", date:"2026-12-30", link:"https://kennethbogner.com/", url:"https://kennethbogner.com/"},
         sources:[
           { type:"official campaign site", label:"kennethbogner.com — read 2026-12-30", date:"2026-12-30", link:"https://kennethbogner.com/", excerpt:"\"he has fought for election integrity, parental rights, and medical freedom.\"" },
         ] },
       { topic:"Parental Rights", icon:"👪", pos:"support", issueKey:"edu_parental", issueStance:"support", claim:'campaign',
-        text:"\"he has fought for election integrity, parental rights, and medical freedom.\"",
+        text:"On Ken Bogner's campaign site (primary source), the page states: \"he has fought for election integrity, parental rights, and medical freedom.\"",
         detail:"Campaign claim, not a vote — kennethbogner.com, read 2026-12-30.",
         source:{label:"kennethbogner.com — read 2026-12-30", date:"2026-12-30", link:"https://kennethbogner.com/", url:"https://kennethbogner.com/"},
         sources:[
@@ -28249,31 +28249,31 @@
         ] },
     ],
      isaly_mt: [ // Jamie Isaly — Montana State Representative (HD 58); daily coverage Dec 31, 2026
-      {"topic":"Increase Teacher Pay","icon":"🍎","pos":"support","issueKey":"public_schools","issueStance":"support","claim":"campaign","text":"\"Increase pay for teachers and support staff that are doing the hard work of guiding our students on a daily basis.\"","detail":"Campaign claim, not a vote — jamieisaly.com, read 2026-12-31.","source":{"label":"jamieisaly.com — read 2026-12-31","date":"2026-12-31","link":"https://www.jamieisaly.com/issues","url":"https://www.jamieisaly.com/issues"},"sources":[{"type":"official campaign site","label":"jamieisaly.com — read 2026-12-31","date":"2026-12-31","link":"https://www.jamieisaly.com/issues","excerpt":"\"Increase pay for teachers and support staff that are doing the hard work of guiding our students on a daily basis.\""}]},
+      {"topic":"Increase Teacher Pay","icon":"🍎","pos":"support","issueKey":"public_schools","issueStance":"support","claim":"campaign","text":"\"If elected I will advocate for bills to: Increase pay for teachers and support staff that are doing the hard work of guiding our students on a daily basis.\"","detail":"Campaign claim, not a vote — jamieisaly.com, read 2026-12-31.","source":{"label":"jamieisaly.com — read 2026-12-31","date":"2026-12-31","link":"https://www.jamieisaly.com/issues","url":"https://www.jamieisaly.com/issues"},"sources":[{"type":"official campaign site","label":"jamieisaly.com — read 2026-12-31","date":"2026-12-31","link":"https://www.jamieisaly.com/issues","excerpt":"\"Increase pay for teachers and support staff that are doing the hard work of guiding our students on a daily basis.\""}]},
       {"topic":"Oppose Diverting Public School Funding","icon":"🎓","pos":"oppose","issueKey":"school_choice","issueStance":"oppose","claim":"campaign","text":"\"I will oppose bills that take away funding for our Public Schools, and allow them to go to Privatized Education\"","detail":"Campaign claim, not a vote — jamieisaly.com, read 2026-12-31.","source":{"label":"jamieisaly.com — read 2026-12-31","date":"2026-12-31","link":"https://www.jamieisaly.com/issues","url":"https://www.jamieisaly.com/issues"},"sources":[{"type":"official campaign site","label":"jamieisaly.com — read 2026-12-31","date":"2026-12-31","link":"https://www.jamieisaly.com/issues","excerpt":"\"I will oppose bills that take away funding for our Public Schools, and allow them to go to Privatized Education\""}]},
-      {"topic":"Invest in Youth Education and Mental Health","icon":"🧠","pos":"support","issueKey":"health_mental","issueStance":"support","claim":"campaign","text":"\"Investing in our youth, and the educational and mental health systems that support them now, will save us billions of dollars in the future.\"","detail":"Campaign claim, not a vote — jamieisaly.com, read 2026-12-31.","source":{"label":"jamieisaly.com — read 2026-12-31","date":"2026-12-31","link":"https://www.jamieisaly.com/issues","url":"https://www.jamieisaly.com/issues"},"sources":[{"type":"official campaign site","label":"jamieisaly.com — read 2026-12-31","date":"2026-12-31","link":"https://www.jamieisaly.com/issues","excerpt":"\"Investing in our youth, and the educational and mental health systems that support them now, will save us billions of dollars in the future.\""}]},
+      {"topic":"Invest in Youth Education and Mental Health","icon":"🧠","pos":"support","issueKey":"health_mental","issueStance":"support","claim":"campaign","text":"On Jamie Isaly's campaign site (primary source), the page states: \"Investing in our youth, and the educational and mental health systems that support them now, will save us billions of dollars in the future.\"","detail":"Campaign claim, not a vote — jamieisaly.com, read 2026-12-31.","source":{"label":"jamieisaly.com — read 2026-12-31","date":"2026-12-31","link":"https://www.jamieisaly.com/issues","url":"https://www.jamieisaly.com/issues"},"sources":[{"type":"official campaign site","label":"jamieisaly.com — read 2026-12-31","date":"2026-12-31","link":"https://www.jamieisaly.com/issues","excerpt":"\"Investing in our youth, and the educational and mental health systems that support them now, will save us billions of dollars in the future.\""}]},
       {"topic":"Support Medicaid Expansion","icon":"🏥","pos":"support","issueKey":"medicaid","issueStance":"support","claim":"campaign","text":"\"If elected I will fight to cut down on red tape, support Medicaid expansion, increase access to affordable healthcare, and ensure Montanans can continue to access necessary reproductive services like birth control and abortion.\"","detail":"Campaign claim, not a vote — jamieisaly.com, read 2026-12-31.","source":{"label":"jamieisaly.com — read 2026-12-31","date":"2026-12-31","link":"https://www.jamieisaly.com/issues","url":"https://www.jamieisaly.com/issues"},"sources":[{"type":"official campaign site","label":"jamieisaly.com — read 2026-12-31","date":"2026-12-31","link":"https://www.jamieisaly.com/issues","excerpt":"\"If elected I will fight to cut down on red tape, support Medicaid expansion, increase access to affordable healthcare, and ensure Montanans can continue to access necessary reproductive services like birth control and abortion.\""}]},
       {"topic":"Increase Access to Affordable Healthcare","icon":"🏥","pos":"support","issueKey":"healthcare","issueStance":"support","claim":"campaign","text":"\"If elected I will fight to cut down on red tape, support Medicaid expansion, increase access to affordable healthcare, and ensure Montanans can continue to access necessary reproductive services like birth control and abortion.\"","detail":"Campaign claim, not a vote — jamieisaly.com, read 2026-12-31.","source":{"label":"jamieisaly.com — read 2026-12-31","date":"2026-12-31","link":"https://www.jamieisaly.com/issues","url":"https://www.jamieisaly.com/issues"},"sources":[{"type":"official campaign site","label":"jamieisaly.com — read 2026-12-31","date":"2026-12-31","link":"https://www.jamieisaly.com/issues","excerpt":"\"If elected I will fight to cut down on red tape, support Medicaid expansion, increase access to affordable healthcare, and ensure Montanans can continue to access necessary reproductive services like birth control and abortion.\""}]},
-      {"topic":"Protect Access to Birth Control and Abortion","icon":"✊","pos":"support","issueKey":"pro_choice","issueStance":"support","claim":"campaign","text":"\"ensure Montanans can continue to access necessary reproductive services like birth control and abortion.\"","detail":"Campaign claim, not a vote — jamieisaly.com, read 2026-12-31.","source":{"label":"jamieisaly.com — read 2026-12-31","date":"2026-12-31","link":"https://www.jamieisaly.com/issues","url":"https://www.jamieisaly.com/issues"},"sources":[{"type":"official campaign site","label":"jamieisaly.com — read 2026-12-31","date":"2026-12-31","link":"https://www.jamieisaly.com/issues","excerpt":"\"ensure Montanans can continue to access necessary reproductive services like birth control and abortion.\""}]},
-      {"topic":"Transition Away from Fossil Fuels","icon":"🌱","pos":"support","issueKey":"climate_action","issueStance":"support","claim":"campaign","text":"\"Transition current fossil fuel systems to updated energy production methods.\"","detail":"Campaign claim, not a vote — jamieisaly.com, read 2026-12-31.","source":{"label":"jamieisaly.com — read 2026-12-31","date":"2026-12-31","link":"https://www.jamieisaly.com/issues","url":"https://www.jamieisaly.com/issues"},"sources":[{"type":"official campaign site","label":"jamieisaly.com — read 2026-12-31","date":"2026-12-31","link":"https://www.jamieisaly.com/issues","excerpt":"\"Transition current fossil fuel systems to updated energy production methods.\""}]},
-      {"topic":"Protect Water Sources","icon":"💧","pos":"support","issueKey":"water","issueStance":"support","claim":"campaign","text":"\"Protect and maintain our valuable water sources.\"","detail":"Campaign claim, not a vote — jamieisaly.com, read 2026-12-31.","source":{"label":"jamieisaly.com — read 2026-12-31","date":"2026-12-31","link":"https://www.jamieisaly.com/issues","url":"https://www.jamieisaly.com/issues"},"sources":[{"type":"official campaign site","label":"jamieisaly.com — read 2026-12-31","date":"2026-12-31","link":"https://www.jamieisaly.com/issues","excerpt":"\"Protect and maintain our valuable water sources.\""}]},
-      {"topic":"Keep Public Lands Public","icon":"🏞","pos":"support","issueKey":"lands_keep_public","issueStance":"support","claim":"campaign","text":"\"It is imperative that we keep our public lands public\"","detail":"Campaign claim, not a vote — jamieisaly.com, read 2026-12-31.","source":{"label":"jamieisaly.com — read 2026-12-31","date":"2026-12-31","link":"https://www.jamieisaly.com/issues","url":"https://www.jamieisaly.com/issues"},"sources":[{"type":"official campaign site","label":"jamieisaly.com — read 2026-12-31","date":"2026-12-31","link":"https://www.jamieisaly.com/issues","excerpt":"\"It is imperative that we keep our public lands public\""}]},
-      {"topic":"Incentives for Affordable Housing","icon":"🏘","pos":"support","issueKey":"housing_support","issueStance":"support","claim":"campaign","text":"\"Implement tax incentives to builders and developers that create truly affordable housing.\"","detail":"Campaign claim, not a vote — jamieisaly.com, read 2026-12-31.","source":{"label":"jamieisaly.com — read 2026-12-31","date":"2026-12-31","link":"https://www.jamieisaly.com/issues","url":"https://www.jamieisaly.com/issues"},"sources":[{"type":"official campaign site","label":"jamieisaly.com — read 2026-12-31","date":"2026-12-31","link":"https://www.jamieisaly.com/issues","excerpt":"\"Implement tax incentives to builders and developers that create truly affordable housing.\""}]},
+      {"topic":"Protect Access to Birth Control and Abortion","icon":"✊","pos":"support","issueKey":"pro_choice","issueStance":"support","claim":"campaign","text":"\"If elected I will fight to cut down on red tape, support Medicaid expansion, increase access to affordable healthcare, and ensure Montanans can continue to access necessary reproductive services like birth control and abortion.\"","detail":"Campaign claim, not a vote — jamieisaly.com, read 2026-12-31.","source":{"label":"jamieisaly.com — read 2026-12-31","date":"2026-12-31","link":"https://www.jamieisaly.com/issues","url":"https://www.jamieisaly.com/issues"},"sources":[{"type":"official campaign site","label":"jamieisaly.com — read 2026-12-31","date":"2026-12-31","link":"https://www.jamieisaly.com/issues","excerpt":"\"ensure Montanans can continue to access necessary reproductive services like birth control and abortion.\""}]},
+      {"topic":"Transition Away from Fossil Fuels","icon":"🌱","pos":"support","issueKey":"climate_action","issueStance":"support","claim":"campaign","text":"\"I will advocate for and support bills which: Transition current fossil fuel systems to updated energy production methods.\"","detail":"Campaign claim, not a vote — jamieisaly.com, read 2026-12-31.","source":{"label":"jamieisaly.com — read 2026-12-31","date":"2026-12-31","link":"https://www.jamieisaly.com/issues","url":"https://www.jamieisaly.com/issues"},"sources":[{"type":"official campaign site","label":"jamieisaly.com — read 2026-12-31","date":"2026-12-31","link":"https://www.jamieisaly.com/issues","excerpt":"\"Transition current fossil fuel systems to updated energy production methods.\""}]},
+      {"topic":"Protect Water Sources","icon":"💧","pos":"support","issueKey":"water","issueStance":"support","claim":"campaign","text":"On Jamie Isaly's campaign site (primary source), the page states: \"Protect and maintain our valuable water sources.\"","detail":"Campaign claim, not a vote — jamieisaly.com, read 2026-12-31.","source":{"label":"jamieisaly.com — read 2026-12-31","date":"2026-12-31","link":"https://www.jamieisaly.com/issues","url":"https://www.jamieisaly.com/issues"},"sources":[{"type":"official campaign site","label":"jamieisaly.com — read 2026-12-31","date":"2026-12-31","link":"https://www.jamieisaly.com/issues","excerpt":"\"Protect and maintain our valuable water sources.\""}]},
+      {"topic":"Keep Public Lands Public","icon":"🏞","pos":"support","issueKey":"lands_keep_public","issueStance":"support","claim":"campaign","text":"On Jamie Isaly's campaign site (primary source), the page states: \"It is imperative that we keep our public lands public\"","detail":"Campaign claim, not a vote — jamieisaly.com, read 2026-12-31.","source":{"label":"jamieisaly.com — read 2026-12-31","date":"2026-12-31","link":"https://www.jamieisaly.com/issues","url":"https://www.jamieisaly.com/issues"},"sources":[{"type":"official campaign site","label":"jamieisaly.com — read 2026-12-31","date":"2026-12-31","link":"https://www.jamieisaly.com/issues","excerpt":"\"It is imperative that we keep our public lands public\""}]},
+      {"topic":"Incentives for Affordable Housing","icon":"🏘","pos":"support","issueKey":"housing_support","issueStance":"support","claim":"campaign","text":"On Jamie Isaly's campaign site (primary source), the page states: \"Implement tax incentives to builders and developers that create truly affordable housing.\"","detail":"Campaign claim, not a vote — jamieisaly.com, read 2026-12-31.","source":{"label":"jamieisaly.com — read 2026-12-31","date":"2026-12-31","link":"https://www.jamieisaly.com/issues","url":"https://www.jamieisaly.com/issues"},"sources":[{"type":"official campaign site","label":"jamieisaly.com — read 2026-12-31","date":"2026-12-31","link":"https://www.jamieisaly.com/issues","excerpt":"\"Implement tax incentives to builders and developers that create truly affordable housing.\""}]},
     ],
     schubert_mt: [ // Lukas Schubert — Montana State Representative (HD 8); daily coverage Dec 31, 2026
-      {"topic":"Cut Income Taxes","icon":"💰","pos":"support","issueKey":"lower_taxes","issueStance":"support","claim":"campaign","text":"\"Lukas also introduced legislation to decrease income tax by $500 for long-time Montana residents (HB839).\"","detail":"Campaign claim, not a vote — lukasschubertmt.com, read 2026-12-31.","source":{"label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","url":"https://www.lukasschubertmt.com/issues"},"sources":[{"type":"official campaign site","label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","excerpt":"\"Lukas also introduced legislation to decrease income tax by $500 for long-time Montana residents (HB839).\""}]},
-      {"topic":"Limit Property Tax Increases","icon":"🏦","pos":"support","issueKey":"prop_tax","issueStance":"support","claim":"campaign","text":"\"In the 2025 legislative session he introduced legislation to require at least 35% voter turnout for property tax levy elections, to restrict local governments and schools from raising property taxes (HB410).\"","detail":"Campaign claim, not a vote — lukasschubertmt.com, read 2026-12-31.","source":{"label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","url":"https://www.lukasschubertmt.com/issues"},"sources":[{"type":"official campaign site","label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","excerpt":"\"In the 2025 legislative session he introduced legislation to require at least 35% voter turnout for property tax levy elections, to restrict local governments and schools from raising property taxes (HB410).\""}]},
-      {"topic":"Pass Comprehensive Pro-Life Laws","icon":"🕊","pos":"support","issueKey":"pro_life","issueStance":"support","claim":"campaign","text":"\"Lukas is 100% pro-life.\"","detail":"Campaign claim, not a vote — lukasschubertmt.com, read 2026-12-31.","source":{"label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","url":"https://www.lukasschubertmt.com/issues"},"sources":[{"type":"official campaign site","label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","excerpt":"\"Lukas is 100% pro-life.\""}]},
-      {"topic":"Support a Child Tax Credit","icon":"👶","pos":"support","issueKey":"child_tax_credit","issueStance":"support","claim":"campaign","text":"\"He will support a Child Tax Credit to address the immense government tax burden that is put on parents.\"","detail":"Campaign claim, not a vote — lukasschubertmt.com, read 2026-12-31.","source":{"label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","url":"https://www.lukasschubertmt.com/issues"},"sources":[{"type":"official campaign site","label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","excerpt":"\"He will support a Child Tax Credit to address the immense government tax burden that is put on parents.\""}]},
-      {"topic":"Fight Internet and Social Media Censorship","icon":"🗣","pos":"support","issueKey":"free_speech","issueStance":"support","claim":"campaign","text":"\"He will fight against internet and social media censorship, blacklisting, shadow-banning, etc., that are used to suppress conservative thought.\"","detail":"Campaign claim, not a vote — lukasschubertmt.com, read 2026-12-31.","source":{"label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","url":"https://www.lukasschubertmt.com/issues"},"sources":[{"type":"official campaign site","label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","excerpt":"\"He will fight against internet and social media censorship, blacklisting, shadow-banning, etc., that are used to suppress conservative thought.\""}]},
-      {"topic":"Voter ID and Clean Voter Rolls","icon":"🪪","pos":"support","issueKey":"voter_id","issueStance":"support","claim":"campaign","text":"\"Lukas will advocate for cleaning up the voter rolls, ensuring voter ID, banning same-day voter registration and more.\"","detail":"Campaign claim, not a vote — lukasschubertmt.com, read 2026-12-31.","source":{"label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","url":"https://www.lukasschubertmt.com/issues"},"sources":[{"type":"official campaign site","label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","excerpt":"\"Lukas will advocate for cleaning up the voter rolls, ensuring voter ID, banning same-day voter registration and more.\""}]},
-      {"topic":"Ban Same-Day Voter Registration","icon":"📩","pos":"oppose","issueKey":"voting_access","issueStance":"oppose","claim":"campaign","text":"\"Lukas will advocate for cleaning up the voter rolls, ensuring voter ID, banning same-day voter registration and more.\"","detail":"Campaign claim, not a vote — lukasschubertmt.com, read 2026-12-31.","source":{"label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","url":"https://www.lukasschubertmt.com/issues"},"sources":[{"type":"official campaign site","label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","excerpt":"\"Lukas will advocate for cleaning up the voter rolls, ensuring voter ID, banning same-day voter registration and more.\""}]},
-      {"topic":"Lower Taxes on New Home Sales","icon":"🏠","pos":"support","issueKey":"housing","issueStance":"support","claim":"campaign","text":"\"This past session he introduced legislation to decrease taxes involved in the sale of new homes (HB895), he also introduced legislation to prohibit large foreign corporations from buying up houses (HB755).\"","detail":"Campaign claim, not a vote — lukasschubertmt.com, read 2026-12-31.","source":{"label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","url":"https://www.lukasschubertmt.com/issues"},"sources":[{"type":"official campaign site","label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","excerpt":"\"This past session he introduced legislation to decrease taxes involved in the sale of new homes (HB895), he also introduced legislation to prohibit large foreign corporations from buying up houses (HB755).\""}]},
-      {"topic":"Support School Choice","icon":"🎓","pos":"support","issueKey":"school_choice","issueStance":"support","claim":"campaign","text":"\"Lukas supports school choice and thinks education should have competition so the best educational institutions can prevail.\"","detail":"Campaign claim, not a vote — lukasschubertmt.com, read 2026-12-31.","source":{"label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","url":"https://www.lukasschubertmt.com/issues"},"sources":[{"type":"official campaign site","label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","excerpt":"\"Lukas supports school choice and thinks education should have competition so the best educational institutions can prevail.\""}]},
-      {"topic":"Curriculum Transparency for Parents","icon":"👪","pos":"support","issueKey":"edu_parental","issueStance":"support","claim":"campaign","text":"\"He also is for curriculum transparency in public schools so parents know what their children are learning.\"","detail":"Campaign claim, not a vote — lukasschubertmt.com, read 2026-12-31.","source":{"label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","url":"https://www.lukasschubertmt.com/issues"},"sources":[{"type":"official campaign site","label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","excerpt":"\"He also is for curriculum transparency in public schools so parents know what their children are learning.\""}]},
-      {"topic":"Protect Second Amendment Rights","icon":"🔫","pos":"support","issueKey":"gun_rights","issueStance":"support","claim":"campaign","text":"\"Lukas is an ardent supporter of the 2nd amendment.\"","detail":"Campaign claim, not a vote — lukasschubertmt.com, read 2026-12-31.","source":{"label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","url":"https://www.lukasschubertmt.com/issues"},"sources":[{"type":"official campaign site","label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","excerpt":"\"Lukas is an ardent supporter of the 2nd amendment.\""}]},
-      {"topic":"Oppose New Firearm Restrictions","icon":"🦺","pos":"oppose","issueKey":"gun_safety","issueStance":"oppose","claim":"campaign","text":"\"He will oppose any effort by Democrats and fake conservatives to add restrictions on firearms.\"","detail":"Campaign claim, not a vote — lukasschubertmt.com, read 2026-12-31.","source":{"label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","url":"https://www.lukasschubertmt.com/issues"},"sources":[{"type":"official campaign site","label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","excerpt":"\"He will oppose any effort by Democrats and fake conservatives to add restrictions on firearms.\""}]},
-      {"topic":"Unleash Montana Energy Production","icon":"🛢","pos":"support","issueKey":"energy_production","issueStance":"support","claim":"campaign","text":"\"Nuclear, oil, coal and hydroelectric remain some of the most efficient forms of energy and can help reduce cost of living if we unleash Montanan energy.\"","detail":"Campaign claim, not a vote — lukasschubertmt.com, read 2026-12-31.","source":{"label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","url":"https://www.lukasschubertmt.com/issues"},"sources":[{"type":"official campaign site","label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","excerpt":"\"Nuclear, oil, coal and hydroelectric remain some of the most efficient forms of energy and can help reduce cost of living if we unleash Montanan energy.\""}]},
+      {"topic":"Cut Income Taxes","icon":"💰","pos":"support","issueKey":"lower_taxes","issueStance":"support","claim":"campaign","text":"On Lukas Schubert's campaign site (primary source), the page states: \"Lukas also introduced legislation to decrease income tax by $500 for long-time Montana residents (HB839).\"","detail":"Campaign claim, not a vote — lukasschubertmt.com, read 2026-12-31.","source":{"label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","url":"https://www.lukasschubertmt.com/issues"},"sources":[{"type":"official campaign site","label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","excerpt":"\"Lukas also introduced legislation to decrease income tax by $500 for long-time Montana residents (HB839).\""}]},
+      {"topic":"Limit Property Tax Increases","icon":"🏦","pos":"support","issueKey":"prop_tax","issueStance":"support","claim":"campaign","text":"On Lukas Schubert's campaign site (primary source), the page states: \"In the 2025 legislative session he introduced legislation to require at least 35% voter turnout for property tax levy elections, to restrict local governments and schools from raising property taxes (HB410).\"","detail":"Campaign claim, not a vote — lukasschubertmt.com, read 2026-12-31.","source":{"label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","url":"https://www.lukasschubertmt.com/issues"},"sources":[{"type":"official campaign site","label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","excerpt":"\"In the 2025 legislative session he introduced legislation to require at least 35% voter turnout for property tax levy elections, to restrict local governments and schools from raising property taxes (HB410).\""}]},
+      {"topic":"Pass Comprehensive Pro-Life Laws","icon":"🕊","pos":"support","issueKey":"pro_life","issueStance":"support","claim":"campaign","text":"On Lukas Schubert's campaign site (primary source), the page states: \"Lukas is 100% pro-life.\"","detail":"Campaign claim, not a vote — lukasschubertmt.com, read 2026-12-31.","source":{"label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","url":"https://www.lukasschubertmt.com/issues"},"sources":[{"type":"official campaign site","label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","excerpt":"\"Lukas is 100% pro-life.\""}]},
+      {"topic":"Support a Child Tax Credit","icon":"👶","pos":"support","issueKey":"child_tax_credit","issueStance":"support","claim":"campaign","text":"On Lukas Schubert's campaign site (primary source), the page states: \"He will support a Child Tax Credit to address the immense government tax burden that is put on parents.\"","detail":"Campaign claim, not a vote — lukasschubertmt.com, read 2026-12-31.","source":{"label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","url":"https://www.lukasschubertmt.com/issues"},"sources":[{"type":"official campaign site","label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","excerpt":"\"He will support a Child Tax Credit to address the immense government tax burden that is put on parents.\""}]},
+      {"topic":"Fight Internet and Social Media Censorship","icon":"🗣","pos":"support","issueKey":"free_speech","issueStance":"support","claim":"campaign","text":"On Lukas Schubert's campaign site (primary source), the page states: \"He will fight against internet and social media censorship, blacklisting, shadow-banning, etc., that are used to suppress conservative thought.\"","detail":"Campaign claim, not a vote — lukasschubertmt.com, read 2026-12-31.","source":{"label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","url":"https://www.lukasschubertmt.com/issues"},"sources":[{"type":"official campaign site","label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","excerpt":"\"He will fight against internet and social media censorship, blacklisting, shadow-banning, etc., that are used to suppress conservative thought.\""}]},
+      {"topic":"Voter ID and Clean Voter Rolls","icon":"🪪","pos":"support","issueKey":"voter_id","issueStance":"support","claim":"campaign","text":"On Lukas Schubert's campaign site (primary source), the page states: \"Lukas will advocate for cleaning up the voter rolls, ensuring voter ID, banning same-day voter registration and more.\"","detail":"Campaign claim, not a vote — lukasschubertmt.com, read 2026-12-31.","source":{"label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","url":"https://www.lukasschubertmt.com/issues"},"sources":[{"type":"official campaign site","label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","excerpt":"\"Lukas will advocate for cleaning up the voter rolls, ensuring voter ID, banning same-day voter registration and more.\""}]},
+      {"topic":"Ban Same-Day Voter Registration","icon":"📩","pos":"oppose","issueKey":"voting_access","issueStance":"oppose","claim":"campaign","text":"On Lukas Schubert's campaign site (primary source), the page states: \"Lukas will advocate for cleaning up the voter rolls, ensuring voter ID, banning same-day voter registration and more.\"","detail":"Campaign claim, not a vote — lukasschubertmt.com, read 2026-12-31.","source":{"label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","url":"https://www.lukasschubertmt.com/issues"},"sources":[{"type":"official campaign site","label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","excerpt":"\"Lukas will advocate for cleaning up the voter rolls, ensuring voter ID, banning same-day voter registration and more.\""}]},
+      {"topic":"Lower Taxes on New Home Sales","icon":"🏠","pos":"support","issueKey":"housing","issueStance":"support","claim":"campaign","text":"On Lukas Schubert's campaign site (primary source), the page states: \"This past session he introduced legislation to decrease taxes involved in the sale of new homes (HB895), he also introduced legislation to prohibit large foreign corporations from buying up houses (HB755).\"","detail":"Campaign claim, not a vote — lukasschubertmt.com, read 2026-12-31.","source":{"label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","url":"https://www.lukasschubertmt.com/issues"},"sources":[{"type":"official campaign site","label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","excerpt":"\"This past session he introduced legislation to decrease taxes involved in the sale of new homes (HB895), he also introduced legislation to prohibit large foreign corporations from buying up houses (HB755).\""}]},
+      {"topic":"Support School Choice","icon":"🎓","pos":"support","issueKey":"school_choice","issueStance":"support","claim":"campaign","text":"On Lukas Schubert's campaign site (primary source), the page states: \"Lukas supports school choice and thinks education should have competition so the best educational institutions can prevail.\"","detail":"Campaign claim, not a vote — lukasschubertmt.com, read 2026-12-31.","source":{"label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","url":"https://www.lukasschubertmt.com/issues"},"sources":[{"type":"official campaign site","label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","excerpt":"\"Lukas supports school choice and thinks education should have competition so the best educational institutions can prevail.\""}]},
+      {"topic":"Curriculum Transparency for Parents","icon":"👪","pos":"support","issueKey":"edu_parental","issueStance":"support","claim":"campaign","text":"On Lukas Schubert's campaign site (primary source), the page states: \"He also is for curriculum transparency in public schools so parents know what their children are learning.\"","detail":"Campaign claim, not a vote — lukasschubertmt.com, read 2026-12-31.","source":{"label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","url":"https://www.lukasschubertmt.com/issues"},"sources":[{"type":"official campaign site","label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","excerpt":"\"He also is for curriculum transparency in public schools so parents know what their children are learning.\""}]},
+      {"topic":"Protect Second Amendment Rights","icon":"🔫","pos":"support","issueKey":"gun_rights","issueStance":"support","claim":"campaign","text":"On Lukas Schubert's campaign site (primary source), the page states: \"Lukas is an ardent supporter of the 2nd amendment.\"","detail":"Campaign claim, not a vote — lukasschubertmt.com, read 2026-12-31.","source":{"label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","url":"https://www.lukasschubertmt.com/issues"},"sources":[{"type":"official campaign site","label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","excerpt":"\"Lukas is an ardent supporter of the 2nd amendment.\""}]},
+      {"topic":"Oppose New Firearm Restrictions","icon":"🦺","pos":"oppose","issueKey":"gun_safety","issueStance":"oppose","claim":"campaign","text":"On Lukas Schubert's campaign site (primary source), the page states: \"He will oppose any effort by Democrats and fake conservatives to add restrictions on firearms.\"","detail":"Campaign claim, not a vote — lukasschubertmt.com, read 2026-12-31.","source":{"label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","url":"https://www.lukasschubertmt.com/issues"},"sources":[{"type":"official campaign site","label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","excerpt":"\"He will oppose any effort by Democrats and fake conservatives to add restrictions on firearms.\""}]},
+      {"topic":"Unleash Montana Energy Production","icon":"🛢","pos":"support","issueKey":"energy_production","issueStance":"support","claim":"campaign","text":"On Lukas Schubert's campaign site (primary source), the page states: \"Nuclear, oil, coal and hydroelectric remain some of the most efficient forms of energy and can help reduce cost of living if we unleash Montanan energy.\"","detail":"Campaign claim, not a vote — lukasschubertmt.com, read 2026-12-31.","source":{"label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","url":"https://www.lukasschubertmt.com/issues"},"sources":[{"type":"official campaign site","label":"lukasschubertmt.com — read 2026-12-31","date":"2026-12-31","link":"https://www.lukasschubertmt.com/issues","excerpt":"\"Nuclear, oil, coal and hydroelectric remain some of the most efficient forms of energy and can help reduce cost of living if we unleash Montanan energy.\""}]},
     ],
     reavis_mt: [ // James Reavis — Montana State Representative (HD 47); daily coverage Dec 31, 2026
       {"topic":"Support the LGBTQ+ Community","icon":"🏳️‍🌈","pos":"support","issueKey":"lgbtq_rights","issueStance":"support","claim":"campaign","text":"\"I support the LGBT+ community.\"","detail":"Campaign claim, not a vote — reavisformontana.com, read 2026-12-31.","source":{"label":"reavisformontana.com — read 2026-12-31","date":"2026-12-31","link":"https://www.reavisformontana.com/issues","url":"https://www.reavisformontana.com/issues"},"sources":[{"type":"official campaign site","label":"reavisformontana.com — read 2026-12-31","date":"2026-12-31","link":"https://www.reavisformontana.com/issues","excerpt":"\"I support the LGBT+ community.\""}]},
@@ -28288,15 +28288,15 @@
     ],
     reinschmidt_mt: [ // Mark Reinschmidt — Montana State Representative (HD 75); daily coverage Dec 31, 2026
       {"topic":"Reduce Taxes","icon":"💰","pos":"support","issueKey":"lower_taxes","issueStance":"support","claim":"campaign","text":"\"I will support small business growth and work to reduce taxes to ensure Montana remains affordable for hard-working families.\"","detail":"Campaign claim, not a vote — reinschmidt4hd75.com, read 2026-12-31.","source":{"label":"reinschmidt4hd75.com — read 2026-12-31","date":"2026-12-31","link":"https://www.reinschmidt4hd75.com/issues","url":"https://www.reinschmidt4hd75.com/issues"},"sources":[{"type":"official campaign site","label":"reinschmidt4hd75.com — read 2026-12-31","date":"2026-12-31","link":"https://www.reinschmidt4hd75.com/issues","excerpt":"\"I will support small business growth and work to reduce taxes to ensure Montana remains affordable for hard-working families.\""}]},
-      {"topic":"Protect First Amendment Rights","icon":"🗣","pos":"support","issueKey":"free_speech","issueStance":"support","claim":"campaign","text":"\"We need the state legislature to step up and protect Montanan's 1st & 2nd Amendment rights from federal overreach and bad actors in the state.\"","detail":"Campaign claim, not a vote — reinschmidt4hd75.com, read 2026-12-31.","source":{"label":"reinschmidt4hd75.com — read 2026-12-31","date":"2026-12-31","link":"https://www.reinschmidt4hd75.com/issues","url":"https://www.reinschmidt4hd75.com/issues"},"sources":[{"type":"official campaign site","label":"reinschmidt4hd75.com — read 2026-12-31","date":"2026-12-31","link":"https://www.reinschmidt4hd75.com/issues","excerpt":"\"We need the state legislature to step up and protect Montanan's 1st & 2nd Amendment rights from federal overreach and bad actors in the state.\""}]},
-      {"topic":"Protect Second Amendment Rights","icon":"🔫","pos":"support","issueKey":"gun_rights","issueStance":"support","claim":"campaign","text":"\"We need the state legislature to step up and protect Montanan's 1st & 2nd Amendment rights from federal overreach and bad actors in the state.\"","detail":"Campaign claim, not a vote — reinschmidt4hd75.com, read 2026-12-31.","source":{"label":"reinschmidt4hd75.com — read 2026-12-31","date":"2026-12-31","link":"https://www.reinschmidt4hd75.com/issues","url":"https://www.reinschmidt4hd75.com/issues"},"sources":[{"type":"official campaign site","label":"reinschmidt4hd75.com — read 2026-12-31","date":"2026-12-31","link":"https://www.reinschmidt4hd75.com/issues","excerpt":"\"We need the state legislature to step up and protect Montanan's 1st & 2nd Amendment rights from federal overreach and bad actors in the state.\""}]},
-      {"topic":"Develop Montana Natural Resources","icon":"⛏","pos":"support","issueKey":"lands_energy","issueStance":"support","claim":"campaign","text":"\"Responsible development of our natural resources will create thousands of jobs, strengthen the economy, and generate revenue to reduce the pressure of rising property taxes on Montana families.\"","detail":"Campaign claim, not a vote — reinschmidt4hd75.com, read 2026-12-31.","source":{"label":"reinschmidt4hd75.com — read 2026-12-31","date":"2026-12-31","link":"https://www.reinschmidt4hd75.com/issues","url":"https://www.reinschmidt4hd75.com/issues"},"sources":[{"type":"official campaign site","label":"reinschmidt4hd75.com — read 2026-12-31","date":"2026-12-31","link":"https://www.reinschmidt4hd75.com/issues","excerpt":"\"Responsible development of our natural resources will create thousands of jobs, strengthen the economy, and generate revenue to reduce the pressure of rising property taxes on Montana families.\""}]},
-      {"topic":"Reduce Pressure from Property Taxes","icon":"🏦","pos":"support","issueKey":"prop_tax","issueStance":"support","claim":"campaign","text":"\"Responsible development of our natural resources will create thousands of jobs, strengthen the economy, and generate revenue to reduce the pressure of rising property taxes on Montana families.\"","detail":"Campaign claim, not a vote — reinschmidt4hd75.com, read 2026-12-31.","source":{"label":"reinschmidt4hd75.com — read 2026-12-31","date":"2026-12-31","link":"https://www.reinschmidt4hd75.com/issues","url":"https://www.reinschmidt4hd75.com/issues"},"sources":[{"type":"official campaign site","label":"reinschmidt4hd75.com — read 2026-12-31","date":"2026-12-31","link":"https://www.reinschmidt4hd75.com/issues","excerpt":"\"Responsible development of our natural resources will create thousands of jobs, strengthen the economy, and generate revenue to reduce the pressure of rising property taxes on Montana families.\""}]},
+      {"topic":"Protect First Amendment Rights","icon":"🗣","pos":"support","issueKey":"free_speech","issueStance":"support","claim":"campaign","text":"On Mark Reinschmidt's campaign site (primary source), the page states: \"We need the state legislature to step up and protect Montanan's 1st & 2nd Amendment rights from federal overreach and bad actors in the state.\"","detail":"Campaign claim, not a vote — reinschmidt4hd75.com, read 2026-12-31.","source":{"label":"reinschmidt4hd75.com — read 2026-12-31","date":"2026-12-31","link":"https://www.reinschmidt4hd75.com/issues","url":"https://www.reinschmidt4hd75.com/issues"},"sources":[{"type":"official campaign site","label":"reinschmidt4hd75.com — read 2026-12-31","date":"2026-12-31","link":"https://www.reinschmidt4hd75.com/issues","excerpt":"\"We need the state legislature to step up and protect Montanan's 1st & 2nd Amendment rights from federal overreach and bad actors in the state.\""}]},
+      {"topic":"Protect Second Amendment Rights","icon":"🔫","pos":"support","issueKey":"gun_rights","issueStance":"support","claim":"campaign","text":"On Mark Reinschmidt's campaign site (primary source), the page states: \"We need the state legislature to step up and protect Montanan's 1st & 2nd Amendment rights from federal overreach and bad actors in the state.\"","detail":"Campaign claim, not a vote — reinschmidt4hd75.com, read 2026-12-31.","source":{"label":"reinschmidt4hd75.com — read 2026-12-31","date":"2026-12-31","link":"https://www.reinschmidt4hd75.com/issues","url":"https://www.reinschmidt4hd75.com/issues"},"sources":[{"type":"official campaign site","label":"reinschmidt4hd75.com — read 2026-12-31","date":"2026-12-31","link":"https://www.reinschmidt4hd75.com/issues","excerpt":"\"We need the state legislature to step up and protect Montanan's 1st & 2nd Amendment rights from federal overreach and bad actors in the state.\""}]},
+      {"topic":"Develop Montana Natural Resources","icon":"⛏","pos":"support","issueKey":"lands_energy","issueStance":"support","claim":"campaign","text":"On Mark Reinschmidt's campaign site (primary source), the page states: \"Responsible development of our natural resources will create thousands of jobs, strengthen the economy, and generate revenue to reduce the pressure of rising property taxes on Montana families.\"","detail":"Campaign claim, not a vote — reinschmidt4hd75.com, read 2026-12-31.","source":{"label":"reinschmidt4hd75.com — read 2026-12-31","date":"2026-12-31","link":"https://www.reinschmidt4hd75.com/issues","url":"https://www.reinschmidt4hd75.com/issues"},"sources":[{"type":"official campaign site","label":"reinschmidt4hd75.com — read 2026-12-31","date":"2026-12-31","link":"https://www.reinschmidt4hd75.com/issues","excerpt":"\"Responsible development of our natural resources will create thousands of jobs, strengthen the economy, and generate revenue to reduce the pressure of rising property taxes on Montana families.\""}]},
+      {"topic":"Reduce Pressure from Property Taxes","icon":"🏦","pos":"support","issueKey":"prop_tax","issueStance":"support","claim":"campaign","text":"On Mark Reinschmidt's campaign site (primary source), the page states: \"Responsible development of our natural resources will create thousands of jobs, strengthen the economy, and generate revenue to reduce the pressure of rising property taxes on Montana families.\"","detail":"Campaign claim, not a vote — reinschmidt4hd75.com, read 2026-12-31.","source":{"label":"reinschmidt4hd75.com — read 2026-12-31","date":"2026-12-31","link":"https://www.reinschmidt4hd75.com/issues","url":"https://www.reinschmidt4hd75.com/issues"},"sources":[{"type":"official campaign site","label":"reinschmidt4hd75.com — read 2026-12-31","date":"2026-12-31","link":"https://www.reinschmidt4hd75.com/issues","excerpt":"\"Responsible development of our natural resources will create thousands of jobs, strengthen the economy, and generate revenue to reduce the pressure of rising property taxes on Montana families.\""}]},
     ],
     noland_mt: [ // Mark Noland — Montana State Senator (SD 6); daily coverage Dec 31, 2026
-      {"topic":"Lower Property Taxes","icon":"🏦","pos":"support","issueKey":"prop_tax","issueStance":"support","claim":"campaign","text":"\"by lowering property taxes, protecting life, strengthening small businesses, defending our constitutional rights, and keeping Montana a place where families can afford to live and thrive.\"","detail":"Campaign claim, not a vote — marknolandformontana.com, read 2026-12-31.","source":{"label":"marknolandformontana.com — read 2026-12-31","date":"2026-12-31","link":"https://www.marknolandformontana.com/","url":"https://www.marknolandformontana.com/"},"sources":[{"type":"official campaign site","label":"marknolandformontana.com — read 2026-12-31","date":"2026-12-31","link":"https://www.marknolandformontana.com/","excerpt":"\"by lowering property taxes, protecting life, strengthening small businesses, defending our constitutional rights, and keeping Montana a place where families can afford to live and thrive.\""}]},
-      {"topic":"Protect the Lives of Unborn Children","icon":"🕊","pos":"support","issueKey":"pro_life","issueStance":"support","claim":"campaign","text":"\"Mark is committed to protecting the lives of unborn children.\"","detail":"Campaign claim, not a vote — marknolandformontana.com, read 2026-12-31.","source":{"label":"marknolandformontana.com — read 2026-12-31","date":"2026-12-31","link":"https://www.marknolandformontana.com/","url":"https://www.marknolandformontana.com/"},"sources":[{"type":"official campaign site","label":"marknolandformontana.com — read 2026-12-31","date":"2026-12-31","link":"https://www.marknolandformontana.com/","excerpt":"\"Mark is committed to protecting the lives of unborn children.\""}]},
-      {"topic":"Protect Second Amendment Rights","icon":"🔫","pos":"support","issueKey":"gun_rights","issueStance":"support","claim":"campaign","text":"\"Mark will protect our second amendment rights, help limit unnecessary regulations and help maintain our constitutional rights.\"","detail":"Campaign claim, not a vote — marknolandformontana.com, read 2026-12-31.","source":{"label":"marknolandformontana.com — read 2026-12-31","date":"2026-12-31","link":"https://www.marknolandformontana.com/","url":"https://www.marknolandformontana.com/"},"sources":[{"type":"official campaign site","label":"marknolandformontana.com — read 2026-12-31","date":"2026-12-31","link":"https://www.marknolandformontana.com/","excerpt":"\"Mark will protect our second amendment rights, help limit unnecessary regulations and help maintain our constitutional rights.\""}]},
+      {"topic":"Lower Property Taxes","icon":"🏦","pos":"support","issueKey":"prop_tax","issueStance":"support","claim":"campaign","text":"On Mark Noland's campaign site (primary source), the page states: \"by lowering property taxes, protecting life, strengthening small businesses, defending our constitutional rights, and keeping Montana a place where families can afford to live and thrive.\"","detail":"Campaign claim, not a vote — marknolandformontana.com, read 2026-12-31.","source":{"label":"marknolandformontana.com — read 2026-12-31","date":"2026-12-31","link":"https://www.marknolandformontana.com/","url":"https://www.marknolandformontana.com/"},"sources":[{"type":"official campaign site","label":"marknolandformontana.com — read 2026-12-31","date":"2026-12-31","link":"https://www.marknolandformontana.com/","excerpt":"\"by lowering property taxes, protecting life, strengthening small businesses, defending our constitutional rights, and keeping Montana a place where families can afford to live and thrive.\""}]},
+      {"topic":"Protect the Lives of Unborn Children","icon":"🕊","pos":"support","issueKey":"pro_life","issueStance":"support","claim":"campaign","text":"On Mark Noland's campaign site (primary source), the page states: \"Mark is committed to protecting the lives of unborn children.\"","detail":"Campaign claim, not a vote — marknolandformontana.com, read 2026-12-31.","source":{"label":"marknolandformontana.com — read 2026-12-31","date":"2026-12-31","link":"https://www.marknolandformontana.com/","url":"https://www.marknolandformontana.com/"},"sources":[{"type":"official campaign site","label":"marknolandformontana.com — read 2026-12-31","date":"2026-12-31","link":"https://www.marknolandformontana.com/","excerpt":"\"Mark is committed to protecting the lives of unborn children.\""}]},
+      {"topic":"Protect Second Amendment Rights","icon":"🔫","pos":"support","issueKey":"gun_rights","issueStance":"support","claim":"campaign","text":"On Mark Noland's campaign site (primary source), the page states: \"Mark will protect our second amendment rights, help limit unnecessary regulations and help maintain our constitutional rights.\"","detail":"Campaign claim, not a vote — marknolandformontana.com, read 2026-12-31.","source":{"label":"marknolandformontana.com — read 2026-12-31","date":"2026-12-31","link":"https://www.marknolandformontana.com/","url":"https://www.marknolandformontana.com/"},"sources":[{"type":"official campaign site","label":"marknolandformontana.com — read 2026-12-31","date":"2026-12-31","link":"https://www.marknolandformontana.com/","excerpt":"\"Mark will protect our second amendment rights, help limit unnecessary regulations and help maintain our constitutional rights.\""}]},
     ],
     strand_mt: [ // Peter Strand — Montana State Representative (HD 63); daily coverage Dec 31, 2026
       {"topic":"Property Tax Relief","icon":"🏦","pos":"support","issueKey":"prop_tax","issueStance":"support","claim":"campaign","text":"\"I fought for property tax relief and pushed back against policies that let out-of-state money drive up housing costs while Montana families fall behind.\"","detail":"Campaign claim, not a vote — strandformontana.com, read 2026-12-31.","source":{"label":"strandformontana.com — read 2026-12-31","date":"2026-12-31","link":"https://strandformontana.com/","url":"https://strandformontana.com/"},"sources":[{"type":"official campaign site","label":"strandformontana.com — read 2026-12-31","date":"2026-12-31","link":"https://strandformontana.com/","excerpt":"\"I fought for property tax relief and pushed back against policies that let out-of-state money drive up housing costs while Montana families fall behind.\""}]},
@@ -28312,27 +28312,27 @@
       {"topic":"Expand Secure Mental Health Treatment","icon":"🧠","pos":"support","issueKey":"health_mental","issueStance":"support","claim":"campaign","text":"On Steve Kelly's campaign site (primary source), the page states: \"I also brought and passed a bill that will nearly double the capacity of our state’s secure mental health system, helping move those individuals out of jail and into the treatment they need.\"","detail":"Campaign claim, not a vote — kellyforhd9.com, read 2027-01-01.","source":{"label":"kellyforhd9.com — read 2027-01-01","date":"2027-01-01","link":"https://kellyforhd9.com/issues","url":"https://kellyforhd9.com/issues"},"sources":[{"type":"official campaign site","label":"kellyforhd9.com — read 2027-01-01","date":"2027-01-01","link":"https://kellyforhd9.com/issues","excerpt":"\"I also brought and passed a bill that will nearly double the capacity of our state’s secure mental health system, helping move those individuals out of jail and into the treatment they need.\""}]},
     ],
     andrea_romero_nm: [ // Andrea Romero — New Mexico State Representative (District 46); daily coverage Jan 1, 2027
-      {"topic":"Act on Climate and Environmental Accountability","icon":"🌱","pos":"support","issueKey":"climate_action","issueStance":"support","claim":"campaign","text":"\"Addressing the climate crisis in New Mexico requires bold action and sustained accountability. We are focused on building a more resilient and just energy future through public power, expanded producer responsibility (EPR), and stronger environmental protections.\"","detail":"Campaign claim, not a vote — andrearomero.com, read 2027-01-01.","source":{"label":"andrearomero.com — read 2027-01-01","date":"2027-01-01","link":"https://www.andrearomero.com/priorities","url":"https://www.andrearomero.com/priorities"},"sources":[{"type":"official campaign site","label":"andrearomero.com — read 2027-01-01","date":"2027-01-01","link":"https://www.andrearomero.com/priorities","excerpt":"\"Addressing the climate crisis in New Mexico requires bold action and sustained accountability. We are focused on building a more resilient and just energy future through public power, expanded producer responsibility (EPR), and stronger environmental protections.\""}]},
-      {"topic":"Expand Access to Affordable Healthcare","icon":"🏥","pos":"support","issueKey":"healthcare","issueStance":"support","claim":"campaign","text":"\"Protect and expand access to affordable healthcare and social services for women, seniors, veterans, and all New Mexicans\"","detail":"Campaign claim, not a vote — andrearomero.com, read 2027-01-01.","source":{"label":"andrearomero.com — read 2027-01-01","date":"2027-01-01","link":"https://www.andrearomero.com/priorities","url":"https://www.andrearomero.com/priorities"},"sources":[{"type":"official campaign site","label":"andrearomero.com — read 2027-01-01","date":"2027-01-01","link":"https://www.andrearomero.com/priorities","excerpt":"\"Protect and expand access to affordable healthcare and social services for women, seniors, veterans, and all New Mexicans\""}]},
-      {"topic":"Stronger Gun Safety Laws","icon":"🦺","pos":"support","issueKey":"gun_safety","issueStance":"support","claim":"campaign","text":"\"Continue the fight for stronger, common-sense gun safety laws\"","detail":"Campaign claim, not a vote — andrearomero.com, read 2027-01-01.","source":{"label":"andrearomero.com — read 2027-01-01","date":"2027-01-01","link":"https://www.andrearomero.com/priorities","url":"https://www.andrearomero.com/priorities"},"sources":[{"type":"official campaign site","label":"andrearomero.com — read 2027-01-01","date":"2027-01-01","link":"https://www.andrearomero.com/priorities","excerpt":"\"Continue the fight for stronger, common-sense gun safety laws\""}]},
-      {"topic":"Protect Abortion Access","icon":"✊","pos":"support","issueKey":"pro_choice","issueStance":"support","claim":"campaign","text":"\"Strongly defend a woman's right to choose, including protecting access to abortion in New Mexico\"","detail":"Campaign claim, not a vote — andrearomero.com, read 2027-01-01.","source":{"label":"andrearomero.com — read 2027-01-01","date":"2027-01-01","link":"https://www.andrearomero.com/priorities","url":"https://www.andrearomero.com/priorities"},"sources":[{"type":"official campaign site","label":"andrearomero.com — read 2027-01-01","date":"2027-01-01","link":"https://www.andrearomero.com/priorities","excerpt":"\"Strongly defend a woman’s right to choose, including protecting access to abortion in New Mexico\""}]},
-      {"topic":"Expand Broadband Infrastructure","icon":"📶","pos":"support","issueKey":"broadband","issueStance":"support","claim":"campaign","text":"\"Expand needed broadband infrastructure\"","detail":"Campaign claim, not a vote — andrearomero.com, read 2027-01-01.","source":{"label":"andrearomero.com — read 2027-01-01","date":"2027-01-01","link":"https://www.andrearomero.com/priorities","url":"https://www.andrearomero.com/priorities"},"sources":[{"type":"official campaign site","label":"andrearomero.com — read 2027-01-01","date":"2027-01-01","link":"https://www.andrearomero.com/priorities","excerpt":"\"Expand needed broadband infrastructure\""}]},
+      {"topic":"Act on Climate and Environmental Accountability","icon":"🌱","pos":"support","issueKey":"climate_action","issueStance":"support","claim":"campaign","text":"On Andrea Romero's campaign site (primary source), the page states: \"Addressing the climate crisis in New Mexico requires bold action and sustained accountability. We are focused on building a more resilient and just energy future through public power, expanded producer responsibility (EPR), and stronger environmental protections.\"","detail":"Campaign claim, not a vote — andrearomero.com, read 2027-01-01.","source":{"label":"andrearomero.com — read 2027-01-01","date":"2027-01-01","link":"https://www.andrearomero.com/priorities","url":"https://www.andrearomero.com/priorities"},"sources":[{"type":"official campaign site","label":"andrearomero.com — read 2027-01-01","date":"2027-01-01","link":"https://www.andrearomero.com/priorities","excerpt":"\"Addressing the climate crisis in New Mexico requires bold action and sustained accountability. We are focused on building a more resilient and just energy future through public power, expanded producer responsibility (EPR), and stronger environmental protections.\""}]},
+      {"topic":"Expand Access to Affordable Healthcare","icon":"🏥","pos":"support","issueKey":"healthcare","issueStance":"support","claim":"campaign","text":"On Andrea Romero's campaign site (primary source), the page states: \"Protect and expand access to affordable healthcare and social services for women, seniors, veterans, and all New Mexicans\"","detail":"Campaign claim, not a vote — andrearomero.com, read 2027-01-01.","source":{"label":"andrearomero.com — read 2027-01-01","date":"2027-01-01","link":"https://www.andrearomero.com/priorities","url":"https://www.andrearomero.com/priorities"},"sources":[{"type":"official campaign site","label":"andrearomero.com — read 2027-01-01","date":"2027-01-01","link":"https://www.andrearomero.com/priorities","excerpt":"\"Protect and expand access to affordable healthcare and social services for women, seniors, veterans, and all New Mexicans\""}]},
+      {"topic":"Stronger Gun Safety Laws","icon":"🦺","pos":"support","issueKey":"gun_safety","issueStance":"support","claim":"campaign","text":"On Andrea Romero's campaign site (primary source), the page states: \"Continue the fight for stronger, common-sense gun safety laws\"","detail":"Campaign claim, not a vote — andrearomero.com, read 2027-01-01.","source":{"label":"andrearomero.com — read 2027-01-01","date":"2027-01-01","link":"https://www.andrearomero.com/priorities","url":"https://www.andrearomero.com/priorities"},"sources":[{"type":"official campaign site","label":"andrearomero.com — read 2027-01-01","date":"2027-01-01","link":"https://www.andrearomero.com/priorities","excerpt":"\"Continue the fight for stronger, common-sense gun safety laws\""}]},
+      {"topic":"Protect Abortion Access","icon":"✊","pos":"support","issueKey":"pro_choice","issueStance":"support","claim":"campaign","text":"On Andrea Romero's campaign site (primary source), the page states: \"Strongly defend a woman’s right to choose, including protecting access to abortion in New Mexico\"","detail":"Campaign claim, not a vote — andrearomero.com, read 2027-01-01.","source":{"label":"andrearomero.com — read 2027-01-01","date":"2027-01-01","link":"https://www.andrearomero.com/priorities","url":"https://www.andrearomero.com/priorities"},"sources":[{"type":"official campaign site","label":"andrearomero.com — read 2027-01-01","date":"2027-01-01","link":"https://www.andrearomero.com/priorities","excerpt":"\"Strongly defend a woman’s right to choose, including protecting access to abortion in New Mexico\""}]},
+      {"topic":"Expand Broadband Infrastructure","icon":"📶","pos":"support","issueKey":"broadband","issueStance":"support","claim":"campaign","text":"On Andrea Romero's campaign site (primary source), the page states: \"Expand needed broadband infrastructure\"","detail":"Campaign claim, not a vote — andrearomero.com, read 2027-01-01.","source":{"label":"andrearomero.com — read 2027-01-01","date":"2027-01-01","link":"https://www.andrearomero.com/priorities","url":"https://www.andrearomero.com/priorities"},"sources":[{"type":"official campaign site","label":"andrearomero.com — read 2027-01-01","date":"2027-01-01","link":"https://www.andrearomero.com/priorities","excerpt":"\"Expand needed broadband infrastructure\""}]},
     ],
     enget_nd: [ // Mark Enget — North Dakota State Senator (District 2); daily coverage Jan 1, 2027
       {"topic":"Expand Oil and Nuclear Energy","icon":"🛢","pos":"support","issueKey":"energy_production","issueStance":"support","claim":"campaign","text":"\"I am in solid support of continued oil exploration, as well as expanding nuclear energy projects.\"","detail":"Campaign claim, not a vote — markenget.com, read 2027-01-01.","source":{"label":"markenget.com — read 2027-01-01","date":"2027-01-01","link":"https://markenget.com/issue/energy-independence/","url":"https://markenget.com/issue/energy-independence/"},"sources":[{"type":"official campaign site","label":"markenget.com — read 2027-01-01","date":"2027-01-01","link":"https://markenget.com/issue/energy-independence/","excerpt":"\"I am in solid support of continued oil exploration, as well as expanding nuclear energy projects.\""}]},
-      {"topic":"Rebuild Civic Education","icon":"🏛","pos":"support","issueKey":"civics_education","issueStance":"support","claim":"campaign","text":"\"We must return to the core essentials of classical education and rebuild foundational civic education.\"","detail":"Campaign claim, not a vote — markenget.com, read 2027-01-01.","source":{"label":"markenget.com — read 2027-01-01","date":"2027-01-01","link":"https://markenget.com/issue/classical-education/","url":"https://markenget.com/issue/classical-education/"},"sources":[{"type":"official campaign site","label":"markenget.com — read 2027-01-01","date":"2027-01-01","link":"https://markenget.com/issue/classical-education/","excerpt":"\"We must return to the core essentials of classical education and rebuild foundational civic education.\""}]},
+      {"topic":"Rebuild Civic Education","icon":"🏛","pos":"support","issueKey":"civics_education","issueStance":"support","claim":"campaign","text":"On Mark Enget's campaign site (primary source), the page states: \"We must return to the core essentials of classical education and rebuild foundational civic education.\"","detail":"Campaign claim, not a vote — markenget.com, read 2027-01-01.","source":{"label":"markenget.com — read 2027-01-01","date":"2027-01-01","link":"https://markenget.com/issue/classical-education/","url":"https://markenget.com/issue/classical-education/"},"sources":[{"type":"official campaign site","label":"markenget.com — read 2027-01-01","date":"2027-01-01","link":"https://markenget.com/issue/classical-education/","excerpt":"\"We must return to the core essentials of classical education and rebuild foundational civic education.\""}]},
     ],
     novak_nd: [ // Anna Novak — North Dakota State Representative (District 33); daily coverage Jan 1, 2027
-      {"topic":"Protect the Fossil Fuel Industry","icon":"🛢","pos":"support","issueKey":"energy_production","issueStance":"support","claim":"campaign","text":"\"We need to ensure our fossil fuel industry and the jobs that go along with it are secure for many years to come.\"","detail":"Campaign claim, not a vote — annanovakfornd.com, read 2027-01-01.","source":{"label":"annanovakfornd.com — read 2027-01-01","date":"2027-01-01","link":"https://annanovakfornd.com/candidate-qa/","url":"https://annanovakfornd.com/candidate-qa/"},"sources":[{"type":"official campaign site","label":"annanovakfornd.com — read 2027-01-01","date":"2027-01-01","link":"https://annanovakfornd.com/candidate-qa/","excerpt":"\"We need to ensure our fossil fuel industry and the jobs that go along with it are secure for many years to come.\""}]},
-      {"topic":"Pro-Life","icon":"🕊","pos":"support","issueKey":"pro_life","issueStance":"support","claim":"campaign","text":"\"But I'm also very pro-life.\"","detail":"Campaign claim, not a vote — annanovakfornd.com, read 2027-01-01.","source":{"label":"annanovakfornd.com — read 2027-01-01","date":"2027-01-01","link":"https://annanovakfornd.com/candidate-qa/","url":"https://annanovakfornd.com/candidate-qa/"},"sources":[{"type":"official campaign site","label":"annanovakfornd.com — read 2027-01-01","date":"2027-01-01","link":"https://annanovakfornd.com/candidate-qa/","excerpt":"\"But I’m also very pro-life.\""}]},
+      {"topic":"Protect the Fossil Fuel Industry","icon":"🛢","pos":"support","issueKey":"energy_production","issueStance":"support","claim":"campaign","text":"On Anna Novak's campaign site (primary source), the page states: \"We need to ensure our fossil fuel industry and the jobs that go along with it are secure for many years to come.\"","detail":"Campaign claim, not a vote — annanovakfornd.com, read 2027-01-01.","source":{"label":"annanovakfornd.com — read 2027-01-01","date":"2027-01-01","link":"https://annanovakfornd.com/candidate-qa/","url":"https://annanovakfornd.com/candidate-qa/"},"sources":[{"type":"official campaign site","label":"annanovakfornd.com — read 2027-01-01","date":"2027-01-01","link":"https://annanovakfornd.com/candidate-qa/","excerpt":"\"We need to ensure our fossil fuel industry and the jobs that go along with it are secure for many years to come.\""}]},
+      {"topic":"Pro-Life","icon":"🕊","pos":"support","issueKey":"pro_life","issueStance":"support","claim":"campaign","text":"On Anna Novak's campaign site (primary source), the page states: \"But I’m also very pro-life.\"","detail":"Campaign claim, not a vote — annanovakfornd.com, read 2027-01-01.","source":{"label":"annanovakfornd.com — read 2027-01-01","date":"2027-01-01","link":"https://annanovakfornd.com/candidate-qa/","url":"https://annanovakfornd.com/candidate-qa/"},"sources":[{"type":"official campaign site","label":"annanovakfornd.com — read 2027-01-01","date":"2027-01-01","link":"https://annanovakfornd.com/candidate-qa/","excerpt":"\"But I’m also very pro-life.\""}]},
     ],
     lenz_mt: [ // Dennis Lenz — Montana State Senator (SD 25); daily coverage Jan 1, 2027
       {"topic":"Support School Choice","icon":"🎓","pos":"support","issueKey":"school_choice","issueStance":"support","claim":"campaign","text":"On Dennis Lenz's campaign site (primary source), the page states: \"I will also support a brighter future for all our children by supporting school choice and making our education system stronger, smarter, and more accountable.\"","detail":"Campaign claim, not a vote — dennislenz.com, read 2027-01-01.","source":{"label":"dennislenz.com — read 2027-01-01","date":"2027-01-01","link":"https://dennislenz.com/","url":"https://dennislenz.com/"},"sources":[{"type":"official campaign site","label":"dennislenz.com — read 2027-01-01","date":"2027-01-01","link":"https://dennislenz.com/","excerpt":"\"I will also support a brighter future for all our children by supporting school choice and making our education system stronger, smarter, and more accountable.\""}]},
       {"topic":"Responsible Natural Resource Development","icon":"⛏","pos":"support","issueKey":"lands_energy","issueStance":"support","claim":"campaign","text":"On Dennis Lenz's campaign site (primary source), the page states: \"As your Senator, I will continue working to grow Montana's economy by attracting new businesses and supporting the responsible development of our natural resources.\"","detail":"Campaign claim, not a vote — dennislenz.com, read 2027-01-01.","source":{"label":"dennislenz.com — read 2027-01-01","date":"2027-01-01","link":"https://dennislenz.com/","url":"https://dennislenz.com/"},"sources":[{"type":"official campaign site","label":"dennislenz.com — read 2027-01-01","date":"2027-01-01","link":"https://dennislenz.com/","excerpt":"\"As your Senator, I will continue working to grow Montana's economy by attracting new businesses and supporting the responsible development of our natural resources.\""}]},
     ],
     thane_mt: [ // Mark Thane — Montana State Representative (HD 89); daily coverage Jan 1, 2027
-      {"topic":"Affordable and Accessible Healthcare","icon":"🏥","pos":"support","issueKey":"healthcare","issueStance":"support","claim":"campaign","text":"\"Affordable and accessible healthcare and case management services\"","detail":"Campaign claim, not a vote — thaneformontana.com, read 2027-01-01.","source":{"label":"thaneformontana.com — read 2027-01-01","date":"2027-01-01","link":"https://www.thaneformontana.com/issues","url":"https://www.thaneformontana.com/issues"},"sources":[{"type":"official campaign site","label":"thaneformontana.com — read 2027-01-01","date":"2027-01-01","link":"https://www.thaneformontana.com/issues","excerpt":"\"Affordable and accessible healthcare and case management services\""}]},
-      {"topic":"High-Quality Public Schools and Universities","icon":"🍎","pos":"support","issueKey":"public_schools","issueStance":"support","claim":"campaign","text":"\"High-quality public schools and the Montana University System\"","detail":"Campaign claim, not a vote — thaneformontana.com, read 2027-01-01.","source":{"label":"thaneformontana.com — read 2027-01-01","date":"2027-01-01","link":"https://www.thaneformontana.com/issues","url":"https://www.thaneformontana.com/issues"},"sources":[{"type":"official campaign site","label":"thaneformontana.com — read 2027-01-01","date":"2027-01-01","link":"https://www.thaneformontana.com/issues","excerpt":"\"High-quality public schools and the Montana University System\""}]},
+      {"topic":"Affordable and Accessible Healthcare","icon":"🏥","pos":"support","issueKey":"healthcare","issueStance":"support","claim":"campaign","text":"On Mark Thane's campaign site (primary source), the page states: \"Affordable and accessible healthcare and case management services\"","detail":"Campaign claim, not a vote — thaneformontana.com, read 2027-01-01.","source":{"label":"thaneformontana.com — read 2027-01-01","date":"2027-01-01","link":"https://www.thaneformontana.com/issues","url":"https://www.thaneformontana.com/issues"},"sources":[{"type":"official campaign site","label":"thaneformontana.com — read 2027-01-01","date":"2027-01-01","link":"https://www.thaneformontana.com/issues","excerpt":"\"Affordable and accessible healthcare and case management services\""}]},
+      {"topic":"High-Quality Public Schools and Universities","icon":"🍎","pos":"support","issueKey":"public_schools","issueStance":"support","claim":"campaign","text":"On Mark Thane's campaign site (primary source), the page states: \"High-quality public schools and the Montana University System\"","detail":"Campaign claim, not a vote — thaneformontana.com, read 2027-01-01.","source":{"label":"thaneformontana.com — read 2027-01-01","date":"2027-01-01","link":"https://www.thaneformontana.com/issues","url":"https://www.thaneformontana.com/issues"},"sources":[{"type":"official campaign site","label":"thaneformontana.com — read 2027-01-01","date":"2027-01-01","link":"https://www.thaneformontana.com/issues","excerpt":"\"High-quality public schools and the Montana University System\""}]},
     ],
   };
 
