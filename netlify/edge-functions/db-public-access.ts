@@ -32,6 +32,12 @@ export const PUBLIC_DB_FILES: readonly string[] = [
 
 const PUBLIC = new Set(PUBLIC_DB_FILES);
 
+// One generated summary per person or issue, fetched by the share-preview edge
+// function so the corpus stays out of its bundle. Each holds only the content
+// that the public profile or issue page itself prints. Every other db/ path
+// outside PUBLIC_DB_FILES remains refused.
+export const SEO_SHARD = /^\/db\/seo-crawl\/(person|issue)\/[a-z0-9_-]+\.json$/;
+
 // Lowercase, percent-decode, collapse duplicate slashes, drop a trailing slash.
 // Returns null when the escape sequence is malformed.
 export function normalizeDbPath(pathname: string): string | null {
@@ -68,7 +74,7 @@ export default async (req: Request, context: { next: () => Promise<Response> }):
     return context.next();
   }
   if (!isDbPath(normalized)) return context.next();
-  if (PUBLIC.has(normalized) && (req.method === "GET" || req.method === "HEAD")) {
+  if ((PUBLIC.has(normalized) || SEO_SHARD.test(normalized)) && (req.method === "GET" || req.method === "HEAD")) {
     return context.next();
   }
   return notFound();
