@@ -6046,7 +6046,12 @@
       (door ? issueFileHtml(key, x.label, owner) : '') +
       // 🧾 The bar's proof control: the same drawer, landing on its Quick proof.
       (door ? proofControlsHtml(key, owner, x.label, 'bar', rowId) : '') +
-      (door ? '<button type="button" class="pdxwa-shape-votes-go" data-pdxwa-jump-votes="' + esc(key) + '" aria-label="' + esc('Jump to votes on ' + (x.label || key)) + '">🗳️ Votes →</button>' : '') +
+      (door ? (function () {
+        var execJump = false;
+        try { execJump = typeof window.PDXRecordWording === 'function' && window.PDXRecordWording(owner) === 'exec'; } catch (eJ) { execJump = false; }
+        var jumpWord = execJump ? 'Actions' : 'Votes';
+        return '<button type="button" class="pdxwa-shape-votes-go" data-pdxwa-jump-votes="' + esc(key) + '" aria-label="' + esc('Jump to ' + jumpWord.toLowerCase() + ' on ' + (x.label || key)) + '">🗳️ ' + jumpWord + ' →</button>';
+      }()) : '') +
       '</li>';
   }
   // ── THE TITLE IS A DOOR, AND HERE THAT DOOR IS A SIBLING ──────────────────
