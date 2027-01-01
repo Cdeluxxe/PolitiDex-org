@@ -23,15 +23,15 @@
     "UT"
   ],
   "summary": {
-    "total": 956,
+    "total": 950,
     "house": 0,
-    "state_legislators": 956,
-    "priority_state_legislators": 649,
+    "state_legislators": 950,
+    "priority_state_legislators": 643,
     "remaining_state_legislators": 307,
     "by_state": {
-      "MT": 126,
-      "ND": 138,
-      "NM": 110,
+      "MT": 123,
+      "ND": 136,
+      "NM": 109,
       "SD": 102,
       "AZ": 84,
       "WY": 89,
@@ -93,7 +93,6 @@
     "joy_mt",
     "karlen_mt",
     "kassmier_mt",
-    "kelly_mt",
     "keogh_mt",
     "kerr_carpenter_mt",
     "klakken_mt",
@@ -101,7 +100,6 @@
     "lammers_mt",
     "laura_smith_mt",
     "lee_mt",
-    "lenz_mt",
     "ler_mt",
     "loge_mt",
     "love_mt",
@@ -152,7 +150,6 @@
     "sullivan_mt",
     "tempel_mt",
     "tezak_mt",
-    "thane_mt",
     "thiel_mt",
     "tilleman_mt",
     "trebas_mt",
@@ -202,7 +199,6 @@
     "dressler_nd",
     "dronen_nd",
     "dwyer_nd",
-    "enget_nd",
     "erbele_nd",
     "fegley_nd",
     "finley_deville_nd",
@@ -259,7 +255,6 @@
     "nathe_nd",
     "nehring_nd",
     "nelson_nd",
-    "novak_nd",
     "olson_nd",
     "osowski_nd",
     "ostlie_nd",
@@ -312,7 +307,6 @@
     "alan_martinez_nm",
     "anaya_nm",
     "andrea_r_reeb_nm",
-    "andrea_romero_nm",
     "andres_romero_nm",
     "anita_gonzales_nm",
     "anyanonu_nm",
@@ -1353,13 +1347,6 @@
       "office": "Montana State Senator"
     },
     {
-      "politician_id": "kelly_mt",
-      "name": "Steve Kelly",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
       "politician_id": "keogh_mt",
       "name": "Connie Keogh",
       "state": "MT",
@@ -1407,13 +1394,6 @@
       "state": "MT",
       "priority_state": true,
       "office": "Montana State Representative"
-    },
-    {
-      "politician_id": "lenz_mt",
-      "name": "Dennis Lenz",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Senator"
     },
     {
       "politician_id": "ler_mt",
@@ -1766,13 +1746,6 @@
       "office": "Montana State Senator"
     },
     {
-      "politician_id": "thane_mt",
-      "name": "Mark Thane",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
       "politician_id": "thiel_mt",
       "name": "Morgan Thiel",
       "state": "MT",
@@ -2111,13 +2084,6 @@
     {
       "politician_id": "dwyer_nd",
       "name": "Mike Dwyer",
-      "state": "ND",
-      "priority_state": true,
-      "office": "North Dakota State Senator"
-    },
-    {
-      "politician_id": "enget_nd",
-      "name": "Mark Enget",
       "state": "ND",
       "priority_state": true,
       "office": "North Dakota State Senator"
@@ -2515,13 +2481,6 @@
       "office": "North Dakota State Representative"
     },
     {
-      "politician_id": "novak_nd",
-      "name": "Anna Novak",
-      "state": "ND",
-      "priority_state": true,
-      "office": "North Dakota State Representative"
-    },
-    {
       "politician_id": "olson_nd",
       "name": "SuAnn Olson",
       "state": "ND",
@@ -2881,13 +2840,6 @@
     {
       "politician_id": "andrea_r_reeb_nm",
       "name": "Andrea R Reeb",
-      "state": "NM",
-      "priority_state": true,
-      "office": "New Mexico State Representative"
-    },
-    {
-      "politician_id": "andrea_romero_nm",
-      "name": "Andrea Romero",
       "state": "NM",
       "priority_state": true,
       "office": "New Mexico State Representative"
