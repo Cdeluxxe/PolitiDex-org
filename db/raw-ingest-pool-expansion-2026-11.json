@@ -4,14 +4,14 @@
  "summary": {
   "new_politicians": 834,
   "newly_elected": 88,
-  "new_pages": 1789,
-  "new_issue_pairs": 3331,
-  "existing_pages_with_extra_pairs": 149,
-  "existing_extra_pairs": 498,
+  "new_pages": 1802,
+  "new_issue_pairs": 3324,
+  "existing_pages_with_extra_pairs": 151,
+  "existing_extra_pairs": 480,
   "newly_elected_federal_with_pairs": 13,
-  "tier2_pages": 34,
+  "tier2_pages": 32,
   "tier2_by_class": {
-   "congress_gov": 26,
+   "congress_gov": 24,
    "official_gov": 7,
    "youtube_video": 1
   },
@@ -3105,22 +3105,24 @@
      "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-media-press-releases",
-     "url": "https://harris.house.gov/media/press-releases",
+     "source_id": "pool-media-press-releases-harris-issues-statement-latest-bloated-",
+     "url": "https://harris.house.gov/media/press-releases/harris-issues-statement-latest-bloated-spending-package",
      "issue_pairs": [
-      "border_security",
-      "medical_freedom",
-      "rural_ag"
+      "national_debt"
      ]
     },
     {
      "politician_id": "andy_harris",
-     "topic": "national_debt",
+     "topic": "border_security",
      "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-media-press-releases-harris-issues-statement-latest-bloated-",
-     "url": "https://harris.house.gov/media/press-releases/harris-issues-statement-latest-bloated-spending-package"
+     "source_id": "pool-media-press-releases",
+     "url": "https://harris.house.gov/media/press-releases",
+     "issue_pairs": [
+      "medical_freedom",
+      "rural_ag"
+     ]
     }
    ]
   },
@@ -3192,11 +3194,8 @@
      "source_type": "official issue page",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-home",
-     "url": "https://agriculture-democrats.house.gov/",
-     "issue_pairs": [
-      "family_support"
-     ]
+     "source_id": "pool-issues-agriculture-rural-development",
+     "url": "https://craig.house.gov/issues/agriculture-rural-development"
     },
     {
      "politician_id": "angie_craig",
@@ -3207,9 +3206,26 @@
      "source_id": "pool-media-press-releases",
      "url": "https://craig.house.gov/media/press-releases",
      "issue_pairs": [
-      "econ_trade",
-      "health_drug_prices"
+      "econ_trade"
      ]
+    },
+    {
+     "politician_id": "angie_craig",
+     "topic": "family_support",
+     "source_type": "official issue page",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-home",
+     "url": "https://agriculture-democrats.house.gov/"
+    },
+    {
+     "politician_id": "angie_craig",
+     "topic": "health_drug_prices",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-media-press-releases-representative-angie-craig-colleagues-u",
+     "url": "https://craig.house.gov/media/press-releases/representative-angie-craig-colleagues-urge-cms-reconsider-increase-medicare"
     }
    ]
   },
@@ -3953,6 +3969,15 @@
     },
     {
      "politician_id": "bennie_thompson",
+     "topic": "gun_safety",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-news-legislation-thompson-introduces-legislation-to-address-",
+     "url": "https://democrats-homeland.house.gov/news/legislation/thompson-introduces-legislation-to-address-ghost-gun-threat"
+    },
+    {
+     "politician_id": "bennie_thompson",
      "topic": "immig_balance",
      "source_type": "official issue page",
      "source_class": "curated_page",
@@ -4031,15 +4056,6 @@
      "source_tier": 1,
      "source_id": "pool-media-press-releases",
      "url": "https://benniethompson.house.gov/media/press-releases"
-    },
-    {
-     "politician_id": "bennie_thompson",
-     "topic": "gun_safety",
-     "source_type": "official Congress.gov measure page",
-     "source_class": "congress_gov",
-     "source_tier": 2,
-     "source_id": "tier2-bill-119th-congress-house-bill-2698",
-     "url": "https://www.congress.gov/bill/119th-congress/house-bill/2698"
     }
    ]
   },
@@ -4298,13 +4314,20 @@
      "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-page",
+     "source_id": "pool-media-center-press-releases",
      "url": "https://bobbyscott.house.gov/media-center/press-releases",
      "issue_pairs": [
-      "econ_workers",
-      "child_care",
       "healthcare"
      ]
+    },
+    {
+     "politician_id": "bobby_scott",
+     "topic": "child_care",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-media-center-press-releases-scott-votes-appropriations-fundi",
+     "url": "https://bobbyscott.house.gov/media-center/press-releases/scott-votes-appropriations-funding-package"
     }
    ]
   },
@@ -4627,13 +4650,21 @@
      "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-page",
+     "source_id": "pool-media-center-press-releases",
      "url": "https://boyle.house.gov/media-center/press-releases",
      "issue_pairs": [
-      "social_security",
       "tax_middle_class",
       "econ_workers"
      ]
+    },
+    {
+     "politician_id": "brendan_boyle",
+     "topic": "social_security",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-media-center-press-releases-boyle-whitehouse-reintroduce-leg",
+     "url": "https://boyle.house.gov/media-center/press-releases/boyle-whitehouse-reintroduce-legislation-extend-social-security-and"
     }
    ]
   },
@@ -5023,10 +5054,18 @@
      "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-page",
+     "source_id": "pool-media-press-releases-steil-issues-statement-on-the-passage-o",
+     "url": "https://steil.house.gov/media/press-releases/steil-issues-statement-on-the-passage-of-the-save-act"
+    },
+    {
+     "politician_id": "bryan_steil",
+     "topic": "gov_waste",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-media-press-releases",
      "url": "https://steil.house.gov/media/press-releases",
      "issue_pairs": [
-      "gov_waste",
       "border_security",
       "econ_growth"
      ]
@@ -6418,10 +6457,25 @@
      "source_class": "curated_page",
      "source_tier": 1,
      "source_id": "pool-home",
-     "url": "https://www.finance.senate.gov/",
-     "issue_pairs": [
-      "health_drug_prices"
-     ]
+     "url": "https://www.finance.senate.gov/"
+    },
+    {
+     "politician_id": "crapo",
+     "topic": "national_debt",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-media-newsreleases-crapo-risch-introduce-constitutional-amen",
+     "url": "https://www.crapo.senate.gov/media/newsreleases/crapo-risch-introduce-constitutional-amendment-to-balance-federal-budget"
+    },
+    {
+     "politician_id": "crapo",
+     "topic": "health_drug_prices",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-media-newsreleases-crapo-burr-reintroduce-legislation-to-tac",
+     "url": "https://www.crapo.senate.gov/media/newsreleases/crapo-burr-reintroduce-legislation-to-tackle-prescription-drug-prices-encourage-new-treatments"
     },
     {
      "politician_id": "crapo",
@@ -6435,11 +6489,11 @@
     {
      "politician_id": "crapo",
      "topic": "gov_regulation",
-     "source_type": "official press release",
+     "source_type": "official issue page",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-news-in-the-news-weekly-column-cutting-red-tape-and-tax-burd",
-     "url": "https://www.crapo.senate.gov/news/in-the-news/weekly-column-cutting-red-tape-and-tax-burden-for-idahos-self-employed-workers"
+     "source_id": "pool-media-columns-weekly-column-progress-in-ending-excessive-fed",
+     "url": "https://www.crapo.senate.gov/media/columns/weekly-column_progress-in-ending-excessive-federal-regulations"
     },
     {
      "politician_id": "crapo",
@@ -7208,8 +7262,11 @@
      "source_type": "official issue page",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-issues-budget-the-deficit",
-     "url": "https://schweikert.house.gov/issues/budget-the-deficit/"
+     "source_id": "pool-issues-tax-reform",
+     "url": "https://schweikert.house.gov/issues/tax-reform/",
+     "issue_pairs": [
+      "lower_taxes"
+     ]
     },
     {
      "politician_id": "david_schweikert",
@@ -7219,15 +7276,6 @@
      "source_tier": 1,
      "source_id": "pool-issues-second-amendment",
      "url": "https://schweikert.house.gov/issues/second-amendment/"
-    },
-    {
-     "politician_id": "david_schweikert",
-     "topic": "lower_taxes",
-     "source_type": "official issue page",
-     "source_class": "curated_page",
-     "source_tier": 1,
-     "source_id": "pool-issues-tax-reform",
-     "url": "https://schweikert.house.gov/issues/tax-reform/"
     },
     {
      "politician_id": "david_schweikert",
@@ -7379,12 +7427,19 @@
      "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-page",
+     "source_id": "pool-news-documentsingle-aspx",
+     "url": "https://debbiedingell.house.gov/news/documentsingle.aspx?DocumentID=4780"
+    },
+    {
+     "politician_id": "debbie_dingell",
+     "topic": "enviro_energy",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-news",
      "url": "https://debbiedingell.house.gov/news/",
      "issue_pairs": [
-      "enviro_energy",
-      "healthcare",
-      "econ_workers"
+      "healthcare"
      ]
     }
    ]
@@ -7532,18 +7587,20 @@
      "url": "https://ramirez.house.gov/media/press-releases",
      "issue_pairs": [
       "healthcare",
-      "housing_support",
       "econ_workers"
      ]
     },
     {
      "politician_id": "delia_ramirez",
-     "topic": "housing_build",
+     "topic": "housing_support",
      "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-media-press-releases-ramirez-leads-resolution-recognizing-ro",
-     "url": "https://ramirez.house.gov/media/press-releases/ramirez-leads-resolution-recognizing-role-housing-keeping-families-together"
+     "source_id": "pool-media-press-releases-ramirez-ocasio-cortez-sanders-reintrodu",
+     "url": "https://ramirez.house.gov/media/press-releases/ramirez-ocasio-cortez-sanders-reintroduce-green-new-deal-public-housing-act-0",
+     "issue_pairs": [
+      "housing_build"
+     ]
     },
     {
      "politician_id": "delia_ramirez",
@@ -7560,8 +7617,8 @@
      "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-media-press-releases-ramirez-salinas-lead-call-recognize-imp",
-     "url": "https://ramirez.house.gov/media/press-releases/ramirez-salinas-lead-call-recognize-impacts-unlawful-immigration-enforcement"
+     "source_id": "pool-media-press-releases-ramirez-clarke-unveil-legislation-defun",
+     "url": "https://ramirez.house.gov/media/press-releases/ramirez-clarke-unveil-legislation-defund-ice-melt-ice-act"
     }
    ]
   },
@@ -10448,11 +10505,14 @@
     {
      "politician_id": "heinrich",
      "topic": "enviro_energy",
-     "source_type": "official issue page",
+     "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-home",
-     "url": "https://www.energy.senate.gov/"
+     "source_id": "pool-newsroom-press-releases-heinrich-leads-colleagues-in-introdu",
+     "url": "https://www.heinrich.senate.gov/newsroom/press-releases/heinrich-leads-colleagues-in-introducing-electrifying-americas-future-resolution",
+     "issue_pairs": [
+      "climate_action"
+     ]
     },
     {
      "politician_id": "heinrich",
@@ -10460,13 +10520,17 @@
      "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
+     "source_id": "pool-press-dem-icymi-enr-ranking-member-heinrich-hosts-roundtable",
+     "url": "https://www.energy.senate.gov/press/dem/icymi-enr-ranking-member-heinrich-hosts-roundtable-on-republicans-plan-to-sell-off-america-s-public-lands/"
+    },
+    {
+     "politician_id": "heinrich",
+     "topic": "datacenter_power",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
      "source_id": "pool-press-releases",
-     "url": "https://www.heinrich.senate.gov/press-releases",
-     "issue_pairs": [
-      "energy_production",
-      "datacenter_power",
-      "infrastructure"
-     ]
+     "url": "https://www.heinrich.senate.gov/press-releases"
     },
     {
      "politician_id": "heinrich",
@@ -10476,15 +10540,6 @@
      "source_tier": 1,
      "source_id": "pool-press-releases-senators-introduce-background-check-expansion",
      "url": "https://www.heinrich.senate.gov/press-releases/senators-introduce-background-check-expansion-act-to-reduce-gun-violence"
-    },
-    {
-     "politician_id": "heinrich",
-     "topic": "climate_action",
-     "source_type": "official press release",
-     "source_class": "curated_page",
-     "source_tier": 1,
-     "source_id": "pool-newsroom-press-releases-heinrich-leads-colleagues-in-introdu",
-     "url": "https://www.heinrich.senate.gov/newsroom/press-releases/heinrich-leads-colleagues-in-introducing-electrifying-americas-future-resolution"
     }
    ]
   },
@@ -10585,13 +10640,29 @@
      "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-page",
+     "source_id": "pool-media-press-releases",
      "url": "https://hudson.house.gov/media/press-releases",
      "issue_pairs": [
-      "gun_rights",
-      "border_security",
       "healthcare_market"
      ]
+    },
+    {
+     "politician_id": "hudson",
+     "topic": "gun_rights",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-media-enewsletters-building-a-better-future",
+     "url": "https://hudson.house.gov/media/enewsletters/building-a-better-future"
+    },
+    {
+     "politician_id": "hudson",
+     "topic": "border_security",
+     "source_type": "official issue page",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-issues-immigration",
+     "url": "https://hudson.house.gov/issues/immigration"
     }
    ]
   },
@@ -10829,8 +10900,7 @@
      "url": "https://auchincloss.house.gov/media/press-releases",
      "issue_pairs": [
       "israel_support",
-      "strong_defense",
-      "housing_build"
+      "strong_defense"
      ]
     },
     {
@@ -12321,11 +12391,11 @@
     {
      "politician_id": "jim_himes",
      "topic": "gun_safety",
-     "source_type": "official press release",
+     "source_type": "official issue page",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-2022-12-14-2022-12-himes-statement-on-the-tenth-anniversary-",
-     "url": "https://himes.house.gov/2022/12/14/2022-12-himes-statement-on-the-tenth-anniversary-of-the-sandy-hook-elementary-school-shooting/"
+     "source_id": "pool-issues-gun-violence-prevention",
+     "url": "https://himes.house.gov/issues/gun-violence-prevention/"
     }
    ]
   },
@@ -14242,10 +14312,18 @@
      "url": "https://katherineclark.house.gov",
      "issue_pairs": [
       "cost_living",
-      "pro_choice",
       "gun_safety",
       "checks_balances"
      ]
+    },
+    {
+     "politician_id": "kclark",
+     "topic": "pro_choice",
+     "source_type": "official issue page",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-issues-reproductivefreedom",
+     "url": "https://katherineclark.house.gov/issues/reproductivefreedom/"
     },
     {
      "politician_id": "kclark",
@@ -14949,7 +15027,7 @@
      "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-page",
+     "source_id": "pool-news-press-releases",
      "url": "https://www.lankford.senate.gov/news/press-releases/",
      "issue_pairs": [
       "national_debt",
@@ -14957,6 +15035,15 @@
       "energy_production",
       "israel_support"
      ]
+    },
+    {
+     "politician_id": "lankford",
+     "topic": "strong_defense",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-news-press-releases-lankford-votes-to-support-a-pay-raise-fo",
+     "url": "https://www.lankford.senate.gov/news/press-releases/lankford-votes-to-support-a-pay-raise-for-service-members-bolster-national-defense-and-deter-adversaries/"
     },
     {
      "politician_id": "lankford",
@@ -15727,10 +15814,18 @@
      "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
+     "source_id": "pool-newsroom-press-releases-lujan-thune-barrasso-legislation-to-",
+     "url": "https://www.lujan.senate.gov/newsroom/press-releases/lujan-thune-barrasso-legislation-to-expedite-broadband-permits-to-unserved-communities-heads-to-full-senate/"
+    },
+    {
+     "politician_id": "lujan",
+     "topic": "healthcare",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
      "source_id": "pool-newsroom-press-releases",
      "url": "https://www.lujan.senate.gov/newsroom/press-releases/",
      "issue_pairs": [
-      "healthcare",
       "enviro_energy",
       "immig_balance"
      ]
@@ -15741,8 +15836,8 @@
      "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-newsroom-press-releases-as-congressional-republicans-take-an",
-     "url": "https://www.lujan.senate.gov/newsroom/press-releases/as-congressional-republicans-take-an-axe-to-clean-energy-lujan-reintroduces-commonsense-legislation-to-expand-access-to-solar-energy-for-families-and-businesses/"
+     "source_id": "pool-newsroom-press-releases-lujan-cramer-introduce-bipartisan-re",
+     "url": "https://www.lujan.senate.gov/newsroom/press-releases/lujan-cramer-introduce-bipartisan-regrow-act-to-clean-up-orphaned-wells-create-new-jobs-and-opportunities/"
     },
     {
      "politician_id": "lujan",
@@ -16019,11 +16114,15 @@
     {
      "politician_id": "mariannette_miller_meeks",
      "topic": "election_security",
-     "source_type": "official press release",
+     "source_type": "official issue page",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-media-press-releases-miller-meeks-votes-pass-save-america-ac",
-     "url": "https://millermeeks.house.gov/media/press-releases/miller-meeks-votes-pass-save-america-act-secure-federal-elections"
+     "source_id": "pool-issues-border-security",
+     "url": "https://millermeeks.house.gov/issues/border-security",
+     "issue_pairs": [
+      "back_police",
+      "border_security"
+     ]
     },
     {
      "politician_id": "mariannette_miller_meeks",
@@ -16036,21 +16135,12 @@
     },
     {
      "politician_id": "mariannette_miller_meeks",
-     "topic": "back_police",
-     "source_type": "official issue page",
-     "source_class": "curated_page",
-     "source_tier": 1,
-     "source_id": "pool-votes-202533",
-     "url": "https://clerk.house.gov/Votes/202533"
-    },
-    {
-     "politician_id": "mariannette_miller_meeks",
      "topic": "election_integrity",
-     "source_type": "official issue page",
+     "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-votes-2025102",
-     "url": "https://clerk.house.gov/Votes/2025102"
+     "source_id": "pool-media-press-releases-miller-meeks-votes-pass-save-america-ac",
+     "url": "https://millermeeks.house.gov/media/press-releases/miller-meeks-votes-pass-save-america-act-secure-federal-elections"
     },
     {
      "politician_id": "mariannette_miller_meeks",
@@ -16060,15 +16150,6 @@
      "source_tier": 1,
      "source_id": "pool-votes-202527",
      "url": "https://clerk.house.gov/Votes/202527"
-    },
-    {
-     "politician_id": "mariannette_miller_meeks",
-     "topic": "border_security",
-     "source_type": "official issue page",
-     "source_class": "curated_page",
-     "source_tier": 1,
-     "source_id": "pool-votes-20256",
-     "url": "https://clerk.house.gov/Votes/20256"
     },
     {
      "politician_id": "mariannette_miller_meeks",
@@ -16838,10 +16919,26 @@
      "source_id": "pool-media-press-releases",
      "url": "https://mcclain.house.gov/media/press-releases",
      "issue_pairs": [
-      "border_security",
-      "energy_production",
-      "strong_defense"
+      "border_security"
      ]
+    },
+    {
+     "politician_id": "mcclain",
+     "topic": "energy_production",
+     "source_type": "official issue page",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-issues-energy",
+     "url": "https://mcclain.house.gov/issues/energy"
+    },
+    {
+     "politician_id": "mcclain",
+     "topic": "strong_defense",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-media-press-releases-chairwoman-mcclain-votes-for-annual-def",
+     "url": "https://mcclain.house.gov/media/press-releases/chairwoman-mcclain-votes-for-annual-defense-bill"
     }
    ]
   },
@@ -16953,13 +17050,32 @@
      "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
+     "source_id": "pool-media-center-press-releases-kaptur-meeks-hoyer-fitzpatrick-k",
+     "url": "https://kaptur.house.gov/media-center/press-releases/kaptur-meeks-hoyer-fitzpatrick-keating-bacon-and-kiley-issue-statement",
+     "issue_pairs": [
+      "ukraine_policy"
+     ]
+    },
+    {
+     "politician_id": "meeks",
+     "topic": "foreign_balance",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
      "source_id": "pool-media-press-releases",
      "url": "https://meeks.house.gov/media/press-releases",
      "issue_pairs": [
-      "foreign_balance",
-      "econ_trade",
-      "immigration_reform"
+      "econ_trade"
      ]
+    },
+    {
+     "politician_id": "meeks",
+     "topic": "immigration_reform",
+     "source_type": "official issue page",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-issues-immigration",
+     "url": "https://meeks.house.gov/issues/immigration"
     },
     {
      "politician_id": "meeks",
@@ -16969,15 +17085,6 @@
      "source_tier": 1,
      "source_id": "pool-issues-guns-and-justice",
      "url": "https://meeks.house.gov/issues/guns-and-justice"
-    },
-    {
-     "politician_id": "meeks",
-     "topic": "ukraine_policy",
-     "source_type": "official press release",
-     "source_class": "curated_page",
-     "source_tier": 1,
-     "source_id": "pool-media-center-press-releases-kaptur-meeks-hoyer-fitzpatrick-k",
-     "url": "https://kaptur.house.gov/media-center/press-releases/kaptur-meeks-hoyer-fitzpatrick-keating-bacon-and-kiley-issue-statement"
     }
    ]
   },
@@ -19152,23 +19259,13 @@
    "sources": [
     {
      "politician_id": "pallone",
-     "topic": "enviro_energy",
-     "source_type": "official issue page",
-     "source_class": "curated_page",
-     "source_tier": 1,
-     "source_id": "pool-home",
-     "url": "https://democrats-energycommerce.house.gov/"
-    },
-    {
-     "politician_id": "pallone",
      "topic": "tech_balance",
      "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-media-press-releases",
+     "source_id": "pool-page",
      "url": "https://pallone.house.gov/media/press-releases",
      "issue_pairs": [
-      "health_drug_prices",
       "healthcare",
       "econ_corp_account"
      ]
@@ -20137,7 +20234,10 @@
      "source_class": "curated_page",
      "source_tier": 1,
      "source_id": "pool-media-press-releases-crawford-enforce-current-gun-laws",
-     "url": "https://crawford.house.gov/media/press-releases/crawford-enforce-current-gun-laws"
+     "url": "https://crawford.house.gov/media/press-releases/crawford-enforce-current-gun-laws",
+     "issue_pairs": [
+      "gun_rights"
+     ]
     },
     {
      "politician_id": "rick_crawford",
@@ -20846,15 +20946,22 @@
    "sources": [
     {
      "politician_id": "roger_marshall",
-     "topic": "healthcare_market",
+     "topic": "rural_ag",
      "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-page",
+     "source_id": "pool-newsroom-press-releases-senator-marshall-applauds-farm-bill-",
+     "url": "https://www.marshall.senate.gov/newsroom/press-releases/senator-marshall-applauds-farm-bill-2-0-passage-on-party-line-vote/"
+    },
+    {
+     "politician_id": "roger_marshall",
+     "topic": "border_security",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-newsroom-press-releases",
      "url": "https://www.marshall.senate.gov/newsroom/press-releases/",
      "issue_pairs": [
-      "rural_ag",
-      "border_security",
       "national_debt",
       "cut_spending"
      ]
@@ -22063,15 +22170,6 @@
     },
     {
      "politician_id": "scott_perry",
-     "topic": "healthcare_market",
-     "source_type": "official issue page",
-     "source_class": "curated_page",
-     "source_tier": 1,
-     "source_id": "pool-votes-2025349",
-     "url": "https://clerk.house.gov/Votes/2025349"
-    },
-    {
-     "politician_id": "scott_perry",
      "topic": "edu_parental",
      "source_type": "official issue page",
      "source_class": "curated_page",
@@ -22122,7 +22220,7 @@
      "source_class": "curated_page",
      "source_tier": 1,
      "source_id": "pool-news-documentsingle-aspx",
-     "url": "https://perry.house.gov/news/documentsingle.aspx?DocumentID=398454"
+     "url": "https://perry.house.gov/news/documentsingle.aspx?DocumentID=402801"
     }
    ]
   },
@@ -22135,14 +22233,20 @@
     {
      "politician_id": "scott_peters",
      "topic": "climate_action",
-     "source_type": "official issue page",
+     "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-issues-climate-energy-environment",
-     "url": "https://scottpeters.house.gov/issues/climate-energy-environment",
-     "issue_pairs": [
-      "permitting_reform"
-     ]
+     "source_id": "pool-press-releases-reps-peters-gaetz-introduce-bill-to-slow-clim",
+     "url": "https://scottpeters.house.gov/press-releases/reps-peters-gaetz-introduce-bill-to-slow-climate-change-reduce-super-pollutants"
+    },
+    {
+     "politician_id": "scott_peters",
+     "topic": "permitting_reform",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-press-releases-rep-peters-urges-senate-to-finalize-permittin",
+     "url": "https://scottpeters.house.gov/press-releases/rep-peters-urges-senate-to-finalize-permitting-package"
     },
     {
      "politician_id": "scott_peters",
@@ -22332,10 +22436,18 @@
      "source_id": "pool-media-center-press-releases",
      "url": "https://moulton.house.gov/media-center/press-releases",
      "issue_pairs": [
-      "veterans",
       "foreign_balance",
       "tech_balance"
      ]
+    },
+    {
+     "politician_id": "seth_moulton",
+     "topic": "veterans",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-news-press-releases-newsletter-im-calling-answers-veterans-m",
+     "url": "https://moulton.house.gov/news/press-releases/newsletter-im-calling-answers-veterans-mental-health-cuts"
     },
     {
      "politician_id": "seth_moulton",
@@ -22565,16 +22677,10 @@
      "source_class": "curated_page",
      "source_tier": 1,
      "source_id": "pool-media-press-releases-figures-introduces-bill-reverse-trump-a",
-     "url": "https://figures.house.gov/media/press-releases/figures-introduces-bill-reverse-trump-administrations-decision-lower-student"
-    },
-    {
-     "politician_id": "shomari_figures",
-     "topic": "edu_college_cost",
-     "source_type": "official press release",
-     "source_class": "curated_page",
-     "source_tier": 1,
-     "source_id": "pool-media-press-releases-figures-booker-hayes-ezell-introduce-bi",
-     "url": "https://figures.house.gov/media/press-releases/figures-booker-hayes-ezell-introduce-bipartisan-bill-cover-college-and-trade"
+     "url": "https://figures.house.gov/media/press-releases/figures-introduces-bill-reverse-trump-administrations-decision-lower-student",
+     "issue_pairs": [
+      "edu_college_cost"
+     ]
     },
     {
      "politician_id": "shomari_figures",
@@ -22711,7 +22817,8 @@
      "source_id": "pool-media-press-releases-bice-votes-pass-election-integrity-bill",
      "url": "https://bice.house.gov/media/press-releases/bice-votes-pass-election-integrity-bill",
      "issue_pairs": [
-      "election_security"
+      "election_security",
+      "election_integrity"
      ]
     },
     {
@@ -22735,11 +22842,11 @@
     {
      "politician_id": "stephanie_bice",
      "topic": "enviro_energy",
-     "source_type": "official issue page",
+     "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-votes-202535",
-     "url": "https://clerk.house.gov/Votes/202535"
+     "source_id": "pool-media-press-releases-congresswoman-bice-supports-one-big-bea",
+     "url": "https://bice.house.gov/media/press-releases/congresswoman-bice-supports-one-big-beautiful-bill"
     },
     {
      "politician_id": "stephanie_bice",
@@ -22758,15 +22865,6 @@
      "source_tier": 1,
      "source_id": "pool-votes-2025190",
      "url": "https://clerk.house.gov/Votes/2025190"
-    },
-    {
-     "politician_id": "stephanie_bice",
-     "topic": "election_integrity",
-     "source_type": "official issue page",
-     "source_class": "curated_page",
-     "source_tier": 1,
-     "source_id": "pool-votes-2025102",
-     "url": "https://clerk.house.gov/Votes/2025102"
     },
     {
      "politician_id": "stephanie_bice",
@@ -22798,13 +22896,21 @@
     {
      "politician_id": "stephanie_bice",
      "topic": "veterans",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-media-press-releases-congresswoman-bice-votes-major-richard-",
+     "url": "https://bice.house.gov/media/press-releases/congresswoman-bice-votes-major-richard-star-act"
+    },
+    {
+     "politician_id": "stephanie_bice",
+     "topic": "infrastructure",
      "source_type": "official issue page",
      "source_class": "curated_page",
      "source_tier": 1,
      "source_id": "pool-about-committees",
      "url": "https://bice.house.gov/about/committees",
      "issue_pairs": [
-      "infrastructure",
       "gov_transparency"
      ]
     },
@@ -23309,11 +23415,11 @@
     {
      "politician_id": "susie_lee",
      "topic": "back_police",
-     "source_type": "official issue page",
+     "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-votes-202533",
-     "url": "https://clerk.house.gov/Votes/202533"
+     "source_id": "pool-media-press-releases-congresswoman-lee-joins-bipartisan-bica",
+     "url": "https://susielee.house.gov/media/press-releases/congresswoman-lee-joins-bipartisan-bicameral-coalition-introducing-end-fentanyl"
     },
     {
      "politician_id": "susie_lee",
@@ -23335,12 +23441,21 @@
     },
     {
      "politician_id": "susie_lee",
+     "topic": "veterans",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-media-press-releases-lee-backed-bipartisan-legislation-has-p",
+     "url": "https://susielee.house.gov/media/press-releases/lee-backed-bipartisan-legislation-has-provided-50000-veterans-suicide"
+    },
+    {
+     "politician_id": "susie_lee",
      "topic": "health_drug_prices",
      "source_type": "official issue page",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-about-votes-and-legislation",
-     "url": "https://susielee.house.gov/about/votes-and-legislation"
+     "source_id": "pool-issues-economy-jobs",
+     "url": "https://susielee.house.gov/issues/economy-jobs"
     },
     {
      "politician_id": "susie_lee",
@@ -23350,15 +23465,6 @@
      "source_tier": 1,
      "source_id": "pool-votes-20256",
      "url": "https://clerk.house.gov/Votes/20256"
-    },
-    {
-     "politician_id": "susie_lee",
-     "topic": "veterans",
-     "source_type": "official Congress.gov member page",
-     "source_class": "congress_gov",
-     "source_tier": 2,
-     "source_id": "tier2-member-susie-lee-l000590",
-     "url": "https://www.congress.gov/member/susie-lee/L000590"
     }
    ]
   },
@@ -23431,14 +23537,13 @@
    "sources": [
     {
      "politician_id": "takano",
-     "topic": "veterans",
+     "topic": "econ_workers",
      "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
      "source_id": "pool-page",
      "url": "https://takano.house.gov/newsroom/press-releases",
      "issue_pairs": [
-      "econ_workers",
       "public_schools",
       "healthcare"
      ]
@@ -25833,6 +25938,9 @@
    ]
   },
   "chip_roy": {
+   "https://roy.house.gov/media/press-releases/rep-roy-issues-statement-passage-save-act-0": [
+    "voting_access"
+   ],
    "https://roy.house.gov/media/press-releases": [
     "cut_spending",
     "border_security",
@@ -25868,11 +25976,12 @@
    ]
   },
   "casar": {
+   "https://casar.house.gov/issues/health-care": [
+    "healthcare"
+   ],
    "https://casar.house.gov/media/press-releases": [
     "econ_workers",
-    "tech_balance",
-    "immigration_reform",
-    "healthcare"
+    "tech_balance"
    ]
   },
   "boebert": {
@@ -26269,8 +26378,7 @@
    "https://www.budd.senate.gov/press-releases": [
     "gun_rights",
     "energy_production",
-    "border_security",
-    "strong_defense"
+    "border_security"
    ]
   },
   "ernst": {
@@ -26287,14 +26395,12 @@
    ],
    "https://www.fischer.senate.gov/public/index.cfm/press-releases": [
     "strong_defense",
-    "rural_ag",
-    "national_debt"
+    "rural_ag"
    ]
   },
   "hoeven": {
    "https://www.hoeven.senate.gov/news/news-releases": [
     "energy_production",
-    "rural_ag",
     "gov_services",
     "national_debt"
    ]
@@ -26325,15 +26431,13 @@
   "dan_sullivan": {
    "https://www.sullivan.senate.gov/newsroom/press-releases": [
     "strong_defense",
-    "energy_production",
-    "veterans"
+    "energy_production"
    ]
   },
   "murkowski": {
    "https://www.murkowski.senate.gov": [
     "democracy_balance",
     "repro_balance",
-    "lands_energy",
     "gov_balance"
    ]
   },
@@ -26347,7 +26451,6 @@
   },
   "coons": {
    "https://www.coons.senate.gov/news/press-releases": [
-    "foreign_balance",
     "enviro_energy",
     "gov_balance",
     "healthcare"
@@ -26367,11 +26470,7 @@
   },
   "tammy_baldwin": {
    "https://www.baldwin.senate.gov/news/press-releases": [
-    "econ_workers",
-    "econ_trade",
-    "healthcare",
-    "health_drug_prices",
-    "rural_ag"
+    "econ_workers"
    ]
   },
   "tina_smith": {
@@ -26415,7 +26514,6 @@
   },
   "wicker": {
    "https://www.wicker.senate.gov/news/press-releases": [
-    "strong_defense",
     "tariffs_china"
    ]
   },
@@ -26526,7 +26624,6 @@
     "water",
     "gov_balance",
     "cut_spending",
-    "health_drug_prices",
     "border_security"
    ]
   },
@@ -26568,9 +26665,7 @@
   "hirono": {
    "https://www.hirono.senate.gov/news/press-releases": [
     "democracy_balance",
-    "immigration_reform",
-    "pro_choice",
-    "veterans"
+    "immigration_reform"
    ]
   },
   "cortez_masto": {
@@ -26607,7 +26702,6 @@
   },
   "cantwell": {
    "https://www.cantwell.senate.gov/news/press-releases": [
-    "econ_trade",
     "tech_innovation",
     "infrastructure",
     "energy_production"
@@ -26640,8 +26734,7 @@
   "schmitt": {
    "https://www.schmitt.senate.gov/media/press-releases": [
     "strong_defense",
-    "tech_balance",
-    "border_security"
+    "tech_balance"
    ]
   },
   "boozman": {
@@ -26662,8 +26755,7 @@
    "https://www.rounds.senate.gov/newsroom/press-releases": [
     "tech_balance",
     "strong_defense",
-    "rural_ag",
-    "national_debt"
+    "rural_ag"
    ]
   },
   "jb_pritzker": {
@@ -26771,8 +26863,7 @@
    "https://www.moody.senate.gov/press-releases": [
     "border_security",
     "tough_on_crime",
-    "strong_defense",
-    "national_debt"
+    "strong_defense"
    ]
   },
   "zach_dembo": {
