@@ -9,7 +9,7 @@
   var rows = {
     "aaron_john_currin_ky": {"name":"Aaron John Currin","office":"Kentucky State Representative","state":"Kentucky","district":"HD 65","party":"D"},
     "almaria_baker_ky": {"name":"Almaria Baker","office":"Kentucky State Representative","state":"Kentucky","district":"HD 28","party":"D"},
-    "andy_barr": {"name":"Andy Barr","office":"U.S. Representative","state":"Kentucky · KY-06","party":"R"},
+    "andy_barr": {"name":"Andy Barr","office":"U.S. Senator","state":"Kentucky","party":"R"},
     "andy_beshear": {"name":"Andy Beshear","office":"Governor","state":"Kentucky","party":"D"},
     "armstrong_ky": {"name":"Cassie Armstrong","office":"Kentucky State Senator","state":"Kentucky","district":"SD 19","party":"D"},
     "aull_ky": {"name":"Chad Aull","office":"Kentucky State Representative","state":"Kentucky","district":"HD 79","party":"D"},
@@ -59,6 +59,7 @@
     "freeland_ky": {"name":"Chris Freeland","office":"Kentucky State Representative","state":"Kentucky","district":"HD 6","party":"R"},
     "frommeyer_ky": {"name":"Shelley Frommeyer","office":"Kentucky State Senator","state":"Kentucky","district":"SD 24","party":"R"},
     "fugate_ky": {"name":"Chris Fugate","office":"Kentucky State Representative","state":"Kentucky","district":"HD 84","party":"R"},
+    "gallrein": {"name":"Ed Gallrein","office":"U.S. Representative","state":"Kentucky · KY-04","district":"KY-04","party":"R"},
     "gentry_ky": {"name":"Al Gentry","office":"Kentucky State Representative","state":"Kentucky","district":"HD 46","party":"D"},
     "gerald_neal": {"name":"Gerald Neal","office":"Kentucky State Senator","state":"Kentucky","district":"SD 33","party":"D"},
     "gex_williams_ky": {"name":"Gex Williams","office":"Kentucky State Senator","state":"Kentucky","district":"SD 20","party":"R"},
@@ -94,7 +95,6 @@
     "marzian_ky": {"name":"Mary Lou Marzian","office":"Kentucky State Representative","state":"Kentucky","district":"HD 41","party":"D"},
     "massaroni_ky": {"name":"Candy Massaroni","office":"Kentucky State Representative","state":"Kentucky","district":"HD 50","party":"R"},
     "max_wise": {"name":"Max Wise","office":"Kentucky State Senator","state":"Kentucky","district":"SD 16","party":"R"},
-    "mcconnell": {"name":"Mitch McConnell","office":"U.S. Senator","state":"Kentucky","party":"R"},
     "mccool_ky": {"name":"Bobby McCool","office":"Kentucky State Representative","state":"Kentucky","district":"HD 97","party":"R"},
     "mcdaniel_ky": {"name":"Chris McDaniel","office":"Kentucky State Senator","state":"Kentucky","district":"SD 23","party":"R"},
     "mcpherson_ky": {"name":"Shawn McPherson","office":"Kentucky State Representative","state":"Kentucky","district":"HD 22","party":"R"},
@@ -152,7 +152,8 @@
     "wheeler_ky": {"name":"Phillip Wheeler","office":"Kentucky State Senator","state":"Kentucky","district":"SD 31","party":"R"},
     "whitaker_ky": {"name":"Mitch Whitaker","office":"Kentucky State Representative","state":"Kentucky","district":"HD 94","party":"R"},
     "white_ky": {"name":"Richard White","office":"Kentucky State Representative","state":"Kentucky","district":"HD 99","party":"R"},
-    "willner_ky": {"name":"Lisa Willner","office":"Kentucky State Representative","state":"Kentucky","district":"HD 35","party":"D"}
+    "willner_ky": {"name":"Lisa Willner","office":"Kentucky State Representative","state":"Kentucky","district":"HD 35","party":"D"},
+    "zach_dembo": {"name":"Zach Dembo","office":"U.S. Representative","state":"Kentucky · KY-06","district":"KY-06","party":"D"}
   };
   for (var k in rows) { if (Object.prototype.hasOwnProperty.call(rows, k) && !T[k]) T[k] = rows[k]; }
   var L = window.PDX_SEAT_ROSTER_STATES = window.PDX_SEAT_ROSTER_STATES || {};

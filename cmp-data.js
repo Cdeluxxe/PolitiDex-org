@@ -84,10 +84,11 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Trade"
   ]
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Senator, Minnesota) ==
  "peggy_flanagan": {
   "name": "Peggy Flanagan",
   "photo": "https://mn.gov/governor/assets/flanagan-bio-thumbnail_tcm1055-653288.png",
-  "office": "Lieutenant Governor",
+  "office": "U.S. Senator",
   "state": "Minnesota",
   "party": "D",
   "score": 53,
@@ -100,7 +101,9 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Tribal Affairs",
    "Paid Leave",
    "Health Care"
-  ]
+  ],
+  "termStart": "2027-01-03",
+  "candidate": false
  },
  "burt_jones": {
   "name": "Burt Jones",
@@ -334,11 +337,12 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   ]
  },
 // National — state Attorneys General (AG wave 5, completes all 50, July 2026)
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, SD-AL) ==
  "marty_jackley": {
   "name": "Marty Jackley",
   "photo": "https://atg.sd.gov/img/AG_Marty_Jackley_0007a.jpg",
-  "office": "State Attorney General",
-  "state": "South Dakota",
+  "office": "U.S. Representative",
+  "state": "South Dakota · SD-AL",
   "party": "R",
   "score": 53,
   "kept": 0,
@@ -350,7 +354,10 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Public Safety",
    "Consumer Protection",
    "Abortion"
-  ]
+  ],
+  "district": "SD-AL",
+  "candidate": false,
+  "termStart": "2027-01-03"
  },
  "jay_jones": {
   "name": "Jay Jones",
@@ -2996,10 +3003,11 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Senate Institutions"
   ]
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Senator, Kentucky) ==
  "mcconnell": {
   "name": "Mitch McConnell",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/M000355.jpg",
-  "office": "U.S. Senator",
+  "office": "Former U.S. Senator",
   "state": "Kentucky",
   "party": "R",
   "score": 57,
@@ -3012,7 +3020,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Foreign Aid & Alliances",
    "Free Trade",
    "Government Spending"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
  "jeffries": {
   "name": "Hakeem Jeffries",
@@ -3049,10 +3058,11 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Institutions"
   ]
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (119th Congress Speakership ends; 120th Speaker elected on Jan. 3 floor vote) ==
  "mike_johnson": {
   "name": "Mike Johnson",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/J000299.jpg",
-  "office": "Speaker of the U.S. House",
+  "office": "U.S. Representative",
   "state": "Louisiana",
   "district": "LA-4",
   "party": "R",
@@ -3310,10 +3320,11 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Energy"
   ]
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Senator, Illinois) ==
  "durbin": {
   "name": "Dick Durbin",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/D000563.jpg",
-  "office": "U.S. Senate Minority Whip",
+  "office": "Former U.S. Senator",
   "state": "Illinois",
   "party": "D",
   "score": 58,
@@ -3326,7 +3337,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Judiciary",
    "Healthcare",
    "Gun Safety"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
  "kclark": {
   "name": "Katherine Clark",
@@ -3640,10 +3652,11 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Immigration"
   ]
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, TX-30) ==
  "crockett": {
   "name": "Jasmine Crockett",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/C001130.jpg",
-  "office": "U.S. Representative",
+  "office": "Former U.S. Representative",
   "state": "Texas",
   "district": "TX-30",
   "party": "D",
@@ -3657,7 +3670,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Voting Rights",
    "Healthcare",
    "Immigration"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
  "khanna": {
   "name": "Ro Khanna",
@@ -3732,10 +3746,11 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Border Security"
   ]
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Senator, Maine) ==
  "collins": {
   "name": "Susan Collins",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/C001035.jpg",
-  "office": "Senate Appropriations Committee Chair",
+  "office": "Former U.S. Senator",
   "state": "Maine",
   "party": "R",
   "score": 62,
@@ -3748,7 +3763,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Foreign Aid",
    "Reproductive Rights",
    "Bipartisanship"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
  "comer": {
   "name": "James Comer",
@@ -4011,10 +4027,11 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Tribal Affairs"
   ]
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, TX-19) ==
  "arrington": {
   "name": "Jodey Arrington",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/A000375.jpg",
-  "office": "House Budget Committee Chair",
+  "office": "Former U.S. Representative",
   "state": "Texas",
   "district": "TX-19",
   "party": "R",
@@ -4028,7 +4045,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "National Debt",
    "Taxes",
    "Entitlement Reform"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
  "guthrie": {
   "name": "Brett Guthrie",
@@ -4085,10 +4103,11 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Israel"
   ]
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Senator, Iowa) ==
  "ernst": {
   "name": "Joni Ernst",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/E000295.jpg",
-  "office": "U.S. Senator",
+  "office": "Former U.S. Senator",
   "state": "Iowa",
   "party": "R",
   "score": 58,
@@ -4101,12 +4120,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Defense",
    "Agriculture",
    "Veterans"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Senator, Wyoming) ==
  "lummis": {
   "name": "Cynthia Lummis",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/L000571.jpg",
-  "office": "U.S. Senator",
+  "office": "Former U.S. Senator",
   "state": "Wyoming",
   "party": "R",
   "score": 58,
@@ -4119,7 +4140,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Energy",
    "Public Lands",
    "National Debt"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
  "gallego": {
   "name": "Ruben Gallego",
@@ -4397,10 +4419,11 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Veterans"
   ]
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Senator, New Hampshire) ==
  "shaheen": {
   "name": "Jeanne Shaheen",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/S001181.jpg",
-  "office": "Senate Foreign Relations Ranking Member",
+  "office": "Former U.S. Senator",
   "state": "New Hampshire",
   "party": "D",
   "score": 59,
@@ -4413,7 +4436,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Israel & Ukraine",
    "Diplomacy",
    "Drug Prices"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
  "murray": {
   "name": "Patty Murray",
@@ -4469,10 +4493,11 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Aviation"
   ]
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Senator, Michigan) ==
  "peters": {
   "name": "Gary Peters",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/P000595.jpg",
-  "office": "Senate Homeland Security Ranking Member",
+  "office": "Former U.S. Senator",
   "state": "Michigan",
   "party": "D",
   "score": 58,
@@ -4485,7 +4510,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "AI in Government",
    "Manufacturing",
    "Cybersecurity"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
  "heinrich": {
   "name": "Martin Heinrich",
@@ -4541,10 +4567,11 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Spending"
   ]
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, TX-21) ==
  "chip_roy": {
   "name": "Chip Roy",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/R000614.jpg",
-  "office": "U.S. Representative",
+  "office": "Former U.S. Representative",
   "state": "Texas",
   "district": "TX-21",
   "party": "R",
@@ -4558,7 +4585,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Border Security",
    "National Debt",
    "Deregulation"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
  "julie_fahey": {
   "name": "Julie Fahey",
@@ -5721,12 +5749,13 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Water"
   ]
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, CA-01) ==
  "mike_mcguire": {
   "name": "Mike McGuire",
   "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/State_Senator_Mike_McGuire.jpg/500px-State_Senator_Mike_McGuire.jpg",
-  "office": "State Senate President pro Tem",
-  "state": "California",
-  "district": "SD 2",
+  "office": "U.S. Representative",
+  "state": "California · CA-01",
+  "district": "CA-01",
   "party": "D",
   "score": 55,
   "kept": 0,
@@ -5738,7 +5767,9 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Abortion Rights",
    "Housing",
    "Gun Safety"
-  ]
+  ],
+  "candidate": false,
+  "termStart": "2027-01-03"
  },
  "robert_rivas": {
   "name": "Robert Rivas",
@@ -5834,10 +5865,11 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Housing"
   ]
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, NE-02) ==
  "don_bacon": {
   "name": "Don Bacon",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/B001298.jpg",
-  "office": "U.S. Representative",
+  "office": "Former U.S. Representative",
   "state": "Nebraska",
   "district": "2",
   "party": "R",
@@ -5851,7 +5883,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Bipartisan Deals",
    "Israel",
    "Border"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
  "tom_suozzi": {
   "name": "Tom Suozzi",
@@ -7093,10 +7126,11 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Healthcare"
   ]
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, SC-01) ==
  "nancy_mace": {
   "name": "Nancy Mace",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/M000194.jpg",
-  "office": "U.S. Representative",
+  "office": "Former U.S. Representative",
   "state": "South Carolina",
   "district": "SC-1",
   "party": "R",
@@ -7110,12 +7144,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Oversight",
    "Border",
    "Defense"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Senator, Alabama) ==
  "tommy_tuberville": {
   "name": "Tommy Tuberville",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/T000278.jpg",
-  "office": "U.S. Senator",
+  "office": "Former U.S. Senator",
   "state": "Alabama",
   "party": "R",
   "score": 54,
@@ -7128,7 +7164,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Agriculture",
    "Border",
    "Abortion"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
  "ayanna_pressley": {
   "name": "Ayanna Pressley",
@@ -7225,10 +7262,11 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Seniors"
   ]
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Senator, Texas) ==
  "john_cornyn": {
   "name": "John Cornyn",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/C001056.jpg",
-  "office": "U.S. Senator",
+  "office": "Former U.S. Senator",
   "state": "Texas",
   "party": "R",
   "score": 55,
@@ -7241,7 +7279,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Border",
    "Guns",
    "Taxes"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
  "tom_homan": {
   "name": "Tom Homan",
@@ -7313,10 +7352,11 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "NATO"
   ]
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, TX-02) ==
  "dan_crenshaw": {
   "name": "Dan Crenshaw",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/C001120.jpg",
-  "office": "U.S. Representative",
+  "office": "Former U.S. Representative",
   "state": "Texas",
   "district": "TX-2",
   "party": "R",
@@ -7330,12 +7370,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Energy",
    "Border",
    "Veterans"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, IL-08) ==
  "raja_krishnamoorthi": {
   "name": "Raja Krishnamoorthi",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/K000391.jpg",
-  "office": "U.S. Representative",
+  "office": "Former U.S. Representative",
   "state": "Illinois",
   "district": "IL-8",
   "party": "D",
@@ -7349,7 +7391,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "AI & Tech",
    "Immigration",
    "Workers"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
  "josh_gottheimer": {
   "name": "Josh Gottheimer",
@@ -7370,10 +7413,11 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "National Security"
   ]
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, MA-06) ==
  "seth_moulton": {
   "name": "Seth Moulton",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/M001196.jpg",
-  "office": "U.S. Representative",
+  "office": "Former U.S. Representative",
   "state": "Massachusetts",
   "district": "MA-6",
   "party": "D",
@@ -7387,7 +7431,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Veterans",
    "Ukraine",
    "AI & Tech"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
  "marie_gluesenkamp_perez": {
   "name": "Marie Gluesenkamp Perez",
@@ -7571,10 +7616,11 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "China"
   ]
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, IL-09) ==
  "jan_schakowsky": {
   "name": "Jan Schakowsky",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/S001145.jpg",
-  "office": "U.S. Representative",
+  "office": "Former U.S. Representative",
   "state": "Illinois",
   "district": "IL-9",
   "party": "D",
@@ -7588,12 +7634,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Consumer Protection",
    "Healthcare",
    "Social Security"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, CO-01) ==
  "diana_degette": {
   "name": "Diana DeGette",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/D000197.jpg",
-  "office": "U.S. Representative",
+  "office": "Former U.S. Representative",
   "state": "Colorado",
   "district": "CO-1",
   "party": "D",
@@ -7607,7 +7655,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Abortion Rights",
    "Drug Prices",
    "Gun Safety"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
  "gillibrand": {
   "name": "Kirsten Gillibrand",
@@ -7682,10 +7731,11 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Agriculture"
   ]
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, MD-05) ==
  "steny_hoyer": {
   "name": "Steny Hoyer",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/H000874.jpg",
-  "office": "U.S. Representative",
+  "office": "Former U.S. Representative",
   "state": "Maryland",
   "district": "MD-5",
   "party": "D",
@@ -7699,7 +7749,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Federal Workforce",
    "Israel Aid",
    "Democracy"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
  "deb_fischer": {
   "name": "Deb Fischer",
@@ -7867,10 +7918,11 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Border"
   ]
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, WI-01) ==
  "bryan_steil": {
   "name": "Bryan Steil",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/S001213.jpg",
-  "office": "House Administration Chair",
+  "office": "Former U.S. Representative",
   "state": "Wisconsin",
   "district": "WI-1",
   "party": "R",
@@ -7884,7 +7936,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Government Operations",
    "Border",
    "Economy"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
  "maxine_waters": {
   "name": "Maxine Waters",
@@ -7999,10 +8052,11 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Defense"
   ]
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, NC-09) ==
  "hudson": {
   "name": "Richard Hudson",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/H001067.jpg",
-  "office": "NRCC Chair",
+  "office": "Former U.S. Representative",
   "state": "North Carolina",
   "party": "R",
   "score": 56,
@@ -8015,7 +8069,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Gun Rights",
    "Border",
    "Healthcare"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
  // ══ Identity-only office correction — federal roster wave R2 ═════════════════
  // Markwayne Mullin's Senate term ended 2026-03-23 (legislators-historical.json) and the
@@ -8244,10 +8299,11 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "National Security"
   ]
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Senator, Alaska) ==
  "dan_sullivan": {
   "name": "Dan Sullivan",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/S001198.jpg",
-  "office": "U.S. Senator",
+  "office": "Former U.S. Senator",
   "state": "Alaska",
   "party": "R",
   "score": 56,
@@ -8260,12 +8316,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Alaska Energy",
    "China",
    "Veterans"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Senator, Kansas) ==
  "roger_marshall": {
   "name": "Roger Marshall",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/M001198.jpg",
-  "office": "U.S. Senator",
+  "office": "Former U.S. Senator",
   "state": "Kansas",
   "party": "R",
   "score": 55,
@@ -8278,12 +8336,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Agriculture",
    "Border",
    "Spending"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, NY-17) ==
  "mike_lawler": {
   "name": "Mike Lawler",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/L000599.jpg",
-  "office": "U.S. Representative",
+  "office": "Former U.S. Representative",
   "state": "New York",
   "district": "NY-17",
   "party": "R",
@@ -8297,7 +8357,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Israel",
    "SALT",
    "Border"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
  "summer_lee": {
   "name": "Summer Lee",
@@ -8354,10 +8415,11 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Climate"
   ]
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Senator, Minnesota) ==
  "tina_smith": {
   "name": "Tina Smith",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/S001203.jpg",
-  "office": "U.S. Senator",
+  "office": "Former U.S. Senator",
   "state": "Minnesota",
   "party": "D",
   "score": 57,
@@ -8370,7 +8432,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Housing",
    "Clean Energy",
    "Agriculture"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
  "maxwell_frost": {
   "name": "Maxwell Frost",
@@ -8391,10 +8454,11 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Healthcare"
   ]
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Senator, Montana) ==
  "daines": {
   "name": "Steve Daines",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/D000618.jpg",
-  "office": "U.S. Senator",
+  "office": "Former U.S. Senator",
   "state": "Montana",
   "party": "R",
   "score": 56,
@@ -8407,7 +8471,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Trade & China",
    "Spending",
    "Public Lands"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
  "walberg": {
   "name": "Tim Walberg",
@@ -8554,10 +8619,11 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Healthcare"
   ]
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, NY-10) ==
  "dan_goldman": {
   "name": "Dan Goldman",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/G000599.jpg",
-  "office": "U.S. Representative",
+  "office": "Former U.S. Representative",
   "state": "New York",
   "district": "NY-10",
   "party": "D",
@@ -8571,7 +8637,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Gun Safety",
    "Israel",
    "Democracy"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
  "chavez_deremer": {
   "name": "Lori Chavez-DeRemer",
@@ -8720,10 +8787,11 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Civil Liberties"
   ]
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, NY-12) ==
  "nadler": {
   "name": "Jerry Nadler",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/N000002.jpg",
-  "office": "U.S. Representative",
+  "office": "Former U.S. Representative",
   "state": "New York",
   "district": "NY-12",
   "party": "D",
@@ -8737,12 +8805,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Civil Liberties",
    "Oversight",
    "Gun Safety"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, ME-02) ==
  "jared_golden": {
   "name": "Jared Golden",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/G000592.jpg",
-  "office": "U.S. Representative",
+  "office": "Former U.S. Representative",
   "state": "Maine",
   "district": "ME-2",
   "party": "D",
@@ -8756,7 +8826,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Manufacturing",
    "Fiscal Restraint",
    "Defense"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
  "witkoff": {
   "name": "Steve Witkoff",
@@ -8812,10 +8883,11 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Parental Rights"
   ]
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Senator, North Carolina) ==
  "tillis": {
   "name": "Thom Tillis",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/T000476.jpg",
-  "office": "U.S. Senator",
+  "office": "Former U.S. Senator",
   "state": "North Carolina",
   "party": "R",
   "score": 57,
@@ -8828,12 +8900,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Defense",
    "Immigration",
    "Spending"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, PA-01) ==
  "fitzpatrick": {
   "name": "Brian Fitzpatrick",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/F000466.jpg",
-  "office": "U.S. Representative",
+  "office": "Former U.S. Representative",
   "state": "Pennsylvania",
   "district": "PA-1",
   "party": "R",
@@ -8847,7 +8921,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Ukraine",
    "Border",
    "Energy"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
  "lujan": {
   "name": "Ben Ray Luján",
@@ -9027,10 +9102,11 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "China"
   ]
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, NC-05) ==
  "foxx": {
   "name": "Virginia Foxx",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/F000450.jpg",
-  "office": "House Rules Committee Chair",
+  "office": "Former U.S. Representative",
   "state": "North Carolina",
   "district": "NC-5",
   "party": "R",
@@ -9044,13 +9120,15 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Workforce",
    "Spending",
    "House Rules"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (redistricting move TX-35 -> TX-37) ==
  "casar": {
   "name": "Greg Casar",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/C001131.jpg",
   "office": "Congressional Progressive Caucus Chair",
-  "state": "Texas",
+  "state": "Texas · TX-37",
   "party": "D",
   "score": 57,
   "kept": 0,
@@ -9062,7 +9140,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "AI & Automation",
    "Immigration",
    "Healthcare"
-  ]
+  ],
+  "district": "TX-37"
  },
  "ted_lieu": {
   "name": "Ted Lieu",
@@ -9286,10 +9365,11 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "National Security"
   ]
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, FL-19) ==
  "donalds": {
   "name": "Byron Donalds",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/D000032.jpg",
-  "office": "U.S. Representative",
+  "office": "Former U.S. Representative",
   "state": "Florida",
   "district": "FL-19",
   "party": "R",
@@ -9303,12 +9383,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Energy",
    "Border",
    "School Choice"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, NY-21) ==
  "stefanik": {
   "name": "Elise Stefanik",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/S001196.jpg",
-  "office": "U.S. Representative",
+  "office": "Former U.S. Representative",
   "state": "New York",
   "district": "NY-21",
   "party": "R",
@@ -9322,7 +9404,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Border",
    "Spending",
    "Agriculture"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
  "boozman": {
   "name": "John Boozman",
@@ -9342,10 +9425,11 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Biofuels"
   ]
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Senator, Louisiana) ==
  "cassidy": {
   "name": "Bill Cassidy",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/C001075.jpg",
-  "office": "Senate HELP Committee Chair",
+  "office": "Former U.S. Senator",
   "state": "Louisiana",
   "party": "R",
   "score": 58,
@@ -9358,12 +9442,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Healthcare",
    "Drug Prices",
    "Energy"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, MO-06) ==
  "sam_graves": {
   "name": "Sam Graves",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/G000546.jpg",
-  "office": "House Transportation & Infrastructure Chair",
+  "office": "Former U.S. Representative",
   "state": "Missouri",
   "district": "MO-6",
   "party": "R",
@@ -9377,7 +9463,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Permitting",
    "Aviation",
    "Waterways"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
  "glenn_thompson": {
   "name": "Glenn Thompson",
@@ -9416,10 +9503,11 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Agriculture"
   ]
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, MN-02) ==
  "angie_craig": {
   "name": "Angie Craig",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/C001119.jpg",
-  "office": "House Agriculture Ranking Member",
+  "office": "Former U.S. Representative",
   "state": "Minnesota",
   "district": "MN-2",
   "party": "D",
@@ -9433,7 +9521,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Biofuels",
    "Ag Trade",
    "SNAP"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
  "tammy_baldwin": {
   "name": "Tammy Baldwin",
@@ -9490,10 +9579,11 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Rural Broadband"
   ]
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, KY-04) ==
  "massie": {
   "name": "Thomas Massie",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/M001184.jpg",
-  "office": "U.S. Representative",
+  "office": "Former U.S. Representative",
   "state": "KY-04",
   "party": "R",
   "termStart": "2012-11",
@@ -9507,7 +9597,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Anti-Surveillance",
    "Second Amendment",
    "Audit the Fed"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
  "lee": {
   "name": "Mike Lee",
@@ -9723,12 +9814,13 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Second Amendment"
   ]
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, KY-04) ==
  "gallrein": {
   "name": "Ed Gallrein",
   "photo": "https://cdn.prod.website-files.com/687e8388e36137e01e4ad24f/68f50cbc33480946aa776f43_03adfdf55e5823f3386e146e8e0d9241_gallrein-portrait_cutout.webp",
   "photoSource": "campaign",
-  "office": "Republican Nominee",
-  "state": "KY-04",
+  "office": "U.S. Representative",
+  "state": "Kentucky · KY-04",
   "party": "R",
   "score": 58,
   "kept": 14,
@@ -9740,12 +9832,16 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "America First",
    "Veterans Rights",
    "Fiscal Responsibility"
-  ]
+  ],
+  "district": "KY-04",
+  "candidate": false,
+  "termStart": "2027-01-03"
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, UT-04) ==
  "owens": {
   "name": "Burgess Owens",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/O000086.jpg",
-  "office": "U.S. Representative",
+  "office": "Former U.S. Representative",
   "state": "Utah · District 4",
   "party": "R",
   "termStart": "2021-01",
@@ -9759,13 +9855,15 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "School Choice",
    "Second Amendment",
    "Anti-CRT"
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (redistricting move UT-02 -> UT-03) ==
  "maloy": {
   "name": "Celeste Maloy",
   "photo": "https://bioguide.congress.gov/bioguide/photo/M/M001228.jpg",
   "office": "U.S. Representative",
-  "state": "Utah · District 2",
+  "state": "Utah · UT-3",
   "party": "R",
   "termStart": "2023-11",
   "score": 61,
@@ -9778,14 +9876,16 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Western Water Rights",
    "Border Security",
    "Fiscal Conservatism"
-  ]
+  ],
+  "district": "UT-3"
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (redistricting move UT-03 -> UT-04) ==
  "kennedy": {
   "unopposed": true,
   "name": "Mike Kennedy",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/K000403.jpg",
   "office": "U.S. Representative",
-  "state": "Utah · District 3",
+  "state": "Utah · UT-4",
   "party": "R",
   "termStart": "2025-01",
   "score": null,
@@ -9798,7 +9898,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Constitutional Conservatism",
    "Religious Liberty",
    "Fiscal Reform"
-  ]
+  ],
+  "district": "UT-4"
  },
  "tgabbard": {
   "name": "Tulsi Gabbard",
@@ -9838,11 +9939,12 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Eliminate DEI"
   ]
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (redistricting move UT-01 -> UT-02) ==
  "bmoore": {
   "name": "Blake Moore",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/M001213.jpg",
   "office": "U.S. Representative",
-  "state": "Utah · UT-1",
+  "state": "Utah · UT-2",
   "party": "R",
   "termStart": "2021-01",
   "score": 66,
@@ -9855,7 +9957,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Western Water",
    "Hill AFB",
    "Fiscal Conservatism"
-  ]
+  ],
+  "district": "UT-2"
  },
  "jpetro": {
   "name": "Joy Petro",
@@ -11910,10 +12013,27 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "district": "SD 21", "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": ["Senate Leadership", "Consumer Finance", "Housing", "Santa Barbara"]
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, CA-11) ==
  "wiener_ca": {
-  "name": "Scott Wiener", "photo": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/WIENER%252C%2520SCOTT%2520%2528D-11%2529_9.jpg?itok=-AtzexBQ", "office": "California State Senator", "state": "California",
-  "district": "SD 11", "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": ["AI Safety (SB 1047)", "Housing (YIMBY)", "Transit", "San Francisco"]
+  "name": "Scott Wiener",
+  "photo": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/WIENER%252C%2520SCOTT%2520%2528D-11%2529_9.jpg?itok=-AtzexBQ",
+  "office": "U.S. Representative",
+  "state": "California · CA-11",
+  "district": "CA-11",
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [
+   "AI Safety (SB 1047)",
+   "Housing (YIMBY)",
+   "Transit",
+   "San Francisco"
+  ],
+  "candidate": false,
+  "termStart": "2027-01-03"
  },
  "bjones_ca": {
   "name": "Brian Jones", "photo": "https://www.senate.ca.gov/sites/senate.ca.gov/files/styles/large/public/media/Brian%2520Jones%2520Headshot%2520%2528Main%2529_0_3.jpg?itok=P7SsCS8_", "office": "California State Senator", "state": "California",
@@ -12092,12 +12212,13 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  },
  // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
  // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, MI-11) ==
  "jeremy_moss": {
   "name": "Jeremy Moss",
   "photo": "https://senate.michigan.gov/media/g2xdobl4/moss.png",
-  "office": "Former Michigan State Senator",
-  "state": "Michigan",
-  "district": "SD 7",
+  "office": "U.S. Representative",
+  "state": "Michigan · MI-11",
+  "district": "MI-11",
   "party": "D",
   "score": null,
   "kept": 0,
@@ -12110,7 +12231,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Transparency",
    "Southfield"
   ],
-  "termEnd": "2026-12-31"
+  "candidate": false,
+  "termStart": "2027-01-03"
  },
  // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
  // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
@@ -13639,13 +13761,26 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   ]
  },
  // Sitting IA-01 since Jan 2021 (first won by six votes after a recount).
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, IA-01) ==
  "mariannette_miller_meeks": {
-  "name": "Mariannette Miller-Meeks", "office": "U.S. Representative",
+  "name": "Mariannette Miller-Meeks",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/M001215.jpg",
   "state": "Iowa · IA-01",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
   "termStart": "2021-01",
-  "issues": ["Rural Health Care", "Energy & Biofuels", "Agriculture", "Fiscal Responsibility"]
+  "issues": [
+   "Rural Health Care",
+   "Energy & Biofuels",
+   "Agriculture",
+   "Fiscal Responsibility"
+  ],
+  "termEnd": "2027-01-03"
  },
  // Sitting MS-03 since Jan 3 2019; House Ethics chair.
  "michael_guest": {
@@ -13657,13 +13792,26 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": ["Taxes & Cost of Living", "Border Strategy", "Government Ethics", "Law Enforcement"]
  },
  // Sitting GA-10 since Jan 3 2023. He won the 2026 Georgia GOP Senate runoff and is vacating the House seat at the end of this term, but he has NOT resigned — still the sitting member, so no "Former" and no termEnd.
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, GA-10) ==
  "mike_collins": {
-  "name": "Mike Collins", "office": "U.S. Representative",
+  "name": "Mike Collins",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/C001129.jpg",
   "state": "Georgia · GA-10",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
   "termStart": "2023-01",
-  "issues": ["Border Security & Immigration", "Fentanyl & Cartels", "Federal Spending", "Letting States Sue Washington"]
+  "issues": [
+   "Border Security & Immigration",
+   "Fentanyl & Cartels",
+   "Federal Spending",
+   "Letting States Sue Washington"
+  ],
+  "termEnd": "2027-01-03"
  },
  // Sitting MS-04 since Jan 3 2023; former Jackson County sheriff.
  "mike_ezell": {
@@ -13755,47 +13903,105 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": ["Government Spending", "Tax Relief", "National Security", "Second Amendment", "Agriculture"]
  },
  // Sitting PA-08, sworn in Jan 6 2025. Formally Robert P. Bresnahan, Jr. — the formal form would break the harness surname check, see header.
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, PA-08) ==
  "rob_bresnahan": {
-  "name": "Rob Bresnahan", "office": "U.S. Representative",
+  "name": "Rob Bresnahan",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/B001327.jpg",
   "state": "Pennsylvania · PA-08",
-  "party": "R", "score": 100, "kept": 1, "broken": 0, "pending": 1, "icon": "🏛",
+  "party": "R",
+  "score": 100,
+  "kept": 1,
+  "broken": 0,
+  "pending": 1,
+  "icon": "🏛",
   "termStart": "2025-01",
-  "issues": ["Domestic Energy Production", "Tough on Crime", "Government Spending", "Jobs & Economy", "Infrastructure"],
+  "issues": [
+   "Domestic Energy Production",
+   "Tough on Crime",
+   "Government Spending",
+   "Jobs & Economy",
+   "Infrastructure"
+  ],
   "promises": [
    {
     "title": "Ban members of Congress from trading individual stocks",
     "detail": "Introduced a member stock-trading ban, delivering on a 2024 campaign pledge, and voted for the Stop Insider Trading Act (H.R. 7008) on final passage, 232–198 on July 22, 2026.",
     "verdict": "kept",
     "issueKey": "stock_trading_ban",
-    "sources": [{ "label": "bresnahan.house.gov", "url": "https://bresnahan.house.gov/media/press-releases/bresnahan-introduces-legislation-ban-stock-trades-announces-plan-form-blind" }, { "label": "Congress.gov", "url": "https://www.congress.gov/bill/119th-congress/house-bill/7008" }, { "label": "House Clerk", "url": "https://clerk.house.gov/Votes/2026280" }]
+    "sources": [
+     {
+      "label": "bresnahan.house.gov",
+      "url": "https://bresnahan.house.gov/media/press-releases/bresnahan-introduces-legislation-ban-stock-trades-announces-plan-form-blind"
+     },
+     {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7008"
+     },
+     {
+      "label": "House Clerk",
+      "url": "https://clerk.house.gov/Votes/2026280"
+     }
+    ]
    },
    {
     "title": "Move his own holdings into a blind trust",
     "detail": "Announced a plan to place his holdings in a blind trust alongside the bill. No completed transfer appears on the record.",
     "verdict": "pending",
     "issueKey": "stock_trading_ban",
-    "sources": [{ "label": "bresnahan.house.gov", "url": "https://bresnahan.house.gov/media/press-releases/bresnahan-introduces-legislation-ban-stock-trades-announces-plan-form-blind" }]
+    "sources": [
+     {
+      "label": "bresnahan.house.gov",
+      "url": "https://bresnahan.house.gov/media/press-releases/bresnahan-introduces-legislation-ban-stock-trades-announces-plan-form-blind"
+     }
+    ]
    }
-  ]
+  ],
+  "termEnd": "2027-01-03"
  },
  // Sitting PA-07, sworn in Jan 6 2025. No spotlight card names him.
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, PA-07) ==
  "ryan_mackenzie": {
-  "name": "Ryan Mackenzie", "office": "U.S. Representative",
+  "name": "Ryan Mackenzie",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/M001230.jpg",
   "state": "Pennsylvania · PA-07",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
   "termStart": "2025-01",
-  "issues": ["Domestic Energy Production", "Tough on Crime", "America First Foreign Policy", "Jobs & Affordability", "Workforce & Education"]
+  "issues": [
+   "Domestic Energy Production",
+   "Tough on Crime",
+   "America First Foreign Policy",
+   "Jobs & Affordability",
+   "Workforce & Education"
+  ],
+  "termEnd": "2027-01-03"
  },
  // Sitting PA-10 since Jan 2013; won the May 19 2026 primary. No spotlight card names him.
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, PA-10) ==
  "scott_perry": {
-  "name": "Scott Perry", "office": "U.S. Representative",
+  "name": "Scott Perry",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/P000605.jpg",
   "state": "Pennsylvania · PA-10",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
   "termStart": "2013-01",
-  "issues": ["Taxes & Cost of Living", "Spending & the Debt", "National Defense"]
+  "issues": [
+   "Taxes & Cost of Living",
+   "Spending & the Debt",
+   "National Defense"
+  ],
+  "termEnd": "2027-01-03"
  },
  // Sitting OK-05 since Jan 2021. vr-member-map records her formally as Stephanie I. Bice.
  "stephanie_bice": {
@@ -13953,12 +14159,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // AL-01 · Bioguide M001212
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Senator, Alabama) ==
  "barry_moore": {
-  "name": "Barry Moore", "office": "U.S. Representative",
+  "name": "Barry Moore",
+  "office": "U.S. Senator",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/M001212.jpg",
-  "state": "Alabama · AL-01",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "state": "Alabama",
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03",
+  "candidate": false
  },
  // AL-02 · Bioguide F000481
  "shomari_figures": {
@@ -14009,12 +14224,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // AZ-01 · Bioguide S001183
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, AZ-01) ==
  "david_schweikert": {
-  "name": "David Schweikert", "office": "U.S. Representative",
+  "name": "David Schweikert",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/S001183.jpg",
   "state": "Arizona · AZ-01",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // AZ-02 · Bioguide C001132
  "eli_crane": {
@@ -14041,20 +14264,36 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // AZ-05 · Bioguide B001302
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, AZ-05) ==
  "andy_biggs": {
-  "name": "Andy Biggs", "office": "U.S. Representative",
+  "name": "Andy Biggs",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/B001302.jpg",
   "state": "Arizona · AZ-05",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // AZ-06 · Bioguide C001133
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, AZ-06) ==
  "juan_ciscomani": {
-  "name": "Juan Ciscomani", "office": "U.S. Representative",
+  "name": "Juan Ciscomani",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/C001133.jpg",
   "state": "Arizona · AZ-06",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // AZ-07 · Bioguide G000606
  "adelita_grijalva": {
@@ -14081,28 +14320,52 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // CA-01 · Bioguide G000607
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, CA-01) ==
  "james_gallagher": {
-  "name": "James Gallagher", "office": "U.S. Representative",
+  "name": "James Gallagher",
+  "office": "Former U.S. Representative",
   "photo": "https://bioguide.congress.gov/bioguide/photo/G/G000607.jpg",
   "state": "California · CA-01",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // CA-03 · Bioguide K000401
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, CA-03) ==
  "kevin_kiley": {
-  "name": "Kevin Kiley", "office": "U.S. Representative",
+  "name": "Kevin Kiley",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/K000401.jpg",
   "state": "California · CA-03",
-  "party": "I (R caucus)", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "I (R caucus)",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // CA-04 · Bioguide T000460
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, CA-04) ==
  "mike_thompson": {
-  "name": "Mike Thompson", "office": "U.S. Representative",
+  "name": "Mike Thompson",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/T000460.jpg",
   "state": "California · CA-04",
-  "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // CA-05 · Bioguide M001177
  "tom_mcclintock": {
@@ -14113,12 +14376,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // CA-06 · Bioguide B001287
+ // == 120th Congress changeover, Jan. 3, 2027 (redistricting move CA-06 -> CA-03) ==
  "ami_bera": {
-  "name": "Ami Bera", "office": "U.S. Representative",
+  "name": "Ami Bera",
+  "office": "U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/B001287.jpg",
-  "state": "California · CA-06",
-  "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "state": "California · CA-03",
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "district": "CA-03"
  },
  // CA-07 · Bioguide M001163
  "doris_matsui": {
@@ -14153,12 +14424,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // CA-11 · Bioguide P000197
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, CA-11) ==
  "nancy_pelosi": {
-  "name": "Nancy Pelosi", "office": "U.S. Representative",
+  "name": "Nancy Pelosi",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/P000197.jpg",
   "state": "California · CA-11",
-  "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // CA-12 · Bioguide S001231
  "lateefah_simon": {
@@ -14217,12 +14496,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // CA-22 · Bioguide V000129
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, CA-22) ==
  "david_valadao": {
-  "name": "David G. Valadao", "office": "U.S. Representative",
+  "name": "David G. Valadao",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/V000129.jpg",
   "state": "California · CA-22",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // CA-23 · Bioguide O000019
  "jay_obernolte": {
@@ -14249,12 +14536,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // CA-26 · Bioguide B001285
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, CA-26) ==
  "julia_brownley": {
-  "name": "Julia Brownley", "office": "U.S. Representative",
+  "name": "Julia Brownley",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/B001285.jpg",
   "state": "California · CA-26",
-  "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // CA-27 · Bioguide W000830
  "george_whitesides": {
@@ -14354,28 +14649,52 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // CA-38 · Bioguide S001156
+ // == 120th Congress changeover, Jan. 3, 2027 (redistricting move CA-38 -> CA-41) ==
  "linda_sanchez": {
-  "name": "Linda T. Sánchez", "office": "U.S. Representative",
+  "name": "Linda T. Sánchez",
+  "office": "U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/S001156.jpg",
-  "state": "California · CA-38",
-  "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "state": "California · CA-41",
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "district": "CA-41"
  },
  // CA-40 · Bioguide K000397
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, CA-40) ==
  "young_kim": {
-  "name": "Young Kim", "office": "U.S. Representative",
+  "name": "Young Kim",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/K000397.jpg",
   "state": "California · CA-40",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // CA-41 · Bioguide C000059
+ // == 120th Congress changeover, Jan. 3, 2027 (redistricting move CA-41 -> CA-40) ==
  "ken_calvert": {
-  "name": "Ken Calvert", "office": "U.S. Representative",
+  "name": "Ken Calvert",
+  "office": "U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/C000059.jpg",
-  "state": "California · CA-41",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "state": "California · CA-40",
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "district": "CA-40"
  },
  // CA-44 · Bioguide B001300
  "nanette_barragan": {
@@ -14410,12 +14729,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // CA-48 · Bioguide I000056
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, CA-48) ==
  "darrell_issa": {
-  "name": "Darrell Issa", "office": "U.S. Representative",
+  "name": "Darrell Issa",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/I000056.jpg",
   "state": "California · CA-48",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // CA-49 · Bioguide L000593
  "mike_levin": {
@@ -14458,12 +14785,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // CO-05 · Bioguide C001137
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, CO-05) ==
  "jeff_crank": {
-  "name": "Jeff Crank", "office": "U.S. Representative",
+  "name": "Jeff Crank",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/C001137.jpg",
   "state": "Colorado · CO-05",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // CO-06 · Bioguide C001121
  "jason_crow": {
@@ -14482,20 +14817,36 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // CO-08 · Bioguide E000300
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, CO-08) ==
  "gabe_evans": {
-  "name": "Gabe Evans", "office": "U.S. Representative",
+  "name": "Gabe Evans",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/E000300.jpg",
   "state": "Colorado · CO-08",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // CT-01 · Bioguide L000557
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, CT-01) ==
  "john_larson": {
-  "name": "John B. Larson", "office": "U.S. Representative",
+  "name": "John B. Larson",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/L000557.jpg",
   "state": "Connecticut · CT-01",
-  "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // CT-02 · Bioguide C001069
  "joe_courtney": {
@@ -14522,12 +14873,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // FL-02 · Bioguide D000628
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, FL-02) ==
  "neal_dunn": {
-  "name": "Neal P. Dunn", "office": "U.S. Representative",
+  "name": "Neal P. Dunn",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/D000628.jpg",
   "state": "Florida · FL-02",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // FL-03 · Bioguide C001039
  "kat_cammack": {
@@ -14554,12 +14913,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // FL-07 · Bioguide M001216
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, FL-07) ==
  "cory_mills": {
-  "name": "Cory Mills", "office": "U.S. Representative",
+  "name": "Cory Mills",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/M001216.jpg",
   "state": "Florida · FL-07",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // FL-08 · Bioguide H001099
  "mike_haridopolos": {
@@ -14578,12 +14945,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // FL-11 · Bioguide W000806
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, FL-11) ==
  "daniel_webster": {
-  "name": "Daniel Webster", "office": "U.S. Representative",
+  "name": "Daniel Webster",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/W000806.jpg",
   "state": "Florida · FL-11",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // FL-12 · Bioguide B001257
  "gus_bilirakis": {
@@ -14610,12 +14985,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // FL-16 · Bioguide B001260
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, FL-16) ==
  "vern_buchanan": {
-  "name": "Vern Buchanan", "office": "U.S. Representative",
+  "name": "Vern Buchanan",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/B001260.jpg",
   "state": "Florida · FL-16",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // FL-17 · Bioguide S001214
  "w_steube": {
@@ -14634,36 +15017,68 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // FL-22 · Bioguide F000462
+ // == 120th Congress changeover, Jan. 3, 2027 (redistricting move FL-22 -> FL-23) ==
  "lois_frankel": {
-  "name": "Lois Frankel", "office": "U.S. Representative",
+  "name": "Lois Frankel",
+  "office": "U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/F000462.jpg",
-  "state": "Florida · FL-22",
-  "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "state": "Florida · FL-23",
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "district": "FL-23"
  },
  // FL-23 · Bioguide M001217
+ // == 120th Congress changeover, Jan. 3, 2027 (redistricting move FL-23 -> FL-25) ==
  "jared_moskowitz": {
-  "name": "Jared Moskowitz", "office": "U.S. Representative",
+  "name": "Jared Moskowitz",
+  "office": "U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/M001217.jpg",
-  "state": "Florida · FL-23",
-  "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "state": "Florida · FL-25",
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "district": "FL-25"
  },
  // FL-24 · Bioguide W000808
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, FL-24) ==
  "frederica_wilson": {
-  "name": "Frederica S. Wilson", "office": "U.S. Representative",
+  "name": "Frederica S. Wilson",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/W000808.jpg",
   "state": "Florida · FL-24",
-  "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // FL-25 · Bioguide W000797
+ // == 120th Congress changeover, Jan. 3, 2027 (redistricting move FL-25 -> FL-20) ==
  "debbie_wasserman_schultz": {
-  "name": "Debbie Wasserman Schultz", "office": "U.S. Representative",
+  "name": "Debbie Wasserman Schultz",
+  "office": "U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/W000797.jpg",
-  "state": "Florida · FL-25",
-  "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "state": "Florida · FL-20",
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "district": "FL-20"
  },
  // FL-26 · Bioguide D000600
  "mario_diaz_balart": {
@@ -14690,12 +15105,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // GA-01 · Bioguide C001103
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, GA-01) ==
  "buddy_carter": {
-  "name": "Earl L. \"Buddy\" Carter", "office": "U.S. Representative",
+  "name": "Earl L. \"Buddy\" Carter",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/C001103.jpg",
   "state": "Georgia · GA-01",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // GA-02 · Bioguide B000490
  "sanford_bishop": {
@@ -14762,12 +15185,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // GA-11 · Bioguide L000583
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, GA-11) ==
  "barry_loudermilk": {
-  "name": "Barry Loudermilk", "office": "U.S. Representative",
+  "name": "Barry Loudermilk",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/L000583.jpg",
   "state": "Georgia · GA-11",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // GA-12 · Bioguide A000372
  "rick_allen": {
@@ -14802,20 +15233,36 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // IA-02 · Bioguide H001091
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, IA-02) ==
  "ashley_hinson": {
-  "name": "Ashley Hinson", "office": "U.S. Representative",
+  "name": "Ashley Hinson",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/H001091.jpg",
   "state": "Iowa · IA-02",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // IA-04 · Bioguide F000446
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, IA-04) ==
  "randy_feenstra": {
-  "name": "Randy Feenstra", "office": "U.S. Representative",
+  "name": "Randy Feenstra",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/F000446.jpg",
   "state": "Iowa · IA-04",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // IL-01 · Bioguide J000309
  "jonathan_jackson": {
@@ -14826,20 +15273,36 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // IL-02 · Bioguide K000385
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, IL-02) ==
  "robin_kelly": {
-  "name": "Robin L. Kelly", "office": "U.S. Representative",
+  "name": "Robin L. Kelly",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/K000385.jpg",
   "state": "Illinois · IL-02",
-  "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // IL-04 · Bioguide G000586
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, IL-04) ==
  "chuy_garcia": {
-  "name": "Jesús G. \"Chuy\" García", "office": "U.S. Representative",
+  "name": "Jesús G. \"Chuy\" García",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/G000586.jpg",
   "state": "Illinois · IL-04",
-  "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // IL-05 · Bioguide Q000023
  "mike_quigley": {
@@ -14858,12 +15321,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // IL-07 · Bioguide D000096
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, IL-07) ==
  "danny_davis": {
-  "name": "Danny K. Davis", "office": "U.S. Representative",
+  "name": "Danny K. Davis",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/D000096.jpg",
   "state": "Illinois · IL-07",
-  "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // IL-10 · Bioguide S001190
  "brad_schneider": {
@@ -14954,12 +15425,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // IN-05 · Bioguide S000929
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, IN-05) ==
  "victoria_spartz": {
-  "name": "Victoria Spartz", "office": "U.S. Representative",
+  "name": "Victoria Spartz",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/S000929.jpg",
   "state": "Indiana · IN-05",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // IN-06 · Bioguide S001229
  "jefferson_shreve": {
@@ -15042,12 +15521,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // KY-06 · Bioguide B001282
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Senator, Kentucky) ==
  "andy_barr": {
-  "name": "Andy Barr", "office": "U.S. Representative",
+  "name": "Andy Barr",
+  "office": "U.S. Senator",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/B001282.jpg",
-  "state": "Kentucky · KY-06",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "state": "Kentucky",
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03",
+  "candidate": false
  },
  // LA-02 · Bioguide C001125
  "troy_carter": {
@@ -15066,20 +15554,37 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // LA-05 · Bioguide L000595
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Senator, Louisiana) ==
  "julia_letlow": {
-  "name": "Julia Letlow", "office": "U.S. Representative",
+  "name": "Julia Letlow",
+  "office": "U.S. Senator",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/L000595.jpg",
-  "state": "Louisiana · LA-05",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "state": "Louisiana",
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03",
+  "candidate": false
  },
  // LA-06 · Bioguide F000110
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, LA-06) ==
  "cleo_fields": {
-  "name": "Cleo Fields", "office": "U.S. Representative",
+  "name": "Cleo Fields",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/F000110.jpg",
   "state": "Louisiana · LA-06",
-  "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // MA-03 · Bioguide T000482
  "lori_trahan": {
@@ -15170,20 +15675,36 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // MI-04 · Bioguide H001058
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, MI-04) ==
  "bill_huizenga": {
-  "name": "Bill Huizenga", "office": "U.S. Representative",
+  "name": "Bill Huizenga",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/H001058.jpg",
   "state": "Michigan · MI-04",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // MI-07 · Bioguide B001321
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, MI-07) ==
  "tom_barrett": {
-  "name": "Tom Barrett", "office": "U.S. Representative",
+  "name": "Tom Barrett",
+  "office": "Former U.S. Representative",
   "photo": "https://bioguide.congress.gov/bioguide/photo/B/B001321.jpg",
   "state": "Michigan · MI-07",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // MI-08 · Bioguide M001237
  "kristen_mcdonald_rivet": {
@@ -15194,28 +15715,52 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // MI-10 · Bioguide J000307
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, MI-10) ==
  "john_james": {
-  "name": "John James", "office": "U.S. Representative",
+  "name": "John James",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/J000307.jpg",
   "state": "Michigan · MI-10",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // MI-13 · Bioguide T000488
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, MI-13) ==
  "shri_thanedar": {
-  "name": "Shri Thanedar", "office": "U.S. Representative",
+  "name": "Shri Thanedar",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/T000488.jpg",
   "state": "Michigan · MI-13",
-  "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // MN-01 · Bioguide F000475
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, MN-01) ==
  "brad_finstad": {
-  "name": "Brad Finstad", "office": "U.S. Representative",
+  "name": "Brad Finstad",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/F000475.jpg",
   "state": "Minnesota · MN-01",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // MN-03 · Bioguide M001234
  "kelly_morrison": {
@@ -15258,12 +15803,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // MO-02 · Bioguide W000812
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, MO-02) ==
  "ann_wagner": {
-  "name": "Ann Wagner", "office": "U.S. Representative",
+  "name": "Ann Wagner",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/W000812.jpg",
   "state": "Missouri · MO-02",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // MO-03 · Bioguide O000177
  "robert_onder": {
@@ -15298,12 +15851,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // MT-01 · Bioguide Z000018
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, MT-01) ==
  "ryan_zinke": {
-  "name": "Ryan K. Zinke", "office": "U.S. Representative",
+  "name": "Ryan K. Zinke",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/Z000018.jpg",
   "state": "Montana · MT-01",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // NC-02 · Bioguide R000305
  "deborah_ross": {
@@ -15314,12 +15875,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // NC-03 · Bioguide M001210
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, NC-03) ==
  "gregory_murphy": {
-  "name": "Gregory F. Murphy", "office": "U.S. Representative",
+  "name": "Gregory F. Murphy",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/M001210.jpg",
   "state": "North Carolina · NC-03",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // NC-04 · Bioguide F000477
  "valerie_foushee": {
@@ -15330,12 +15899,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // NC-06 · Bioguide M001240
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, NC-06) ==
  "addison_mcdowell": {
-  "name": "Addison P. McDowell", "office": "U.S. Representative",
+  "name": "Addison P. McDowell",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/M001240.jpg",
   "state": "North Carolina · NC-06",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // NC-07 · Bioguide R000603
  "david_rouzer": {
@@ -15362,12 +15939,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // NC-11 · Bioguide E000246
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, NC-11) ==
  "charles_chuck_edwards": {
-  "name": "Chuck Edwards", "office": "U.S. Representative",
+  "name": "Chuck Edwards",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/E000246.jpg",
   "state": "North Carolina · NC-11",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // NC-12 · Bioguide A000370
  "alma_adams": {
@@ -15378,28 +15963,53 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // NC-13 · Bioguide K000405
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, NC-13) ==
  "brad_knott": {
-  "name": "Brad Knott", "office": "U.S. Representative",
+  "name": "Brad Knott",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/K000405.jpg",
   "state": "North Carolina · NC-13",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // NC-14 · Bioguide M001236
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, NC-14) ==
  "tim_moore": {
-  "name": "Tim Moore", "office": "U.S. Representative",
+  "name": "Tim Moore",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/M001236.jpg",
   "state": "North Carolina · NC-14",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // NH-01 · Bioguide P000614
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Senator, New Hampshire) ==
  "chris_pappas": {
-  "name": "Chris Pappas", "office": "U.S. Representative",
+  "name": "Chris Pappas",
+  "office": "U.S. Senator",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/P000614.jpg",
-  "state": "New Hampshire · NH-01",
-  "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "state": "New Hampshire",
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03",
+  "candidate": false
  },
  // NH-02 · Bioguide G000604
  "maggie_goodlander": {
@@ -15418,12 +16028,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // NJ-02 · Bioguide V000133
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, NJ-02) ==
  "jefferson_van_drew": {
-  "name": "Jefferson Van Drew", "office": "U.S. Representative",
+  "name": "Jefferson Van Drew",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/V000133.jpg",
   "state": "New Jersey · NJ-02",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // NJ-03 · Bioguide C001136
  "herbert_conaway": {
@@ -15442,12 +16060,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // NJ-07 · Bioguide K000398
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, NJ-07) ==
  "thomas_kean": {
-  "name": "Thomas H. Kean, Jr.", "office": "U.S. Representative",
+  "name": "Thomas H. Kean, Jr.",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/K000398.jpg",
   "state": "New Jersey · NJ-07",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // NJ-08 · Bioguide M001226
  "robert_menendez": {
@@ -15482,20 +16108,36 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // NJ-12 · Bioguide W000822
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, NJ-12) ==
  "bonnie_watson_coleman": {
-  "name": "Bonnie Watson Coleman", "office": "U.S. Representative",
+  "name": "Bonnie Watson Coleman",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/W000822.jpg",
   "state": "New Jersey · NJ-12",
-  "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // NV-02 · Bioguide A000369
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, NV-02) ==
  "mark_amodei": {
-  "name": "Mark E. Amodei", "office": "U.S. Representative",
+  "name": "Mark E. Amodei",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/A000369.jpg",
   "state": "Nevada · NV-02",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // NV-04 · Bioguide H001066
  "steven_horsford": {
@@ -15530,12 +16172,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // NY-07 · Bioguide V000081
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, NY-07) ==
  "nydia_velazquez": {
-  "name": "Nydia M. Velázquez", "office": "U.S. Representative",
+  "name": "Nydia M. Velázquez",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/V000081.jpg",
   "state": "New York · NY-07",
-  "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // NY-11 · Bioguide M000317
  "nicole_malliotakis": {
@@ -15546,12 +16196,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // NY-13 · Bioguide E000297
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, NY-13) ==
  "adriano_espaillat": {
-  "name": "Adriano Espaillat", "office": "U.S. Representative",
+  "name": "Adriano Espaillat",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/E000297.jpg",
   "state": "New York · NY-13",
-  "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // NY-16 · Bioguide L000606
  "george_latimer": {
@@ -15658,12 +16316,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // OH-07 · Bioguide M001222
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, OH-07) ==
  "max_miller": {
-  "name": "Max L. Miller", "office": "U.S. Representative",
+  "name": "Max L. Miller",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/M001222.jpg",
   "state": "Ohio · OH-07",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // OH-08 · Bioguide D000626
  "warren_davidson": {
@@ -15682,12 +16348,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // OH-10 · Bioguide T000463
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, OH-10) ==
  "michael_turner": {
-  "name": "Michael R. Turner", "office": "U.S. Representative",
+  "name": "Michael R. Turner",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/T000463.jpg",
   "state": "Ohio · OH-10",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // OH-11 · Bioguide B001313
  "shontel_brown": {
@@ -15722,12 +16396,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // OH-15 · Bioguide C001126
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, OH-15) ==
  "mike_carey": {
-  "name": "Mike Carey", "office": "U.S. Representative",
+  "name": "Mike Carey",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/C001126.jpg",
   "state": "Ohio · OH-15",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // OR-01 · Bioguide B001278
  "suzanne_bonamici": {
@@ -15778,12 +16460,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // PA-03 · Bioguide E000296
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, PA-03) ==
  "dwight_evans": {
-  "name": "Dwight Evans", "office": "U.S. Representative",
+  "name": "Dwight Evans",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/E000296.jpg",
   "state": "Pennsylvania · PA-03",
-  "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // PA-04 · Bioguide D000631
  "madeleine_dean": {
@@ -15898,12 +16588,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // SC-05 · Bioguide N000190
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, SC-05) ==
  "ralph_norman": {
-  "name": "Ralph Norman", "office": "U.S. Representative",
+  "name": "Ralph Norman",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/N000190.jpg",
   "state": "South Carolina · SC-05",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // SC-07 · Bioguide F000478
  "russell_fry": {
@@ -15914,12 +16612,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // SD-AL · Bioguide J000301
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, SD-AL) ==
  "dusty_johnson": {
-  "name": "Dusty Johnson", "office": "U.S. Representative",
+  "name": "Dusty Johnson",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/J000301.jpg",
   "state": "South Dakota · SD-AL",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // TN-01 · Bioguide H001086
  "diana_harshbarger": {
@@ -15946,28 +16652,52 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // TN-04 · Bioguide D000616
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, TN-04) ==
  "scott_desjarlais": {
-  "name": "Scott DesJarlais", "office": "U.S. Representative",
+  "name": "Scott DesJarlais",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/D000616.jpg",
   "state": "Tennessee · TN-04",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // TN-05 · Bioguide O000175
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, TN-05) ==
  "andrew_ogles": {
-  "name": "Andrew Ogles", "office": "U.S. Representative",
+  "name": "Andrew Ogles",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/O000175.jpg",
   "state": "Tennessee · TN-05",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // TN-06 · Bioguide R000612
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, TN-06) ==
  "john_rose": {
-  "name": "John W. Rose", "office": "U.S. Representative",
+  "name": "John W. Rose",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/R000612.jpg",
   "state": "Tennessee · TN-06",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // TN-07 · Bioguide V000139
  "matt_van_epps": {
@@ -15986,12 +16716,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // TN-09 · Bioguide C001068
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, TN-09) ==
  "steve_cohen": {
-  "name": "Steve Cohen", "office": "U.S. Representative",
+  "name": "Steve Cohen",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/C001068.jpg",
   "state": "Tennessee · TN-09",
-  "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // TX-01 · Bioguide M001224
  "nathaniel_moran": {
@@ -16042,28 +16780,52 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // TX-08 · Bioguide L000603
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, TX-08) ==
  "morgan_luttrell": {
-  "name": "Morgan Luttrell", "office": "U.S. Representative",
+  "name": "Morgan Luttrell",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/L000603.jpg",
   "state": "Texas · TX-08",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // TX-09 · Bioguide G000553
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, TX-09) ==
  "al_green": {
-  "name": "Al Green", "office": "U.S. Representative",
+  "name": "Al Green",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/G000553.jpg",
   "state": "Texas · TX-09",
-  "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // TX-10 · Bioguide M001157
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, TX-10) ==
  "michael_mccaul": {
-  "name": "Michael T. McCaul", "office": "U.S. Representative",
+  "name": "Michael T. McCaul",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/M001157.jpg",
   "state": "Texas · TX-10",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // TX-12 · Bioguide G000601
  "craig_goldman": {
@@ -16090,12 +16852,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // TX-15 · Bioguide D000594
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, TX-15) ==
  "monica_de_la_cruz": {
-  "name": "Monica De La Cruz", "office": "U.S. Representative",
+  "name": "Monica De La Cruz",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/D000594.jpg",
   "state": "Texas · TX-15",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // TX-16 · Bioguide E000299
  "veronica_escobar": {
@@ -16130,12 +16900,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // TX-22 · Bioguide N000026
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, TX-22) ==
  "troy_nehls": {
-  "name": "Troy E. Nehls", "office": "U.S. Representative",
+  "name": "Troy E. Nehls",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/N000026.jpg",
   "state": "Texas · TX-22",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // TX-24 · Bioguide V000134
  "beth_van_duyne": {
@@ -16186,20 +16964,36 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // TX-32 · Bioguide J000310
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, TX-32) ==
  "julie_johnson": {
-  "name": "Julie Johnson", "office": "U.S. Representative",
+  "name": "Julie Johnson",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/J000310.jpg",
   "state": "Texas · TX-32",
-  "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // TX-33 · Bioguide V000131
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, TX-33) ==
  "marc_veasey": {
-  "name": "Marc A. Veasey", "office": "U.S. Representative",
+  "name": "Marc A. Veasey",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/V000131.jpg",
   "state": "Texas · TX-33",
-  "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // TX-34 · Bioguide G000581
  "vicente_gonzalez": {
@@ -16210,36 +17004,68 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // TX-37 · Bioguide D000399
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, TX-37) ==
  "lloyd_doggett": {
-  "name": "Lloyd Doggett", "office": "U.S. Representative",
+  "name": "Lloyd Doggett",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/D000399.jpg",
   "state": "Texas · TX-37",
-  "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // TX-38 · Bioguide H001095
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, TX-38) ==
  "wesley_hunt": {
-  "name": "Wesley Hunt", "office": "U.S. Representative",
+  "name": "Wesley Hunt",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/H001095.jpg",
   "state": "Texas · TX-38",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // VA-01 · Bioguide W000804
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, VA-01) ==
  "robert_wittman": {
-  "name": "Robert J. Wittman", "office": "U.S. Representative",
+  "name": "Robert J. Wittman",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/W000804.jpg",
   "state": "Virginia · VA-01",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // VA-02 · Bioguide K000399
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, VA-02) ==
  "jennifer_kiggans": {
-  "name": "Jennifer A. Kiggans", "office": "U.S. Representative",
+  "name": "Jennifer A. Kiggans",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/K000399.jpg",
   "state": "Virginia · VA-02",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // VA-04 · Bioguide M001227
  "jennifer_mcclellan": {
@@ -16314,12 +17140,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // WA-04 · Bioguide N000189
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, WA-04) ==
  "dan_newhouse": {
-  "name": "Dan Newhouse", "office": "U.S. Representative",
+  "name": "Dan Newhouse",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/N000189.jpg",
   "state": "Washington · WA-04",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // WA-05 · Bioguide B001322
  "michael_baumgartner": {
@@ -16362,12 +17196,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // WI-03 · Bioguide V000135
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, WI-03) ==
  "derrick_van_orden": {
-  "name": "Derrick Van Orden", "office": "U.S. Representative",
+  "name": "Derrick Van Orden",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/V000135.jpg",
   "state": "Wisconsin · WI-03",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // WI-04 · Bioguide M001160
  "gwen_moore": {
@@ -16394,12 +17236,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // WI-07 · Bioguide T000165
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, WI-07) ==
  "thomas_tiffany": {
-  "name": "Thomas P. Tiffany", "office": "U.S. Representative",
+  "name": "Thomas P. Tiffany",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/T000165.jpg",
   "state": "Wisconsin · WI-07",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // WI-08 · Bioguide W000829
  "tony_wied": {
@@ -16426,12 +17276,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // WY-AL · Bioguide H001096
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Senator, Wyoming) ==
  "harriet_hageman": {
-  "name": "Harriet M. Hageman", "office": "U.S. Representative",
+  "name": "Harriet M. Hageman",
+  "office": "U.S. Senator",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/H001096.jpg",
-  "state": "Wyoming · WY-AL",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "state": "Wyoming",
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03",
+  "candidate": false
  },
  // ══ Federal roster wave R2 — identity only ═══════════════════════════════════
  // The twelve members R1 named and did not fill in. R1's arithmetic was "candidates =
@@ -16491,12 +17350,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  // mike_rogers rule, applied forward.
  // ── House (9) ───────────────────────────────────────────────────────────────,
  // IA-03 · Bioguide N000193
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, IA-03) ==
  "zach_nunn": {
-  "name": "Zach Nunn", "office": "U.S. Representative",
+  "name": "Zach Nunn",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/N000193.jpg",
   "state": "Iowa · IA-03",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // ID-01 · Bioguide F000469
  "russ_fulcher": {
@@ -16507,12 +17374,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // MI-11 · Bioguide S001215
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, MI-11) ==
  "haley_stevens": {
-  "name": "Haley Stevens", "office": "U.S. Representative",
+  "name": "Haley Stevens",
+  "office": "Former U.S. Representative",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/S001215.jpg",
   "state": "Michigan · MI-11",
-  "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // NE-03 · Bioguide S001172
  "adrian_smith": {
@@ -16564,12 +17439,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  },
  // ── Senate (3) ──────────────────────────────────────────────────────────────,
  // MS · U.S. Senate Class II · Bioguide H001079
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Senator, Mississippi) ==
  "hyde_smith": {
-  "name": "Cindy Hyde-Smith", "office": "U.S. Senator",
+  "name": "Cindy Hyde-Smith",
+  "office": "Former U.S. Senator",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/H001079.jpg",
   "state": "Mississippi",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // OH · U.S. Senate Class III · Bioguide H001104
  // ══ Identity-only office correction — Ohio Senate changeover, Dec 2026 ═══════
@@ -17670,13 +18553,25 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
 // identity question, not a row), and anyone out in convention or primary,
 // withdrawn, disqualified or write-in.
  // UT-1 · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, UT-01) ==
  "ben_mcadams": {
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/M001209.jpg",
-  "name": "Ben McAdams", "office": "U.S. House Candidate (UT-1)",
-  "state": "Utah", "district": "1",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Ben McAdams",
+  "office": "U.S. Representative",
+  "state": "Utah · UT-1",
+  "district": "UT-1",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // UT-1 · Republican
  "riley_owen": {
@@ -24441,11 +25336,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, PA-03) ==
  "rabb_pa": {
-  "name": "Christopher M. Rabb", "office": "Pennsylvania State Representative",
-  "state": "Pennsylvania", "district": "HD 200", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Christopher M. Rabb",
+  "office": "U.S. Representative",
+  "state": "Pennsylvania · PA-03",
+  "district": "PA-03",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "party": "D",
+  "termStart": "2027-01-03"
  },
  "rader_pa": {
   "photo": "https://www.palegis.us/resources/images/members/200/1703.jpg",
@@ -64833,13 +65738,25 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
 // empty ledger, `issues` empty, so no seat lookup names one as sitting.
  // Alabama — https://www.sos.alabama.gov/sites/default/files/election-2026/2026GeneralElectionStateCertificationofRepublicanCandidates.pdf
  // U.S. House (AL-1) · Republican
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, AL-01) ==
  "jerry_carl": {
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/C001054.jpg",
-  "name": "Jerry Carl", "office": "U.S. House Candidate (AL-1)",
-  "state": "Alabama", "district": "1",
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jerry Carl",
+  "office": "U.S. Representative",
+  "state": "Alabama · AL-01",
+  "district": "AL-01",
+  "party": "R",
+  "partyFiled": "Republican",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // U.S. House (AL-2) · Republican
  "rhett_marques": {
@@ -64972,12 +65889,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // U.S. House (AZ-1) · DEM
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, AZ-01) ==
  "amish_shah": {
-  "name": "Amish Shah", "office": "U.S. House Candidate (AZ-1)",
-  "state": "Arizona", "district": "1",
-  "party": "D", "partyFiled": "DEM", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Amish Shah",
+  "office": "U.S. Representative",
+  "state": "Arizona · AZ-01",
+  "district": "AZ-01",
+  "party": "D",
+  "partyFiled": "DEM",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // U.S. House (AZ-2) · DEM
  "jonathan_nez": {
@@ -65028,12 +65957,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // U.S. House (AZ-5) · REP
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, AZ-05) ==
  "mark_lamb": {
-  "name": "Mark Lamb", "office": "U.S. House Candidate (AZ-5)",
-  "state": "Arizona", "district": "5",
-  "party": "R", "partyFiled": "REP", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Mark Lamb",
+  "office": "U.S. Representative",
+  "state": "Arizona · AZ-05",
+  "district": "AZ-05",
+  "party": "R",
+  "partyFiled": "REP",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // U.S. House (AZ-5) · DEM
  "elizabeth_lee": {
@@ -65044,12 +65985,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // U.S. House (AZ-6) · DEM
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, AZ-06) ==
  "joanna_mendoza": {
-  "name": "JoAnna Mendoza", "office": "U.S. House Candidate (AZ-6)",
-  "state": "Arizona", "district": "6",
-  "party": "D", "partyFiled": "DEM", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "JoAnna Mendoza",
+  "office": "U.S. Representative",
+  "state": "Arizona · AZ-06",
+  "district": "AZ-06",
+  "party": "D",
+  "partyFiled": "DEM",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // U.S. House (AZ-6) · LBT
  "jereme_peters": {
@@ -65117,12 +66070,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  },
  // Kansas — https://sos.ks.gov/elections/elections_upcoming_candidate.aspx
  // U.S. Senate · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Senator, Kansas) ==
  "adam_hamilton": {
-  "name": "Adam Hamilton", "office": "U.S. Senate Candidate",
+  "name": "Adam Hamilton",
+  "office": "U.S. Senator",
   "state": "Kansas",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // U.S. House (KS-1) · Democratic
  "lauren_reinhold": {
@@ -65270,12 +66234,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // U.S. House (NH-1) · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, NH-01) ==
  "stefany_shaheen": {
-  "name": "Stefany Shaheen", "office": "U.S. House Candidate (NH-1)",
-  "state": "New Hampshire", "district": "1",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Stefany Shaheen",
+  "office": "U.S. Representative",
+  "state": "New Hampshire · NH-01",
+  "district": "NH-01",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // U.S. House (NH-1) · Republican
  "anthony_dilorenzo": {
@@ -65462,12 +66438,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // U.S. House (OH-15) · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, OH-15) ==
  "don_leonard": {
-  "name": "Don Leonard", "office": "U.S. House Candidate (OH-15)",
-  "state": "Ohio", "district": "15",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Don Leonard",
+  "office": "U.S. Representative",
+  "state": "Ohio · OH-15",
+  "district": "OH-15",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // U.S. House (OH-4) · Democratic
  "joshua_kolasinski": {
@@ -65518,20 +66506,44 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // U.S. House (OH-7) · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, OH-07) ==
  "brian_poindexter": {
-  "name": "Brian Poindexter", "office": "U.S. House Candidate (OH-7)",
-  "state": "Ohio", "district": "7",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Brian Poindexter",
+  "office": "U.S. Representative",
+  "state": "Ohio · OH-07",
+  "district": "OH-07",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // U.S. House (OH-10) · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, OH-10) ==
  "kristina_knickerbocker": {
-  "name": "Kristina Knickerbocker", "office": "U.S. House Candidate (OH-10)",
-  "state": "Ohio", "district": "10",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Kristina Knickerbocker",
+  "office": "U.S. Representative",
+  "state": "Ohio · OH-10",
+  "district": "OH-10",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // U.S. House (OH-10) · Libertarian
  "thomas_mcmasters": {
@@ -65615,12 +66627,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // U.S. House (PA-1) · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, PA-01) ==
  "bob_harvie": {
-  "name": "Bob Harvie", "office": "U.S. House Candidate (PA-1)",
-  "state": "Pennsylvania", "district": "1",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Bob Harvie",
+  "office": "U.S. Representative",
+  "state": "Pennsylvania · PA-01",
+  "district": "PA-01",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // U.S. House (PA-2) · REPUBLICAN
  "jessica_arriaga": {
@@ -65663,21 +66687,45 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // U.S. House (PA-7) · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, PA-07) ==
  "bob_brooks": {
-  "name": "Bob Brooks", "office": "U.S. House Candidate (PA-7)",
-  "state": "Pennsylvania", "district": "7",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Bob Brooks",
+  "office": "U.S. Representative",
+  "state": "Pennsylvania · PA-07",
+  "district": "PA-07",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // U.S. House (PA-8) · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, PA-08) ==
  "paige_cognetti": {
-  "name": "Paige Cognetti", "office": "U.S. House Candidate (PA-8)",
+  "name": "Paige Cognetti",
+  "office": "U.S. Representative",
   "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Paige_Cognetti_(52165104986)_(3x4a).jpg/500px-Paige_Cognetti_(52165104986)_(3x4a).jpg",
-  "state": "Pennsylvania", "district": "8",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "state": "Pennsylvania · PA-08",
+  "district": "PA-08",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // U.S. House (PA-9) · DEMOCRATIC
  "rachel_wallace": {
@@ -65688,12 +66736,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // U.S. House (PA-10) · DEMOCRATIC
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, PA-10) ==
  "janelle_stelson": {
-  "name": "Janelle Stelson", "office": "U.S. House Candidate (PA-10)",
-  "state": "Pennsylvania", "district": "10",
-  "party": "D", "partyFiled": "DEMOCRATIC", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Janelle Stelson",
+  "office": "U.S. Representative",
+  "state": "Pennsylvania · PA-10",
+  "district": "PA-10",
+  "party": "D",
+  "partyFiled": "DEMOCRATIC",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // U.S. House (PA-11) · Democratic
  "nancy_mannion": {
@@ -65773,13 +66833,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // U.S. Senate · Registered Democrat
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Senator, Alaska) ==
  "mary_peltola": {
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/P000619.jpg",
-  "name": "Mary Peltola", "office": "U.S. Senate Candidate",
+  "name": "Mary Peltola",
+  "office": "U.S. Senator",
   "state": "Alaska",
-  "party": "Registered Democrat", "partyFiled": "Registered Democrat", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "D",
+  "partyFiled": "Registered Democrat",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // Governor · Registered Republican
  "bernadette_wilson": {
@@ -65967,12 +67038,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // CA-4 · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, CA-04) ==
  "eric_jones": {
-  "name": "Eric Jones", "office": "U.S. House Candidate (CA-4)",
-  "state": "California", "district": "4",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Eric Jones",
+  "office": "U.S. Representative",
+  "state": "California · CA-04",
+  "district": "CA-04",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // CA-5 · Democratic
  "michael_masuda": {
@@ -65983,12 +67066,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // CA-6 · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, CA-06) ==
  "richard_pan": {
-  "name": "Richard Pan", "office": "U.S. House Candidate (CA-6)",
-  "state": "California", "district": "6",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Richard Pan",
+  "office": "U.S. Representative",
+  "state": "California · CA-06",
+  "district": "CA-06",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // CA-7 · Democratic
  "mai_vang": {
@@ -66131,12 +67226,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // CA-22 · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, CA-22) ==
  "randy_villegas": {
-  "name": "Randy Villegas", "office": "U.S. House Candidate (CA-22)",
-  "state": "California", "district": "22",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Randy Villegas",
+  "office": "U.S. Representative",
+  "state": "California · CA-22",
+  "district": "CA-22",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // CA-23 · Democratic
  "tessa_hodge": {
@@ -66163,12 +67270,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // CA-26 · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, CA-26) ==
  "jacqui_irwin": {
-  "name": "Jacqui Irwin", "office": "U.S. House Candidate (CA-26)",
-  "state": "California", "district": "26",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jacqui Irwin",
+  "office": "U.S. Representative",
+  "state": "California · CA-26",
+  "district": "CA-26",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // CA-26 · Republican
  "sam_gallucci": {
@@ -66235,12 +67354,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // CA-34 · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, CA-34) ==
  "angela_torres": {
-  "name": "Angela Gonzales-Torres", "office": "U.S. House Candidate (CA-34)",
-  "state": "California", "district": "34",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Angela Gonzales-Torres",
+  "office": "U.S. Representative",
+  "state": "California · CA-34",
+  "district": "CA-34",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // CA-35 · Republican
  "mike_cargile": {
@@ -66267,13 +67398,25 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // CA-38 · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, CA-38) ==
  "hilda_solis": {
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/S001153.jpg",
-  "name": "Hilda Solis", "office": "U.S. House Candidate (CA-38)",
-  "state": "California", "district": "38",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Hilda Solis",
+  "office": "U.S. Representative",
+  "state": "California · CA-38",
+  "district": "CA-38",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // CA-38 · Republican
  "pedro_casas": {
@@ -66356,12 +67499,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // CA-48 · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, CA-48) ==
  "marni_wilpert": {
-  "name": "Marni von Wilpert", "office": "U.S. House Candidate (CA-48)",
-  "state": "California", "district": "48",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Marni von Wilpert",
+  "office": "U.S. Representative",
+  "state": "California · CA-48",
+  "district": "CA-48",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // CA-49 · Republican
  "armen_kurdian": {
@@ -66541,12 +67696,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // CO-1 · Democratic Party
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, CO-01) ==
  "melat_kiros": {
-  "name": "Melat Kiros", "office": "U.S. House Candidate (CO-1)",
-  "state": "Colorado", "district": "1",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Melat Kiros",
+  "office": "U.S. Representative",
+  "state": "Colorado · CO-01",
+  "district": "CO-01",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // CO-1 · Unaffiliated
  "shimon_blau": {
@@ -66597,12 +67764,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // CO-4 · Democratic Party
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, CO-04) ==
  "eileen_laubacher": {
-  "name": "Eileen Laubacher", "office": "U.S. House Candidate (CO-4)",
-  "state": "Colorado", "district": "4",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Eileen Laubacher",
+  "office": "U.S. Representative",
+  "state": "Colorado · CO-04",
+  "district": "CO-04",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // CO-5 · American Constitution Party
  "christopher_mitchell": {
@@ -66613,12 +67792,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // CO-5 · Democratic Party
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, CO-05) ==
  "jessica_killin": {
-  "name": "Jessica Killin", "office": "U.S. House Candidate (CO-5)",
-  "state": "Colorado", "district": "5",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jessica Killin",
+  "office": "U.S. Representative",
+  "state": "Colorado · CO-05",
+  "district": "CO-05",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // CO-6 · Republican Party
  "jason_clark": {
@@ -66701,12 +67892,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // CO-8 · Democratic Party
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, CO-08) ==
  "manny_rutinel": {
-  "name": "Manny Rutinel", "office": "U.S. House Candidate (CO-8)",
-  "state": "Colorado", "district": "8",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Manny Rutinel",
+  "office": "U.S. Representative",
+  "state": "Colorado · CO-08",
+  "district": "CO-08",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // Connecticut — https://portal.ct.gov/sots/election-services/town-ballots/2026-november-town-election-ballots
  // Governor · Republican Party, Independent Party
@@ -66734,12 +67937,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // CT-1 · Democratic Party
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, CT-01) ==
  "luke_bronin": {
-  "name": "Luke Bronin", "office": "U.S. House Candidate (CT-1)",
-  "state": "Connecticut", "district": "1",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Luke Bronin",
+  "office": "U.S. Representative",
+  "state": "Connecticut · CT-01",
+  "district": "CT-01",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // CT-1 · Green Party
  "mary_sanders": {
@@ -66913,12 +68128,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // FL-2 · Republican Party of Florida
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, FL-02) ==
  "austin_rogers": {
-  "name": "Austin Rogers", "office": "U.S. House Candidate (FL-2)",
-  "state": "Florida", "district": "2",
-  "party": "R", "partyFiled": "Republican Party of Florida", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Austin Rogers",
+  "office": "U.S. Representative",
+  "state": "Florida · FL-02",
+  "district": "FL-02",
+  "party": "R",
+  "partyFiled": "Republican Party of Florida",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // FL-3 · No Party Affiliation (Partisan)
  "mike_klein": {
@@ -66985,12 +68212,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // FL-7 · Republican Party of Florida
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, FL-07) ==
  "ryan_elijah": {
-  "name": "Ryan Elijah", "office": "U.S. House Candidate (FL-7)",
-  "state": "Florida", "district": "7",
-  "party": "R", "partyFiled": "Republican Party of Florida", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Ryan Elijah",
+  "office": "U.S. Representative",
+  "state": "Florida · FL-07",
+  "district": "FL-07",
+  "party": "R",
+  "partyFiled": "Republican Party of Florida",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // FL-8 · Florida Democratic Party
  "jennifer_jenkins": {
@@ -67017,12 +68256,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // FL-11 · Republican Party of Florida
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, FL-11) ==
  "joe_strada": {
-  "name": "Joe Strada", "office": "U.S. House Candidate (FL-11)",
-  "state": "Florida", "district": "11",
-  "party": "R", "partyFiled": "Republican Party of Florida", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Joe Strada",
+  "office": "U.S. Representative",
+  "state": "Florida · FL-11",
+  "district": "FL-11",
+  "party": "R",
+  "partyFiled": "Republican Party of Florida",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // FL-12 · No Party Affiliation (Partisan)
  "branden_scrivener": {
@@ -67097,12 +68348,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // FL-16 · Republican Party of Florida
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, FL-16) ==
  "sydney_gruters": {
-  "name": "Sydney Gruters", "office": "U.S. House Candidate (FL-16)",
-  "state": "Florida", "district": "16",
-  "party": "R", "partyFiled": "Republican Party of Florida", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Sydney Gruters",
+  "office": "U.S. Representative",
+  "state": "Florida · FL-16",
+  "district": "FL-16",
+  "party": "R",
+  "partyFiled": "Republican Party of Florida",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // FL-17 · Florida Democratic Party
  "matthew_montavon": {
@@ -67137,12 +68400,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // FL-19 · Republican Party of Florida
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, FL-19) ==
  "jim_schwartzel": {
-  "name": "Jim Schwartzel", "office": "U.S. House Candidate (FL-19)",
-  "state": "Florida", "district": "19",
-  "party": "R", "partyFiled": "Republican Party of Florida", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jim Schwartzel",
+  "office": "U.S. Representative",
+  "state": "Florida · FL-19",
+  "district": "FL-19",
+  "party": "R",
+  "partyFiled": "Republican Party of Florida",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // FL-19 · No Party Affiliation (Partisan)
  "seth_haskin": {
@@ -67193,12 +68468,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // FL-22 · Florida Democratic Party
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, FL-22) ==
  "pia_dandiya": {
-  "name": "Pia Dandiya", "office": "U.S. House Candidate (FL-22)",
-  "state": "Florida", "district": "22",
-  "party": "D", "partyFiled": "Florida Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Pia Dandiya",
+  "office": "U.S. Representative",
+  "state": "Florida · FL-22",
+  "district": "FL-22",
+  "party": "D",
+  "partyFiled": "Florida Democratic Party",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // FL-23 · Republican Party of Florida
  "deborah_adeimy": {
@@ -67209,12 +68496,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // FL-24 · Florida Democratic Party
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, FL-24) ==
  "oliver_gilbert": {
-  "name": "Oliver G. Gilbert III", "office": "U.S. House Candidate (FL-24)",
-  "state": "Florida", "district": "24",
-  "party": "D", "partyFiled": "Florida Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Oliver G. Gilbert III",
+  "office": "U.S. Representative",
+  "state": "Florida · FL-24",
+  "district": "FL-24",
+  "party": "D",
+  "partyFiled": "Florida Democratic Party",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // FL-24 · Republican Party of Florida
  "te_brown": {
@@ -67355,12 +68654,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // GA-1 · Republican
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, GA-01) ==
  "james_kingston": {
-  "name": "James “Jim” Kingston", "office": "U.S. House Candidate (GA-1)",
-  "state": "Georgia", "district": "1",
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "James “Jim” Kingston",
+  "office": "U.S. Representative",
+  "state": "Georgia · GA-01",
+  "district": "GA-01",
+  "party": "R",
+  "partyFiled": "Republican",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // GA-2 · Republican
  "matt_day": {
@@ -67427,12 +68738,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // GA-10 · Republican
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, GA-10) ==
  "houston_gaines": {
-  "name": "Houston Gaines", "office": "U.S. House Candidate (GA-10)",
-  "state": "Georgia", "district": "10",
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Houston Gaines",
+  "office": "U.S. Representative",
+  "state": "Georgia · GA-10",
+  "district": "GA-10",
+  "party": "R",
+  "partyFiled": "Republican",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // GA-10 · Democrat
  "pamela_delancy": {
@@ -67451,12 +68774,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // GA-11 · Republican
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, GA-11) ==
  "john_cowan": {
-  "name": "John Cowan", "office": "U.S. House Candidate (GA-11)",
-  "state": "Georgia", "district": "11",
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "John Cowan",
+  "office": "U.S. Representative",
+  "state": "Georgia · GA-11",
+  "district": "GA-11",
+  "party": "R",
+  "partyFiled": "Republican",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // GA-12 · Democrat
  "ceretta_smith": {
@@ -67467,12 +68802,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // GA-13 · Democrat
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, GA-13) ==
  "jasmine_clark": {
-  "name": "Jasmine Clark", "office": "U.S. House Candidate (GA-13)",
-  "state": "Georgia", "district": "13",
-  "party": "D", "partyFiled": "Democrat", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jasmine Clark",
+  "office": "U.S. Representative",
+  "state": "Georgia · GA-13",
+  "district": "GA-13",
+  "party": "D",
+  "partyFiled": "Democrat",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // GA-13 · Republican
  "jonathan_chavez": {
@@ -67622,12 +68969,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // U.S. Senate · DEMOCRATIC
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Senator, Illinois) ==
  "juliana_stratton": {
-  "name": "Juliana Stratton", "office": "U.S. Senate Candidate",
+  "name": "Juliana Stratton",
+  "office": "U.S. Senator",
   "state": "Illinois",
-  "party": "D", "partyFiled": "DEMOCRATIC", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "D",
+  "partyFiled": "DEMOCRATIC",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // Governor · INDEPENDENT
  "collin_corbett": {
@@ -67662,12 +69020,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // IL-2 · DEMOCRATIC
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, IL-02) ==
  "donna_miller": {
-  "name": "Donna Miller", "office": "U.S. House Candidate (IL-2)",
-  "state": "Illinois", "district": "2",
-  "party": "D", "partyFiled": "DEMOCRATIC", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Donna Miller",
+  "office": "U.S. Representative",
+  "state": "Illinois · IL-02",
+  "district": "IL-02",
+  "party": "D",
+  "partyFiled": "DEMOCRATIC",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // IL-2 · REPUBLICAN
  "michael_noack": {
@@ -67694,12 +69064,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // IL-4 · DEMOCRATIC
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, IL-04) ==
  "patty_garcia": {
-  "name": "Patty Garcia", "office": "U.S. House Candidate (IL-4)",
-  "state": "Illinois", "district": "4",
-  "party": "D", "partyFiled": "DEMOCRATIC", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Patty Garcia",
+  "office": "U.S. Representative",
+  "state": "Illinois · IL-04",
+  "district": "IL-04",
+  "party": "D",
+  "partyFiled": "DEMOCRATIC",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // IL-5 · REPUBLICAN
  "tommy_hanson": {
@@ -67735,13 +69117,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  // heldDistrict name
  // the Illinois House seat he holds today (as for eric_barlow), so the HD 8
  // seat walk and his Illinois State record find him.
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, IL-07) ==
  "la_ford": {
-  "name": "La Shawn K. Ford", "office": "U.S. House Candidate (IL-7)",
-  "state": "Illinois", "district": "7",
-  "heldOffice": "Illinois State Representative", "heldDistrict": "HD 8",
-  "party": "D", "partyFiled": "DEMOCRATIC", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "La Shawn K. Ford",
+  "office": "U.S. Representative",
+  "state": "Illinois · IL-07",
+  "district": "IL-07",
+  "party": "D",
+  "partyFiled": "DEMOCRATIC",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // IL-8 · REPUBLICAN
  "jennifer_davis": {
@@ -67752,20 +69145,44 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // IL-8 · DEMOCRATIC
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, IL-08) ==
  "melissa_bean": {
-  "name": "Melissa L. Bean", "office": "U.S. House Candidate (IL-8)",
-  "state": "Illinois", "district": "8",
-  "party": "D", "partyFiled": "DEMOCRATIC", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Melissa L. Bean",
+  "office": "U.S. Representative",
+  "state": "Illinois · IL-08",
+  "district": "IL-08",
+  "party": "D",
+  "partyFiled": "DEMOCRATIC",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // IL-9 · DEMOCRATIC
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, IL-09) ==
  "daniel_biss": {
-  "name": "Daniel Biss", "office": "U.S. House Candidate (IL-9)",
-  "state": "Illinois", "district": "9",
-  "party": "D", "partyFiled": "DEMOCRATIC", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Daniel Biss",
+  "office": "U.S. Representative",
+  "state": "Illinois · IL-09",
+  "district": "IL-09",
+  "party": "D",
+  "partyFiled": "DEMOCRATIC",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // IL-9 · REPUBLICAN
  "john_elleson": {
@@ -67913,12 +69330,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // IN-5 · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, IN-05) ==
  "jd_ford": {
-  "name": "J.D. Ford", "office": "U.S. House Candidate (IN-5)",
-  "state": "Indiana", "district": "5",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "J.D. Ford",
+  "office": "U.S. Representative",
+  "state": "Indiana · IN-05",
+  "district": "IN-05",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // IN-6 · Democratic
  "cynthia_wirth": {
@@ -67975,15 +69404,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  // the Iowa seat held today (as for the Louisiana crossovers in #1907), so the Iowa State record finds him.
  // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
  // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Senator, Iowa) ==
  "josh_turek": {
   "name": "Josh Turek",
-  "office": "Former U.S. Senate Candidate",
-  "heldOffice": "Former Iowa State Representative",
-  "heldDistrict": "HD 20",
+  "office": "U.S. Senator",
   "state": "Iowa",
   "party": "D",
   "partyFiled": "Democratic",
-  "candidate": true,
+  "candidate": false,
   "candidacyStatus": "active",
   "nextElection": "2026-11-03",
   "score": null,
@@ -67992,7 +69420,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "pending": 0,
   "icon": "🏛",
   "issues": [],
-  "termEnd": "2026-12-31"
+  "termStart": "2027-01-03"
  },
  // Governor · Democratic
  "rob_sand": {
@@ -68019,13 +69447,25 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // IA-1 · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, IA-01) ==
  "christina_bohannan": {
-  "name": "Christina Bohannan", "office": "U.S. House Candidate (IA-1)",
+  "name": "Christina Bohannan",
+  "office": "U.S. Representative",
   "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/ChristinaBohannan.jpg/500px-ChristinaBohannan.jpg",
-  "state": "Iowa", "district": "1",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "state": "Iowa · IA-01",
+  "district": "IA-01",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // IA-2 · Republican
  "joe_mitchell": {
@@ -68041,16 +69481,15 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  // the Iowa seat held today (as for the Louisiana crossovers in #1907), so the Iowa State record finds her.
  // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
  // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, IA-02) ==
  "lindsay_james": {
   "name": "Lindsay James",
-  "office": "Former U.S. House Candidate (IA-2)",
-  "heldOffice": "Former Iowa State Representative",
-  "heldDistrict": "HD 71",
-  "state": "Iowa",
-  "district": "2",
+  "office": "U.S. Representative",
+  "state": "Iowa · IA-02",
+  "district": "IA-02",
   "party": "D",
   "partyFiled": "Democratic",
-  "candidate": true,
+  "candidate": false,
   "candidacyStatus": "active",
   "nextElection": "2026-11-03",
   "score": null,
@@ -68059,27 +69498,50 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "pending": 0,
   "icon": "🏛",
   "issues": [],
-  "termEnd": "2026-12-31"
+  "termStart": "2027-01-03"
  },
  // IA-3 · Democratic
  // Sitting Iowa SD 14 senator (legis.iowa.gov roster); the display office stays the candidacy row,
  // so the candidate listings and board are unchanged. heldOffice / heldDistrict name
  // the Iowa seat held today (as for the Louisiana crossovers in #1907), so the Iowa State record finds her.
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, IA-03) ==
  "sarah_trone_garriott": {
-  "name": "Sarah Trone Garriott", "office": "U.S. House Candidate (IA-3)",
-  "heldOffice": "Iowa State Senator", "heldDistrict": "SD 14",
-  "state": "Iowa", "district": "3",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Sarah Trone Garriott",
+  "office": "U.S. Representative",
+  "state": "Iowa · IA-03",
+  "district": "IA-03",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // IA-4 · Republican
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, IA-04) ==
  "chris_mcgowan": {
-  "name": "Chris McGowan", "office": "U.S. House Candidate (IA-4)",
-  "state": "Iowa", "district": "4",
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Chris McGowan",
+  "office": "U.S. Representative",
+  "state": "Iowa · IA-04",
+  "district": "IA-04",
+  "party": "R",
+  "partyFiled": "Republican",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // IA-4 · Democratic
  "dave_dawson": {
@@ -68147,12 +69609,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // KY-6 · Democratic Party
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, KY-06) ==
  "zach_dembo": {
-  "name": "Zach Dembo", "office": "U.S. House Candidate (KY-6)",
-  "state": "Kentucky", "district": "6",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Zach Dembo",
+  "office": "U.S. Representative",
+  "state": "Kentucky · KY-06",
+  "district": "KY-06",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // Louisiana — https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261103/RacesCandidates_Multiparish.htm
  // U.S. Senate · Democrat
@@ -68295,13 +69769,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  // Sitting Louisiana HD 22 representative (legis.la.gov roster); the display office stays the candidacy row,
  // so the candidate listings and board are unchanged. heldOffice / heldDistrict name
  // the Louisiana seat held today (as for la_ford), so the Louisiana State record finds him.
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, LA-05) ==
  "firment": {
-  "name": "\"Gabe\" Firment", "office": "U.S. House Candidate (LA-5)",
-  "state": "Louisiana", "district": "5",
-  "heldOffice": "Louisiana State Representative", "heldDistrict": "HD 22",
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "\"Gabe\" Firment",
+  "office": "U.S. Representative",
+  "state": "Louisiana · LA-05",
+  "district": "LA-05",
+  "party": "R",
+  "partyFiled": "Republican",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // LA-5 · Democrat
  "antonio_wilson": {
@@ -68391,13 +69876,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  // Sitting Louisiana SD 22 senator (legis.la.gov roster); the display office stays the candidacy row,
  // so the candidate listings and board are unchanged. heldOffice / heldDistrict name
  // the Louisiana seat held today (as for la_ford), so the Louisiana State record finds him.
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, LA-06) ==
  "blake_miguez": {
-  "name": "Blake Miguez", "office": "U.S. House Candidate (LA-6)",
-  "state": "Louisiana", "district": "6",
-  "heldOffice": "Louisiana State Senator", "heldDistrict": "SD 22",
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Blake Miguez",
+  "office": "U.S. Representative",
+  "state": "Louisiana · LA-06",
+  "district": "LA-06",
+  "party": "R",
+  "partyFiled": "Republican",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // LA-6 · Democrat
  "chauna_banks": {
@@ -68465,12 +69961,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  },
  // Maine — https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/2026%20General%20Candidate%20List%20-%20FINAL.xlsx
  // U.S. Senate · D
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Senator, Maine) ==
  "troy_jackson": {
-  "name": "Troy D. Jackson", "office": "U.S. Senate Candidate",
+  "name": "Troy D. Jackson",
+  "office": "U.S. Senator",
   "state": "Maine",
-  "party": "D", "partyFiled": "D", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "D",
+  "partyFiled": "D",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // Governor · D
  "hannah_pingree": {
@@ -68513,12 +70020,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // ME-2 · R
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, ME-02) ==
  "paul_lepage": {
-  "name": "Paul R. LePage", "office": "U.S. House Candidate (ME-2)",
-  "state": "Maine", "district": "2",
-  "party": "R", "partyFiled": "R", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Paul R. LePage",
+  "office": "U.S. Representative",
+  "state": "Maine · ME-02",
+  "district": "ME-02",
+  "party": "R",
+  "partyFiled": "R",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // Maryland — https://elections.maryland.gov/elections/2026/general_candidates/2026_GG_attorneygeneral_candidatelist.csv
  // Governor · Green
@@ -68596,13 +70115,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  // MD-5 · Democratic
  // Sitting Maryland State Delegate (HD 23); the display office stays the candidacy row. heldOffice / heldDistrict
  // name the seat held (as for the Louisiana crossovers in #1907), so the State record finds them.
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, MD-05) ==
  "adrian_boafo": {
-  "name": "Adrian Boafo", "office": "U.S. House Candidate (MD-5)",
-  "state": "Maryland", "district": "5",
-  "heldOffice": "Maryland State Delegate", "heldDistrict": "HD 23",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Adrian Boafo",
+  "office": "U.S. Representative",
+  "state": "Maryland · MD-05",
+  "district": "MD-05",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // MD-5 · Republican
  "chris_chaffee": {
@@ -68702,12 +70232,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // MA-6 · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, MA-06) ==
  "dan_koh": {
-  "name": "Dan Koh", "office": "U.S. House Candidate (MA-6)",
-  "state": "Massachusetts", "district": "6",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Dan Koh",
+  "office": "U.S. Representative",
+  "state": "Massachusetts · MA-06",
+  "district": "MA-06",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // MA-6 · Republican
  "micah_jones": {
@@ -68743,13 +70285,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  },
  // Michigan — https://mi-boe.entellitrak.com/etk-mi-boe-prod/page.request.do?page=page.miboePublicReport&electionType=GEN&electionYear=2026
  // U.S. Senate · Democratic Party
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Senator, Michigan) ==
  "abdul_el_sayed": {
-  "name": "Abdul El-Sayed", "office": "U.S. Senate Candidate",
+  "name": "Abdul El-Sayed",
+  "office": "U.S. Senator",
   "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Abdul_El-Sayed_meet-and-greet_by_Conlan_Houston_5_(cropped).jpg?width=500",
   "state": "Michigan",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // U.S. Senate · U.S. Taxpayers Party
  "tim_long": {
@@ -69004,11 +70557,12 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  // MI-4 · Democratic Party
  // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
  // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, MI-04) ==
  "sean_mccann": {
   "name": "Sean McCann",
-  "office": "Former Michigan State Senator",
-  "state": "Michigan",
-  "district": "SD 19",
+  "office": "U.S. Representative",
+  "state": "Michigan · MI-04",
+  "district": "MI-04",
   "party": "D",
   "candidate": false,
   "score": null,
@@ -69017,7 +70571,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "pending": 0,
   "icon": "🏛",
   "issues": [],
-  "termEnd": "2026-12-31"
+  "termStart": "2027-01-03"
  },
  // MI-4 · Green Party
  "shafina_barnett": {
@@ -69108,12 +70662,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // MI-7 · Democratic Party
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, MI-07) ==
  "william_lawrence": {
-  "name": "William Lawrence", "office": "U.S. House Candidate (MI-7)",
-  "state": "Michigan", "district": "7",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "William Lawrence",
+  "office": "U.S. Representative",
+  "state": "Michigan · MI-07",
+  "district": "MI-07",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // MI-8 · Libertarian Party
  "mia_pettus": {
@@ -69196,12 +70762,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // MI-10 · Democratic Party
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, MI-10) ==
  "christina_hines": {
-  "name": "Christina Bertrand Hines", "office": "U.S. House Candidate (MI-10)",
-  "state": "Michigan", "district": "10",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Christina Bertrand Hines",
+  "office": "U.S. Representative",
+  "state": "Michigan · MI-10",
+  "district": "MI-10",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // MI-10 · Green Party
  "kwabena_nkromo": {
@@ -69302,11 +70880,12 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  // MI-13 · Democratic Party
  // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
  // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, MI-13) ==
  "donavan_mckinney": {
   "name": "Donavan McKinney",
-  "office": "Former Michigan State Representative",
-  "state": "Michigan",
-  "district": "HD 11",
+  "office": "U.S. Representative",
+  "state": "Michigan · MI-13",
+  "district": "MI-13",
   "party": "D",
   "candidate": false,
   "score": null,
@@ -69315,7 +70894,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "pending": 0,
   "icon": "🏛",
   "issues": [],
-  "termEnd": "2026-12-31"
+  "termStart": "2027-01-03"
  },
  // MI-13 · Green Party
  "raelyn_light": {
@@ -69415,12 +70994,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // MN-1 · Democratic-Farmer-Labor
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, MN-01) ==
  "jake_johnson": {
-  "name": "Jake Johnson", "office": "U.S. House Candidate (MN-1)",
-  "state": "Minnesota", "district": "1",
-  "party": "D", "partyFiled": "Democratic-Farmer-Labor", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jake Johnson",
+  "office": "U.S. Representative",
+  "state": "Minnesota · MN-01",
+  "district": "MN-01",
+  "party": "D",
+  "partyFiled": "Democratic-Farmer-Labor",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // MN-2 · Republican
  "eric_pratt": {
@@ -69431,12 +71022,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // MN-2 · Democratic-Farmer-Labor
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, MN-02) ==
  "matt_little": {
-  "name": "Matt Little", "office": "U.S. House Candidate (MN-2)",
-  "state": "Minnesota", "district": "2",
-  "party": "D", "partyFiled": "Democratic-Farmer-Labor", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Matt Little",
+  "office": "U.S. Representative",
+  "state": "Minnesota · MN-02",
+  "district": "MN-02",
+  "party": "D",
+  "partyFiled": "Democratic-Farmer-Labor",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // MN-3 · Republican
  "tyler_bass": {
@@ -69496,13 +71099,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  },
  // Mississippi — https://sos.ms.gov/content/CandidateQualifying/default.aspx
  // U.S. Senate · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Senator, Mississippi) ==
  "scott_colom": {
-  "name": "Scott Colom", "office": "U.S. Senate Candidate",
+  "name": "Scott Colom",
+  "office": "U.S. Senator",
   "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Scott_Colom_and_Tammy_Baldwin_in_November_2026_(cropped).jpg?width=500",
   "state": "Mississippi",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // MS-1 · Democratic
  "cliff_johnson": {
@@ -69578,12 +71192,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // MO-2 · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, MO-02) ==
  "fred_wellman": {
-  "name": "Fred Wellman", "office": "U.S. House Candidate (MO-2)",
-  "state": "Missouri", "district": "2",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Fred Wellman",
+  "office": "U.S. Representative",
+  "state": "Missouri · MO-02",
+  "district": "MO-02",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // MO-3 · Democratic
  "bethany_mann": {
@@ -69642,12 +71268,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // MO-6 · Republican
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, MO-06) ==
  "chris_stigall": {
-  "name": "Chris Stigall", "office": "U.S. House Candidate (MO-6)",
-  "state": "Missouri", "district": "6",
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Chris Stigall",
+  "office": "U.S. Representative",
+  "state": "Missouri · MO-06",
+  "district": "MO-06",
+  "party": "R",
+  "partyFiled": "Republican",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // MO-6 · Democratic
  "josh_smead": {
@@ -69699,12 +71337,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // U.S. Senate · Republican
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Senator, Montana) ==
  "kurt_alme": {
-  "name": "Kurt Alme", "office": "U.S. Senate Candidate",
+  "name": "Kurt Alme",
+  "office": "U.S. Senator",
   "state": "Montana",
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "R",
+  "partyFiled": "Republican",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // MT-1 · Republican
  "aaron_flint": {
@@ -69723,12 +71372,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // MT-1 · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, MT-01) ==
  "sam_forstag": {
-  "name": "Sam Forstag", "office": "U.S. House Candidate (MT-1)",
-  "state": "Montana", "district": "1",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Sam Forstag",
+  "office": "U.S. Representative",
+  "state": "Montana · MT-01",
+  "district": "MT-01",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // MT-2 · Democratic
  "brian_miller": {
@@ -69844,12 +71505,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // NE-2 · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, NE-02) ==
  "denise_powell": {
-  "name": "Denise Powell", "office": "U.S. House Candidate (NE-2)",
-  "state": "Nebraska", "district": "2",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Denise Powell",
+  "office": "U.S. Representative",
+  "state": "Nebraska · NE-02",
+  "district": "NE-02",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // NE-2 · Libertarian
  "eric_foreman": {
@@ -69973,12 +71646,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // NV-2 · Democratic Party
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, NV-02) ==
  "teresa_benitez_thompson": {
-  "name": "Teresa Francisca Benitez-Thompson", "office": "U.S. House Candidate (NV-2)",
-  "state": "Nevada", "district": "2",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Teresa Francisca Benitez-Thompson",
+  "office": "U.S. Representative",
+  "state": "Nevada · NV-02",
+  "district": "NV-02",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // NV-3 · Independent American Party
  "jon_kamerath": {
@@ -70038,12 +71723,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // NJ-2 · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, NJ-02) ==
  "zack_mullock": {
-  "name": "Zack Mullock", "office": "U.S. House Candidate (NJ-2)",
-  "state": "New Jersey", "district": "2",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Zack Mullock",
+  "office": "U.S. Representative",
+  "state": "New Jersey · NJ-02",
+  "district": "NJ-02",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // NJ-3 · Republican
  "michael_mcguire": {
@@ -70094,12 +71791,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // NJ-7 · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, NJ-07) ==
  "rebecca_bennett": {
-  "name": "Rebecca Bennett", "office": "U.S. House Candidate (NJ-7)",
-  "state": "New Jersey", "district": "7",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Rebecca Bennett",
+  "office": "U.S. Representative",
+  "state": "New Jersey · NJ-07",
+  "district": "NJ-07",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // NJ-7 · STOP ISRAEL'S GENOCIDE
  "seamus_otoole": {
@@ -70158,12 +71867,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // NJ-12 · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, NJ-12) ==
  "adam_hamawy": {
-  "name": "Adam Hamawy", "office": "U.S. House Candidate (NJ-12)",
-  "state": "New Jersey", "district": "12",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Adam Hamawy",
+  "office": "U.S. Representative",
+  "state": "New Jersey · NJ-12",
+  "district": "NJ-12",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // NJ-12 · Green Party
  "andres_jinete": {
@@ -70336,12 +72057,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // NY-7 · Democratic, Working Families
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, NY-07) ==
  "claire_valdez": {
-  "name": "Claire Valdez", "office": "U.S. House Candidate (NY-7)",
-  "state": "New York", "district": "7",
-  "party": "D", "partyFiled": "Democratic, Working Families", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Claire Valdez",
+  "office": "U.S. Representative",
+  "state": "New York · NY-07",
+  "district": "NY-07",
+  "party": "D",
+  "partyFiled": "Democratic, Working Families",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // NY-7 · Republican, Conservative
  "melvin_rivera": {
@@ -70376,12 +72109,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // NY-10 · Democratic, Working Families
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, NY-10) ==
  "brad_lander": {
-  "name": "Brad Lander", "office": "U.S. House Candidate (NY-10)",
-  "state": "New York", "district": "10",
-  "party": "D", "partyFiled": "Democratic, Working Families", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Brad Lander",
+  "office": "U.S. Representative",
+  "state": "New York · NY-10",
+  "district": "NY-10",
+  "party": "D",
+  "partyFiled": "Democratic, Working Families",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // NY-10 · Republican, Conservative
  "jennifer_moore": {
@@ -70416,12 +72161,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // NY-12 · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, NY-12) ==
  "micah_lasher": {
-  "name": "Micah C. Lasher", "office": "U.S. House Candidate (NY-12)",
-  "state": "New York", "district": "12",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Micah C. Lasher",
+  "office": "U.S. Representative",
+  "state": "New York · NY-12",
+  "district": "NY-12",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // NY-12 · For All of Us
  "wilneida_negron": {
@@ -70432,12 +72189,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // NY-13 · Democratic, Working Families
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, NY-13) ==
  "darializa_chevalier": {
-  "name": "Darializa Avila Chevalier", "office": "U.S. House Candidate (NY-13)",
-  "state": "New York", "district": "13",
-  "party": "D", "partyFiled": "Democratic, Working Families", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Darializa Avila Chevalier",
+  "office": "U.S. Representative",
+  "state": "New York · NY-13",
+  "district": "NY-13",
+  "party": "D",
+  "partyFiled": "Democratic, Working Families",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // NY-13 · Republican
  "jomo_williams": {
@@ -70496,12 +72265,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // NY-17 · Democratic, Working Families
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, NY-17) ==
  "cait_conley": {
-  "name": "Cait Conley", "office": "U.S. House Candidate (NY-17)",
-  "state": "New York", "district": "17",
-  "party": "D", "partyFiled": "Democratic, Working Families", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Cait Conley",
+  "office": "U.S. Representative",
+  "state": "New York · NY-17",
+  "district": "NY-17",
+  "party": "D",
+  "partyFiled": "Democratic, Working Families",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // NY-18 · Republican, Conservative
  "jackie_auringer": {
@@ -70528,12 +72309,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // NY-21 · Republican, Taxpayer Rights
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, NY-21) ==
  "anthony_constantino": {
-  "name": "Anthony Constantino", "office": "U.S. House Candidate (NY-21)",
-  "state": "New York", "district": "21",
-  "party": "R", "partyFiled": "Republican, Taxpayer Rights", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Anthony Constantino",
+  "office": "U.S. Representative",
+  "state": "New York · NY-21",
+  "district": "NY-21",
+  "party": "R",
+  "partyFiled": "Republican, Taxpayer Rights",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // NY-21 · Democratic
  "blake_gendebien": {
@@ -70602,13 +72395,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // U.S. Senate · DEM
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Senator, North Carolina) ==
  "roy_cooper": {
-  "name": "Roy Cooper", "office": "U.S. Senate Candidate",
+  "name": "Roy Cooper",
+  "office": "U.S. Senator",
   "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Roy_Cooper_in_November_2023_(cropped2).jpg/500px-Roy_Cooper_in_November_2023_(cropped2).jpg",
   "state": "North Carolina",
-  "party": "D", "partyFiled": "DEM", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "D",
+  "partyFiled": "DEM",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // NC-1 · REP
  "laurie_buckhout": {
@@ -70652,12 +72456,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // NC-3 · DEM
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, NC-03) ==
  "raymond_smith": {
-  "name": "Raymond Smith", "office": "U.S. House Candidate (NC-3)",
-  "state": "North Carolina", "district": "3",
-  "party": "D", "partyFiled": "DEM", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Raymond Smith",
+  "office": "U.S. Representative",
+  "state": "North Carolina · NC-03",
+  "district": "NC-03",
+  "party": "D",
+  "partyFiled": "DEM",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // NC-4 · LIB
  "guy_meilleur": {
@@ -70676,12 +72492,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // NC-5 · DEM
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, NC-05) ==
  "chuck_hubbard": {
-  "name": "Chuck Hubbard", "office": "U.S. House Candidate (NC-5)",
-  "state": "North Carolina", "district": "5",
-  "party": "D", "partyFiled": "DEM", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Chuck Hubbard",
+  "office": "U.S. Representative",
+  "state": "North Carolina · NC-05",
+  "district": "NC-05",
+  "party": "D",
+  "partyFiled": "DEM",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // NC-5 · LIB
  "robert_luffman": {
@@ -70692,12 +72520,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // NC-6 · DEM
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, NC-06) ==
  "cyril_jefferson": {
-  "name": "Cyril Jefferson", "office": "U.S. House Candidate (NC-6)",
-  "state": "North Carolina", "district": "6",
-  "party": "D", "partyFiled": "DEM", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Cyril Jefferson",
+  "office": "U.S. Representative",
+  "state": "North Carolina · NC-06",
+  "district": "NC-06",
+  "party": "D",
+  "partyFiled": "DEM",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // NC-7 · DEM
  "kimberly_hardy": {
@@ -70732,12 +72572,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // NC-9 · DEM
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, NC-09) ==
  "richard_ojeda": {
-  "name": "Richard N. Ojeda II", "office": "U.S. House Candidate (NC-9)",
-  "state": "North Carolina", "district": "9",
-  "party": "D", "partyFiled": "DEM", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Richard N. Ojeda II",
+  "office": "U.S. Representative",
+  "state": "North Carolina · NC-09",
+  "district": "NC-09",
+  "party": "D",
+  "partyFiled": "DEM",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // NC-10 · DEM
  "ashley_bell": {
@@ -70756,12 +72608,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // NC-11 · DEM
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, NC-11) ==
  "jamie_ager": {
-  "name": "Jamie Ager", "office": "U.S. House Candidate (NC-11)",
-  "state": "North Carolina", "district": "11",
-  "party": "D", "partyFiled": "DEM", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jamie Ager",
+  "office": "U.S. Representative",
+  "state": "North Carolina · NC-11",
+  "district": "NC-11",
+  "party": "D",
+  "partyFiled": "DEM",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // NC-11 · REP
  "jennifer_balkcom": {
@@ -70788,12 +72652,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // NC-13 · DEM
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, NC-13) ==
  "paul_barringer": {
-  "name": "Paul Barringer", "office": "U.S. House Candidate (NC-13)",
-  "state": "North Carolina", "district": "13",
-  "party": "D", "partyFiled": "DEM", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Paul Barringer",
+  "office": "U.S. Representative",
+  "state": "North Carolina · NC-13",
+  "district": "NC-13",
+  "party": "D",
+  "partyFiled": "DEM",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // NC-13 · LIB
  "steven_swinton": {
@@ -70804,12 +72680,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // NC-14 · DEM
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, NC-14) ==
  "lakesha_womack": {
-  "name": "Lakesha Womack", "office": "U.S. House Candidate (NC-14)",
-  "state": "North Carolina", "district": "14",
-  "party": "D", "partyFiled": "DEM", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Lakesha Womack",
+  "office": "U.S. Representative",
+  "state": "North Carolina · NC-14",
+  "district": "NC-14",
+  "party": "D",
+  "partyFiled": "DEM",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // North Dakota — https://vip.sos.nd.gov/candidatelist.aspx?eid=348
  // Attorney General · Democratic-NPL
@@ -71194,12 +73082,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  },
  // South Carolina — https://vrems.scvotes.sc.gov/Candidate/CandidateSearch?electionId=22596
  // U.S. Senate · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Senator, South Carolina) ==
  "annie_andrews": {
-  "name": "Annie Andrews", "office": "U.S. Senate Candidate",
+  "name": "Annie Andrews",
+  "office": "U.S. Senator",
   "state": "South Carolina",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // U.S. Senate · Republican
  // ══ Identity-only office correction — already-seated catch-up, Dec 2026 ═══════
@@ -71211,14 +73110,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  // 2026 (Congressional Record, Jul. 14, 2026, Daily Digest D701 and S3918).
  // Appointed senators count as sitting once sworn; she remains in office until
  // the 120th Congress convenes. This row is no longer a candidate row.
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Senator, South Carolina) ==
  "darline_graham": {
-  "name": "Darline Graham", "office": "U.S. Senator",
+  "name": "Darline Graham",
+  "office": "Former U.S. Senator",
   "photo": "https://bioguide.congress.gov/bioguide/photo/G/G000608.jpg",
   "state": "South Carolina",
   "party": "R",
   "termStart": "2026-07-13",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // Governor · Democratic
  // Sitting South Carolina State Representative (HD 52); the display office stays the candidacy row. heldOffice / heldDistrict
@@ -71280,12 +73186,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // SC-1 · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, SC-01) ==
  "nancy_lacore": {
-  "name": "Nancy Lacore", "office": "U.S. House Candidate (SC-1)",
-  "state": "South Carolina", "district": "1",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Nancy Lacore",
+  "office": "U.S. Representative",
+  "state": "South Carolina · SC-01",
+  "district": "SC-01",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // SC-2 · Workers
  "dayna_smith": {
@@ -71346,13 +73264,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  // SC-5 · Republican
  // Sitting South Carolina State Senator (SD 5); the display office stays the candidacy row. heldOffice / heldDistrict
  // name the seat held (as for the Louisiana crossovers in #1907), so the State record finds them.
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, SC-05) ==
  "wes_climer": {
-  "name": "Wes Climer", "office": "U.S. House Candidate (SC-5)",
-  "state": "South Carolina", "district": "5",
-  "heldOffice": "South Carolina State Senator", "heldDistrict": "SD 5",
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Wes Climer",
+  "office": "U.S. Representative",
+  "state": "South Carolina · SC-05",
+  "district": "SC-05",
+  "party": "R",
+  "partyFiled": "Republican",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // SC-6 · Republican
  "john_peterson": {
@@ -71645,20 +73574,44 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // TN-4 · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, TN-04) ==
  "victoria_broderick": {
-  "name": "Victoria Broderick", "office": "U.S. House Candidate (TN-4)",
-  "state": "Tennessee", "district": "4",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Victoria Broderick",
+  "office": "U.S. Representative",
+  "state": "Tennessee · TN-04",
+  "district": "TN-04",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // TN-5 · Republican
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, TN-05) ==
  "charlie_hatcher": {
-  "name": "Charlie Hatcher", "office": "U.S. House Candidate (TN-5)",
-  "state": "Tennessee", "district": "5",
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Charlie Hatcher",
+  "office": "U.S. Representative",
+  "state": "Tennessee · TN-05",
+  "district": "TN-05",
+  "party": "R",
+  "partyFiled": "Republican",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // TN-5 · Democratic
  "chaz_molder": {
@@ -71701,12 +73654,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // TN-6 · Republican
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, TN-06) ==
  "johnny_garrett": {
-  "name": "Johnny Garrett", "office": "Tennessee State Representative",
-  "state": "Tennessee", "district": "HD 45",
-  "party": "R", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Johnny Garrett",
+  "office": "U.S. Representative",
+  "state": "Tennessee · TN-06",
+  "district": "TN-06",
+  "party": "R",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // TN-6 · Democratic
  "mike_croley": {
@@ -71797,12 +73759,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // TN-9 · Republican
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, TN-09) ==
  "brent_taylor": {
-  "name": "Brent Taylor", "office": "Tennessee State Senator",
-  "state": "Tennessee", "district": "SD 31",
-  "party": "R", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Brent Taylor",
+  "office": "U.S. Representative",
+  "state": "Tennessee · TN-09",
+  "district": "TN-09",
+  "party": "R",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // TN-9 · Independent
  "dennis_clark": {
@@ -71830,13 +73801,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  },
  // Texas — https://www.sos.state.tx.us/elections/forms/2026-ballot-cert.pdf
  // U.S. Senate · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Senator, Texas) ==
  "james_talarico": {
-  "name": "James Talarico", "office": "U.S. Senate Candidate",
+  "name": "James Talarico",
+  "office": "U.S. Senator",
   "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/James_Talarico_Press_Conference_(cropped).jpg/500px-James_Talarico_Press_Conference_(cropped).jpg",
   "state": "Texas",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // Governor · Democratic
  "gina_hinojosa": {
@@ -71919,12 +73901,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // TX-2 · Republican
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, TX-02) ==
  "steve_toth": {
-  "name": "Steve Toth", "office": "U.S. House Candidate (TX-2)",
-  "state": "Texas", "district": "2",
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Steve Toth",
+  "office": "U.S. Representative",
+  "state": "Texas · TX-02",
+  "district": "TX-02",
+  "party": "R",
+  "partyFiled": "Republican",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // TX-3 · Democratic
  "evan_hunt": {
@@ -71975,12 +73969,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // TX-8 · Republican
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, TX-08) ==
  "jessica_steinmann": {
-  "name": "Jessica Hart Steinmann", "office": "U.S. House Candidate (TX-8)",
-  "state": "Texas", "district": "8",
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jessica Hart Steinmann",
+  "office": "U.S. Representative",
+  "state": "Texas · TX-08",
+  "district": "TX-08",
+  "party": "R",
+  "partyFiled": "Republican",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // TX-8 · Democratic
  "laura_jones": {
@@ -71999,12 +74005,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // TX-9 · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, TX-09) ==
  "leticia_gutierrez": {
-  "name": "Leticia Gutierrez", "office": "U.S. House Candidate (TX-9)",
-  "state": "Texas", "district": "9",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Leticia Gutierrez",
+  "office": "U.S. Representative",
+  "state": "Texas · TX-09",
+  "district": "TX-09",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // TX-10 · Democratic
  "caitlin_rourk": {
@@ -72015,12 +74033,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // TX-10 · Republican
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, TX-10) ==
  "chris_gober": {
-  "name": "Chris Gober", "office": "U.S. House Candidate (TX-10)",
-  "state": "Texas", "district": "10",
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Chris Gober",
+  "office": "U.S. Representative",
+  "state": "Texas · TX-10",
+  "district": "TX-10",
+  "party": "R",
+  "partyFiled": "Republican",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // TX-11 · Democratic
  "claire_reynolds": {
@@ -72055,12 +74085,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // TX-15 · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, TX-15) ==
  "bobby_pulido": {
-  "name": "Bobby Pulido", "office": "U.S. House Candidate (TX-15)",
-  "state": "Texas", "district": "15",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Bobby Pulido",
+  "office": "U.S. Representative",
+  "state": "Texas · TX-15",
+  "district": "TX-15",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // TX-16 · Republican
  "adam_bauman": {
@@ -72095,12 +74137,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // TX-19 · Republican
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, TX-19) ==
  "tom_sell": {
-  "name": "Tom Sell", "office": "U.S. House Candidate (TX-19)",
-  "state": "Texas", "district": "19",
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Tom Sell",
+  "office": "U.S. Representative",
+  "state": "Texas · TX-19",
+  "district": "TX-19",
+  "party": "R",
+  "partyFiled": "Republican",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // TX-20 · Republican
  "edgardo_baez": {
@@ -72119,12 +74173,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // TX-21 · Republican
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, TX-21) ==
  "mark_teixeira": {
-  "name": "Mark Teixeira", "office": "U.S. House Candidate (TX-21)",
-  "state": "Texas", "district": "21",
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Mark Teixeira",
+  "office": "U.S. Representative",
+  "state": "Texas · TX-21",
+  "district": "TX-21",
+  "party": "R",
+  "partyFiled": "Republican",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // TX-22 · Democratic
  "marquette_scott": {
@@ -72135,12 +74201,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // TX-22 · Republican
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, TX-22) ==
  "trever_nehls": {
-  "name": "Trever Nehls", "office": "U.S. House Candidate (TX-22)",
-  "state": "Texas", "district": "22",
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Trever Nehls",
+  "office": "U.S. Representative",
+  "state": "Texas · TX-22",
+  "district": "TX-22",
+  "party": "R",
+  "partyFiled": "Republican",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // TX-23 · Independent
  "ben_mendoza": {
@@ -72159,12 +74237,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // TX-23 · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, TX-23) ==
  "katy_stout": {
-  "name": "Katy Padilla Stout", "office": "U.S. House Candidate (TX-23)",
-  "state": "Texas", "district": "23",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Katy Padilla Stout",
+  "office": "U.S. Representative",
+  "state": "Texas · TX-23",
+  "district": "TX-23",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // TX-24 · Democratic
  "kevin_burge": {
@@ -72239,12 +74329,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // TX-30 · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, TX-30) ==
  "frederick_haynes": {
-  "name": "Frederick D. Haynes III", "office": "U.S. House Candidate (TX-30)",
-  "state": "Texas", "district": "30",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Frederick D. Haynes III",
+  "office": "U.S. Representative",
+  "state": "Texas · TX-30",
+  "district": "TX-30",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // TX-31 · Green
  "greg_stoker": {
@@ -72271,21 +74373,45 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // TX-32 · Republican
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, TX-32) ==
  "jace_yarbrough": {
-  "name": "Jace Yarbrough", "office": "U.S. House Candidate (TX-32)",
-  "state": "Texas", "district": "32",
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jace Yarbrough",
+  "office": "U.S. Representative",
+  "state": "Texas · TX-32",
+  "district": "TX-32",
+  "party": "R",
+  "partyFiled": "Republican",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // TX-33 · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, TX-33) ==
  "colin_allred": {
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/A000376.jpg",
-  "name": "Colin Allred", "office": "U.S. House Candidate (TX-33)",
-  "state": "Texas", "district": "33",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Colin Allred",
+  "office": "U.S. Representative",
+  "state": "Texas · TX-33",
+  "district": "TX-33",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // TX-33 · Republican
  "patrick_gillespie": {
@@ -72320,12 +74446,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // TX-35 · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, TX-35) ==
  "johnny_garcia": {
-  "name": "Johnny C. Garcia", "office": "U.S. House Candidate (TX-35)",
-  "state": "Texas", "district": "35",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Johnny C. Garcia",
+  "office": "U.S. Representative",
+  "state": "Texas · TX-35",
+  "district": "TX-35",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // TX-36 · Democratic
  "rhonda_hart": {
@@ -72352,12 +74490,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // TX-38 · Republican
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, TX-38) ==
  "jon_bonck": {
-  "name": "Jon Bonck", "office": "U.S. House Candidate (TX-38)",
-  "state": "Texas", "district": "38",
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jon Bonck",
+  "office": "U.S. Representative",
+  "state": "Texas · TX-38",
+  "district": "TX-38",
+  "party": "R",
+  "partyFiled": "Republican",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // TX-38 · Democratic
  "melissa_mcdonough": {
@@ -72458,21 +74608,45 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // VA-1 · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, VA-01) ==
  "shannon_taylor": {
-  "name": "Shannon L. Taylor", "office": "U.S. House Candidate (VA-1)",
-  "state": "Virginia", "district": "1",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Shannon L. Taylor",
+  "office": "U.S. Representative",
+  "state": "Virginia · VA-01",
+  "district": "VA-01",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // VA-2 · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, VA-02) ==
  "elaine_luria": {
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/L000591.jpg",
-  "name": "Elaine G. Luria", "office": "U.S. House Candidate (VA-2)",
-  "state": "Virginia", "district": "2",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Elaine G. Luria",
+  "office": "U.S. Representative",
+  "state": "Virginia · VA-02",
+  "district": "VA-02",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // VA-3 · Republican
  "edwin_rivera": {
@@ -72636,12 +74810,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // WA-4 · REPUBLICAN
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, WA-04) ==
  "amanda_mckinney": {
-  "name": "Amanda McKinney", "office": "U.S. House Candidate (WA-4)",
-  "state": "Washington", "district": "4",
-  "party": "R", "partyFiled": "REPUBLICAN", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Amanda McKinney",
+  "office": "U.S. Representative",
+  "state": "Washington · WA-04",
+  "district": "WA-04",
+  "party": "R",
+  "partyFiled": "REPUBLICAN",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // WA-4 · DEMOCRATIC
  "john_duresky": {
@@ -72750,12 +74936,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // WI-1 · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, WI-01) ==
  "mitchell_berman": {
-  "name": "Mitchell Berman", "office": "U.S. House Candidate (WI-1)",
-  "state": "Wisconsin", "district": "1",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Mitchell Berman",
+  "office": "U.S. Representative",
+  "state": "Wisconsin · WI-01",
+  "district": "WI-01",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // WI-3 · Independent
  "alexander_kent": {
@@ -72766,12 +74964,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // WI-3 · Democratic
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, WI-03) ==
  "rebecca_cooke": {
-  "name": "Rebecca Cooke", "office": "U.S. House Candidate (WI-3)",
-  "state": "Wisconsin", "district": "3",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Rebecca Cooke",
+  "office": "U.S. Representative",
+  "state": "Wisconsin · WI-03",
+  "district": "WI-03",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // WI-3 · Independent
  "rustin_provance": {
@@ -72846,12 +75056,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // WI-7 · Republican
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, WI-07) ==
  "michael_alfonso": {
-  "name": "Michael Alfonso", "office": "U.S. House Candidate (WI-7)",
-  "state": "Wisconsin", "district": "7",
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Michael Alfonso",
+  "office": "U.S. Representative",
+  "state": "Wisconsin · WI-07",
+  "district": "WI-07",
+  "party": "R",
+  "partyFiled": "Republican",
+  "candidate": false,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-03"
  },
  // WI-8 · Democratic
  "rick_crosson": {
@@ -72899,12 +75121,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // WY-AL · Republican
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Representative, WY-AL) ==
  "chuck_gray": {
-  "name": "Chuck Gray", "office": "Secretary of State",
-  "state": "Wyoming",
-  "party": "R", "partyFiled": "Republican", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Chuck Gray",
+  "office": "U.S. Representative",
+  "state": "Wyoming · WY-AL",
+  "party": "R",
+  "partyFiled": "Republican",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "district": "WY-AL",
+  "termStart": "2027-01-03"
  },
  // WY-AL · Democratic
  "lisa_kinney": {
@@ -73309,29 +75541,43 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
 // unitedstates/congress-legislators dataset; governor.virginia.gov for Virginia.
 // GA-13 · Democrat · Bioguide B001328 — elected Aug. 25, 2026 to fill the vacancy
 // left by the death of David Scott (Apr. 22, 2026); sworn Sept. 1, 2026.
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Representative, GA-13) ==
  "everton_blair_jr": {
-  "name": "Everton Blair Jr.", "office": "U.S. Representative",
+  "name": "Everton Blair Jr.",
+  "office": "Former U.S. Representative",
   "photo": "https://bioguide.congress.gov/bioguide/photo/B/B001328.jpg",
   "state": "Georgia · GA-13",
   "district": "GA-13",
   "party": "D",
   "termStart": "2026-09-01",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // Non-voting members of the U.S. House, 119th Congress (sworn Jan. 3, 2025).
  // Profiles only: the Voting Record roster (db/vr-roster-admitted.json) still
  // leaves delegates and the Resident Commissioner out, as federal roster r1 decided.
  // DC-AL · Democrat · Bioguide N000147
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Delegate, DC-AL) ==
  "eleanor_holmes_norton": {
-  "name": "Eleanor Holmes Norton", "office": "U.S. Delegate",
+  "name": "Eleanor Holmes Norton",
+  "office": "Former U.S. Delegate",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/N000147.jpg",
   "state": "District of Columbia",
   "district": "DC-AL",
   "party": "D",
   "termStart": "2025-01-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // PR-AL · Democrat · Bioguide H001103 — Puerto Rico's Resident Commissioner
  "pablo_jose_hernandez": {
@@ -73345,26 +75591,40 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // VI-AL · Democrat · Bioguide P000610
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Delegate, VI-AL) ==
  "stacey_plaskett": {
-  "name": "Stacey E. Plaskett", "office": "U.S. Delegate",
+  "name": "Stacey E. Plaskett",
+  "office": "Former U.S. Delegate",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/P000610.jpg",
   "state": "U.S. Virgin Islands",
   "district": "VI-AL",
   "party": "D",
   "termStart": "2025-01-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // GU-AL · Republican · Bioguide M001219
+ // == 120th Congress changeover, Jan. 3, 2027 (outgoing U.S. Delegate, GU-AL) ==
  "james_moylan": {
-  "name": "James C. Moylan", "office": "U.S. Delegate",
+  "name": "James C. Moylan",
+  "office": "Former U.S. Delegate",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/M001219.jpg",
   "state": "Guam",
   "district": "GU-AL",
   "party": "R",
   "termStart": "2025-01-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2027-01-03"
  },
  // AS-AL · Republican · Bioguide R000600
  "aumua_amata": {
@@ -79986,6 +82246,52 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  "malone_ok": {"name":"Tegan Malone","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 95","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
  "brown_ok": {"name":"Herschel Brown","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 99","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
  "gilmore_ok": {"name":"Chaunte Gilmore","office":"Oklahoma State Representative","state":"Oklahoma","district":"District 100","candidate":false,"score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]}
+,
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Delegate, DC-AL) ==
+ "robert_white_dc": {
+  "name": "Robert White, Jr.",
+  "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/W000835.jpg",
+  "office": "U.S. Delegate",
+  "state": "District of Columbia",
+  "district": "DC-AL",
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "termStart": "2027-01-03",
+  "issues": []
+ },
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Delegate, GU-AL) ==
+ "alicia_garrido_limtiaco": {
+  "name": "Alicia Garrido Limtiaco",
+  "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/L000608.jpg",
+  "office": "U.S. Delegate",
+  "state": "Guam",
+  "district": "GU-AL",
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "termStart": "2027-01-03",
+  "issues": []
+ },
+ // == 120th Congress changeover, Jan. 3, 2027 (incoming U.S. Delegate, VI-AL) ==
+ "janelle_sarauw": {
+  "name": "Janelle K. Sarauw",
+  "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/S001236.jpg",
+  "office": "U.S. Delegate",
+  "state": "U.S. Virgin Islands",
+  "district": "VI-AL",
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "termStart": "2027-01-03",
+  "issues": []
+ }
 });
 /* Sitting officeholders who are 2026 nominees for a different office (Oct 2026)
    Each key is the person's existing roster id; the row above it is untouched.

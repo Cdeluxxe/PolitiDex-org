@@ -2967,18 +2967,18 @@
   to = "/district-al-us-senate-britt.html"
   status = 200
 
-# U.S. Senate - Tommy Tuberville — tommy_tuberville
+# U.S. Senate - Barry Moore — barry_moore
 [[redirects]]
-  from = "/district/al-us-senate-tommy_tuberville"
-  to = "/district-al-us-senate-tommy_tuberville.html"
+  from = "/district/al-us-senate-barry_moore"
+  to = "/district-al-us-senate-barry_moore.html"
   status = 200
 [[redirects]]
-  from = "/district/al-us-senate-tommy_tuberville/"
-  to = "/district-al-us-senate-tommy_tuberville.html"
+  from = "/district/al-us-senate-barry_moore/"
+  to = "/district-al-us-senate-barry_moore.html"
   status = 200
 [[redirects]]
-  from = "/district/al-us-senate-tommy_tuberville.html"
-  to = "/district-al-us-senate-tommy_tuberville.html"
+  from = "/district/al-us-senate-barry_moore.html"
+  to = "/district-al-us-senate-barry_moore.html"
   status = 200
 
 # Alaska's At-Large Congressional District — U.S. House join
@@ -3009,18 +3009,18 @@
   to = "/district-ak-us-senate-murkowski.html"
   status = 200
 
-# U.S. Senate - Dan Sullivan — dan_sullivan
+# U.S. Senate - Mary Peltola — mary_peltola
 [[redirects]]
-  from = "/district/ak-us-senate-dan_sullivan"
-  to = "/district-ak-us-senate-dan_sullivan.html"
+  from = "/district/ak-us-senate-mary_peltola"
+  to = "/district-ak-us-senate-mary_peltola.html"
   status = 200
 [[redirects]]
-  from = "/district/ak-us-senate-dan_sullivan/"
-  to = "/district-ak-us-senate-dan_sullivan.html"
+  from = "/district/ak-us-senate-mary_peltola/"
+  to = "/district-ak-us-senate-mary_peltola.html"
   status = 200
 [[redirects]]
-  from = "/district/ak-us-senate-dan_sullivan.html"
-  to = "/district-ak-us-senate-dan_sullivan.html"
+  from = "/district/ak-us-senate-mary_peltola.html"
+  to = "/district-ak-us-senate-mary_peltola.html"
   status = 200
 
 # Arizona's 1st Congressional District — U.S. House join
@@ -3793,6 +3793,20 @@
   to = "/district-ca-cd-33.html"
   status = 200
 
+# California's 34th Congressional District — U.S. House join
+[[redirects]]
+  from = "/district/ca-cd-34"
+  to = "/district-ca-cd-34.html"
+  status = 200
+[[redirects]]
+  from = "/district/ca-cd-34/"
+  to = "/district-ca-cd-34.html"
+  status = 200
+[[redirects]]
+  from = "/district/ca-cd-34.html"
+  to = "/district-ca-cd-34.html"
+  status = 200
+
 # California's 35th Congressional District — U.S. House join
 [[redirects]]
   from = "/district/ca-cd-35"
@@ -4169,6 +4183,20 @@
 [[redirects]]
   from = "/district/co-cd-3.html"
   to = "/district-co-cd-3.html"
+  status = 200
+
+# Colorado's 4th Congressional District — U.S. House join
+[[redirects]]
+  from = "/district/co-cd-4"
+  to = "/district-co-cd-4.html"
+  status = 200
+[[redirects]]
+  from = "/district/co-cd-4/"
+  to = "/district-co-cd-4.html"
+  status = 200
+[[redirects]]
+  from = "/district/co-cd-4.html"
+  to = "/district-co-cd-4.html"
   status = 200
 
 # Colorado's 5th Congressional District — U.S. House join
@@ -4743,6 +4771,20 @@
 [[redirects]]
   from = "/district/fl-house-19.html"
   to = "/district-fl-cd-19.html"
+  status = 200
+
+# Florida's 20th Congressional District — U.S. House join
+[[redirects]]
+  from = "/district/fl-cd-20"
+  to = "/district-fl-cd-20.html"
+  status = 200
+[[redirects]]
+  from = "/district/fl-cd-20/"
+  to = "/district-fl-cd-20.html"
+  status = 200
+[[redirects]]
+  from = "/district/fl-cd-20.html"
+  to = "/district-fl-cd-20.html"
   status = 200
 
 # Florida's 21st Congressional District — U.S. House join
@@ -5529,20 +5571,6 @@
   to = "/district-il-cd-17.html"
   status = 200
 
-# U.S. Senate - Dick Durbin — durbin
-[[redirects]]
-  from = "/district/il-us-senate-durbin"
-  to = "/district-il-us-senate-durbin.html"
-  status = 200
-[[redirects]]
-  from = "/district/il-us-senate-durbin/"
-  to = "/district-il-us-senate-durbin.html"
-  status = 200
-[[redirects]]
-  from = "/district/il-us-senate-durbin.html"
-  to = "/district-il-us-senate-durbin.html"
-  status = 200
-
 # U.S. Senate - Tammy Duckworth — duckworth
 [[redirects]]
   from = "/district/il-us-senate-duckworth"
@@ -5555,6 +5583,20 @@
 [[redirects]]
   from = "/district/il-us-senate-duckworth.html"
   to = "/district-il-us-senate-duckworth.html"
+  status = 200
+
+# U.S. Senate - Juliana Stratton — juliana_stratton
+[[redirects]]
+  from = "/district/il-us-senate-juliana_stratton"
+  to = "/district-il-us-senate-juliana_stratton.html"
+  status = 200
+[[redirects]]
+  from = "/district/il-us-senate-juliana_stratton/"
+  to = "/district-il-us-senate-juliana_stratton.html"
+  status = 200
+[[redirects]]
+  from = "/district/il-us-senate-juliana_stratton.html"
+  to = "/district-il-us-senate-juliana_stratton.html"
   status = 200
 
 # Indiana's 1st Congressional District — U.S. House join
@@ -5781,18 +5823,18 @@
   to = "/district-ia-us-senate-grassley.html"
   status = 200
 
-# U.S. Senate - Joni Ernst — ernst
+# U.S. Senate - Josh Turek — josh_turek
 [[redirects]]
-  from = "/district/ia-us-senate-ernst"
-  to = "/district-ia-us-senate-ernst.html"
+  from = "/district/ia-us-senate-josh_turek"
+  to = "/district-ia-us-senate-josh_turek.html"
   status = 200
 [[redirects]]
-  from = "/district/ia-us-senate-ernst/"
-  to = "/district-ia-us-senate-ernst.html"
+  from = "/district/ia-us-senate-josh_turek/"
+  to = "/district-ia-us-senate-josh_turek.html"
   status = 200
 [[redirects]]
-  from = "/district/ia-us-senate-ernst.html"
-  to = "/district-ia-us-senate-ernst.html"
+  from = "/district/ia-us-senate-josh_turek.html"
+  to = "/district-ia-us-senate-josh_turek.html"
   status = 200
 
 # Kansas's 1st Congressional District — U.S. House join
@@ -5851,20 +5893,6 @@
   to = "/district-ks-cd-4.html"
   status = 200
 
-# U.S. Senate - Roger Marshall — roger_marshall
-[[redirects]]
-  from = "/district/ks-us-senate-roger_marshall"
-  to = "/district-ks-us-senate-roger_marshall.html"
-  status = 200
-[[redirects]]
-  from = "/district/ks-us-senate-roger_marshall/"
-  to = "/district-ks-us-senate-roger_marshall.html"
-  status = 200
-[[redirects]]
-  from = "/district/ks-us-senate-roger_marshall.html"
-  to = "/district-ks-us-senate-roger_marshall.html"
-  status = 200
-
 # U.S. Senate - Jerry Moran — jerry_moran
 [[redirects]]
   from = "/district/ks-us-senate-jerry_moran"
@@ -5877,6 +5905,20 @@
 [[redirects]]
   from = "/district/ks-us-senate-jerry_moran.html"
   to = "/district-ks-us-senate-jerry_moran.html"
+  status = 200
+
+# U.S. Senate - Adam Hamilton — adam_hamilton
+[[redirects]]
+  from = "/district/ks-us-senate-adam_hamilton"
+  to = "/district-ks-us-senate-adam_hamilton.html"
+  status = 200
+[[redirects]]
+  from = "/district/ks-us-senate-adam_hamilton/"
+  to = "/district-ks-us-senate-adam_hamilton.html"
+  status = 200
+[[redirects]]
+  from = "/district/ks-us-senate-adam_hamilton.html"
+  to = "/district-ks-us-senate-adam_hamilton.html"
   status = 200
 
 # Kentucky's 1st Congressional District — U.S. House join
@@ -5949,6 +5991,20 @@
   to = "/district-ky-cd-3.html"
   status = 200
 
+# Kentucky's 4th Congressional District — U.S. House join
+[[redirects]]
+  from = "/district/ky-cd-4"
+  to = "/district-ky-cd-4.html"
+  status = 200
+[[redirects]]
+  from = "/district/ky-cd-4/"
+  to = "/district-ky-cd-4.html"
+  status = 200
+[[redirects]]
+  from = "/district/ky-cd-4.html"
+  to = "/district-ky-cd-4.html"
+  status = 200
+
 # Kentucky's 5th Congressional District — U.S. House join
 [[redirects]]
   from = "/district/ky-cd-5"
@@ -5977,20 +6033,6 @@
   to = "/district-ky-cd-6.html"
   status = 200
 
-# U.S. Senate - Mitch McConnell — mcconnell
-[[redirects]]
-  from = "/district/ky-us-senate-mcconnell"
-  to = "/district-ky-us-senate-mcconnell.html"
-  status = 200
-[[redirects]]
-  from = "/district/ky-us-senate-mcconnell/"
-  to = "/district-ky-us-senate-mcconnell.html"
-  status = 200
-[[redirects]]
-  from = "/district/ky-us-senate-mcconnell.html"
-  to = "/district-ky-us-senate-mcconnell.html"
-  status = 200
-
 # U.S. Senate - Rand Paul — rand_paul
 [[redirects]]
   from = "/district/ky-us-senate-rand_paul"
@@ -6003,6 +6045,20 @@
 [[redirects]]
   from = "/district/ky-us-senate-rand_paul.html"
   to = "/district-ky-us-senate-rand_paul.html"
+  status = 200
+
+# U.S. Senate - Andy Barr — andy_barr
+[[redirects]]
+  from = "/district/ky-us-senate-andy_barr"
+  to = "/district-ky-us-senate-andy_barr.html"
+  status = 200
+[[redirects]]
+  from = "/district/ky-us-senate-andy_barr/"
+  to = "/district-ky-us-senate-andy_barr.html"
+  status = 200
+[[redirects]]
+  from = "/district/ky-us-senate-andy_barr.html"
+  to = "/district-ky-us-senate-andy_barr.html"
   status = 200
 
 # Louisiana's 1st Congressional District — U.S. House join
@@ -6131,18 +6187,18 @@
   to = "/district-la-us-senate-kennedy_john.html"
   status = 200
 
-# U.S. Senate - Bill Cassidy — cassidy
+# U.S. Senate - Julia Letlow — julia_letlow
 [[redirects]]
-  from = "/district/la-us-senate-cassidy"
-  to = "/district-la-us-senate-cassidy.html"
+  from = "/district/la-us-senate-julia_letlow"
+  to = "/district-la-us-senate-julia_letlow.html"
   status = 200
 [[redirects]]
-  from = "/district/la-us-senate-cassidy/"
-  to = "/district-la-us-senate-cassidy.html"
+  from = "/district/la-us-senate-julia_letlow/"
+  to = "/district-la-us-senate-julia_letlow.html"
   status = 200
 [[redirects]]
-  from = "/district/la-us-senate-cassidy.html"
-  to = "/district-la-us-senate-cassidy.html"
+  from = "/district/la-us-senate-julia_letlow.html"
+  to = "/district-la-us-senate-julia_letlow.html"
   status = 200
 
 # Maine's 1st Congressional District — U.S. House join
@@ -6173,20 +6229,6 @@
   to = "/district-me-cd-2.html"
   status = 200
 
-# U.S. Senate - Susan Collins — collins
-[[redirects]]
-  from = "/district/me-us-senate-collins"
-  to = "/district-me-us-senate-collins.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-us-senate-collins/"
-  to = "/district-me-us-senate-collins.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-us-senate-collins.html"
-  to = "/district-me-us-senate-collins.html"
-  status = 200
-
 # U.S. Senate - Angus King — angus_king
 [[redirects]]
   from = "/district/me-us-senate-angus_king"
@@ -6199,6 +6241,20 @@
 [[redirects]]
   from = "/district/me-us-senate-angus_king.html"
   to = "/district-me-us-senate-angus_king.html"
+  status = 200
+
+# U.S. Senate - Troy D. Jackson — troy_jackson
+[[redirects]]
+  from = "/district/me-us-senate-troy_jackson"
+  to = "/district-me-us-senate-troy_jackson.html"
+  status = 200
+[[redirects]]
+  from = "/district/me-us-senate-troy_jackson/"
+  to = "/district-me-us-senate-troy_jackson.html"
+  status = 200
+[[redirects]]
+  from = "/district/me-us-senate-troy_jackson.html"
+  to = "/district-me-us-senate-troy_jackson.html"
   status = 200
 
 # Maryland's 1st Congressional District — U.S. House join
@@ -6817,18 +6873,18 @@
   to = "/district-mi-us-senate-slotkin.html"
   status = 200
 
-# U.S. Senate - Gary Peters — peters
+# U.S. Senate - Abdul El-Sayed — abdul_el_sayed
 [[redirects]]
-  from = "/district/mi-us-senate-peters"
-  to = "/district-mi-us-senate-peters.html"
+  from = "/district/mi-us-senate-abdul_el_sayed"
+  to = "/district-mi-us-senate-abdul_el_sayed.html"
   status = 200
 [[redirects]]
-  from = "/district/mi-us-senate-peters/"
-  to = "/district-mi-us-senate-peters.html"
+  from = "/district/mi-us-senate-abdul_el_sayed/"
+  to = "/district-mi-us-senate-abdul_el_sayed.html"
   status = 200
 [[redirects]]
-  from = "/district/mi-us-senate-peters.html"
-  to = "/district-mi-us-senate-peters.html"
+  from = "/district/mi-us-senate-abdul_el_sayed.html"
+  to = "/district-mi-us-senate-abdul_el_sayed.html"
   status = 200
 
 # Minnesota's 1st Congressional District — U.S. House join
@@ -6943,6 +6999,20 @@
   to = "/district-mn-cd-8.html"
   status = 200
 
+# U.S. Senate - Peggy Flanagan — peggy_flanagan
+[[redirects]]
+  from = "/district/mn-us-senate-peggy_flanagan"
+  to = "/district-mn-us-senate-peggy_flanagan.html"
+  status = 200
+[[redirects]]
+  from = "/district/mn-us-senate-peggy_flanagan/"
+  to = "/district-mn-us-senate-peggy_flanagan.html"
+  status = 200
+[[redirects]]
+  from = "/district/mn-us-senate-peggy_flanagan.html"
+  to = "/district-mn-us-senate-peggy_flanagan.html"
+  status = 200
+
 # U.S. Senate - Amy Klobuchar — klobuchar
 [[redirects]]
   from = "/district/mn-us-senate-klobuchar"
@@ -6955,20 +7025,6 @@
 [[redirects]]
   from = "/district/mn-us-senate-klobuchar.html"
   to = "/district-mn-us-senate-klobuchar.html"
-  status = 200
-
-# U.S. Senate - Tina Smith — tina_smith
-[[redirects]]
-  from = "/district/mn-us-senate-tina_smith"
-  to = "/district-mn-us-senate-tina_smith.html"
-  status = 200
-[[redirects]]
-  from = "/district/mn-us-senate-tina_smith/"
-  to = "/district-mn-us-senate-tina_smith.html"
-  status = 200
-[[redirects]]
-  from = "/district/mn-us-senate-tina_smith.html"
-  to = "/district-mn-us-senate-tina_smith.html"
   status = 200
 
 # Mississippi's 1st Congressional District — U.S. House join
@@ -7041,18 +7097,18 @@
   to = "/district-ms-us-senate-wicker.html"
   status = 200
 
-# U.S. Senate - Cindy Hyde-Smith — hyde_smith
+# U.S. Senate - Scott Colom — scott_colom
 [[redirects]]
-  from = "/district/ms-us-senate-hyde_smith"
-  to = "/district-ms-us-senate-hyde_smith.html"
+  from = "/district/ms-us-senate-scott_colom"
+  to = "/district-ms-us-senate-scott_colom.html"
   status = 200
 [[redirects]]
-  from = "/district/ms-us-senate-hyde_smith/"
-  to = "/district-ms-us-senate-hyde_smith.html"
+  from = "/district/ms-us-senate-scott_colom/"
+  to = "/district-ms-us-senate-scott_colom.html"
   status = 200
 [[redirects]]
-  from = "/district/ms-us-senate-hyde_smith.html"
-  to = "/district-ms-us-senate-hyde_smith.html"
+  from = "/district/ms-us-senate-scott_colom.html"
+  to = "/district-ms-us-senate-scott_colom.html"
   status = 200
 
 # Missouri's 1st Congressional District — U.S. House join
@@ -7265,18 +7321,18 @@
   to = "/district-mt-us-senate-sheehy.html"
   status = 200
 
-# U.S. Senate - Steve Daines — daines
+# U.S. Senate - Kurt Alme — kurt_alme
 [[redirects]]
-  from = "/district/mt-us-senate-daines"
-  to = "/district-mt-us-senate-daines.html"
+  from = "/district/mt-us-senate-kurt_alme"
+  to = "/district-mt-us-senate-kurt_alme.html"
   status = 200
 [[redirects]]
-  from = "/district/mt-us-senate-daines/"
-  to = "/district-mt-us-senate-daines.html"
+  from = "/district/mt-us-senate-kurt_alme/"
+  to = "/district-mt-us-senate-kurt_alme.html"
   status = 200
 [[redirects]]
-  from = "/district/mt-us-senate-daines.html"
-  to = "/district-mt-us-senate-daines.html"
+  from = "/district/mt-us-senate-kurt_alme.html"
+  to = "/district-mt-us-senate-kurt_alme.html"
   status = 200
 
 # Nebraska's 1st Congressional District — U.S. House join
@@ -7461,20 +7517,6 @@
   to = "/district-nh-cd-2.html"
   status = 200
 
-# U.S. Senate - Jeanne Shaheen — shaheen
-[[redirects]]
-  from = "/district/nh-us-senate-shaheen"
-  to = "/district-nh-us-senate-shaheen.html"
-  status = 200
-[[redirects]]
-  from = "/district/nh-us-senate-shaheen/"
-  to = "/district-nh-us-senate-shaheen.html"
-  status = 200
-[[redirects]]
-  from = "/district/nh-us-senate-shaheen.html"
-  to = "/district-nh-us-senate-shaheen.html"
-  status = 200
-
 # U.S. Senate - Maggie Hassan — maggie_hassan
 [[redirects]]
   from = "/district/nh-us-senate-maggie_hassan"
@@ -7487,6 +7529,20 @@
 [[redirects]]
   from = "/district/nh-us-senate-maggie_hassan.html"
   to = "/district-nh-us-senate-maggie_hassan.html"
+  status = 200
+
+# U.S. Senate - Chris Pappas — chris_pappas
+[[redirects]]
+  from = "/district/nh-us-senate-chris_pappas"
+  to = "/district-nh-us-senate-chris_pappas.html"
+  status = 200
+[[redirects]]
+  from = "/district/nh-us-senate-chris_pappas/"
+  to = "/district-nh-us-senate-chris_pappas.html"
+  status = 200
+[[redirects]]
+  from = "/district/nh-us-senate-chris_pappas.html"
+  to = "/district-nh-us-senate-chris_pappas.html"
   status = 200
 
 # New Jersey's 1st Congressional District — U.S. House join
@@ -8427,6 +8483,20 @@
   to = "/district-nc-cd-8.html"
   status = 200
 
+# North Carolina's 9th Congressional District — U.S. House join
+[[redirects]]
+  from = "/district/nc-cd-9"
+  to = "/district-nc-cd-9.html"
+  status = 200
+[[redirects]]
+  from = "/district/nc-cd-9/"
+  to = "/district-nc-cd-9.html"
+  status = 200
+[[redirects]]
+  from = "/district/nc-cd-9.html"
+  to = "/district-nc-cd-9.html"
+  status = 200
+
 # North Carolina's 10th Congressional District — U.S. House join
 [[redirects]]
   from = "/district/nc-cd-10"
@@ -8511,18 +8581,18 @@
   to = "/district-nc-us-senate-ted_budd.html"
   status = 200
 
-# U.S. Senate - Thom Tillis — tillis
+# U.S. Senate - Roy Cooper — roy_cooper
 [[redirects]]
-  from = "/district/nc-us-senate-tillis"
-  to = "/district-nc-us-senate-tillis.html"
+  from = "/district/nc-us-senate-roy_cooper"
+  to = "/district-nc-us-senate-roy_cooper.html"
   status = 200
 [[redirects]]
-  from = "/district/nc-us-senate-tillis/"
-  to = "/district-nc-us-senate-tillis.html"
+  from = "/district/nc-us-senate-roy_cooper/"
+  to = "/district-nc-us-senate-roy_cooper.html"
   status = 200
 [[redirects]]
-  from = "/district/nc-us-senate-tillis.html"
-  to = "/district-nc-us-senate-tillis.html"
+  from = "/district/nc-us-senate-roy_cooper.html"
+  to = "/district-nc-us-senate-roy_cooper.html"
   status = 200
 
 # North Dakota's At-Large Congressional District — U.S. House join
@@ -9589,18 +9659,18 @@
   to = "/district-sc-us-senate-tim_scott.html"
   status = 200
 
-# U.S. Senate - Darline Graham — darline_graham
+# U.S. Senate - Annie Andrews — annie_andrews
 [[redirects]]
-  from = "/district/sc-us-senate-darline_graham"
-  to = "/district-sc-us-senate-darline_graham.html"
+  from = "/district/sc-us-senate-annie_andrews"
+  to = "/district-sc-us-senate-annie_andrews.html"
   status = 200
 [[redirects]]
-  from = "/district/sc-us-senate-darline_graham/"
-  to = "/district-sc-us-senate-darline_graham.html"
+  from = "/district/sc-us-senate-annie_andrews/"
+  to = "/district-sc-us-senate-annie_andrews.html"
   status = 200
 [[redirects]]
-  from = "/district/sc-us-senate-darline_graham.html"
-  to = "/district-sc-us-senate-darline_graham.html"
+  from = "/district/sc-us-senate-annie_andrews.html"
+  to = "/district-sc-us-senate-annie_andrews.html"
   status = 200
 
 # South Dakota's At-Large Congressional District — U.S. House join
@@ -10135,6 +10205,20 @@
   to = "/district-tx-cd-22.html"
   status = 200
 
+# Texas's 23rd Congressional District — U.S. House join
+[[redirects]]
+  from = "/district/tx-cd-23"
+  to = "/district-tx-cd-23.html"
+  status = 200
+[[redirects]]
+  from = "/district/tx-cd-23/"
+  to = "/district-tx-cd-23.html"
+  status = 200
+[[redirects]]
+  from = "/district/tx-cd-23.html"
+  to = "/district-tx-cd-23.html"
+  status = 200
+
 # Texas's 24th Congressional District — U.S. House join
 [[redirects]]
   from = "/district/tx-cd-24"
@@ -10317,6 +10401,20 @@
   to = "/district-tx-cd-34.html"
   status = 200
 
+# Texas's 35th Congressional District — U.S. House join
+[[redirects]]
+  from = "/district/tx-cd-35"
+  to = "/district-tx-cd-35.html"
+  status = 200
+[[redirects]]
+  from = "/district/tx-cd-35/"
+  to = "/district-tx-cd-35.html"
+  status = 200
+[[redirects]]
+  from = "/district/tx-cd-35.html"
+  to = "/district-tx-cd-35.html"
+  status = 200
+
 # Texas's 36th Congressional District — U.S. House join
 [[redirects]]
   from = "/district/tx-cd-36"
@@ -10343,20 +10441,6 @@
 [[redirects]]
   from = "/district/tx-house-36.html"
   to = "/district-tx-cd-36.html"
-  status = 200
-
-# Texas's 37th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/tx-cd-37"
-  to = "/district-tx-cd-37.html"
-  status = 200
-[[redirects]]
-  from = "/district/tx-cd-37/"
-  to = "/district-tx-cd-37.html"
-  status = 200
-[[redirects]]
-  from = "/district/tx-cd-37.html"
-  to = "/district-tx-cd-37.html"
   status = 200
 
 # Texas's 38th Congressional District — U.S. House join
@@ -10387,18 +10471,18 @@
   to = "/district-tx-us-senate-cruz.html"
   status = 200
 
-# U.S. Senate - John Cornyn — john_cornyn
+# U.S. Senate - James Talarico — james_talarico
 [[redirects]]
-  from = "/district/tx-us-senate-john_cornyn"
-  to = "/district-tx-us-senate-john_cornyn.html"
+  from = "/district/tx-us-senate-james_talarico"
+  to = "/district-tx-us-senate-james_talarico.html"
   status = 200
 [[redirects]]
-  from = "/district/tx-us-senate-john_cornyn/"
-  to = "/district-tx-us-senate-john_cornyn.html"
+  from = "/district/tx-us-senate-james_talarico/"
+  to = "/district-tx-us-senate-james_talarico.html"
   status = 200
 [[redirects]]
-  from = "/district/tx-us-senate-john_cornyn.html"
-  to = "/district-tx-us-senate-john_cornyn.html"
+  from = "/district/tx-us-senate-james_talarico.html"
+  to = "/district-tx-us-senate-james_talarico.html"
   status = 200
 
 # Vermont's At-Large Congressional District — U.S. House join
@@ -11087,18 +11171,18 @@
   to = "/district-wy-us-senate-barrasso.html"
   status = 200
 
-# U.S. Senate - Cynthia Lummis — lummis
+# U.S. Senate - Harriet M. Hageman — harriet_hageman
 [[redirects]]
-  from = "/district/wy-us-senate-lummis"
-  to = "/district-wy-us-senate-lummis.html"
+  from = "/district/wy-us-senate-harriet_hageman"
+  to = "/district-wy-us-senate-harriet_hageman.html"
   status = 200
 [[redirects]]
-  from = "/district/wy-us-senate-lummis/"
-  to = "/district-wy-us-senate-lummis.html"
+  from = "/district/wy-us-senate-harriet_hageman/"
+  to = "/district-wy-us-senate-harriet_hageman.html"
   status = 200
 [[redirects]]
-  from = "/district/wy-us-senate-lummis.html"
-  to = "/district-wy-us-senate-lummis.html"
+  from = "/district/wy-us-senate-harriet_hageman.html"
+  to = "/district-wy-us-senate-harriet_hageman.html"
   status = 200
 
 # Governor - Kay Ivey — kay_ivey
@@ -33765,34 +33849,6 @@
 [[redirects]]
   from = "/district/tn-hd-14.html"
   to = "/district-tn-hd-14.html"
-  status = 200
-
-# Tennessee House District 45 — johnny_garrett
-[[redirects]]
-  from = "/district/tn-hd-45"
-  to = "/district-tn-hd-45.html"
-  status = 200
-[[redirects]]
-  from = "/district/tn-hd-45/"
-  to = "/district-tn-hd-45.html"
-  status = 200
-[[redirects]]
-  from = "/district/tn-hd-45.html"
-  to = "/district-tn-hd-45.html"
-  status = 200
-
-# Tennessee Senate District 31 — brent_taylor
-[[redirects]]
-  from = "/district/tn-sd-31"
-  to = "/district-tn-sd-31.html"
-  status = 200
-[[redirects]]
-  from = "/district/tn-sd-31/"
-  to = "/district-tn-sd-31.html"
-  status = 200
-[[redirects]]
-  from = "/district/tn-sd-31.html"
-  to = "/district-tn-sd-31.html"
   status = 200
 
 # Tennessee House District 86 — justin_pearson

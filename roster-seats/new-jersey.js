@@ -7,12 +7,12 @@
   'use strict';
   var T = window.PDX_SEAT_ROSTER = window.PDX_SEAT_ROSTER || {};
   var rows = {
+    "adam_hamawy": {"name":"Adam Hamawy","office":"U.S. Representative","state":"New Jersey · NJ-12","district":"NJ-12","party":"D"},
     "amato_nj": {"name":"Carmen F. Amato Jr.","office":"New Jersey State Senator","state":"New Jersey","district":"LD 9"},
     "analilia_mejia": {"name":"Analilia Mejia","office":"U.S. Representative","state":"New Jersey · NJ-11","party":"D"},
     "andy_kim": {"name":"Andy Kim","office":"U.S. Senator","state":"New Jersey","party":"D"},
     "anthony_bucco": {"name":"Anthony Bucco","office":"New Jersey State Senator","state":"New Jersey","district":"LD 25","party":"R"},
     "beach_nj": {"name":"James Beach","office":"New Jersey State Senator","state":"New Jersey","district":"LD 6"},
-    "bonnie_watson_coleman": {"name":"Bonnie Watson Coleman","office":"U.S. Representative","state":"New Jersey · NJ-12","party":"D"},
     "booker": {"name":"Cory Booker","office":"U.S. Senator","state":"New Jersey","party":"D"},
     "bramnick_nj": {"name":"Jon M. Bramnick","office":"New Jersey State Senator","state":"New Jersey","district":"LD 21"},
     "burgess_nj": {"name":"Renee C. Burgess","office":"New Jersey State Senator","state":"New Jersey","district":"LD 28"},
@@ -28,7 +28,6 @@
     "henry_nj": {"name":"Owen Henry","office":"New Jersey State Senator","state":"New Jersey","district":"LD 12"},
     "herbert_conaway": {"name":"Herbert C. Conaway, Jr.","office":"U.S. Representative","state":"New Jersey · NJ-03","party":"D"},
     "holzapfel_nj": {"name":"James W. Holzapfel","office":"New Jersey State Senator","state":"New Jersey","district":"LD 10"},
-    "jefferson_van_drew": {"name":"Jefferson Van Drew","office":"U.S. Representative","state":"New Jersey · NJ-02","party":"R"},
     "johnson_nj": {"name":"Gordon M. Johnson","office":"New Jersey State Senator","state":"New Jersey","district":"LD 37"},
     "josh_gottheimer": {"name":"Josh Gottheimer","office":"U.S. Representative","state":"New Jersey","district":"NJ-5","party":"D"},
     "lagana_nj": {"name":"Joseph A. Lagana","office":"New Jersey State Senator","state":"New Jersey","district":"LD 38"},
@@ -44,6 +43,7 @@
     "pallone": {"name":"Frank Pallone","office":"House Energy & Commerce Ranking Member","state":"New Jersey","district":"NJ-6","party":"D"},
     "pennacchio_nj": {"name":"Joseph Pennacchio","office":"New Jersey State Senator","state":"New Jersey","district":"LD 26"},
     "polistina_nj": {"name":"Vincent J. Polistina","office":"New Jersey State Senator","state":"New Jersey","district":"LD 2"},
+    "rebecca_bennett": {"name":"Rebecca Bennett","office":"U.S. Representative","state":"New Jersey · NJ-07","district":"NJ-07","party":"D"},
     "robert_menendez": {"name":"Robert Menendez","office":"U.S. Representative","state":"New Jersey · NJ-08","party":"D"},
     "sarlo_nj": {"name":"Paul A. Sarlo","office":"New Jersey State Senator","state":"New Jersey","district":"LD 36"},
     "schepisi_nj": {"name":"Holly T. Schepisi","office":"New Jersey State Senator","state":"New Jersey","district":"LD 39"},
@@ -54,12 +54,12 @@
     "steinhardt_nj": {"name":"Douglas J. Steinhardt","office":"New Jersey State Senator","state":"New Jersey","district":"LD 23"},
     "teresa_ruiz": {"name":"Teresa Ruiz","office":"New Jersey State Senator","state":"New Jersey","district":"LD 29","party":"D"},
     "testa_nj": {"name":"Michael L. Testa Jr.","office":"New Jersey State Senator","state":"New Jersey","district":"LD 1"},
-    "thomas_kean": {"name":"Thomas H. Kean, Jr.","office":"U.S. Representative","state":"New Jersey · NJ-07","party":"R"},
     "timberlake_nj": {"name":"Britnee N. Timberlake","office":"New Jersey State Senator","state":"New Jersey","district":"LD 34"},
     "tiver_nj": {"name":"Latham Tiver","office":"New Jersey State Senator","state":"New Jersey","district":"LD 8"},
     "turner_nj": {"name":"Shirley K. Turner","office":"New Jersey State Senator","state":"New Jersey","district":"LD 15"},
     "vitale_nj": {"name":"Joseph F. Vitale","office":"New Jersey State Senator","state":"New Jersey","district":"LD 19"},
     "wimberly_nj": {"name":"Benjie E. Wimberly","office":"New Jersey State Senator","state":"New Jersey","district":"LD 35"},
+    "zack_mullock": {"name":"Zack Mullock","office":"U.S. Representative","state":"New Jersey · NJ-02","district":"NJ-02","party":"D"},
     "zwicker_nj": {"name":"Andrew Zwicker","office":"New Jersey State Senator","state":"New Jersey","district":"LD 16"}
   };
   for (var k in rows) { if (Object.prototype.hasOwnProperty.call(rows, k) && !T[k]) T[k] = rows[k]; }

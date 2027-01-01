@@ -44,7 +44,6 @@
     "lange_nv": {"name":"Roberta Lange","office":"Nevada State Senator","state":"Nevada","district":"SD 7"},
     "lisa_cole_nv": {"name":"Lisa Cole","office":"Nevada State Assembly Member","state":"Nevada","district":"HD 4"},
     "marilyn_dondero_loop": {"name":"Marilyn Dondero Loop","office":"Nevada State Senator","state":"Nevada","district":"SD 8","party":"D"},
-    "mark_amodei": {"name":"Mark E. Amodei","office":"U.S. Representative","state":"Nevada · NV-02","party":"R"},
     "marzola_nv": {"name":"Elaine Marzola","office":"Nevada State Assembly Member","state":"Nevada","district":"HD 21"},
     "miller_nv": {"name":"Brittney Miller","office":"Nevada State Assembly Member","state":"Nevada","district":"HD 5"},
     "moore_nv": {"name":"Cinthia Moore","office":"Nevada State Assembly Member","state":"Nevada","district":"HD 11"},
@@ -68,6 +67,7 @@
     "steven_horsford": {"name":"Steven Horsford","office":"U.S. Representative","state":"Nevada · NV-04","party":"D"},
     "susie_lee": {"name":"Susie Lee","office":"U.S. Representative","state":"Nevada · NV-03","party":"D"},
     "taylor_nv": {"name":"Angie Taylor","office":"Nevada State Senator","state":"Nevada","district":"SD 15"},
+    "teresa_benitez_thompson": {"name":"Teresa Francisca Benitez-Thompson","office":"U.S. Representative","state":"Nevada · NV-02","district":"NV-02","party":"D"},
     "torres_fossett_nv": {"name":"Selena Torres-Fossett","office":"Nevada State Assembly Member","state":"Nevada","district":"HD 3"},
     "yeager_nv": {"name":"Steve Yeager","office":"Nevada State Assembly Member","state":"Nevada","district":"HD 9"}
   };
