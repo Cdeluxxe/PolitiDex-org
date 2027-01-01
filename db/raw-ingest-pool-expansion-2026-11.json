@@ -6,8 +6,8 @@
   "newly_elected": 88,
   "new_pages": 1771,
   "new_issue_pairs": 3308,
-  "existing_pages_with_extra_pairs": 144,
-  "existing_extra_pairs": 515,
+  "existing_pages_with_extra_pairs": 145,
+  "existing_extra_pairs": 516,
   "newly_elected_federal_with_pairs": 13,
   "tier2_pages": 33,
   "tier2_by_class": {
@@ -25596,6 +25596,11 @@
     "israel_support"
    ]
   },
+  "cox": {
+   "https://governor.utah.gov/press/news-release-gov-cox-unveils-operation-gigawatt": [
+    "energy_production"
+   ]
+  },
   "james_talarico": {
    "https://jamestalarico.com/issue/health-care": [
     "healthcare",
@@ -27010,7 +27015,7 @@
   "cori_bush": 3,
   "cortez_masto": 1,
   "cotton": 1,
-  "cox": 1,
+  "cox": 2,
   "crockett": 1,
   "cruz": 1,
   "curtis": 1,

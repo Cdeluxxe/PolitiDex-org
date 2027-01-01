@@ -7,6 +7,11 @@
 // (#:~:text=...) ONLY when the URL is a full-text HTML bill page and a clean
 // section, title, or division citation is present.
 
+const UTAH_ENROLLED_XML = /^https:\/\/le\.utah\.gov\/(?:~\d{4}(?:S\d+)?\/bills\/xmlEnrolled|Session\/\d{4}(?:S\d+)?\/bills\/enrolled)\/[HS][A-Z]*\d+\.xml$/i;
+export function isUtahEnrolledXml(url) {
+  return UTAH_ENROLLED_XML.test(String(url || "").trim().split("#")[0].split("?")[0]);
+}
+
 export function isBillTextUrl(url) {
   const u = String(url || "").trim();
   if (!/^https:\/\//i.test(u)) return false;
