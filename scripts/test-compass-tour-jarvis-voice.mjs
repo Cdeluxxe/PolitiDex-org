@@ -120,7 +120,7 @@ async function browserChecks() {
     check("handoff is NOT spoken by browser speechSynthesis", !st.spoken.some((t) => /AI guide for/.test(t)), JSON.stringify(st.spoken));
     check("no browser speechSynthesis voice is used anywhere in intro → handoff → tour", st.spoken.length === 0, JSON.stringify(st.spoken));
     check("four-tab tour follows the handoff with the male neural tour clips", iRec > iHand && ["tour-ballot.mp3", "tour-people.mp3", "tour-district.mp3"].every((c) => st.clips.includes(c)), JSON.stringify(seq));
-    check("compact dock pop-up has 3 clean controls (mic + pause + tuck), no redundant voice mute or duplicate talk button", st.dockBtns.length === 3 && st.dockBtns[0] === "mic" && st.dockBtns[1] === "pause" && st.dockBtns[2] === "tuck", JSON.stringify(st.dockBtns));
+    check("compact dock pop-up has 4 clean controls (mic + end session + playback pause/resume + tuck), no redundant voice mute or duplicate talk button", JSON.stringify(st.dockBtns) === JSON.stringify(["mic", "pause", "playback", "tuck"]), JSON.stringify(st.dockBtns));
     const visible = await p.evaluate(() => document.body.innerText);
     check("visible UI text never shows phonetic respelling", !/Polla tuh|Polituh/i.test(visible));
     await ctx.close();
@@ -225,9 +225,14 @@ async function browserChecks() {
       window.__ttsPauses = 0;
       // Ensure mic starts unmuted
       if (api.micMuted()) api.toggleMicMuted();
+      const playsBeforeSpeak = window.__andrewPlays.length;
       api.speak("Compass is speaking a full explanation about government transparency and voting records.");
-      await new Promise((r) => setTimeout(r, 180));
       const andrewSpeaking = () => Array.from([]).length === 0 && window.__andrewEl ? (!window.__andrewEl.paused && !window.__andrewEl.ended) : false;
+      // Wait until the reply is actually playing; an acknowledgement may finish first.
+      const speakDeadline = Date.now() + 10000;
+      while (Date.now() < speakDeadline && !(api.getState() === "speaking" && (window.speechSynthesis.speaking || (window.__andrewPlays.length > playsBeforeSpeak && andrewSpeaking())))) {
+        await new Promise((r) => setTimeout(r, 50));
+      }
       const stateBeforeMute = api.getState();
       const speakingBeforeMute = window.speechSynthesis.speaking || andrewSpeaking(); // fix #4: replies play Andrew audio
       // Mute the user's mic while Compass is speaking!

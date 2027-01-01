@@ -187,9 +187,9 @@
   // it. `split` covers both ways the comparison can refuse to resolve: a stated
   // Mixed, or a record that ran both ways.
   var CUES = {
-    aligns:       { key: 'aligns', label: 'Aligns', tone: 'agree',
+    aligns:       { key: 'aligns', label: 'Backed up', tone: 'agree',
       note: 'Their stated position and the direction of their formal record point the same way.' },
-    cuts_against: { key: 'cuts_against', label: 'Cuts against', tone: 'tension',
+    cuts_against: { key: 'cuts_against', label: 'Contradicts', tone: 'tension',
       note: 'Their stated position and the direction of their formal record point opposite ways.' },
     split:        { key: 'split', label: 'Split', tone: 'mixed',
       note: 'One side of this is mixed, so the two cannot be said to agree or disagree.' },
@@ -363,10 +363,10 @@
     { key: 'stance', label: 'With stance',
       title: 'Issues with a stated position of theirs on file.',
       test: function (lf) { return !!lf.said.stated; } },
-    { key: 'cuts', label: 'Cuts against',
+    { key: 'cuts', label: 'Contradicts',
       title: 'Their stated position and their formal record point opposite ways.',
       test: function (lf) { return lf.band === 'cuts_against'; } },
-    { key: 'aligns', label: 'Aligns',
+    { key: 'aligns', label: 'Backed up',
       title: 'Their stated position and their formal record point the same way.',
       test: function (lf) { return lf.band === 'aligns'; } },
     { key: 'only', label: 'Pattern only',

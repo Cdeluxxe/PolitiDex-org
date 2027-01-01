@@ -86,5 +86,23 @@ t("backfill changes only unchanged Pipeline Two summaries", () => {
   assert.ok(rows.some((r) => r[2] === "kweisi_mfume" && r[5] === "Kweisi Mfume wants to update federal privacy laws to protect Americans'' personal information."));
 });
 
+t("titles that begin with a reporting verb state the position without garbling", () => {
+  const omar = buildSummary(
+    { title: "Says DOGE cuts to worker-safety agencies are wasteful, expensive, and harmful for workers", polarity: "oppose", issueKey: "doge" },
+    { name: "Ilhan Omar" }
+  );
+  assert.equal(omar.summary, "Ilhan Omar says DOGE cuts to worker-safety agencies are wasteful, expensive, and harmful for workers.");
+  assert.doesNotMatch(omar.summary, /disagrees that says/);
+  assert.equal(omar.ok, true, JSON.stringify(omar.reasons));
+  const hank = buildSummary(
+    { title: "Criticizes the Supreme Court for not applying an enforceable code of conduct to itself", polarity: "support", issueKey: "scotus_ethics" },
+    { name: "Hank Johnson" }
+  );
+  assert.equal(hank.summary, "Hank Johnson criticizes the Supreme Court for not applying an enforceable code of conduct to itself.");
+  assert.equal(hank.ok, true, JSON.stringify(hank.reasons));
+  assert.equal(buildSummary({ title: "Argues that Congress must reclaim its war powers", polarity: "support" }, { name: "Jane Doe" }).summary, "Jane Doe says Congress must reclaim its war powers.");
+  assert.equal(buildSummary({ title: "Slammed the EPA for rolling back methane rules", polarity: "support" }, { name: "Jane Doe" }).summary, "Jane Doe slams the EPA for rolling back methane rules.");
+});
+
 console.log(String(pass) + " passed, " + String(fail) + " failed");
 process.exit(fail ? 1 : 0);

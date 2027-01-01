@@ -472,6 +472,55 @@
 .pdxtree-nodepct b { font-size: .95rem; font-weight: 800; }
 .pdxtree-root { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin: .4rem 0 .7rem; padding: .7rem .9rem; border: 1px solid rgba(148, 163, 184, .3); border-radius: .7rem; background: rgba(148, 163, 184, .08); color: #eaf2ff; font-weight: 750; }
 
+/* Batch C (item 7, Colt Dec 31 videos): compact the All Issues by Topic
+   header on mobile so the topic list starts in view when Compass opens it. */
+@media (max-width: 520px) {
+  .pdxtree-sec .pdxtree-h { font-size: 1.05rem; margin: 0.2rem 0 0.15rem; }
+  .pdxtree-sec .pdxtree-sub {
+    font-size: 0.74rem;
+    line-height: 1.25;
+    margin: 0 0 0.3rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .pdxtree-sec .pdxtree-find { margin: 0.25rem 0; }
+  .pdxtree-sec .pdxtree-findin { padding-top: 0.4rem; padding-bottom: 0.4rem; }
+  .pdxtree-sec .pdxtree-tally { font-size: 0.7rem; margin: 0.15rem 0; line-height: 1.3; }
+  .pdxtree-sec .pdxtree-filters { gap: 0.25rem; margin: 0.2rem 0; }
+  .pdxtree-sec .pdxtree-filters button,
+  .pdxtree-sec .pdxtree-fchip { padding: 0.22rem 0.5rem; font-size: 0.74rem; min-height: 0; }
+  .pdxtree-sec .pdxtree-sort { margin: 0.15rem 0; }
+  .pdxtree-sec .pdxtree-sort button { padding: 0.2rem 0.5rem; font-size: 0.74rem; min-height: 0; }
+}
+
+@media (max-width: 520px) {
+  .pdxtree-sec .pdxtree-sub { -webkit-line-clamp: 1; }
+  .pdxtree-sec .pdxtree-filters,
+  .pdxtree-sec .pdxtree-sort {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .pdxtree-sec .pdxtree-filters > *,
+  .pdxtree-sec .pdxtree-sort > * { flex: 0 0 auto; }
+  .pdxtree-sec .pdxtree-root { margin: 0.2rem 0 0.3rem; padding: 0.35rem 0.6rem; }
+  .pdxtree-sec .pdxtree-tally { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 0.5rem; white-space: nowrap; }
+}
+
+/* Item 7: on phones the core-topic title was squeezed to a ~37px column
+   ("Eco / nom / y") beside the percentage and issue-count chips. Give the
+   title the row and let the chips wrap under it. */
+@media (max-width: 639px) {
+  .pdxtree-branch > .pdxtree-bface { flex-wrap: wrap; row-gap: .35rem; }
+  .pdxtree .pdxtree-branch > button.pdxtree-bface > span.pdxtree-btitle {
+    flex: 1 1 calc(100% - 1.5rem);
+    min-width: min(12rem, 70%);
+  }
+}
+
 /* ── Data Centers group node (middle layer under Climate & Energy) ───────── */
 .pdxtree-dc { border: 1px solid rgba(46, 204, 113, .28); border-radius: 9px; padding: .25rem .35rem .4rem; background: rgba(46, 204, 113, .04); }
 .pdxtree-dchd { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; color: #d7f5e3; font-size: .74rem; }

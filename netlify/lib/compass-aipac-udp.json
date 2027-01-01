@@ -1,0 +1,195 @@
+{
+ "_generatedBy": "scripts/gen-compass-aipac-udp.mjs",
+ "_note": "United Democracy Project (C00799031) independent expenditures matched to PolitiDex profiles by FEC candidate id, from /api/person-coverage aipacFec. kind refund = a negative net (refund or adjustment), not spending.",
+ "source": "FEC independent expenditures, United Democracy Project (C00799031)",
+ "committee": {
+  "id": "C00799031",
+  "name": "United Democracy Project",
+  "url": "https://www.fec.gov/data/committee/C00799031/"
+ },
+ "asOf": "2026-12-30T17:37:10.345Z",
+ "cycles": [
+  2024,
+  2026
+ ],
+ "profilesChecked": 550,
+ "counts": {
+  "people": 11,
+  "spendingRows": 8,
+  "refundRows": 7
+ },
+ "people": {
+  "dave_min": [
+   {
+    "cycle": 2024,
+    "side": "oppose",
+    "amount": 4615288.76,
+    "count": 23,
+    "kind": "spending",
+    "candidateId": "H4CA47085",
+    "lastDate": "2024-02-29",
+    "fec": "https://www.fec.gov/data/independent-expenditures/?committee_id=C00799031&candidate_id=H4CA47085&two_year_transaction_period=2024"
+   }
+  ],
+  "george_latimer": [
+   {
+    "cycle": 2024,
+    "side": "oppose",
+    "amount": 84325.84,
+    "count": 1,
+    "kind": "spending",
+    "candidateId": "H4NY16087",
+    "lastDate": "2024-06-11",
+    "fec": "https://www.fec.gov/data/independent-expenditures/?committee_id=C00799031&candidate_id=H4NY16087&two_year_transaction_period=2024"
+   },
+   {
+    "cycle": 2024,
+    "side": "support",
+    "amount": 4643836.68,
+    "count": 19,
+    "kind": "spending",
+    "candidateId": "H4NY16087",
+    "lastDate": "2024-06-27",
+    "fec": "https://www.fec.gov/data/independent-expenditures/?committee_id=C00799031&candidate_id=H4NY16087&two_year_transaction_period=2024"
+   }
+  ],
+  "glenn_ivey": [
+   {
+    "cycle": 2024,
+    "side": "support",
+    "amount": -5521.37,
+    "count": 1,
+    "kind": "refund",
+    "candidateId": "H2MD04315",
+    "lastDate": "2023-08-03",
+    "fec": "https://www.fec.gov/data/independent-expenditures/?committee_id=C00799031&candidate_id=H2MD04315&two_year_transaction_period=2024"
+   }
+  ],
+  "haley_stevens": [
+   {
+    "cycle": 2026,
+    "side": "support",
+    "amount": 10517821.3,
+    "count": 26,
+    "kind": "spending",
+    "candidateId": "S6MI00426",
+    "lastDate": "2026-08-03",
+    "fec": "https://www.fec.gov/data/independent-expenditures/?committee_id=C00799031&candidate_id=S6MI00426&two_year_transaction_period=2026"
+   },
+   {
+    "cycle": 2024,
+    "side": "support",
+    "amount": -8943.13,
+    "count": 2,
+    "kind": "refund",
+    "candidateId": "H8MI11254",
+    "lastDate": "2023-08-03",
+    "fec": "https://www.fec.gov/data/independent-expenditures/?committee_id=C00799031&candidate_id=H8MI11254&two_year_transaction_period=2024"
+   }
+  ],
+  "henry_cuellar": [
+   {
+    "cycle": 2024,
+    "side": "support",
+    "amount": -15369.91,
+    "count": 2,
+    "kind": "refund",
+    "candidateId": "H2TX23082",
+    "lastDate": "2023-08-03",
+    "fec": "https://www.fec.gov/data/independent-expenditures/?committee_id=C00799031&candidate_id=H2TX23082&two_year_transaction_period=2024"
+   }
+  ],
+  "jimmy_gomez": [
+   {
+    "cycle": 2026,
+    "side": "support",
+    "amount": -28159.84,
+    "count": 1,
+    "kind": "refund",
+    "candidateId": "H8CA34266",
+    "lastDate": "2025-01-31",
+    "fec": "https://www.fec.gov/data/independent-expenditures/?committee_id=C00799031&candidate_id=H8CA34266&two_year_transaction_period=2026"
+   },
+   {
+    "cycle": 2024,
+    "side": "support",
+    "amount": 1723990.15,
+    "count": 12,
+    "kind": "spending",
+    "candidateId": "H8CA34266",
+    "lastDate": "2024-10-31",
+    "fec": "https://www.fec.gov/data/independent-expenditures/?committee_id=C00799031&candidate_id=H8CA34266&two_year_transaction_period=2024"
+   }
+  ],
+  "kevin_mullin": [
+   {
+    "cycle": 2024,
+    "side": "support",
+    "amount": -86.95,
+    "count": 1,
+    "kind": "refund",
+    "candidateId": "H2CA14162",
+    "lastDate": "2023-08-03",
+    "fec": "https://www.fec.gov/data/independent-expenditures/?committee_id=C00799031&candidate_id=H2CA14162&two_year_transaction_period=2024"
+   }
+  ],
+  "massie": [
+   {
+    "cycle": 2026,
+    "side": "oppose",
+    "amount": 3575107.31,
+    "count": 7,
+    "kind": "spending",
+    "candidateId": "H2KY04121",
+    "lastDate": "2026-05-14",
+    "fec": "https://www.fec.gov/data/independent-expenditures/?committee_id=C00799031&candidate_id=H2KY04121&two_year_transaction_period=2026"
+   },
+   {
+    "cycle": 2024,
+    "side": "oppose",
+    "amount": 319783.3,
+    "count": 2,
+    "kind": "spending",
+    "candidateId": "H2KY04121",
+    "lastDate": "2024-05-22",
+    "fec": "https://www.fec.gov/data/independent-expenditures/?committee_id=C00799031&candidate_id=H2KY04121&two_year_transaction_period=2024"
+   }
+  ],
+  "sarah_elfreth": [
+   {
+    "cycle": 2024,
+    "side": "support",
+    "amount": 4179712.6,
+    "count": 32,
+    "kind": "spending",
+    "candidateId": "H4MD03156",
+    "lastDate": "2024-11-26",
+    "fec": "https://www.fec.gov/data/independent-expenditures/?committee_id=C00799031&candidate_id=H4MD03156&two_year_transaction_period=2024"
+   }
+  ],
+  "shontel_brown": [
+   {
+    "cycle": 2024,
+    "side": "support",
+    "amount": -2632.89,
+    "count": 2,
+    "kind": "refund",
+    "candidateId": "H2OH11169",
+    "lastDate": "2023-08-03",
+    "fec": "https://www.fec.gov/data/independent-expenditures/?committee_id=C00799031&candidate_id=H2OH11169&two_year_transaction_period=2024"
+   }
+  ],
+  "valerie_foushee": [
+   {
+    "cycle": 2024,
+    "side": "support",
+    "amount": -22980.47,
+    "count": 2,
+    "kind": "refund",
+    "candidateId": "H2NC06114",
+    "lastDate": "2023-08-03",
+    "fec": "https://www.fec.gov/data/independent-expenditures/?committee_id=C00799031&candidate_id=H2NC06114&two_year_transaction_period=2024"
+   }
+  ]
+ }
+}

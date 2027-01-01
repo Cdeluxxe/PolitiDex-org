@@ -147,6 +147,8 @@ export const COMPASS_INPAGE_ACTIONS = Object.freeze({
   mandate_team: { page: "/mandate", kind: "click", toggle: true, label: "Involves my picks" },
 
   me_tab: { page: "/me", kind: "click", values: oneOf(Object.keys(COMPASS_ME_TABS)), label: "PersonalDex section" },
+  person_lens: { page: "/p/", kind: "click", values: oneOf(["all", "bundled", "board"]), label: "Word vs Action lens" },
+  person_wva_tier: { page: "/p/", kind: "click", values: oneOf(["contradicted", "mostly_contradicts", "mixed", "mostly_backed", "backed_up"]), label: "Word vs Action issue-by-issue tier tab" },
 
   sunlight_section: {
     page: "/sunlight", kind: "scroll", values: oneOf(Object.keys(COMPASS_SUNLIGHT_SECTIONS)), label: "Sunlight chapter",
@@ -191,7 +193,7 @@ export function validateCompassInpageAction(raw) {
   if (!obj || typeof obj !== "object" || Array.isArray(obj)) return null;
   // Reject anything that smuggles a selector, script, URL or extra target.
   for (const k of Object.keys(obj)) {
-    if (!["id", "action", "value", "zip", "page"].includes(k)) return null;
+    if (!["id", "action", "value", "zip", "page", "state", "status"].includes(k)) return null;
   }
   const id = String(obj.id || obj.action || "").trim().toLowerCase();
   if (!/^[a-z_]{2,40}$/.test(id)) return null;
@@ -222,9 +224,22 @@ export function validateCompassInpageAction(raw) {
     out.value = st;
     return out;
   }
-  const hit = spec.values.values.find((x) => x.toLowerCase() === v.toLowerCase());
+  let hit = spec.values.values.find((x) => x.toLowerCase() === v.toLowerCase());
+  // URL alias: office=state_leg means the State Leg office filter.
+  if (hit === undefined && id === "tracker_office" && v.toLowerCase() === "state_leg") hit = "state";
   if (hit === undefined) return null;
   out.value = hit;
+  if (obj.state !== undefined && obj.state !== null && obj.state !== "") {
+    // tracker_office can carry a state too, so one action sets both filters.
+    if (id !== "tracker_office" || typeof obj.state !== "string") return null;
+    const st = canonState(obj.state) || STATE_ABBR[obj.state.trim().toLowerCase()] || null;
+    if (!st) return null;
+    out.state = st;
+  }
+  if (obj.status !== undefined && obj.status !== null && obj.status !== "") {
+    if (id !== "tracker_office" || !["office", "candidate"].includes(obj.status)) return null;
+    out.status = obj.status;
+  }
   return out;
 }
 
@@ -251,6 +266,27 @@ export function verifyCompassInpageRoute(route) {
     if (z !== null) parts.push("zip=" + z);
     if (t !== null) parts.push("topic=" + t);
     return "/find" + (parts.length ? "?" + parts.join("&") : "");
+  }
+  if (base === "/tracker" && query) {
+    const p = new URLSearchParams(query);
+    for (const k of p.keys()) if (k !== "office" && k !== "state" && k !== "status") return null;
+    const status = p.get("status");
+    if (status !== null && status !== "office" && status !== "candidate") return null;
+    const parts = [];
+    const office = p.get("office");
+    if (office !== null) {
+      const a = validateCompassInpageAction({ id: "tracker_office", value: office });
+      if (!a) return null;
+      parts.push("office=" + (a.value === "state" ? "state_leg" : a.value));
+    }
+    const st = p.get("state");
+    if (st !== null) {
+      const code = stateCodeFor(st);
+      if (!code) return null;
+      parts.push("state=" + code);
+    }
+    if (status !== null) parts.push("status=" + status);
+    return "/tracker" + (parts.length ? "?" + parts.join("&") : "");
   }
   if (base === "/voice" && query) {
     const p = new URLSearchParams(query);
@@ -338,6 +374,122 @@ export function extractCompassStreetAddress(text) {
  *   "look up my reps for 84095", "84041" → /find?zip=XXXXX + zip_lookup,
  *     with a note that a ZIP can span districts and a street address is exact.
  */
+// First three digits of every US ZIP area in use (Census ZCTA gazetteer plus
+// HUD ZIP data), with IRS Holtsville 005 and military/diplomatic APO/FPO/DPO
+// areas added. A five-digit number outside these areas is not a ZIP.
+const KNOWN_ZIP_PREFIXES = new Set("005006007008009010011012013014015016017018019020021022023024025026027028029030031032033034035036037038039040041042043044045046047048049050051052053054056057058059060061062063064065066067068069070071072073074075076077078079080081082083084085086087088089090091092093094095096097098099100101102103104105106107108109110111112113114115116117118119120121122123124125126127128129130131132133134135136137138139140141142143144145146147148149150151152153154155156157158159160161162163164165166167168169170171172173174175176177178179180181182183184185186187188189190191193194195196197198199200201202203204205206207208209210211212214215216217218219220221222223224225226227228229230231232233234235236237238239240241242243244245246247248249250251252253254255256257258259260261262263264265266267268270271272273274275276277278279280281282283284285286287288289290291292293294295296297298299300301302303304305306307308309310312313314315316317318319320321322323324325326327328329330331333334335336337338339340341342344346347349350351352354355356357358359360361362363364365366367368369370371372373374376377378379380381382383384385386387388389390391392393394395396397398400401402403404405406407408409410411412413414415416417418420421422423424425426427430431432433434435436437438439440441442443444445446447448449450451452453454455456457458460461462463464465466467468469470471472473474475476477478479480481482483484485486487488489490491492493494495496497498499500501502503504505506507508510511512513514515516520521522523524525526527528530531532534535537538539540541542543544545546547548549550551553554556557558559560561562563564565566567570571572573574575576577580581582583584585586587588590591592593594595596597598599600601602603604605606607608609610611612613614615616617618619620622623624625626627628629630631633634635636637638639640641644645646647648650651652653654655656657658660661662664665666667668669670671672673674675676677678679680681683684685686687688689690691692693700701703704705706707708710711712713714716717718719720721722723724725726727728729730731734735736737738739740741743744745746747748749750751752753754755756757758759760761762763764765766767768769770772773774775776777778779780781782783784785786787788789790791792793794795796797798799800801802803804805806807808809810811812813814815816820821822823824825826827828829830831832833834835836837838840841843844845846847850851852853855856857859860863864865870871873874875877878879880881882883884890891893894895897898900902903904905906907908910911912913914915916917918919920921922923924925926927928930931932933934935936937939940941943944945946947948949950951952953954955956957958959960961962963964965966967968969970971972973974975976977978979980981982983984985986988989990991992993994995996997998999".match(/\d{3}/g));
+export function isKnownZipPrefix(zip) {
+  return KNOWN_ZIP_PREFIXES.has(String(zip || "").slice(0, 3));
+}
+
+// Online check for a well-formed ZIP whose prefix exists: zippopotam.us returns
+// 404 for a ZIP that is not assigned. Short timeout; a timeout or network error
+// lets the ZIP through so a slow lookup never blocks a real visitor.
+export async function verifyCompassZipExists(zip, opts = {}) {
+  const z = String(zip || "").trim();
+  if (!/^\d{5}$/.test(z) || !isKnownZipPrefix(z)) return "invalid";
+  const fetchImpl = opts.fetch || (typeof fetch === "function" ? fetch : null);
+  if (!fetchImpl) return "unknown";
+  const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), opts.timeoutMs || 1500) : null;
+  try {
+    const res = await fetchImpl("https://api.zippopotam.us/us/" + z, { signal: ctrl ? ctrl.signal : undefined, headers: { accept: "application/json" } });
+    if (res && res.status === 404) return "not_found";
+    if (res && res.ok) return "found";
+    return "unknown";
+  } catch {
+    return "unknown";
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+export function compassZipNotFoundTurn(zip) {
+  return turn(
+    "ZIP " + zip + " wasn't found. Double-check the five digits, or enter your full street address in Who Reps Me to see your reps.",
+    { route: "/find", label: "Who Reps Me" },
+    null,
+    { status: "not_found", kind: "zip", route: "/find", zip }
+  );
+}
+
+function stateCodeFor(v) {
+  const raw = String(v || "").trim().toLowerCase().replace(/\./g, "");
+  if (!raw) return "";
+  if (Object.prototype.hasOwnProperty.call(STATE_ABBR, raw)) return raw.toUpperCase();
+  for (const [ab, name] of Object.entries(STATE_ABBR)) if (name.toLowerCase() === raw) return ab.toUpperCase();
+  return "";
+}
+
+// "Show me California state legislators" / "list Utah state lawmakers":
+// open the tracker filtered to state legislators AND that state.
+export function resolveCompassStateLegislatorList(text) {
+  const raw = String(text || "").trim();
+  if (!raw || raw.length > 200) return null;
+  const t = normText(raw).replace(/[?!.]+$/, "").trim();
+  if (/\b(my|our)\b/.test(t)) return null; // "my state legislators" stays with Who Reps Me (/find)
+  if (/\b(voted|vote|votes|support|supports|oppose|opposes|against|for)\b/.test(t)) return null;
+  // "Show me all governors" / "list governors"
+  if (/\b(?:all\s+)?governors\b/.test(t) && !/\b(?:of|for|in)\s+[a-z]+\s+governor\b/.test(t) && /^(?:please\s+)?(?:show|list|see|view|open|find|browse|display|take me to|go to|pull up|all)?\b/.test(t)) {
+    let state = "";
+    const names = Object.entries(STATE_ABBR).sort((a, b) => b[1].length - a[1].length);
+    for (const [ab, name] of names) {
+      if (new RegExp("\\b" + name.toLowerCase() + "\\b").test(t)) { state = ab; break; }
+    }
+    const code = state ? state.toUpperCase() : "";
+    const name = state ? STATE_ABBR[state] : "";
+    const allGovernorProfiles = /\b(?:former|past|historical)\b/.test(t) || /\b(?:including|and) (?:former|past|candidates)\b/.test(t);
+    const candidateGovernors = /\b(?:governor|gubernatorial) candidates\b|\bcandidates for governor\b/.test(t);
+    const governorStatus = allGovernorProfiles ? "" : candidateGovernors ? "candidate" : "office";
+    const route = "/tracker?office=governor" + (code ? "&state=" + code : "") + (governorStatus ? "&status=" + governorStatus : "");
+    const action = { id: "tracker_office", page: "/tracker", value: "governor" };
+    if (name) action.state = name;
+    if (governorStatus) action.status = governorStatus;
+    const governorPrefix = name ? name + " " : "";
+    const governorLabel = governorStatus === "office" ? "current " + governorPrefix + "governors" : governorPrefix + (governorStatus === "candidate" ? "governor candidates" : "governor profiles");
+    return turn(
+      "Opening the Politician Tracker filtered to " + governorLabel + ".",
+      { route, label: governorLabel.charAt(0).toUpperCase() + governorLabel.slice(1) },
+      action,
+      { status: "match", kind: "governor_list", route, state: code || null }
+    );
+  }
+  // "Show me the bill library" / "open bill library"
+  if (/\b(?:bill|legislation)\s+library\b/.test(t) && /^(?:please\s+)?(?:show|list|see|view|open|find|browse|display|take me to|go to|pull up)?\b/.test(t)) {
+    return turn(
+      "Opening the Legislation Library where you can browse and filter bills.",
+      { route: "/library?mode=legislation", label: "Legislation Library" },
+      { id: "library_mode", page: "/library", value: "legislation" },
+      { status: "match", kind: "library", route: "/library?mode=legislation" }
+    );
+  }
+  const m = /\b(?:state\s+(?:legislators?|lawmakers?|legislature|senate|house)|(?:legislators?|lawmakers?)\s+(?:in|from)\s+the\s+state)\b/.exec(t);
+  if (!m) return null;
+  if (!/^(?:please\s+)?(?:show|list|see|view|open|find|browse|display|who are|which are|take me to|go to|pull up)?\b/.test(t)) return null;
+  let state = "";
+  const names = Object.entries(STATE_ABBR).sort((a, b) => b[1].length - a[1].length);
+  for (const [ab, name] of names) {
+    if (new RegExp("\\b" + name.toLowerCase() + "\\b").test(t)) { state = ab; break; }
+  }
+  if (!state) {
+    const up = /\b([A-Z]{2})\b/.exec(raw.replace(/[?!.]+$/, ""));
+    if (up && Object.prototype.hasOwnProperty.call(STATE_ABBR, up[1].toLowerCase())) state = up[1].toLowerCase();
+  }
+  const code = state ? state.toUpperCase() : "";
+  const name = state ? STATE_ABBR[state] : "";
+  const route = "/tracker?office=state_leg" + (code ? "&state=" + code : "");
+  const action = { id: "tracker_office", page: "/tracker", value: "state" };
+  if (name) action.state = name;
+  return turn(
+    name
+      ? "Opening the Politician Tracker filtered to " + name + " state legislators."
+      : "Opening the Politician Tracker filtered to state legislators.",
+    { route, label: name ? name + " state legislators" : "State legislators" },
+    action,
+    { status: "match", kind: "state_legislator_list", route, state: code || null }
+  );
+}
+
 export function resolveCompassZipLookup(text) {
   const raw = String(text || "").trim();
   if (!raw || raw.length > 200) return null;
@@ -378,6 +530,14 @@ export function resolveCompassZipLookup(text) {
     );
   }
   const zip = zip5[1];
+  if (!isKnownZipPrefix(zip)) {
+    return turn(
+      "ZIP " + zip + " doesn't match any US ZIP code area. Double-check the five digits, or enter your full street address in Who Reps Me to see your reps.",
+      { route: "/find", label: "Who Reps Me" },
+      null,
+      { status: "invalid", kind: "zip", route: "/find", zip }
+    );
+  }
   const route = "/find?zip=" + zip;
   return turn(
     "Taking you to Who Reps Me and putting ZIP " + zip + " in the lookup box. " + SPLIT_ZIP_NOTE,
@@ -487,7 +647,7 @@ export function resolveCompassInpageActionIntent(text) {
     if (/\bindependents?\b/.test(t)) return actionTurn("tracker_party", "I", "Filtering the Politician Tracker to Independents and other parties.", "/tracker");
     if (/\bsenators\b/.test(t) && !/state senate/.test(t)) return actionTurn("tracker_office", "senator", "Filtering the Politician Tracker to U.S. Senators.", "/tracker");
     if (/\brepresentatives\b/.test(t) && !/state/.test(t)) return actionTurn("tracker_office", "representative", "Filtering the Politician Tracker to U.S. Representatives.", "/tracker");
-    if (/\bgovernors\b/.test(t)) return actionTurn("tracker_office", "governor", "Filtering the Politician Tracker to governors and statewide executives.", "/tracker");
+    if (/\bgovernors\b/.test(t)) return turn("Filtering the Politician Tracker to current governors.", { route: "/tracker?office=governor&status=office", label: "Current governors" }, { id: "tracker_office", page: "/tracker", value: "governor", status: "office" }, { status: "match", kind: "governor_list", route: "/tracker?office=governor&status=office", state: null });
     if (/\bstate (legislators|lawmakers)\b/.test(t)) return actionTurn("tracker_office", "state", "Filtering the Politician Tracker to state legislators.", "/tracker");
     if (/\bofficeholders\b/.test(t)) return actionTurn("tracker_status", "office", "Filtering the Politician Tracker to current officeholders.", "/tracker");
     if (/\b2026 candidates\b/.test(t)) return actionTurn("tracker_status", "candidate", "Filtering the Politician Tracker to 2026 candidates.", "/tracker");
@@ -561,7 +721,7 @@ export function resolveCompassInpageActionIntent(text) {
 
 /** All Mission 2 deterministic resolvers, in priority order. */
 export function resolveCompassInpageNavigation(text) {
-  return resolveCompassZipLookup(text) || resolveCompassRoomNavigation(text) || resolveCompassInpageActionIntent(text) || null;
+  return resolveCompassZipLookup(text) || resolveCompassStateLegislatorList(text) || resolveCompassRoomNavigation(text) || resolveCompassInpageActionIntent(text) || null;
 }
 
 export function compassInpageActionPromptLines() {
@@ -577,4 +737,39 @@ export function compassInpageActionPromptLines() {
     "- Never send a CSS selector, element id, script, URL or any action id that is not listed. Never save, confirm, submit, delete, sign in or sign out for the visitor.",
     '- HARD RULE: Compass NEVER saves or auto-confirms a stance and NEVER clicks "Confirm & Save" or any save button, on /me, /my-stances or anywhere else. Only the visitor\'s own click saves.',
   ];
+}
+
+
+/**
+ * Switch the Word vs Action lens on a politician profile ("Switch to All Actions",
+ * "Switch to All Votes", "Switch to Bills Signed or Vetoed", "Switch to Board-approved").
+ */
+export function resolveCompassLensSwitch(text, pageManifest = null) {
+  const raw = String(text || "").trim();
+  if (!raw || raw.length > 160) return null;
+  const t = normText(raw).replace(/[?!.]+$/, "").trim();
+  const path = pageManifest && typeof pageManifest.path === "string" ? pageManifest.path : "";
+  const pm = /^(\/p\/[a-z0-9_]+)/i.exec(path);
+  if (!pm) return null;
+  if (!/\b(?:switch|change|show|use|toggle|view|open|go)\b/.test(t)) return null;
+  let value = "";
+  let label = "";
+  if (/\b(?:board[- ]?approved|board\s+approvals?|board\s+lens)\b/.test(t)) {
+    value = "board";
+    label = "Board-approved";
+  } else if (/\b(?:bills?\s+signed(?:\s+or\s+vetoed)?|bills?\s+only|bills?\s+lens)\b/.test(t)) {
+    value = "bundled";
+    label = "Bills Signed or Vetoed";
+  } else if (/\b(?:all\s+actions?|all\s+votes?)\b/.test(t)) {
+    value = "all";
+    label = /\bvotes?\b/.test(t) ? "All Votes" : "All Actions";
+  }
+  if (!value) return null;
+  const route = pm[1] + "#word-vs-action";
+  return turn(
+    "Switching the Word vs Action lens to " + label + " on this profile.",
+    { route, label: label + " lens" },
+    { id: "person_lens", page: "/p/", value },
+    { status: "match", kind: "person_lens", route, lens: value }
+  );
 }

@@ -127,7 +127,10 @@ try {
 } catch (e) {}
 const protectedFiles = ["sw.js", "netlify/lib/stance-person-names.mjs", "sitemap.xml", "db/sitemap-floor-pending.json"];
 check("protected files untouched", !changed.some((f) => protectedFiles.includes(f)), changed.filter((f) => protectedFiles.includes(f)).join(", "));
-check("zero SQL migrations", !changed.some((f) => f.includes("migrations/")));
+// This PR intentionally adds the shared-history migration; any other migration still fails.
+const allowedMigrations = ["netlify/database/migrations/20270101001174_create_pdx_shared_history.sql"];
+check("no SQL migrations other than shared history", !changed.some((f) => f.includes("migrations/") && !allowedMigrations.includes(f)),
+  changed.filter((f) => f.includes("migrations/") && !allowedMigrations.includes(f)).join(", "));
 check("zero bill weights", !changed.some((f) => /bill.*weight|weight.*bill/i.test(f)));
 
 console.log("Helper checks");
@@ -554,7 +557,9 @@ check("coin-edge: degree ticks + inner bevel + depth gradient (superseded by Tru
 check("coin-edge: north still dominant", len(tips.north) >= 1.35 * len(tips.east));
 check("drawer hides orb while open", js.includes("pdx-co-drawer-open") && css.includes("#pdx-compass-overlay.pdx-co-drawer-open .pdx-co-orb-wrap"));
 check("visualViewport keyboard sizing wired", js.includes("root.visualViewport") && js.includes("vv.addEventListener('resize', syncDrawerToViewport)") && js.includes("vv.addEventListener('scroll', syncDrawerToViewport)") && css.includes("--pdx-co-vv-bottom"));
-check("auto-growing textarea input", js.includes('rows="3"') && js.includes("function autoGrowInput"));
+check("auto-growing textarea input", /<textarea id="pdx-co-input"[^>]*rows="1"/.test(js) && js.includes("function autoGrowInput") &&
+  js.includes("el.classList.toggle('is-grown'") && js.includes("el.style.height = h + 'px';") &&
+  css.includes(".pdx-co-form.is-typing .pdx-co-input.is-grown"));
 check("Welcome + Compass co-op: hold flag + automatic handoff", js.includes("data-pdx-compass-hold-welcome") && js.includes("function handOffToWelcome") && read("first-visit-coach.js").includes("data-pdx-compass-hold-welcome"));
 const fnSrc = read("netlify/functions/stance-guide-agent.mts");
 check("stance-guide-agent calls async checkLimits(endpoint, actors)", fnSrc.includes('await checkLimits("stance-guide-agent"') && !/const limit = checkLimits\(\[/.test(fnSrc));

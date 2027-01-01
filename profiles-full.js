@@ -3841,6 +3841,10 @@
     try { body.addEventListener('pointerdown', stopMouse, { passive: true, once: true }); } catch (e) {}
     function fix(last, instant) {
       if (cancelled || !el.isConnected) return;
+      // Compass is landing on a Word vs Action tier tab and scrolls to that tab
+      // itself; these re-aims at the section start pulled the tab back below
+      // the fold on phones (top ~906 on an 844px screen).
+      try { if (window._pdxCompassTierLandingUntil && Date.now() < window._pdxCompassTierLandingUntil) return; } catch (e) {}
       var navH = window._pdxNavStickyH();
       var off = el.getBoundingClientRect().top - body.getBoundingClientRect().top - navH - 12;
       if (Math.abs(off) > 24) {

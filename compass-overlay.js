@@ -565,6 +565,9 @@
     var v = next === 'speaking' ? 'talking' : (next || 'idle');
     if (!/^(idle|listening|thinking|talking)$/.test(v)) v = 'idle';
     var prev = ui.root.getAttribute('data-orb-state');
+    if (prev !== v && (v === 'thinking' || (v === 'talking' && !(typeof emblemDismissed !== 'undefined' && emblemDismissed)))) {
+      ui.root.removeAttribute('data-compass-settled');
+    }
     ui.root.setAttribute('data-orb-state', v);
     if (ui.orb) ui.orb.setAttribute('data-orb-state', v);
     if (prev !== v) {
@@ -884,6 +887,7 @@
       '<section class="pdx-co-card pdx-co-chat" role="dialog" aria-modal="false" aria-label="Talk with Compass" data-view="chat" hidden>' +
         '<span class="pdx-co-head-watermark" aria-hidden="true">' + compassWatermarkSvg() + '</span>' +
         '<div class="pdx-co-card-head">' +
+          '<span class="pdx-co-head-emblem" aria-hidden="true"><picture><source srcset="/assets/compass-truth-north.webp" type="image/webp" /><img src="/assets/compass-truth-north.png" alt="" width="28" height="28" decoding="async" draggable="false" /></picture></span>' +
           '<span class="pdx-co-badge pdx-co-wordmark">Compass</span>' +
           '<span id="pdx-co-jarvis-wave" class="pdx-co-jarvis-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>' +
           '<div class="pdx-co-head-actions">' +
@@ -911,7 +915,7 @@
           '<div class="pdx-co-chips" hidden aria-label="Topics you also touched on"></div>' +
           '<form class="pdx-co-form">' +
             '<label class="sr-only" for="pdx-co-input" style="position:absolute;left:-9999px">Your question for Compass</label>' +
-            '<textarea id="pdx-co-input" class="pdx-co-input" rows="3" inputmode="text" enterkeyhint="send" autocomplete="off" autocapitalize="sentences" autocorrect="on" spellcheck="true" placeholder="What\'s on your mind — a bill, an issue, someone in office?"></textarea>' +
+            '<textarea id="pdx-co-input" class="pdx-co-input" rows="1" inputmode="text" enterkeyhint="send" autocomplete="off" autocapitalize="sentences" autocorrect="on" spellcheck="true" placeholder="What\'s on your mind — a bill, an issue, someone in office?"></textarea>' +
             '<button type="submit" class="pdx-co-btn pdx-co-btn-gold pdx-co-btn-sm">Send</button>' +
             '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-chat-mic" data-co="mic" aria-pressed="false" aria-label="Unmute mic — start listening" title="Mic mute / unmute (never interrupts Compass)"><span class="pdx-co-chat-mic-ico" aria-hidden="true">&#127908;</span><span class="pdx-co-mic-label">Unmute mic</span></button>' +
           '</form>' +
@@ -937,8 +941,9 @@
           '<div class="pdx-co-livebar">' +
             '<span class="pdx-co-status" aria-live="polite">Ready</span>' +
             '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-voice-stop" data-co="voice-stop" hidden>&#9632; Stop voice</button>' +
-            '<button type="button" class="pdx-co-btn pdx-co-btn-sm" data-co="dock-side" title="Minimize Compass — park it quietly on the side edge until clicked" aria-label="Minimize Compass">Minimize</button>' +
-            '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-chat-pause" data-co="pause" aria-pressed="false" aria-label="Disconnect Compass" title="Disconnect Compass"><span class="pdx-co-conn-ico" aria-hidden="true"></span><span class="pdx-co-conn-label">Disconnect</span></button>' +
+            '<button type="button" class="pdx-co-btn pdx-co-minimize" data-co="dock-side" title="Minimize Compass: park it on the side edge until you tap it" aria-label="Minimize Compass"><span class="pdx-co-minimize-ico" aria-hidden="true">&#x2015;</span><span>Minimize</span></button>' +
+            '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-playback" data-co="playback-pause" aria-pressed="false" aria-label="Pause Compass speaking" title="Pause: pause what Compass is saying (tap again to resume)"><span class="pdx-co-playback-ico" aria-hidden="true"></span><span class="pdx-co-playback-label">Pause</span></button>' +
+            '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-chat-pause" data-co="pause" aria-pressed="false" aria-label="End Compass session" title="End session: stop Compass speaking and listening until you start it again"><span class="pdx-co-conn-ico" aria-hidden="true"></span><span class="pdx-co-conn-label">End session</span></button>' +
             '<button type="button" class="pdx-co-settings-link pdx-co-settings-btn" data-co="profile">Compass Profile</button>' +
             '<button type="button" class="pdx-co-gap-trigger" data-co="gap-open" aria-expanded="false" aria-controls="pdx-co-gap-label">Didn&apos;t find what you needed?</button>' +
             '<span class="pdx-co-budget" hidden></span>' +
@@ -1097,7 +1102,7 @@
        approved from the voice samples (Dec 21). Visible text
        stays "PolitiDex". */
   function formatForSpeech(text) {
-    var t = String(text == null ? '' : text);
+    var t = plainCompassText(text);
     t = t.replace(/\[([^\]\n]+)\]\(\s*\/[^)\s]*\s*\)/g, '$1');
     t = t.replace(/\(\s*\/(?:p|b|bill|bills|find|reps|voice|education|learn|ballot|me|compare|issues?)(?:\/[A-Za-z0-9_.%-]+)*\/?\s*\)/g, '');
     t = t.replace(/(^|[\s(\[{"'])\/(?:p|b|bill)\/[A-Za-z0-9_.%-]+\/?/g, '$1');
@@ -1179,7 +1184,12 @@
     }
     appendPlainLinkedText(container, str);
   }
-  var MD_LINK_RE = /\[([^\]\n]+)\]\(\s*(\/[^)\s]*)\s*\)/g;
+  // Allowlist: https only, no credentials or port, host is a .gov domain.
+  function isOfficialSourceHref(href) {
+    var m = /^https:\/\/([a-z0-9-]+(?:\.[a-z0-9-]+)*\.gov)(?:[\/?#][^\s]*)?$/i.exec(String(href || ''));
+    return !!m;
+  }
+  var MD_LINK_RE = /\[([^\]\n]+)\]\(\s*((?:\/|https:\/\/)[^)\s]*)\s*\)/g;
   function appendPlainLinkedText(container, text) {
     var str = String(text == null ? '' : text);
     var mdLast = 0;
@@ -1190,6 +1200,22 @@
       sawMd = true;
       if (md.index > mdLast) appendBareLinkedText(container, str.slice(mdLast, md.index));
       var href = md[2];
+      // Official-source links (FEC, Congress, GovInfo, other .gov sites) open in a new tab.
+      if (/^https:\/\//i.test(href)) {
+        if (isOfficialSourceHref(href)) {
+          var ext = doc.createElement('a');
+          ext.className = 'pdx-co-inline-link pdx-co-external-link';
+          ext.setAttribute('href', href);
+          ext.setAttribute('target', '_blank');
+          ext.setAttribute('rel', 'noopener noreferrer');
+          ext.textContent = md[1];
+          container.appendChild(ext);
+        } else {
+          container.appendChild(doc.createTextNode(md[1]));
+        }
+        mdLast = md.index + md[0].length;
+        continue;
+      }
       // Bill files (/b/<sitting>/<number>) carry dots and %20, e.g. /b/119/H.R.%204405.
       var billHref = typeof canonicalCompassBillFileRoute === 'function' ? canonicalCompassBillFileRoute(href) : '';
       if (billHref || (/^\/[a-z0-9\/_-]+(?:\?[a-z0-9_=&%-]+)?(?:#[a-z0-9_-]+)?$/i.test(href) && href.indexOf('//') !== 0)) {
@@ -1238,6 +1264,19 @@
 
   function appendMessage(role, text) {
     if (!ui || !ui.log || !text) return;
+    // Shared history with the Eye: remember what the visitor asked Compass, and
+    // open the reply with what they were just looking at or searching.
+    if (!restoringChat && role === 'user') {
+      try { if (root.PDXSharedHistory) root.PDXSharedHistory.record({ kind: 'compass', label: String(text).slice(0, 140) }); } catch (e) {}
+    }
+    if (!restoringChat && role === 'compass' && sharedHistoryContextPending) {
+      sharedHistoryContextPending = false;
+      try {
+        var ctxLine = root.PDXSharedHistory ? root.PDXSharedHistory.contextLine() : '';
+        if (ctxLine && String(text).indexOf(ctxLine) !== 0) text = ctxLine + '\n' + text;
+      } catch (e) {}
+    }
+    if (!restoringChat && role === 'user') sharedHistoryContextPending = true;
     // Any new visitor message supersedes a claim check still waiting on
     // /api/claim-resolve, so a slow receipt never lands under a newer turn.
     if (role === 'user' && !restoringChat) claimTurnSeq++;
@@ -1255,6 +1294,15 @@
   }
 
   var restoringChat = false;
+  var sharedHistoryContextPending = false;
+  (function loadSharedHistory() {
+    if (root.PDXSharedHistory || typeof doc.createElement !== 'function' || doc.getElementById('pdx-shared-history-js')) return;
+    var sc = doc.createElement('script');
+    sc.id = 'pdx-shared-history-js';
+    sc.src = '/pdx-shared-history.js';
+    sc.defer = true;
+    (doc.head || doc.documentElement).appendChild(sc);
+  })();
   function saveChat() {
     try {
       if (!ui || !ui.log || !ls()) return;
@@ -1302,7 +1350,68 @@
     try { stopClip(); } catch (e) {}
   }
 
-  function showChat(opts) {
+  /* ── Back-button / swipe-back sentinel (Colt, Dec 31 2026) ───────────────
+     When Compass is open (expanded overlay/welcome or actively guiding a page),
+     browser/phone Back (Android back gesture, iOS swipe-back) collapses Compass
+     to its docked state instead of leaving PolitiDex. When already minimized,
+     Back follows normal in-site history. Cleaned up on normal close so the
+     history stack never grows and repeated opens never stack entries. */
+  var compassBackSentinel = false;
+  var compassBackPopping = false;
+  var compassBackPopTimer = null;
+
+  function isCompassExpandedOrGuiding() {
+    if (!ui) return false;
+    var chatOpen = ui.chat && !ui.chat.hidden;
+    var welcomeShown = ui.welcome && !ui.welcome.hidden;
+    var guiding = ui.root && (ui.root.getAttribute('data-compass-pointing') === 'true' || ui.root.getAttribute('data-compass-guided') === 'active');
+    return !!(chatOpen || welcomeShown || guiding);
+  }
+
+  function pushCompassBackSentinel() {
+    if (compassBackSentinel) return;
+    try {
+      if (!root.history || typeof root.history.pushState !== 'function') return;
+      if (root.history.state && root.history.state.pdxCompassOpen === true) {
+        compassBackSentinel = true;
+        return;
+      }
+      var nextState = Object.assign({}, (root.history.state && typeof root.history.state === 'object') ? root.history.state : {}, { pdxCompassOpen: true });
+      root.history.pushState(nextState, '', root.location.href);
+      compassBackSentinel = true;
+    } catch (e) {}
+  }
+
+  function clearCompassBackSentinel(fromPopstate) {
+    if (!compassBackSentinel) return;
+    compassBackSentinel = false;
+    if (fromPopstate) return;
+    try {
+      if (root.history && root.history.state && root.history.state.pdxCompassOpen === true && typeof root.history.back === 'function') {
+        compassBackPopping = true;
+        if (compassBackPopTimer) clearTimeout(compassBackPopTimer);
+        compassBackPopTimer = setTimeout(function () { compassBackPopping = false; compassBackPopTimer = null; }, 500);
+        root.history.back();
+      }
+    } catch (e) { compassBackPopping = false; }
+  }
+
+  try {
+    root.addEventListener('popstate', function () {
+      if (compassBackPopping) {
+        compassBackPopping = false;
+        if (compassBackPopTimer) { clearTimeout(compassBackPopTimer); compassBackPopTimer = null; }
+        return;
+      }
+      if (!compassBackSentinel && !isCompassExpandedOrGuiding()) return;
+      compassBackSentinel = false;
+      try { if (glimpseEl) glimpseEl.hidden = true; } catch (e) {}
+      try { if (typeof returnPointingEmblemHome === 'function') returnPointingEmblemHome(); } catch (e) {}
+      try { sitBack(true); } catch (e) {}
+    });
+  } catch (e) {}
+
+    function showChat(opts) {
     if (!ui) return;
     opts = opts || {};
     if (handoffTimer) { clearTimeout(handoffTimer); handoffTimer = null; }
@@ -1330,9 +1439,10 @@
     autoGrowInput();
     syncDrawerToViewport();
     if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
+    if (typeof pushCompassBackSentinel === 'function') pushCompassBackSentinel();
   }
 
-  function sitBack() {
+  function sitBack(fromPopstate) {
     if (!ui) return;
     if (handoffTimer) { clearTimeout(handoffTimer); handoffTimer = null; }
     cancelIntro(true);
@@ -1361,6 +1471,9 @@
     syncDrawerToViewport();
     if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
     try { placeDockControls(); } catch (e) {}
+    if (!emblemOut && (!ui || ui.root.getAttribute('data-compass-pointing') !== 'true')) {
+      if (typeof clearCompassBackSentinel === 'function') clearCompassBackSentinel(fromPopstate === true);
+    }
   }
 
   var speakSeq = 0;
@@ -1469,7 +1582,9 @@
       if (!r.ok) throw new Error('tts ' + r.status);
       return r.blob();
     }).then(function (blob) {
-      if (seq !== andrewSeq || isCompassMinimizedState()) { andrewActive = false; return; }
+      // A superseded reply must not clear the active state of the reply now playing.
+      if (seq !== andrewSeq) return;
+      if (isCompassMinimizedState()) { andrewActive = false; return; }
       if (!blob || !blob.size) throw new Error('empty');
       var url = URL.createObjectURL(blob);
       andrewUrl = url;
@@ -1648,6 +1763,14 @@
       } catch (e) { armed = null; }
       if (!armed || Date.now() - Number(armed.at || 0) > 60000) return false;
     }
+    // A requested Word vs Action tier is the destination. The generic arrival
+    // tour would scroll away to All Issues by Topic and compete with that landing.
+    try {
+      if (tour.key === 'politician' && root._pdxCompassTierLandingUntil && Date.now() < root._pdxCompassTierLandingUntil) {
+        try { var tourSt = ss(); if (tourSt) tourSt.removeItem(MINI_TOUR_KEY); } catch (eTour) {}
+        return false;
+      }
+    } catch (e) {}
     var silent = !!opts.silent || !!(armed && armed.hasRichSpeech);
     var tries = 0;
     function startOnTarget() {
@@ -1720,6 +1843,7 @@
     return "You're here: " + l + '.';
   }
   function speakCarriedReplyOnArrival() {
+    if (ui && ui.root && ui.root.getAttribute('data-compass-guided') === 'active') return;
     var o = null;
     try {
       var st = ss();
@@ -1792,7 +1916,22 @@
     });
   }
 
+  // Speak a cap / error line (voice or typed turn) and resume listening after.
+  function speakTurnMessage(line, spoken) {
+    var resume = function () {
+      if (state === 'speaking') setState('idle');
+      if (voiceLoop) { try { afterSpokenReply(); } catch (e) {} }
+    };
+    try { speak(line, resume); } catch (e) { resume(); }
+    void spoken;
+  }
+
   function speak(text, onDone) {
+    if (turnAckState && !turnAckState.done && turnAckState.speaking && !speakAfterAck) {
+      afterTurnAck(function () { speakAfterAck = true; try { speak(text, onDone); } finally { speakAfterAck = false; } });
+      return;
+    }
+    if (turnAckState && turnAckState.done) turnAckState = null;
     var s = readSettings();
     var finished = false;
     function done() { if (finished) return; finished = true; if (typeof onDone === 'function') { try { onDone(); } catch (e) {} } }
@@ -1807,6 +1946,7 @@
   }
 
   var lastSpokenReply = '';
+  var speakAfterAck = false;
   // Browser speechSynthesis only if the Andrew endpoint is unreachable, and
   // only with a recognized male voice (never a female system voice).
   function speakSynthFallback(text, onDone) {
@@ -2042,9 +2182,16 @@
 
   function handleResult(res, spoken) {
     var keepCompact = !!(spoken && inPlaceVoice && ui && ui.chat.hidden);
-    if (!res) { setState('idle'); finishCompassTurnForResult(res); return; }
+    if (!res) {
+      stopTurnAck();
+      setState('idle');
+      if (voiceLoop) { try { afterSpokenReply(); } catch (e) {} }
+      finishCompassTurnForResult(res);
+      return;
+    }
     if (res.transcript) appendMessage('user', res.transcript);
     if (res.interrupted) {
+      stopTurnAck();
       appendMessage('system', 'Stopped and reverted.');
       clearHighlight();
       setState('idle');
@@ -2052,38 +2199,58 @@
       return;
     }
     if (isGuestCapResult(res)) {
+      // Item 1: cut off any acknowledgement and speak the cap message itself,
+      // then go back to listening so the conversation never hangs.
+      stopTurnAck();
+      knownCappedScope = (res.scope === 'account' || res.account_capped === true) ? 'account' : 'guest';
       if (res.reply) appendMessage('compass', res.reply);
       renderGuestCapCard(res);
       setState('idle');
       if (voiceLoop && !micMuted()) { try { syncDockControls(); } catch (e) {} }
+      speakTurnMessage(spokenCapMessage(res), spoken);
       finishCompassTurnForResult(res);
       return;
     }
     if (res.fallback_to_manual || res.mode === 'manual') {
-      appendMessage('compass', "I can't reach my AI side right now, but the full Compass page has every topic ready to browse.");
+      stopTurnAck();
+      var restingLine = "I can't reach my AI side right now, but the full Compass page has every topic ready to browse.";
+      appendMessage('compass', restingLine);
       renderBudget({ mode: 'manual' });
       setState('idle');
       // Compass fix #6: an error / resting reply never mutes a mic the visitor
       // left on; keep the voice conversation listening until they tap mute.
       if (voiceLoop && micMuted()) stopVoiceLoop('Compass AI is resting — voice conversation paused.');
-      else if (voiceLoop) { try { syncDockControls(); } catch (e) {} afterSpokenReply(); }
+      else if (voiceLoop) { try { syncDockControls(); } catch (e) {} }
+      speakTurnMessage(restingLine, spoken);
       finishCompassTurnForResult(res);
       return;
     }
+    knownCappedScope = '';
     if (res.visitor_location && res.visitor_location.zip) {
       rememberGuidedTurn('', res.visitor_location);
       renderVisitorReps(res.visitor_location);
+    }
+    var guidedPlan = (res.stage_directions && res.stage_directions.guided_answer) || pendingGuidedAnswer || null;
+    if (guidedPlan) {
+      pendingGuidedAnswer = null;
+      if (pendingGuidedAnswerTimer) { clearTimeout(pendingGuidedAnswerTimer); pendingGuidedAnswerTimer = null; }
     }
     if (res.reply) {
       appendMessage('compass', res.reply);
       if (keepCompact) setGlimpse('Compass: ' + res.reply, 'reply');
       try { blinkEye(); } catch (e) {}
-      speak(res.reply, spoken ? afterSpokenReply : null);
-      if (!spoken) afterSpokenReply();
+      if (!guidedPlan) {
+        speak(res.reply, spoken ? afterSpokenReply : null);
+        if (!spoken) afterSpokenReply();
+      }
     } else {
       setState('idle');
     }
-    if (res.client_stage && res.stage_directions) { try { executeStageDirections(res.stage_directions); } catch (e) {} }
+    if (guidedPlan) {
+      try { executeGuidedAnswer(guidedPlan, { reply: res.reply || '', spoken: !!spoken }); } catch (e) {}
+    } else if (res.client_stage && res.stage_directions) {
+      try { executeStageDirections(res.stage_directions); } catch (e) {}
+    }
     stripFalseOpenedClaimInLog(res);
     renderParked(res.suggested_topics);
     if (keepCompact && ui && ui.chat.hidden === false) {
@@ -2111,15 +2278,11 @@
   };
   var SG_SOLUTION_CUE = /\b(how (do|can|could|should|would) (we|i|you|they)|how to fix|what('s| is| are)? (the |a |some )?(solution|solutions|fix|answer)|any solutions?|solutions? (for|to)|fix (this|that|it)|solve|the fix|ideas? (for|to) fix|what can be done|what should be done)\b/;
   var SG_TOPICS = [
-    { key: 'pharma', re: /\b(pharma\w*|drug (prices?|pricing|costs?)|prescription (prices?|costs?)|medicine (prices?|costs?)|insulin)\b/ },
-    { key: 'healthcare', re: /\b(health ?care|health insurance|medical (bills?|costs?|prices?)|hospital (bills?|prices?|costs?)|hospitals?)\b/ },
-    { key: 'insurance', re: /\b(insurance|insurers?|premiums?)\b/ },
-    { key: 'housing', re: /\b(housing|rent|cost of living|afford\w*|groceries|grocery prices)\b/ },
-    { key: 'corporate', re: /\b(corporate greed|corporations?|monopol\w*|price gouging|wall street|banks?|banking)\b/ },
-    { key: 'utilities', re: /\b(utilit(y|ies)|power bill|electric(ity)? (bill|rates?)|rocky mountain power|rate case)\b/ },
-    { key: 'waste', re: /\b(government waste|wasteful spending|government spending|transparency|accountab\w*|contracts?)\b/ },
-    { key: 'publicworks', re: /\b(concrete|public works|construction bids?)\b/ },
-    { key: 'ideas', re: /\b(my idea|ideas? from (citizens|people|workers)|citizen(-| )submitted ideas?|reward(ing)? ideas)\b/ }
+    { key: "pharma", re: /\b(pharma\w*|drug (prices?|pricing|costs?)|prescription (drug )?(prices?|costs?)|medicine (prices?|costs?)|insulin)\b/ },
+    { key: "healthcare", re: /\b(health ?care (costs?|prices?|pricing|bills?)|health insurance|medical (bills?|costs?|prices?)|hospital (bills?|prices?|costs?|pricing)|hospitals?)\b/ },
+    { key: "banking", re: /\b(banks?|banking|public deposits|bank deposits)\b/ },
+    { key: "utilities", re: /\b(rocky mountain power|utilit(y|ies) (rates?|bills?|rate case)|power bill|electric(ity)? (bill|rates?)|rate case)\b/ },
+    { key: "publicworks", re: /\b(concrete|public works|construction bids?)\b/ },
   ];
   var SG_SITE_HOWTO = /\b(set(ting)?( up)? (my |your |our |their )?(first |own )?stances?|my stances|stances? on (my |your )?profile|my profile|your profile|personaldex|compare (my |two |the |some )?(reps?|representatives?|politicians?|candidates)|use (this |the )?(site|website|app|politidex)|politidex work|find (my |your )?(reps?|representatives?|districts?|ballot|senators?|congress\w*)|who represents me|sign (in|up)|log ?in|create an account|save (my |your )?stances|navigate|where (is|are|do i find) (the |my )?(page|tab|button|stances?|reps?|ballot|bills?)|(four|4) tabs)\b/;
   var SG_SITE_CONTEXT = /\b(politidex|this (site|website|app|page)|your (site|website|app)|profile|stances?|reps?|representatives?|ballot|tabs?|account)\b/;
@@ -2138,6 +2301,7 @@
     for (var i = 0; i < SG_TOPICS.length; i++) { if (SG_TOPICS[i].re.test(t)) { topic = SG_TOPICS[i].key; break; } }
     if (/\bsunlight( governance| ledger)?\b/.test(t)) return { intent: 'sunlight', topic: topic };
     if (isSiteHowToQuestion(t)) return null;
+    if (!topic) return null;
     if (SG_SOLUTION_CUE.test(t)) return { intent: 'solution', topic: topic };
     if (topic && /\b(prices?|pricing|costs?|greed|gouging|overcharg\w*|too expensive|too high|so high|rip(ping)? off)\b/.test(t) && /\?|\b(why|what|how)\b/.test(t)) {
       return { intent: 'solution', topic: topic };
@@ -2149,13 +2313,8 @@
     switch (topic) {
       case 'pharma': return 'For drug prices, [Sunlight Pharma & Drug Pricing](' + R.pharma + ') puts Medicare negotiated prices, company payments, patents and drug company margins in one open place, with the Utah hospital side on [Sunlight Healthcare](' + R.healthcare + ').';
       case 'healthcare': return 'For health care costs, [Sunlight Healthcare](' + R.healthcare + ') gathers Utah hospital prices, company payments and nonprofit hospital books, and [Sunlight Pharma & Drug Pricing](' + R.pharma + ') does the same for medicine.';
-      case 'insurance': return 'For insurance and banking, [Sunlight Banking](' + R.banking + ') lays out who holds deposits and public funds and what public backing stands behind them, and [Sunlight Healthcare](' + R.healthcare + ') opens up hospital prices behind medical bills.';
-      case 'housing': return 'For housing and cost of living, [Sunlight Concrete](' + R.concrete + ') follows who bids, wins and supplies public works, and [Sunlight Banking](' + R.banking + ') tracks public deposits and loans, including housing loans.';
-      case 'corporate': return 'For corporate accountability, [Sunlight Banking](' + R.banking + ') and [Sunlight Concrete](' + R.concrete + ') show who holds the money and who wins public contracts, and the [Rocky Mountain Power rate case](' + R.rmp + ') is the first working example.';
       case 'utilities': return 'The [Rocky Mountain Power rate case](' + R.rmp + ') is the first working example: what was asked for, what was approved, and what stayed confidential, side by side.';
       case 'publicworks': return '[Sunlight Concrete](' + R.concrete + ') follows who bids, who wins and who supplies concrete for public works in northern Utah.';
-      case 'waste': return 'On waste and transparency, the [Rocky Mountain Power rate case](' + R.rmp + ') shows how putting a request and the decision side by side lets anyone see the gap, and [Sunlight Banking](' + R.banking + ') and [Sunlight Concrete](' + R.concrete + ') follow public money and public contracts.';
-      case 'ideas': return 'On ideas, Sunlight Governance rewards ideas by how much they help the organization, and recognizes real effort alongside results.';
       default: return 'You can see it in action on [Sunlight Pharma & Drug Pricing](' + R.pharma + '), [Sunlight Healthcare](' + R.healthcare + '), [Sunlight Banking](' + R.banking + '), [Sunlight Concrete](' + R.concrete + ') and the [Rocky Mountain Power rate case](' + R.rmp + ').';
     }
   }
@@ -2911,6 +3070,35 @@
     return true;
   }
 
+  // Item 9 (Colt, Dec 31 2026): questions about the Word vs Action lens toggle
+  // are answered from the toggle labels actually rendered on this profile.
+  function lensToggleAnswer(text) {
+    var t = String(text || '').toLowerCase();
+    if (!/\b(toggle|switch|buttons?|tabs?|options?|lens|lenses)\b/.test(t)) return null;
+    if (!/\b(all actions|all votes|bills signed|bills|word verse|word vs|lens|lenses|toggle)\b/.test(t)) return null;
+    if (!/\b(what|which|mean|means|difference|wording|say|says|label|labels|about|explain|does|do)\b/.test(t)) return null;
+    if (/^\s*(switch|change|use)\b/.test(t)) return null;
+    var list = collectLensToggleLabels();
+    if (list.length < 2) return null;
+    var names = list.map(function (x) { return '\u201c' + x.label.replace(/\s*\d+(\.\d+)?%.*$/, '').trim() + '\u201d'; });
+    var sel = list.filter(function (x) { return x.active; })[0];
+    var joined = names.length === 2 ? names[0] + ' and ' + names[1] : names.slice(0, -1).join(', ') + ', and ' + names[names.length - 1];
+    var reply = 'The Word vs Action toggle on this page has ' + names.length + ' options: ' + joined + '.' +
+      (sel ? ' Right now ' + '\u201c' + sel.label.replace(/\s*\d+(\.\d+)?%.*$/, '').trim() + '\u201d is selected.' : '') +
+      ' Each option scores the same words against a different slice of the official record.';
+    return reply;
+  }
+  function answerLensToggleLocally(text, spoken) {
+    var reply = null;
+    try { reply = lensToggleAnswer(text); } catch (e) { reply = null; }
+    if (!reply) return false;
+    appendMessage('compass', reply);
+    noteCompassClientReply(reply);
+    speak(reply, spoken ? afterSpokenReply : null);
+    if (!spoken) setState('idle');
+    return true;
+  }
+
   function sendText(text) {
     text = String(text || '').trim();
     if (!text) return;
@@ -2941,8 +3129,9 @@
     var navIntent = detectClientNavigationIntent(text);
     if (navIntent) { executeClientNavigation(navIntent, false); return; }
     var pnFallback = detectClientPageNavFallback(text);
+    if (answerLensToggleLocally(text, false)) return;
     setState('thinking');
-    playAckClip();
+    startTurnAck(text);
     var sgReply = buildLocalCompassReply(text);
     var pnOffline = function () {
       if (pnFallback) { runClientPageNavFallback(pnFallback, false); return true; }
@@ -3192,9 +3381,10 @@
     var navIntent = detectClientNavigationIntent(text);
     if (navIntent) { executeClientNavigation(navIntent, true); return; }
     var pnFallback = detectClientPageNavFallback(text);
+    if (answerLensToggleLocally(text, true)) return;
     setState('thinking');
     setMicUi(voiceLoop ? 'busy' : 'idle');
-    playAckClip();
+    startTurnAck(text);
     var sgReply = buildLocalCompassReply(text);
     var pnOffline = function () {
       if (pnFallback) { runClientPageNavFallback(pnFallback, true); return true; }
@@ -3524,6 +3714,7 @@
         var blob = new Blob(chunks, { type: type });
         lastInputWasVoice = true;
         setState('thinking');
+        startTurnAck('');
         Promise.all([blobToBase64(blob), ensureController()]).then(function (r) {
           var c = r[1];
           if (!c) { handleResult({ fallback_to_manual: true }); return; }
@@ -3651,14 +3842,25 @@
     if (!ui || !el) return;
     var o = ui.orb.getBoundingClientRect();
     var t = el.getBoundingClientRect();
+    var center = { x: o.left + o.width / 2, y: o.top + o.height / 2 };
+    // Aim from the landing position, even while the emblem is still flying.
+    if (typeof emblemOut !== 'undefined' && emblemOut && emblemPointEl === el && ui.orbWrap) {
+      var l = parseFloat(ui.orbWrap.style.left), tp = parseFloat(ui.orbWrap.style.top);
+      if (isFinite(l) && isFinite(tp)) {
+        var sz = emblemWrapSize();
+        center = { x: l + sz.w / 2, y: tp + sz.h / 2 };
+      }
+    }
     setNeedle(aimAngle(
-      { x: o.left + o.width / 2, y: o.top + o.height / 2 },
+      center,
       { x: t.left + t.width / 2, y: t.top + t.height / 2 }
     ));
   }
 
   function dockBeside(el) {
     if (!ui || !el || introActive) return;
+    // Delayed highlight callbacks must leave a returned guided emblem docked.
+    if (typeof emblemDismissed !== 'undefined' && emblemDismissed && ui.root.getAttribute('data-compass-guided')) return;
     if (readSettings().roamingMode === 'dock') return;
     if (prefersReducedMotion()) {
       // Reduced motion: stay in the corner, just aim the needle & apply instant crisp lock-on.
@@ -3690,6 +3892,8 @@
   }
 
   function undock() {
+    // While the emblem is out pointing, it floats home instead of snapping.
+    if (emblemOut) { returnPointingEmblemHome(); return; }
     dockTarget = null;
     clearFocusEasing();
     if (!ui) return;
@@ -3764,14 +3968,51 @@
     return 'Section';
   }
 
+  // Item 5 (Colt, Dec 31 2026): anchor the "Showing:" pill to the real target's
+  // current viewport rect. The pill is position: fixed, so page scroll offsets,
+  // a scroll-locked (position: fixed) body and inner scroll containers no longer
+  // shift it into the gap beside the target. Tabs are re-measured on every
+  // scroll / resize / layout change while the highlight is up.
+  function pillAnchorElement(el) {
+    if (!el) return el;
+    try {
+      if (el.matches && el.matches('.pdxwa-oc-seg, [role="tablist"]')) {
+        var on = el.querySelector('[role="tab"][aria-selected="true"], [role="tab"].is-on');
+        if (on) return on;
+      }
+    } catch (e) {}
+    return el;
+  }
   function placePill() {
     if (!pillEl || !pillTarget) return;
-    var r = pillTarget.getBoundingClientRect();
-    var top = r.top + (root.pageYOffset || doc.documentElement.scrollTop || 0) - 8;
-    var left = r.left + (root.pageXOffset || doc.documentElement.scrollLeft || 0) + Math.min(r.width / 2, 180);
-    pillEl.style.top = Math.max(4, top) + 'px';
-    pillEl.style.left = left + 'px';
+    var anchor = pillAnchorElement(pillTarget);
+    if (anchor !== pillTarget && anchor) pillTarget = anchor;
+    if (!anchor || !anchor.getBoundingClientRect || !anchor.isConnected) return;
+    var r = anchor.getBoundingClientRect();
+    if (!r.width && !r.height) return;
+    var vw = root.innerWidth || (doc.documentElement && doc.documentElement.clientWidth) || 1024;
+    var pw = pillEl.offsetWidth || 120;
+    var ph = pillEl.offsetHeight || 24;
+    var cx = r.left + r.width / 2;
+    var left = Math.max(pw / 2 + 4, Math.min(vw - pw / 2 - 4, cx));
+    var top = r.top - 6;
+    if (top - ph < 4) {
+      // Not enough room above: sit just below the target instead of off-screen.
+      pillEl.classList.add('is-below');
+      top = r.bottom + 6 + ph;
+    } else {
+      pillEl.classList.remove('is-below');
+    }
+    pillEl.style.position = 'fixed';
+    pillEl.style.top = Math.round(top) + 'px';
+    pillEl.style.left = Math.round(left) + 'px';
   }
+
+
+  try {
+    root.addEventListener('scroll', function () { if (pillEl) placePill(); }, { capture: true, passive: true });
+    if (root.visualViewport) root.visualViewport.addEventListener('resize', function () { if (pillEl) placePill(); });
+  } catch (e) {}
 
   var teachState = null;
 
@@ -4397,7 +4638,8 @@
 
   function clearHighlight() {
     clearPointAndTeach();
-    undock();
+    // Let an in-progress return animation finish instead of snapping home.
+    if (!emblemOut && !emblemReturnTimer) undock();
     if (highlightEl) { highlightEl.classList.remove('pdx-co-highlight'); highlightEl.classList.remove('pdx-co-spotlight'); highlightEl = null; }
     if (pillEl && pillEl.parentNode) pillEl.parentNode.removeChild(pillEl);
     pillEl = null;
@@ -4418,7 +4660,8 @@
     doc.body.appendChild(pillEl);
     pillTarget = el;
     placePill();
-    setTimeout(function () { if (highlightEl === el) dockBeside(el); }, prefersReducedMotion() ? 0 : 500);
+    programmaticScrollUntil = Math.max(programmaticScrollUntil, Date.now() + 1400);
+    setTimeout(function () { if (highlightEl === el && !emblemOut && !guidedAnswerRunning()) dockBeside(el); }, prefersReducedMotion() ? 0 : 500);
     setTimeout(placePill, 450);
     setTimeout(placePill, 1000);
     return true;
@@ -4487,43 +4730,370 @@
   }
 
   /* ── Visible Compass Guided Pointer (Multi-Step Walkthrough) ─────────── */
-  var pointerEl = null;
-  var pointerPillEl = null;
   var walkthroughActive = false;
   var walkthroughRunId = 0;
   var walkthroughTimers = [];
   var walkthroughSpotEl = null;
-  var pointerTapCount = 0;
+
+
+  /* ── Compass emblem is the cursor ──────────────────────────────────────
+     Colt (Dec 31, 2026): "compass is the cursor! We dont need another cursor".
+     The little Compass emblem itself flies out of its minimized spot and
+     glides to the edge of whatever it is pointing at (never covering its text), moves on
+     to the next target as the answer moves through its points, and floats
+     back to its minimized spot when the answer is done and nothing happens
+     for a few seconds, or as soon as the visitor scrolls, taps or types. */
+  var EMBLEM_IDLE_RETURN_MS = 7000;
+  var emblemOut = false;          // emblem is away from its minimized spot
+  var emblemHome = null;          // minimized spot rect captured before flying out
+  var emblemPointEl = null;       // element the emblem is pointing at
+  var emblemReturnTimer = null;
+  var emblemIdleTimer = null;
+  var emblemDismissed = false;    // visitor took over (scroll / tap / typing)
+  var emblemActivityBound = false;
+  var emblemLastProgrammaticScroll = 0;
+  var emblemLastUserScrollIntent = 0;
+
+  function emblemMarkProgrammaticScroll() { emblemLastProgrammaticScroll = Date.now(); }
+
+  function emblemOverlaps(a, b, pad) {
+    pad = pad || 0;
+    return !(a.right + pad <= b.left || a.left - pad >= b.right || a.bottom + pad <= b.top || a.top - pad >= b.bottom);
+  }
+
+  function emblemVisibleRect(el) {
+    if (!el || !el.getBoundingClientRect) return null;
+    if (el.hidden) return null;
+    var cs;
+    try { cs = root.getComputedStyle(el); } catch (e) { cs = null; }
+    if (cs && (cs.display === 'none' || cs.visibility === 'hidden')) return null;
+    var r = el.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2) return null;
+    return r;
+  }
+
+  // Things the emblem must not sit on top of: the answer banner, the caption
+  // strip, the Compass input / chat panel, and the dock controls.
+  function emblemAvoidRects() {
+    var out = [];
+    var sels = ['.pdx-co-glimpse', '#pdx-compass-standalone-strip', '#pdx-compass-overlay .pdx-co-chat',
+      '#pdx-compass-overlay .pdx-co-input', '#pdx-compass-dockctl', '.pdx-co-pill'];
+    for (var i = 0; i < sels.length; i++) {
+      var list = [];
+      try { list = Array.prototype.slice.call(doc.querySelectorAll(sels[i])); } catch (e) {}
+      for (var j = 0; j < list.length; j++) {
+        var r = emblemVisibleRect(list[j]);
+        if (r) out.push(r);
+      }
+    }
+    return out;
+  }
+
+  function emblemWrapSize() {
+    if (ui.root.getAttribute('data-compass-pointing') === 'true' && typeof doc.createTreeWalker === 'function') {
+      var fixed = (root.innerWidth || 1024) <= 640 ? 56 : 64;
+      return { w: fixed, h: fixed };
+    }
+    var r = ui.orbWrap.getBoundingClientRect();
+    var o = ui.orb.getBoundingClientRect();
+    return { w: Math.max(r.width, o.width) || 60, h: Math.max(o.height, 40) };
+  }
+
+  function emblemTargetTextRects(el) {
+    var out = [];
+    if (!el || typeof doc.createTreeWalker !== 'function' || typeof doc.createRange !== 'function') return out;
+    try {
+      var walker = doc.createTreeWalker(el, 4);
+      var n, count = 0;
+      var range = doc.createRange();
+      while ((n = walker.nextNode()) && count++ < 500) {
+        if (!n.nodeValue || !n.nodeValue.trim()) continue;
+        var p = n.parentElement;
+        if (p && /^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName)) continue;
+        range.selectNodeContents(n);
+        var rects = range.getClientRects();
+        for (var i = 0; i < rects.length; i++) {
+          if (rects[i].width > 0 && rects[i].height > 0) out.push(rects[i]);
+        }
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  function emblemArea(a, b) {
+    var w = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+    var h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+    return w > 0 && h > 0 ? w * h : 0;
+  }
+
+  /** Pin the emblem to the highlighted edge, inside its profile panel.
+      Mobile: top-right corner. Desktop: right edge. Keep the text readable. */
+  function emblemPointPosition(targetRect, vw, vh, el) {
+    var size = emblemWrapSize();
+    var w = size.w, h = size.h;
+    var margin = 6;
+    var t = targetRect;
+    var mobile = vw <= 640;
+    var minX = margin, maxX = vw - w - margin;
+    var minY = margin, maxY = vh - h - margin;
+    var avoid = emblemAvoidRects();
+    var panel = null, body = null;
+    try {
+      if (el && typeof el.closest === 'function') {
+        panel = el.closest('#modal-panel, dialog, [role="dialog"], [aria-modal="true"]');
+        body = panel ? el.closest('#modal-body') : null;
+      }
+    } catch (e) {}
+    if (panel && ui && ui.root.contains && ui.root.contains(panel)) panel = body = null;
+    var pr = panel ? emblemVisibleRect(panel) : null;
+    if (pr) {
+      minX = Math.max(minX, pr.left + margin);
+      maxX = Math.min(maxX, pr.right - w - margin);
+      minY = Math.max(minY, pr.top + margin);
+      maxY = Math.min(maxY, pr.bottom - h - margin);
+    }
+    var br = body ? emblemVisibleRect(body) : null;
+    for (var a = 0; a < avoid.length; a++) {
+      if (avoid[a].top <= 4 && avoid[a].bottom < vh * 0.5) minY = Math.max(minY, Math.round(avoid[a].bottom + 6));
+    }
+    minX = Math.ceil(minX); minY = Math.ceil(minY);
+    maxX = Math.floor(Math.max(minX, maxX)); maxY = Math.floor(Math.max(minY, maxY));
+
+    var candidates = [];
+    var rightX = t.right + 5 - Math.round(w * 0.4);
+    var topY = t.top - 5 - h * 0.58;
+    if (mobile) candidates.push({ left: t.right + 2 - w * 0.58, top: topY });
+    var visTop = Math.max(t.top, minY);
+    var visBottom = Math.min(t.bottom, maxY + h);
+    if (visBottom < visTop) { visTop = t.top; visBottom = t.bottom; }
+    var span = Math.max(0, visBottom - visTop);
+    var fractions = [0.5, 0.35, 0.65, 0.22, 0.78];
+    for (var f = 0; f < fractions.length; f++) {
+      candidates.push({ left: rightX, top: visTop + span * fractions[f] - h / 2 });
+    }
+    candidates.push({ left: rightX, top: topY });
+    candidates.push({ left: rightX, top: t.bottom + 5 - h * 0.42 });
+    for (var y = visTop; y <= visBottom; y += 24) {
+      candidates.push({ left: rightX, top: y - h / 2 });
+    }
+
+    var texts = emblemTargetTextRects(el);
+    var best = null, bestScore = -Infinity;
+    for (var i = 0; i < candidates.length; i++) {
+      var c = candidates[i];
+      var left = Math.max(minX, Math.min(maxX, Math.round(c.left)));
+      var top = Math.max(minY, Math.min(maxY, Math.round(c.top)));
+      var box = { left: left, top: top, right: left + w, bottom: top + h };
+      var score = -i * 3 - (Math.abs(left - c.left) + Math.abs(top - c.top)) * 0.15;
+      var inner = { left: left + 3, top: top + 3, right: left + w - 3, bottom: top + h - 3 };
+      var covered = 0;
+      for (var x = 0; x < texts.length; x++) {
+        var tx = texts[x], area = emblemArea(inner, tx);
+        if (!area) continue;
+        var cx = left + w / 2, cy = top + h / 2;
+        var nx = Math.max(tx.left, Math.min(cx, tx.right));
+        var ny = Math.max(tx.top, Math.min(cy, tx.bottom));
+        if (Math.hypot(nx - cx, ny - cy) < w / 2 - 2) covered += area;
+      }
+      if (covered > 0) score -= 2000 + covered * 4;
+      for (var k = 0; k < avoid.length; k++) if (emblemOverlaps(box, avoid[k], 4)) score -= 1200;
+      if (br && (box.top < br.top - 2 || box.bottom > br.bottom + 2)) score -= 700;
+      if (box.left > t.right + 7 || box.right < t.left - 7 || box.top > t.bottom + 7 || box.bottom < t.top - 7) score -= 1500;
+      if (score > bestScore) { bestScore = score; best = { left: left, top: top }; }
+    }
+    return best;
+  }
+
+  var emblemArrivalTimer = null;
+
+  function clearEmblemArrival() {
+    if (emblemArrivalTimer) { clearTimeout(emblemArrivalTimer); emblemArrivalTimer = null; }
+    if (ui && ui.root) ui.root.removeAttribute('data-compass-arrival');
+  }
+
+  function scheduleEmblemArrival(el) {
+    clearEmblemArrival();
+    if (prefersReducedMotion()) return;
+    emblemArrivalTimer = setTimeout(function () {
+      emblemArrivalTimer = null;
+      if (!emblemOut || emblemPointEl !== el || !ui) return;
+      ui.root.setAttribute('data-compass-arrival', 'true');
+      emblemArrivalTimer = setTimeout(function () {
+        emblemArrivalTimer = null;
+        if (ui) ui.root.removeAttribute('data-compass-arrival');
+      }, 1100);
+    }, 680);
+  }
+
+  function emblemSetTransition(animate) {
+    if (!ui || !ui.orbWrap) return;
+    ui.orbWrap.style.transition = (!animate || prefersReducedMotion()) ? 'none' : '';
+  }
+
+  function clearEmblemIdleTimer() {
+    if (emblemIdleTimer) { clearTimeout(emblemIdleTimer); emblemIdleTimer = null; }
+  }
+
+  function pointEmblemAt(el) {
+    if (!ui || !ui.orbWrap || !ui.orb || !el || introActive) return false;
+    if (emblemDismissed) return false;
+    bindEmblemActivity();
+    if (emblemReturnTimer) { clearTimeout(emblemReturnTimer); emblemReturnTimer = null; }
+    var wrap = ui.orbWrap;
+    if (!emblemOut) {
+      var hr = wrap.getBoundingClientRect();
+      if (hr.width > 0) emblemHome = { left: hr.left, top: hr.top };
+    }
+    var wasDocked = ui.root.getAttribute('data-docked') === 'true';
+    var cur = wrap.getBoundingClientRect();
+    ui.root.setAttribute('data-docked', 'true');
+    ui.root.setAttribute('data-compass-pointing', 'true');
+    ui.root.removeAttribute('data-compass-settled');
+    if (!wasDocked) {
+      // Start the flight from wherever the emblem is right now.
+      emblemSetTransition(false);
+      wrap.style.left = cur.left + 'px';
+      wrap.style.top = cur.top + 'px';
+      try { void wrap.offsetWidth; } catch (e) {}
+    }
+    var newTarget = !emblemOut || emblemPointEl !== el;
+    emblemOut = true;
+    emblemPointEl = el;
+    if (newTarget) scheduleEmblemArrival(el);
+    dockTarget = el;
+    dockScrollY = root.pageYOffset || 0;
+    var safeVw = Math.min(root.innerWidth || 1024, (doc.documentElement && doc.documentElement.clientWidth) || (root.innerWidth || 1024));
+    var safeVh = Math.min(root.innerHeight || 768, (doc.documentElement && doc.documentElement.clientHeight) || (root.innerHeight || 768));
+    var pos = emblemPointPosition(el.getBoundingClientRect(), safeVw, safeVh, el);
+    if (!pos) return false;
+    var apply = function () {
+      if (!emblemOut || emblemPointEl !== el) return;
+      wrap.style.left = pos.left + 'px';
+      wrap.style.top = pos.top + 'px';
+      try { aimNeedleAt(el); } catch (e) {}
+    };
+    if (prefersReducedMotion()) { emblemSetTransition(false); apply(); }
+    else { emblemSetTransition(true); requestAnimationFrame(apply); }
+    if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
+    if (typeof pushCompassBackSentinel === 'function') pushCompassBackSentinel();
+    return true;
+  }
+
+  // Re-place beside the same target after layout shifts, without restarting the flight.
+  function refreshEmblemPoint() {
+    if (!emblemOut || !emblemPointEl || !doc.contains(emblemPointEl)) return;
+    var safeVw2 = Math.min(root.innerWidth || 1024, (doc.documentElement && doc.documentElement.clientWidth) || (root.innerWidth || 1024));
+    var safeVh2 = Math.min(root.innerHeight || 768, (doc.documentElement && doc.documentElement.clientHeight) || (root.innerHeight || 768));
+    var pos = emblemPointPosition(emblemPointEl.getBoundingClientRect(), safeVw2, safeVh2, emblemPointEl);
+    if (!pos) return;
+    var wrap = ui.orbWrap;
+    if (wrap.style.left !== pos.left + 'px') wrap.style.left = pos.left + 'px';
+    if (wrap.style.top !== pos.top + 'px') wrap.style.top = pos.top + 'px';
+    try { aimNeedleAt(emblemPointEl); } catch (e) {}
+  }
+
+  function returnPointingEmblemHome() {
+    clearEmblemIdleTimer();
+    if (emblemReturnTimer) { clearTimeout(emblemReturnTimer); emblemReturnTimer = null; }
+    if (!ui || !ui.orbWrap) return;
+    if (!emblemOut) return;
+    var wrap = ui.orbWrap;
+    emblemOut = false;
+    emblemPointEl = null;
+    dockTarget = null;
+    // Once home starts, layout tracking and scroll/resize handlers must not
+    // launch the emblem again. A new guided answer or tour resets this.
+    // Closing the first-visit Welcome card during an active answer also calls
+    // this function; that early return must not stop the active answer.
+    if (ui.root.getAttribute('data-compass-guided') === 'done' || emblemDismissed) {
+      emblemDismissed = true;
+      if (stopGuidedPointTracking) { stopGuidedPointTracking(); stopGuidedPointTracking = null; }
+      guidedPointSeq++;
+      guidedAnswerUserScrolledAt = Date.now();
+    }
+    clearEmblemArrival();
+    clearFocusEasing();
+    setNeedle(0);
+    ui.root.removeAttribute('data-compass-pointing');
+    ui.root.setAttribute('data-compass-settled', 'true');
+    if (ui.chat && ui.chat.hidden && (!ui.welcome || ui.welcome.hidden) && typeof clearCompassBackSentinel === 'function') if (typeof clearCompassBackSentinel === 'function') clearCompassBackSentinel(false);
+    var home = emblemHome;
+    var finish = function () {
+      emblemReturnTimer = null;
+      if (emblemOut) return;
+      ui.root.removeAttribute('data-docked');
+      wrap.style.left = '';
+      wrap.style.top = '';
+      wrap.style.transition = '';
+      emblemHome = null;
+      if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
+    };
+    if (!home || prefersReducedMotion()) { finish(); return; }
+    emblemSetTransition(true);
+    wrap.style.left = Math.round(home.left) + 'px';
+    wrap.style.top = Math.round(home.top) + 'px';
+    emblemReturnTimer = setTimeout(finish, 780);
+  }
+
+  function scheduleEmblemIdleReturn(ms) {
+    clearEmblemIdleTimer();
+    if (!emblemOut) return;
+    emblemIdleTimer = setTimeout(function () {
+      emblemIdleTimer = null;
+      returnPointingEmblemHome();
+    }, typeof ms === 'number' ? ms : EMBLEM_IDLE_RETURN_MS);
+  }
+
+  function emblemUserTookOver() {
+    if (!emblemOut && !guidedAnswerRunning()) return;
+    emblemDismissed = true;
+    if (stopGuidedPointTracking) { stopGuidedPointTracking(); stopGuidedPointTracking = null; }
+    returnPointingEmblemHome();
+  }
+
+  function guidedAnswerRunning() {
+    return !!(ui && ui.root && ui.root.getAttribute('data-compass-guided') === 'active');
+  }
+
+  function bindEmblemActivity() {
+    if (emblemActivityBound) return;
+    emblemActivityBound = true;
+    var active = function () { return emblemOut || guidedAnswerRunning(); };
+    var onScroll = function (ev) {
+      if (!active()) return;
+      if (Date.now() - emblemLastUserScrollIntent > 1200) return;
+      if (Date.now() <= programmaticScrollUntil || Date.now() - emblemLastProgrammaticScroll < 50) return;
+      // Scrolls inside Compass itself (chat log) are not the visitor reading the page.
+      var t = ev && ev.target;
+      if (t && t.nodeType === 1 && ui && ui.root && ui.root.contains(t)) return;
+      emblemUserTookOver();
+    };
+    var onTap = function (ev) {
+      if (!active()) return;
+      var t = ev && ev.target;
+      if (t && t.nodeType === 1 && ui && ui.root && ui.root.contains(t)) {
+        // Tapping the emblem itself opens Compass; leave pointing alone unless it is idle.
+        if (!(t.closest && t.closest('.pdx-co-orb'))) return;
+      }
+      emblemUserTookOver();
+    };
+    var onKey = function (ev) {
+      if (!active() || !ev) return;
+      if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+      var k = ev.key || '';
+      if (k === 'Shift' || k === 'Control' || k === 'Alt' || k === 'Meta') return;
+      if (/^(Arrow|Page|Home|End| )/.test(k) || k === 'Spacebar') emblemLastUserScrollIntent = Date.now();
+      emblemUserTookOver();
+    };
+    var onWheel = function () { emblemLastUserScrollIntent = Date.now(); if (active()) emblemUserTookOver(); };
+    try { root.addEventListener('wheel', onWheel, { passive: true, capture: true }); } catch (e) {}
+    try { root.addEventListener('touchmove', onWheel, { passive: true, capture: true }); } catch (e) {}
+    try { doc.addEventListener('pointerdown', onTap, true); } catch (e) {}
+    try { doc.addEventListener('keydown', onKey, true); } catch (e) {}
+    try { root.addEventListener('scroll', onScroll, { passive: true, capture: true }); } catch (e) {}
+  }
 
   var DESTRUCTIVE_TAP_RE = /\b(delete|remove|logout|log\s*out|sign\s*out|submit|save|confirm|publish|send|post|pay|checkout|purchase|reset|revoke|disconnect|deactivate)\b/i;
-
-  function ensurePointerEl() {
-    if (pointerEl && pointerEl.parentNode) return pointerEl;
-    var el = doc.createElement('div');
-    el.className = 'pdx-co-pointer';
-    el.setAttribute('aria-hidden', 'true');
-    el.setAttribute('data-compass-pointer', 'true');
-    el.innerHTML =
-      '<div class="pdx-co-pointer-tip">' +
-        '<span class="pdx-co-pointer-ripple"></span>' +
-        '<svg class="pdx-co-pointer-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-          '<defs>' +
-            '<linearGradient id="pdxCoPtrGold" x1="4" y1="3" x2="26" y2="28" gradientUnits="userSpaceOnUse">' +
-              '<stop offset="0%" stop-color="#FFF6CC"/>' +
-              '<stop offset="48%" stop-color="#F5C542"/>' +
-              '<stop offset="100%" stop-color="#52C8FF"/>' +
-            '</linearGradient>' +
-          '</defs>' +
-          '<path d="M5 3.5L25.5 14.2L16.4 16.9L12.6 26.2L5 3.5Z" fill="url(#pdxCoPtrGold)" stroke="#0B1628" stroke-width="2.1" stroke-linejoin="round"/>' +
-          '<circle cx="5.4" cy="4.2" r="2.2" fill="#E6F7FF"/>' +
-        '</svg>' +
-      '</div>' +
-      '<div class="pdx-co-pointer-pill"></div>';
-    doc.body.appendChild(el);
-    pointerEl = el;
-    pointerPillEl = el.querySelector('.pdx-co-pointer-pill');
-    return pointerEl;
-  }
 
   function isSafeWalkthroughTapTarget(el) {
     if (!el || !el.tagName) return false;
@@ -4575,13 +5145,14 @@
       walkthroughSpotEl.classList.remove('pdx-co-spotlight');
       walkthroughSpotEl = null;
     }
-    if (ui && ui.root) ui.root.removeAttribute('data-walkthrough');
-    if (pointerEl) {
-      pointerEl.classList.remove('is-visible');
-      pointerEl.classList.remove('is-tapping');
-      pointerEl.removeAttribute('data-step-index');
-      pointerEl.removeAttribute('data-step-target');
-      pointerEl.removeAttribute('data-step-action');
+    if (pillEl && pillEl.hasAttribute('data-walkthrough-pill')) {
+      if (pillEl.parentNode) pillEl.parentNode.removeChild(pillEl);
+      pillEl = null;
+      pillTarget = null;
+    }
+    if (ui && ui.root) {
+      ui.root.removeAttribute('data-walkthrough');
+      ui.root.classList.remove('is-walkthrough-tap');
     }
   }
 
@@ -4608,34 +5179,11 @@
     cancelWalkthrough();
     var runId = walkthroughRunId;
     walkthroughActive = true;
-    pointerTapCount = 0;
     ui.root.setAttribute('data-walkthrough', 'active');
+    ui.root.setAttribute('data-walkthrough-taps', '0');
 
-    var ptr = ensurePointerEl();
-    ptr.setAttribute('data-tap-count', '0');
-
-    // Launch pointer from the Compass orb center
-    var vw = root.innerWidth || 1024;
-    var vh = root.innerHeight || 768;
-    var startX = vw - 56;
-    var startY = vh - 56;
-    try {
-      var orbRect = ui.orb.getBoundingClientRect();
-      if (orbRect && orbRect.width > 0) {
-        startX = Math.round(orbRect.left + orbRect.width / 2);
-        startY = Math.round(orbRect.top + orbRect.height / 2);
-      }
-    } catch (e) {}
-
-    var prevTransition = ptr.style.transition;
-    ptr.style.transition = 'none';
-    ptr.style.left = startX + 'px';
-    ptr.style.top = startY + 'px';
-    if (pointerPillEl) pointerPillEl.textContent = '';
-    ptr.classList.add('is-visible');
-    // Force layout flush so the first glide animates cleanly from the orb
-    try { void ptr.offsetWidth; } catch (e) {}
-    ptr.style.transition = prevTransition || '';
+    // The Compass emblem itself flies out and points at each step.
+    emblemDismissed = false;
 
     var reduced = prefersReducedMotion();
     var travelMs = typeof opts.travelMs === 'number' ? opts.travelMs : (reduced ? 0 : 420);
@@ -4648,6 +5196,7 @@
       var tEnd = setTimeout(function () {
         if (runId !== walkthroughRunId) return;
         cancelWalkthrough();
+        scheduleEmblemIdleReturn();
       }, holdMs);
       walkthroughTimers.push(tEnd);
     }
@@ -4680,39 +5229,33 @@
         walkthroughSpotEl = el;
         el.classList.add('pdx-co-spotlight');
 
-        if (idx === 0) {
-          dockBeside(el);
-        } else {
-          triggerScaleFocusEasing(el);
+        if (idx !== 0) triggerScaleFocusEasing(el);
+        pointEmblemAt(el);
+        ui.root.setAttribute('data-walkthrough-step', String(idx));
+        // Keep the walkthrough step label in Compass's existing section pill.
+        if (!pillEl) {
+          pillEl = doc.createElement('div');
+          pillEl.className = 'pdx-co-pill';
+          pillEl.setAttribute('role', 'status');
+          doc.body.appendChild(pillEl);
         }
-
-        var r = el.getBoundingClientRect();
-        var cx = Math.round(Math.max(12, Math.min((root.innerWidth || 1024) - 24, r.left + r.width / 2)));
-        var cy = Math.round(Math.max(12, Math.min((root.innerHeight || 768) - 24, r.top + r.height / 2)));
-
-      ptr.classList.remove('is-tapping');
-      ptr.setAttribute('data-step-index', String(idx));
-      ptr.setAttribute('data-step-target', step.target);
-      ptr.setAttribute('data-step-action', step.action);
-      ptr.style.left = cx + 'px';
-      ptr.style.top = cy + 'px';
-      if (pointerPillEl) {
-        pointerPillEl.textContent = step.label || ((idx + 1) + '. ' + (step.action === 'hover' ? 'See ' : 'Tap ') + describeTarget(el));
-      }
+        pillEl.setAttribute('data-walkthrough-pill', 'true');
+        pillEl.textContent = step.label || ((idx + 1) + '. ' + (step.action === 'hover' ? 'See ' : 'Tap ') + describeTarget(el));
+        pillTarget = el;
+        placePill();
 
         var tArrive = setTimeout(function () {
           if (runId !== walkthroughRunId) return;
           if (step.action !== 'hover') {
-            pointerTapCount++;
-            ptr.setAttribute('data-tap-count', String(pointerTapCount));
-            ptr.classList.add('is-tapping');
+            ui.root.setAttribute('data-walkthrough-taps', String((Number(ui.root.getAttribute('data-walkthrough-taps')) || 0) + 1));
+            ui.root.classList.add('is-walkthrough-tap');
             if (isSafeWalkthroughTapTarget(el)) {
               programmaticClickUntil = Date.now() + 140;
               try { el.click(); } catch (e) {}
             }
             var tRelease = setTimeout(function () {
               if (runId !== walkthroughRunId) return;
-              if (!opts.keepTapping) ptr.classList.remove('is-tapping');
+              if (!opts.keepTapping) ui.root.classList.remove('is-walkthrough-tap');
             }, tapDurationMs);
             walkthroughTimers.push(tRelease);
           }
@@ -4829,6 +5372,23 @@
     });
   }
 
+  // Item 9: the actual Word vs Action lens toggle labels rendered on this page.
+  function collectLensToggleLabels() {
+    var out = [];
+    try {
+      var btns = doc.querySelectorAll('button[data-pdxv3-lens], button[data-lens], button[data-bill-lens], .pdx-wva-lens-btn');
+      for (var i = 0; i < btns.length && out.length < 6; i++) {
+        var b = btns[i];
+        if (ui && ui.root && ui.root.contains(b)) continue;
+        var label = String(b.getAttribute('aria-label') || b.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+        if (!label) continue;
+        var active = b.classList.contains('is-active') || b.getAttribute('aria-pressed') === 'true' || b.getAttribute('aria-selected') === 'true';
+        out.push({ label: label, active: active });
+      }
+    } catch (e) {}
+    return out;
+  }
+
   function collectPageManifest() {
     var targets = [];
     var seen = {};
@@ -4840,6 +5400,11 @@
       '#pdx-eye',
       '#pdx-home-destinations a[href]',
       '[role="tab"]',
+      '.pdxwa-oc-tab',
+      'button[data-pdxv3-lens]',
+      '.pdxv3-lens-btn',
+      'button[data-lens]',
+      'button[data-bill-lens]',
       'main section[id]',
       'article[id]'
     ];
@@ -4849,6 +5414,20 @@
       if (!visible(el)) return;
       var explicitTarget = el.getAttribute('data-compass-target') || '';
       var id = explicitTarget || el.id || '';
+      var interactive = false;
+      if (!id && el.getAttribute('data-pdxwa-seg') && el.classList.contains('pdxwa-oc-tab')) {
+        id = (el.id || ('wva-tier-' + el.getAttribute('data-pdxwa-seg')));
+        interactive = true;
+      }
+      if (!id && el.hasAttribute('data-pdxv3-lens')) {
+        id = 'wva-lens-' + el.getAttribute('data-pdxv3-lens');
+        interactive = true;
+      }
+      if (!id && (el.hasAttribute('data-lens') || el.hasAttribute('data-bill-lens'))) {
+        id = 'wva-lens-' + (el.getAttribute('data-lens') || el.getAttribute('data-bill-lens'));
+        interactive = true;
+      }
+      if (el.classList && (el.classList.contains('pdxwa-oc-tab') || el.classList.contains('pdxv3-lens-btn'))) interactive = true;
       if (!id) return;
       id = String(id).trim().slice(0, 80);
       if (!id || seen[id]) return;
@@ -4860,7 +5439,7 @@
         el.textContent || id;
       label = String(label || id).replace(/\s+/g, ' ').trim().slice(0, 96);
       var tag = (el.tagName || '').toLowerCase();
-      var kind = el.getAttribute('role') === 'tab' ? 'tab'
+      var kind = (el.getAttribute('role') === 'tab' || (el.classList && el.classList.contains('pdxwa-oc-tab'))) ? 'tab'
         : tag === 'button' ? 'button'
         : tag === 'input' || tag === 'textarea' || tag === 'select' ? 'input'
         : tag === 'a' ? 'link'
@@ -4870,7 +5449,8 @@
         id: id,
         label: label,
         kind: kind,
-        teachable: Boolean(explicitTarget),
+        teachable: Boolean(explicitTarget) || interactive,
+        interactive: interactive || tag === 'button' || tag === 'a' || el.getAttribute('role') === 'tab',
         visible: vis,
         rect: { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) }
       });
@@ -4880,8 +5460,9 @@
       for (var j = 0; j < list.length; j++) addEl(list[j]);
     }
     targets.sort(function (a, b) {
-      if (a.teachable !== b.teachable) return a.teachable ? -1 : 1;
       if (a.visible !== b.visible) return a.visible ? -1 : 1;
+      if (!!a.interactive !== !!b.interactive) return a.interactive ? -1 : 1;
+      if (a.teachable !== b.teachable) return a.teachable ? -1 : 1;
       return a.rect.y - b.rect.y;
     });
     var billCtx = typeof collectBillPageContext === 'function' ? collectBillPageContext() : null;
@@ -4890,7 +5471,8 @@
       bill: billCtx || undefined,
       title: (doc.title || '').slice(0, 96),
       viewport: { w: vw, h: vh },
-      targets: targets.slice(0, 24)
+      targets: targets.slice(0, 36),
+      lensToggles: collectLensToggleLabels()
     };
   }
 
@@ -4974,7 +5556,9 @@
     mandate_sort: { page: '/mandate', kind: 'click', values: ['top', 'new'] },
     mandate_team: { page: '/mandate', kind: 'click', toggle: true },
     me_tab: { page: '/me', kind: 'click', values: ['positions', 'stars', 'ballot', 'saved'] },
-    sunlight_section: { page: '/sunlight', kind: 'scroll', values: ['sh-ledger', 'sh-bill', 'sh-before-after', 'sh-graph-h', 'sh-aim'] }
+    sunlight_section: { page: '/sunlight', kind: 'scroll', values: ['sh-ledger', 'sh-bill', 'sh-before-after', 'sh-graph-h', 'sh-aim'] },
+    person_lens: { page: '/p/', kind: 'click', values: ['all', 'bundled', 'board'] },
+    person_wva_tier: { page: '/p/', kind: 'click', values: ['contradicted', 'mostly_contradicts', 'mixed', 'mostly_backed', 'backed_up'] }
   };
   var COMPASS_ACTION_UNSAFE_RE = /\b(save|saved|confirm|submit|delete|remove|logout|log\s*out|sign\s*out|sign\s*in|log\s*in|publish|send|post|pay|checkout|purchase|revoke|disconnect|deactivate|clear\s*all|unfollow|unsubscribe)\b/i;
   var COMPASS_ME_TAB_SECTIONS = { positions: 'me-positions', stars: 'me-stars', ballot: 'me-ballot', saved: 'me-saved' };
@@ -5005,7 +5589,7 @@
     if (typeof raw === 'string') obj = { id: raw };
     if (!obj || typeof obj !== 'object' || Object.prototype.toString.call(obj) === '[object Array]') return null;
     var keys = Object.keys(obj);
-    for (var k = 0; k < keys.length; k++) if (['id', 'action', 'value', 'zip', 'page'].indexOf(keys[k]) === -1) return null;
+    for (var k = 0; k < keys.length; k++) if (['id', 'action', 'value', 'zip', 'page', 'state', 'status'].indexOf(keys[k]) === -1) return null;
     var id = String(obj.id || obj.action || '').trim().toLowerCase();
     if (!/^[a-z_]{2,40}$/.test(id) || !Object.prototype.hasOwnProperty.call(COMPASS_INPAGE_ACTIONS, id)) return null;
     var spec = COMPASS_INPAGE_ACTIONS[id];
@@ -5033,10 +5617,25 @@
       out.value = st;
       return out;
     }
+    var hit;
     for (var j = 0; j < spec.values.length; j++) {
-      if (spec.values[j].toLowerCase() === v.toLowerCase()) { out.value = spec.values[j]; return out; }
+      if (spec.values[j].toLowerCase() === v.toLowerCase()) { hit = spec.values[j]; break; }
     }
-    return null;
+    if (hit === undefined && id === 'tracker_office' && v.toLowerCase() === 'state_leg') hit = 'state';
+    if (hit === undefined) return null;
+    out.value = hit;
+    if (obj.state !== undefined && obj.state !== null && obj.state !== '') {
+      // tracker_office can carry a state too, so one action sets both filters.
+      if (id !== 'tracker_office' || typeof obj.state !== 'string') return null;
+      var st2 = compassCanonState(obj.state);
+      if (!st2) return null;
+      out.state = st2;
+    }
+    if (obj.status !== undefined && obj.status !== null && obj.status !== '') {
+      if (id !== 'tracker_office' || (obj.status !== 'office' && obj.status !== 'candidate')) return null;
+      out.status = obj.status;
+    }
+    return out;
   }
 
   function compassActionPath() {
@@ -5133,6 +5732,225 @@
     var a = validateCompassInpageAction(action);
     if (!a) return false;
     var spec = COMPASS_INPAGE_ACTIONS[a.id];
+    function wvaScrollerOf(el) {
+      var sc = el.parentElement;
+      while (sc && sc !== doc.body && sc !== doc.documentElement) {
+        var cs = root.getComputedStyle(sc);
+        if (/(auto|scroll)/.test(cs.overflowY) && sc.scrollHeight > sc.clientHeight + 4) break;
+        sc = sc.parentElement;
+      }
+      return sc;
+    }
+    function scrollWvaTierTabIntoView(tab) {
+      // Scroll the profile's own scroller (#modal-body on /p/) so the tab strip
+      // lands in the upper part of the screen with its issue list starting below.
+      try {
+        var sc = wvaScrollerOf(tab);
+        var strip = tab.closest('.pdxwa-oc-seg') || tab;
+        var sr = strip.getBoundingClientRect();
+        if (sc && sc !== doc.body && sc !== doc.documentElement) {
+          var cr = sc.getBoundingClientRect();
+          sc.scrollTop = Math.max(0, sc.scrollTop + (sr.top - cr.top) - Math.round(sc.clientHeight * 0.28));
+        } else {
+          var y = (root.pageYOffset || 0) + sr.top - Math.round((root.innerHeight || 800) * 0.28);
+          root.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
+        }
+      } catch (e) {
+        try { tab.scrollIntoView({ block: 'center' }); } catch (e2) {}
+      }
+    }
+    // Landing fix: scroll once, after the profile's layout has settled. On a
+    // cross-page arrival the profile keeps rendering (and its own section jump
+    // for #word-vs-action can run) after the tab first appears, which pushed the
+    // tab back below the fold. Watch the scroll container's content with a
+    // ResizeObserver; once its size has been quiet for a moment, scroll once.
+    // A hard cap keeps a never-quiet page from waiting forever.
+    var wvaTierSettleSeq = 0;
+    function settleWvaTierTab(value) {
+      var seq = ++wvaTierSettleSeq;
+      var QUIET_MS = 400;
+      var CAP_MS = 4500;
+      var ro = null;
+      var quietTimer = 0;
+      var done = false;
+      var settleStart = Date.now();
+      function findTab() {
+        return doc.querySelector('.pdxwa-oc-seg [role="tab"][data-pdxwa-seg="' + value + '"]');
+      }
+      function finish() {
+        if (done) return;
+        // Profile data can land after the first paint and re-render the card,
+        // which resets the tab to its default. Re-apply once the dust settles.
+        var t0 = findTab();
+        if (t0 && t0.getAttribute('aria-selected') !== 'true' && Date.now() - settleStart < CAP_MS) {
+          try { t0.click(); } catch (e) {}
+          armQuiet();
+          return;
+        }
+        done = true;
+        try { if (ro) ro.disconnect(); } catch (e) {}
+        clearTimeout(quietTimer);
+        if (seq !== wvaTierSettleSeq) return;
+        var tab = findTab();
+        if (!tab) return;
+        if (tab.getAttribute('aria-selected') !== 'true') { try { tab.click(); } catch (e) {} }
+        scrollWvaTierTabIntoView(tab);
+        try { if (pillEl) { pillTarget = tab; placePill(); } } catch (e) {}
+        keepWvaTierSelected(value, seq);
+      }
+      function armQuiet() {
+        clearTimeout(quietTimer);
+        quietTimer = setTimeout(finish, QUIET_MS);
+      }
+      var tab0 = findTab();
+      var sc = tab0 ? wvaScrollerOf(tab0) : doc.getElementById('modal-body');
+      var content = (sc && sc.firstElementChild) || doc.getElementById('modal-content') || doc.body;
+      try {
+        if (typeof root.ResizeObserver === 'function') {
+          ro = new root.ResizeObserver(function () { if (!done) armQuiet(); });
+          ro.observe(content);
+        }
+      } catch (e) {}
+      setTimeout(finish, CAP_MS);
+      armQuiet();
+    }
+    // Visible band: below the profile's sticky header / top strip, above the
+    // bottom edge and any open Compass panel.
+    function wvaTierTabInView(tab) {
+      try {
+        var strip = tab.closest('.pdxwa-oc-seg') || tab;
+        var rr = strip.getBoundingClientRect();
+        var vh = root.innerHeight || 800;
+        var top = 8;
+        var sc = wvaScrollerOf(tab);
+        if (sc && sc !== doc.body && sc !== doc.documentElement) top = Math.max(top, sc.getBoundingClientRect().top + 4);
+        var heads = doc.querySelectorAll('#pdx-compass-standalone-strip, .pdx-person-sticky, #modal-topbar, .modal-topbar');
+        for (var i = 0; i < heads.length; i++) {
+          var hr = heads[i].getBoundingClientRect();
+          if (hr.height > 0 && hr.top < vh * 0.4 && hr.bottom > top) top = hr.bottom + 4;
+        }
+        var bottom = vh - 8;
+        try {
+          if (ui && ui.chat && !ui.chat.hidden) {
+            var pr = ui.chat.getBoundingClientRect();
+            if (pr.height > 0 && pr.top > vh * 0.3 && pr.top < bottom) bottom = pr.top - 4;
+          }
+        } catch (e) {}
+        return rr.height > 0 && rr.top >= top && rr.bottom <= bottom;
+      } catch (e) { return true; }
+    }
+    // Late profile data can repaint the Word vs Action card after the tab
+    // was selected and reset it to the default tier. Watch for that repaint
+    // (MutationObserver, bounded to 12 s) and re-select the requested tier
+    // when it happens, without scrolling again unless the tab left the screen.
+    function keepWvaTierSelected(value, seq) {
+      if (typeof root.MutationObserver !== 'function') return;
+      var host = doc.getElementById('modal-content') || doc.getElementById('modal-body') || doc.body;
+      var until = Date.now() + 20000;
+      var pending = false;
+      var mo = null;
+      var roKeep = null;
+      var ivKeep = 0;
+      function stop() { try { if (mo) mo.disconnect(); } catch (e) {} try { if (roKeep) roKeep.disconnect(); } catch (e) {} clearInterval(ivKeep); }
+      function kick() { if (pending) return; pending = true; setTimeout(check, 150); }
+      // A reader who scrolls or taps takes over; stop correcting.
+      var userStop = function () { stop(); };
+      try {
+        root.addEventListener('wheel', userStop, { passive: true, once: true });
+        root.addEventListener('touchmove', userStop, { passive: true, once: true });
+        root.addEventListener('keydown', userStop, { once: true });
+      } catch (e) {}
+      function check() {
+        pending = false;
+        if (seq !== wvaTierSettleSeq || Date.now() > until) { stop(); return; }
+        var tab = doc.querySelector('.pdxwa-oc-seg [role="tab"][data-pdxwa-seg="' + value + '"]');
+        if (!tab) {
+          var lid = doc.getElementById('pdxsp-lid-wa-index');
+          if (lid && lid.classList && !lid.classList.contains('dd-open') && typeof root.toggleDD === 'function') {
+            try { root.toggleDD('pdxsp-lid-wa-index'); } catch (e) {}
+          }
+          return;
+        }
+        var reselected = false;
+        if (tab.getAttribute('aria-selected') !== 'true') {
+          try { tab.click(); } catch (e) {}
+          reselected = true;
+        }
+        // A late repaint or layout shift can leave the requested tab selected
+        // but pushed below the fold (top ~900 on an 844px phone). Put it back
+        // in view whenever it is off screen, not only when it was re-selected.
+        if (reselected || !wvaTierTabInView(tab)) scrollWvaTierTabIntoView(tab);
+        try { if (pillEl) { pillTarget = tab; placePill(); } } catch (e) {}
+      }
+      try {
+        mo = new root.MutationObserver(function () {
+          if (pending) return;
+          pending = true;
+          setTimeout(check, 150);
+        });
+        mo.observe(host, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-selected', 'class'] });
+      } catch (e) { return; }
+      try {
+        if (typeof root.ResizeObserver === 'function') {
+          roKeep = new root.ResizeObserver(kick);
+          roKeep.observe(host);
+        }
+      } catch (e) {}
+      ivKeep = setInterval(kick, 700);
+      setTimeout(stop, 20000);
+    }
+    if (a.id === 'person_wva_tier') {
+      if (compassActionPath().indexOf('/p/') !== 0) return false;
+      try { root._pdxCompassTierLandingUntil = Date.now() + 22000; } catch (e) {}
+      // Open the Issue by issue lid if it is shut, then tap the real tier tab.
+      var lid = doc.getElementById('pdxsp-lid-wa-index');
+      if (lid && lid.classList && !lid.classList.contains('dd-open') && typeof root.toggleDD === 'function') {
+        try { root.toggleDD('pdxsp-lid-wa-index'); } catch (e) {}
+      }
+      var tabs = doc.querySelectorAll('.pdxwa-oc-seg [role="tab"][data-pdxwa-seg="' + a.value + '"]');
+      var tab = null;
+      for (var ti = 0; ti < tabs.length; ti++) {
+        if (tabs[ti].getBoundingClientRect().height > 0 || tabs[ti].offsetParent) { tab = tabs[ti]; break; }
+      }
+      if (!tab && tabs.length && lid && lid.classList && lid.classList.contains('dd-open')) tab = tabs[0];
+      if (!tab) return false;
+      if (tab.getAttribute('aria-selected') !== 'true') {
+        try { tab.click(); } catch (e) {}
+      }
+      if (tab.getAttribute('aria-selected') !== 'true') return false;
+      try {
+        var tierLabel = String(tab.textContent || '').replace(/\s+/g, ' ').replace(/^\d+\s*/, '').trim();
+        highlightTarget(tab, tierLabel || 'Word vs Action tab');
+      } catch (e) {}
+      settleWvaTierTab(a.value);
+      return true;
+    }
+    if (a.id === 'person_lens') {
+      if (compassActionPath().indexOf('/p/') !== 0) return false;
+      var switched = false;
+      try {
+        if (root.PDXVotingRecord && typeof root.PDXVotingRecord.setBillFocusLens === 'function') {
+          root.PDXVotingRecord.setBillFocusLens(a.value);
+          switched = true;
+        }
+      } catch (e) {}
+      if (!switched) {
+        var lensRe = a.value === 'board' ? /board[- ]?approved/i : (a.value === 'bundled' ? /bills?\s+signed|bills?\s+only/i : /all\s+(?:actions|votes)/i);
+        var btns = doc.querySelectorAll('button[data-lens], button[data-bill-lens], .pdx-wva-lens-btn, #pdxsec-wva button');
+        for (var bi = 0; bi < btns.length; bi++) {
+          if (lensRe.test(String(btns[bi].textContent || '')) && isSafeCompassActionControl(btns[bi], 'click')) {
+            btns[bi].click();
+            switched = true;
+            break;
+          }
+        }
+      }
+      var wvaSec = doc.getElementById('pdxsec-wva') || doc.querySelector('[data-pdx-section="word-vs-action"]');
+      if (wvaSec) {
+        try { wvaSec.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' }); } catch (e) {}
+      }
+      return switched;
+    }
     if (compassActionPath() !== spec.page) return false;
     var sel = compassActionHook(a.id, a.value);
     if (!sel) return false;
@@ -5177,6 +5995,13 @@
     }
     if (spec.kind === 'select') {
       if (!el || !isSafeCompassActionControl(el, 'select')) return false;
+      if (a.id === 'tracker_office' && a.state) {
+        var stEl = doc.getElementById('myteam-browse-state');
+        if (!stEl) return false;
+        var stOk = false;
+        for (var si = 0; si < (stEl.options || []).length; si++) if (String(stEl.options[si].value) === String(a.state)) stOk = true;
+        if (!stOk) return false;
+      }
       if (a.id === 'tracker_state' && typeof root._pdxSetStateFilter === 'function') {
         var ok = false;
         var options = el.options || [];
@@ -5184,7 +6009,25 @@
         if (!ok && a.value !== '') return false;
         try { root._pdxSetStateFilter(a.value); return true; } catch (e) { return false; }
       }
-      return compassSetSelect(el, a.value);
+      if (a.id === 'tracker_office' && typeof root._pdxManageTrackerUrl === 'function') root._pdxManageTrackerUrl();
+      if (a.id === 'tracker_office' && a.status) {
+        var statusControl = doc.getElementById('myteam-browse-status');
+        if (!statusControl || !isSafeCompassActionControl(statusControl, 'select')) return false;
+        statusControl.value = a.status;
+      } else if (a.id === 'tracker_office' && a.value === 'governor') {
+        var previousStatus = doc.getElementById('myteam-browse-status');
+        if (previousStatus) previousStatus.value = '';
+      }
+      var setOk = compassSetSelect(el, a.value);
+      if (setOk && a.id === 'tracker_office' && a.state) {
+        var stEl2 = doc.getElementById('myteam-browse-state');
+        if (stEl2 && typeof root._pdxSetStateFilter === 'function') {
+          try { root._pdxSetStateFilter(a.state); } catch (e) { compassSetSelect(stEl2, a.state); }
+        } else if (stEl2) {
+          compassSetSelect(stEl2, a.state);
+        }
+      }
+      return setOk;
     }
     // click kinds
     if (spec.needsMode === 'legislation') {
@@ -5224,6 +6067,8 @@
     if (safeNav) {
       var np = splitCompassRoute(safeNav).path.toLowerCase().replace(/\.html$/, '').replace(/\/+$/, '') || '/';
       if (np === a.page) return safeNav;
+      // Person-file actions use the '/p/' prefix; keep the named profile route.
+      if (a.page === '/p/' && np.indexOf('/p/') === 0) return safeNav;
     }
     // A street address can't ride in ?zip= (that only accepts 5 digits); it is
     // carried to /find in the sessionStorage action handoff and typed into the box.
@@ -5237,11 +6082,148 @@
     return a.page;
   }
 
-  function scheduleCompassActionRetries(action) {
+  var compassTrackerPointSeq = 0;
+  function pointCompassAtTrackerList(action) {
+    var seq = ++compassTrackerPointSeq;
+    var tries = 0;
+    var userMoved = false;
+    var events = ['wheel', 'touchstart', 'keydown'];
+    function onUser(ev) {
+      if (ev && ev.type === 'keydown' && !/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(ev.key || '')) return;
+      userMoved = true;
+    }
+    function cleanup() {
+      events.forEach(function (name) { try { root.removeEventListener(name, onUser, true); } catch (e) {} });
+    }
+    events.forEach(function (name) { try { root.addEventListener(name, onUser, { capture: true, passive: true }); } catch (e) {} });
+
+    function target() {
+      var grid = doc.getElementById('myteam-browse-grid');
+      if (!grid) return null;
+      var first = grid.querySelector('.browse-type-group') || grid.firstElementChild;
+      if (first) return first;
+      var empty = doc.getElementById('myteam-browse-empty');
+      return empty && !empty.classList.contains('hidden') ? empty : null;
+    }
+    function anchor() {
+      return doc.getElementById('browse-office-results') || doc.getElementById('myteam-browse-count-label') || target();
+    }
+    function position() {
+      var a = anchor();
+      if (!a) return;
+      if (glimpseEl && !glimpseEl.hidden) placeGlimpse();
+      var bottom = 80;
+      var bars = doc.querySelectorAll('header, #pdx-topnav, #pdx-compass-standalone-strip, #pdx-eye, #pdx-compass-glimpse, #browse-toolbar');
+      for (var i = 0; i < bars.length; i++) {
+        var bar = bars[i];
+        if (bar.hidden) continue;
+        var cs = root.getComputedStyle(bar);
+        if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+        if (bar.id !== 'pdx-compass-glimpse' && cs.position !== 'fixed' && cs.position !== 'sticky') continue;
+        var br = bar.getBoundingClientRect();
+        if (br.width <= 0 || br.height <= 0 || br.top > (root.innerHeight || 800) * 0.4 || br.bottom <= 0) continue;
+        // The tracker toolbar is tall; scrolling starts below it, but it should
+        // not consume the whole mobile screen.
+        if (bar.id === 'browse-toolbar' && (br.bottom > 190 || bar.contains(a))) continue;
+        bottom = Math.max(bottom, br.bottom + 12);
+      }
+      var r = a.getBoundingClientRect();
+      programmaticScrollUntil = Date.now() + 1200;
+      root.scrollTo({ top: Math.max(0, (root.pageYOffset || 0) + r.top - bottom), behavior: 'instant' });
+    }
+    function mark() {
+      var el = target();
+      if (!el) return false;
+      if (typeof highlightEl !== 'undefined' && highlightEl && highlightEl !== el) {
+        highlightEl.classList.remove('pdx-co-highlight');
+      }
+      highlightEl = el;
+      // Highlight the top of the first filtered group; a whole group can extend
+      // thousands of pixels.
+      var visible = el.querySelector('.browse-type-header') || el;
+      highlightEl = visible;
+      visible.classList.add('pdx-co-highlight');
+      return true;
+    }
+    (function attempt() {
+      if (seq !== compassTrackerPointSeq || compassActionPath() !== '/tracker') { cleanup(); return; }
+      var settings = readSettings();
+      if (!settings.screenGuide) { cleanup(); return; }
+      if (!ui || !target()) {
+        if (tries++ < 40) { setTimeout(attempt, 150); return; }
+        cleanup();
+        return;
+      }
+      try { dismissBlockingWelcomeForPageNav(); } catch (e) {}
+      try { if (ui.chat && !ui.chat.hidden) collapseCompassPanelForPageNav(); } catch (e) {}
+      if (!userMoved) position();
+      try { clearHighlight(); } catch (e) {}
+      mark();
+      // The summary directly above the list already names the active filter.
+      var trackerGrid = doc.getElementById('myteam-browse-grid');
+      var trackerObserver = null;
+      if (trackerGrid && typeof root.MutationObserver === 'function') {
+        trackerObserver = new root.MutationObserver(function () {
+          if (seq !== compassTrackerPointSeq) { trackerObserver.disconnect(); return; }
+          var t = target();
+          var h = t && (t.querySelector('.browse-type-header') || t);
+          if (h && !h.classList.contains('pdx-co-highlight')) mark();
+        });
+        trackerObserver.observe(trackerGrid, { childList: true, subtree: false });
+      }
+      ui.root.setAttribute('data-compass-pointing', 'true');
+      function aim() {
+        var current = highlightEl;
+        if (!current) return;
+        try { lookAtElement(current); dockBeside(current); } catch (e) {}
+        try { placePill(); } catch (e) {}
+      }
+      setTimeout(function () { if (seq === compassTrackerPointSeq) aim(); }, prefersReducedMotion() ? 0 : 250);
+      // Late roster data can rebuild the list and shift the page. Reapply the
+      // highlight and keep the list in view unless the visitor has scrolled.
+      [700, 1600, 3000].forEach(function (ms) {
+        setTimeout(function () {
+          if (seq !== compassTrackerPointSeq || compassActionPath() !== '/tracker') return;
+          var t = target();
+          if (!t) return;
+          if (!highlightEl || !highlightEl.isConnected) {
+            mark();
+            pillTarget = highlightEl;
+          } else {
+            highlightEl.classList.add('pdx-co-highlight');
+          }
+          if (!userMoved) {
+            var a = anchor();
+            var ar = a && a.getBoundingClientRect();
+            var gb = glimpseEl && !glimpseEl.hidden ? glimpseEl.getBoundingClientRect().bottom : 80;
+            if (ar && (ar.top < gb || ar.top > (root.innerHeight || 800) * 0.55)) position();
+          }
+          aim();
+        }, ms);
+      });
+      setTimeout(function () {
+        cleanup();
+        if (seq === compassTrackerPointSeq) ui.root.removeAttribute('data-compass-pointing');
+      }, 3200);
+      if (trackerObserver) {
+        setTimeout(function () { trackerObserver.disconnect(); }, 12000);
+      }
+    })();
+  }
+
+  function scheduleCompassActionRetries(action, point) {
     var tries = 0;
     (function attempt() {
-      if (runCompassInpageAction(action)) return;
-      if (tries++ < 30) setTimeout(attempt, 200);
+      if (runCompassInpageAction(action)) {
+        if (point && action && action.value && (action.id === 'tracker_office' || action.id === 'tracker_state')) {
+          try { pointCompassAtTrackerList(action); } catch (e) {}
+        }
+        return;
+      }
+      // The tier tabs render only after the profile's voting data arrives,
+      // which can take well over 6 s on a fresh cross-page arrival.
+      var maxTries = action && action.id === 'person_wva_tier' ? 100 : 30;
+      if (tries++ < maxTries) setTimeout(attempt, 200);
     })();
   }
 
@@ -5249,8 +6231,8 @@
   function executeCompassInpageAction(rawAction, navRoute) {
     var a = validateCompassInpageAction(rawAction);
     if (!a) return false;
-    if (compassActionPath() === a.page) {
-      scheduleCompassActionRetries(a);
+    if (compassActionPath() === a.page || ((a.id === 'person_lens' || a.id === 'person_wva_tier') && compassActionPath().indexOf('/p/') === 0)) {
+      scheduleCompassActionRetries(a, true);
       return true;
     }
     var href = compassActionHref(a, navRoute);
@@ -5260,12 +6242,37 @@
     return true;
   }
 
+  // /tracker?office=state_leg&state=CA sets both tracker filters from the URL,
+  // so a shared or navigated link opens the filtered list even without a handoff.
+  function compassTrackerFiltersFromUrl() {
+    try {
+      if (compassActionPath() !== '/tracker') return null;
+      var p = new URLSearchParams((root.location && root.location.search) || '');
+      var office = p.get('office');
+      var state = p.get('state');
+      if (office === null && state === null) return null;
+      if (office !== null) {
+        var urlAction = state ? { id: 'tracker_office', value: office, state: state } : { id: 'tracker_office', value: office };
+        var urlStatus = p.get('status');
+        if (urlStatus) urlAction.status = urlStatus;
+        var a = validateCompassInpageAction(urlAction);
+        return a;
+      }
+      return validateCompassInpageAction({ id: 'tracker_state', value: state });
+    } catch (e) { return null; }
+  }
+
   function resumeCompassInpageAction() {
+    var fromUrl = compassTrackerFiltersFromUrl();
+    if (fromUrl && !takeCompassActionHandoff(true)) {
+      scheduleCompassActionRetries(fromUrl, true);
+      return;
+    }
     var a = takeCompassActionHandoff(true);
     if (!a) return;
-    if (compassActionPath() !== a.page) return; // belongs to another page: leave it for that page
+    if (compassActionPath() !== a.page && !(a.page === '/p/' && compassActionPath().indexOf('/p/') === 0)) return; // belongs to another page: leave it for that page
     takeCompassActionHandoff(false);
-    scheduleCompassActionRetries(a);
+    scheduleCompassActionRetries(a, true);
   }
   /* ══ Compass fix #3: "show, don't tell" page navigation ═══════════════════
      Colt's Dec 21 mobile tests: Compass should drive the real page instead of
@@ -5296,7 +6303,7 @@
     var kind = String(raw.kind || '');
     if (['person', 'reps', 'sunlight', 'issue', 'stances'].indexOf(kind) === -1) return null;
     var out = { kind: kind };
-    if (raw.scroll === 'stances' || raw.scroll === 'topic') out.scroll = raw.scroll;
+    if (raw.scroll === 'stances' || raw.scroll === 'topic' || raw.scroll === 'wva_tier') out.scroll = raw.scroll;
     if (typeof raw.topic === 'string' && /^[a-z0-9_]{1,80}$/.test(raw.topic)) out.topic = raw.topic;
     if (typeof raw.filter === 'string' && /^(aligns|cuts_against|mixed|pattern|onfile|nofile|all)$/.test(raw.filter)) out.filter = raw.filter;
     if (raw.focus === 'zip') out.focus = 'zip';
@@ -5408,6 +6415,85 @@
     programmaticScrollUntil = Date.now() + 1200;
     try { el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' }); } catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
   }
+  // Item 7: after opening All Issues by Topic, make sure the start of the
+  // list (the first topic / issue row) is on screen, not below the fold.
+  function pageNavRevealListStart(sec) {
+    try {
+      var list = sec.querySelector('.pdxtree-topics-lead, .pdxtree-body .pdxtree-fam, .pdxtree-body > *');
+      if (!list) return;
+      var lr = list.getBoundingClientRect();
+      var vh = root.innerHeight || 800;
+      // The list start only peeking in at the bottom edge is not "visible":
+      // bring it up to about a third of the way down the screen.
+      if (lr.top >= 0 && lr.top < vh * 0.45) return;
+      var sc = list.parentElement;
+      while (sc && sc !== doc.body && sc !== doc.documentElement) {
+        var cs = root.getComputedStyle(sc);
+        if (/(auto|scroll)/.test(cs.overflowY) && sc.scrollHeight > sc.clientHeight + 4) break;
+        sc = sc.parentElement;
+      }
+      var delta = lr.top - Math.round(vh * 0.32);
+      programmaticScrollUntil = Date.now() + 1200;
+      if (sc && sc !== doc.body && sc !== doc.documentElement) sc.scrollTop += delta;
+      else root.scrollBy(0, delta);
+    } catch (e) {}
+  }
+  // Item 7: late profile data restores collapsed drawers and can move the
+  // profile away from All Issues by Topic after the initial landing. Keep that
+  // section at the top of the view until the profile has finished loading.
+  var pageNavListKeepStop = null;
+  function pageNavKeepListStart(sec) {
+    if (pageNavListKeepStop) pageNavListKeepStop();
+    var started = Date.now();
+    var path = root.location.pathname;
+    var hash = root.location.hash;
+    var timer = null;
+    var expected = null;
+    function stop() {
+      if (timer) clearInterval(timer);
+      timer = null;
+      ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(function (n) {
+        try { root.removeEventListener(n, userTookOver, true); } catch (e) {}
+      });
+      if (pageNavListKeepStop === stop) pageNavListKeepStop = null;
+    }
+    function userTookOver(ev) {
+      if (ev && ev.isTrusted === false) return;
+      stop();
+    }
+    function check() {
+      if (Date.now() - started > 20000 || root.location.pathname !== path) { stop(); return; }
+      if (root.location.hash !== hash) {
+        var h = root.location.hash;
+        if (h !== '#stances' && h !== '#jump-pdxsec-stancetree') { stop(); return; }
+        hash = h;
+      }
+      if (root._pdxCompassTierLandingUntil && Date.now() < root._pdxCompassTierLandingUntil) { stop(); return; }
+      if (Date.now() - started < 1500) return;
+      var tree = doc.querySelector('.pdxtree-sec');
+      var target = tree && tree.getBoundingClientRect().height > 0 ? tree : null;
+      if (!target) return;
+      var sc = target.closest('#modal-body') || doc.getElementById('modal-body');
+      if (!sc) return;
+      var navH = 0;
+      try { navH = typeof root._pdxNavStickyH === 'function' ? Number(root._pdxNavStickyH()) || 0 : 0; } catch (e) {}
+      var base = sc.getBoundingClientRect().top + navH;
+      var top = target.getBoundingClientRect().top;
+      if (top >= base - 16 && top <= base + 140) {
+        expected = top;
+        return;
+      }
+      var desired = expected != null ? expected : base + 12;
+      programmaticScrollUntil = Date.now() + 1200;
+      sc.scrollTop = Math.max(0, sc.scrollTop + top - desired);
+    }
+    ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(function (n) {
+      try { root.addEventListener(n, userTookOver, true); } catch (e) {}
+    });
+    timer = setInterval(check, 250);
+    pageNavListKeepStop = stop;
+  }
+
   function firstVisibleById(ids) {
     for (var i = 0; i < ids.length; i++) {
       var el = doc.getElementById(ids[i]);
@@ -5453,14 +6539,18 @@
                     try { fbtn.click(); } catch (e) {}
                   }
                   pageNavScrollTo(sec);
+                  setTimeout(function () { pageNavRevealListStart(sec); }, 700);
                   highlightPageNavTarget(fbtn);
                   done = true;
                 } else if (tries >= 20) {
                   pageNavScrollTo(sec);
+                  setTimeout(function () { pageNavRevealListStart(sec); }, 700);
                   done = true;
                 }
               } else {
                 pageNavScrollTo(sec);
+                  setTimeout(function () { pageNavRevealListStart(sec); }, 700);
+                  pageNavKeepListStart(sec);
                 done = true;
               }
             }
@@ -5551,6 +6641,7 @@
 
   // Arrival on the target page (or same-page landing).
   function resumeCompassPageNav() {
+    if ((ui && ui.root && ui.root.getAttribute('data-compass-guided') === 'active') || readGuidedAnswerHandoff(false)) return;
     var o = readCompassPageNavHandoff(false);
     if (!o) return;
     if (pageNavPath(o.path) !== pageNavPath(root.location && root.location.pathname)) return; // belongs to another page
@@ -5559,7 +6650,7 @@
     dismissBlockingWelcomeForPageNav();
     collapseCompassPanelForPageNav();
     landCompassPageNav(o.pn || {});
-    if (!(o.pn && (o.pn.scroll === 'stances' || o.pn.scroll === 'topic'))) scrollGeneralProfileToTop();
+    if (!(o.pn && (o.pn.scroll === 'stances' || o.pn.scroll === 'topic' || o.pn.scroll === 'wva_tier'))) scrollGeneralProfileToTop();
     // Late welcome popups / chat restores: keep the page clear for a few seconds.
     [600, 1500, 3000].forEach(function (ms) {
       setTimeout(function () {
@@ -5670,8 +6761,620 @@
     if (!spoken) setState('idle');
   }
 
+
+  /* ══ Guided Answer Navigation + Synced Pointing ═════════════════════════════
+     Reuses collapseCompassPanelForPageNav, dismissBlockingWelcomeForPageNav,
+     scheduleCompassPageNavigation, handsFreeResolveElement, handsFreeOpenAncestors,
+     pointEmblemAt, dockBeside, aimNeedleAt, highlightTarget, setTopStripLine
+     and setGlimpse so Compass navigates to the right PolitiDex page and points
+     at the proof in sync with the answer (both voice and silent text mode). */
+  var GUIDED_ANSWER_KEY = 'pdx_compass_guided_answer_v1';
+  var GUIDED_ANSWER_TTL_MS = 90000;
+  var pendingGuidedAnswer = null;
+  var pendingGuidedAnswerTimer = null;
+  var guidedAnswerRunId = 0;
+  var guidedAnswerTimers = [];
+  var guidedAnswerObserver = null;
+  var guidedAnswerResizeHandler = null;
+  var guidedAnswerActiveEl = null;
+  var guidedAnswerReplyText = '';
+  var guidedAnswerActiveStep = null;
+  var guidedPointSeq = 0;
+  var stopGuidedPointTracking = null;
+  var guidedAnswerUserScrollBound = false;
+  var guidedAnswerUserScrolledAt = 0;
+  var guidedAnswerSpeakActive = false;
+
+  function clearGuidedAnswerTimers() {
+    if (stopGuidedPointTracking) { stopGuidedPointTracking(); stopGuidedPointTracking = null; }
+    for (var i = 0; i < guidedAnswerTimers.length; i++) clearTimeout(guidedAnswerTimers[i]);
+    guidedAnswerTimers = [];
+    if (guidedAnswerObserver) {
+      try { guidedAnswerObserver.disconnect(); } catch (e) {}
+      guidedAnswerObserver = null;
+    }
+  }
+
+  function stopGuidedAnswer() {
+    guidedAnswerRunId++;
+    clearGuidedAnswerTimers();
+    guidedAnswerActiveEl = null;
+    if (guidedAnswerResizeHandler) {
+      try { root.removeEventListener('scroll', guidedAnswerResizeHandler, true); } catch (e) {}
+      try { root.removeEventListener('resize', guidedAnswerResizeHandler); } catch (e) {}
+      guidedAnswerResizeHandler = null;
+    }
+    if (ui && ui.root) ui.root.removeAttribute('data-compass-guided');
+  }
+
+  function writeGuidedAnswerHandoff(plan, reply, spoken) {
+    try {
+      var st = ss();
+      if (!st || !plan || !plan.route) return;
+      st.setItem(GUIDED_ANSWER_KEY, JSON.stringify({
+        plan: plan,
+        path: pageNavPath(splitCompassRoute(plan.route).path),
+        reply: String(reply || ''),
+        spoken: !!spoken,
+        at: Date.now()
+      }));
+    } catch (e) {}
+  }
+
+  function readGuidedAnswerHandoff(consume) {
+    try {
+      var st = ss();
+      if (!st) return null;
+      var raw = st.getItem(GUIDED_ANSWER_KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || !o.plan || !o.at || (Date.now() - o.at > GUIDED_ANSWER_TTL_MS)) {
+        st.removeItem(GUIDED_ANSWER_KEY);
+        return null;
+      }
+      if (consume) st.removeItem(GUIDED_ANSWER_KEY);
+      return o;
+    } catch (e) { return null; }
+  }
+
+  function guidedResolveVisible(el) {
+    if (!el) return null;
+    if (visible(el)) return el;
+    try {
+      var next = el.nextElementSibling;
+      if (next && visible(next)) return next;
+      var par = el.parentNode;
+      if (par && par.nodeType === 1 && visible(par)) return par;
+    } catch (e) {}
+    return null;
+  }
+
+  // Bill votes: prefer a substantive roll-call card (final passage first), then
+  // the vote or status timeline. Never link-only records such as "Official text".
+  function guidedResolveBillVotes(selectors) {
+    var rolls = [];
+    var alternatives = [];
+    for (var i = 0; i < selectors.length; i++) {
+      var nodes = [];
+      try { nodes = Array.prototype.slice.call(doc.querySelectorAll(selectors[i])); } catch (e) { continue; }
+      nodes.forEach(function (n) {
+        if (!visible(n)) return;
+        var tag = String(n.tagName || '').toUpperCase();
+        if (tag === 'A' || tag === 'BUTTON' || (n.closest && n.closest('.pdx-bill-src'))) return;
+        if (n.matches('.pdx-bill-rolls-r, [data-pdx-bill-roll]')) rolls.push(n);
+        else alternatives.push(n);
+      });
+      if (rolls.length) break;
+    }
+    if (rolls.length) {
+      var ranked = rolls.map(function (n, idx) {
+        var q = n.querySelector('.pdx-bill-rolls-q');
+        var text = String((q || n).textContent || '');
+        var time = n.querySelector('time');
+        var procedural = /procedural/i.test(String(time ? time.textContent : ''));
+        var score = 1;
+        if (/\b(on\s+)?passage\b|\bpass(ed)?\b.*\bbill\b|\bon\s+the\s+joint\s+resolution\b|\bvotes?\s+on\s+final\b/i.test(text)) score = 4;
+        else if (/\bfinal\b|\bconcurr|\boverride\b|\bconfirm/i.test(text)) score = 3;
+        if (procedural) score -= 2;
+        return { n: n, score: score, idx: idx };
+      });
+      // Among equally important votes, the latest one shows the latest outcome.
+      ranked.sort(function (a, b) { return (b.score - a.score) || (b.idx - a.idx); });
+      return ranked[0].n;
+    }
+    if (alternatives.length) return alternatives[0];
+    // A tallied history entry is the next best thing when no roll-call card loaded.
+    var pills = doc.querySelectorAll('#pdx-bill-doc [data-pdx-vote-pill]');
+    for (var j = pills.length - 1; j >= 0; j--) {
+      var row = pills[j].closest('li');
+      if (row && visible(row) && selectors.some(function (s) { return /pdx-bill-(rolls-r|hx-main|history)/.test(s); })) return row;
+    }
+    return null;
+  }
+
+  function guidedResolveSelectors(selectors, step) {
+    if (step && step.id === 'bill_votes' && Array.isArray(selectors)) return guidedResolveBillVotes(selectors);
+    if (Array.isArray(selectors)) {
+      for (var i = 0; i < selectors.length; i++) {
+        var sel = selectors[i];
+        if (!sel) continue;
+        try {
+          if (sel.charAt(0) === '#' && root._pdxRevealTarget && !doc.getElementById(sel.slice(1))) {
+            root._pdxRevealTarget(sel.slice(1));
+          }
+          var found = doc.querySelector(sel);
+          if (found) {
+            try { handsFreeOpenAncestors(found); } catch (e) {}
+            var vis = guidedResolveVisible(found);
+            if (vis) return vis;
+          }
+        } catch (e) {}
+      }
+    }
+    // A step that names its own selectors waits for them (late sections such as
+    // the AIPAC filings block) instead of settling for the broader section.
+    if (step && step.topic) {
+      try {
+        var hf = handsFreeResolveElement({
+          section: step.section || '',
+          topic: step.topic || '',
+          topicPhrase: step.topicPhrase || '',
+          label: step.label || ''
+        });
+        if (hf) {
+          try { handsFreeOpenAncestors(hf); } catch (e) {}
+          var visHf = guidedResolveVisible(hf);
+          if (visHf) return visHf;
+        }
+      } catch (e) {}
+    }
+    return null;
+  }
+
+  // The Compass emblem itself is the pointer: it glides beside the target.
+  function placeGuidedPointerAt(el, label, stepIndex) {
+    if (!el || !visible(el)) return false;
+    if (emblemDismissed) return false;
+    if (emblemOut && emblemPointEl === el) { refreshEmblemPoint(); return true; }
+    return pointEmblemAt(el);
+  }
+
+
+  // Profile pages scroll inside #modal-body (the window itself does not move),
+  // and late sections keep changing the layout for several seconds. Scroll the
+  // element's own scroll container so the target lands in view, then keep it
+  // there while the page settles.
+  function guidedScrollContainer(el) {
+    var n = el && el.parentNode;
+    while (n && n.nodeType === 1 && n !== doc.body && n !== doc.documentElement) {
+      var oy = '';
+      try { oy = root.getComputedStyle(n).overflowY; } catch (e) {}
+      if (/(auto|scroll|overlay)/.test(oy) && n.scrollHeight > n.clientHeight + 4) return n;
+      n = n.parentNode;
+    }
+    return null;
+  }
+
+  function scrollGuidedTargetIntoView(el) {
+    if (!el || !el.getBoundingClientRect) return;
+    programmaticScrollUntil = Date.now() + 1200;
+    // Instant anchoring avoids competing or interrupted smooth scrolls while
+    // late sections are still changing the page layout.
+    var behavior = 'instant';
+    var box = guidedScrollContainer(el);
+    try {
+      if (box) {
+        var br = box.getBoundingClientRect();
+        var er = el.getBoundingClientRect();
+        var offset = el.offsetHeight > box.clientHeight * 0.7 ? 72 : Math.max(72, (box.clientHeight - er.height) / 2);
+        if (typeof glimpseEl !== 'undefined' && glimpseEl && !glimpseEl.hidden) {
+          if (typeof placeGlimpse === 'function') placeGlimpse();
+          var captionRect = glimpseEl.getBoundingClientRect();
+          if (captionRect.height > 0) offset = Math.max(offset, Math.round(captionRect.bottom - br.top + 12));
+        }
+        var top = box.scrollTop + (er.top - br.top) - offset;
+        box.scrollTo({ top: Math.max(0, top), behavior: behavior });
+      } else {
+        var r = el.getBoundingClientRect();
+        var vh = root.innerHeight || 768;
+        var off = r.height > vh * 0.7 ? 80 : Math.max(80, (vh - r.height) / 2);
+        root.scrollTo({ top: Math.max(0, (root.pageYOffset || 0) + r.top - off), behavior: behavior });
+      }
+    } catch (e) {
+      try { el.scrollIntoView({ block: 'center' }); } catch (e2) {}
+    }
+  }
+
+  function guidedTargetInView(el) {
+    if (!el || !el.getBoundingClientRect) return false;
+    var r = el.getBoundingClientRect();
+    var box = guidedScrollContainer(el);
+    var top = 0, bottom = root.innerHeight || 768;
+    if (box) {
+      var br = box.getBoundingClientRect();
+      top = Math.max(0, br.top);
+      bottom = Math.min(bottom, br.bottom);
+    }
+    // Partly visible at the bottom edge is not enough: most of the target
+    // (or most of the viewport, for a tall target) must be on screen.
+    var overlap = Math.min(r.bottom, bottom) - Math.max(r.top, top);
+    var need = Math.min(r.height, bottom - top) * 0.75;
+    return r.height > 0 && overlap >= need && r.top >= top - 4;
+  }
+
+  function pointGuidedElement(el, label, caption, stepIndex) {
+    if (!el || !visible(el)) return false;
+    // The visitor took over: keep showing the answer without moving the page
+    // or launching the emblem again.
+    if (emblemDismissed) {
+      if (caption && typeof setTopStripLine === 'function') setTopStripLine(caption);
+      return false;
+    }
+    if (stopGuidedPointTracking) { stopGuidedPointTracking(); stopGuidedPointTracking = null; }
+    var seq = ++guidedPointSeq;
+    var runId = guidedAnswerRunId;
+    var step = guidedAnswerActiveStep;
+    guidedAnswerActiveEl = el;
+    try { handsFreeOpenAncestors(el); } catch (e) {}
+    highlightTarget(el, label || describeTarget(el));
+    scrollGuidedTargetIntoView(el);
+    try { aimNeedleAt(el); } catch (e) {}
+    if (guidedTargetInView(el)) placeGuidedPointerAt(el, label, stepIndex);
+
+    // Re-anchor as soon as the DOM or layout changes, for as long as late
+    // sections keep loading. Only one pointing step tracks the page at a time.
+    var settleUntil = Date.now() + 30000;
+    var stopped = false;
+    var frame = 0;
+    var timer = 0;
+    var mo = null, ro = null;
+
+    function cleanup() {
+      stopped = true;
+      if (timer) { clearTimeout(timer); timer = 0; }
+      if (frame) {
+        try { if (root.cancelAnimationFrame) root.cancelAnimationFrame(frame); else clearTimeout(frame); } catch (e) {}
+        frame = 0;
+      }
+      if (mo) { try { mo.disconnect(); } catch (e) {} mo = null; }
+      if (ro) { try { ro.disconnect(); } catch (e) {} ro = null; }
+      try {
+        root.removeEventListener('scroll', schedule, true);
+        root.removeEventListener('resize', schedule);
+      } catch (e) {}
+    }
+    stopGuidedPointTracking = cleanup;
+
+    function live() { return !stopped && !emblemDismissed && seq === guidedPointSeq && runId === guidedAnswerRunId; }
+
+    function schedule() {
+      if (!live() || frame) return;
+      var run = function () { frame = 0; resync(false); };
+      frame = root.requestAnimationFrame ? root.requestAnimationFrame(run) : setTimeout(run, 16);
+    }
+
+    var lastPointerTop = null;
+    function resync(fromTimer) {
+      if (!live()) return;
+      var userScrolled = !!(guidedAnswerUserScrolledAt);
+      if (!doc.contains(el)) {
+        var again = step ? guidedResolveSelectors(step.selectors, step) : null;
+        // A disconnected target may be temporarily absent during a re-render.
+        // Keep waiting for the real target before using the broader section.
+        if (!again && step && Date.now() >= settleUntil - 25000) again = guidedFallbackForStep(step);
+        if (again) {
+          if (highlightEl === el || highlightEl && !doc.contains(highlightEl)) {
+            try { el.classList.remove('pdx-co-highlight'); } catch (e) {}
+            highlightEl = again;
+            pillTarget = again;
+          }
+          el = again;
+          guidedAnswerActiveEl = el;
+          if (!userScrolled) scrollGuidedTargetIntoView(el);
+        }
+      } else if (step && step.id === 'bill_votes') {
+        // Roll-call cards can arrive after the timeline: move to the vote card.
+        var better = guidedResolveBillVotes(step.selectors || []);
+        if (better && better !== el && !el.matches('.pdx-bill-rolls-r, [data-pdx-bill-roll]') &&
+            better.matches('.pdx-bill-rolls-r, [data-pdx-bill-roll]')) {
+          el.classList.remove('pdx-co-highlight');
+          el = better;
+          highlightEl = el;
+          pillTarget = el;
+          guidedAnswerActiveEl = el;
+          if (!userScrolled) scrollGuidedTargetIntoView(el);
+        }
+      }
+
+      if (doc.contains(el)) {
+        if (!userScrolled && !guidedTargetInView(el)) scrollGuidedTargetIntoView(el);
+        if (!el.classList.contains('pdx-co-highlight')) el.classList.add('pdx-co-highlight');
+        if (guidedTargetInView(el)) {
+          var topNow = Math.round(el.getBoundingClientRect().top);
+          if (lastPointerTop !== topNow || !emblemOut || emblemPointEl !== el) {
+            placeGuidedPointerAt(el, label, stepIndex);
+            lastPointerTop = topNow;
+            try { aimNeedleAt(el); } catch (e) {}
+          } else {
+            refreshEmblemPoint();
+          }
+        } else {
+          lastPointerTop = null;
+        }
+      }
+
+      if (Date.now() >= settleUntil) { cleanup(); return; }
+      if (fromTimer) timer = setTimeout(function () { resync(true); }, 250);
+    }
+
+    try {
+      if (typeof MutationObserver === 'function' && doc.body) {
+        mo = new MutationObserver(function (records) {
+          // Ignore changes inside Compass itself (pointer movement), which
+          // would otherwise keep waking this observer.
+          for (var i = 0; i < records.length; i++) {
+            var t = records[i].target;
+            if (t && t.nodeType === 3) t = t.parentNode;
+            if (ui && ui.root && t && ui.root.contains && ui.root.contains(t)) continue;
+            schedule();
+            break;
+          }
+        });
+        mo.observe(doc.body, { childList: true, subtree: true });
+      }
+      if (typeof root.ResizeObserver === 'function') {
+        ro = new root.ResizeObserver(schedule);
+        if (doc.body) ro.observe(doc.body);
+        var container = guidedScrollContainer(el);
+        if (container) {
+          ro.observe(container);
+          for (var ci = 0; ci < container.children.length && ci < 30; ci++) ro.observe(container.children[ci]);
+        }
+      }
+      root.addEventListener('scroll', schedule, true);
+      root.addEventListener('resize', schedule);
+    } catch (e) {}
+    timer = setTimeout(function () { resync(true); }, 60);
+
+    var shown = (!guidedAnswerSpeakActive && guidedAnswerReplyText) ? guidedAnswerReplyText : caption;
+    if (shown) {
+      if (typeof setTopStripLine === 'function') setTopStripLine(caption || shown);
+      setGlimpse(shown, 'reply', 0);
+    }
+    return true;
+  }
+
+  function guidedFallbackForStep(step, list) {
+    var sels = list || step.fallbackSelectors || [];
+    if (step && step.id === 'bill_votes') return guidedResolveBillVotes(sels);
+    return guidedResolveSelectors(sels, null);
+  }
+
+  function waitForGuidedTarget(step, runId, onFound) {
+    var immediate = guidedResolveSelectors(step.selectors, step);
+    if (immediate) { onFound(immediate, false); return; }
+
+    var waitMs = (typeof step.waitMs === 'number' && step.waitMs >= 0) ? Math.min(15000, step.waitMs) : 6000;
+    var started = Date.now();
+    var previewedFallback = false;
+    var finished = false;
+
+    function finish(el, isFallback) {
+      if (finished || runId !== guidedAnswerRunId) return;
+      finished = true;
+      if (guidedAnswerObserver) {
+        try { guidedAnswerObserver.disconnect(); } catch (e) {}
+        guidedAnswerObserver = null;
+      }
+      onFound(el, isFallback);
+    }
+
+    function check() {
+      if (finished || runId !== guidedAnswerRunId) return;
+      var el = guidedResolveSelectors(step.selectors, step);
+      if (el) { finish(el, false); return; }
+
+      var elapsed = Date.now() - started;
+      // While waiting on late-loading sections (like FEC money), show the closest real
+      // parent section after 1.2s so Compass is never idle or pointing at nothing.
+      if (!previewedFallback && elapsed >= 1200 && step.fallbackSelectors && step.fallbackSelectors.length) {
+        var pre = guidedFallbackForStep(step);
+        if (pre) {
+          previewedFallback = true;
+          guidedAnswerActiveStep = step;
+          pointGuidedElement(pre, step.label, 'Loading ' + (step.label || 'section') + '…', 0);
+        }
+      }
+      if (elapsed >= waitMs) {
+        var fb = guidedFallbackForStep(step, step.fallbackSelectors || ['#modal-body', 'main']);
+        finish(fb || null, true);
+        return;
+      }
+      guidedAnswerTimers.push(setTimeout(check, 220));
+    }
+
+    try {
+      if (typeof MutationObserver === 'function' && doc.body) {
+        guidedAnswerObserver = new MutationObserver(function () {
+          if (finished || runId !== guidedAnswerRunId) return;
+          var el = guidedResolveSelectors(step.selectors, step);
+          if (el) finish(el, false);
+        });
+        guidedAnswerObserver.observe(doc.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'hidden', 'class', 'open'] });
+      }
+    } catch (e) {}
+
+    guidedAnswerTimers.push(setTimeout(check, 180));
+  }
+
+  function runGuidedAnswerPlan(plan, reply, spoken) {
+    if (!plan || !Array.isArray(plan.steps) || !plan.steps.length) return false;
+    stopGuidedAnswer();
+    var runId = guidedAnswerRunId;
+    emblemDismissed = false;
+    clearEmblemIdleTimer();
+    bindEmblemActivity();
+    if (ui && ui.root) ui.root.setAttribute('data-compass-guided', 'active');
+
+    dismissBlockingWelcomeForPageNav();
+    collapseCompassPanelForPageNav();
+
+    // Keep pointer & needle locked to the highlighted element on scroll/resize.
+    guidedAnswerResizeHandler = function () {
+      if (runId !== guidedAnswerRunId || !guidedAnswerActiveEl || emblemDismissed || !emblemOut) return;
+      if (visible(guidedAnswerActiveEl)) {
+        placeGuidedPointerAt(guidedAnswerActiveEl, '', 0);
+        try { aimNeedleAt(guidedAnswerActiveEl); } catch (e) {}
+      }
+    };
+    try { root.addEventListener('scroll', guidedAnswerResizeHandler, true); } catch (e) {}
+    guidedAnswerUserScrolledAt = 0;
+    if (!guidedAnswerUserScrollBound) {
+      guidedAnswerUserScrollBound = true;
+      var markUserScroll = function () { if (ui && ui.root && ui.root.getAttribute('data-compass-guided') === 'active') guidedAnswerUserScrolledAt = Date.now(); };
+      try { root.addEventListener('wheel', markUserScroll, { passive: true, capture: true }); } catch (e) {}
+      try { root.addEventListener('touchmove', markUserScroll, { passive: true, capture: true }); } catch (e) {}
+    }
+    try { root.addEventListener('resize', guidedAnswerResizeHandler); } catch (e) {}
+
+    var steps = plan.steps;
+    var speakActive = Boolean(spoken && !voiceMuted());
+    guidedAnswerSpeakActive = speakActive;
+    guidedAnswerReplyText = String(reply || '').trim();
+
+    function runStep(idx) {
+      if (runId !== guidedAnswerRunId) return;
+      if (idx >= steps.length) {
+        if (plan.followup) {
+          // Text mode: the answer stays in the banner and the follow-up sits on
+          // its own line under it, without repeating the question.
+          var endText = (!speakActive && guidedAnswerReplyText) ? guidedAnswerReplyText : plan.followup;
+          var endFollow = (!speakActive && guidedAnswerReplyText) ? plan.followup : '';
+          if (endFollow) {
+            var atFollow = endText.indexOf(plan.followup);
+            if (atFollow > 0) {
+              endText = (endText.slice(0, atFollow) + endText.slice(atFollow + plan.followup.length)).trim();
+            } else if (/\?\s*$/.test(endText)) {
+              var parts = endText.split(/\n\s*\n/);
+              if (parts.length > 1 && /\?\s*$/.test(parts[parts.length - 1])) {
+                endFollow = parts.pop().trim();
+                endText = parts.join('\n\n').trim();
+              } else {
+                var qm = /[.!]\s+([^.!?\n]+\?)\s*$/.exec(endText);
+                if (qm && qm[1]) {
+                  endFollow = qm[1].trim();
+                  endText = endText.slice(0, endText.lastIndexOf(qm[1])).trim();
+                } else {
+                  endFollow = '';
+                }
+              }
+            }
+          }
+          if (typeof setTopStripLine === 'function') setTopStripLine(plan.followup);
+          setGlimpse(endText, 'reply', 0, endFollow);
+          if (speakActive) speak(plan.followup, afterSpokenReply);
+        } else if (speakActive) {
+          afterSpokenReply();
+        }
+        // Answer finished: float the emblem home after 7s of nothing happening.
+        scheduleEmblemIdleReturn();
+        if (ui && ui.root) ui.root.setAttribute('data-compass-guided', 'done');
+        return;
+      }
+
+      var step = steps[idx];
+      waitForGuidedTarget(step, runId, function (el, usedFallback) {
+        if (runId !== guidedAnswerRunId) return;
+        var caption = usedFallback
+          ? (step.missingNote || ('That section isn\'t on file here — showing ' + (el ? describeTarget(el) : 'this page') + ' instead.'))
+          : (step.caption || step.label);
+        var pillLabel = usedFallback ? (el ? describeTarget(el) : step.label) : step.label;
+
+        guidedAnswerActiveStep = step;
+        if (el && visible(el)) {
+          pointGuidedElement(el, pillLabel, caption, idx);
+        } else {
+          // Never point at nothing: state plainly in the caption strip.
+          if (typeof setTopStripLine === 'function') setTopStripLine(caption);
+          setGlimpse(caption, 'reply', 0);
+        }
+
+        var nextFn = function () {
+          if (runId !== guidedAnswerRunId) return;
+          runStep(idx + 1);
+        };
+
+        if (speakActive && caption) {
+          speak(caption, function () {
+            guidedAnswerTimers.push(setTimeout(nextFn, 450));
+          });
+        } else {
+          // Text mode (mic & speech off): pace steps cleanly so each highlight is readable.
+          var paceMs = idx === steps.length - 1 ? 3200 : (prefersReducedMotion() ? 2400 : 3000);
+          guidedAnswerTimers.push(setTimeout(nextFn, paceMs));
+        }
+      });
+    }
+
+    // If voice is active and the full reply is richer than a single step caption,
+    // step 0 starts immediately and narrates each step in sync with the pointer.
+    runStep(0);
+    return true;
+  }
+
+  function executeGuidedAnswer(plan, opts) {
+    opts = opts || {};
+    if (!plan || !plan.route || !Array.isArray(plan.steps) || !plan.steps.length) return false;
+    var href = safeCompassNavHref(plan.route);
+    if (!href) return false;
+    var samePage = compassNavIsCurrent(href) || pageNavPath(splitCompassRoute(href).path) === pageNavPath(root.location && root.location.pathname);
+
+    dismissBlockingWelcomeForPageNav();
+    collapseCompassPanelForPageNav();
+
+    if (samePage) {
+      return runGuidedAnswerPlan(plan, opts.reply || '', !!opts.spoken);
+    }
+
+    writeGuidedAnswerHandoff(plan, opts.reply || '', !!opts.spoken);
+    try { if (ss()) ss().setItem(PAGE_NAV_KEY + '_collapsed', '1'); } catch (e) {}
+    if (typeof setTopStripLine === 'function') setTopStripLine('Taking you to ' + (plan.label || plan.route) + '…');
+    scheduleCompassPageNavigation(href, { spoken: false });
+    return true;
+  }
+
+  function resumeGuidedAnswer() {
+    var o = readGuidedAnswerHandoff(false);
+    if (!o || !o.plan) return false;
+    if (pageNavPath(o.path) !== pageNavPath(root.location && root.location.pathname)) return false;
+    readGuidedAnswerHandoff(true);
+    pageNavArrived = true;
+    dismissBlockingWelcomeForPageNav();
+    collapseCompassPanelForPageNav();
+    [600, 1500, 3000].forEach(function (ms) {
+      setTimeout(function () {
+        dismissBlockingWelcomeForPageNav();
+        if (ui && ui.chat && !ui.chat.hidden && compassPageNavWantsCollapsed()) collapseCompassPanelForPageNav();
+      }, ms);
+    });
+    runGuidedAnswerPlan(o.plan, o.reply || '', !!o.spoken);
+    return true;
+  }
+
   function executeStageDirections(dirs) {
     if (!dirs || typeof dirs !== 'object') return false;
+    if (dirs.guided_answer && dirs.guided_answer.route && Array.isArray(dirs.guided_answer.steps) && dirs.guided_answer.steps.length) {
+      pendingGuidedAnswer = dirs.guided_answer;
+      if (pendingGuidedAnswerTimer) clearTimeout(pendingGuidedAnswerTimer);
+      pendingGuidedAnswerTimer = setTimeout(function () {
+        if (pendingGuidedAnswer) {
+          var ga = pendingGuidedAnswer;
+          pendingGuidedAnswer = null;
+          executeGuidedAnswer(ga, { reply: '', spoken: !!lastInputWasVoice });
+        }
+      }, 120);
+      return true;
+    }
     applyCompassPageNavDirections(dirs);
     try {
       var pendNav = dirs.navigate || dirs.open_tab;
@@ -5939,6 +7642,7 @@
   }
   function openWelcome() {
     releaseWelcomeHold();
+    if (typeof pushCompassBackSentinel === 'function') pushCompassBackSentinel();
     handoffPending = false;
     if (handoffTimer) { clearTimeout(handoffTimer); handoffTimer = null; }
     if (ui && ui.handoff) ui.handoff.hidden = true;
@@ -6431,41 +8135,21 @@
       try { heroTourSpots[i].classList.remove('pdx-co-spotlight'); } catch (e) {}
     }
     heroTourSpots = [];
-    if (pointerEl && !walkthroughActive && pointerEl.getAttribute('data-intro-tour')) {
-      pointerEl.classList.remove('is-visible');
-      pointerEl.classList.remove('is-tapping');
-      pointerEl.removeAttribute('data-intro-tour');
-    }
   }
 
   function runHeroTour(done) {
     var steps = tourTargets();
     if (!steps.length || prefersReducedMotion()) { heroLater(done, steps.length ? 1200 : 2600); return; }
-    var ptr = ensurePointerEl();
-    ptr.setAttribute('data-intro-tour', 'active');
-    var sx = (root.innerWidth || 400) / 2, sy = 120;
-    try { var hr = heroEl.querySelector('.pdx-co-hero-emblem').getBoundingClientRect(); sx = hr.left + hr.width / 2; sy = hr.top + hr.height / 2; } catch (e) {}
-    var prev = ptr.style.transition;
-    ptr.style.transition = 'none';
-    ptr.style.left = Math.round(sx) + 'px';
-    ptr.style.top = Math.round(sy) + 'px';
-    if (pointerPillEl) pointerPillEl.textContent = '';
-    ptr.classList.add('is-visible');
-    try { void ptr.offsetWidth; } catch (e) {}
-    ptr.style.transition = prev || '';
+    // The Compass emblem itself points at each Welcome direction.
+    emblemDismissed = false;
     steps.forEach(function (st, idx) {
       heroLater(function () {
         if (!heroActive) return;
         for (var j = 0; j < heroTourSpots.length; j++) heroTourSpots[j].classList.remove('pdx-co-spotlight');
         st.el.classList.add('pdx-co-spotlight');
         heroTourSpots.push(st.el);
-        var r = st.el.getBoundingClientRect();
-        ptr.style.left = Math.round(r.left + r.width / 2) + 'px';
-        ptr.style.top = Math.round(r.top + r.height / 2) + 'px';
-        ptr.setAttribute('data-intro-step', String(idx));
-        if (pointerPillEl) pointerPillEl.textContent = (idx + 1) + '. ' + st.label;
-        ptr.classList.remove('is-tapping');
-        heroLater(function () { if (heroActive) ptr.classList.add('is-tapping'); }, 450);
+        pointEmblemAt(st.el);
+        if (ui && ui.root) ui.root.setAttribute('data-intro-step', String(idx));
       }, 300 + idx * 1150);
     });
     heroLater(done, 300 + steps.length * 1150 + 500);
@@ -6524,6 +8208,7 @@
     try { if (dockCtlEl) placeDockControls(); } catch (e) {}
     clearHeroTimers();
     clearTourSpots();
+    if (emblemOut && !guidedAnswerRunning()) returnPointingEmblemHome();
     if (ui) ui.root.removeAttribute('data-hero-intro');
     var el = heroEl;
     heroEl = null;
@@ -6651,8 +8336,18 @@
     var lh = parseFloat(cs.lineHeight) || 22;
     var pad = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0) + 2;
     var max = lh * 5 + pad;
-    var min = Math.max(72, lh * 3 + pad);
-    var h = Math.max(min, Math.min(max, el.scrollHeight));
+    // Batch C (item 2): one row at rest; grows only while typing or when
+    // the typed text needs more than one line, as an overlay above the form.
+    var focused = doc.activeElement === el;
+    var oneLine = lh + pad;
+    var needsRoom = focused || (el.value && el.scrollHeight > oneLine + 4);
+    var min = focused ? lh * 3 + pad : oneLine;
+    // At rest the box is exactly one row (a wrapped placeholder must not
+    // make it taller); while typing it follows the text up to five rows.
+    var h = needsRoom ? Math.max(min, Math.min(max, el.scrollHeight)) : oneLine;
+    var form = el.form || (el.closest && el.closest('.pdx-co-form'));
+    if (form) form.classList.toggle('is-typing', !!needsRoom && h > oneLine + 4);
+    el.classList.toggle('is-grown', !!needsRoom && h > oneLine + 4);
     el.style.height = h + 'px';
     el.style.overflowY = el.scrollHeight > max ? 'auto' : 'hidden';
   }
@@ -6886,6 +8581,7 @@
       else if (act === 'browse' || act === 'quiet') { markChatSessionOpen(false); sitBack(); }
       else if (act === 'stop-compass') stopCompassGuide();
       else if (act === 'pause') toggleCompassPauseOnly();
+      else if (act === 'playback-pause') toggleCompassPlaybackPause();
       else if (act === 'mic') {
         // Compass fix #7 modal: the composer mic button is Mic Mute / Unmute.
         // It only mutes/unmutes the visitor's mic and never interrupts Compass.
@@ -6970,6 +8666,33 @@
       sendText(ui.input.value);
     });
     ui.input.addEventListener('input', autoGrowInput);
+    ui.input.addEventListener('focus', autoGrowInput);
+    // Batch C: tuck the help link, profile link and budget line into a small
+    // "More" disclosure so the controls fit one compact row.
+    try {
+      var livebar = ui.root.querySelector('.pdx-co-chat .pdx-co-livebar');
+      if (livebar && !livebar.querySelector('.pdx-co-more')) {
+        var more = doc.createElement('details');
+        more.className = 'pdx-co-more';
+        var sum = doc.createElement('summary');
+        sum.textContent = 'More';
+        sum.setAttribute('aria-label', 'More Compass options');
+        var body = doc.createElement('div');
+        body.className = 'pdx-co-more-body';
+        more.appendChild(sum);
+        more.appendChild(body);
+        var moving = [livebar.querySelector('.pdx-co-settings-link'), livebar.querySelector('.pdx-co-gap-trigger'), livebar.querySelector('.pdx-co-budget')];
+        var anchor = null;
+        for (var mi = 0; mi < moving.length; mi++) {
+          if (!moving[mi]) continue;
+          if (!anchor) anchor = moving[mi];
+        }
+        if (anchor) livebar.insertBefore(more, anchor);
+        else livebar.appendChild(more);
+        for (var mj = 0; mj < moving.length; mj++) if (moving[mj]) body.appendChild(moving[mj]);
+      }
+    } catch (e) {}
+    ui.input.addEventListener('blur', function () { setTimeout(autoGrowInput, 0); });
     ui.input.addEventListener('focus', function () {
       recogInputFocused = true;
       if (recog) {
@@ -7089,6 +8812,7 @@
     try { ensureDockControls(); placeDockControls(); setTimeout(placeDockControls, 250); } catch (e) {}
     setTimeout(resumeAcrossPages, 400);
     setTimeout(resumeCompassInpageAction, 450);
+    setTimeout(resumeGuidedAnswer, 320);
     setTimeout(resumeCompassPageNav, 350);
     setTimeout(resumeGuidedWalkthrough, 480);
     setTimeout(resumeHandsFreeCursor, 650);
@@ -7613,6 +9337,21 @@
     }, 250);
   }
 
+  // A tier-tab action carried across navigation is known before the profile's
+  // hash jump runs, so mark the landing early and let that jump stand down.
+  function markTierLandingFromHandoff() {
+    try {
+      var st = ss();
+      var raw = st && st.getItem('pdx_compass_inpage_action_v1');
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (o && o.action && o.action.id === 'person_wva_tier' && (!o.at || Date.now() - o.at < 60000)) {
+        root._pdxCompassTierLandingUntil = Date.now() + 25000;
+      }
+    } catch (e) {}
+  }
+  try { markTierLandingFromHandoff(); } catch (e) {}
+
   function boot() {
     var kind = pageKind();
     if (kind === 'compass') { mountSettingsPanel(); return; }
@@ -7631,8 +9370,6 @@
      karaoke-style caption bubble. */
   var CLIP_BASE = '/assets/compass-audio/';
   var CLIP_VERSION = '?v=andrew-7'; // cache-bust so phones never replay a stale cached clip (andrew-7: Colt-approved "Po-lit-e-Dex" intro + handoff)
-  var ACK_CLIPS = ['ack-1', 'ack-2'];
-  var ackClipIdx = 0;
   var CLIP_TEXT = {
     'intro': "Hey, I'm Compass — welcome to PolitiDex. Tap to let Compass introduce PolitiDex and I'll walk you through the four places to start, or ask me anything.",
     'tour-record': "Explore the Record. Dive into the politicians who represent you, brush up on the bills, and see the legislation and laws that actually govern you.",
@@ -7682,7 +9419,7 @@
     if (preloadedClips) return;
     preloadedClips = true;
     try {
-      Object.keys(CLIP_TEXT).concat(ACK_CLIPS).forEach(function (k) {
+      Object.keys(CLIP_TEXT).forEach(function (k) {
         var a = new root.Audio();
         a.preload = 'auto';
         a.src = CLIP_BASE + k + '.mp3' + CLIP_VERSION;
@@ -7726,6 +9463,9 @@
       } catch (e) {}
       didPause = true;
     }
+    if (turnAckState && turnAckState.audio && !turnAckState.audio.paused && !turnAckState.done) {
+      try { turnAckState.audio.pause(); didPause = true; } catch (eAck) {}
+    }
     if (didPause) {
       compassPaused = true;
       syncDockControls();
@@ -7747,6 +9487,9 @@
     }
     if (andrewActive && andrewEl && andrewEl.paused && !andrewEl.ended && andrewEl.src && !/^data:/.test(andrewEl.src)) {
       try { var ap = andrewEl.play(); if (ap && ap.catch) ap.catch(function () {}); setState('speaking'); } catch (e) {}
+    }
+    if (turnAckState && turnAckState.audio && turnAckState.audio.paused && !turnAckState.done) {
+      try { var ackP = turnAckState.audio.play(); if (ackP && ackP.catch) ackP.catch(function () {}); } catch (eAck) {}
     }
     if (root.speechSynthesis && root.speechSynthesis.paused && typeof root.speechSynthesis.resume === 'function') {
       try { root.speechSynthesis.resume(); } catch (e) {}
@@ -7778,6 +9521,19 @@
   function toggleCompassPauseOnly() {
     return toggleCompassConnection();
   }
+
+  /* Item 3 (Colt, Dec 31 2026): a real, labeled Pause / Resume for what Compass
+     is saying. It pauses and resumes playback only; it never ends the session
+     and never changes the mic mute setting. */
+  function toggleCompassPlaybackPause() {
+    if (compassPaused) { resumeCompassPlayback(); syncDockControls(); return true; }
+    var did = pauseCompassPlayback();
+    if (!did && turnAckState && turnAckState.speaking && turnAckState.utter) {
+      try { root.speechSynthesis.pause(); compassPaused = true; did = true; } catch (e) {}
+    }
+    syncDockControls();
+    return did;
+  }
   function toggleCompassConnection() {
     var micWasMuted = micMuted();
     if (!compassDisconnected) {
@@ -7806,17 +9562,191 @@
     return !compassDisconnected;
   }
 
-  /* Play an instant pre-baked Andrew acknowledgment clip ("Got it, pulling that up.")
-     the moment a query submits so there is zero dead air while /api/compass loads. */
-  function playAckClip() {
+  /* ══ Items 1 + 10 (Colt, Dec 31 2026): instant, varied, fitted acknowledgements ══
+     Right after every user turn (voice or typed) Compass says a short local
+     acknowledgement built from what was asked, and shows the same line in the
+     log, so nobody wonders "did it hear me?". The line is spoken with the
+     browser's own male voice so it starts immediately (no network round trip),
+     and the phrasing rotates so it never repeats back to back. When the answer
+     is a guest / account cap or an error, the acknowledgement is cut off and
+     Compass speaks the real cap / error message instead. */
+  var turnAckSeq = 0;
+  var turnAckState = null; // { seq, text, speaking, done, el, waiters: [] }
+  var turnAckRecent = [];
+  var turnAckRotate = 0;
+  var knownCappedScope = '';
+
+  // Pre-generated in the Compass voice (en-US-AndrewNeural, the same voice as
+  // the answers and the intro / tour clips): assets/compass-audio/acks/<key>.mp3.
+  var TURN_ACK_POOLS = {
+    gov: [['gov-1', 'Sure, opening the governors list.'], ['gov-2', 'Okay, pulling up the governors.'], ['gov-3', 'Got it, let me get the governors list.']],
+    open: [['open-1', 'Sure, opening that for you.'], ['open-2', 'Okay, let me take you there.'], ['open-3', 'Got it, heading there now.']],
+    record: [['record-1', 'Good question, let me check their record on that.'], ['record-2', 'Sure, looking at their record.'], ['record-3', 'Okay, checking what they said and did.'], ['record-4', 'Let me look through their record.']],
+    person: [['person-1', 'Sure, let me look them up.'], ['person-2', 'Good question, checking on them.'], ['person-3', 'Okay, pulling together what I have on them.']],
+    hi: [['hi-1', 'Hey there, one moment.'], ['hi-2', 'Hi, let me get that for you.']],
+    question: [['question-1', 'Good question, let me check.'], ['question-2', 'Sure, let me look into that.'], ['question-3', 'Okay, checking that for you.'], ['question-4', 'Let me see what the record says.']],
+    general: [['general-1', 'Sure, one moment.'], ['general-2', 'Okay, let me check on that.'], ['general-3', 'Got it, give me a second.'], ['general-4', 'Alright, looking into that.']]
+  };
+  var TURN_ACK_NAME_RE = /\b(trump|biden|harris|vance|newsom|cruz|lee|cox|sanders|obama|desantis|ocasio-cortez|aoc|jeffries|schumer|johnson|scott|rubio|haley|kennedy|paul|warren|pelosi|mcconnell|booker|buttigieg|whitmer|shapiro|pritzker|abbott|khanna|massie|greene|jordan|omar|tlaib|schiff|padilla|fetterman|collins|murkowski|romney|hawley|graham|thune|klobuchar|warnock|ossoff|kelly|gallego|curtis|maloy|owens)\b/;
+
+  function turnAckHasName(text) {
+    var raw = String(text || '');
+    if (TURN_ACK_NAME_RE.test(raw.toLowerCase())) return true;
+    return /\b[A-Z][a-z]+\s+[A-Z][a-z]+\b/.test(raw);
+  }
+
+  // Returns { key, text } so the spoken clip and the log line are the same words.
+  function buildTurnAck(text) {
+    var raw = String(text || '');
+    var t = raw.toLowerCase();
+    var name = turnAckHasName(raw);
+    var cat;
+    if (/\bgovernors?\b/.test(t) && /\b(list|show|open|which|who|all)\b/.test(t)) cat = 'gov';
+    else if (/\b(open|show|take me|go to|bring up|jump to|navigate)\b/.test(t) && !name) cat = 'open';
+    else if (name && /\b(record|vote|votes|voted|stance|stances|stand|stands|position|word|action|promise|promised|said|align|conflict|contradict)\b/.test(t)) cat = 'record';
+    else if (name) cat = 'person';
+    else if (/^(hi|hello|hey)\b/.test(t)) cat = 'hi';
+    else if (/\?$|^(what|which|who|where|when|why|how|does|do|did|is|are|can)\b/.test(t.trim())) cat = 'question';
+    else cat = 'general';
+    var pool = TURN_ACK_POOLS[cat];
+    var pick = null;
+    for (var k = 0; k < pool.length; k++) {
+      var cand = pool[(turnAckRotate + k) % pool.length];
+      if (turnAckRecent.indexOf(cand[0]) === -1) { pick = cand; break; }
+    }
+    if (!pick) pick = pool[turnAckRotate % pool.length];
+    turnAckRotate++;
+    turnAckRecent.push(pick[0]);
+    if (turnAckRecent.length > 3) turnAckRecent.shift();
+    return { key: pick[0], text: pick[1] };
+  }
+
+  var turnAckEl = null;
+  function ensureTurnAckEl() {
+    if (turnAckEl || typeof root.Audio !== 'function') return turnAckEl;
+    try { turnAckEl = new root.Audio(); turnAckEl.preload = 'auto'; turnAckEl.setAttribute('playsinline', ''); } catch (e) { turnAckEl = null; }
+    return turnAckEl;
+  }
+  var turnAckPreloaded = false;
+  function preloadTurnAcks() {
+    if (turnAckPreloaded || typeof root.Audio !== 'function') return;
+    turnAckPreloaded = true;
     try {
-      var s = readSettings();
-      if (compassDisconnected || compassPaused || voiceMuted() || !s.voiceAutoSpeak || s.voicePreset === 'text_only') return false;
-      var key = ACK_CLIPS[ackClipIdx % ACK_CLIPS.length];
-      ackClipIdx = (ackClipIdx + 1) % ACK_CLIPS.length;
-      playClip(key, {});
-      return key;
-    } catch (e) { return false; }
+      Object.keys(TURN_ACK_POOLS).forEach(function (c) {
+        TURN_ACK_POOLS[c].forEach(function (pair) {
+          var a = new root.Audio();
+          a.preload = 'auto';
+          a.src = CLIP_BASE + 'acks/' + pair[0] + '.mp3' + CLIP_VERSION;
+          try { a.load(); } catch (e) {}
+        });
+      });
+    } catch (e) {}
+  }
+
+  // Browser voice only if the Compass-voice clip cannot play.
+  function speakTurnAckFallback(st) {
+    st.audio = null;
+    try {
+      var synth = root.speechSynthesis;
+      if (!synth || typeof root.SpeechSynthesisUtterance !== 'function') { turnAckFinish(st); return; }
+      var mv = pickLockedMaleVoice(listVoices() || []);
+      if (!mv) { turnAckFinish(st); return; }
+      var u = new root.SpeechSynthesisUtterance(formatForSpeech(st.text));
+      u.voice = mv;
+      u.lang = mv.lang || 'en-US';
+      u.rate = 1.05;
+      st.utter = u;
+      st.speaking = true;
+      u.onend = function () { if (turnAckState === st) turnAckFinish(st); };
+      u.onerror = function () { if (turnAckState === st) turnAckFinish(st); };
+      synth.speak(u);
+    } catch (e) { turnAckFinish(st); }
+  }
+
+  function playTurnAckClip(st) {
+    var a = ensureTurnAckEl();
+    if (!a) { speakTurnAckFallback(st); return; }
+    var started = false;
+    st.audio = a;
+    st.speaking = true;
+    try {
+      a.onplaying = function () { started = true; };
+      a.onended = function () { if (turnAckState === st) turnAckFinish(st); };
+      a.onerror = function () { if (turnAckState === st && !started) speakTurnAckFallback(st); };
+      a.src = CLIP_BASE + 'acks/' + st.key + '.mp3' + CLIP_VERSION;
+      a.muted = false;
+      a.volume = 1;
+      var pr = a.play();
+      if (pr && pr.then) pr.then(function () { started = true; }, function () {
+        if (turnAckState !== st || started) return;
+        speakTurnAckFallback(st);
+      });
+    } catch (e) { speakTurnAckFallback(st); }
+  }
+
+  function turnAckFinish(st) {
+    if (!st || st.done) return;
+    st.done = true;
+    st.speaking = false;
+    var w = st.waiters.splice(0);
+    w.forEach(function (fn) { try { fn(); } catch (e) {} });
+  }
+
+  function stopTurnAck() {
+    var st = turnAckState;
+    if (!st) return;
+    if (st.speaking) {
+      if (st.audio) { try { st.audio.pause(); } catch (eA) {} }
+      else { try { var sy = root.speechSynthesis; if (sy && sy.cancel) sy.cancel(); } catch (e) {} }
+    }
+    if (st.el && st.el.parentNode) st.el.parentNode.removeChild(st.el);
+    turnAckFinish(st);
+    turnAckState = null;
+  }
+
+  function startTurnAck(text) {
+    stopTurnAck();
+    if (knownCappedScope) return; // capped: the cap message itself answers, no "let me check"
+    var ack = buildTurnAck(text);
+    var line = ack.text;
+    var st = { seq: ++turnAckSeq, key: ack.key, text: line, speaking: false, done: false, el: null, waiters: [] };
+    turnAckState = st;
+    try {
+      if (ui && ui.log) {
+        var d = doc.createElement('div');
+        d.className = 'pdx-co-msg pdx-co-msg-compass pdx-co-msg-ack';
+        d.setAttribute('data-compass-ack', '1');
+        d.textContent = line;
+        ui.log.appendChild(d);
+        ui.log.scrollTop = ui.log.scrollHeight;
+        st.el = d;
+      }
+      if (inPlaceVoice && ui && ui.chat && ui.chat.hidden) setGlimpse('Compass: ' + line, 'thinking');
+    } catch (e) {}
+    var s = readSettings();
+    if (compassDisconnected || isCompassMinimizedState() || !s.voiceAutoSpeak || s.voicePreset === 'text_only' || voiceMuted()) { turnAckFinish(st); return; }
+    try { if (typeof pauseRecognitionForSpeech === 'function') pauseRecognitionForSpeech(); } catch (eP) {}
+    playTurnAckClip(st);
+    setTimeout(function () { if (turnAckState === st) turnAckFinish(st); }, 6000);
+  }
+
+  // Run fn once the acknowledgement has finished speaking, so the real answer
+  // never talks over it. Caps / errors call stopTurnAck() first instead.
+  function afterTurnAck(fn) {
+    var st = turnAckState;
+    if (!st || st.done || !st.speaking) { if (st && st.el) { /* keep the ack line in the log */ } turnAckState = null; fn(); return; }
+    st.waiters.push(function () { if (turnAckState === st) turnAckState = null; fn(); });
+  }
+
+  function spokenCapMessage(res) {
+    var meta = (res && res.guest_cap && typeof res.guest_cap === 'object') ? res.guest_cap
+      : (res && res.account_cap && typeof res.account_cap === 'object') ? res.account_cap : (res || {});
+    var isAccount = !!res && (res.scope === 'account' || res.account_capped === true || meta.scope === 'account');
+    var monthly = meta.period === 'monthly';
+    if (isAccount) {
+      return "You've used " + (monthly ? "this month's" : "today's") + " free account questions. Membership unlocks the full Compass allowance, and everything on PolitiDex stays free to browse.";
+    }
+    return "You've used " + (monthly ? "this month's" : "today's") + " free guest questions. Join the People, it's free, and you can keep talking with me.";
   }
 
   /* Play a scripted clip. cb: { onStart, onEnd(reason), onBlocked, onProgress(frac) } */
@@ -7917,13 +9847,16 @@
     placeKaraoke();
   }
   function karaokePaint(idx) {
-    if (!karaokeEl) return;
+    if (!karaokeEl && !glimpseEl) return;
     // Compass fix #7: paint each caption surface by its own word index (data-w).
     // Previously the bubble spans and the top-strip spans were concatenated, so the
     // top strip's words sat at offsets >= word count and never got highlighted.
     var topEl = doc.getElementById('pdx-compass-topstrip-text');
-    var lists = [karaokeEl.querySelectorAll('.pdx-co-kw')];
+    var glText = glimpseEl ? glimpseEl.querySelector('.pdx-co-glimpse-text') : null;
+    var lists = [];
+    if (karaokeEl) lists.push(karaokeEl.querySelectorAll('.pdx-co-kw'));
     if (topEl && topEl.getAttribute('data-karaoke') === 'live') lists.push(topEl.querySelectorAll('.pdx-co-kw'));
+    if (glText && glText.getAttribute('data-karaoke') === 'live') lists.push(glText.querySelectorAll('.pdx-co-kw'));
     for (var L = 0; L < lists.length; L++) {
       var spans = lists[L];
       for (var i = 0; i < spans.length; i++) {
@@ -7931,6 +9864,10 @@
         if (isNaN(wi)) wi = i;
         spans[i].classList.toggle('is-said', wi < idx);
         spans[i].classList.toggle('is-now', wi === idx);
+        if (wi === idx && glText && spans[i].parentNode === glText && glText.scrollHeight > glText.clientHeight + 2) {
+          var targetScroll = Math.max(0, spans[i].offsetTop - 2);
+          if (Math.abs(glText.scrollTop - targetScroll) > 4) glText.scrollTop = targetScroll;
+        }
       }
     }
   }
@@ -7971,6 +9908,19 @@
     el.innerHTML = html;
     // The top strip is the caption for live replies; without it, use the bubble.
     el.hidden = false; // captions stay with Compass, not the All-Seeing Eye strip
+    if (clean && !tourActive && typeof setGlimpse === 'function' && ui && ui.chat && ui.chat.hidden) {
+      setGlimpse(clean, 'reply', 0);
+      stopGlimpseKaraoke();
+      var liveTop = glimpseEl.querySelector('.pdx-co-glimpse-text');
+      if (liveTop) {
+        liveTop.innerHTML = karaokeWords.map(function (w, i) {
+          return '<span class="pdx-co-kw" data-w="' + i + '">' + w.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>';
+        }).join(' ');
+        liveTop.setAttribute('data-karaoke', 'live');
+        liveTop.setAttribute('data-andrew-live', '1');
+        placeGlimpse();
+      }
+    }
     if (!el.hidden) placeKaraoke();
     el.setAttribute('data-clip', 'andrew-live');
     var txtEl = null; // Eye strip no longer carries Compass captions
@@ -7997,6 +9947,16 @@
       txtEl.textContent = plain;
     }
     if (karaokeEl && karaokeEl.getAttribute('data-clip') === 'andrew-live') karaokeEl.hidden = true;
+    var finishedTop = typeof glimpseEl !== 'undefined' && glimpseEl ? glimpseEl.querySelector('.pdx-co-glimpse-text[data-andrew-live="1"]') : null;
+    if (finishedTop) {
+      finishedTop.removeAttribute('data-andrew-live');
+      if (glimpseTimer) clearTimeout(glimpseTimer);
+      var finishedHtml = finishedTop.innerHTML;
+      glimpseTimer = setTimeout(function () {
+        glimpseTimer = null;
+        if (glimpseEl && !voiceLoop && finishedTop.innerHTML === finishedHtml) glimpseEl.hidden = true;
+      }, 4000);
+    }
   }
   // Streamed / chunked MP3s can report duration NaN or Infinity until fully
   // buffered; fall back to a spoken-rate estimate (~165 wpm) so the highlight runs.
@@ -8221,6 +10181,7 @@
     el.innerHTML =
       '<button type="button" class="pdx-co-dockbtn" data-dock="mic" aria-pressed="false"></button>' +
       '<button type="button" class="pdx-co-dockbtn" data-dock="pause" aria-pressed="false"></button>' +
+      '<button type="button" class="pdx-co-dockbtn" data-dock="playback" aria-pressed="false"></button>' +
       '<button type="button" class="pdx-co-dockbtn" data-dock="tuck" aria-pressed="false"></button>';
     ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'mouseup'].forEach(function (type) {
       el.addEventListener(type, function (ev) { ev.stopPropagation(); }, { passive: true });
@@ -8234,6 +10195,7 @@
       if (kind === 'mic') toggleMicMuted();
       else if (kind === 'voice') toggleVoiceMuted();
       else if (kind === 'pause') toggleCompassPauseOnly();
+      else if (kind === 'playback') toggleCompassPlaybackPause();
       else if (kind === 'tuck') setCompassTucked(true);
       keepCompactSurface();
     });
@@ -8293,15 +10255,15 @@
       if (compassDisconnected) {
         p.innerHTML = ICON_LINK_OFF;
         p.setAttribute('aria-pressed', 'true');
-        p.setAttribute('aria-label', 'Connect Compass');
-        p.title = 'Connect Compass';
+        p.setAttribute('aria-label', 'Start Compass session again');
+        p.title = 'Start session: turn Compass speaking and listening back on';
         p.classList.add('is-off');
         p.classList.remove('is-active');
       } else {
         p.innerHTML = ICON_LINK;
         p.setAttribute('aria-pressed', 'false');
-        p.setAttribute('aria-label', 'Disconnect Compass');
-        p.title = 'Disconnect Compass';
+        p.setAttribute('aria-label', 'End Compass session');
+        p.title = 'End session: stop Compass speaking and listening';
         p.classList.remove('is-off');
         p.classList.add('is-active');
       }
@@ -8344,11 +10306,43 @@
         var ico = cp.querySelector('.pdx-co-conn-ico');
         var lab = cp.querySelector('.pdx-co-conn-label');
         if (ico) ico.innerHTML = compassDisconnected ? ICON_LINK_OFF : ICON_LINK;
-        if (lab) lab.textContent = compassDisconnected ? 'Connect' : 'Disconnect';
+        if (lab) lab.textContent = compassDisconnected ? 'Start session' : 'End session';
         cp.setAttribute('aria-pressed', compassDisconnected ? 'true' : 'false');
-        cp.setAttribute('aria-label', compassDisconnected ? 'Connect Compass' : 'Disconnect Compass');
-        cp.title = compassDisconnected ? 'Connect Compass' : 'Disconnect Compass';
+        cp.setAttribute('aria-label', compassDisconnected ? 'Start Compass session again' : 'End Compass session');
+        cp.title = compassDisconnected ? 'Start session: turn Compass speaking and listening back on' : 'End session: stop Compass speaking and listening until you start it again';
         cp.classList.toggle('is-paused', !!compassDisconnected);
+      }
+    }
+    // Real playback Pause / Resume (icon + label), panel and minimized dock.
+    var pbPaused = !!compassPaused;
+    var pbTalking = false;
+    try { pbTalking = isCompassTalkingOrPaused() || !!(turnAckState && turnAckState.speaking); } catch (e) {}
+    var pbLabel = pbPaused ? 'Resume' : 'Pause';
+    var pbAria = pbPaused ? 'Resume Compass speaking' : 'Pause Compass speaking';
+    var pbTitle = pbPaused ? 'Resume: continue what Compass was saying' : 'Pause: pause what Compass is saying (tap again to resume)';
+    if (dockCtlEl) {
+      var pb = dockCtlEl.querySelector('[data-dock="playback"]');
+      if (pb) {
+        pb.innerHTML = pbPaused ? ICON_PLAY : ICON_PAUSE;
+        pb.setAttribute('data-pb', pbPaused ? 'resume' : 'pause');
+        pb.setAttribute('aria-pressed', pbPaused ? 'true' : 'false');
+        pb.setAttribute('aria-label', pbAria);
+        pb.title = pbTitle;
+        pb.classList.toggle('is-paused', pbPaused);
+        pb.classList.toggle('is-idle', !pbTalking);
+      }
+    }
+    if (ui && ui.root) {
+      var cpb = ui.root.querySelector('.pdx-co-playback');
+      if (cpb) {
+        var pi = cpb.querySelector('.pdx-co-playback-ico');
+        var pl = cpb.querySelector('.pdx-co-playback-label');
+        if (pi && pi.getAttribute('data-pb') !== (pbPaused ? 'resume' : 'pause')) { pi.innerHTML = pbPaused ? ICON_PLAY : ICON_PAUSE; pi.setAttribute('data-pb', pbPaused ? 'resume' : 'pause'); }
+        if (pl) pl.textContent = pbLabel;
+        cpb.setAttribute('aria-pressed', pbPaused ? 'true' : 'false');
+        cpb.setAttribute('aria-label', pbAria);
+        cpb.title = pbTitle;
+        cpb.classList.toggle('is-paused', pbPaused);
       }
     }
     if (typeof syncTopBarMuteButtons === 'function') syncTopBarMuteButtons(mm, vm);
@@ -8447,7 +10441,7 @@
     el.setAttribute('role', 'status');
     el.setAttribute('aria-live', 'polite');
     el.hidden = true;
-    el.innerHTML = '<span class="pdx-co-glimpse-dot" aria-hidden="true"></span><span class="pdx-co-glimpse-text"></span>';
+    el.innerHTML = '<span class="pdx-co-glimpse-dot" aria-hidden="true"></span><span class="pdx-co-glimpse-body"><span class="pdx-co-glimpse-text"></span><span class="pdx-co-glimpse-followup" hidden></span></span>';
     el.addEventListener('click', function () {
       if (el.getAttribute('data-kind') === 'reply') {
         el.hidden = true;
@@ -8458,31 +10452,194 @@
     glimpseEl = el;
     return el;
   }
+  var glimpsePlacementBound = false;
+  var glimpsePlacementFrame = 0;
+  var glimpsePlacementTimer = null;
+
   function placeGlimpse() {
     if (!glimpseEl) return;
     var top = 8;
     try {
-      var eye = doc.getElementById('pdx-eye');
-      var anchor = eye ? (eye.closest('.pdx-eye-row') || eye) : null;
-      if (anchor) {
-        var r = anchor.getBoundingClientRect();
-        if (r.bottom > 0 && r.bottom < (root.innerHeight || 800) * 0.5) top = Math.round(r.bottom + 6);
+      var vh = root.innerHeight || 800;
+      var vw = (doc.documentElement && doc.documentElement.clientWidth) || root.innerWidth || 1200;
+      var stripW = Math.min(608, vw - 16);
+      var left = (vw - stripW) / 2;
+      var right = left + stripW;
+      var own = glimpseEl.getBoundingClientRect();
+      if (own.width > 0) { left = own.left; right = own.right; }
+      var height = own.height || (vw <= 640 ? 44 : 48);
+
+      var selectors = [
+        '#pdx-eye', '.pdx-eye-row', '#pdx-compass-standalone-strip', '#pdx-topnav',
+        '#modal-top-bar', 'header', '#pdx-sticky-jump', '#pdx-profile-nav',
+        '.vr-quickjump', '#browse-toolbar'
+      ];
+      var candidates = Array.prototype.slice.call(doc.querySelectorAll(selectors.join(',')));
+      var body = doc.getElementById('modal-body');
+      if (body) {
+        for (var b = 0; b < body.children.length && b < 8; b++) {
+          if (candidates.indexOf(body.children[b]) === -1) candidates.push(body.children[b]);
+        }
+      }
+
+      var obstacles = [];
+      for (var i = 0; i < candidates.length; i++) {
+        var el = candidates[i];
+        if (el === glimpseEl || el.hidden || (el.closest && el.closest('#pdx-compass-overlay, #pdx-compass-hero'))) continue;
+        var r = el.getBoundingClientRect();
+        if (r.width <= 0 || r.height <= 0 || r.bottom <= 0 || r.top >= vh) continue;
+        if (r.right <= left || r.left >= right) continue;
+        var cs = root.getComputedStyle ? root.getComputedStyle(el) : null;
+        if (cs && (cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0')) continue;
+        var fixed = !!(cs && (cs.position === 'fixed' || cs.position === 'sticky'));
+        var mandatory = el.id === 'pdx-eye' || el.id === 'pdx-compass-standalone-strip' ||
+          el.id === 'pdx-topnav' || el.id === 'modal-top-bar' ||
+          (el.classList && el.classList.contains('pdx-eye-row')) ||
+          (el.tagName === 'HEADER' && (fixed || r.top <= 160));
+        if (r.height > Math.max(240, vh * 0.35)) continue;
+        if (!mandatory) {
+          if (!fixed) continue;
+          // Side rails (the desktop profile outline) are not horizontal headers.
+          if (r.height > 130 && r.width < vw * 0.4) continue;
+        }
+        if (mandatory) {
+          // Ignore content that has moved far down the page; a header near the top
+          // still pushes the caption below it.
+          if (r.top > vh * 0.45) continue;
+          top = Math.max(top, Math.round(r.bottom + 6));
+        } else {
+          obstacles.push(r);
+        }
+      }
+      // Sticky navigation inside a profile or the tracker can sit directly below
+      // the header. Move past any bar the caption would touch.
+      obstacles.sort(function (a, b2) { return a.top - b2.top; });
+      for (var j = 0; j < obstacles.length; j++) {
+        var o = obstacles[j];
+        if (o.top < top + height + 4 && o.bottom > top) top = Math.round(o.bottom + 6);
       }
     } catch (e) {}
-    glimpseEl.style.top = top + 'px';
+    var value = top + 'px';
+    if (glimpseEl.style.top !== value) glimpseEl.style.top = value;
   }
-  function setGlimpse(text, kind, autoHideMs) {
+
+  function watchGlimpsePlacement() {
+    if (glimpsePlacementBound) {
+      startGlimpsePlacementTimer();
+      return;
+    }
+    glimpsePlacementBound = true;
+    function schedule() {
+      if (!glimpseEl || glimpseEl.hidden || glimpsePlacementFrame) return;
+      if (root.requestAnimationFrame) {
+        glimpsePlacementFrame = root.requestAnimationFrame(function () {
+          glimpsePlacementFrame = 0;
+          if (glimpseEl && !glimpseEl.hidden) placeGlimpse();
+        });
+      } else placeGlimpse();
+    }
+    if (root.addEventListener) {
+      root.addEventListener('scroll', schedule, { capture: true, passive: true });
+      root.addEventListener('resize', schedule, { passive: true });
+      root.addEventListener('load', schedule, true);
+    }
+    startGlimpsePlacementTimer();
+  }
+
+  function startGlimpsePlacementTimer() {
+    if (glimpsePlacementTimer) return;
+    // Headers and the Eye bar can mount or change height after the reply appears.
+    glimpsePlacementTimer = setInterval(function () {
+      if (!glimpseEl || glimpseEl.hidden) {
+        clearInterval(glimpsePlacementTimer);
+        glimpsePlacementTimer = null;
+        return;
+      }
+      placeGlimpse();
+    }, 300);
+  }
+
+  /* Plain, spoken-style text for banners and speech: markdown links become
+     their label, source parentheticals that only hold a link are dropped,
+     bare URLs and markdown marks are removed, and bullets become pauses. */
+  function plainCompassText(text) {
+    var t = String(text == null ? '' : text);
+    t = t.replace(/\s*\(\s*!?\[[^\]\n]*\]\(\s*[^)\s]*\s*\)\s*\)/g, '');
+    t = t.replace(/!?\[([^\]\n]*)\]\(\s*[^)\s]*\s*\)/g, '$1');
+    t = t.replace(/\[([^\]\n]+)\]\[[^\]\n]*\]/g, '$1');
+    t = t.replace(/\s*\(\s*https?:\/\/[^)\s]*\s*\)/gi, '');
+    t = t.replace(/https?:\/\/\S+/gi, '');
+    t = t.replace(/(^|\s)www\.\S+/gi, '$1');
+    t = t.replace(/\*\*([^*\n]+)\*\*/g, '$1').replace(/__([^_\n]+)__/g, '$1');
+    t = t.replace(/(^|[\s(])\*([^*\n]+)\*(?=$|[\s).,;:!?])/g, '$1$2');
+    t = t.replace(/`([^`\n]*)`/g, '$1');
+    t = t.replace(/(^|\n)\s{0,3}#{1,6}\s+/g, '$1');
+    t = t.replace(/\s*(?:[\u2022\u25E6\u2023])\s*/g, function (m, off, all) {
+      var before = all.slice(0, off).replace(/\s+$/, '');
+      return (!before || /[:.;!?]$/.test(before)) ? ' ' : '. ';
+    });
+    t = t.replace(/(^|\n)\s*[-*]\s+/g, '$1');
+    // Join separate lines as sentences, keeping headings that end in a colon.
+    t = t.split(/\n+/).map(function (line, idx, lines) {
+      var lineText = line.trim();
+      if (!lineText) return '';
+      var next = '';
+      for (var k = idx + 1; k < lines.length; k++) { if (lines[k].trim()) { next = lines[k].trim(); break; } }
+      if (next && !/[.!?:;,…—–-]$/.test(lineText)) lineText += '.';
+      return lineText;
+    }).filter(Boolean).join(' ');
+    t = t.replace(/\(\s*\)/g, '');
+    return t.replace(/[ \t]{2,}/g, ' ').replace(/\s+([.,;:!?])/g, '$1').trim();
+  }
+
+  var glimpseKaraokeTimer = null;
+  function stopGlimpseKaraoke() {
+    if (glimpseKaraokeTimer) { clearInterval(glimpseKaraokeTimer); glimpseKaraokeTimer = null; }
+  }
+  function setGlimpse(text, kind, autoHideMs, followup) {
     var el = ensureGlimpse();
     if (glimpseTimer) { clearTimeout(glimpseTimer); glimpseTimer = null; }
+    stopGlimpseKaraoke();
     if (!text) { el.hidden = true; return; }
     if (kind === 'handoff' && tourActive) { dismissHandoffGlimpse(); return; }
-    var clean = String(text).replace(/\s+/g, ' ').trim();
+    var clean = plainCompassText(text).replace(/\s+/g, ' ').trim();
     var maxLen = kind === 'reply' ? 420 : 180;
     if (clean.length > maxLen) clean = clean.slice(0, maxLen - 3).trimEnd() + '…';
-    el.querySelector('.pdx-co-glimpse-text').textContent = clean;
+    var textEl = el.querySelector('.pdx-co-glimpse-text');
+    if ((kind === 'reply' || !kind) && clean) {
+      var words = clean.split(/\s+/).filter(Boolean);
+      textEl.innerHTML = words.map(function (w, i) {
+        return '<span class="pdx-co-kw" data-w="' + i + '">' + w.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>';
+      }).join(' ');
+      textEl.setAttribute('data-karaoke', 'live');
+      textEl.scrollTop = 0;
+      if (prefersReducedMotion()) {
+        karaokePaint(words.length);
+      } else {
+        var kIdx = 0;
+        karaokePaint(0);
+        glimpseKaraokeTimer = setInterval(function () {
+          if (andrewKaraoke) { stopGlimpseKaraoke(); return; }
+          kIdx++;
+          if (kIdx >= words.length) { karaokePaint(words.length); stopGlimpseKaraoke(); return; }
+          karaokePaint(kIdx);
+        }, 210);
+      }
+    } else {
+      textEl.removeAttribute('data-karaoke');
+      textEl.textContent = clean;
+    }
+    var fu = el.querySelector('.pdx-co-glimpse-followup');
+    if (fu) {
+      var fuText = followup ? plainCompassText(followup).replace(/\s+/g, ' ').trim() : '';
+      fu.textContent = fuText;
+      fu.hidden = !fuText;
+    }
+    textEl.removeAttribute('data-andrew-live');
     el.setAttribute('data-kind', kind || 'reply');
     el.hidden = false;
     placeGlimpse();
+    watchGlimpsePlacement();
     if (autoHideMs) glimpseTimer = setTimeout(function () { glimpseTimer = null; if (glimpseEl && !voiceLoop) glimpseEl.hidden = true; }, autoHideMs);
   }
   /* PD-646: the first-welcome AI-guide handoff bubble ("I'm your AI guide for
@@ -8621,6 +10778,10 @@
     // The floating mini-controls overlapped "Not right now" on the Compass hello
     // on phones, so they stay hidden while that welcome is open.
     var show = readSettings().floating && ui.root && !ui.root.hidden && !heroShowing;
+    // Batch C (item 2): with the compact chat panel open, the parked corner
+    // pill sat on top of the panel's Minimize / Pause / End session row.
+    // The panel carries those same controls, so the pill steps aside.
+    if (show && ui.chat && !ui.chat.hidden) show = false;
     dockCtlEl.hidden = !show;
     if (!show) { if (dockGhostEl) dockGhostEl.hidden = true; return; }
     var dims = viewportDims();
@@ -8867,6 +11028,7 @@
     var bar = ensureTourBar();
     bar.hidden = false;
     preloadClips();
+    try { preloadTurnAcks(); } catch (eAck) {}
     tourGo(0);
     return true;
   }
@@ -9054,6 +11216,7 @@
     if (heroActive && !firstIntroLocked && !firstIntroHandoffStarted) beginFirstIntroLock();
     heroSpeechState = 'starting';
     preloadClips();
+    try { preloadTurnAcks(); } catch (eAck) {}
     playClip('intro', {
       onStart: function () {
         if (heroSpeechState === 'muted') { stopClip(); return; }
@@ -9502,6 +11665,10 @@
     executeCompassInpageAction: executeCompassInpageAction,
     resumeCompassInpageAction: resumeCompassInpageAction,
     resumeCompassPageNav: resumeCompassPageNav,
+    executeGuidedAnswer: executeGuidedAnswer,
+    resumeGuidedAnswer: resumeGuidedAnswer,
+    stopGuidedAnswer: stopGuidedAnswer,
+    GUIDED_ANSWER_KEY: GUIDED_ANSWER_KEY,
     detectClientPageNavFallback: detectClientPageNavFallback,
     inferCompassPageNav: inferCompassPageNav,
     COMPASS_INPAGE_ACTIONS: COMPASS_INPAGE_ACTIONS,
@@ -10236,6 +12403,7 @@ function validateCursorAction(raw, verifyPath) {
     var navIntent = detectClientNavigationIntent(text);
     if (navIntent) { executeClientNavigation(navIntent, !!spoken); return; }
     setState('thinking');
+    startTurnAck(text);
     ensureController().then(function (c) {
       if (!c) { handleResult({ fallback_to_manual: true }, !!spoken); return; }
       return c.sendTurn(text).then(function (res) { handleResult(res, !!spoken); });
@@ -10589,6 +12757,7 @@ function billJumpReply(res) {
     var navIntent = detectClientNavigationIntent(text);
     if (navIntent) { executeClientNavigation(navIntent, false); return; }
     setState('thinking');
+    startTurnAck(text);
     ensureController().then(function (c) {
       if (!c) { handleResult({ fallback_to_manual: true }, false); return; }
       return c.sendTurn(text).then(function (res) { handleResult(res, false); });
@@ -10605,6 +12774,7 @@ function billJumpReply(res) {
     var navIntent = detectClientNavigationIntent(text);
     if (navIntent) { executeClientNavigation(navIntent, true); return; }
     setState('thinking');
+    startTurnAck(text);
     ensureController().then(function (c) {
       if (!c) { handleResult({ fallback_to_manual: true }, true); return; }
       return c.sendTurn(text).then(function (res) { handleResult(res, true); });
