@@ -1353,6 +1353,16 @@
 # matches these two paths may be declared earlier, and the day a prefix rule
 # like /c/* or a catch-all appears, these two exact paths must stay in front.
 [[redirects]]
+  from = "/utah"
+  to = "/utah.html"
+  status = 200
+
+[[redirects]]
+  from = "/utah/"
+  to = "/utah.html"
+  status = 200
+
+[[redirects]]
   from = "/courts"
   to = "/courts.html"
   status = 200

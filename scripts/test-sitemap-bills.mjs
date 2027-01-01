@@ -238,6 +238,8 @@ const ROOMS = [
   // canonicals, the /about case.
   ORIGIN + "/terms",
   ORIGIN + "/privacy",
+  // The Utah hub, a public page linking the delegation, legislature, governor and judges.
+  ORIGIN + "/utah",
 ];
 for (const room of ROOMS) {
   eq(locs.filter((u) => u === room).length, 1, `${room} is advertised exactly once`);
