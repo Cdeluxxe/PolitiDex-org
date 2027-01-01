@@ -5414,7 +5414,7 @@
     if (typeof raw === 'string') obj = { id: raw };
     if (!obj || typeof obj !== 'object' || Object.prototype.toString.call(obj) === '[object Array]') return null;
     var keys = Object.keys(obj);
-    for (var k = 0; k < keys.length; k++) if (['id', 'action', 'value', 'zip', 'page', 'state'].indexOf(keys[k]) === -1) return null;
+    for (var k = 0; k < keys.length; k++) if (['id', 'action', 'value', 'zip', 'page', 'state', 'status'].indexOf(keys[k]) === -1) return null;
     var id = String(obj.id || obj.action || '').trim().toLowerCase();
     if (!/^[a-z_]{2,40}$/.test(id) || !Object.prototype.hasOwnProperty.call(COMPASS_INPAGE_ACTIONS, id)) return null;
     var spec = COMPASS_INPAGE_ACTIONS[id];
@@ -5455,6 +5455,10 @@
       var st2 = compassCanonState(obj.state);
       if (!st2) return null;
       out.state = st2;
+    }
+    if (obj.status !== undefined && obj.status !== null && obj.status !== '') {
+      if (id !== 'tracker_office' || (obj.status !== 'office' && obj.status !== 'candidate')) return null;
+      out.status = obj.status;
     }
     return out;
   }
@@ -5638,6 +5642,14 @@
         try { root._pdxSetStateFilter(a.value); return true; } catch (e) { return false; }
       }
       if (a.id === 'tracker_office' && typeof root._pdxManageTrackerUrl === 'function') root._pdxManageTrackerUrl();
+      if (a.id === 'tracker_office' && a.status) {
+        var statusControl = doc.getElementById('myteam-browse-status');
+        if (!statusControl || !isSafeCompassActionControl(statusControl, 'select')) return false;
+        statusControl.value = a.status;
+      } else if (a.id === 'tracker_office' && a.value === 'governor') {
+        var previousStatus = doc.getElementById('myteam-browse-status');
+        if (previousStatus) previousStatus.value = '';
+      }
       var setOk = compassSetSelect(el, a.value);
       if (setOk && a.id === 'tracker_office' && a.state) {
         var stEl2 = doc.getElementById('myteam-browse-state');
@@ -5867,7 +5879,10 @@
       var state = p.get('state');
       if (office === null && state === null) return null;
       if (office !== null) {
-        var a = validateCompassInpageAction(state ? { id: 'tracker_office', value: office, state: state } : { id: 'tracker_office', value: office });
+        var urlAction = state ? { id: 'tracker_office', value: office, state: state } : { id: 'tracker_office', value: office };
+        var urlStatus = p.get('status');
+        if (urlStatus) urlAction.status = urlStatus;
+        var a = validateCompassInpageAction(urlAction);
         return a;
       }
       return validateCompassInpageAction({ id: 'tracker_state', value: state });

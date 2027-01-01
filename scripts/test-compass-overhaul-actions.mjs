@@ -55,8 +55,8 @@ console.log("1. Action-taking deterministic routing & fluency");
   check("Trump's executive orders navigates to /p/trump#executive-actions", !a2.aiCalled && a2.res.stage_directions?.navigate?.route === "/p/trump#executive-actions", JSON.stringify(a2.res.stage_directions));
 
   const a3 = await ask("Show me all governors");
-  check("Show me all governors opens /tracker?office=governor with tracker_office action",
-    !a3.aiCalled && a3.res.stage_directions?.navigate?.route === "/tracker?office=governor" && a3.res.stage_directions?.action?.value === "governor",
+  check("Show me all governors opens current governors with tracker_office action",
+    !a3.aiCalled && a3.res.stage_directions?.navigate?.route === "/tracker?office=governor&status=office" && a3.res.stage_directions?.action?.value === "governor" && a3.res.stage_directions?.action?.status === "office",
     JSON.stringify(a3.res.stage_directions));
 
   const a4 = await ask("Show me the bill library");

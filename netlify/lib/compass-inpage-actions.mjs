@@ -192,7 +192,7 @@ export function validateCompassInpageAction(raw) {
   if (!obj || typeof obj !== "object" || Array.isArray(obj)) return null;
   // Reject anything that smuggles a selector, script, URL or extra target.
   for (const k of Object.keys(obj)) {
-    if (!["id", "action", "value", "zip", "page", "state"].includes(k)) return null;
+    if (!["id", "action", "value", "zip", "page", "state", "status"].includes(k)) return null;
   }
   const id = String(obj.id || obj.action || "").trim().toLowerCase();
   if (!/^[a-z_]{2,40}$/.test(id)) return null;
@@ -235,6 +235,10 @@ export function validateCompassInpageAction(raw) {
     if (!st) return null;
     out.state = st;
   }
+  if (obj.status !== undefined && obj.status !== null && obj.status !== "") {
+    if (id !== "tracker_office" || !["office", "candidate"].includes(obj.status)) return null;
+    out.status = obj.status;
+  }
   return out;
 }
 
@@ -264,7 +268,9 @@ export function verifyCompassInpageRoute(route) {
   }
   if (base === "/tracker" && query) {
     const p = new URLSearchParams(query);
-    for (const k of p.keys()) if (k !== "office" && k !== "state") return null;
+    for (const k of p.keys()) if (k !== "office" && k !== "state" && k !== "status") return null;
+    const status = p.get("status");
+    if (status !== null && status !== "office" && status !== "candidate") return null;
     const parts = [];
     const office = p.get("office");
     if (office !== null) {
@@ -278,6 +284,7 @@ export function verifyCompassInpageRoute(route) {
       if (!code) return null;
       parts.push("state=" + code);
     }
+    if (status !== null) parts.push("status=" + status);
     return "/tracker" + (parts.length ? "?" + parts.join("&") : "");
   }
   if (base === "/voice" && query) {
@@ -430,12 +437,18 @@ export function resolveCompassStateLegislatorList(text) {
     }
     const code = state ? state.toUpperCase() : "";
     const name = state ? STATE_ABBR[state] : "";
-    const route = "/tracker?office=governor" + (code ? "&state=" + code : "");
+    const allGovernorProfiles = /\b(?:former|past|historical)\b/.test(t) || /\b(?:including|and) (?:former|past|candidates)\b/.test(t);
+    const candidateGovernors = /\b(?:governor|gubernatorial) candidates\b|\bcandidates for governor\b/.test(t);
+    const governorStatus = allGovernorProfiles ? "" : candidateGovernors ? "candidate" : "office";
+    const route = "/tracker?office=governor" + (code ? "&state=" + code : "") + (governorStatus ? "&status=" + governorStatus : "");
     const action = { id: "tracker_office", page: "/tracker", value: "governor" };
     if (name) action.state = name;
+    if (governorStatus) action.status = governorStatus;
+    const governorPrefix = name ? name + " " : "";
+    const governorLabel = governorStatus === "office" ? "current " + governorPrefix + "governors" : governorPrefix + (governorStatus === "candidate" ? "governor candidates" : "governor profiles");
     return turn(
-      name ? "Opening the Politician Tracker filtered to " + name + " governors." : "Opening the Politician Tracker filtered to governors.",
-      { route, label: name ? name + " governors" : "Governors" },
+      "Opening the Politician Tracker filtered to " + governorLabel + ".",
+      { route, label: governorLabel.charAt(0).toUpperCase() + governorLabel.slice(1) },
       action,
       { status: "match", kind: "governor_list", route, state: code || null }
     );
@@ -633,7 +646,7 @@ export function resolveCompassInpageActionIntent(text) {
     if (/\bindependents?\b/.test(t)) return actionTurn("tracker_party", "I", "Filtering the Politician Tracker to Independents and other parties.", "/tracker");
     if (/\bsenators\b/.test(t) && !/state senate/.test(t)) return actionTurn("tracker_office", "senator", "Filtering the Politician Tracker to U.S. Senators.", "/tracker");
     if (/\brepresentatives\b/.test(t) && !/state/.test(t)) return actionTurn("tracker_office", "representative", "Filtering the Politician Tracker to U.S. Representatives.", "/tracker");
-    if (/\bgovernors\b/.test(t)) return actionTurn("tracker_office", "governor", "Filtering the Politician Tracker to governors and statewide executives.", "/tracker");
+    if (/\bgovernors\b/.test(t)) return turn("Filtering the Politician Tracker to current governors.", { route: "/tracker?office=governor&status=office", label: "Current governors" }, { id: "tracker_office", page: "/tracker", value: "governor", status: "office" }, { status: "match", kind: "governor_list", route: "/tracker?office=governor&status=office", state: null });
     if (/\bstate (legislators|lawmakers)\b/.test(t)) return actionTurn("tracker_office", "state", "Filtering the Politician Tracker to state legislators.", "/tracker");
     if (/\bofficeholders\b/.test(t)) return actionTurn("tracker_status", "office", "Filtering the Politician Tracker to current officeholders.", "/tracker");
     if (/\b2026 candidates\b/.test(t)) return actionTurn("tracker_status", "candidate", "Filtering the Politician Tracker to 2026 candidates.", "/tracker");

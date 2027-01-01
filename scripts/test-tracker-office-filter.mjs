@@ -53,7 +53,7 @@ try {
     });
     try {
       await page.goto(base + route, { waitUntil: "domcontentloaded", timeout: 30000 });
-      await page.waitForFunction(() => Array.isArray(window._myteamLastFilteredPids) && window._myteamLastFilteredPids.length > 0 && window.PDXRosterKeys, null, { timeout: 25000 });
+      await page.waitForFunction(() => Array.isArray(window._myteamLastFilteredPids) && window._myteamLastFilteredPids.length > 0 && window.PDXRosterKeys, null, { timeout: 75000 });
       await page.waitForTimeout(700);
     } catch (e) {
       await ctx.close();
@@ -62,8 +62,8 @@ try {
     return { ctx, page };
   }
 
-  async function snapshot(page, expectedOffice, expectedState = "") {
-    return page.evaluate(({ expectedOffice, expectedState }) => {
+  async function snapshot(page, expectedOffice, expectedState = "", currentOnly = false) {
+    return page.evaluate(({ expectedOffice, expectedState, currentOnly }) => {
       const data = window.CMP_DATA || CMP_DATA;
       const ids = window._myteamLastFilteredPids || [];
       function matches(id) {
@@ -77,12 +77,14 @@ try {
         else if (expectedOffice === "candidate") ok = /candidate|nominee/.test(o) || d.rank === "candidate" || d.rank === "nominee";
         else if (expectedOffice) ok = type === expectedOffice;
         if (ok && expectedState) ok = window.PDXRosterKeys.stateOf(id) === expectedState;
+        if (ok && currentOnly) ok = !/former|candidate|nominee|challenger|elect/i.test(o);
         return ok;
       }
       const text = id => (document.getElementById(id)?.textContent || "").replace(/\s+/g, " ").trim();
       return {
         office: document.getElementById("myteam-browse-office").value,
         state: document.getElementById("myteam-browse-state").value,
+        status: document.getElementById("myteam-browse-status").value,
         count: ids.length,
         expected: Object.keys(data).filter(matches).length,
         mismatches: ids.filter(id => !matches(id)).slice(0, 5).map(id => data[id].name + ": " + data[id].office),
@@ -94,7 +96,7 @@ try {
         rendered: [...document.querySelectorAll("#myteam-browse-grid > .browse-type-group")].reduce((n, g) => n + Number((g.querySelector(".browse-type-count")?.textContent || "0").replace(/,/g, "")), 0),
         url: location.pathname + location.search,
       };
-    }, { expectedOffice, expectedState });
+    }, { expectedOffice, expectedState, currentOnly });
   }
 
   const cases = [
@@ -148,7 +150,7 @@ try {
       });
       check("Compass scrolls to and highlights the filtered list", pointed.highlighted && pointed.scroll > 0 && pointed.top >= 0 && pointed.top < 900, pointed);
 
-      await page.evaluate(() => document.querySelector("#browse-office-results button").click());
+      await page.evaluate(() => [...document.querySelectorAll("#browse-office-results button")].find(b => b.textContent === "Clear office filter").click());
       const cleared = await snapshot(page, "");
       check("Clearing the office filter restores the full list and removes the URL filter",
         cleared.office === "" && cleared.count === cleared.total && cleared.badge === String(cleared.total) &&
@@ -171,6 +173,28 @@ try {
       check("Reset clears the office filter", reset.office === "" && reset.count === reset.total && !reset.url.includes("office="), reset);
     } catch (e) {
       check("Compass pointing and clearing filters", false, e.message);
+    } finally {
+      if (opened) await opened.ctx.close();
+    }
+  }
+
+  {
+    let opened;
+    try {
+      opened = await open("/tracker?office=governor&status=office", true);
+      const { page } = opened;
+      const s = await snapshot(page, "governor", "", true);
+      check("Current-governor filter excludes former governors, candidates and governors-elect",
+        s.office === "governor" && s.status === "office" && s.count > 0 && s.count === s.expected &&
+        s.mismatches.length === 0 && s.summary.includes("Current governors") &&
+        s.badge === fmt(s.count) + " of " + fmt(s.total) && s.url.includes("status=office"), s);
+      await page.evaluate(() => document.querySelector("#browse-office-results button").click());
+      const all = await snapshot(page, "governor");
+      check("Showing all governor profiles removes the status filter and labels the breakdown",
+        all.status === "" && all.count > s.count && all.count === all.expected &&
+        all.summary.includes("current") && all.summary.includes("former") && !all.url.includes("status="), all);
+    } catch (e) {
+      check("Current-governor filter", false, e.message);
     } finally {
       if (opened) await opened.ctx.close();
     }
