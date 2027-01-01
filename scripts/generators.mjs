@@ -56,6 +56,8 @@ export const GENERATORS = [
   { script: "build-pipeline-two-curated.mjs" },
   { script: "gen-stance-person-names.mjs" },
   { script: "gen-spotlight-index.mjs" },
+  // Word vs Action lens scores Compass quotes (db/compass-wva-scores.json).
+  { script: "gen-compass-wva-scores.mjs" },
   { script: "gen-aipac-tracker-pages.mjs" },
   // Roster → seat files → boards → seat holders.
   { script: "gen-roster-seats.mjs" },

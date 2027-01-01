@@ -23,15 +23,15 @@
     "UT"
   ],
   "summary": {
-    "total": 931,
+    "total": 947,
     "house": 0,
-    "state_legislators": 931,
-    "priority_state_legislators": 639,
-    "remaining_state_legislators": 292,
+    "state_legislators": 947,
+    "priority_state_legislators": 640,
+    "remaining_state_legislators": 307,
     "by_state": {
       "MT": 123,
       "ND": 133,
-      "NM": 108,
+      "NM": 109,
       "SD": 102,
       "AZ": 84,
       "WY": 89,
@@ -39,7 +39,7 @@
       "ID": 99,
       "NE": 45,
       "NV": 52,
-      "UT": 0
+      "UT": 15
     }
   },
   "queue": [
@@ -299,9 +299,11 @@
     "weston_nd",
     "wobbema_nd",
     "wolff_nd",
+    "abby_christine_foster_nm",
     "abeyta_nm",
     "alan_martinez_nm",
     "anaya_nm",
+    "andrea_r_reeb_nm",
     "andres_romero_nm",
     "anita_gonzales_nm",
     "anyanonu_nm",
@@ -321,12 +323,12 @@
     "chandler_nm",
     "charley_nm",
     "chatfield_nm",
-    "cullen_nm",
+    "chriselle_verene_martinez_nm",
     "david_gallegos_nm",
+    "david_l_mooney_nm",
     "de_la_cruz_nm",
     "dixon_nm",
     "doreen_gallegos_nm",
-    "dow_nm",
     "duhigg_nm",
     "duncan_nm",
     "eleanor_chavez_nm",
@@ -336,6 +338,7 @@
     "gurrola_nm",
     "hall_nm",
     "hamblen_nm",
+    "heather_scott_ellison_nm",
     "henry_nm",
     "herndon_nm",
     "hickey_nm",
@@ -346,12 +349,12 @@
     "john_block_nm",
     "johnson_nm",
     "jones_nm",
-    "joseph_hernandez_nm",
     "joseph_sanchez_nm",
     "josh_hernandez_nm",
     "joshua_sanchez_nm",
     "lanier_nm",
     "lara_nm",
+    "leanne_gandy_nm",
     "lente_nm",
     "little_nm",
     "lopez_nm",
@@ -361,15 +364,10 @@
     "lundstrom_nm",
     "maestas_nm",
     "martha_garcia_nm",
-    "mason_nm",
-    "matthews_nm",
-    "mcqueen_nm",
     "mejia_nm",
     "miguel_garcia_nm",
     "montoya_nm",
-    "moya_nm",
     "munoz_nm",
-    "murphy_nm",
     "nava_nm",
     "nicole_chavez_nm",
     "omalley_nm",
@@ -380,13 +378,17 @@
     "pinto_nm",
     "pope_nm",
     "ramos_nm",
+    "raul_s_turrieta_nm",
+    "rickie_allen_gonzales_nm",
     "roybal_caballero_nm",
     "rubio_nm",
+    "sarah_boses_nm",
     "sarinana_nm",
     "scott_nm",
     "sedillo_lopez_nm",
     "sena_cortez_nm",
     "serrato_nm",
+    "seth_h_martin_nm",
     "sharer_nm",
     "shendo_nm",
     "silva_nm",
@@ -394,8 +396,8 @@
     "soules_nm",
     "stefanics_nm",
     "steinborn_nm",
+    "stephen_ryan_dodson_nm",
     "szczepanski_nm",
-    "terrazas_nm",
     "thomson_nm",
     "thornton_nm",
     "tobiassen_nm",
@@ -406,7 +408,6 @@
     "wilson_nm",
     "woods_nm",
     "yolanda_jaramillo_nm",
-    "zamora_nm",
     "andera_sd",
     "arlint_sd",
     "auch_sd",
@@ -973,7 +974,22 @@
     "steinbeck_nv",
     "taylor_nv",
     "torres_fossett_nv",
-    "yeager_nv"
+    "yeager_nv",
+    "blake_townsend",
+    "bob_j_stevenson_ut",
+    "celeste_johnson",
+    "david_chappell",
+    "drew_howells",
+    "jess_birtcher",
+    "jr_bird",
+    "kim_james",
+    "liz_oates",
+    "michael_finch",
+    "ofa_matagi",
+    "phil_graves",
+    "sheldon_birch",
+    "stephanie_hollist",
+    "zane_woolstenhulme"
   ],
   "house": [],
   "state_legislators": [
@@ -2770,6 +2786,13 @@
       "office": "North Dakota State Representative"
     },
     {
+      "politician_id": "abby_christine_foster_nm",
+      "name": "Abby Christine Foster",
+      "state": "NM",
+      "priority_state": true,
+      "office": "New Mexico State Representative"
+    },
+    {
       "politician_id": "abeyta_nm",
       "name": "Paulene Abeyta",
       "state": "NM",
@@ -2786,6 +2809,13 @@
     {
       "politician_id": "anaya_nm",
       "name": "Marianna Anaya",
+      "state": "NM",
+      "priority_state": true,
+      "office": "New Mexico State Representative"
+    },
+    {
+      "politician_id": "andrea_r_reeb_nm",
+      "name": "Andrea R Reeb",
       "state": "NM",
       "priority_state": true,
       "office": "New Mexico State Representative"
@@ -2924,8 +2954,8 @@
       "office": "New Mexico State Representative"
     },
     {
-      "politician_id": "cullen_nm",
-      "name": "Catherine Cullen",
+      "politician_id": "chriselle_verene_martinez_nm",
+      "name": "Chriselle Verene Martinez",
       "state": "NM",
       "priority_state": true,
       "office": "New Mexico State Representative"
@@ -2936,6 +2966,13 @@
       "state": "NM",
       "priority_state": true,
       "office": "New Mexico State Senator"
+    },
+    {
+      "politician_id": "david_l_mooney_nm",
+      "name": "David L Mooney",
+      "state": "NM",
+      "priority_state": true,
+      "office": "New Mexico State Representative"
     },
     {
       "politician_id": "de_la_cruz_nm",
@@ -2954,13 +2991,6 @@
     {
       "politician_id": "doreen_gallegos_nm",
       "name": "Doreen Gallegos",
-      "state": "NM",
-      "priority_state": true,
-      "office": "New Mexico State Representative"
-    },
-    {
-      "politician_id": "dow_nm",
-      "name": "Rebecca Dow",
       "state": "NM",
       "priority_state": true,
       "office": "New Mexico State Representative"
@@ -3027,6 +3057,13 @@
       "state": "NM",
       "priority_state": true,
       "office": "New Mexico State Senator"
+    },
+    {
+      "politician_id": "heather_scott_ellison_nm",
+      "name": "Heather Scott Ellison",
+      "state": "NM",
+      "priority_state": true,
+      "office": "New Mexico State Representative"
     },
     {
       "politician_id": "henry_nm",
@@ -3099,13 +3136,6 @@
       "office": "New Mexico State Representative"
     },
     {
-      "politician_id": "joseph_hernandez_nm",
-      "name": "Joseph Hernandez",
-      "state": "NM",
-      "priority_state": true,
-      "office": "New Mexico State Representative"
-    },
-    {
       "politician_id": "joseph_sanchez_nm",
       "name": "Joseph Sanchez",
       "state": "NM",
@@ -3136,6 +3166,13 @@
     {
       "politician_id": "lara_nm",
       "name": "Ray Lara",
+      "state": "NM",
+      "priority_state": true,
+      "office": "New Mexico State Representative"
+    },
+    {
+      "politician_id": "leanne_gandy_nm",
+      "name": "Leanne Gandy",
       "state": "NM",
       "priority_state": true,
       "office": "New Mexico State Representative"
@@ -3204,27 +3241,6 @@
       "office": "New Mexico State Representative"
     },
     {
-      "politician_id": "mason_nm",
-      "name": "Jimmy Mason",
-      "state": "NM",
-      "priority_state": true,
-      "office": "New Mexico State Representative"
-    },
-    {
-      "politician_id": "matthews_nm",
-      "name": "Marian Matthews",
-      "state": "NM",
-      "priority_state": true,
-      "office": "New Mexico State Representative"
-    },
-    {
-      "politician_id": "mcqueen_nm",
-      "name": "Matthew McQueen",
-      "state": "NM",
-      "priority_state": true,
-      "office": "New Mexico State Representative"
-    },
-    {
       "politician_id": "mejia_nm",
       "name": "Angelita Mejia",
       "state": "NM",
@@ -3246,25 +3262,11 @@
       "office": "New Mexico State Representative"
     },
     {
-      "politician_id": "moya_nm",
-      "name": "Tanya Moya",
-      "state": "NM",
-      "priority_state": true,
-      "office": "New Mexico State Representative"
-    },
-    {
       "politician_id": "munoz_nm",
       "name": "George Muñoz",
       "state": "NM",
       "priority_state": true,
       "office": "New Mexico State Senator"
-    },
-    {
-      "politician_id": "murphy_nm",
-      "name": "Mark Murphy",
-      "state": "NM",
-      "priority_state": true,
-      "office": "New Mexico State Representative"
     },
     {
       "politician_id": "nava_nm",
@@ -3337,6 +3339,20 @@
       "office": "New Mexico State Senator"
     },
     {
+      "politician_id": "raul_s_turrieta_nm",
+      "name": "Raul S Turrieta",
+      "state": "NM",
+      "priority_state": true,
+      "office": "New Mexico State Representative"
+    },
+    {
+      "politician_id": "rickie_allen_gonzales_nm",
+      "name": "Rickie Allen Gonzales II",
+      "state": "NM",
+      "priority_state": true,
+      "office": "New Mexico State Representative"
+    },
+    {
       "politician_id": "roybal_caballero_nm",
       "name": "Pat Roybal Caballero",
       "state": "NM",
@@ -3346,6 +3362,13 @@
     {
       "politician_id": "rubio_nm",
       "name": "Angelica Rubio",
+      "state": "NM",
+      "priority_state": true,
+      "office": "New Mexico State Representative"
+    },
+    {
+      "politician_id": "sarah_boses_nm",
+      "name": "Sarah Boses",
       "state": "NM",
       "priority_state": true,
       "office": "New Mexico State Representative"
@@ -3381,6 +3404,13 @@
     {
       "politician_id": "serrato_nm",
       "name": "Linda Serrato",
+      "state": "NM",
+      "priority_state": true,
+      "office": "New Mexico State Representative"
+    },
+    {
+      "politician_id": "seth_h_martin_nm",
+      "name": "Seth H Martin",
       "state": "NM",
       "priority_state": true,
       "office": "New Mexico State Representative"
@@ -3435,15 +3465,15 @@
       "office": "New Mexico State Senator"
     },
     {
-      "politician_id": "szczepanski_nm",
-      "name": "Reena Szczepanski",
+      "politician_id": "stephen_ryan_dodson_nm",
+      "name": "Stephen Ryan Dodson",
       "state": "NM",
       "priority_state": true,
       "office": "New Mexico State Representative"
     },
     {
-      "politician_id": "terrazas_nm",
-      "name": "Luis Terrazas",
+      "politician_id": "szczepanski_nm",
+      "name": "Reena Szczepanski",
       "state": "NM",
       "priority_state": true,
       "office": "New Mexico State Representative"
@@ -3514,13 +3544,6 @@
     {
       "politician_id": "yolanda_jaramillo_nm",
       "name": "Yolanda Jaramillo",
-      "state": "NM",
-      "priority_state": true,
-      "office": "New Mexico State Representative"
-    },
-    {
-      "politician_id": "zamora_nm",
-      "name": "Martin R. Zamora",
       "state": "NM",
       "priority_state": true,
       "office": "New Mexico State Representative"
@@ -7493,6 +7516,111 @@
       "state": "NV",
       "priority_state": false,
       "office": "Nevada State Assembly Member"
+    },
+    {
+      "politician_id": "blake_townsend",
+      "name": "Blake Townsend",
+      "state": "UT",
+      "priority_state": false,
+      "office": "Utah State Representative"
+    },
+    {
+      "politician_id": "bob_j_stevenson_ut",
+      "name": "Bob J Stevenson",
+      "state": "UT",
+      "priority_state": false,
+      "office": "Utah State Representative"
+    },
+    {
+      "politician_id": "celeste_johnson",
+      "name": "Celeste T. Johnson",
+      "state": "UT",
+      "priority_state": false,
+      "office": "Utah State Representative"
+    },
+    {
+      "politician_id": "david_chappell",
+      "name": "David Chappell",
+      "state": "UT",
+      "priority_state": false,
+      "office": "Utah State Representative"
+    },
+    {
+      "politician_id": "drew_howells",
+      "name": "Drew Howells",
+      "state": "UT",
+      "priority_state": false,
+      "office": "Utah State Representative"
+    },
+    {
+      "politician_id": "jess_birtcher",
+      "name": "Jess Birtcher",
+      "state": "UT",
+      "priority_state": false,
+      "office": "Utah State Representative"
+    },
+    {
+      "politician_id": "jr_bird",
+      "name": "JR Bird",
+      "state": "UT",
+      "priority_state": false,
+      "office": "Utah State Representative"
+    },
+    {
+      "politician_id": "kim_james",
+      "name": "Kim James",
+      "state": "UT",
+      "priority_state": false,
+      "office": "Utah State Representative"
+    },
+    {
+      "politician_id": "liz_oates",
+      "name": "Liz Oates",
+      "state": "UT",
+      "priority_state": false,
+      "office": "Utah State Representative"
+    },
+    {
+      "politician_id": "michael_finch",
+      "name": "Michael E. Finch",
+      "state": "UT",
+      "priority_state": false,
+      "office": "Utah State Representative"
+    },
+    {
+      "politician_id": "ofa_matagi",
+      "name": "Ofa Matagi",
+      "state": "UT",
+      "priority_state": false,
+      "office": "Utah State Representative"
+    },
+    {
+      "politician_id": "phil_graves",
+      "name": "Phil Graves",
+      "state": "UT",
+      "priority_state": false,
+      "office": "Utah State Representative"
+    },
+    {
+      "politician_id": "sheldon_birch",
+      "name": "Sheldon Birch",
+      "state": "UT",
+      "priority_state": false,
+      "office": "Utah State Representative"
+    },
+    {
+      "politician_id": "stephanie_hollist",
+      "name": "Stephanie Hollist",
+      "state": "UT",
+      "priority_state": false,
+      "office": "Utah State Senator"
+    },
+    {
+      "politician_id": "zane_woolstenhulme",
+      "name": "Zane Woolstenhulme",
+      "state": "UT",
+      "priority_state": false,
+      "office": "Utah State Representative"
     }
   ]
 }

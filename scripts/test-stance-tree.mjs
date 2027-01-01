@@ -349,13 +349,13 @@ section("2 · leaf states — said and record, side by side");
   eq(a.record.depth, "12 votes", "…with the depth of the file beside it");
   eq(a.record.pct, 100, "…and that issue's own percentage");
   eq(a.record.metric, "Direction match", "…named as Direction Match rather than a second metric");
-  eq(a.cue.key, "aligns", "…and with both halves pointing the same way the cue is Aligns");
+  eq(a.cue.key, "aligns", "…and with both halves pointing the same way the cue is Backed up");
   eq(a.patternOnly, false, "…this is not a pattern-only row");
   const ah = chunkOf(ALIGNS);
   has(ah, "<b>Said:</b> Supports", `${ALIGNS}: the leaf prints Said in the markup`);
   has(ah, "<b>🏛 Record:</b> Backed up", "…and the record beside it, lane-marked");
   has(ah, 'class="pdxtree-depth"> · 12 votes<', "…with the depth as its own element, not folded into the label");
-  has(ah, ">Aligns<", "…and the cue at the end of the line");
+  has(ah, ">Backed up<", "…and the cue at the end of the line");
   ok(ah.indexOf("Said:") < ah.indexOf("Record:"),
     "…in that reading order: their word first, the record second");
   has(ah, 'data-pdxtree-rec="scored"',
@@ -367,8 +367,8 @@ section("2 · leaf states — said and record, side by side");
   eq(c.record.state, "scored", "…and Direction Match scored it too");
   eq(c.record.label, "Contradicted", "…against a record that ran the other way");
   eq(c.record.pct, 0, "…at the percentage that record earns");
-  eq(c.cue.key, "cuts_against", "…so the cue is Cuts against");
-  has(chunkOf(CUTS), ">Cuts against<", "…and the leaf prints it");
+  eq(c.cue.key, "cuts_against", "…so the cue is Contradicts");
+  has(chunkOf(CUTS), ">Contradicts<", "…and the leaf prints it");
 
   const s = byKey[SPLITCUE];
   eq(s.record.tier, "split", `${SPLITCUE}: a both-ways record is the split tier`);
@@ -1058,7 +1058,7 @@ section("11 · filters are views — they hide rows and touch nothing else");
   has(eh, 'data-pdxtree-mode="empty"', "an empty view says so on the tree element");
   has(eh, T.EMPTY_NOTE, "…and says it in words");
   eq(T.EMPTY_NOTE, "None on this profile.", "…in the brief's own words");
-  has(eh, "Cuts against:", "…naming the filter that came back empty");
+  has(eh, "Contradicts:", "…naming the filter that came back empty");
   lacks(eh, 'class="pdxtree-leaf', "…with no rows");
   lacks(eh, "pdxtree-branch", "…and no empty branches either");
   ok(/data-pdxtree-filter="cuts" aria-pressed="true"/.test(eh),

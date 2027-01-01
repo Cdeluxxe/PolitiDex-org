@@ -203,6 +203,46 @@ for (const f of ["db/vr-utah-member-map.json", "db/vr-utah-member-map-2024GS.jso
     for (const v of Object.values(ch)) { const p = v && typeof v === "object" ? v.politicianId : v; if (p) ROSTER.add(p); }
 const D = winPost.CMP_DATA || {};
 for (const pid of Object.keys(D)) if (UT_OFFICE.test((D[pid] || {}).office || "")) ROSTER.add(pid);
+// The 30 Utah legislators who joined this roster on January 1, 2027 are checked
+// separately below; the wave's original measurements still cover its 132 members.
+const NEW_UTAH_2027 = [
+  "tamara_tran_kaysville",
+  "patrick_belmont",
+  "sergio_sotelo",
+  "christina_cj_hernandez",
+  "stephanie_hollist",
+  "brooks_benson",
+  "silvia_catten",
+  "shana_anderson",
+  "zane_woolstenhulme",
+  "kim_james",
+  "angela_choberka",
+  "erik_r_craythorne",
+  "john_taylor",
+  "lili_bitner",
+  "phil_graves",
+  "stephen_otterstrom",
+  "michael_finch",
+  "liz_oates",
+  "sheldon_birch",
+  "julie_jackson",
+  "blake_townsend",
+  "drew_howells",
+  "iva_williams",
+  "ofa_matagi",
+  "jess_birtcher",
+  "jake_hunsaker",
+  "celeste_johnson",
+  "david_chappell",
+  "jr_bird",
+  "bob_j_stevenson_ut"
+];
+for (const pid of NEW_UTAH_2027) {
+  must(ROSTER.has(pid), pid + ": the 2027 Utah legislator is missing from the roster");
+  must(D[pid] && D[pid].termStart === "2027-01-01", pid + ": the 2027 term start is missing");
+  must(!ADMITTED_PIDS.has(pid), pid + ": a new 2027 legislator cannot be part of the earlier admitted wave");
+  ROSTER.delete(pid);
+}
 must(ROSTER.size === 132, `the Utah roster is ${ROSTER.size}, not the 132 this wave was measured against`);
 
 const lanePre = buildLane(ADMITTED_PIDS);
@@ -313,6 +353,17 @@ for (const pid of ROSTER) {
   if (FI.acts(pid) === PRE.get(pid).acts) sameCount++;
 }
 eq(sameCount, untouched, "every untouched member's shipped act count is the pre-admit one");
+
+section("The 30 Utah legislators arriving in 2027 have reviewed empty files");
+const addedPre = shapes(winPre, lanePre, NEW_UTAH_2027);
+const addedPost = shapes(winPost, lanePost, NEW_UTAH_2027);
+for (const pid of NEW_UTAH_2027) {
+  eq(JSON.stringify(addedPost.get(pid)), JSON.stringify(addedPre.get(pid)), pid + ": unchanged by the earlier admit");
+  eq(addedPost.get(pid).acts, 0, pid + ": no earlier floor votes are attributed to the new legislator");
+  eq(FI.acts(pid), 0, pid + ": the shipped index has no earlier acts");
+  const n = FI.emptyNote(pid);
+  ok(n && String(n.note).length > 40, pid + ": the new legislator has a reviewed empty-file note");
+}
 
 if (fails.length) {
   console.error(`\n✗ vr-utah-name-admit: ${fails.length} failure(s)`);

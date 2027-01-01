@@ -46,16 +46,15 @@ function norm(text) {
 const SOLUTION_CUE =
   /\b(how (do|can|could|should|would) (we|i|you|they)|how to fix|what('s| is| are)? (the |a |some )?(solution|solutions|fix|answer)|any solutions?|solutions? (for|to)|fix (this|that|it)|solve|the fix|ideas? (for|to) fix|what can be done|what should be done)\b/;
 
+// Only issues that have their own dedicated Sunlight ledger count. Anything
+// else (immigration, wars, housing, cost of living, insurance in general) gets
+// no Sunlight pitch unless the visitor asks about Sunlight directly.
 const TOPICS = [
-  { key: "pharma", re: /\b(pharma\w*|drug (prices?|pricing|costs?)|prescription (prices?|costs?)|medicine (prices?|costs?)|insulin)\b/ },
-  { key: "healthcare", re: /\b(health ?care|health insurance|medical (bills?|costs?|prices?)|hospital (bills?|prices?|costs?)|hospitals?)\b/ },
-  { key: "insurance", re: /\b(insurance|insurers?|premiums?)\b/ },
-  { key: "housing", re: /\b(housing|rent|cost of living|afford\w*|groceries|grocery prices)\b/ },
-  { key: "corporate", re: /\b(corporate greed|corporations?|monopol\w*|price gouging|wall street|banks?|banking)\b/ },
-  { key: "utilities", re: /\b(utilit(y|ies)|power bill|electric(ity)? (bill|rates?)|rocky mountain power|rate case)\b/ },
-  { key: "waste", re: /\b(government waste|wasteful spending|government spending|transparency|accountab\w*|contracts?)\b/ },
+  { key: "pharma", re: /\b(pharma\w*|drug (prices?|pricing|costs?)|prescription (drug )?(prices?|costs?)|medicine (prices?|costs?)|insulin)\b/ },
+  { key: "healthcare", re: /\b(health ?care (costs?|prices?|pricing|bills?)|health insurance|medical (bills?|costs?|prices?)|hospital (bills?|prices?|costs?|pricing)|hospitals?)\b/ },
+  { key: "banking", re: /\b(banks?|banking|public deposits|bank deposits)\b/ },
+  { key: "utilities", re: /\b(rocky mountain power|utilit(y|ies) (rates?|bills?|rate case)|power bill|electric(ity)? (bill|rates?)|rate case)\b/ },
   { key: "publicworks", re: /\b(concrete|public works|construction bids?)\b/ },
-  { key: "ideas", re: /\b(my idea|ideas? from (citizens|people|workers)|citizen(-| )submitted ideas?|reward(ing)? ideas)\b/ },
 ];
 
 // Site how-to / profile / stance / navigation questions ("How can I set my
@@ -89,6 +88,8 @@ export function detectSunlightSolutionIntent(text) {
   const topic = (TOPICS.find((x) => x.re.test(t)) || {}).key || null;
   if (/\bsunlight( governance| ledger)?\b/.test(t)) return { intent: "sunlight", topic };
   if (isSiteHowToQuestion(t)) return null;
+  // No dedicated ledger for this issue: leave the answer to the normal flow.
+  if (!topic) return null;
   const cue = SOLUTION_CUE.test(t);
   if (cue) return { intent: "solution", topic };
   if (topic && /\b(prices?|pricing|costs?|greed|gouging|overcharg\w*|too expensive|too high|so high|rip(ping)? off)\b/.test(t) &&
@@ -132,6 +133,7 @@ function topicLine(topic) {
 export function buildSunlightSolutionReply(text) {
   const hit = detectSunlightSolutionIntent(text);
   if (!hit) return null;
+  if (hit.intent !== "sunlight" && !hit.topic) return null;
   const opener = hit.intent === "sunlight"
     ? `${HUB} is PolitiDex's open-ledger approach for systems people can't opt out of: every cost, profit, contract and decision in one public place.`
     : `One concrete approach PolitiDex lays out is ${HUB}, which opens up the full ledger of costs, profits, contracts and decisions so everyone can see the whole picture.`;
@@ -147,7 +149,7 @@ export function sunlightSolutionPromptLines() {
     "- Its founding pillars:",
     ...SUNLIGHT_PILLARS.map((p, i) => `  ${i + 1}. ${p}`),
     `  Paired: ${SUNLIGHT_EFFORT_PRINCIPLE}`,
-    "- When the visitor asks how to fix something, what the solution is, or asks about health care or drug pricing, insurance, housing or cost of living, corporate accountability or greed, government waste or transparency, or citizen ideas, briefly explain how Sunlight Governance addresses it and include clickable Markdown links to the hub and the most relevant ledger.",
+    "- Bring up Sunlight Governance ONLY when the visitor asks about Sunlight directly, or when the issue asked about has its own dedicated ledger: drug prices (Sunlight Pharma), hospital and health care costs (Sunlight Healthcare), banking and public deposits (Sunlight Banking), concrete and public works bids (Sunlight Concrete), or utility rate cases (Rocky Mountain Power). For every other issue, including immigration, wars, housing, cost of living and general politics, do not mention Sunlight Governance at all.",
     "- Live Sunlight Governance pages (use ONLY these exact paths, as Markdown links like [Sunlight Governance](/sunlight)):",
     `  - ${L.hub} — Sunlight Governance hub (the big picture and the founding pillars)`,
     `  - ${L.pharma} — Sunlight Pharma & Drug Pricing`,
@@ -160,9 +162,25 @@ export function sunlightSolutionPromptLines() {
 }
 
 /** Deterministic, budget-free Compass turn for a clear solution question. */
+function sunlightNavForTopic(topic) {
+  switch (topic) {
+    case "pharma": return { route: L.pharma, label: "Sunlight Pharma & Drug Pricing" };
+    case "healthcare": return { route: L.healthcare, label: "Sunlight Healthcare" };
+    case "insurance": return { route: L.banking, label: "Sunlight Banking" };
+    case "housing": return { route: L.concrete, label: "Sunlight Concrete" };
+    case "corporate": return { route: L.banking, label: "Sunlight Banking" };
+    case "utilities": return { route: L.rmp, label: "Rocky Mountain Power Rate Case" };
+    case "publicworks": return { route: L.concrete, label: "Sunlight Concrete" };
+    case "waste": return { route: L.rmp, label: "Rocky Mountain Power Rate Case" };
+    default: return { route: L.hub, label: "Sunlight Governance" };
+  }
+}
+
 export function buildSunlightSolutionTurn(text, transcript = null, budget = null) {
+  const hit = detectSunlightSolutionIntent(text);
   const reply = buildSunlightSolutionReply(text);
   if (!reply) return null;
+  const nav = sunlightNavForTopic(hit && hit.topic);
   return {
     mode: "frontier",
     interrupted: false,
@@ -172,7 +190,10 @@ export function buildSunlightSolutionTurn(text, transcript = null, budget = null
     proposed_stance: null,
     suggested_topics: [],
     actions: [],
-    stage_directions: null,
+    stage_directions: {
+      navigate: nav,
+      page_nav: { kind: "sunlight", collapse: false },
+    },
     saved: false,
     sunlight_solution: true,
     transcript,

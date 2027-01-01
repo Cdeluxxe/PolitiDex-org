@@ -15,6 +15,10 @@ on:
       - "scripts/gen-bill-docs.mjs"
       - "scripts/verify-bill-sections.mjs"
       - "scripts/test-bill-sections.mjs"
+      - "db/utah-enrolled-bills.json"
+      - "scripts/utah-enrolled-bills.mjs"
+      - "scripts/utah-bill-record.mjs"
+      - "scripts/test-utah-enrolled-bills.mjs"
   workflow_dispatch: {}
 
 permissions:
@@ -35,6 +39,9 @@ jobs:
 
       - name: Run bill-section verifier unit & baseline tests
         run: node scripts/test-bill-sections.mjs
+
+      - name: Run Utah enrolled bill generator tests
+        run: node scripts/test-utah-enrolled-bills.mjs
 
       - name: Audit full bill catalog (informational summary)
         run: |

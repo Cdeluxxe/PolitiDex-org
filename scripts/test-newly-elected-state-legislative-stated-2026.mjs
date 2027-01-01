@@ -112,6 +112,17 @@ const lbl = (k) => String(win.ISSUE_MAP[k].label).replace(/^[^A-Za-z0-9]+/, "").
 const S = win.ISSUE_STANCE_DATA;
 
 // ═════════════════════════════════════════════════════════════════════════════
+// These winners took office on January 1, 2027 on the same seats. They retain
+// their recorded campaign positions. Every other row keeps its original check.
+const SEATED_2027 = {
+  theresa_brooks: {"seat": "mi-statesenate-9", "name": "Theresa Brooks", "office": "Michigan State Senator", "state": "Michigan", "district": "SD 9"},
+  jaime_churches: {"seat": "mi-statehouse-27", "name": "Jaime Churches", "office": "Michigan State Representative", "state": "Michigan", "district": "HD 27"},
+  jan_maino: {"seat": "mi-statehouse-46", "name": "Jan Maino", "office": "Michigan State Representative", "state": "Michigan", "district": "HD 46"},
+  alex_hawkins: {"seat": "mi-statehouse-55", "name": "Alex Hawkins", "office": "Michigan State Representative", "state": "Michigan", "district": "HD 55"},
+  joseph_mcclusky: {"seat": "mi-statehouse-86", "name": "Joseph McClusky", "office": "Michigan State Representative", "state": "Michigan", "district": "HD 86"},
+  sarah_pounds: {"seat": "mi-statehouse-54", "name": "Sarah Pounds", "office": "Michigan State Representative", "state": "Michigan", "district": "HD 54"},
+};
+
 section("1 · the defined set holds stated positions on existing issue keys");
 // ═════════════════════════════════════════════════════════════════════════════
 {
@@ -125,7 +136,15 @@ section("1 · the defined set holds stated positions on existing issue keys");
     ok(existsSync(join(ROOT, `district-${short}.html`)), `${m.pid}: no existing board for ${m.seat}`);
     ok(BASE(`district-${short}.html`) != null || BASE_LS() == null, `${m.pid}: the board for ${m.seat} was opened by this pass`);
     const p = win.CMP_DATA[m.pid] || {};
-    ok(p.state && m.office.indexOf(p.state) === 0 && String(p.district) === m.seat.split("-").pop(), `${m.pid}: the roster row is not on ${m.seat}`);
+    const seated2027 = SEATED_2027[m.pid];
+    if (seated2027) {
+      ok(seated2027.seat === m.seat && p.state === seated2027.state && (p.district ?? null) === seated2027.district,
+        m.pid + ": the seated roster row is not on " + m.seat);
+      ok(p.name === m.name && p.office === seated2027.office && p.candidate === false && p.termStart === "2027-01-01" && !p.termEnd,
+        m.pid + ": the roster row is not the officeholder seated on January 1, 2027");
+    } else {
+      ok(p.state && m.office.indexOf(p.state) === 0 && String(p.district) === m.seat.split("-").pop(), `${m.pid}: the roster row is not on ${m.seat}`);
+    }
     ok(/^https:\/\//.test(m.source || ""), `${m.pid}: no campaign source`);
     for (const e of S[m.pid] || []) eq(e.source && e.source.url, m.source, `${m.pid} × ${e.issueKey}: not sourced from the campaign page the record names`);
   }

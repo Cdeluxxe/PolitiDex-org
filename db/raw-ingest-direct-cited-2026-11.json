@@ -25,8 +25,8 @@
   "db/own-campaign-hosts.json"
  ],
  "summary": {
-  "politicians": 219,
-  "pages": 291,
+  "politicians": 223,
+  "pages": 296,
   "shared_hosts": 0,
   "shared_urls": 2,
   "own_hosts": 2
@@ -143,6 +143,19 @@
     ]
    }
   ],
+  "andrea_romero_nm": [
+   {
+    "url": "https://www.andrearomero.com/priorities",
+    "label": "andrearomero.com — read 2027-01-01",
+    "keys": [
+     "climate_action",
+     "healthcare",
+     "gun_safety",
+     "pro_choice",
+     "broadband"
+    ]
+   }
+  ],
   "andrew_stoddard": [
    {
     "url": "https://www.utahhousedemocrats.utleg.gov/andrew-stoddard",
@@ -195,15 +208,6 @@
     "label": "Dr. Annie Andrews for Senate — Reproductive Freedom",
     "keys": [
      "pro_choice"
-    ]
-   }
-  ],
-  "aric_nesbitt": [
-   {
-    "url": "https://misenategop.com/senators/nesbitt/",
-    "label": "MI Senate Republicans",
-    "keys": [
-     "lower_taxes"
     ]
    }
   ],
@@ -926,6 +930,22 @@
     ]
    }
   ],
+  "enget_nd": [
+   {
+    "url": "https://markenget.com/issue/classical-education/",
+    "label": "markenget.com — read 2027-01-01",
+    "keys": [
+     "civics_education"
+    ]
+   },
+   {
+    "url": "https://markenget.com/issue/energy-independence/",
+    "label": "markenget.com — read 2027-01-01",
+    "keys": [
+     "energy_production"
+    ]
+   }
+  ],
   "eric_gray": [
    {
     "url": "https://www.ericgrayforflorida.com/issues/",
@@ -1232,7 +1252,9 @@
     "label": "jamestalarico.com — Foreign Policy, read 2026-12-30",
     "keys": [
      "iran_hostilities",
-     "ukraine_policy"
+     "ukraine_policy",
+     "veterans",
+     "nato_commitment"
     ]
    },
    {
@@ -1282,7 +1304,8 @@
     "label": "jamestalarico.com — campaign issue page",
     "keys": [
      "gun_safety",
-     "cannabis_reform"
+     "cannabis_reform",
+     "health_mental"
     ]
    },
    {
@@ -1483,15 +1506,6 @@
      "national_debt",
      "immigration_reform",
      "econ_workers"
-    ]
-   }
-  ],
-  "jeremy_moss": [
-   {
-    "url": "https://senatedems.com/moss/",
-    "label": "Michigan Senate Democrats",
-    "keys": [
-     "voting_access"
     ]
    }
   ],
@@ -1831,6 +1845,17 @@
     ]
    }
   ],
+  "kelly_mt": [
+   {
+    "url": "https://kellyforhd9.com/issues",
+    "label": "kellyforhd9.com — read 2027-01-01",
+    "keys": [
+     "prop_tax",
+     "gov_transparency",
+     "health_mental"
+    ]
+   }
+  ],
   "ken_mccool": [
    {
     "url": "https://www.kenmccool.com/priorities",
@@ -1939,6 +1964,16 @@
      "econ_corp_account",
      "pro_choice",
      "datacenter_power"
+    ]
+   }
+  ],
+  "lenz_mt": [
+   {
+    "url": "https://dennislenz.com/",
+    "label": "dennislenz.com — read 2027-01-01",
+    "keys": [
+     "school_choice",
+     "lands_energy"
     ]
    }
   ],
@@ -2358,6 +2393,16 @@
      "prop_tax",
      "pro_life",
      "gun_rights"
+    ]
+   }
+  ],
+  "novak_nd": [
+   {
+    "url": "https://annanovakfornd.com/candidate-qa/",
+    "label": "annanovakfornd.com — read 2027-01-01",
+    "keys": [
+     "energy_production",
+     "pro_life"
     ]
    }
   ],
@@ -2899,6 +2944,16 @@
      "cost_living",
      "campaign_finance",
      "rural_ag"
+    ]
+   }
+  ],
+  "thane_mt": [
+   {
+    "url": "https://www.thaneformontana.com/issues",
+    "label": "thaneformontana.com — read 2027-01-01",
+    "keys": [
+     "healthcare",
+     "public_schools"
     ]
    }
   ],

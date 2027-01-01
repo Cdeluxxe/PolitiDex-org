@@ -80,6 +80,8 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import { makeSandbox } from "../netlify/lib/pdx-engine-sandbox.mjs";
+export { makeSandbox };
 import { loadRanking } from "./gen-most-talked-about.mjs";
 
 export const OUT_PATH = "hero-showcase-data.js";
@@ -125,72 +127,6 @@ export const MAX_CANDIDATES = 18;
 // Below it the live read will almost certainly fail the floor, and an invitation
 // that is always declined is just payload.
 export const MIN_SCORABLE = 6;
-
-// ── A DOM stub just real enough to load the engine ───────────────────────────
-// Every module here guards its DOM touches (mount() returns early without its
-// host, boot() is wrapped in try/catch), so null-returning lookups are enough to
-// reach the engine without rendering anything.
-function stubEl() {
-  return {
-    style: {}, dataset: {}, children: [], hidden: false, innerHTML: "", textContent: "",
-    classList: { add() {}, remove() {}, toggle() {}, contains() { return false; } },
-    setAttribute() {}, getAttribute() { return null; }, removeAttribute() {},
-    appendChild() {}, removeChild() {}, insertAdjacentHTML() {}, remove() {},
-    addEventListener() {}, removeEventListener() {}, focus() {}, click() {},
-    querySelector() { return null; }, querySelectorAll() { return []; },
-  };
-}
-
-let officialDates;
-function sharedOfficialDates() {
-  if (!officialDates) {
-    const dates = {};
-    dates.window = dates;
-    vm.runInNewContext(readFileSync(new URL("../official-date.js", import.meta.url), "utf8"), dates, { filename: "official-date.js" });
-    officialDates = dates.PDXOfficialDate;
-  }
-  return officialDates;
-}
-export function makeSandbox() {
-  const document = {
-    readyState: "complete", cookie: "",
-    getElementById() { return null; },
-    querySelector() { return null; },
-    querySelectorAll() { return []; },
-    createElement() { return stubEl(); },
-    addEventListener() {}, removeEventListener() {}, dispatchEvent() { return true; },
-    head: stubEl(), body: stubEl(), documentElement: stubEl(),
-  };
-  const win = {
-    document,
-    addEventListener() {}, removeEventListener() {}, dispatchEvent() { return true; },
-    // Timers are no-ops: several modules start refresh polls we neither need nor
-    // want holding the process open.
-    setTimeout() { return 0; }, clearTimeout() {},
-    setInterval() { return 0; }, clearInterval() {},
-    requestAnimationFrame() { return 0; }, cancelAnimationFrame() {},
-    requestIdleCallback() { return 0; },
-    matchMedia() { return { matches: false, addEventListener() {}, addListener() {} }; },
-    getComputedStyle() { return { getPropertyValue() { return ""; } }; },
-    location: { href: "https://politidex.fyi/", pathname: "/", search: "", hash: "", origin: "https://politidex.fyi" },
-    navigator: { userAgent: "node" },
-    screen: { width: 1280, height: 800 }, devicePixelRatio: 1,
-    localStorage: { getItem() { return null; }, setItem() {}, removeItem() {} },
-    sessionStorage: { getItem() { return null; }, setItem() {}, removeItem() {} },
-    // Anything reaching for the network gets a rejection rather than a hang. The
-    // ranking below is defined entirely over committed files; a fetch firing here
-    // would be a bug, and a rejected promise surfaces it.
-    fetch() { return Promise.reject(new Error("gen-hero-showcase: no network at build time")); },
-    Image: class {},
-    console,
-    CustomEvent: class { constructor(t, o) { this.type = t; Object.assign(this, o || {}); } },
-    IntersectionObserver: class { observe() {} unobserve() {} disconnect() {} },
-  };
-  win.window = win;
-  win.self = win;
-  win.PDXOfficialDate = sharedOfficialDates();
-  return win;
-}
 
 // `extra` is loaded AFTER the engine and after its own health check, so a file
 // added for the hrefs' sake cannot quietly change who is eligible or how they

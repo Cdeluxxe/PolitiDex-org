@@ -107,10 +107,16 @@ section("1 · a Pennsylvania address in a contested seat names the member and an
 section("2 · a seat with no member still says nobody is on file");
 // ═════════════════════════════════════════════════════════════════════════════
 {
-  const W = bootPA({ state: "New York", city: "Sunnyside", county: "Queens County", district: "7",
-    stateSenateDistrict: "12", stateHouseDistrict: "37", mapSelected: true });
+  const locNY = { state: "New York", city: "Sunnyside", county: "Queens County", district: "7",
+    stateSenateDistrict: "12", stateHouseDistrict: "37", mapSelected: true };
+  // New York SD 12 was vacant before January 1, 2027; Aber Kawas holds it from then.
+  const beforeNY = execFileSync("git", ["show", "d85efd9fd:cmp-data.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28 });
+  has(band(bootPA(locNY, { "cmp-data.js": beforeNY })), "District 12 — no member on file yet", "New York SD 12 (vacant before 2027): the row says nobody is on file");
+  const W = bootPA(locNY);
   const out = band(W);
-  has(out, "District 12 — no member on file yet", "New York SD 12 (vacant): the row says nobody is on file");
+  eq(levelOf(W, "statesenate").pid, "aber_kawas_ny", "New York SD 12: the 2027 senator");
+  has(out, "Aber Kawas", "New York SD 12: the 2027 senator is on the card");
+  lacks(out, "District 12 — no member on file yet", "New York SD 12: the filled seat no longer says nobody is on file");
   lacks(out, "pdxpa-", "New York: no Pennsylvania block on the card");
   // The ballot view's own empty seat: a Pennsylvania level with no pid.
   const page = P.pageHtml({ located: true, state: "Pennsylvania", levels: [

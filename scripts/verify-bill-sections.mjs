@@ -27,7 +27,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { isBillTextUrl } from "../netlify/lib/bill-section-link.mjs";
+import { isBillTextUrl, isUtahEnrolledXml } from "../netlify/lib/bill-section-link.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -52,7 +52,15 @@ function decodeHtmlEntities(str) {
 }
 
 function stripHtmlToLines(html) {
-  const cleaned = String(html || "")
+  let input = String(html || "");
+  if (/<leg\b/i.test(input)) {
+    const info = input.indexOf("</info>");
+    if (info >= 0) input = input.slice(info + "</info>".length);
+    input = input.replace(/<amend\b[^>]*\bea\s*=\s*["']erase["'][^>]*>[\s\S]*?<\/amend>/gi, " ")
+      .replace(/<\/?(?:secline|catline|section|bsec|subsection|sectionText|hl|gd|hp)\b[^>]*>/gi, "\n")
+      .replace(/<ln\b[^>]*\/?>/gi, " ");
+  }
+  const cleaned = input
     .replace(/<<NOTE:[\s\S]*?>>/gi, " ")
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
     .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "")
@@ -93,7 +101,7 @@ export function parseOfficialBillSections(rawHtmlOrText, opts = {}) {
     for (const rawLine of lines) {
       const line = rawLine.trim();
       if (!line) continue;
-      const m = /^(?:Section|Sec\.)\s+(\d+[A-Za-z0-9]*)\.(.*)$/i.exec(line);
+      const m = /^(?:Section|Sec\.)\s+(\d+[A-Za-z0-9]*)[.,](.*)$/i.exec(line);
       if (m) {
         const id = m[1].toUpperCase();
         const title = cleanHeadingTitle(m[2]);
@@ -443,7 +451,7 @@ export async function resolveOfficialTextUrl(key, doc, fetchFn = globalThis.fetc
   const govinfoHtml = urls.find((u) => /^https:\/\/www\.govinfo\.gov\/content\/pkg\/[^/]+\/html\/[^/]+\.html?$/i.test(u));
   if (govinfoHtml) return { url: govinfoHtml, format: "federal" };
 
-  const utahHtml = urls.find((u) => /^https:\/\/le\.utah\.gov\/~[^#?]+\/bills\/[^#?]+\.html?$/i.test(u));
+  const utahHtml = urls.find((u) => /^https:\/\/le\.utah\.gov\/~[^#?]+\/bills\/[^#?]+\.html?$/i.test(u) || isUtahEnrolledXml(u));
   if (utahHtml) return { url: utahHtml, format: "utah" };
 
   const candidates = buildGovinfoCandidateUrls(doc.s, doc.n);
@@ -487,7 +495,7 @@ export async function resolveOfficialTextUrl(key, doc, fetchFn = globalThis.fetc
 export function officialTextBase(url) {
   const u = String(url || "").split("#")[0].trim();
   if (/^https:\/\/www\.govinfo\.gov\/content\/pkg\/[^/]+\/html\/[^/]+\.html?$/i.test(u)) return u;
-  if (/^https:\/\/le\.utah\.gov\/~[^#?]+\/bills\/[^#?]+\.html?$/i.test(u)) return u;
+  if (/^https:\/\/le\.utah\.gov\/~[^#?]+\/bills\/[^#?]+\.html?$/i.test(u) || isUtahEnrolledXml(u)) return u;
   return null;
 }
 
@@ -839,7 +847,7 @@ export function auditBillDoc(key, doc, ctx = {}) {
 
       const u = String(item.u || "").trim();
       const validUrl = /^https:\/\//i.test(u);
-      const isText = validUrl && isBillTextUrl(u);
+      const isText = validUrl && (isBillTextUrl(u) || isUtahEnrolledXml(u));
       if (!validUrl) missingUrlTopics.push(label);
       else if (!isText) nonTextTopics.push(label);
 

@@ -8,7 +8,7 @@
 // the roster cannot name the holder, the served heading is left exactly as it
 // was and there is no chip. Nothing is guessed.
 //
-//   1. A DISTRICT SEAT (HD-16 · Trevor Lee) and A STATEWIDE SEAT (Governor ·
+//   1. A DISTRICT SEAT (HD-16 · Bob J Stevenson) and A STATEWIDE SEAT (Governor ·
 //      Spencer Cox), from the real cmp-data.js roster, mounted on the real
 //      documents' served headings.
 //   2. THE ROSTER CANNOT NAME THE HOLDER: no link, no chip, heading unchanged.
@@ -73,7 +73,8 @@ function boot({ doc, seat, roster = true, rosterName, src, mutate } = {}) {
 }
 
 const CASES = [
-  { doc: "district-ut-hd-16.html", seat: "ut-hd-16", pid: "tlee", name: "Trevor Lee", seatText: "Utah House District 16" },
+  // Jan. 1, 2027: Bob J Stevenson replaced Trevor Lee, whose term ended December 31, 2026.
+  { doc: "district-ut-hd-16.html", seat: "ut-hd-16", pid: "bob_j_stevenson_ut", name: "Bob J Stevenson", seatText: "Utah House District 16" },
   { doc: "district-ut-gov.html", seat: "ut-gov", pid: "cox", name: "Spencer Cox", seatText: "Governor" },
 ];
 function faults(r, c) {
@@ -137,10 +138,14 @@ for (const c of CASES) {
 section("3 · a prior holder is never named once the seat changes hands");
 {
   const c = CASES[0];
-  const r = boot(Object.assign({}, c, { mutate: (B) => { B.BOARDS["ut-statehouse-16"].pid = "sadams"; } }));
-  ok(r.h1().indexOf("tlee") < 0 && r.h1().indexOf("Trevor Lee") < 0, "prior holder: the heading still names Trevor Lee");
-  ok(String(r.chip()).indexOf("tlee") < 0 && String(r.chip()).indexOf("Trevor Lee") < 0, "prior holder: the chip still names Trevor Lee");
-  eq(faults(r, Object.assign({}, c, { pid: "sadams", name: "Stuart Adams" })).length, 0, "prior holder: the current holder is not the one named");
+  const current = boot(c);
+  for (const prior of ["tlee", "Trevor Lee"]) {
+    ok(current.h1().indexOf(prior) < 0 && String(current.chip()).indexOf(prior) < 0, "prior holder: the 2027 HD-16 board no longer names " + prior);
+  }
+  const r = boot(Object.assign({}, c, { mutate: (B) => { B.BOARDS["ut-statehouse-16"].pid = "defay_h15"; } }));
+  ok(r.h1().indexOf(c.pid) < 0 && r.h1().indexOf(c.name) < 0, "prior holder: the heading still names " + c.name);
+  ok(String(r.chip()).indexOf(c.pid) < 0 && String(r.chip()).indexOf(c.name) < 0, "prior holder: the chip still names " + c.name);
+  eq(faults(r, Object.assign({}, c, { pid: "defay_h15", name: "Ariel Defay" })).length, 0, "prior holder: the current holder is not the one named");
   // A new holder the roster has no row for: nothing named at all.
   const r2 = boot(Object.assign({}, c, { mutate: (B) => { B.BOARDS["ut-statehouse-16"].pid = "new_rep_h16"; } }));
   eq(bareFaults(r2, c).length, 0, "prior holder: a new holder the roster cannot name produced a link or chip");

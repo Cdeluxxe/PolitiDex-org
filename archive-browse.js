@@ -83,7 +83,7 @@
   var CHAMBERS = [
     { key: 'senator',       label: 'U.S. Senate',    d1: 'senator',        tier: 'federal' },
     { key: 'representative',label: 'U.S. House',     d1: 'representative', tier: 'federal' },
-    { key: 'governor',      label: 'Statewide exec', d1: 'governor',       tier: 'state' },
+    { key: 'governor',      label: 'Statewide exec', d1: 'statewide',      tier: 'state' },
     { key: 'state_senator', label: 'State Senate',   d1: 'state',          tier: 'state' },
     { key: 'state_rep',     label: 'State House',    d1: 'state',          tier: 'state' },
     { key: 'president',     label: 'Presidency',     d1: 'president',      tier: 'federal' },
