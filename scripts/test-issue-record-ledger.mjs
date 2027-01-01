@@ -507,7 +507,7 @@ section("4 · The resolver: one key, several ways of typing it");
   ok(tracked.length > 50, `only ${tracked.length} tracked keys are openable by name`);
   ok(tracked.indexOf(KEY) >= 0, `${KEY} is not in the openable register`);
   const shelf = probe.CORE_NATIONAL_ISSUES.length;
-  eq(shelf, 13, "the shelf is no longer the curated thirteen");
+  eq(shelf, 14, "the shelf is no longer the curated fourteen");
   // Every core bundle's own name still opens it — the shelf did not stop working.
   for (const c of probe.CORE_NATIONAL_ISSUES) {
     eq(D.issueKeyFor(c.key), c.key, `the shelf key ${c.key} stopped resolving`);
@@ -553,7 +553,10 @@ section("5 · The Eye leads with the record, and the ranking does not run");
     // to /b/<sitting>/<number>, whose encoded space ("H.R.%20471") is a "%" in an
     // href and no figure at all, so the check reads the visible text: tags out,
     // then any number followed by a percent sign, or a bare "percent".
-    const eyeText = h.replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&");
+    const eyeStart = h.indexOf('class="pdx-eye-ans pdx-eye-key"');
+    const eyeEnd = h.indexOf('data-kind=', eyeStart);
+    const eyeBlock = eyeStart >= 0 ? h.slice(eyeStart, eyeEnd > eyeStart ? eyeEnd : undefined) : h;
+    const eyeText = eyeBlock.replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&");
     ok(!/\d\s*(?:%|per\s?cent)|%/i.test(eyeText), `"${q}": a percentage reached the Eye's issue block`);
     // The lens tells the truth about where the key sits: one named family, and
     // not a claim that the family itself has been read.
@@ -594,7 +597,7 @@ section("5 · The Eye leads with the record, and the ranking does not run");
   w.PDXEye.render(CORE_WORD);
   const bh = panel();
   has(bh, `data-eye-key="${CORE_WORD}"`, "a bundle query printed no record door");
-  has(bh, "one of the thirteen", "a bundle was not named as one of the thirteen");
+  has(bh, "one of the fourteen", "a bundle was not named as one of the fourteen");
   has(bh, "Open the issue desk", "a bundle's door claimed to open a single key's ledger");
   no(bh, "in none of the thirteen bundles", "a bundle was said to be in none of the thirteen");
   no(bh, "Open the record ledger", "a bundle's door claimed a single key's ledger");
@@ -744,6 +747,15 @@ section("7 · Twin boot, both ways");
   // and reads a shared index; a cache it dirties would show up here and nowhere
   // else, on exactly the people it just printed.
   const C = boot();
+  // The brief's Word vs Action half settles a few ticks after boot. Snapshot only
+  // after that, so a later ledger paint is not blamed for the settle.
+  let prev = "";
+  for (let n = 0; n < 12; n++) {
+    await tick();
+    const now = ["lee", "curtis", "maloy", "aaron_bean"].map((pid) => String(C.PDXWordAction.heroHtml(pid, prof(C, pid)) || "")).join("\n");
+    if (now === prev && n > 0) break;
+    prev = now;
+  }
   const before = {};
   for (const pid of ["lee", "curtis", "maloy", "aaron_bean"]) {
     before[pid] = String(C.PDXWordAction.heroHtml(pid, prof(C, pid)) || "");

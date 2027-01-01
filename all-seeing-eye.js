@@ -3589,7 +3589,7 @@
       var m = 0;
       try { m = (typeof D.issueMeasures === 'function' ? (D.issueMeasures(key) || []) : []).length; } catch (e) { m = 0; }
       var lens = keyIsBundle
-        ? esc(key) + ' · one of the thirteen' + (inside ? ' · ' + inside + ' keys inside it' : '')
+        ? esc(key) + ' · one of the fourteen' + (inside ? ' · ' + inside + ' keys inside it' : '')
         : esc(key) + (parent ? ' · inside ' + esc(parent) : ' · in none of the fourteen bundles');
       var say = keyIsBundle
         ? 'A bundle, not a single key. The desk opens its inventory and the keys ' +
