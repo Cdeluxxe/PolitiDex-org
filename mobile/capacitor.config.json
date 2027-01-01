@@ -1,0 +1,49 @@
+{
+  "appId": "fyi.politidex.app",
+  "appName": "PolitiDex",
+  "webDir": "www",
+  "server": {
+    "url": "https://politidex.fyi",
+    "cleartext": false,
+    "allowNavigation": [
+      "politidex.fyi",
+      "*.politidex.fyi"
+    ],
+    "errorPath": "index.html"
+  },
+  "ios": {
+    "contentInset": "automatic",
+    "backgroundColor": "#0a0f1e",
+    "preferredContentMode": "mobile",
+    "allowsLinkPreview": true,
+    "scheme": "PolitiDex"
+  },
+  "android": {
+    "backgroundColor": "#0a0f1e",
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "launchAutoHide": true,
+      "backgroundColor": "#0a0f1e",
+      "showSpinner": false,
+      "androidScaleType": "CENTER_CROP",
+      "splashFullScreen": true,
+      "splashImmersive": true
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#0a0f1e"
+    },
+    "PushNotifications": {
+      "presentationOptions": [
+        "badge",
+        "sound",
+        "alert"
+      ]
+    }
+  }
+}

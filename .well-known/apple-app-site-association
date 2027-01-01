@@ -1,0 +1,54 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "REPLACE_WITH_APPLE_TEAM_ID.fyi.politidex.app"
+        ],
+        "components": [
+          {
+            "/": "/p/*",
+            "comment": "Politician profiles"
+          },
+          {
+            "/": "/issue*",
+            "comment": "Issue pages"
+          },
+          {
+            "/": "/bill*",
+            "comment": "Bill pages"
+          },
+          {
+            "/": "/vote/*",
+            "comment": "Roll-call vote pages"
+          },
+          {
+            "/": "/compass*",
+            "comment": "Compass"
+          },
+          {
+            "/": "/tracker*",
+            "comment": "Tracker and compare"
+          },
+          {
+            "/": "/reps*",
+            "comment": "My Reps"
+          },
+          {
+            "/": "/changes*",
+            "comment": "Ledger changes feed"
+          },
+          {
+            "/": "/me*",
+            "comment": "Account desk"
+          }
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": [
+      "REPLACE_WITH_APPLE_TEAM_ID.fyi.politidex.app"
+    ]
+  }
+}

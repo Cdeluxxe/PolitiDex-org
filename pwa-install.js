@@ -17,6 +17,7 @@
     !/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA|FBAN|FBAV|Instagram|Line\/|Twitter|Snapchat|TikTok|musical_ly|LinkedInApp|Pinterest|DuckDuckGo|Ddg\//.test(ua);
 
   function installed() {
+    if (w.Capacitor && typeof w.Capacitor.isNativePlatform === 'function' && w.Capacitor.isNativePlatform()) return true;
     return navigator.standalone === true ||
       (w.matchMedia && ['standalone', 'fullscreen', 'minimal-ui'].some(function (m) {
         return w.matchMedia('(display-mode: ' + m + ')').matches;
