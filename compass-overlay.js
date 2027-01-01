@@ -6438,6 +6438,62 @@
       else root.scrollBy(0, delta);
     } catch (e) {}
   }
+  // Item 7: late profile data restores collapsed drawers and can move the
+  // profile away from All Issues by Topic after the initial landing. Keep that
+  // section at the top of the view until the profile has finished loading.
+  var pageNavListKeepStop = null;
+  function pageNavKeepListStart(sec) {
+    if (pageNavListKeepStop) pageNavListKeepStop();
+    var started = Date.now();
+    var path = root.location.pathname;
+    var hash = root.location.hash;
+    var timer = null;
+    var expected = null;
+    function stop() {
+      if (timer) clearInterval(timer);
+      timer = null;
+      ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(function (n) {
+        try { root.removeEventListener(n, userTookOver, true); } catch (e) {}
+      });
+      if (pageNavListKeepStop === stop) pageNavListKeepStop = null;
+    }
+    function userTookOver(ev) {
+      if (ev && ev.isTrusted === false) return;
+      stop();
+    }
+    function check() {
+      if (Date.now() - started > 20000 || root.location.pathname !== path) { stop(); return; }
+      if (root.location.hash !== hash) {
+        var h = root.location.hash;
+        if (h !== '#stances' && h !== '#jump-pdxsec-stancetree') { stop(); return; }
+        hash = h;
+      }
+      if (root._pdxCompassTierLandingUntil && Date.now() < root._pdxCompassTierLandingUntil) { stop(); return; }
+      if (Date.now() - started < 1500) return;
+      var tree = doc.querySelector('.pdxtree-sec');
+      var target = tree && tree.getBoundingClientRect().height > 0 ? tree : null;
+      if (!target) return;
+      var sc = target.closest('#modal-body') || doc.getElementById('modal-body');
+      if (!sc) return;
+      var navH = 0;
+      try { navH = typeof root._pdxNavStickyH === 'function' ? Number(root._pdxNavStickyH()) || 0 : 0; } catch (e) {}
+      var base = sc.getBoundingClientRect().top + navH;
+      var top = target.getBoundingClientRect().top;
+      if (top >= base - 16 && top <= base + 140) {
+        expected = top;
+        return;
+      }
+      var desired = expected != null ? expected : base + 12;
+      programmaticScrollUntil = Date.now() + 1200;
+      sc.scrollTop = Math.max(0, sc.scrollTop + top - desired);
+    }
+    ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(function (n) {
+      try { root.addEventListener(n, userTookOver, true); } catch (e) {}
+    });
+    timer = setInterval(check, 250);
+    pageNavListKeepStop = stop;
+  }
+
   function firstVisibleById(ids) {
     for (var i = 0; i < ids.length; i++) {
       var el = doc.getElementById(ids[i]);
@@ -6494,6 +6550,7 @@
               } else {
                 pageNavScrollTo(sec);
                   setTimeout(function () { pageNavRevealListStart(sec); }, 700);
+                  pageNavKeepListStart(sec);
                 done = true;
               }
             }
