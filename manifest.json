@@ -55,6 +55,24 @@
   ],
   "shortcuts": [
     {
+      "name": "Compass",
+      "short_name": "Compass",
+      "description": "Talk or type through the issues with Compass",
+      "url": "/compass?source=pwa"
+    },
+    {
+      "name": "Compare politicians",
+      "short_name": "Compare",
+      "description": "Browse and compare politicians",
+      "url": "/tracker?source=pwa"
+    },
+    {
+      "name": "My Reps",
+      "short_name": "My Reps",
+      "description": "Find who represents you",
+      "url": "/reps?source=pwa"
+    },
+    {
       "name": "My Team",
       "short_name": "My Team",
       "description": "Your saved ballot picks and politicians",
