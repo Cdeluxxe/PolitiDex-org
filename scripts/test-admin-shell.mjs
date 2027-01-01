@@ -140,7 +140,7 @@ section("2 · every same-origin path is root-absolute");
   const mods = (DOC.match(/var ADMIN_MODULES = \[([^\]]*)\]/) || [])[1];
   must(mods, "the gate no longer declares ADMIN_MODULES — the injection list moved or was renamed");
   const paths = [...mods.matchAll(/'([^']+)'/g)].map((m) => m[1]);
-  eq(paths.join(","), "/admin-politician-manager.js",
+  eq(paths.join(","), "/admin-politician-manager.js,/admin-pipeline-two.js",
     "the gate's injected module is not the root-absolute Politician Manager path (and only that)");
 
   // The two sheets and the boot chain, by address, because a copy of any of them
@@ -333,8 +333,8 @@ section("5 · the gate, run, across every session state");
       ok(a.sections[id] && a.sections[id].style.display === "",
         `the admin (${email}) got #${id} mounted but still display:none`);
     }
-    ok(/#suggestions/.test(DOC) && /scrollIntoView/.test(DOC), "the gate does not scroll to #suggestions after mounting, so the old address lands at the top");
-    ok(a.injected.join(",") === "/admin-politician-manager.js",
+    ok(/pdxAdminLayout\.init\(\)/.test(DOC) && /location\.hash/.test(R("admin-layout.js")) && /scrollIntoView/.test(R("admin-layout.js")), "the gate does not scroll to #suggestions after mounting, so the old address lands at the top");
+    ok(a.injected.join(",") === "/admin-politician-manager.js,/admin-pipeline-two.js",
       `the admin (${email}) did not fetch exactly the Politician Manager — got ${JSON.stringify(a.injected)}`);
     // Signing out must take the markup back out of the document.
     a.fire(null);
