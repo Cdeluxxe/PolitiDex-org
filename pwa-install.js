@@ -44,25 +44,6 @@
     if (e.key === 'Escape' && host && e.composedPath && e.composedPath().indexOf(host) >= 0) finish('dismissed');
   }
 
-  function later(fn) {
-    var run = function () {
-      if (w.requestIdleCallback) w.requestIdleCallback(fn, { timeout: 4000 });
-      else w.setTimeout(fn, 2000);
-    };
-    if (d.readyState === 'complete') run();
-    else w.addEventListener('load', run, { once: true });
-  }
-  // The homepage, issue pages and profiles register the worker themselves.
-  // Give them a chance to do so, and register it for visitors entering elsewhere.
-  later(function () {
-    w.setTimeout(function () {
-      if (!('serviceWorker' in navigator)) return;
-      navigator.serviceWorker.getRegistration('/').then(function (reg) {
-        if (!reg) return navigator.serviceWorker.register('/sw.js');
-      }).catch(function () {});
-    }, 5000);
-  });
-
   if (done() || installed()) return;
 
   var first = 0, returning = false;
