@@ -61,9 +61,9 @@
    ]
   },
   "UT": {
-   "members": 104,
-   "house": 73,
-   "senate": 31,
+   "members": 113,
+   "house": 81,
+   "senate": 32,
    "chambers_with_pages": [
     "house",
     "senate"
@@ -1918,6 +1918,7 @@
     "house": [
      "https://house.utleg.gov/rep/ALBRECR/",
      "https://house.utleg.gov/rep/BALLAMG/",
+     "https://house.utleg.gov/rep/BOLINB/",
      "https://house.utleg.gov/rep/CHRISKJ/",
      "https://house.utleg.gov/rep/DOMINR/",
      "https://house.utleg.gov/rep/FITISJ/",
@@ -1927,6 +1928,7 @@
      "https://house.utleg.gov/rep/MACPHM/",
      "https://house.utleg.gov/rep/MATTHA/",
      "https://house.utleg.gov/rep/MAUGAV/",
+     "https://house.utleg.gov/rep/NGUYEH/",
      "https://house.utleg.gov/rep/OWENSDO/",
      "https://house.utleg.gov/rep/PETERM/",
      "https://house.utleg.gov/rep/PIERUC/",
@@ -2095,7 +2097,7 @@
      "id": "ALBRECR",
      "name": "Rep. Albrecht, Carl R.",
      "chamber": "house",
-     "session": "2025GS"
+     "session": "2026GS"
     },
     {
      "id": "ANDERJL",
@@ -2146,6 +2148,12 @@
      "session": "2026GS"
     },
     {
+     "id": "BOLINB",
+     "name": "Rep. Bolinder, Bridger",
+     "chamber": "house",
+     "session": "2025GS"
+    },
+    {
      "id": "BRAMBCS",
      "name": "Sen. Bramble, Curtis S.",
      "chamber": "senate",
@@ -2179,7 +2187,7 @@
      "id": "CHEWSH",
      "name": "Rep. Chew, Scott H.",
      "chamber": "house",
-     "session": "2023GS"
+     "session": "2026GS"
     },
     {
      "id": "CHRISKJ",
@@ -2242,6 +2250,12 @@
      "session": "2025GS"
     },
     {
+     "id": "FERRYJ",
+     "name": "Rep. Ferry, Joel",
+     "chamber": "house",
+     "session": "2022GS"
+    },
+    {
      "id": "FILLML",
      "name": "Sen. Fillmore, Lincoln",
      "chamber": "senate",
@@ -2284,6 +2298,12 @@
      "session": "2025GS"
     },
     {
+     "id": "HAWKETD",
+     "name": "Rep. Hawkes, Timothy D.",
+     "chamber": "house",
+     "session": "2022GS"
+    },
+    {
      "id": "HAWKIJ",
      "name": "Rep. Hawkins, Jon",
      "chamber": "house",
@@ -2299,13 +2319,13 @@
      "id": "HINKIDP",
      "name": "Sen. Hinkins, David P.",
      "chamber": "senate",
-     "session": "2025GS"
+     "session": "2026GS"
     },
     {
      "id": "IPSONDL",
      "name": "Sen. Ipson, Don L.",
      "chamber": "senate",
-     "session": "2024GS"
+     "session": "2026GS"
     },
     {
      "id": "IVORYK",
@@ -2314,10 +2334,16 @@
      "session": "2025GS"
     },
     {
+     "id": "IWAMOJ",
+     "name": "Sen. Iwamoto, Jani",
+     "chamber": "senate",
+     "session": "2022GS"
+    },
+    {
      "id": "JACKC",
      "name": "Rep. Jack, Colin W.",
      "chamber": "house",
-     "session": "2025GS"
+     "session": "2026GS"
     },
     {
      "id": "JIMENT",
@@ -2404,6 +2430,12 @@
      "session": "2025GS"
     },
     {
+     "id": "LUNDSJ",
+     "name": "Rep. Lund, Steven J.",
+     "chamber": "house",
+     "session": "2024GS"
+    },
+    {
      "id": "LYMANP",
      "name": "Rep. Lyman, Phil",
      "chamber": "house",
@@ -2446,6 +2478,12 @@
      "session": "2026GS"
     },
     {
+     "id": "MILESKB",
+     "name": "Rep. Miles, Kelly B.",
+     "chamber": "house",
+     "session": "2022GS"
+    },
+    {
      "id": "MILLET",
      "name": "Rep. Miller, Tracy",
      "chamber": "house",
@@ -2455,7 +2493,7 @@
      "id": "MILLNA",
      "name": "Sen. Millner, Ann",
      "chamber": "senate",
-     "session": "2025GS"
+     "session": "2026GS"
     },
     {
      "id": "MOSSCS",
@@ -2476,10 +2514,16 @@
      "session": "2025GS"
     },
     {
+     "id": "NGUYEH",
+     "name": "Rep. Nguyen, Hoang",
+     "chamber": "house",
+     "session": "2026GS"
+    },
+    {
      "id": "OWENSD",
      "name": "Sen. Owens, Derrin R.",
      "chamber": "senate",
-     "session": "2025GS"
+     "session": "2026GS"
     },
     {
      "id": "OWENSDO",
@@ -2527,7 +2571,7 @@
      "id": "PITCHS",
      "name": "Sen. Pitcher, Stephanie",
      "chamber": "senate",
-     "session": "2025GS"
+     "session": "2026GS"
     },
     {
      "id": "PLUMBJ",
@@ -2566,6 +2610,12 @@
      "session": "2024GS"
     },
     {
+     "id": "SHALLD",
+     "name": "Rep. Shallenberger, David",
+     "chamber": "house",
+     "session": "2026GS"
+    },
+    {
      "id": "SHELLT",
      "name": "Rep. Shelley, Troy",
      "chamber": "house",
@@ -2581,7 +2631,7 @@
      "id": "SNIDEC",
      "name": "Rep. Snider, Casey",
      "chamber": "house",
-     "session": "2025GS"
+     "session": "2026GS"
     },
     {
      "id": "SPENDRM",
@@ -2611,7 +2661,7 @@
      "id": "STRATKJ",
      "name": "Sen. Stratton, Keven J.",
      "chamber": "senate",
-     "session": "2025GS"
+     "session": "2026GS"
     },
     {
      "id": "STRONMA",
@@ -2641,25 +2691,25 @@
      "id": "VICKEEJ",
      "name": "Sen. Vickers, Evan J.",
      "chamber": "senate",
-     "session": "2025GS"
+     "session": "2026GS"
     },
     {
      "id": "WALTER",
      "name": "Rep. Walter, R. Neil",
      "chamber": "house",
-     "session": "2025GS"
+     "session": "2026GS"
     },
     {
      "id": "WARDR",
      "name": "Rep. Ward, Raymond P.",
      "chamber": "house",
-     "session": "2025GS"
+     "session": "2026GS"
     },
     {
      "id": "WATKICF",
      "name": "Rep. Watkins, Christine F.",
      "chamber": "house",
-     "session": "2023GS"
+     "session": "2024GS"
     },
     {
      "id": "WEILET",
@@ -2669,9 +2719,9 @@
     },
     {
      "id": "WELTOD",
-     "name": "Rep. Welton, Douglas R.",
+     "name": "Rep. Welton, Doug",
      "chamber": "house",
-     "session": "2023GS"
+     "session": "2026GS"
     },
     {
      "id": "WHYTESL",
@@ -2684,6 +2734,12 @@
      "name": "Rep. Wilcox, Ryan D.",
      "chamber": "house",
      "session": "2025GS"
+    },
+    {
+     "id": "WILSOBR",
+     "name": "Rep. Wilson, Brad R.",
+     "chamber": "house",
+     "session": "2022GS"
     },
     {
      "id": "WILSOCH",
