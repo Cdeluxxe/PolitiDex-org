@@ -28,8 +28,8 @@
       text:"A former school-board member and education-nonprofit leader who centers public-school funding.",
       source:{ label:"Ballotpedia", url:"https://ballotpedia.org/Rob_Wagner" } },
     { topic:"Housing", icon:"🏗", pos:"support", issueKey:"housing", issueStance:"support",
-      text:"Backs the majority's push to expand housing supply and address homelessness across Oregon.",
-      source:{ label:"Ballotpedia", url:"https://ballotpedia.org/Rob_Wagner" } }
+      text:"\"I supported landmark legislation that makes it easier to build housing and will continue to advocate for every opportunity to responsibly build more housing and create partnerships between the public, private, and non-profit sectors that deliver results.\"",
+      source:{"label":"robwagnerfororegon.com","url":"https://www.robwagnerfororegon.com/priorities/"} }
   ],
   "kayse_jama": [
     { topic:"First African-Born OR Senator", icon:"🌍", pos:"support", issueKey:"gov_services", issueStance:"support",
