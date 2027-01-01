@@ -778,6 +778,13 @@
       }
       return false;
     },
+    isExcludedBoardApproval: function (r) {
+      if (!r || r.kind === 'vote') return false;
+      if (typeof window !== 'undefined' && typeof window._pdxIsExcludedBoardApproval === 'function') {
+        return window._pdxIsExcludedBoardApproval(r);
+      }
+      return false;
+    },
     isBoardApproval: function (r) {
       if (!r || r.kind === 'vote') return false;
       if (typeof window !== 'undefined' && typeof window._pdxIsBoardApproval === 'function') {
@@ -790,7 +797,7 @@
     },
     isGovernorOrder: function (r) {
       if (!r || r.kind === 'vote') return false;
-      if (this.isBillDecision(r) || this.isBoardApproval(r)) return false;
+      if (this.isBillDecision(r) || this.isBoardApproval(r) || this.isExcludedBoardApproval(r)) return false;
       return rwIsExecItem(r);
     },
     _VALID_GOV_LENSES: {
@@ -1027,12 +1034,22 @@
       var raw = this._records[key];
       if (!raw) return null;
       var lens = this._billFocusLens || 'all';
-      if (lens === 'all') return raw;
+      if (lens === 'all') {
+        if (typeof window !== 'undefined' && window.GOEO_COUNTS_AS_GOVERNOR_APPOINTED === false) {
+          return raw.filter(function (x) { return !this.isExcludedBoardApproval(x); }, this);
+        }
+        return raw;
+      }
       if (this.usesExecutiveLenses(id)) {
         if (lens === 'focused') return raw;
         if (this.usesGovernorLenses(id)) {
           var gf = this.governorLensFlags(lens);
-          if (gf.signed && gf.ordered && gf.board) return raw;
+          if (gf.signed && gf.ordered && gf.board) {
+            if (typeof window !== 'undefined' && window.GOEO_COUNTS_AS_GOVERNOR_APPOINTED === false) {
+              return raw.filter(function (x) { return !this.isExcludedBoardApproval(x); }, this);
+            }
+            return raw;
+          }
           var gck = key + '|gov|' + lens;
           if (this._lensFilteredCache[gck]) return this._lensFilteredCache[gck];
           var gb = this._breadthFor(key, raw), govOut = [];

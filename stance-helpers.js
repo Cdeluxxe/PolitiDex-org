@@ -1197,13 +1197,45 @@
     // Weighs lighter than the governor's own signature; tune this one constant.
     var BOARD_APPROVAL_WEIGHT = 0.5;
     window.BOARD_APPROVAL_WEIGHT = BOARD_APPROVAL_WEIGHT;
-    function _isBoardApproval(item) {
+    // GOEO Economic Opportunity Board (now Economic Development Board): Utah Code
+    // 63N-1a-401 says voting members are "appointed by the executive director in
+    // consultation with the governor" with Senate confirmation, while the state's
+    // own page (business.utah.gov/boards/economic-opportunity-board/) states all
+    // 9 members were appointed by Gov. Cox. Keep true by default so GOEO approvals
+    // count in the Board-approved lens; flip to false to exclude GOEO items.
+    var GOEO_COUNTS_AS_GOVERNOR_APPOINTED = true;
+    window.GOEO_COUNTS_AS_GOVERNOR_APPOINTED = GOEO_COUNTS_AS_GOVERNOR_APPOINTED;
+    function _isGoeoBoardItem(item) {
+      if (!item) return false;
+      var num = String(item.number || '').trim().toUpperCase();
+      if (num.indexOf('GOEO-') === 0) return true;
+      var b = String(
+        (item.externalIds && item.externalIds.board) ||
+        (item.measureIdent && item.measureIdent.board && item.measureIdent.board.boardName) ||
+        (item.source && item.source.label) || ''
+      ).toLowerCase();
+      return b.indexOf('economic opportunity board') >= 0 || b.indexOf('economic development board') >= 0 || /\bgoeo\b/.test(b);
+    }
+    window._pdxIsGoeoBoardItem = _isGoeoBoardItem;
+    function _isRawBoardApproval(item) {
       if (!item || item.kind === 'vote') return false;
       var t = String(item.actionType || item.action || item.position || '')
         .trim().toLowerCase().replace(/[\s-]+/g, '_');
       if (t === 'board_approved') return true;
       var mt = String(item.measureType || '').trim().toLowerCase().replace(/[\s-]+/g, '_');
       return mt === 'board_approval';
+    }
+    function _isExcludedBoardApproval(item) {
+      if (!_isRawBoardApproval(item)) return false;
+      var goeoOn = (typeof window.GOEO_COUNTS_AS_GOVERNOR_APPOINTED === 'boolean')
+        ? window.GOEO_COUNTS_AS_GOVERNOR_APPOINTED : GOEO_COUNTS_AS_GOVERNOR_APPOINTED;
+      return !goeoOn && _isGoeoBoardItem(item);
+    }
+    window._pdxIsExcludedBoardApproval = _isExcludedBoardApproval;
+    function _isBoardApproval(item) {
+      if (!_isRawBoardApproval(item)) return false;
+      if (_isExcludedBoardApproval(item)) return false;
+      return true;
     }
     window._pdxIsBoardApproval = _isBoardApproval;
 
