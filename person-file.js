@@ -1177,11 +1177,38 @@ function pdxSeoTitles() {
     }
     return cut.trim();
   }
-  function profile(name, alias, place) {
+  function profileKind(office, judicial) {
+    if (judicial) return "judicial";
+    var o = clean(office).toLowerCase();
+    if (!o) return "legislative";
+    if (/\b(judges?|magistrate|judicial|justice|supreme court|court of appeals|district court)\b/.test(o) && !/department of justice/.test(o)) return "judicial";
+    if (/\b(senator|representative|assembly member|assemblyman|assemblywoman|delegate|legislator|congressman|congresswoman|speaker|council|councilman|councilwoman|councilmember|alderman)\b/.test(o)) return "legislative";
+    if (/\bboard\b/.test(o)) return "legislative";
+    if (/\b(governor|president|mayor|sheriff|attorney general|secretary|treasurer|auditor|comptroller|controller|superintendent|county executive|city manager|director|administrator|ambassador|envoy|prosecutor|district attorney|county attorney|clerk|assessor|recorder|chief of staff|advisor|adviser|counselor|czar)\b/.test(o)) {
+      if (/\b(vice[ -]president|lieutenant governor|lt\.? governor)\b/.test(o)) return "executive";
+      if (/\b(senate|house) (president)\b|president of the senate|president pro tem/.test(o)) return "legislative";
+      return "executive";
+    }
+    return "legislative";
+  }
+  function profile(name, alias, place, office, judicial) {
     name = clean(name);
     alias = clean(alias);
     var who = alias && name.toLowerCase().indexOf(alias.toLowerCase()) < 0 ? name + " (" + alias + ")" : name;
     var list = [];
+    var kind = profileKind(office, judicial);
+    if (kind !== "legislative") {
+      var label = name + (place ? " (" + place + ")" : "");
+      var fullLabel = who + (place ? " (" + place + ")" : "");
+      var other = kind === "judicial"
+        ? [fullLabel + ": Rulings, Record & Positions | PolitiDex", label + ": Rulings, Record & Positions | PolitiDex",
+           label + ": Rulings & Positions | PolitiDex", label + ": Judicial Record | PolitiDex",
+           label + ": Rulings & Record", label + " | PolitiDex", label]
+        : [fullLabel + ": Record & Positions | PolitiDex", label + ": Record & Positions | PolitiDex",
+           label + ": Public Record | PolitiDex", label + ": Record & Positions", label + " | PolitiDex", label];
+      for (var j = 0; j < other.length; j++) if (other[j].length <= 60) return other[j];
+      return words(name, 47) + " | PolitiDex";
+    }
     var fullSuffix = " Voting Record & Positions: Words vs. Votes | PolitiDex";
     // The full requested title is already 63 characters for Mike Lee. Keep it
     // for names of ordinary length and shorten only longer names.
@@ -1228,7 +1255,7 @@ function pdxSeoTitles() {
     }
     return words(label, spotlight ? 40 : 37) + (spotlight ? ": Issue Guide | PolitiDex" : ": Positions vs. Votes | PolitiDex");
   }
-  return { clean: clean, first: first, words: words, profile: profile, topic: topic };
+  return { clean: clean, first: first, words: words, profile: profile, profileKind: profileKind, topic: topic };
 }
 var seoTitles = pdxSeoTitles();
 function servedSeo(kind, id) {
@@ -1288,7 +1315,10 @@ function servedSeo(kind, id) {
         var served = servedSeo('profile', pid) || servedSeo('profile', canonId(pid)) || servedSeo('profile', resolve(pid));
         var aliases = { aoc: 'AOC', alexandria_ocasio_cortez: 'AOC', mtg: 'MTG', marjorie_taylor_greene: 'MTG', rfkjr: 'RFK' };
         var alias = aliases[String(pid).toLowerCase()] || aliases[String(name).toLowerCase().replace(/[^a-z0-9]+/g, '_')];
-        document.title = served ? served.getAttribute('data-title') : seoTitles.profile(name, alias || '', '');
+        var person = record(pid) || record(canonId(pid)) || record(resolve(pid));
+        var office = person ? (person.office || '') : '';
+        var judicial = !!(person && person.judicial);
+        document.title = served ? served.getAttribute('data-title') : seoTitles.profile(name, alias || '', '', office, judicial);
       }
     } catch (e) {}
     if (!pid || !name) return name;
@@ -1333,8 +1363,10 @@ function servedSeo(kind, id) {
       var name = displayName(pid);
       if (!name) return;
       var aliases = { aoc: 'AOC', mtg: 'MTG', rfkjr: 'RFK' };
-      var title = seoTitles.profile(name, aliases[pid] || '', '');
-      var description = seoTitles.clean(name + ': see positions and compare stated positions with the official record on PolitiDex.');
+      var title = seoTitles.profile(name, aliases[pid] || '', '', d.office || '', !!d.judicial);
+      var description = seoTitles.clean(name + (d.judicial || seoTitles.profileKind(d.office || '', false) === 'judicial'
+        ? ': see this judge\'s rulings, judicial record and positions on PolitiDex.'
+        : ': see positions and compare stated positions with the official record on PolitiDex.'));
       var canonical = 'https://politidex.fyi/p/' + encodeURIComponent(pid);
       robots.setAttribute('content', 'index, follow');
       robots.removeAttribute('data-pdx-unknown-profile');

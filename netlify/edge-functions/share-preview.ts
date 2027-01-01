@@ -348,7 +348,10 @@ function personCrawlBlock(r: Resolved, canonical: string, forPath: string): stri
   if (!who || !who.name) return "";
   // office · state · what this page is. Built from the parts that are actually
   // present, so a record with no state does not print a stray separator.
-  const line = [stripPartyTag(who.office), placeText(who.state), crawlRecordNoun(who.office)]
+  let noun = crawlRecordNoun(who.office);
+  if (T.profileKind(who.office, r.judicial) === "judicial") noun = "judicial record on PolitiDex";
+  else if (T.profileKind(who.office, r.judicial) === "executive" && noun !== "formal executive record on PolitiDex") noun = "official record on PolitiDex";
+  const line = [stripPartyTag(who.office), placeText(who.state), noun]
     .filter(Boolean)
     .map(text)
     .join(" · ");

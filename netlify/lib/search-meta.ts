@@ -29,11 +29,38 @@ function pdxSeoTitles() {
     }
     return cut.trim();
   }
-  function profile(name, alias, place) {
+  function profileKind(office, judicial) {
+    if (judicial) return "judicial";
+    var o = clean(office).toLowerCase();
+    if (!o) return "legislative";
+    if (/\b(judges?|magistrate|judicial|justice|supreme court|court of appeals|district court)\b/.test(o) && !/department of justice/.test(o)) return "judicial";
+    if (/\b(senator|representative|assembly member|assemblyman|assemblywoman|delegate|legislator|congressman|congresswoman|speaker|council|councilman|councilwoman|councilmember|alderman)\b/.test(o)) return "legislative";
+    if (/\bboard\b/.test(o)) return "legislative";
+    if (/\b(governor|president|mayor|sheriff|attorney general|secretary|treasurer|auditor|comptroller|controller|superintendent|county executive|city manager|director|administrator|ambassador|envoy|prosecutor|district attorney|county attorney|clerk|assessor|recorder|chief of staff|advisor|adviser|counselor|czar)\b/.test(o)) {
+      if (/\b(vice[ -]president|lieutenant governor|lt\.? governor)\b/.test(o)) return "executive";
+      if (/\b(senate|house) (president)\b|president of the senate|president pro tem/.test(o)) return "legislative";
+      return "executive";
+    }
+    return "legislative";
+  }
+  function profile(name, alias, place, office, judicial) {
     name = clean(name);
     alias = clean(alias);
     var who = alias && name.toLowerCase().indexOf(alias.toLowerCase()) < 0 ? name + " (" + alias + ")" : name;
     var list = [];
+    var kind = profileKind(office, judicial);
+    if (kind !== "legislative") {
+      var label = name + (place ? " (" + place + ")" : "");
+      var fullLabel = who + (place ? " (" + place + ")" : "");
+      var other = kind === "judicial"
+        ? [fullLabel + ": Rulings, Record & Positions | PolitiDex", label + ": Rulings, Record & Positions | PolitiDex",
+           label + ": Rulings & Positions | PolitiDex", label + ": Judicial Record | PolitiDex",
+           label + ": Rulings & Record", label + " | PolitiDex", label]
+        : [fullLabel + ": Record & Positions | PolitiDex", label + ": Record & Positions | PolitiDex",
+           label + ": Public Record | PolitiDex", label + ": Record & Positions", label + " | PolitiDex", label];
+      for (var j = 0; j < other.length; j++) if (other[j].length <= 60) return other[j];
+      return words(name, 47) + " | PolitiDex";
+    }
     var fullSuffix = " Voting Record & Positions: Words vs. Votes | PolitiDex";
     // The full requested title is already 63 characters for Mike Lee. Keep it
     // for names of ordinary length and shorten only longer names.
@@ -80,7 +107,7 @@ function pdxSeoTitles() {
     }
     return words(label, spotlight ? 40 : 37) + (spotlight ? ": Issue Guide | PolitiDex" : ": Positions vs. Votes | PolitiDex");
   }
-  return { clean: clean, first: first, words: words, profile: profile, topic: topic };
+  return { clean: clean, first: first, words: words, profile: profile, profileKind: profileKind, topic: topic };
 }
 
 export const T = pdxSeoTitles();
@@ -332,22 +359,25 @@ export function searchMeta(r: Resolved): { title: string; description: string; q
     const loc = place(p.state);
     let office = T.clean(r.subtitle ? r.subtitle.split(" · ")[0] : p.office).replace(/^[^\p{L}\p{N}]+/u, "");
     const ident = [office, loc && !office.toLowerCase().includes(loc.toLowerCase()) && loc !== "U.S." && loc !== "National" ? loc : ""].filter(Boolean).join(", ");
-    const score = r.judicial ? null : scoreFor(p.pid);
+    const kind = T.profileKind(p.office, r.judicial);
+    const score = kind === "judicial" ? null : scoreFor(p.pid);
     const scoreText = score === null ? "" : "Word vs Action: " + score + "% (" + verdict(score) + ").";
     const lead = dot(who + (ident ? ", " + ident : ""));
     const leadWho = dot(who);
     let options: string[][];
-    if (r.judicial) {
-      options = [[lead, "See this judge's court, background and judicial retention record."], [leadWho, "See this judge's court and judicial retention record on PolitiDex."]];
+    if (kind === "judicial") {
+      options = [[lead, "See this judge's rulings, record and positions."], [leadWho, "See this judge's rulings, judicial record and positions on PolitiDex."]];
     } else if (scoreText) {
       options = [
         [scoreText && lead.length + 1 + scoreText.length <= 155 ? lead : leadWho, scoreText, "Compare stated positions with the official record."],
       ];
+    } else if (kind === "executive") {
+      options = [[lead, "See positions, official actions and how their words compare with the record."], [leadWho, "See positions and official actions compared with the record on PolitiDex."]];
     } else {
       options = [[lead, "See voting record, positions and how their words compare with the official record."], [lead, "Compare stated positions with the official record."], [leadWho, "Compare stated positions with the official record on PolitiDex."]];
     }
     const description = sentence(options.find((o) => o.filter(Boolean).join(" ").length <= 155) || options[options.length - 1]);
-    return { title: T.profile(p.name, alias, qualifier), description, qualifier, alias };
+    return { title: T.profile(p.name, alias, qualifier, p.office, r.judicial), description, qualifier, alias };
   }
 
   if (r.kind === "bill" && r.bill) {

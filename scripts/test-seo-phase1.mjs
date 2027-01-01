@@ -228,6 +228,90 @@ for (const f of ["person.html", "issue.html"]) check(() => assert.deepEqual(furn
     assert.equal(b.document.title, want);
   });
 
+  // Judges and other officials without a voting record get role-appropriate text.
+  const noVotes = /voting record|\bvotes\b|\bvoting\b/i;
+  check(() => {
+    const pageTitle = "Matthew B. Durrant: Rulings, Record & Positions | PolitiDex";
+    assert.equal(idx.judicialPeople.matthew_durrant.n, "Matthew B. Durrant");
+    const b = browser(read("index.html"), { matthew_durrant: { name: "Matthew B. Durrant", office: "Utah Supreme Court", judicial: true } });
+    b.chrome("matthew_durrant");
+    assert.equal(b.document.title, pageTitle);
+  });
+  {
+    const d = await serve("/p/matthew_durrant", "person.html");
+    indexed(d, "/p/matthew_durrant");
+    check(() => {
+      assert.equal(titleOf(d.html), "Matthew B. Durrant: Rulings, Record & Positions | PolitiDex");
+      assert.equal(one(d.html, "description"), "Matthew B. Durrant, Chief Justice, Utah Supreme Court. See this judge's rulings, record and positions.");
+      assert.ok(d.html.includes("judicial record on PolitiDex"));
+    });
+  }
+  for (const [id, j] of judges) {
+    if (idx.people[id] || idx.personAliases[id]) continue;
+    const page = await serve("/p/" + id, "person.html");
+    check(() => {
+      const title = titleOf(page.html);
+      assert.ok(!noVotes.test(title), id + ": " + title);
+      for (const k of ["description", "og:title", "og:description", "twitter:title", "twitter:description"]) {
+        assert.ok(!noVotes.test(one(page.html, k)), id + " " + k + ": " + one(page.html, k));
+      }
+      assert.ok(title.length <= 60 || j.n.length > 35, id + ": " + title);
+      const client = browser(read("index.html"), { [id]: { name: j.n, office: "Utah District Court", judicial: true } });
+      // The browser fallback has no duplicate-name qualifier; compare unmarked names directly.
+      if (!title.includes(" (")) {
+        const plain = client.document;
+        client.chrome(id);
+        assert.equal(plain.title, title, id + " browser and server titles");
+      }
+      const servedWithData = browser(page.html, { [id]: { name: j.n, office: "Utah District Court", judicial: true } });
+      servedWithData.chrome(id);
+      assert.equal(servedWithData.document.title, title, id + " served browser title");
+    });
+  }
+
+  const officials = [
+    ["cox", "Governor"],
+    ["trump", idx.people.trump.o],
+    ["erin_mendenhall_slc", idx.people.erin_mendenhall_slc ? idx.people.erin_mendenhall_slc.o : ""],
+    ...[ "Sheriff", "Attorney General", "Secretary of State" ].map((role) => {
+      const hit = Object.entries(idx.people).find(([, p]) => String(p.o || "").includes(role));
+      assert.ok(hit, role);
+      return [hit[0], hit[1].o];
+    }),
+    ["seo_live_person", "Mayor"],
+  ];
+  for (const [id, office] of officials) {
+    if (!office) continue;
+    const page = await serve("/p/" + id, "person.html");
+    const personData = idx.people[id] || { n: roster.docs[id].name, o: roster.docs[id].office };
+    indexed(page, "/p/" + id);
+    check(() => {
+      const title = titleOf(page.html);
+      assert.ok(title.includes(": Record & Positions"), id + ": " + title);
+      assert.ok(!noVotes.test(title), id + ": " + title);
+      for (const k of ["description", "og:title", "og:description", "twitter:title", "twitter:description"]) assert.ok(!noVotes.test(one(page.html, k)), id + " " + k);
+      const client = browser(read("index.html"), { [id]: { name: personData.n, office: personData.o } });
+      client.chrome(id);
+      assert.ok(!noVotes.test(client.document.title), id + " browser: " + client.document.title);
+      assert.equal(client.document.title, title, id + " browser and server titles");
+      const late = browser(unknown.html, { [id]: { name: personData.n, office: personData.o } });
+      late.mounted(id);
+      assert.equal(late.document.title, title, id + " restored title");
+      assert.ok(!noVotes.test(late.document.querySelector('meta[name="description"]').getAttribute("content")));
+    });
+  }
+  check(() => {
+    assert.equal(titleOf(lee.html), "Mike Lee Voting Record & Positions: Words vs. Votes | PolitiDex");
+    const client = browser(read("index.html"), { lee: { name: "Mike Lee", office: "U.S. Senator" } });
+    client.chrome("lee");
+    assert.equal(client.document.title, titleOf(lee.html));
+    const late = browser(unknown.html, { late_judge: { name: "Late Judge", office: "Utah District Court", judicial: true } });
+    late.mounted("late_judge");
+    assert.equal(late.document.title, "Late Judge: Rulings, Record & Positions | PolitiDex");
+    assert.equal(late.document.querySelector('meta[property="og:title"]').getAttribute("content"), late.document.title);
+    assert.ok(late.document.querySelector('meta[name="description"]').getAttribute("content").includes("rulings, judicial record and positions"));
+  });
+
   const topic = await serve("/i/ai_regulation", "issue.html");
   indexed(topic, "/i/ai_regulation");
   const issueSrc = read("pdx-issue-profile.js");
