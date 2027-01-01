@@ -39,7 +39,7 @@ try {
   // 1. Mobile 360px PersonalDex (/me): dock clamping + 4 buttons + tuck/restore
   const ctx1 = await browser.newContext({ viewport: { width: 360, height: 800 }, isMobile: true, hasTouch: true });
   await ctx1.addInitScript(() => {
-    try { localStorage.setItem("pdx_compass_welcomed_v1", "1"); sessionStorage.setItem("pdx_coach_visit", "1"); } catch {}
+    try { localStorage.setItem("pdx_compass_welcomed_v1", "1"); localStorage.setItem("pdx_compass_intro_seen_v1", "1"); sessionStorage.setItem("pdx_coach_visit", "1"); } catch {}
   });
   const p1 = await ctx1.newPage();
   await p1.route("**/api/**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: "{}" }));
@@ -56,7 +56,7 @@ try {
     const vw = document.documentElement.clientWidth;
     return { btns, dr: { left: dr.left, right: dr.right, width: dr.width }, or: { left: or.left, right: or.right }, vw, hidden: dock.hidden };
   });
-  check("360px /me PersonalDex: 3 clean dock buttons present (mic, pause, tuck; no redundant voice mute)", JSON.stringify(dockGeom.btns) === JSON.stringify(["mic", "pause", "tuck"]), JSON.stringify(dockGeom.btns));
+  check("360px /me PersonalDex: 4 dock buttons present (mic, end session, playback pause/resume, tuck; no redundant voice mute)", JSON.stringify(dockGeom.btns) === JSON.stringify(["mic", "pause", "playback", "tuck"]), JSON.stringify(dockGeom.btns));
   check("360px /me PersonalDex: dock strictly inside viewport (no right-edge clipping)", !dockGeom.hidden && dockGeom.dr.left >= 4 && dockGeom.dr.right <= dockGeom.vw - 4, JSON.stringify(dockGeom));
   check("360px /me PersonalDex: orb strictly inside viewport", dockGeom.or.left >= 0 && dockGeom.or.right <= dockGeom.vw, JSON.stringify(dockGeom));
 
@@ -85,7 +85,7 @@ try {
   // 2. Fix 2: Mic onend flushes interim (non-final!) transcript + no-speech/aborted never mutes mic
   const ctx2 = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await ctx2.addInitScript(() => {
-    try { localStorage.setItem("pdx_compass_welcomed_v1", "1"); sessionStorage.setItem("pdx_coach_visit", "1"); } catch {}
+    try { localStorage.setItem("pdx_compass_welcomed_v1", "1"); localStorage.setItem("pdx_compass_intro_seen_v1", "1"); sessionStorage.setItem("pdx_coach_visit", "1"); } catch {}
     window.__recogs = [];
     window.__navigated = [];
     window.__pdxNavigate = (href) => { window.__navigated.push(href); };
@@ -157,7 +157,7 @@ try {
   const ctx3 = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await ctx3.addInitScript(() => {
     try {
-      localStorage.setItem("pdx_compass_welcomed_v1", "1");
+      localStorage.setItem("pdx_compass_welcomed_v1", "1"); localStorage.setItem("pdx_compass_intro_seen_v1", "1");
       sessionStorage.setItem("pdx_coach_visit", "1");
       sessionStorage.setItem("pdx_compass_mini_tour_v1", JSON.stringify({ path: "/sunlight", hasRichSpeech: false, at: Date.now() }));
       sessionStorage.setItem("pdx_compass_speak_next", JSON.stringify({ text: "You're here: Sunlight Governance.", isGeneric: true, at: Date.now() }));
@@ -513,7 +513,8 @@ m.writeOnly === null && !m.muteVoiceAnywhere, JSON.stringify(m));
         m.connLabel === "End session" && m.connSvg === 1 && m.connAria === "End Compass session" && /mic$/i.test(m.micLabel || ""), JSON.stringify(m));
 
       // Modal mic mute does not disrupt Compass speaking; modal disconnect stops it
-      await p.click('#pdx-compass-dockctl [data-dock="mic"]').catch(() => {});
+      // The dock pill steps aside while the compact chat is open, so start the mic from the modal's own Mic button.
+      await p.evaluate(() => { const d = document.getElementById("pdx-compass-dockctl"); const vis = d && !d.hidden && d.getBoundingClientRect().width > 0; const b = vis ? d.querySelector('[data-dock="mic"]') : document.querySelector('#pdx-compass-overlay .pdx-co-chat-mic'); if (b) b.click(); });
       await p.evaluate(() => window.PDXCompassOverlay.speak("Andrew keeps speaking this longer reply while the visitor mutes the microphone from the opened Compass modal."));
       await p.waitForTimeout(1400);
       const before = await p.evaluate(() => ({ muted: window.PDXCompassOverlay.micMuted(), playing: (window.__audios || []).some((a) => a.src && a.src.startsWith("blob:") && !a.paused && !a.ended) }));
@@ -554,10 +555,10 @@ m.writeOnly === null && !m.muteVoiceAnywhere, JSON.stringify(m));
     await p.goto(base + "/p/jon-ossoff", { waitUntil: "domcontentloaded" });
     await p.waitForTimeout(3200);
     const profMin = await dockState();
-    check("Fix #7 modal: minimized Compass shows the 3-button dock (mic, connect/disconnect, tuck) on the homepage after Minimize",
-      homeMin.dockVisible && !homeMin.chatOpen && JSON.stringify(homeMin.btns) === JSON.stringify(["mic", "pause", "tuck"]), JSON.stringify(homeMin));
+    check("Fix #7 modal: minimized Compass shows the 4-button dock (mic, end session, playback pause/resume, tuck) on the homepage after Minimize",
+      homeMin.dockVisible && !homeMin.chatOpen && JSON.stringify(homeMin.btns) === JSON.stringify(["mic", "pause", "playback", "tuck"]), JSON.stringify(homeMin));
     check("Fix #7 modal: minimized dock persists after navigating to a politician profile (chat stays minimized)",
-      profMin.dockVisible && !profMin.chatOpen && JSON.stringify(profMin.btns) === JSON.stringify(["mic", "pause", "tuck"]), JSON.stringify(profMin));
+      profMin.dockVisible && !profMin.chatOpen && JSON.stringify(profMin.btns) === JSON.stringify(["mic", "pause", "playback", "tuck"]), JSON.stringify(profMin));
     await ctx.close();
   }
 

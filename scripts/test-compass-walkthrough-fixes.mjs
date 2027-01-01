@@ -203,7 +203,7 @@ console.log("Compass walkthrough fixes v2 — static checks");
 const guideSrc = fs.readFileSync(path.join(ROOT, "netlify/lib/stance-guide-agent-core.mjs"), "utf8");
 const indexSrc = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 check("Fix 5: chat livebar button reads 'Minimize' (no 'Dock to side' label)",
-  /data-co="dock-side"[^>]*>Minimize<\/button>/.test(overlaySrc) && !/>Dock to side</.test(overlaySrc));
+  /data-co="dock-side"[^>]*>(?:<span[^>]*>[^<]*<\/span>)*\s*(?:<span[^>]*>)?Minimize(?:<\/span>)?<\/button>/.test(overlaySrc) && !/>Dock to side</.test(overlaySrc));
 check("Fix 3: docked mic button uses 'Mute mic' / 'Unmute mic' labels (top-bar mic removed; controls live in the bottom-right dock)",
   overlaySrc.includes("'Mute mic — stop listening'") && overlaySrc.includes("'Unmute mic — start listening'") &&
   !indexSrc.includes('data-co-bar="mic"'));
@@ -492,12 +492,12 @@ if (playwright) {
     check("Fix 3: docked mic and speaker buttons carry distinct mic / voice labels",
       /mic/i.test(labels0.micLabel || "") && !/voice/.test(labels0.micLabel || "") && /^Mute voice/.test(labels0.voiceLabel || ""), JSON.stringify(labels0));
     // First welcome leaves the mic muted by default; test idle voice toggle first.
-    await p1.evaluate(() => document.querySelector('#pdx-compass-dockctl [data-dock="voice"]').click());
+    await p1.evaluate(() => document.querySelector('#pdx-compass-dockctl [data-dock="voice"]')?.click());
     await p1.waitForTimeout(300);
     const v1 = await snapV2(p1);
     check("Fix 1: tapping docked Voice mute toggles in place and does NOT open the full chat",
       v1.vm === true && v1.chatHidden === true && v1.mode !== "chat" && /^Unmute voice/.test(v1.voiceLabel || ""), JSON.stringify(v1));
-    await p1.evaluate(() => document.querySelector('#pdx-compass-dockctl [data-dock="voice"]').click());
+    await p1.evaluate(() => document.querySelector('#pdx-compass-dockctl [data-dock="voice"]')?.click());
     // Unmuting docked Mic starts continuous listening in place with the compact top glimpse, chat stays closed.
     await p1.evaluate(() => document.querySelector('#pdx-compass-dockctl [data-dock="mic"]').click());
     await p1.waitForTimeout(400);
