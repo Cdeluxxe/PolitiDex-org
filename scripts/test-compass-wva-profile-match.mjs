@@ -60,14 +60,32 @@ check("Compass summary quotes Cox 88% on Bills Signed or Vetoed",
   summary.overallScore === 88 && summary.testedCount === 44 && summary.defaultLensLabel === "Bills Signed or Vetoed",
   JSON.stringify({ score: summary.overallScore, tested: summary.testedCount, lens: summary.defaultLensLabel }));
 
+let coxPrompt = "";
+const scoreLines = (s) => s.split(String.fromCharCode(10));
 const answer = await handleAgentRequest(
   { mode: "turn", message: "What is Spencer Cox's Word vs Action score?" },
-  { frictionLogging: false, callThinkingModel: async (opts) => JSON.stringify({ reply: String(opts.systemPrompt || ""), actions: [], stage_directions: {} }) }
+  {
+    frictionLogging: false,
+    callThinkingModel: async (opts) => {
+      coxPrompt = String(opts.systemPrompt || "");
+      const line = scoreLines(coxPrompt).find((l) => l.includes("Word vs Action Score on the profile")) || "";
+      return JSON.stringify({ reply: line.slice(2) || "No score on file.", actions: [], stage_directions: {} });
+    },
+  }
 );
-const text = String(answer.reply || "");
-check("Cox score answer includes 88% and does not quote the stale 95%",
-  text.includes("88%") && !/\b95%\b/.test(text.split("Board")[0] || text),
-  text.replace(/\s+/g, " ").slice(0, 400));
+const scoreLine = scoreLines(coxPrompt).find((l) => l.includes("Word vs Action Score on the profile")) || "";
+const otherLine = scoreLines(coxPrompt).find((l) => l.includes("Other lens")) || "";
+// The previous mock echoed the entire system prompt back as the reply, which was
+// truncated before the score line even though Compass had the correct 88%.
+check("Cox score prompt carries the profile default-lens figure (88%, 44 issues, Bills Signed or Vetoed) and not the stale offline 95%",
+  scoreLine.includes('default lens "Bills Signed or Vetoed"') && scoreLine.includes("88% (Backed up) across 44 tested issue") && !scoreLine.includes("95%"),
+  scoreLine);
+check("Cox score prompt names every other lens it lists",
+  ["All Actions: 89%", "Ordered: 100%", "Board-approved: 96%"].every((x) => otherLine.includes(x)),
+  otherLine);
+check("Cox score reply returned to the visitor keeps the 88% figure",
+  String(answer.reply || "").includes("88%"),
+  String(answer.reply || ""));
 
 console.log("Stance page route");
 const toml = fs.readFileSync(path.join(ROOT, "netlify.toml"), "utf8");
