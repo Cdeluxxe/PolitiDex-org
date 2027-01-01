@@ -86,7 +86,8 @@ async function unbackedFor(rows: any[], flags: any, t: Timing = {}): Promise<Set
 
 // ── Built copy ───────────────────────────────────────────────────────────────
 export const SNAPSHOT_STORE_NAME = "stated-positions-built";
-const SNAPSHOT_KEY = "cards-v2";
+// v3 rebuilds the saved cards so the verbatim-quote migration is served immediately.
+const SNAPSHOT_KEY = "cards-v6";
 const SNAPSHOT_FRESH_MS = 5 * 60 * 1000;
 // A copy older than this is not served: the request rebuilds inline instead, so a
 // stalled background refresh can never keep serving an old evidence verdict.

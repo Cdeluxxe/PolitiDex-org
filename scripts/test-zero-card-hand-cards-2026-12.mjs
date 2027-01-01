@@ -159,7 +159,45 @@ if (base) {
   // Daily coverage (Jan 1, 2027) adds first cards for state legislators, hot-five evidence, and Iran, D.C., and Ukraine positions.
   const DAILY_JAN1_2027 = ["abdul_el_sayed", "gina_hinojosa", "james_talarico", "jon_ossoff", "kelly_mt", "andrea_romero_nm", "enget_nd", "novak_nd", "lenz_mt", "thane_mt", "frank_mrvan", "hickenlooper", "duckworth", "durbin", "betty_mccollum", "bennet", "william_keating", "kevin_kiley", "steny_hoyer", "meeks", "whitehouse", "trump", "eleanor_holmes_norton", "don_bacon"];
   for (const k of DAILY_JAN1_2027) mine.add(k);
-  ok(baseKeys.every((k) => mine.has(k) || JSON.stringify(B[k]) === JSON.stringify(S[k])), "every person on origin/main has identical cards");
+  // Verbatim quote pass (Jan 1, 2027): summary text may become a quotation without
+  // changing the card's stance, topic, key, or evidence. Two manual cards also point
+  // to the specific primary source of their new quote.
+  const manualQuoteSources = {
+    "michael_guest|voting_access": "https://guest.house.gov/media/press-releases/legislation-preserve-integrity-elections-add-new-cosponsor-congressman-guest",
+    "stephanie_bice|voting_access": "https://bice.house.gov/media/press-releases/bice-votes-pass-election-integrity-bill",
+    "mike_johnson|israel_military_aid": "https://www.speaker.gov/2024/05/16/speaker-johnson-statement-on-house-passage-of-israel-security-assistance-support-act/",
+    "massie|cut_spending": "https://massie.house.gov/news/documentsingle.aspx?DocumentID=395231",
+    "sanders|climate_action": "https://www.sanders.senate.gov/press-releases/news-sanders-ocasio-cortez-ramirez-reintroduce-the-green-new-deal-for-public-housing-act/",
+    "sanders|econ_trade": "https://www.sanders.senate.gov/press-releases/sanders-statement-on-nafta-replacement/",
+    "ron_johnson|gov_transparency": "https://www.ronjohnson.senate.gov/2026/11/12/chairmen-johnson-grassley-seek-declassification-of-all-crossfire-hurricane-records-to-ensure-continued-transparency-and-accountability/",
+    "james_talarico|cannabis_reform": "https://jamestalarico.com/issue/freedom-family-faith/",
+    "james_talarico|iran_hostilities": "https://jamestalarico.com/issue/energy-environment/",
+    "slotkin|voting_access": "https://www.govinfo.gov/content/pkg/CHRG-119shrg64122/html/CHRG-119shrg64122.htm",
+    "dale_strong|foreign_farmland_ownership": "https://www.govinfo.gov/content/pkg/CHRG-119hhrg65761/html/CHRG-119hhrg65761.htm",
+    "vince_fong|energy_production": "https://fong.house.gov/media/press-releases/fong-votes-pass-bipartisan-permitting-reform-lower-costs-and-build-more",
+    "jason_crow|gun_safety": "https://crow.house.gov/media/press-releases/congressman-jason-crow-helps-pass-first-comprehensive-gun-safety-reform-in-30-years",
+    "kathy_castor|climate_action": "https://www.govinfo.gov/content/pkg/CHRG-119hhrg61790/html/CHRG-119hhrg61790.htm",
+    "john_joyce|energy_production": "https://www.govinfo.gov/content/pkg/CHRG-119hhrg60582/html/CHRG-119hhrg60582.htm",
+    "gabe_amo|snap_benefits": "https://www.govinfo.gov/content/pkg/CHRG-119hhrg61207/html/CHRG-119hhrg61207.htm",
+    "stephen_lynch|veterans": "https://www.govinfo.gov/content/pkg/CHRG-119hhrg61207/html/CHRG-119hhrg61207.htm",
+    "kelly_morrison|econ_smallbiz": "https://www.govinfo.gov/content/pkg/CHRG-119hhrg64661/html/CHRG-119hhrg64661.htm",
+    "joseph_morelle|election_security": "https://www.govinfo.gov/content/pkg/CHRG-119hhrg63503/html/CHRG-119hhrg63503.htm",
+    "timothy_kennedy|veterans": "https://www.govinfo.gov/content/pkg/CHRG-119hhrg65579/html/CHRG-119hhrg65579.htm",
+    "troy_balderson|infrastructure": "https://balderson.house.gov/news/documentsingle.aspx?DocumentID=2994",
+    "troy_balderson|econ_growth": "https://balderson.house.gov/news/documentsingle.aspx?DocumentID=2994"
+  };
+  const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const onlyQuoteRewrite = (k) => Array.isArray(S[k]) && B[k].length === S[k].length && B[k].every((o, i) => {
+    const c = S[k][i];
+    if (eq(o, c)) return true;
+    const text = String(c.text || "").trim();
+    if (!/^[“"][\s\S]+[”"]$/.test(text)) return false;
+    const expected = { ...o, text: c.text };
+    const manual = manualQuoteSources[k + "|" + o.issueKey];
+    if (manual && (c.source?.url || c.source?.link) === manual) expected.source = { ...o.source, ...(o.source.url ? { url: manual } : { link: manual }), ...(c.source.label !== o.source.label ? { label: new URL(manual).hostname.replace(/^www[.]/, '') } : {}) };
+    return eq(expected, c);
+  });
+  ok(baseKeys.every((k) => mine.has(k) || JSON.stringify(B[k]) === JSON.stringify(S[k]) || onlyQuoteRewrite(k)), "every person on origin/main has identical cards");
   // Federal Word vs Action gap backfill Batch 2 (Dec 18, 2026) adds first curated cards on voted topics for these five House members on purpose.
   const FED_WVA_B2 = ["h_griffith", "suzanne_bonamici", "alma_adams", "glenn_grothman", "kweisi_mfume"];
   for (const k of FED_WVA_B2) mine.add(k);

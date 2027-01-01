@@ -1236,8 +1236,9 @@
    },
    {
     "url": "https://jamestalarico.com/issue/energy-environment/",
-    "label": "jamestalarico.com — read 2026-12-31",
+    "label": "jamestalarico.com",
     "keys": [
+     "iran_hostilities",
      "enviro_energy",
      "grid_reliability",
      "climate_action",
@@ -1251,7 +1252,6 @@
     "url": "https://jamestalarico.com/issue/foreign-policy/",
     "label": "jamestalarico.com — Foreign Policy, read 2026-12-30",
     "keys": [
-     "iran_hostilities",
      "ukraine_policy",
      "veterans",
      "nato_commitment"
@@ -1259,8 +1259,9 @@
    },
    {
     "url": "https://jamestalarico.com/issue/freedom-family-faith/",
-    "label": "jamestalarico.com — campaign issue page, 2026-10-12",
+    "label": "jamestalarico.com",
     "keys": [
+     "cannabis_reform",
      "child_care"
     ]
    },
@@ -1304,7 +1305,6 @@
     "label": "jamestalarico.com — campaign issue page",
     "keys": [
      "gun_safety",
-     "cannabis_reform",
      "health_mental"
     ]
    },
@@ -2151,7 +2151,6 @@
     "keys": [
      "pro_life",
      "border_security",
-     "cut_spending",
      "gun_rights",
      "privacy_rights",
      "border_wall"
