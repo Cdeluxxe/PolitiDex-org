@@ -24,8 +24,7 @@
 
        SO THE MARKUP MOVED HERE VERBATIM, and index.html no longer contains the
        word ADMIN_EMAILS, a #database-expansion, a #politician-manager, a
-       <template id="pdx-admin-tools">
-  <section id="admin-layout-host" hidden></section>, or a single [data-admin-only] link. It is
+       <template id="pdx-admin-tools">, or a single [data-admin-only] link. It is
        not gated there. It is not there. That is the only gate that cannot fail
        open, and it is why this file exists.
 
@@ -1241,7 +1240,7 @@
         // not leave the tools standing. REMOVED, not re-hidden: hidden admin
         // markup in a non-admin document is the defect, not the remedy.
         if (!adminMounted) return;
-        var ids = ['system-summary-section', 'politician-manager', 'vr-health', 'suggestions', 'compass-gaps', 'pipeline-two', 'admin-alerts'];
+        var ids = ['system-summary-section', 'politician-manager', 'vr-health', 'suggestions', 'compass-gaps', 'admin-alerts', 'pipeline-two'];
         for (var i = 0; i < ids.length; i++) {
           var el = document.getElementById(ids[i]);
           if (el && el.parentNode) el.parentNode.removeChild(el);
@@ -1274,7 +1273,7 @@
         // what paints that list on a first admin load.
         if (allowed) {
           mountAdminTools();
-          var sectionIds = ['system-summary-section', 'politician-manager', 'vr-health', 'suggestions', 'compass-gaps', 'pipeline-two', 'admin-alerts'];
+          var sectionIds = ['system-summary-section', 'politician-manager', 'vr-health', 'suggestions', 'compass-gaps', 'admin-alerts', 'pipeline-two'];
           for (var s = 0; s < sectionIds.length; s++) {
             var section = document.getElementById(sectionIds[s]);
             if (section) section.style.display = '';
