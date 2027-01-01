@@ -25,8 +25,8 @@
   "db/own-campaign-hosts.json"
  ],
  "summary": {
-  "politicians": 223,
-  "pages": 296,
+  "politicians": 227,
+  "pages": 299,
   "shared_hosts": 0,
   "shared_urls": 2,
   "own_hosts": 2
@@ -614,6 +614,7 @@
     "label": "Dennison for Congress (campaign site)",
     "keys": [
      "restraint",
+     "privacy_rights",
      "veterans"
     ]
    },
@@ -621,8 +622,7 @@
     "url": "https://dennison4congress.com/issues-2",
     "label": "Dennison for Congress — Issues (campaign site)",
     "keys": [
-     "america_first_fp",
-     "privacy_rights"
+     "america_first_fp"
     ]
    }
   ],
@@ -959,6 +959,15 @@
     ]
    }
   ],
+  "erin_murphy": [
+   {
+    "url": "https://www.murphyfor64.com/vision",
+    "label": "murphyfor64.com",
+    "keys": [
+     "pro_choice"
+    ]
+   }
+  ],
   "fire_thunder_mt": [
    {
     "url": "https://www.firethunderformontana.com/priorities",
@@ -1236,8 +1245,9 @@
    },
    {
     "url": "https://jamestalarico.com/issue/energy-environment/",
-    "label": "jamestalarico.com — read 2026-12-31",
+    "label": "jamestalarico.com",
     "keys": [
+     "iran_hostilities",
      "enviro_energy",
      "grid_reliability",
      "climate_action",
@@ -1251,7 +1261,6 @@
     "url": "https://jamestalarico.com/issue/foreign-policy/",
     "label": "jamestalarico.com — Foreign Policy, read 2026-12-30",
     "keys": [
-     "iran_hostilities",
      "ukraine_policy",
      "veterans",
      "nato_commitment"
@@ -1259,9 +1268,9 @@
    },
    {
     "url": "https://jamestalarico.com/issue/freedom-family-faith/",
-    "label": "jamestalarico.com — campaign issue page, 2026-10-12",
+    "label": "jamestalarico.com",
     "keys": [
-     "child_care"
+     "cannabis_reform"
     ]
    },
    {
@@ -1304,7 +1313,6 @@
     "label": "jamestalarico.com — campaign issue page",
     "keys": [
      "gun_safety",
-     "cannabis_reform",
      "health_mental"
     ]
    },
@@ -1312,7 +1320,8 @@
     "url": "https://jamestalarico.com/issue/taxes-cost-of-living/",
     "label": "jamestalarico.com",
     "keys": [
-     "cost_living"
+     "cost_living",
+     "child_care"
     ]
    }
   ],
@@ -1615,6 +1624,15 @@
      "immigration_reform",
      "restraint",
      "israel_support"
+    ]
+   }
+  ],
+  "joe_mitchell": [
+   {
+    "url": "https://www.joemitchell.com/issues",
+    "label": "joemitchell.com",
+    "keys": [
+     "stock_trading_ban"
     ]
    }
   ],
@@ -2139,19 +2157,11 @@
   ],
   "massie": [
    {
-    "url": "https://responsiblestatecraft.org/massie-ukraine-casualty-numbers/",
-    "label": "responsiblestatecraft.org — interview, 2024-09-24",
-    "keys": [
-     "ukraine_aid"
-    ]
-   },
-   {
     "url": "https://www.thomasmassie.com/",
     "label": "thomasmassie.com — campaign site",
     "keys": [
      "pro_life",
      "border_security",
-     "cut_spending",
      "gun_rights",
      "privacy_rights",
      "border_wall"
@@ -2176,6 +2186,15 @@
     "keys": [
      "gov_transparency",
      "justice_reform"
+    ]
+   }
+  ],
+  "melissa_wintrow": [
+   {
+    "url": "https://www.wintrowforidaho.com/priorities/",
+    "label": "wintrowforidaho.com",
+    "keys": [
+     "healthcare"
     ]
    }
   ],
@@ -2494,7 +2513,9 @@
     "url": "https://www.grovesforcongress.com/",
     "label": "Groves for Congress (campaign site)",
     "keys": [
-     "war_powers"
+     "war_powers",
+     "guard_authority",
+     "social_security"
     ]
    },
    {
@@ -2508,8 +2529,6 @@
     "url": "https://www.grovesforcongress.com/my-mission",
     "label": "Groves for Congress — My Mission (campaign site)",
     "keys": [
-     "guard_authority",
-     "social_security",
      "gun_rights"
     ]
    }
@@ -2624,17 +2643,20 @@
     ]
    },
    {
-    "url": "https://www.rickstewart.com/drug-war/",
-    "label": "Rick Stewart — Drug War (campaign site)",
-    "keys": [
-     "cannabis_reform"
-    ]
-   },
-   {
     "url": "https://www.rickstewart.com/eminent-domain/",
     "label": "Rick Stewart — Eminent Domain (campaign site)",
     "keys": [
-     "property_rights"
+     "property_rights",
+     "cannabis_reform"
+    ]
+   }
+  ],
+  "rob_wagner": [
+   {
+    "url": "https://www.robwagnerfororegon.com/priorities/",
+    "label": "robwagnerfororegon.com",
+    "keys": [
+     "housing"
     ]
    }
   ],
@@ -2985,19 +3007,13 @@
   ],
   "todd_achilles": [
    {
-    "url": "https://www.achillesforidaho.com/",
-    "label": "Achilles for Idaho (campaign site)",
-    "keys": [
-     "restraint"
-    ]
-   },
-   {
     "url": "https://www.achillesforidaho.com/policies",
     "label": "Achilles for Idaho — Policies (campaign site)",
     "keys": [
      "term_limits",
      "lands_keep_public",
      "stock_trading_ban",
+     "restraint",
      "gun_rights"
     ]
    }
@@ -3229,11 +3245,23 @@
     "url": "https://zachdembo.com/priorities/",
     "label": "Zach Dembo for Congress — Priorities",
     "keys": [
-     "tariffs_prices",
-     "healthcare",
      "econ_workers",
      "public_schools",
      "pro_choice"
+    ]
+   },
+   {
+    "url": "https://zachdembo.com/priority/end-the-trade-war-and-get-costs-down-for-kentucky-families/",
+    "label": "zachdembo.com",
+    "keys": [
+     "tariffs_prices"
+    ]
+   },
+   {
+    "url": "https://zachdembo.com/priority/make-healthcare-affordable-for-everyone/",
+    "label": "zachdembo.com",
+    "keys": [
+     "healthcare"
     ]
    }
   ],
