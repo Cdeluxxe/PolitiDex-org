@@ -120,11 +120,12 @@ await test("missing_politician: unprofiled stance question", async () => {
 });
 
 await test("missing_stance_or_evidence: profiled politician without stance on topic", async () => {
-  // Massie gained a healthcare stance in #1972, so this uses immigration, which he still has no stance on.
-  const { listed } = await runTurn("Where does Thomas Massie stand on immigration?");
+  // Massie has immigration-branch cards, which Compass now uses instead of a gap,
+  // so this uses Aaron Bean on guns: he has no card on the guns branch.
+  const { listed } = await runTurn("Where does Aaron Bean stand on guns?");
   const hit = listed.items.find((i) => i.category === "missing_stance_or_evidence");
   assert.ok(hit, JSON.stringify(listed.items));
-  assert.equal(hit.politician_id, "massie");
+  assert.equal(hit.politician_id, "aaron_bean");
 });
 
 await test("unmatched_topic: topic phrase outside taxonomy", async () => {

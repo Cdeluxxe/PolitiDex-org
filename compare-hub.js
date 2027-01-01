@@ -1826,7 +1826,7 @@
     function _mypolUpdateCount() {
       var allBrowse = Object.keys(CMP_DATA);
       var browseCount = document.getElementById('myteam-browse-count');
-      if (browseCount) browseCount.textContent = allBrowse.length;
+      if (browseCount && !_pdxPaintHeaderCount()) browseCount.textContent = allBrowse.length;
 
       // Live "collection depth" summary — surfaces the real substance behind the
       // roster (documented, sourced issue positions and tracked promises) so the
@@ -5949,6 +5949,14 @@
       if (!isOpen && el.hasAttribute('data-distpids')) {
         try { window._pdxHydrateDistBody(el); } catch (e) {}
       }
+      if (!isOpen && el.hasAttribute('data-lazy-state')) {
+        el.removeAttribute('data-lazy-state');
+        el.querySelectorAll('.browse-range-group').forEach(function(r) { r.classList.add('expanded'); });
+        el.querySelectorAll('[data-distpids]').forEach(function(d) {
+          d.classList.add('expanded');
+          try { window._pdxHydrateDistBody(d); } catch (e) {}
+        });
+      }
     };
 
     // The US-state normalizer (window._pdxNormalizeState) lives in
@@ -6654,6 +6662,12 @@
       try { if (window.PDXThreads && typeof window.PDXThreads.hydrate === 'function') window.PDXThreads.hydrate(); } catch (e) {}
     };
 
+    function _selectedOfficeIsGovernor() {
+      var el = document.getElementById('myteam-browse-office');
+      var desc = String(window._myteamLastFilterDesc || '');
+      return (el && el.value === 'governor') || (!el || !el.value) && /(?:^| · )governors(?: · | matching |$)/.test(desc);
+    }
+
     function _renderGroupedBrowse(pids, prefix, opts) {
       prefix = prefix || '';
       opts = opts || {};
@@ -6683,6 +6697,8 @@
         if (!officePids || officePids.length === 0) return;
 
         var groupKey = tDef.key;
+        var groupLabel = tDef.label;
+        if (!prefix && groupKey === 'governor' && _selectedOfficeIsGovernor()) groupLabel = 'Governors';
         var isOfficeOpen = _forceOpen ? true : (_browseGroupState[prefix + 'office-' + groupKey] !== undefined
           ? _browseGroupState[prefix + 'office-' + groupKey]
           : _defaultOpen);
@@ -6692,7 +6708,7 @@
         html += '<button class="browse-type-header" onclick="toggleBrowseAccordion(\'' + prefix + 'browse-group-' + groupKey + '\', \'' + prefix + 'office-' + groupKey + '\')">';
         html += '<div class="browse-type-title">';
         html += '<div class="browse-type-icon" style="background:' + tDef.bg + ';">' + tDef.icon + '</div>';
-        html += '<span class="browse-type-name">' + tDef.label + '</span>';
+        html += '<span class="browse-type-name">' + groupLabel + '</span>';
         html += '<span class="browse-type-count">' + officePids.length + '</span>';
         html += '</div>';
         html += _chevronWrapped('browse-type-chevron-wrap', 'browse-type-chevron');
@@ -6720,12 +6736,17 @@
         states.forEach(function(state) {
           var statePids = stateGroups[state];
           var stateKey = groupKey + '-' + state.replace(/[^a-zA-Z0-9]/g, '_').toLowerCase();
-          var isStateOpen = _forceOpen ? true : (_browseGroupState[prefix + 'state-' + stateKey] !== undefined
+          var _lazyLargeState = _forceOpen && !prefix && pids.length > 1500 &&
+            (groupKey === 'state_senator' || groupKey === 'state_rep' || groupKey === 'representative' || groupKey === 'local') &&
+            state !== states[0];
+          var isStateOpen = _lazyLargeState
+            ? _browseGroupState[prefix + 'state-' + stateKey] === true
+            : _forceOpen ? true : (_browseGroupState[prefix + 'state-' + stateKey] !== undefined
             ? _browseGroupState[prefix + 'state-' + stateKey]
             : _defaultOpen);
           var stateExpandedClass = isStateOpen ? ' expanded' : '';
 
-          html += '<div class="browse-sub-group' + stateExpandedClass + ' ml-1 border border-white/5 rounded-xl mb-3 overflow-hidden bg-navy-900/30" id="' + prefix + 'browse-state-' + stateKey + '">';
+          html += '<div class="browse-sub-group' + stateExpandedClass + ' ml-1 border border-white/5 rounded-xl mb-3 overflow-hidden bg-navy-900/30" id="' + prefix + 'browse-state-' + stateKey + '"' + (_lazyLargeState ? ' data-lazy-state="1"' : '') + '>';
           html += '<button class="w-full flex items-center justify-between px-4 py-3 bg-navy-800/40 hover:bg-navy-800/60 text-left border-none" onclick="toggleBrowseAccordion(\'' + prefix + 'browse-state-' + stateKey + '\', \'' + prefix + 'state-' + stateKey + '\')" style="min-height: 48px;">';
           html += '<div class="flex items-center gap-2">';
           html += '<span class="text-xs">📍</span>';
@@ -6780,7 +6801,9 @@
           var renderDistAccordion = function(dist) {
             var distPids = districtGroups[dist];
             var distKey = stateKey + '-' + dist.replace(/[^a-zA-Z0-9]/g, '_').toLowerCase();
-            var isDistOpen = _forceOpen ? true : (_browseGroupState[prefix + 'dist-' + distKey] !== undefined
+            var isDistOpen = _lazyLargeState
+              ? isStateOpen
+              : _forceOpen ? true : (_browseGroupState[prefix + 'dist-' + distKey] !== undefined
               ? _browseGroupState[prefix + 'dist-' + distKey]
               : _defaultOpen);
             var distExpandedClass = isDistOpen ? ' expanded' : '';
@@ -7420,7 +7443,8 @@
         { re: /\b(state senate|state house|state legislature|state legislator|state rep(resentative)?|state senator|statehouse|legislature)\b/, key: 'state', label: 'State Legislature' },
         { re: /\b(u\.?s\.?\s*house|us house|house of representatives|congress(man|woman|person|ional)?|representative)\b/, key: 'representative', label: 'U.S. House' },
         { re: /\b(u\.?s\.?\s*senate|us senate|senator|senate seat)\b/, key: 'senator', label: 'U.S. Senate' },
-        { re: /\b(governor|gubernatorial|attorney general|statewide|state treasurer|state auditor|lieutenant governor|lt\.?\s*gov)\b/, key: 'governor', label: 'Statewide Executive' },
+        { re: /\b(attorney general|statewide|state treasurer|state auditor|lieutenant governor|lt\.?\s*gov)\b/, key: 'statewide', label: 'Statewide Executive' },
+        { re: /\b(governor|gubernatorial)\b/, key: 'governor', label: 'Governor' },
         { re: /\b(president|presidential|white house)\b/, key: 'president', label: 'President' },
         { re: /\b(mayor|mayoral|city council|county commission|local office)\b/, key: 'local', label: 'Local / Mayor' },
         { re: /\b(cabinet|secretary of)\b/, key: 'cabinet', label: 'Cabinet' }
@@ -7465,6 +7489,252 @@
       return out;
     }
 
+    // URL filters belong to the tracker itself, so shared links work even when
+    // Compass has not loaded or a navigation handoff was lost.
+    var _pdxUrlFilterReady = false;
+    var _pdxUrlFilterManaged = false;
+    var _pdxPendingUrlState = '';
+    var _pdxHeaderOfficeFiltered = false;
+    var _PDX_URL_OFFICES = Object.assign(Object.create(null), {
+      president: 'president', presidents: 'president',
+      senator: 'senator', senators: 'senator', senator_us: 'senator',
+      representative: 'representative', representatives: 'representative',
+      governor: 'governor', governors: 'governor',
+      statewide: 'statewide', statewide_exec: 'statewide',
+      state: 'state', state_leg: 'state', state_legislature: 'state',
+      state_legislator: 'state', state_legislators: 'state', state_lawmakers: 'state',
+      local: 'local', mayor: 'local', mayors: 'local',
+      candidate: 'candidate', candidates: 'candidate',
+      cabinet: 'cabinet'
+    });
+    var _PDX_OFFICE_RESULT_NAMES = {
+      president: 'Presidents and vice presidents', senator: 'U.S. Senators',
+      representative: 'U.S. Representatives', governor: 'Governors',
+      statewide: 'Statewide executives', state: 'State legislators',
+      local: 'Local officials', candidate: 'Candidates and nominees',
+      cabinet: 'Cabinet and appointed officials'
+    };
+
+    function _pdxIsTrackerPage() {
+      try {
+        var p = String(window.location.pathname || '').toLowerCase().replace(/\.html$/, '').replace(/\/+$/, '');
+        return p === '/tracker';
+      } catch (e) { return false; }
+    }
+
+    function _pdxApplyTrackerUrl(force) {
+      if (!_pdxIsTrackerPage() || (_pdxUrlFilterReady && !force)) return;
+      var officeEl = document.getElementById('myteam-browse-office');
+      var stateEl = document.getElementById('myteam-browse-state');
+      if (!officeEl || typeof URLSearchParams === 'undefined') return;
+      _pdxUrlFilterReady = true;
+      var params = new URLSearchParams(window.location.search || '');
+      var statusEl = document.getElementById('myteam-browse-status');
+      if (force) {
+        officeEl.value = '';
+        if (stateEl) stateEl.value = '';
+        if (statusEl) statusEl.value = '';
+        _pdxPendingUrlState = '';
+      }
+      if (!params.has('office') && !params.has('state')) return;
+      _pdxUrlFilterManaged = true;
+      var rawOffice = String(params.get('office') || '').trim().toLowerCase().replace(/[-\s]+/g, '_');
+      if (rawOffice && _PDX_URL_OFFICES[rawOffice]) {
+        officeEl.value = _PDX_URL_OFFICES[rawOffice];
+        _browseScope = 'all';
+      }
+      var rawStatus = String(params.get('status') || '').trim().toLowerCase();
+      if (rawStatus === 'current') rawStatus = 'office';
+      if (statusEl && (rawStatus === 'office' || rawStatus === 'candidate')) statusEl.value = rawStatus;
+      var rawState = String(params.get('state') || '').trim();
+      if (rawState && stateEl) {
+        var normalized = typeof window._pdxNormalizeState === 'function' ? window._pdxNormalizeState(rawState) : rawState;
+        _pdxPendingUrlState = normalized || rawState;
+      }
+    }
+
+    function _pdxRestorePendingUrlState() {
+      if (!_pdxPendingUrlState) return;
+      var stateEl = document.getElementById('myteam-browse-state');
+      if (!stateEl) return;
+      for (var i = 0; i < stateEl.options.length; i++) {
+        if (stateEl.options[i].value === _pdxPendingUrlState) {
+          stateEl.value = _pdxPendingUrlState;
+          _pdxPendingUrlState = '';
+          return;
+        }
+      }
+    }
+
+    function _pdxOfficeResultName(office) {
+      var statusEl = document.getElementById('myteam-browse-status');
+      var status = statusEl ? statusEl.value : '';
+      var base = _PDX_OFFICE_RESULT_NAMES[office] || office;
+      if (office === 'governor') {
+        if (status === 'office') return 'Current governors';
+        if (status === 'candidate') return 'Governor candidates';
+      }
+      if (status === 'office') return base + ' (current officeholders)';
+      if (status === 'candidate' && office !== 'candidate') return base + ' (candidates)';
+      return base;
+    }
+
+    function _pdxPaintHeaderCount() {
+      var badge = document.getElementById('myteam-browse-count');
+      var officeEl = document.getElementById('myteam-browse-office');
+      var office = officeEl ? officeEl.value : '';
+      if (!badge || !office || !window._myteamLastFilteredPids) return false;
+      var n = window._myteamLastFilteredPids.length;
+      var total = Object.keys(CMP_DATA).length;
+      badge.textContent = n.toLocaleString() + ' of ' + total.toLocaleString();
+      badge.setAttribute('title', _pdxOfficeResultName(office) + ': ' + n.toLocaleString() + ' of ' + total.toLocaleString() + ' profiles');
+      _pdxHeaderOfficeFiltered = true;
+      return true;
+    }
+
+    function _pdxRenderOfficeResults(office, state, count) {
+      var grid = document.getElementById('myteam-browse-grid');
+      var summary = document.getElementById('browse-office-results');
+      if (office && _pdxPaintHeaderCount()) {
+        // Header badge now reflects the filtered list.
+      } else if (!office && _pdxHeaderOfficeFiltered) {
+        var badge = document.getElementById('myteam-browse-count');
+        if (badge) {
+          badge.textContent = Object.keys(CMP_DATA).length;
+          badge.removeAttribute('title');
+        }
+        _pdxHeaderOfficeFiltered = false;
+      }
+      if (office && grid && grid.parentNode) {
+        if (!summary) {
+          summary = document.createElement('div');
+          summary.id = 'browse-office-results';
+          summary.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin:14px 0 12px;padding:10px 14px;border:1px solid rgba(245,197,66,.55);border-radius:12px;background:rgba(245,197,66,.09);color:#f3f7ff;font-size:14px;line-height:1.4;';
+          grid.parentNode.insertBefore(summary, grid);
+        }
+        summary.textContent = '';
+        var main = document.createElement('div');
+        main.style.cssText = 'flex:1 1 150px;min-width:0;';
+        var text = document.createElement('strong');
+        var unit = office === 'governor' ? (count === 1 ? ' governor profile' : ' governor profiles') : (count === 1 ? ' politician' : ' politicians');
+        var shownStatus = document.getElementById('myteam-browse-status');
+        shownStatus = shownStatus ? shownStatus.value : '';
+        if (office === 'governor' && shownStatus === 'office') unit = count === 1 ? ' governor' : ' governors';
+        if (office === 'governor' && shownStatus === 'candidate') unit = count === 1 ? ' candidate' : ' candidates';
+        text.textContent = _pdxOfficeResultName(office) + ' · ' + (state || 'All States') + ' — ' +
+          count.toLocaleString() + unit;
+        main.appendChild(text);
+        var clear = document.createElement('button');
+        clear.type = 'button';
+        clear.textContent = 'Clear office filter';
+        clear.style.cssText = 'background:transparent;border:1px solid rgba(255,255,255,.3);border-radius:8px;color:#f3f7ff;padding:4px 10px;cursor:pointer;font-size:12px;white-space:nowrap;flex:none;min-height:36px;line-height:1.2;';
+        clear.addEventListener('click', function() {
+          var el = document.getElementById('myteam-browse-office');
+          if (el) el.value = '';
+          window.myteamBrowseFilter();
+        });
+        var actions = document.createElement('div');
+        actions.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center;';
+        if (office === 'governor') {
+          var detail = document.createElement('div');
+          detail.style.cssText = 'margin-top:3px;color:#cbd5e1;font-size:12px;';
+          if (shownStatus === 'office') {
+            detail.textContent = 'Only governors recorded as currently in office.';
+          } else if (shownStatus === 'candidate') {
+            detail.textContent = 'Only candidates for governor.';
+          } else {
+            var tally = { current: 0, former: 0, candidate: 0, elect: 0 };
+            (window._myteamLastFilteredPids || []).forEach(function(pid) {
+              var d = CMP_DATA[pid];
+              if (!d) return;
+              var st = typeof window._pdxOfficeStatus === 'function' ? window._pdxOfficeStatus(d) : 'office';
+              if (/governor[- ]elect/i.test(String(d.office || ''))) tally.elect++;
+              else if (st === 'candidate') tally.candidate++;
+              else if (st === 'former') tally.former++;
+              else tally.current++;
+            });
+            var pieces = [tally.current.toLocaleString() + ' current', tally.candidate.toLocaleString() + (tally.candidate === 1 ? ' candidate' : ' candidates'), tally.former.toLocaleString() + ' former'];
+            if (tally.elect) pieces.push(tally.elect.toLocaleString() + (tally.elect === 1 ? ' governor-elect' : ' governors-elect'));
+            detail.textContent = pieces.join(' · ');
+          }
+          main.appendChild(detail);
+          var toggle = document.createElement('button');
+          toggle.type = 'button';
+          toggle.style.cssText = clear.style.cssText;
+          toggle.textContent = shownStatus === 'office' ? 'Include former governors and candidates' : 'Show current governors only';
+          // Allow the longer action to wrap on narrow screens.
+          toggle.style.whiteSpace = 'normal';
+          toggle.addEventListener('click', function() {
+            var el = document.getElementById('myteam-browse-status');
+            if (el) el.value = el.value === 'office' ? '' : 'office';
+            window.myteamBrowseFilter();
+          });
+          actions.appendChild(toggle);
+        }
+        actions.appendChild(clear);
+        summary.appendChild(main);
+        summary.appendChild(actions);
+      } else if (summary && summary.parentNode) {
+        summary.parentNode.removeChild(summary);
+      }
+    }
+
+    function _pdxSyncTrackerUrl() {
+      if (!_pdxUrlFilterManaged || !_pdxIsTrackerPage() || !window.history || typeof window.history.replaceState !== 'function') return;
+      try {
+        var url = new URL(window.location.href);
+        var officeEl = document.getElementById('myteam-browse-office');
+        var stateEl = document.getElementById('myteam-browse-state');
+        var office = officeEl ? officeEl.value : '';
+        var state = (stateEl && stateEl.value) || _pdxPendingUrlState || '';
+        if (office) url.searchParams.set('office', office === 'state' ? 'state_leg' : office);
+        else url.searchParams.delete('office');
+        if (state) {
+          var old = url.searchParams.get('state');
+          var oldNorm = old && typeof window._pdxNormalizeState === 'function' ? window._pdxNormalizeState(old) : old;
+          if (!old || oldNorm !== state) url.searchParams.set('state', state);
+        } else url.searchParams.delete('state');
+        var syncStatus = document.getElementById('myteam-browse-status');
+        if (syncStatus && syncStatus.value) url.searchParams.set('status', syncStatus.value);
+        else url.searchParams.delete('status');
+        var next = url.pathname + url.search + url.hash;
+        if (next !== window.location.pathname + window.location.search + window.location.hash) {
+          window.history.replaceState(window.history.state, '', next);
+        }
+      } catch (e) {}
+    }
+
+    window._pdxManageTrackerUrl = function() {
+      if (_pdxIsTrackerPage()) _pdxUrlFilterManaged = true;
+    };
+
+    if (typeof window.addEventListener === 'function') {
+      window.addEventListener('popstate', function(ev) {
+        if (!_pdxUrlFilterManaged || !_pdxIsTrackerPage()) return;
+        // Compass uses history entries to minimize itself; ignore those unless
+        // the tracker query actually changed.
+        var p = new URLSearchParams(window.location.search || '');
+        var o = document.getElementById('myteam-browse-office');
+        var s = document.getElementById('myteam-browse-state');
+        var wantedOffice = _PDX_URL_OFFICES[String(p.get('office') || '').trim().toLowerCase().replace(/[-\s]+/g, '_')] || '';
+        var rawState = p.get('state') || '';
+        var wantedState = rawState && typeof window._pdxNormalizeState === 'function' ? window._pdxNormalizeState(rawState) : rawState;
+        var statusControl = document.getElementById('myteam-browse-status');
+        var wantedStatus = p.get('status') || '';
+        if (wantedStatus === 'current') wantedStatus = 'office';
+        if (wantedStatus !== 'office' && wantedStatus !== 'candidate') wantedStatus = '';
+        if ((o ? o.value : '') === wantedOffice && (s ? s.value : '') === wantedState &&
+            (statusControl ? statusControl.value : '') === wantedStatus) return;
+        // Initial Compass back-button navigation can land on an entry created
+        // before the URL was normalized; handled above by comparing values.
+        _pdxApplyTrackerUrl(true);
+        window.myteamBrowseFilter();
+      });
+      document.addEventListener('change', function(ev) {
+        if (ev && ev.target && ev.target.id === 'myteam-browse-state') _pdxPendingUrlState = '';
+      });
+    }
+
     window.myteamBrowseFilter = function() {
       var browseGrid = document.getElementById('myteam-browse-grid');
       var browseEmpty = document.getElementById('myteam-browse-empty');
@@ -7480,6 +7750,8 @@
         window._pdxPopulateStateFilter();
       }
 
+      _pdxApplyTrackerUrl(false);
+      _pdxRestorePendingUrlState();
       var search = (document.getElementById('myteam-browse-search')?.value || '').toLowerCase().trim();
       var office = document.getElementById('myteam-browse-office')?.value || '';
       var party = document.getElementById('myteam-browse-party')?.value || '';
@@ -7554,7 +7826,7 @@
         var chips = [];
         var filterLabels = {
           'president': 'President / Executive', 'senator': 'U.S. Senator', 'representative': 'U.S. Representative',
-          'governor': 'Statewide Exec', 'state': 'State Legislator', 'local': 'Local / Mayor',
+          'governor': 'Governor', 'statewide': 'Statewide Exec', 'state': 'State Legislator', 'local': 'Local / Mayor',
           'candidate': 'Candidate / Nominee', 'cabinet': 'Cabinet / Appointed'
         };
         var scoreLabels = { 'receipts': 'Has pledge receipts', 'tracking': 'Pledges tracked, none resolved', 'none': 'No pledge record yet',
@@ -7643,6 +7915,8 @@
       if (party) pids = pids.filter(function(pid) { return _browsePartyKey(CMP_DATA[pid]) === party; });
       if (effStatus) pids = pids.filter(function(pid) {
         var st = (typeof window._pdxOfficeStatus === 'function') ? window._pdxOfficeStatus(CMP_DATA[pid]) : 'office';
+        // A governor-elect has not taken office yet.
+        if (effStatus === 'office' && effOffice === 'governor' && /governor[- ]elect/i.test(String(CMP_DATA[pid].office || ''))) return false;
         return st === effStatus;
       });
       if (stateFilter) pids = pids.filter(function(pid) { return _chubStateMatch(pid, stateFilter); });
@@ -7692,12 +7966,10 @@
         if (_relPids.length && _otherPids.length) { pids = _relPids.concat(_otherPids); window._browseLocBoosted = _relPids.length; }
       }
 
-      // The header badge (#myteam-browse-count) is the roster IDENTITY — the total
-      // number of tracked politicians, kept in sync by _mypolUpdateCount() and
-      // matched by the "… of N profiles" depth line. It must NOT be overwritten
-      // with the filtered subset here (that made the header read e.g. "21" while
-      // the depth line still said "of 893"). The live filtered/sorted count is
-      // shown separately in #myteam-browse-count-label ("N politicians found").
+      // The header badge (#myteam-browse-count) shows the full roster by default.
+      // An office filter shows "filtered of total", so both the subset and the
+      // full roster remain clear. The live filtered count is also shown in
+      // #myteam-browse-count-label ("N politicians found").
       var scopeLabel = effScope === 'relevant' ? ' relevant' : '';
 
       // Plain-language scope note under the state tabs, so the current geographic
@@ -7716,18 +7988,25 @@
             + pids.length.toLocaleString() + ' politician' + (pids.length !== 1 ? 's' : '')
             + ' from ' + stateFilter.replace(/</g, '&lt;') + '.';
         }
+        if (effOffice) {
+          scopeNote.textContent = '🏛 ' + _pdxOfficeResultName(effOffice) + ' · ' +
+            (stateFilter || 'All States') + ' — showing ' + pids.length.toLocaleString() + ' of ' +
+            _rosterTotal.toLocaleString() + ' tracked politicians.';
+        }
         scopeNote.style.display = '';
       }
 
       // Hand the exact filtered/sorted set to the Best-Matches board launcher so
       // "Rank these by my values" ranks precisely what the visitor is looking at.
       window._myteamLastFilteredPids = pids.slice();
+      _pdxRenderOfficeResults(effOffice, stateFilter, pids.length);
+      _pdxSyncTrackerUrl();
       window._myteamLastFilterDesc = (function() {
         var parts = [];
         if (effStatus) parts.push(effStatus === 'candidate' ? '2026 candidates' : 'officeholders');
         if (party) parts.push({ 'R': 'Republicans', 'D': 'Democrats', 'I': 'Independents' }[party] || party);
         if (stateFilter) parts.push(stateFilter);
-        var officeWord = { 'president': 'President', 'senator': 'U.S. Senators', 'representative': 'U.S. Reps', 'governor': 'statewide execs', 'state': 'state legislators', 'local': 'local offices', 'candidate': 'candidates', 'cabinet': 'cabinet' }[effOffice];
+        var officeWord = { 'president': 'President', 'senator': 'U.S. Senators', 'representative': 'U.S. Reps', 'governor': 'governors', 'statewide': 'statewide execs', 'state': 'state legislators', 'local': 'local offices', 'candidate': 'candidates', 'cabinet': 'cabinet' }[effOffice];
         if (officeWord) parts.push(officeWord);
         var d = parts.join(' · ');
         if (_searchText) d = d ? (d + ' matching “' + _searchText + '”') : ('matching “' + _searchText + '”');
@@ -11610,7 +11889,31 @@
     function _chubOfficeMatch(pid, filter) {
       const d = CMP_DATA[pid];
       if (!d) return false;
-      const o = d.office.toLowerCase();
+      const o = String(d.office || '').toLowerCase();
+      // Use the same classification as the grouped results, so a filter never
+      // includes another chamber or drops people displayed under that office.
+      if (window.PDXRosterKeys && typeof window.PDXRosterKeys.type === 'function') {
+        const type = window.PDXRosterKeys.type(pid);
+        switch (filter) {
+          case 'president':
+          case 'senator':
+          case 'representative':
+          case 'local':
+          case 'cabinet':
+            return type === filter;
+          case 'governor':
+            return type === 'governor' && o.includes('governor') &&
+              !/(?:\blt\.?|\blieutenant)\s*governor/.test(o);
+          case 'statewide':
+            return type === 'governor';
+          case 'state':
+            return type === 'state_senator' || type === 'state_rep';
+          case 'candidate':
+            return o.includes('candidate') || o.includes('nominee') ||
+              (typeof window._pdxOfficeStatus === 'function' && window._pdxOfficeStatus(d) === 'candidate');
+        }
+      }
+      if (filter === 'statewide') filter = 'governor';
       switch(filter) {
         case 'president': return o.includes('president');
         case 'senator': return o.includes('senator') && !o.includes('state');

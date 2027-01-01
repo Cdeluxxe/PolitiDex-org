@@ -36,8 +36,16 @@ const spoken = (q) => core.handleAgentRequest({ mode: "voice", audioBase64: "AAA
 console.log("Server: typed + spoken turns");
 for (const [label, run] of [["typed", typed], ["spoken", spoken]]) {
   let t = await run("What issue does Trump most align with?");
-  check(label + ": Trump issues → /p/trump#stances + scroll stances + collapse", nav(t) === "/p/trump#stances" && pnav(t)?.scroll === "stances" && pnav(t)?.collapse === true, J(t.stage_directions));
+  // Dec 31 videos (item 8): "most aligned" questions go to the Word vs Action card and open the matching tier tab.
+  check(label + ": Trump most aligned issue → Word vs Action Backed up tier tab + collapse", nav(t) === "/p/trump#word-vs-action" && t.stage_directions?.action?.id === "person_wva_tier" && t.stage_directions?.action?.value === "backed_up" && pnav(t)?.collapse === true, J(t.stage_directions));
+  for (const q of ["where does Trump contradict himself most?", "Where does Trump contradict himself?"]) {
+    t = await run(q);
+    check(label + ": " + q + " → Word vs Action contradicted tier tab (not manual mode)", t?.fallback_to_manual !== true && nav(t) === "/p/trump#word-vs-action" && t.stage_directions?.action?.id === "person_wva_tier" && t.stage_directions?.action?.value === "contradicted", J({ mode: t?.mode, sd: t.stage_directions, reply: t.reply }));
+  }
   t = await run("What does Massie think about taxes?");
+  check(label + ": Massie on taxes is answered in chat with the score and a link to /p/massie?topic=econ_balance#stances",
+    nav(t) === "/p/massie" && Boolean(t?.stage_directions?.guided_answer?.steps?.length) && t?.direct_answer === true && /Word vs Action/.test(String(t.reply)) && /\]\(\/p\/massie\?topic=econ_balance#stances\)/.test(String(t.reply)), J({ sd: t.stage_directions, reply: t.reply }));
+  t = await run("Show me Massie on taxes");
   check(label + ": Massie on taxes → /p/massie?topic=econ_balance#stances", nav(t) === "/p/massie?topic=econ_balance#stances" && pnav(t)?.topic === "econ_balance", J(t.stage_directions));
   t = await run("I want to see what one of my reps actually voted for the Epstein transparency");
   check(label + ": one of my reps voted → /find with ZIP focus", nav(t) === "/find" && pnav(t)?.focus === "zip", J(t.stage_directions));
@@ -56,6 +64,8 @@ for (const [label, run] of [["typed", typed], ["spoken", spoken]]) {
   t = await run("take me to Bernie Sanders");
   check(label + ": existing politician jump keeps its route and gains collapse hint", nav(t) === "/p/sanders" && pnav(t)?.collapse === true, J(t.stage_directions));
   t = await run("Where does Bernie Sanders stand on healthcare?");
+  check(label + ": politician + topic question is answered in chat and links the topic row", nav(t) === "/p/sanders" && Boolean(t?.stage_directions?.guided_answer?.steps?.length) && t?.direct_answer === true && /\]\(\/p\/sanders\?topic=healthcare#stances\)/.test(String(t.reply)), J({ sd: t.stage_directions, reply: t.reply }));
+  t = await run("Show me Bernie Sanders' stance on healthcare");
   check(label + ": existing politician + topic jump gains topic scroll hint", /topic=healthcare/.test(nav(t)) && pnav(t)?.scroll === "topic", J(t.stage_directions));
   // Common English word surnames ("best" != Russell Best) & ranking/discovery questions
   for (const q of [
@@ -238,6 +248,8 @@ async function browserChecks() {
       zipFocused: !!inp && document.activeElement === inp,
       zipHighlighted: !!inp && (!!inp.getAttribute("data-pdx-compass-page-nav-highlight") || !!(inp.closest(".pdx-map-search") && inp.closest(".pdx-map-search").getAttribute("data-pdx-compass-page-nav-highlight"))),
       secTop: sr ? Math.round(sr.top) : null,
+      tierTop: (() => { const t = document.querySelector('.pdxwa-oc-tab[aria-selected="true"]'); return t ? Math.round(t.getBoundingClientRect().top) : undefined; })(),
+      tierSel: (() => { const t = document.querySelector('.pdxwa-oc-tab[aria-selected="true"]'); return t ? t.dataset.pdxwaSeg : null; })(),
       scrollY: Math.round(scrollY),
       modalTop: Math.round((document.getElementById("modal-body") || {}).scrollTop || 0),
       vh: innerHeight,
@@ -256,12 +268,26 @@ async function browserChecks() {
       let asked = await ask(p, "What issue does Trump most align with?");
       check(vp.name + ": chat input reachable to ask", asked);
       await p.waitForURL(/\/p\/trump/, { timeout: 15000 }).catch(() => {});
-      await p.waitForTimeout(6000);
+      // Wait until the requested tier is visible and the page has settled there.
+      const landingDeadline = Date.now() + 30000;
+      let landedSince = 0;
+      while (Date.now() < landingDeadline) {
+        const current = await state(p).catch(() => null);
+        const landed = current && /^\/p\/trump/.test(current.url) && !current.chatOpen &&
+          (current.scrollY > 200 || current.modalTop > 200) &&
+          current.tierTop !== undefined && current.tierTop > -20 && current.tierTop < current.vh &&
+          current.tierSel === "backed_up";
+        if (landed) {
+          if (!landedSince) landedSince = Date.now();
+          else if (Date.now() - landedSince >= 1000) break;
+        } else landedSince = 0;
+        await p.waitForTimeout(200);
+      }
       let s = await state(p);
       check(vp.name + ": Trump question navigates to /p/trump", /^\/p\/trump/.test(s.url), s.url);
       check(vp.name + ": chat panel collapsed on arrival", !s.chatOpen, J(s));
       check(vp.name + ": no blocking welcome popup on arrival", !s.welcome);
-      check(vp.name + ": lands at All Issues by Topic (scrolled down to the section)", (s.scrollY > 200 || s.modalTop > 200) && s.secTop !== null && s.secTop > -20 && s.secTop < s.vh, J({ scrollY: s.scrollY, modalTop: s.modalTop, secTop: s.secTop, vh: s.vh }));
+      check(vp.name + ": lands at the Word vs Action Backed up tier tab (scrolled down to it)", (s.scrollY > 200 || s.modalTop > 200) && s.tierTop !== undefined && s.tierTop > -20 && s.tierTop < s.vh && s.tierSel === "backed_up", J({ scrollY: s.scrollY, modalTop: s.modalTop, secTop: s.secTop, vh: s.vh }));
       await p.close();
 
       // 2. my reps → /find with ZIP box focused.

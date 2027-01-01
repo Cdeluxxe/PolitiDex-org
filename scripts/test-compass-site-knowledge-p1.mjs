@@ -24,7 +24,7 @@ import { fileURLToPath } from "node:url";
 
 import {
   canonicalTopicMeta,
-  classifyWvaScore,
+  wvaVerdictForPct,
   detectSiteKnowledgeQuery,
   lookupPoliticianStanceCards,
   lookupPoliticianWvaSummary,
@@ -153,42 +153,39 @@ await test("1.3 sortByCanonicalBranch uses canonical branch order, not alphabeti
 });
 
 // ── 2. Grounded Word vs Action (WvA) verdict lookup ──────────────────────────
-await test("2.1 classifyWvaScore matches the five-tier ladder (85, 70, 50, 30)", () => {
-  assert.equal(classifyWvaScore(10, 0).token, "backed_up");
-  assert.equal(classifyWvaScore(19, 1).token, "backed_up"); // 95%
-  assert.equal(classifyWvaScore(17, 3).label, "Backed up"); // 85%
-  assert.equal(classifyWvaScore(8, 2).label, "Mostly backs it up"); // 80%
-  assert.equal(classifyWvaScore(13, 7).label, "Mixed record"); // 65%
-  assert.equal(classifyWvaScore(6, 4).token, "mixed"); // 60%
-  assert.equal(classifyWvaScore(2, 3).label, "Mostly contradicts"); // 40%
-  assert.equal(classifyWvaScore(1, 4).token, "contradicted"); // 20%
-  assert.equal(classifyWvaScore(0, 0).score, null);
+await test("2.1 wvaVerdictForPct matches the five-tier ladder (85, 70, 50, 30)", () => {
+  assert.equal(wvaVerdictForPct(100).token, "backed_up");
+  assert.equal(wvaVerdictForPct(95).token, "backed_up");
+  assert.equal(wvaVerdictForPct(85).label, "Backed up");
+  assert.equal(wvaVerdictForPct(80).label, "Mostly backs it up");
+  assert.equal(wvaVerdictForPct(65).label, "Mixed record");
+  assert.equal(wvaVerdictForPct(60).token, "mixed");
+  assert.equal(wvaVerdictForPct(40).label, "Mostly contradicts");
+  assert.equal(wvaVerdictForPct(20).token, "contradicted");
+  assert.equal(wvaVerdictForPct(null).score, null);
 });
 
-await test("2.2 lookupPoliticianWvaSummary computes grounded WvA score & per-topic breakdown from live record", async () => {
-  const wva = await lookupPoliticianWvaSummary("massie", {
-    loadLiveVotingRecord: async () => [
-      { issueKey: "cut_spending", advanced: 9, against: 1 },
-      { issueKey: "social_security", advanced: 4, against: 0 },
-      { issueKey: "border_security", advanced: 2, against: 3 },
-    ],
-  });
+await test("2.2 lookupPoliticianWvaSummary reads the generated site-engine score file", async () => {
+  const scores = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "db", "compass-wva-scores.json"), "utf8"));
+  const row = scores.people.massie;
+  const wva = await lookupPoliticianWvaSummary("massie");
   assert.equal(wva.hasVerdict, true);
-  assert.ok(wva.testedCount >= 3);
-  assert.ok(wva.overallScore >= 0 && wva.overallScore <= 100);
+  assert.equal(wva.defaultLens, row.def);
+  assert.equal(wva.overallScore, row.lenses[row.def][0]);
+  assert.equal(wva.verdictLabel, wvaVerdictForPct(row.lenses[row.def][0]).label);
+  assert.equal(wva.lenses.length, Object.keys(row.lenses).length);
   const ssWva = wva.topics.find((t) => t.issueKey === "social_security");
   assert.ok(ssWva, "expected social_security topic WvA");
-  assert.equal(ssWva.score, 100);
-  assert.equal(ssWva.verdictToken, "backed_up");
-  assert.equal(ssWva.consistent, 4);
-  assert.equal(ssWva.contradicts, 0);
+  assert.equal(ssWva.score, row.topics.social_security[0]);
+  assert.equal(ssWva.verdictToken, wvaVerdictForPct(row.topics.social_security[0]).token);
+  const trump = await lookupPoliticianWvaSummary("trump");
+  assert.equal(trump.executive, true);
+  assert.equal(trump.defaultLens, "bundled");
+  assert.equal(trump.defaultLensLabel, "Bills Signed or Vetoed");
 });
 
 await test("2.3 lookupPoliticianWvaSummary never fabricates a score when untested", async () => {
-  const wva = await lookupPoliticianWvaSummary("a_dane_anderson", {
-    personRecords: {},
-    loadLiveVotingRecord: async () => [],
-  });
+  const wva = await lookupPoliticianWvaSummary("a_dane_anderson");
   assert.equal(wva.hasVerdict, false);
   assert.equal(wva.overallScore, null);
   assert.equal(wva.testedCount, 0);
@@ -443,7 +440,7 @@ await test("5.1 handleAgentRequest injects grounded site knowledge and records d
   assert.equal(listed.items[0].key, "missing_stance:aaron_bean:cannabis_reform");
 });
 
-await test("5.2 Fast-path person_topic jump also logs missing_stance demand gap and attaches disclosure", async () => {
+await test("5.2 Direct answer to a person_topic question also logs missing_stance demand gap and attaches disclosure", async () => {
   const store = createMemoryGapStore();
   const res = await handleAgentRequest(
     {
@@ -458,7 +455,12 @@ await test("5.2 Fast-path person_topic jump also logs missing_stance demand gap 
     }
   );
   await new Promise((r) => setTimeout(r, 15));
-  assert.equal(res.entity_jump?.kind, "person_topic");
+  assert.equal(res.direct_answer, true);
+  assert.equal(res.direct_answer_kind, "person_stance");
+  assert.equal(res.stage_directions?.navigate?.route ?? null, "/p/aaron_bean");
+  assert.ok(res.stage_directions?.guided_answer?.steps?.length);
+  assert.equal(res.demand_gap, undefined);
+  assert.match(String(res.reply || ""), /\]\(\/p\/aaron_bean\?topic=cannabis_reform#stances\)/);
   assert.equal(res.site_knowledge?.gap_kind, "missing_stance");
   assert.ok(res.site_knowledge?.disclosure?.includes("doesn't have a documented stance card"));
   const listed = await listDemandGaps({ store });

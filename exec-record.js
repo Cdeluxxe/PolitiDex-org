@@ -598,7 +598,33 @@
   // departure is a blocking class, where the mapping describes the document and the
   // act runs the other way — issueDirection() above is where that is resolved, and
   // res.actions carries both readings so a caller can show its work.
+  // Memoized per data epoch, term scope, seed list and inputs. Callers get a
+  // copy so a caller that edits the result cannot change later reads.
+  var _xiMemo = new Map(), _xiEpoch = null;
+  function _xiClone(v) {
+    if (v === null || typeof v !== 'object') return v;
+    if (Array.isArray(v)) { var a = new Array(v.length); for (var i = 0; i < v.length; i++) a[i] = _xiClone(v[i]); return a; }
+    var o = {};
+    for (var k in v) if (Object.prototype.hasOwnProperty.call(v, k)) o[k] = _xiClone(v[k]);
+    return o;
+  }
   function executiveIssue(pid, issueKey, opts) {
+    try {
+      var ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0;
+      if (_xiEpoch !== ep) { _xiMemo = new Map(); _xiEpoch = ep; }
+      var raw = rawActions(pid);
+      var scope = (opts && opts.allTerms) ? 'all' : ('term:' + ((opts && opts.term) || 'current'));
+      var key = norm(pid) + '||' + String(issueKey) + '||' + scope + '||' + (raw ? raw.length : -1);
+      var hit = _xiMemo.get(key);
+      if (hit && hit.raw === raw) return _xiClone(hit.val);
+      var val = executiveIssueCompute(pid, issueKey, opts);
+      _xiMemo.set(key, { raw: raw, val: _xiClone(val) });
+      return val;
+    } catch (e) {
+      return executiveIssueCompute(pid, issueKey, opts);
+    }
+  }
+  function executiveIssueCompute(pid, issueKey, opts) {
     var res = {
       scope: 'executive', issueKey: issueKey,
       token: 'no_record', verdict: EXEC_VERDICTS.no_record,

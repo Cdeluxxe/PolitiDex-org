@@ -33,7 +33,7 @@ import {
   resolveCompassBillChoiceFollowup,
   verifyCompassDetailRoute,
 } from "./compass-entity-resolver.mjs";
-import { validateCompassInpageAction } from "./compass-inpage-actions.mjs";
+import { validateCompassInpageAction, verifyCompassZipExists, compassZipNotFoundTurn, resolveCompassLensSwitch } from "./compass-inpage-actions.mjs";
 import { issueGuidePromptBlock } from "./compass-issue-guide.mjs";
 import { validateCursorAction } from "./compass-handsfree-cursor.mjs";
 import {
@@ -46,10 +46,14 @@ import {
 import { COMPASS_BILL_ROWS } from "./compass-entity-bills.mjs";
 import { evaluateGuestTaste, buildGuestCapResponse, guestTasteMeta, COMPASS_USAGE_TIERS } from "./compass-guest-cap.mjs";
 import { resolveCompassSiteKnowledge } from "./compass-site-knowledge.mjs";
+import { runWithCompassWva } from "./compass-wva-store.mjs";
+import { prefetchCompassWva } from "./compass-wva-live.mjs";
+import { buildCompassDirectAnswerTurn } from "./compass-direct-answers.mjs";
+import { validateGuidedAnswer, attachCompassGuidedAnswer, buildOfflineBillOrIssueTurn } from "./compass-guided-answers.mjs";
 import { enrichVoteNavigationTurn } from "./compass-site-knowledge-p2.mjs";
 import { recordDemandGap } from "./compass-demand-gaps.mjs";
 import { logCompassFriction } from "./compass-friction-gaps.mjs";
-import { buildCompassMyRepsTurn, buildCompassSunlightPageTurn, resolveCompassPoliticianIssueNavigation, annotateCompassPageNav, resolveCompassIssueFileNavigation, stripFalseCompassOpenedClaim } from "./compass-page-nav.mjs";
+import { buildCompassMyRepsTurn, buildCompassSunlightPageTurn, resolveCompassPoliticianIssueNavigation, resolveCompassWvaTierTurn, annotateCompassPageNav, resolveCompassIssueFileNavigation, resolveCompassSitePageNavigation, stripFalseCompassOpenedClaim } from "./compass-page-nav.mjs";
 
 export { COMPASS_SITE_MAP, COMPASS_ROUTE_ALIASES, resolveCompassSiteRoute } from "./compass-site-map.mjs";
 
@@ -70,7 +74,7 @@ export const MAX_MESSAGE_CHARS = 2000;
 export const MAX_HISTORY_TURNS = 24;
 export const MAX_AUDIO_BASE64_BYTES = 4 * 1024 * 1024; // ~3 MB raw audio
 export const MAX_SUGGESTED_TOPICS = 4;
-export const MAX_MANIFEST_TARGETS = 24;
+export const MAX_MANIFEST_TARGETS = 36;
 export const MAX_WALKTHROUGH_STEPS = 8;
 export const ALLOWED_WALKTHROUGH_ACTIONS = new Set(["tap", "hover"]);
 export const MIN_WALKTHROUGH_WAIT_MS = 250;
@@ -118,7 +122,11 @@ export function sanitizePageManifest(raw) {
     targets.push({ id, label, kind, teachable, visible, ...(rect ? { rect } : {}) });
   }
   const bill = sanitizeClientBillContext(raw.bill);
-  if (!targets.length && !bill) return null;
+  const lensToggles = (Array.isArray(raw.lensToggles) ? raw.lensToggles : [])
+    .filter((x) => x && typeof x === "object" && typeof x.label === "string" && x.label.trim())
+    .slice(0, 6)
+    .map((x) => ({ label: x.label.replace(/\s+/g, " ").trim().slice(0, 80), active: Boolean(x.active) }));
+  if (!targets.length && !bill && !lensToggles.length) return null;
   const path = String(raw.path || "/").replace(/[^a-zA-Z0-9/_?#=&.%-]/g, "").slice(0, 120) || "/";
   const title = String(raw.title || "").replace(/[\r\n]+/g, " ").trim().slice(0, 100);
   const vp = raw.viewport && typeof raw.viewport === "object"
@@ -127,11 +135,12 @@ export function sanitizePageManifest(raw) {
         h: Math.max(0, Math.round(Number(raw.viewport.h) || 0)),
       }
     : null;
-  return { path, ...(title ? { title } : {}), ...(vp ? { viewport: vp } : {}), targets, ...(bill ? { bill } : {}) };
+  return { path, ...(title ? { title } : {}), ...(vp ? { viewport: vp } : {}), targets, ...(bill ? { bill } : {}), ...(lensToggles.length ? { lensToggles } : {}) };
 }
 
 export function pageManifestBlock(manifest) {
-  if (!manifest || !Array.isArray(manifest.targets) || !manifest.targets.length) return "";
+  if (!manifest || !Array.isArray(manifest.targets)) return "";
+  if (!manifest.targets.length && !(Array.isArray(manifest.lensToggles) && manifest.lensToggles.length)) return "";
   const lines = [
     "SPATIAL STAGE DIRECTIONS (OPTIONAL):",
     '- You may include an optional "stage_directions" object in your JSON reply to glide beside, gaze toward, spotlight, or scroll to a visible landmark on the page (or politely open a tab/section when the visitor asks you to show them).',
@@ -143,6 +152,10 @@ export function pageManifestBlock(manifest) {
     "",
     `VISIBLE PAGE MANIFEST (path: ${manifest.path || "/"}${manifest.viewport ? `, viewport: ${manifest.viewport.w}x${manifest.viewport.h}` : ""}):`,
   ];
+  if (Array.isArray(manifest.lensToggles) && manifest.lensToggles.length) {
+    lines.push("WORD VS ACTION LENS TOGGLE ON THIS PAGE (read these exact labels; never guess the toggle wording): " +
+      manifest.lensToggles.map((x) => `"${x.label}"${x.active ? " (selected)" : ""}`).join(" | "));
+  }
   for (const t of manifest.targets) {
     const vis = t.visible ? "visible" : "offscreen";
     const teach = t.teachable ? ", teachable" : "";
@@ -298,6 +311,15 @@ export function validateStageDirections(raw, entityIndex = null) {
       steps.push(step);
     }
     if (steps.length) out.walkthrough = steps;
+  }
+
+  if (raw.guided_answer !== undefined && raw.guided_answer !== null) {
+    const ga = validateGuidedAnswer(raw.guided_answer, (p) => {
+      const site = resolveCompassSiteRoute(p);
+      if (!site) return null;
+      return verifyCompassDetailRoute(site, entityIndex || defaultCompassEntityIndex()) || null;
+    });
+    if (ga) out.guided_answer = ga;
   }
 
   return Object.keys(out).length ? out : null;
@@ -818,6 +840,17 @@ async function resolveEntityJumpTurn(text, transcript, budgetEval, deps, history
     try { intentTurn = resolveCompassBillChoiceFollowup(text, history, defaultCompassEntityIndex()); } catch { intentTurn = null; }
     if (!intentTurn) intentTurn = resolveCompassEntityNavigation(text, defaultCompassEntityIndex());
     if (!intentTurn) return null;
+    // A well-formed ZIP is checked against zippopotam.us (1.5s); a 404 means the
+    // ZIP is not assigned, so don't hand it to Who Reps Me as if it were real.
+    if (intentTurn.entity_jump && intentTurn.entity_jump.kind === "zip" && intentTurn.entity_jump.status === "match" && intentTurn.entity_jump.zip) {
+      let zipState = "unknown";
+      try {
+        zipState = await verifyCompassZipExists(intentTurn.entity_jump.zip, { fetch: deps && deps.fetch, timeoutMs: 1500 });
+      } catch {
+        zipState = "unknown";
+      }
+      if (zipState === "not_found") return compassZipNotFoundTurn(intentTurn.entity_jump.zip);
+    }
     let turn = intentTurn;
     if (turn.entity_jump && turn.entity_jump.status === "not_found" && deps && typeof deps.loadExtraBillRows === "function") {
       const idx = await loadEntityIndex(deps);
@@ -904,6 +937,71 @@ function politicianIssueNavTurn(text, transcript, budgetEval) {
   }
 }
 
+// Resolve follow-up pronouns ("his", "her", "their", "he", "she") using the
+// active /p/<slug> profile page or the most recent politician in chat history.
+function resolveFollowupPronouns(text, pageManifest, history) {
+  const raw = String(text || "").trim();
+  if (!raw || raw.length > 260) return raw;
+  if (!/\b(?:his|her|their|he|she|him)\b/i.test(raw)) return raw;
+  const idx = defaultCompassEntityIndex();
+  let person = null;
+  const path = pageManifest && typeof pageManifest.path === "string" ? pageManifest.path : "";
+  const pm = /^\/p\/([a-z0-9_]+)/i.exec(path);
+  if (pm) person = idx.bySlug.get(pm[1].toLowerCase()) || null;
+  if (!person && Array.isArray(history)) {
+    for (let i = history.length - 1; i >= 0; i--) {
+      const h = String((history[i] && (history[i].text || history[i].content)) || "");
+      const hm = /\/p\/([a-z0-9_]+)/i.exec(h);
+      if (hm && idx.bySlug.has(hm[1].toLowerCase())) {
+        person = idx.bySlug.get(hm[1].toLowerCase());
+        break;
+      }
+    }
+  }
+  if (!person) return raw;
+  if (new RegExp("\\b" + person.last + "\\b", "i").test(raw)) return raw;
+  const poss = /s$/i.test(person.name) ? person.name + "'" : person.name + "'s";
+  return raw
+    .replace(/\b(?:his|her|their)\b/gi, poss)
+    .replace(/\b(?:he|she|him)\b/gi, person.name);
+}
+
+// Bare politician name or nickname ("JD Vance", "Bernie", "AOC", "sleepy joe", "Spencer Cox")
+// resolves deterministically to their profile + guided answer instead of spending AI quota.
+function barePersonJumpTurn(text, transcript, budgetEval) {
+  const raw = String(text || "").trim().replace(/[?!.]+$/, "").trim();
+  if (!raw || raw.length > 48 || /\?/.test(String(text || ""))) return null;
+  const words = raw.split(/\s+/);
+  if (words.length < 1 || words.length > 3) return null;
+  if (/\b(?:what|who|where|when|why|how|did|does|do|is|are|was|were|can|could|should|would|tell|show|open|compare|vs|versus|hello|hi|hey|thanks|help|stop|weather|recipe)\b/i.test(raw)) return null;
+  const turn = resolveCompassEntityNavigation("take me to " + raw, defaultCompassEntityIndex());
+  if (!turn || !turn.entity_jump || turn.entity_jump.status !== "match" || turn.entity_jump.kind !== "person") return null;
+  return annotateCompassPageNav({ ...turn, transcript, budget: budgetEval });
+}
+
+async function directAnswerTurn(text, transcript, budgetEval, deps, history) {
+  try {
+    // "The first one" / "4405" right after Compass asked which bill is a choice,
+    // not a new question.
+    try {
+      if (resolveCompassBillChoiceFollowup(text, history, defaultCompassEntityIndex())) return null;
+    } catch {}
+    const turn = await buildCompassDirectAnswerTurn(text, {
+      loadLiveStances: deps && deps.loadLiveStances,
+      loadLiveVotingRecord: deps && deps.loadLiveVotingRecord,
+    });
+    if (!turn) return null;
+    const { demand_gap: gap, ...rest } = turn;
+    if (gap) {
+      const gapRecorder = deps && typeof deps.recordDemandGap === "function" ? deps.recordDemandGap : recordDemandGap;
+      Promise.resolve(gapRecorder(gap, { store: deps && deps.demandGapStore })).catch(() => {});
+    }
+    return { ...rest, transcript, budget: budgetEval };
+  } catch {
+    return null;
+  }
+}
+
 async function handleAgentRequestCore(body, deps) {
   const {
     issueKeys = [],
@@ -973,6 +1071,8 @@ async function handleAgentRequestCore(body, deps) {
   if (mode !== "voice" && typeof body?.message === "string") {
     const pnTurn = pageNavTurn(body.message, null, budgetEval, deps);
     if (pnTurn) return pnTurn;
+    const spTurn = resolveCompassSitePageNavigation(body.message);
+    if (spTurn) return { ...spTurn, transcript: null, budget: budgetEval };
   }
 
   // Executive-order questions ("…executive order 13813 … how exactly did this
@@ -985,14 +1085,45 @@ async function handleAgentRequestCore(body, deps) {
     if (sunlightTurn) return sunlightTurn;
   }
 
-  if (mode !== "voice" && typeof body?.message === "string") {
-    const entityTurn = await resolveEntityJumpTurn(body.message, null, budgetEval, deps, body?.history);
+  const activeManifest = body?.page_manifest || body?.pageManifest || null;
+  const effectiveTypedMessage = (mode !== "voice" && typeof body?.message === "string")
+    ? resolveFollowupPronouns(body.message, activeManifest, body?.history)
+    : body?.message;
+
+  if (mode !== "voice" && typeof effectiveTypedMessage === "string" && effectiveTypedMessage.trim()) {
+    await prefetchCompassWva(effectiveTypedMessage, body, deps);
+  }
+
+  if (mode !== "voice" && typeof effectiveTypedMessage === "string") {
+    const lensTurn = resolveCompassLensSwitch(effectiveTypedMessage, activeManifest);
+    if (lensTurn) return { ...lensTurn, transcript: null, budget: budgetEval };
+  }
+
+  // Direct answers (Colt, Dec 31 2026): person/stance questions are answered in
+  // chat from the site's record, with the profile link after the answer. This
+  // runs ahead of the page jumps, so a question is answered instead of being
+  // turned into an "Opening ..." jump. A question this path cannot answer
+  // returns null and keeps its existing jump or Q&A path.
+  if (mode !== "voice" && typeof effectiveTypedMessage === "string") {
+    const tierTurn = resolveCompassWvaTierTurn(effectiveTypedMessage, activeManifest);
+    if (tierTurn) return { ...tierTurn, transcript: null, budget: budgetEval };
+  }
+  if (mode !== "voice" && typeof effectiveTypedMessage === "string") {
+    const direct = await directAnswerTurn(effectiveTypedMessage, null, budgetEval, deps, body?.history);
+    if (direct) return direct;
+  }
+
+  if (mode !== "voice" && typeof effectiveTypedMessage === "string") {
+    const entityTurn = await resolveEntityJumpTurn(effectiveTypedMessage, null, budgetEval, deps, body?.history);
     if (entityTurn) return entityTurn;
-    const piTurn = politicianIssueNavTurn(body.message, null, budgetEval);
+    const barePerson = barePersonJumpTurn(effectiveTypedMessage, null, budgetEval);
+    if (barePerson) return barePerson;
+    const piTurn = politicianIssueNavTurn(effectiveTypedMessage, null, budgetEval);
     if (piTurn) return piTurn;
-    const ifTurn = issueFileNavTurn(body.message, null, budgetEval);
+    const ifTurn = issueFileNavTurn(effectiveTypedMessage, null, budgetEval);
     if (ifTurn) return ifTurn;
   }
+
 
 
   if (!budgetEval.allowed) {
@@ -1000,7 +1131,7 @@ async function handleAgentRequestCore(body, deps) {
   }
 
 
-  let userText = String(body?.message || "").trim();
+  let userText = String((mode !== "voice" ? effectiveTypedMessage : body?.message) || "").trim();
   let transcript = null;
 
   if (mode === "voice") {
@@ -1050,6 +1181,8 @@ async function handleAgentRequestCore(body, deps) {
   if (mode === "voice") {
     const pnTurn = pageNavTurn(userText, transcript, budgetEval, deps);
     if (pnTurn) return pnTurn;
+    const spTurn = resolveCompassSitePageNavigation(userText);
+    if (spTurn) return { ...spTurn, transcript, budget: budgetEval };
   }
 
   if (mode === "voice" && detectSunlightSolutionIntent(userText) && !shouldSkipSunlightForExecOrder(userText, earlyExecPath)) {
@@ -1067,15 +1200,28 @@ async function handleAgentRequestCore(body, deps) {
     };
   }
 
-  // Politician / bill jumps (spoken), checked on the transcript.
+  // Politician / bill jumps (spoken), checked on the transcript with full
+  // parity to typed mode (pronoun resolution, lens switch, tier jump, direct
+  // answer, entity jump, bare-name jump, issue nav).
+  const effectiveVoiceMessage = mode === "voice"
+    ? resolveFollowupPronouns(userText, activeManifest, body?.history)
+    : userText;
   if (mode === "voice") {
-    const entityTurn = await resolveEntityJumpTurn(userText, transcript, budgetEval, deps, body?.history);
+    userText = effectiveVoiceMessage;
+    await prefetchCompassWva(effectiveVoiceMessage, body, deps);
+    const lensTurn = resolveCompassLensSwitch(effectiveVoiceMessage, activeManifest);
+    if (lensTurn) return { ...lensTurn, transcript, budget: budgetEval };
+    const tierTurn = resolveCompassWvaTierTurn(effectiveVoiceMessage, activeManifest);
+    if (tierTurn) return { ...tierTurn, transcript, budget: budgetEval };
+    const direct = await directAnswerTurn(effectiveVoiceMessage, transcript, budgetEval, deps, body?.history);
+    if (direct) return direct;
+    const entityTurn = await resolveEntityJumpTurn(effectiveVoiceMessage, transcript, budgetEval, deps, body?.history);
     if (entityTurn) return entityTurn;
-  }
-  if (mode === "voice") {
-    const piTurn = politicianIssueNavTurn(userText, transcript, budgetEval);
+    const barePerson = barePersonJumpTurn(effectiveVoiceMessage, transcript, budgetEval);
+    if (barePerson) return barePerson;
+    const piTurn = politicianIssueNavTurn(effectiveVoiceMessage, transcript, budgetEval);
     if (piTurn) return piTurn;
-    const ifTurn = issueFileNavTurn(userText, transcript, budgetEval);
+    const ifTurn = issueFileNavTurn(effectiveVoiceMessage, transcript, budgetEval);
     if (ifTurn) return ifTurn;
   }
 
@@ -1250,14 +1396,29 @@ async function handleAgentRequestCore(body, deps) {
  * (missing politician, stance/evidence, bill/action, unmatched topic, user
  * idea or friction) fire-and-forget. Logging never delays or breaks a reply.
  */
+async function settleCompassFrictionLog(p, deps) {
+  const promise = Promise.resolve(p).catch(() => []);
+  if (deps && typeof deps.waitUntil === "function") {
+    try { deps.waitUntil(promise); return; } catch { /* fall through to bounded wait */ }
+  }
+  await Promise.race([promise, new Promise((r) => setTimeout(r, 800))]);
+}
+
 export async function handleAgentRequest(body, deps) {
+  if (deps && typeof deps.loadLiveWva === "function" && String(body?.mode || "turn").toLowerCase() !== "interrupt") {
+    return runWithCompassWva(deps.loadLiveWva, () => handleAgentRequestInContext(body, deps));
+  }
+  return handleAgentRequestInContext(body, deps);
+}
+
+async function handleAgentRequestInContext(body, deps) {
   let result;
   try {
     result = await handleAgentRequestCore(body, deps);
   } catch (err) {
     try {
       if (!deps || deps.frictionLogging !== false) {
-        logCompassFriction(
+        await logCompassFriction(
           { text: String(body?.message || ""), result: { fallback_to_manual: true, fallback_reason: "unhandled_error" } },
           { store: deps && deps.frictionGapStore }
         );
@@ -1268,7 +1429,12 @@ export async function handleAgentRequest(body, deps) {
   try {
     if ((!deps || deps.frictionLogging !== false) && String(body?.mode || "turn").toLowerCase() !== "interrupt") {
       const text = String((result && result.transcript) || body?.message || "");
-      logCompassFriction(
+      // Kept alive: a serverless function can freeze as soon as the response is
+      // sent, so a fire-and-forget write was usually dropped before it landed.
+      // The endpoint hands the write to context.waitUntil, which keeps the
+      // function running until it finishes without holding the reply. Without
+      // waitUntil, wait briefly (bounded) so a slow store never stalls a reply.
+      await settleCompassFrictionLog(logCompassFriction(
         {
           text,
           result,
@@ -1276,7 +1442,22 @@ export async function handleAgentRequest(body, deps) {
           loadLiveVotingRecord: deps && deps.loadLiveVotingRecord,
         },
         { store: deps && deps.frictionGapStore }
-      );
+      ), deps);
+    }
+  } catch {}
+  try {
+    if (String(body?.mode || "turn").toLowerCase() !== "interrupt") {
+      if (result && (result.fallback_to_manual || result.mode === "manual" || result.guest_capped || result.account_capped)) {
+        try {
+          const offline = await buildOfflineBillOrIssueTurn(String((result && result.transcript) || body?.message || ""));
+          if (offline) result = { ...offline, transcript: result.transcript || null };
+        } catch {}
+      }
+      result = attachCompassGuidedAnswer(result, {
+        text: String((result && result.transcript) || body?.message || ""),
+        pageManifest: body && body.page_manifest,
+        entityIndex: (deps && deps.entityIndex) || null,
+      });
     }
   } catch {}
   return result;

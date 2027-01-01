@@ -253,7 +253,8 @@ async function runBrowserChecks() {
     const page = await ctx.newPage();
     await page.addInitScript(() => {
       localStorage.setItem("pdx_compass_intro_seen_v1", "1");
-      localStorage.setItem("pdx_coach_seen", "1");
+      // Returning visitor: the first-visit Compass card intentionally hides the orb.
+      localStorage.setItem("pdx_coach_seen", JSON.stringify({ v: 3, shows: 1, never: true }));
     });
     await page.goto(base + "/", { waitUntil: "domcontentloaded" });
     await page.waitForSelector("#pdx-compass-overlay");
@@ -399,28 +400,42 @@ async function runBrowserChecks() {
         { target: "who-represents-me", label: "3. Check Who Represents Me", action: "hover", waitMs: 300 },
       ], { travelMs: 120, defaultWaitMs: 260, endHoldMs: 500 });
     });
-    await page.waitForTimeout(220);
+    // The Compass emblem itself is the guided cursor.
+    await page.waitForFunction(() => {
+      const root = document.getElementById("pdx-compass-overlay");
+      return Number(root?.getAttribute("data-walkthrough-taps") || 0) >= 1;
+    }, null, { timeout: 5000 }).catch(() => {});
     const midWalk = await page.evaluate(() => {
-      const ptr = document.querySelector(".pdx-co-pointer");
+      const root = document.getElementById("pdx-compass-overlay");
+      const emblem = root?.querySelector(".pdx-co-orb-wrap");
+      const rect = emblem?.getBoundingClientRect();
+      const cs = emblem ? getComputedStyle(emblem) : null;
       return {
-        visible: ptr?.classList.contains("is-visible"),
-        pill: ptr?.querySelector(".pdx-co-pointer-pill")?.textContent || "",
-        tapCount: Number(ptr?.getAttribute("data-tap-count") || 0),
-        walkAttr: document.getElementById("pdx-compass-overlay")?.getAttribute("data-walkthrough"),
+        visible: !!root && root.getAttribute("data-compass-pointing") === "true" &&
+          !!rect && rect.width > 0 && rect.height > 0 && cs.display !== "none" &&
+          cs.visibility !== "hidden" && Number(cs.opacity) > 0 &&
+          !document.querySelector(".pdx-co-pointer"),
+        pill: document.querySelector('.pdx-co-pill[data-walkthrough-pill]')?.textContent || "",
+        tapCount: Number(root?.getAttribute("data-walkthrough-taps") || 0),
+        walkAttr: root?.getAttribute("data-walkthrough"),
       };
     });
     check("Guided pointer becomes visible, shows step pill, and executes tap ripple on step 1",
       midWalk.visible === true && midWalk.pill.includes("1. Tap Your Ballot") && midWalk.tapCount >= 1 && midWalk.walkAttr === "active",
       JSON.stringify(midWalk));
 
-    await page.waitForTimeout(950);
+    await page.waitForFunction(() => {
+      const root = document.getElementById("pdx-compass-overlay");
+      return root?.getAttribute("data-walkthrough-step") === "2" || !root?.hasAttribute("data-walkthrough");
+    }, null, { timeout: 5000 }).catch(() => {});
     const walkSafety = await page.evaluate(() => ({
       safeTabClicks: window.__safeTabClicks,
       unsafeDeleteClicks: window.__unsafeDeleteClicks,
-      tapCount: Number(document.querySelector(".pdx-co-pointer")?.getAttribute("data-tap-count") || 0),
+      advancedToLastStep: document.getElementById("pdx-compass-overlay")?.getAttribute("data-walkthrough-step") === "2",
+      tapCount: Number(document.getElementById("pdx-compass-overlay")?.getAttribute("data-walkthrough-taps") || 0),
     }));
     check("Guided pointer safely clicks allowlisted tab, never clicks destructive button, and advances steps",
-      walkSafety.safeTabClicks === 1 && walkSafety.unsafeDeleteClicks === 0 && walkSafety.tapCount === 2,
+      walkSafety.safeTabClicks === 1 && walkSafety.unsafeDeleteClicks === 0 && walkSafety.advancedToLastStep === true && walkSafety.tapCount === 2,
       JSON.stringify(walkSafety));
 
     // Verify immediate user-input yield cancels an active walkthrough
@@ -435,7 +450,7 @@ async function runBrowserChecks() {
     await page.waitForTimeout(60);
     const afterWalkYield = await page.evaluate(() => ({
       walkAttr: document.getElementById("pdx-compass-overlay")?.getAttribute("data-walkthrough"),
-      ptrVisible: document.querySelector(".pdx-co-pointer")?.classList.contains("is-visible"),
+      ptrVisible: document.getElementById("pdx-compass-overlay")?.getAttribute("data-compass-pointing") === "true",
     }));
     check("User keyboard/click input immediately cancels active guided-pointer walkthrough",
       afterWalkYield.walkAttr === null && afterWalkYield.ptrVisible === false,
@@ -485,7 +500,7 @@ async function runBrowserChecks() {
       docked: document.getElementById("pdx-compass-overlay")?.getAttribute("data-docked"),
       focusPhase: document.getElementById("pdx-compass-overlay")?.getAttribute("data-focus-phase"),
       walkAttr: document.getElementById("pdx-compass-overlay")?.getAttribute("data-walkthrough"),
-      ptrVisible: !!document.querySelector(".pdx-co-pointer.is-visible"),
+      ptrVisible: document.getElementById("pdx-compass-overlay")?.getAttribute("data-compass-pointing") === "true" || !!document.querySelector(".pdx-co-pointer.is-visible"),
     }));
     check("Fixed Side-Dock persists after reload and suppresses roaming glides, focus easing, and guided pointer",
       dockPersist.roamMode === "dock" &&
