@@ -1763,6 +1763,14 @@
       } catch (e) { armed = null; }
       if (!armed || Date.now() - Number(armed.at || 0) > 60000) return false;
     }
+    // A requested Word vs Action tier is the destination. The generic arrival
+    // tour would scroll away to All Issues by Topic and compete with that landing.
+    try {
+      if (tour.key === 'politician' && root._pdxCompassTierLandingUntil && Date.now() < root._pdxCompassTierLandingUntil) {
+        try { var tourSt = ss(); if (tourSt) tourSt.removeItem(MINI_TOUR_KEY); } catch (eTour) {}
+        return false;
+      }
+    } catch (e) {}
     var silent = !!opts.silent || !!(armed && armed.hasRichSpeech);
     var tries = 0;
     function startOnTarget() {

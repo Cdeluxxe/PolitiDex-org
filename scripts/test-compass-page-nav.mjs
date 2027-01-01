@@ -268,7 +268,21 @@ async function browserChecks() {
       let asked = await ask(p, "What issue does Trump most align with?");
       check(vp.name + ": chat input reachable to ask", asked);
       await p.waitForURL(/\/p\/trump/, { timeout: 15000 }).catch(() => {});
-      await p.waitForTimeout(6000);
+      // Wait until the requested tier is visible and the page has settled there.
+      const landingDeadline = Date.now() + 30000;
+      let landedSince = 0;
+      while (Date.now() < landingDeadline) {
+        const current = await state(p).catch(() => null);
+        const landed = current && /^\/p\/trump/.test(current.url) && !current.chatOpen &&
+          (current.scrollY > 200 || current.modalTop > 200) &&
+          current.tierTop !== undefined && current.tierTop > -20 && current.tierTop < current.vh &&
+          current.tierSel === "backed_up";
+        if (landed) {
+          if (!landedSince) landedSince = Date.now();
+          else if (Date.now() - landedSince >= 1000) break;
+        } else landedSince = 0;
+        await p.waitForTimeout(200);
+      }
       let s = await state(p);
       check(vp.name + ": Trump question navigates to /p/trump", /^\/p\/trump/.test(s.url), s.url);
       check(vp.name + ": chat panel collapsed on arrival", !s.chatOpen, J(s));
