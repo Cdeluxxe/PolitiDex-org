@@ -25,13 +25,27 @@
     return '<div class="mt-2"><p class="text-xs text-amber-300">Recorded direction conflict</p>' +
       c.existing.map(function (x) { return side('Existing card', x); }).join('') + side('New quote', c.incoming) + '</div>';
   }
+  function setPending(text) {
+    var el = document.getElementById('pipeline-two-count');
+    if (el) el.textContent = text;
+  }
   async function load() {
     var t = await token();
-    if (!t) { root.innerHTML = '<p class="text-steel-300">Sign in as the curator to see the Pipeline Two queue.</p>'; return; }
+    if (!t) { setPending('Count unavailable'); root.innerHTML = '<p class="text-steel-300">Sign in as the curator to see the Pipeline Two queue.</p>'; return; }
     var qs = '?decision=' + encodeURIComponent(state.decision) + (state.lane ? '&lane=' + encodeURIComponent(state.lane) : '') + (state.decision === 'review' ? '&review_status=pending' : '');
     var res = await fetch('/api/admin/pipeline-two' + qs, { headers: { authorization: 'Bearer ' + t } });
-    if (!res.ok) { root.innerHTML = '<p class="text-steel-300">Pipeline Two queue unavailable (' + res.status + ').</p>'; return; }
+    if (!res.ok) { setPending('Count unavailable'); root.innerHTML = '<p class="text-steel-300">Pipeline Two queue unavailable (' + res.status + ').</p>'; return; }
     var body = await res.json();
+    // The API returns totals for every decision and status, beyond the rows shown and whichever filter is open.
+    var pending = 0;
+    if (Array.isArray(body.counts)) {
+      body.counts.forEach(function (c) {
+        if (c && c.decision === 'review' && c.review_status === 'pending' && (!state.lane || c.source_lane === state.lane)) pending += Number(c.n) || 0;
+      });
+    } else if (state.decision === 'review') {
+      pending = (body.rows || []).filter(function (r) { return r.decision === 'review' && r.review_status === 'pending'; }).length;
+    }
+    setPending(pending.toLocaleString('en-US') + ' pending');
     var counts = (body.counts || []).map(function (c) { return esc(c.decision) + ' / ' + esc(c.source_lane) + ': ' + c.n; }).join(' · ');
     var html = '<p class="text-sm text-steel-300 mb-3">' + (counts || 'No Pipeline Two cards yet.') + '</p>';
     html += '<div class="flex flex-wrap gap-2 mb-4">' + ['review', 'attached', 'published', 'rejected', 'duplicate'].map(function (d) {

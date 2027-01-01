@@ -220,6 +220,14 @@
        index.html's head; it is the same three lines minus the
        [data-admin-only] selector, because there is no such element on this
        document and a lock naming nothing is a lock nobody maintains. -->
+  <style id="pdx-admin-layout-css">
+    #admin-room .adm-queue-head { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+    #admin-room #pipeline-two h2 { font-size:22px; line-height:1.2; }
+    #admin-room .adm-count { display:inline-flex; align-items:center; border-radius:999px; padding:3px 10px; background:#f5d77a; color:#0b1424; font-size:13px; font-weight:700; white-space:nowrap; }
+    #admin-room #pipeline-two { padding:12px 0 16px; scroll-margin-top:80px; }
+    #admin-room #pipeline-two-body { overflow-wrap:anywhere; }
+    #admin-room #pipeline-two-body [class~="p-4"] { padding:12px; }
+  </style>
   <style id="pdx-admin-gate-css">
     html:not(.pdx-admin) #system-summary-section,
     html:not(.pdx-admin) #politician-manager,
@@ -398,9 +406,23 @@
        always did, and nothing else on this document reads an id from in here.
        ═════════════════════════════════════════════════════════════════════════ -->
   <template id="pdx-admin-tools">
+  <!-- ADMIN: PIPELINE TWO REVIEW QUEUE
+       Cards the Pipeline Two intake routed to review (borderline confidence,
+       unresolved speaker, summary not good enough, locked ground-truth
+       conflict, issue already covered), plus published / rejected / duplicate
+       lookups, all labeled pipeline_two. Controller: /admin-pipeline-two.js,
+       data: /api/admin/pipeline-two (curator login). -->
+  <section id="pipeline-two" class="py-14 md:py-20 border-b border-white/5" style="display:none; background:linear-gradient(180deg,rgba(10,20,38,0.92) 0%,rgba(5,8,20,0.95) 100%);">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="adm-queue-head"><h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Pipeline Two Review Queue</h2> <span id="pipeline-two-count" class="adm-count" aria-live="polite">Loading…</span></div>
+      <div id="pipeline-two-body" class="mt-4"></div>
+    </div>
+    <script src="/admin-pipeline-two.js"></script>
+  </section>
+
   <!-- ═══════════════════════ ADMIN: SYSTEM SUMMARY ═══════════════════════
-       First thing on the page. Admin order: System Summary → Engine Health →
-       Generator Suggestions → Politician Manager, and that is the whole page. The Database Expansion /
+       After the review queue. Admin order: Review Queue → Alerts → Engines → System Summary → Engine Health →
+       Generator Suggestions → Compass Demand Gaps → Politician Manager. The Database Expansion /
        bulk import tool (AI search, paste-a-list, Suggested Discoveries) was
        removed outright, not collapsed or hidden.
        ───────────────────────────────────────────────────────────────────────── -->
@@ -1020,20 +1042,6 @@
     </div>
   </section>
 
-
-  <!-- ADMIN: PIPELINE TWO REVIEW QUEUE
-       Cards the Pipeline Two intake routed to review (borderline confidence,
-       unresolved speaker, summary not good enough, locked ground-truth
-       conflict, issue already covered), plus published / rejected / duplicate
-       lookups, all labeled pipeline_two. Controller: /admin-pipeline-two.js,
-       data: /api/admin/pipeline-two (curator login). -->
-  <section id="pipeline-two" class="py-14 md:py-20 border-b border-white/5" style="display:none; background:linear-gradient(180deg,rgba(10,20,38,0.92) 0%,rgba(5,8,20,0.95) 100%);">
-    <div class="max-w-6xl mx-auto px-4">
-      <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Pipeline Two Review Queue</h2>
-      <div id="pipeline-two-body" class="mt-4"></div>
-    </div>
-    <script src="/admin-pipeline-two.js"></script>
-  </section>
 
   </template>
 
