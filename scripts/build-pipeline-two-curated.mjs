@@ -15,6 +15,7 @@ const FILES = {
   pairs: "netlify/lib/pipeline-two-curated-pairs.json",
   directions: "netlify/lib/pipeline-two-curated-directions.json",
   evidence: "netlify/lib/pipeline-two-curated-evidence.json",
+  citations: "netlify/lib/pipeline-two-curated-citations.json",
 };
 const slug = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
 
@@ -50,6 +51,8 @@ export function buildCurated(root = ROOT) {
   }
 
   const byPair = new Map();
+  const citationsByPair = new Map();
+  const citationsByCard = new WeakMap();
   for (const [pid, arr] of Object.entries(data)) for (const c of arr) {
     if (!c?.issueKey) continue;
     const k = pid + "|" + c.issueKey;
@@ -57,6 +60,22 @@ export function buildCurated(root = ROOT) {
     const list = byPair.get(k);
     const v = evidenceOf(c);
     if (!list.some((x) => JSON.stringify(x) === JSON.stringify(v))) list.push(v);
+    // Additional citations are used only to avoid attaching the same evidence twice.
+    const extra = citationsByPair.get(k) || [];
+    const add = (url, quote) => {
+      if (!url || !quote) return;
+      const item = [String(url), String(quote)];
+      if (!extra.some((x) => x[0] === item[0] && x[1] === item[1])) extra.push(item);
+    };
+    for (const src of Array.isArray(c.sources) ? c.sources : []) {
+      if (src && typeof src === "object") add(src.url || src.link, src.excerpt || src.quote);
+    }
+    for (const entry of Array.isArray(c.timeline) ? c.timeline : []) {
+      if (entry && typeof entry === "object") add(entry.sourceUrl || entry.url || entry.link, entry.quote || entry.excerpt);
+    }
+    add(v.sourceUrl, c.quote);
+    citationsByCard.set(c, extra.slice());
+    if (extra.length) citationsByPair.set(k, extra);
   }
   if (!byPair.size) throw new Error("no curated stance cards found; refusing to write an empty index");
 
@@ -78,6 +97,12 @@ export function buildCurated(root = ROOT) {
       if (!c?.issueKey) continue;
       const k = id + "|" + c.issueKey;
       if (!byPair.has(k)) byPair.set(k, [evidenceOf(c)]);
+      const original = citationsByCard.get(c);
+      if (original) {
+        const extra = citationsByPair.get(k) || [];
+        for (const item of original) if (!extra.some((x) => x[0] === item[0] && x[1] === item[1])) extra.push(item);
+        citationsByPair.set(k, extra);
+      }
     }
   }
 
@@ -91,7 +116,13 @@ export function buildCurated(root = ROOT) {
   // Every curated card, including agreeing ones, so a later disagreement can
   // record the original. Compact tuples are aligned with the pair list.
   const evidence = pairs.map((p) => byPair.get(p).map((x) => [x.stance, x.quote, x.sourceUrl, x.sourceLabel, x.date]));
-  return { pairs, directions, evidence };
+  const citations = {};
+  for (const k of pairs) {
+    const primary = byPair.get(k);
+    const extra = (citationsByPair.get(k) || []).filter(([u, q]) => !primary.some((e) => e.sourceUrl === u && e.quote === q));
+    if (extra.length) citations[k] = extra;
+  }
+  return { pairs, directions, evidence, citations };
 }
 
 function serialize(data) {
@@ -99,12 +130,14 @@ function serialize(data) {
     pairs: JSON.stringify(data.pairs),
     directions: JSON.stringify({ directions: data.directions }) + "\n",
     evidence: JSON.stringify(data.evidence) + "\n",
+    citations: JSON.stringify(data.citations || {}) + "\n",
   };
 }
 
 function stored(root) {
   const load = (f) => JSON.parse(fs.readFileSync(path.join(root, FILES[f]), "utf8"));
-  return { pairs: load("pairs"), directions: load("directions").directions, evidence: load("evidence") };
+  const citations = fs.existsSync(path.join(root, FILES.citations)) ? load("citations") : {};
+  return { pairs: load("pairs"), directions: load("directions").directions, evidence: load("evidence"), citations };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -139,10 +172,17 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (newIndex < 0) merged.delete(pair);
     else merged.set(pair, { direction: data.directions[newIndex], evidence: data.evidence[newIndex] });
     const pairs = [...merged.keys()].sort();
+    const previous = old.citations || {};
+    const citations = {};
+    for (const p of pairs) {
+      const list = p === pair ? data.citations?.[p] : (Object.keys(previous).length || fs.existsSync(path.join(root, FILES.citations)) ? previous[p] : data.citations?.[p]);
+      if (list?.length) citations[p] = list;
+    }
     data = {
       pairs,
       directions: pairs.map((p) => merged.get(p).direction).join(""),
       evidence: pairs.map((p) => merged.get(p).evidence),
+      citations,
     };
     console.log("refreshed", pair);
   }

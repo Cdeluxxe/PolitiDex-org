@@ -291,5 +291,31 @@ ok(Object.keys(RO.people).length > 500 && Object.values(RO.people).every((p) => 
 eq([ROSTER_ALL.kennedy.district, ROSTER_ALL.jim_jordan.district, ROSTER_ALL.curtis.chamber, ROSTER_ALL.lee.chamber], ["UT03", "OH04", "S", "S"], "the roster: the four hand-checked members");
 ok(JSON.parse(R("package.json")).dependencies.unpdf, "unpdf is a runtime dependency");
 
+// ── 8. the new year before the Clerk publishes its index ────────────────────
+// From 6 PM Central on Dec 31 the UTC year is already the next one, and
+// <next year>FD.zip answers 404 until that year has filings. The House side
+// must keep reading the earlier years instead of failing every House member.
+section("8. new-year index not published yet");
+{
+  const repo8 = memRepo();
+  const { report: base } = await run(repo8, fakeNet());
+  const strip = (m) => JSON.stringify([...m.entries()].map(([k, v]) => [k, { ...v, asOf: null, checked: null }]));
+  const snap8 = strip(repo8.records);
+  const NEW_YEAR = Date.parse("2027-01-01T01:07:00Z"); // 7:07 PM Central, Dec 31
+  const { report: r8, log: log8 } = await run(repo8, fakeNet({ down: { "2027FD.zip": 404 } }), { now: () => NEW_YEAR, years: undefined });
+  ok(log8.some((l) => /House index 2027 not published yet/.test(l)), "new year: the missing 2027 index is logged as not published yet");
+  ok(!log8.some((l) => /FAIL (kennedy|jim_jordan|tom_cole)/.test(l)), "new year: no House member fails");
+  eq([r8.failed, r8.ok], [0, base.ok], "new year: every person still reads");
+  eq(strip(repo8.records), snap8, "new year: the House records keep their trades");
+
+  // A 404 on an earlier year is still an outage.
+  const { log: log8b } = await run(memRepo(), fakeNet({ down: { "2025FD.zip": 404 } }), { now: () => NEW_YEAR, years: undefined });
+  ok(["kennedy", "jim_jordan", "tom_cole"].every((p) => log8b.some((l) => l.startsWith("ptr-trades: FAIL " + p + " — House Clerk index unavailable (House index 2025: HTTP 404)"))), "an earlier year's index missing: every House member still FAILs");
+
+  // The newest year missing when no earlier year could be read is still an outage.
+  const { log: log8c } = await run(memRepo(), fakeNet({ down: { "2025FD.zip": 404 } }), { now: () => NOW, years: [2025] });
+  ok(log8c.some((l) => /^ptr-trades: FAIL kennedy — House Clerk index unavailable/.test(l)), "the only year's index missing: House members FAIL");
+}
+
 console.log(`\n${fail ? "FAIL" : "OK"} — ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

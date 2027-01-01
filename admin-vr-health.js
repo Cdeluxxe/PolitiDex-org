@@ -44,7 +44,12 @@
       '</li>';
   }
 
+  function reportHealth(value, key) {
+    if (typeof window !== 'undefined' && window.pdxAdminLayout) window.pdxAdminLayout.report(key || 'health', value);
+  }
+
   function render(h) {
+    reportHealth(h);
     $('vrh-meta').textContent = (h.ok === false ? '⚠ Problems found' : h.error ? 'Health check unavailable' : '✓ No errors in the voting-record ingest or executive-action jobs') +
       (h.checkedAt ? ' · checked ' + new Date(h.checkedAt).toLocaleString() : '');
 
@@ -94,15 +99,17 @@
     var results = Array.isArray(p.results) ? p.results : [];
     $('vrh-parity').innerHTML = results.length ? '<ul>' + results.map(function (r) {
       var tone = r.status === 'match' ? 'ok' : r.status === 'mismatch' ? 'error' : 'warning';
-      var mm = (r.mismatches || []).map(function (m) {
-        return '<li class="text-xs text-steel-300"><span class="font-700">' + esc(m.field) + (m.count != null ? ' (' + esc(m.count) + ')' : '') + '</span>: stored ' +
-          '<code>' + esc(JSON.stringify(m.stored)) + '</code> · live <code>' + esc(JSON.stringify(m.live)) + '</code></li>';
-      }).join('');
+      var hasDiff = Array.isArray(r.mismatches) && r.mismatches.length > 0;
       return '<li class="py-2 border-b border-white/5"><div class="flex flex-wrap items-center gap-2">' + pill(String(r.status).replace(/_/g, ' '), tone) +
         '<span class="font-condensed text-xs font-700 tracking-wide text-steel-300">' + (r.kind === 'exec' ? 'Executive order' : 'Roll call') + ' · ' + esc(r.item) + '</span></div>' +
-        (mm ? '<ul class="mt-1 ml-2">' + mm + '</ul>' : '') +
         (r.note ? '<div class="text-xs text-steel-500 mt-1">' + esc(r.note) + '</div>' : '') +
-        (r.rawRef ? '<div class="text-xs text-steel-500 mt-1">Raw responses: vr-parity-raw / ' + esc(r.rawRef) + '</div>' : '') +
+        (hasDiff || r.rawRef ? '<details class="adm-raw"><summary>' + (hasDiff ? 'Show differences and raw data (' + r.mismatches.length + ')' : 'Show raw response reference') + '</summary>' +
+          (r.mismatches || []).map(function (m) {
+            return '<div class="mt-2">' + esc(m.field) + (m.count != null ? ' (' + esc(m.count) + ')' : '') +
+              '<pre>Stored: ' + esc(JSON.stringify(m.stored, null, 2)) + '\nLive: ' + esc(JSON.stringify(m.live, null, 2)) + '</pre></div>';
+          }).join('') +
+          (r.rawRef ? '<div class="text-xs text-steel-500 mt-1">Raw responses: vr-parity-raw / ' + esc(r.rawRef) + '</div>' : '') +
+          '</details>' : '') +
         '</li>';
     }).join('') + '</ul>' : empty('The last sample checked no items.');
   }
@@ -112,17 +119,17 @@
   function load() {
     if (!$('vrh-meta')) return; // block not mounted (signed out)
     var user = typeof auth !== 'undefined' && auth ? auth.currentUser : null;
-    if (!user || typeof user.getIdToken !== 'function') { setMeta('Sign in as the curator to load engine health.'); return; }
+    if (!user || typeof user.getIdToken !== 'function') { setMeta('Sign in as the curator to load engine health.'); reportHealth('Sign in as the curator to load engine health.', 'healthError'); return; }
     setMeta('Loading…');
     Promise.resolve(user.getIdToken()).then(function (token) {
       return fetch(API, { headers: { authorization: 'Bearer ' + token }, cache: 'no-store' });
     }).then(function (res) {
-      if (res.status === 401 || res.status === 403) { setMeta('Engine health is for the curator account only.'); return null; }
-      if (!res.ok) { setMeta('Could not load engine health (HTTP ' + res.status + ').'); return null; }
+      if (res.status === 401 || res.status === 403) { setMeta('Engine health is for the curator account only.'); reportHealth('Engine health is for the curator account only.', 'healthError'); return null; }
+      if (!res.ok) { setMeta('Could not load engine health (HTTP ' + res.status + ').'); reportHealth('Could not load engine health (HTTP ' + res.status + ').', 'healthError'); return null; }
       return res.json();
     }).then(function (data) {
       if (data && data.health && $('vrh-meta')) render(data.health);
-    }).catch(function (err) { setMeta('Could not load engine health — ' + (err && err.message || err)); });
+    }).catch(function (err) { var m = 'Could not load engine health — ' + (err && err.message || err); setMeta(m); reportHealth(m, 'healthError'); });
   }
 
   // This script is re-run each time the gate mounts the template, so wire the

@@ -202,12 +202,13 @@ section("4. rendering");
     ok(/Votes through Mar 6, 2025/.test(hThrough) && !/Updated/.test(hThrough), "with no ingest stamp, the header still names the newest vote day");
     ok(!/utah-first|equity/i.test(src.slice(src.indexOf("State legislature votes — display only"))), "no banned wording");
     eq(["Georgia State Representative", "New York State Assembly Member", "Virginia State House Delegate", "UT State Representative", "Nebraska State Senator"].map(S.isStateSeat), [true, true, true, true, true], "state legislature offices pass the gate");
-    eq(["U.S. Senator", "U.S. Representative", "Governor of Utah", "Former Georgia State Representative", "Candidate for State Senate", "Mayor of Atlanta"].map(S.isStateSeat), [false, false, false, false, false, false], "federal and other offices do not");
+    eq(["U.S. Senator", "U.S. Representative", "Governor of Utah", "Former U.S. Senator", "Former Governor of Utah", "Former Candidate for State Senate", "Candidate for State Senate", "Mayor of Atlanta"].map(S.isStateSeat), [false, false, false, false, false, false, false, false], "federal and other offices do not");
+    eq(["Former Georgia State Representative", "Former Delaware State Senator", "Former Oklahoma State Senator"].map(S.isStateSeat), [true, true, true], "former state legislators keep their state voting record");
   }
   const blk = src.slice(src.indexOf("State legislature votes — display only"));
   ok(/SV_RETRY_MS\s*=\s*\[700,\s*2000\]/.test(blk) && /r\.status >= 500 \? again\(\)/.test(blk), "a dropped request or a 5xx is retried twice; a 4xx is not");
   ok(!/IntersectionObserver|requestIdleCallback|addEventListener\('(scroll|touchstart|pointerdown|click)'/.test(blk.slice(0, blk.indexOf("window.PDXStateVotes = {"))
-    .replace(/addEventListener\('click', function \(ev\) \{\s*var b = ev\.target/, "")), "hydration needs no IntersectionObserver, idle callback, scroll or touch");
+    .replace(/addEventListener\('click', function \(ev\) \{[\s\S]*?\n        \}\);/, "")), "hydration needs no IntersectionObserver, idle callback, scroll or touch");
   const pf = readFileSync(join(ROOT, "profiles-full.js")).toString("latin1");
   ok(pf.indexOf("window._renderStateVotes(id, p)") > pf.indexOf("officialRecordSectionHtml(id)"), "the block mounts after the Official Record");
   ok(pf.indexOf("window._pdxInitStateVotes()") > pf.indexOf("window._pdxInitVotingRecord();"), "and hydrates after the voting record");

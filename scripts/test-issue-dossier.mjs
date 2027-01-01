@@ -124,7 +124,9 @@ const ok = (c, m) => { if (c) passed++; else failures.push(m); };
 const eq = (a, b, m) => ok(a === b, `${m} (got ${JSON.stringify(a)}, want ${JSON.stringify(b)})`);
 const has = (s, sub, m) => ok(String(s).includes(sub), `${m} — missing ${JSON.stringify(sub)}`);
 const hasnt = (s, sub, m) => ok(!String(s).includes(sub), `${m} — should not contain ${JSON.stringify(sub)}`);
-const pcts = (s) => (String(s).match(/%/g) || []).length;
+// A bill link encodes the space in "H.R. 9" as %20-style octets (H.R.%209).
+// Those are addresses, not a printed percentage.
+const pcts = (s) => (String(s).replace(/%[0-9A-Fa-f]{2}/g, "").match(/%/g) || []).length;
 
 // ── Seeds: the 🏛️ lane ──────────────────────────────────────────────────────
 // One multi-issue bill and one single-issue bill, seeded the way a completed fetch

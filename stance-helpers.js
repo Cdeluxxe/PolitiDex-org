@@ -2230,8 +2230,10 @@
             : out.clause) + '.';
       } else if (out.token === 'record_uniform_thin') {
         var word = (out.lead === 'opposes') ? 'cut against it' : 'advanced it';
-        out.clause = (out.judged === 2 ? 'both' : 'all ' + out.judged) + ' ' + word;
-        out.summary = (out.judged === 2 ? 'Both' : 'All ' + out.judged) + ' recorded ' +
+        out.clause = out.judged === 1 ? 'it ' + word :
+          (out.judged === 2 ? 'both' : 'all ' + out.judged) + ' ' + word;
+        out.summary = out.judged === 1 ? 'The 1 recorded ' + many + ' on ' + subj + ' ' + word + '.' :
+          (out.judged === 2 ? 'Both' : 'All ' + out.judged) + ' recorded ' +
           many + ' on ' + subj + ' ' + word + '.';
       } else if (out.token === 'record_split_deep') {
         // BOTH COUNTS, AND NOTHING ELSE. The larger side is named first because

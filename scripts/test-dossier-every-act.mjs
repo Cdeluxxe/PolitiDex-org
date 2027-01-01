@@ -141,7 +141,10 @@ function seed(extra) {
   const out = BILLS.map(([n, t]) => vote(KEY, "yea", n, t));
   out.push(vote(KEY, "not_voting", ABSENT[0], ABSENT[1]));
   (extra || []).forEach((v) => out.push(v));
-  FILLER.slice(0, 2).forEach((k) => {
+  // One filler issue, not two. The Dec 26 brief prints at most two strongest
+  // patterns, and two 12-vote filler issues pushed this five-act row into
+  // "1 more in the topic tree below", so the brief tally could not be read.
+  FILLER.slice(0, 1).forEach((k) => {
     for (let j = 0; j < MEMBER_FLOOR; j++) out.push(vote(k, "yea"));
   });
   return out;
@@ -246,13 +249,13 @@ section("2 · 4 advancing · 1 no side · 5 listed — on both surfaces");
     "the absence is still filed as 'no direction mapped' — the clerk recorded it perfectly well");
   eq(A.split.held, 0, "the fixture holds nothing unscorable");
   eq(A.split.directional, 4, "the directional denominator is not the two sides");
-  eq(A.CS.ledger.splitSay(A.split), "4 advancing · 1 no side",
+  eq(A.CS.ledger.splitSay(A.split), "4 advancing · 1 neutral",
     "the chip-length split does not carry all three integers");
 
   const head = dosHead(A.dossier);
   has(head, "5 votes listed here", "the closed face does not lead with the row count");
   has(head, "4 advancing", "the closed face does not carry the advancing count");
-  has(head, "1 no side", "the closed face does not account for the act that took no side");
+  has(head, "1 neutral", "the closed face does not account for the act that took no side");
   lacks(head, "3 advancing", "the closed face is still short an advancing act");
   lacks(head, "4 votes listed here", "the closed face is still short a card");
 
@@ -263,9 +266,11 @@ section("2 · 4 advancing · 1 no side · 5 listed — on both surfaces");
   const br = briefRow(A.brief);
   must(br, "the fixture's issue row did not render in the brief");
   const brt = txt(br);
-  has(brt, "4 advanced", "the brief's tally lost a Yea");
-  has(brt, "0 against", "the brief's tally invented an opposing act");
-  has(brt, "1 no side", "the brief does not disclose the leftover");
+  // The chip now prints the inventory ("5 votes on 5 bills") and names the
+  // leftover "neutral" (#1965), instead of "4 advanced · 0 against · 1 no side".
+  has(brt, "5 votes on 5 bills", "the brief's tally lost the five acts on file");
+  lacks(brt, "against", "the brief's tally invented an opposing act");
+  has(brt, "1 neutral", "the brief does not disclose the leftover");
   // The sentence form accounts for the leftover in words, without calling it a vote.
   const line = A.CS.ledger.splitLine(A.split, KEY);
   has(line, "4 advance it", "the sentence lost the judged count");

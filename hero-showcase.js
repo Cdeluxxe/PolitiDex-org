@@ -183,10 +183,16 @@
     try { var VR = window.PDXVotingRecord; if (VR && typeof VR.billFocusLens === 'function') return VR.billFocusLens() || 'all'; } catch (e) {}
     return 'all';
   }
-  function liveRead(pid) {
+  var figCache = {};
+  function cacheKey(pid) { return pid + '||' + lensTag(); }
+  // Both caches follow the same data epoch, whichever one is read first.
+  function syncCacheEpoch() {
     var ep = dataEpoch();
-    if (ep !== readEpoch) { readCache = {}; readEpoch = ep; }
-    var rk = pid + '||' + lensTag();
+    if (ep !== readEpoch) { readCache = {}; figCache = {}; readEpoch = ep; }
+  }
+  function liveRead(pid) {
+    syncCacheEpoch();
+    var rk = cacheKey(pid);
     if (Object.prototype.hasOwnProperty.call(readCache, rk)) return readCache[rk];
     var d = null;
     try {
@@ -204,11 +210,9 @@
   // ⚖️ section print, so this card prints that object and composes nothing, and
   // `fig.ready` withholds the percentage until the ledger under it stops growing
   // (figureOf(), word-action.js). Keyed and dropped on the read cache's epoch.
-  var figCache = {};
   function liveFig(pid) {
-    var ep = dataEpoch();
-    if (ep !== readEpoch) { readCache = {}; figCache = {}; readEpoch = ep; }
-    var fk = pid + '||' + lensTag();
+    syncCacheEpoch();
+    var fk = cacheKey(pid);
     if (Object.prototype.hasOwnProperty.call(figCache, fk)) return figCache[fk];
     var f = null;
     try {
@@ -225,8 +229,13 @@
   // load — seven of them recomputing an answer nothing had touched.
   function dropRead(pid) {
     if (!pid) { bustReads(); return; }
-    delete readCache[pid];
-    delete figCache[pid];
+    // Drop this member's entries under every lens, keeping other members cached.
+    var prefix = pid + '||';
+    [readCache, figCache].forEach(function (cache) {
+      Object.keys(cache).forEach(function (k) {
+        if (k.indexOf(prefix) === 0) delete cache[k];
+      });
+    });
   }
 
   // ── CARD · PDXProfileCard's output, in HTML instead of on a canvas ──

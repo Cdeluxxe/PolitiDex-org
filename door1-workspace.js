@@ -3195,7 +3195,7 @@
       (miss
         ? '<p class="d1-seek-miss" role="status">The register carries no key for “' + esc(miss) +
           '”. Nothing was approximated — try a key, its label, or pick from the list.</p>'
-        : '<p class="d1-seek-h">Every tracked key sits under one of the thirteen. Opening one by name ' +
+        : '<p class="d1-seek-h">Every tracked key sits under one of the fourteen. Opening one by name ' +
           'commits that exact key and names the family it belongs to.</p>') +
     '</form>';
   }

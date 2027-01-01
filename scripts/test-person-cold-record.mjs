@@ -143,6 +143,39 @@ function boot(opts) {
   return win;
 }
 
+
+// Dec 26 2026 balanced brief: Strongest patterns prints up to 2 record-supports
+// and Record opposes prints up to 2 record-opposes, then "N more in the topic
+// tree below." A characterised pattern past that cap is not missing; it is the
+// one the brief says is in the topic tree. Anything inside the cap still has
+// to be printed.
+function briefSideOf(x) {
+  if (!x) return "sup";
+  const a = x.advances, o = x.opposes;
+  if (typeof a === "number" && typeof o === "number" && a !== o) return o > a ? "opp" : "sup";
+  if (/oppos|against/i.test(String(x.patLabel || ""))) return "opp";
+  return "sup";
+}
+function characterisedBriefMisses(sh, html) {
+  const t = txt(html);
+  const all = (sh && (sh.topsAll || sh.tops)) || [];
+  const rank = { sup: 0, opp: 0 };
+  const shown = new Set();
+  for (const x of all) {
+    const side = briefSideOf(x);
+    if (rank[side] < 2) shown.add(x.label);
+    rank[side]++;
+  }
+  const more = /topic tree below/.test(t);
+  const missing = [];
+  for (const top of (sh.tops || [])) {
+    if (t.includes(top.label)) continue;
+    if (!shown.has(top.label) && more) continue;
+    missing.push(top.label);
+  }
+  return missing;
+}
+
 const txt = (h) => String(h || "").replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 const brief = (win, pid) => {
   try { return win.PDXWordAction.briefHtml(pid, win.CMP_DATA[pid]) || ""; } catch (e) { return "THREW: " + e.message; }
@@ -390,6 +423,7 @@ section("4 · five real seconds of delayed fetch");
   must(ROWS.length === 3, "the snapshot serves fewer than three record lines for steven_lund");
 
   let fetchStarted = 0, fetchDone = 0;
+  const fetchUrls = [];
   const DELAY = 5000;
   const win = boot({
     path: "/p/steven_lund",
@@ -398,6 +432,7 @@ section("4 · five real seconds of delayed fetch");
     realTimers: true,
     fetch: (url) => {
       fetchStarted++;
+      fetchUrls.push(String(url));
       return new Promise((res) => setTimeout(() => {
         fetchDone++;
         res({ ok: true, status: 200, json: () => Promise.resolve({ items: items, counts: { votes: items.length } }) });
@@ -419,7 +454,9 @@ section("4 · five real seconds of delayed fetch");
 
   const t0 = Date.now();
   const inflight = win.PDXVotingRecord.fetchMember("steven_lund", { pageSize: 100 });
-  eq(fetchStarted, 1, "exactly one /member/:id request went out");
+  const memberReqs = () => fetchUrls.filter((u) => u.includes("/api/voting-record/member/"));
+  const statedReqs = () => fetchUrls.filter((u) => u.includes("/api/stated-positions"));
+  eq(memberReqs().length, 1, "exactly one /member/:id request went out");
 
   // THE FIRST MOUNTED BRIEF. This is the frame the report was about.
   const first = brief(win, "steven_lund");
@@ -467,17 +504,22 @@ section("4 · five real seconds of delayed fetch");
   has(settled, "issues on the formal record", "the settled brief prints the engine's own count line");
   has(settled, "Strongest patterns", "…and the engine's own ranking");
   const t = txt(settled);
-  const orphans = [];
-  for (const top of sh.tops) {
-    if (!t.includes(top.label)) orphans.push(top.label);
-  }
-  eq(orphans, [], "every characterised pattern the engine holds is printed in the settled brief");
+  const orphans = characterisedBriefMisses(sh, settled);
+  eq(orphans, [], "every characterised pattern the balanced brief prints is in the settled brief");
   ok(sh.tops.length > 0, `…and there were ${sh.tops.length} of them to print`);
 
   // NO SECOND REQUEST. Requirement 5: one /member/:id in flight, and the answer
   // that landed is not re-asked for.
   win.PDXVotingRecord.fetchMember("steven_lund", { pageSize: 100 });
-  eq(fetchStarted, 1, "a second caller is served the same promise — still one request");
+  // One request per endpoint. The person file also asks /api/stated-positions
+  // once, for this pid plus its alias forms, because the API returns cards under
+  // the id they were stored with. That is a different endpoint, not a second
+  // member read. A later pageSize=100 caller is served from the pageSize=1000
+  // read already in hand.
+  eq(memberReqs().length, 1, "a second caller is served the same member read — still one /member/:id request");
+  eq(statedReqs().length, 1, "the person file asks /api/stated-positions once");
+  eq(fetchUrls.filter((u) => !u.includes("/api/voting-record/member/") && !u.includes("/api/stated-positions")).length, 0,
+    "cold boot asked no other endpoint: " + JSON.stringify(fetchUrls));
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -520,8 +562,8 @@ section("5 · the empty file is still empty");
     hasnt(h, EMPTY, `${pid}: settles without the empty-file letterhead`);
     hasnt(h, "still loading", `${pid}: …and without a wait`);
     has(h, "Strongest patterns", `${pid}: …into a characterised brief`);
-    const missing = sh.tops.filter((x) => !txt(h).includes(x.label)).map((x) => x.label);
-    eq(missing, [], `${pid}: …printing every characterised pattern the engine holds`);
+    const missing = characterisedBriefMisses(sh, h);
+    eq(missing, [], `${pid}: …printing every characterised pattern the balanced brief prints`);
   }
 }
 
@@ -546,7 +588,13 @@ section("6 · Direction Match and the floors did not move");
     const B = boot({});
     // Same hold: a bare boot's first brief starts the pipeline fetch and waits on
     // it. Let that fetch settle so the comparison is of the settled briefs.
+    // Both twins start the stated-positions fetch on the first brief and hold
+    // until it settles. Settle both before comparing, or the twin that was
+    // left waiting still says "still loading" while the settled twin has moved
+    // on, and identical code looks like a changed brief.
+    try { if (typeof A.PDXWordAction.pipelineHold === "function") A.PDXWordAction.pipelineHold(); } catch (e) {}
     try { if (typeof B.PDXWordAction.pipelineHold === "function") B.PDXWordAction.pipelineHold(); } catch (e) {}
+    await new Promise((r) => setImmediate(r));
     await new Promise((r) => setImmediate(r));
     const pids = Object.keys(B.CMP_DATA);
     ok(pids.length > 700, `both twins booted the roster (${pids.length} ids)`);

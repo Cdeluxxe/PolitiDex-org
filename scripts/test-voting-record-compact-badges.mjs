@@ -49,7 +49,8 @@ check('1a: door1-workspace.js uses "Affects this topic 1 way" / "Affects this to
 check('1b: issue-file.js uses "Affects this topic 1 way" / "Affects this topic N ways" and explicit Neutral pill', () => {
   assert.ok(ifSrc.includes("'Affects this topic 1 way'"));
   assert.ok(ifSrc.includes("'Affects this topic ' + tn + ' ways'") || ifSrc.includes("'Affects this topic ' + htn + ' ways'"));
-  assert.ok(ifSrc.includes('class="pdxif-dir is-neutral"'));
+  // An unrated bill has no direction on file, so it gets no Neutral pill.
+  assert.ok(!ifSrc.includes('data-pdx-dir="neutral"'));
   assert.ok(ifCss.includes('.pdxif-dir.is-neutral'));
 });
 

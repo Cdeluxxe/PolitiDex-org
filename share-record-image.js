@@ -452,8 +452,6 @@
     var m = /^Establishing the congressional budget for the United States Government for fiscal year (\d{4})/i.exec(clean(t));
     return m ? 'FY' + m[1] + ' budget resolution' : clean(t);
   }
-  // The profile page's own words for the two directions (profiles-full.js VMAP).
-  var TOPIC_WORD = { consistent: 'Aligns', contradicts: 'Cuts against' };
   // Roll-call votes only (a co-sponsorship is not a vote). One entry per bill and direction:
   // a bill has many roll calls (motions, amendments, passage), so each is counted, and the row
   // shows its latest recorded vote on the bill itself, falling back to the latest procedural one.
@@ -1833,7 +1831,7 @@
         return panel(y0, { rgb: VIOLET.rgb, accent: VIOLET.accent, ink: VIOLET.ink, icon: 'ballot', label: 'VOTES ON THIS TOPIC' }, function (ty0) {
           // The profile page's own verdict colours (app.css .sag-verdict) on the two counts.
           var px = ix;
-          [['consistent', 'Aligns: ' + tv.backs], ['contradicts', 'Contradicts: ' + tv.cuts]].forEach(function (c) {
+          [['consistent', 'Backs it up: ' + tv.backs], ['contradicts', 'Contradicts: ' + tv.cuts]].forEach(function (c) {
             var V = VERDICT[c[0]], f = '700 30px ' + COND, w = measure(c[1], f) + 0.6 * c[1].length + 56;
             ops.push({ op: 'pill', x: px, y: ty0, w: w, h: 46, fill: V.fill, line: V.line, lw: 2 });
             ops.push({ op: 'dot', x: px + 24, y: ty0 + 23, r: 7, fill: V.solid });
@@ -1848,7 +1846,7 @@
           ty0 += nl.lines.length * 30 + 10;
           var identW = 0;
           tv.rows.forEach(function (r) { identW = Math.max(identW, measure(r.ident, '700 30px ' + COND) + r.ident.length + 22); });
-          [['consistent', 'Aligns'], ['contradicts', 'Contradicts']].forEach(function (g) {
+          [['consistent', 'Backs it up'], ['contradicts', 'Contradicts']].forEach(function (g) {
             var rs = tv.rows.filter(function (r) { return r.verdict === g[0]; });
             if (!rs.length) return;
             var V = VERDICT[g[0]];

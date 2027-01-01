@@ -3589,7 +3589,7 @@
       var m = 0;
       try { m = (typeof D.issueMeasures === 'function' ? (D.issueMeasures(key) || []) : []).length; } catch (e) { m = 0; }
       var lens = keyIsBundle
-        ? esc(key) + ' · one of the thirteen' + (inside ? ' · ' + inside + ' keys inside it' : '')
+        ? esc(key) + ' · one of the fourteen' + (inside ? ' · ' + inside + ' keys inside it' : '')
         : esc(key) + (parent ? ' · inside ' + esc(parent) : ' · in none of the fourteen bundles');
       var say = keyIsBundle
         ? 'A bundle, not a single key. The desk opens its inventory and the keys ' +
@@ -4209,7 +4209,10 @@
 
       var terms = q.split(/\s+/).filter(Boolean);
       var LIM = 30; // rank deep enough to power "See more"; the cap of 6 is applied per category
-      var pols = rank(data.people, q, terms, LIM, curCtx);
+      // Rank every matching person, then apply the formal/name order, then keep LIM.
+      // Slicing first dropped a deep record such as Senator Mike Lee for "lee",
+      // because more than 30 names that start with Lee tied ahead of him alphabetically.
+      var pols = rank(data.people, q, terms, Infinity, curCtx);
       var sts  = rank(data.stances || [], q, terms, LIM, curCtx);
       var bls  = rank(finishedWordBills(data.bills || [], terms), q, terms, LIM, curCtx);
       // Three lists where there was one. Both modes are ranked on every paint,
@@ -4260,6 +4263,11 @@
       // group the lane's one promise still holds. It is a different group, not a
       // different rule.
       if (formal && polsAlso.length) polsAlso = recordFirst(polsAlso, q, terms);
+      // The ranked people list stays capped at LIM after the record order, so
+      // "See more" still has a bounded list and a deeper record is not cut
+      // before that order runs.
+      if (pols.length > LIM) pols = pols.slice(0, LIM);
+      if (polsAlso.length > LIM) polsAlso = polsAlso.slice(0, LIM);
       // AND A CITATION LEADS THE WHOLE LANE. "H.B. 400" is the name of a
       // document, so the document answers — above the roster, not ninth behind
       // eight legislators whose bios happen to contain the digits. `citeLead` is

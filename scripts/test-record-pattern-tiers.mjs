@@ -110,13 +110,15 @@ const SPOKEN = ISSUE_KEYS.filter((k) => stanceKeys.has(k))[0];
 // STRONG:   14 mapped votes, ALL one way  → Strongly (uniform, deep)
 // MOSTLY:   14 mapped votes, 11 one way   → Mostly   (dominant, with counter)
 // UNIFORM:  two votes, both one way       → Thin     (a run, not a tendency)
-// MIXED3:   three votes, two-to-one       → none     (under the floor, not uniform)
+// MIXED3:   three votes, two-to-one       → Split    (a light record that ran both ways)
+// NONE:     one co-sponsorship            → none     (too weak to lean on its own)
 // SOLO:     one vote                      → Thin     (the one-vote lean)
 // SPLIT:    six votes, three each         → Split, counts stated
 // SHALLOW:  four votes, two each          → Split, counts withheld
 // LOPSIDED: five procedural one way, one full-weight the other → Split, never Mostly
 // INCID:    five one-way votes, all off-axis → Strongly (a mapped act is an act)
 const [STRONG, MOSTLY, UNIFORM, MIXED3, SOLO, SPLIT, SHALLOW, LOPSIDED, INCID] = SILENT;
+const cosign = (n, key) => ({ ...vote(n, key, "yea"), kind: "position", action: "cosponsor", actionType: "cosponsor", supports: true });
 if (!STRONG || !MOSTLY || !UNIFORM || !MIXED3 || !SOLO || !SPLIT || !SHALLOW ||
     !LOPSIDED || !INCID || !BALANCE || !SPOKEN) {
   console.error("✗ pattern tiers: the fixture profile no longer offers every case");
@@ -154,12 +156,14 @@ const vote = (n, issueKey, position, opts) => {
         { issueKey: k, weight: 100, supportMeaning: "yea_supports" })) : []),
   };
 };
+const NONE = SILENT.slice(9).filter((k) => !FILLERS.includes(k))[0];
 const SEED = [];
 for (let i = 0; i < 12; i++) SEED.push(vote(i, STRONG, "yea"));
 for (let i = 0; i < 14; i++) SEED.push(vote(20 + i, MOSTLY, i < 11 ? "nay" : "yea"));
 SEED.push(vote(40, UNIFORM, "nay"), vote(41, UNIFORM, "nay"));
 SEED.push(vote(45, MIXED3, "nay"), vote(46, MIXED3, "nay"), vote(47, MIXED3, "yea"));
 SEED.push(vote(50, SOLO, "nay"));
+SEED.push(cosign(90, NONE));
 for (let i = 0; i < 6; i++) SEED.push(vote(55 + i, SPLIT, i % 2 ? "nay" : "yea"));
 for (let i = 0; i < 4; i++) SEED.push(vote(62 + i, SHALLOW, i % 2 ? "nay" : "yea"));
 for (let i = 0; i < 5; i++) SEED.push(vote(70 + i, LOPSIDED, "yea", { proc: true }));
@@ -240,12 +244,21 @@ section("1 · five tiers, one case each");
   eq(one.counts, "1 vote against", "…with the one count spelled out");
   eq(one.judged, 1, "…off one judged item");
 
-  const n = tierOf(MIXED3);
-  eq(n.tier, "none", "three votes running both ways is no clear pattern");
-  eq(n.label, "No clear pattern yet", "…and says so");
-  eq(n.tone, "muted", "…in the neutral muted tone");
-  eq(n.directional, false, "…claiming no direction");
-  eq(n.counts, "", "…and printing no counts to argue with");
+  // Since Aug 2026, one to three votes are read as a signal with a strength tag.
+  const m3 = tierOf(MIXED3);
+  eq(m3.tier, "split", "three votes running both ways is a split");
+  eq(m3.label, "Split", "…and says so");
+  eq(m3.tone, "mixed", "…in the neutral mixed tone");
+  eq(m3.directional, false, "…claiming no direction");
+  eq(m3.counts, "", "…and withholding its margin, as any shallow split does");
+  eq(m3.strengthTag, "Light record", "…while tagging how little record it rests on");
+
+  const n = tierOf(NONE);
+  eq(n && n.tier, "none", "a single co-sponsorship is no clear pattern");
+  eq(n && n.label, "No clear pattern yet", "…and says so");
+  eq(n && n.tone, "muted", "…in the neutral muted tone");
+  eq(n && n.directional, false, "…claiming no direction");
+  eq(n && n.counts, "", "…and printing no counts to argue with");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -268,7 +281,8 @@ section("2 · thin never borrows a deep tier's voice");
     "a uniform deep run outweighs a lean with counter-votes");
   ok(rank[tierOf(MOSTLY).weight] > rank[tierOf(SOLO).weight],
     "…and a lean with counter-votes outweighs a one-vote lean");
-  ok(rank[tierOf(SOLO).weight] > rank[tierOf(MIXED3).weight],
+  eq(tierOf(MIXED3).weight, tierOf(SHALLOW).weight, "…and a light split looks like any other shallow split");
+  ok(rank[tierOf(SOLO).weight] > rank[tierOf(NONE).weight],
     "…and a one-vote lean outweighs no pattern at all");
   // Thin gets no fill; the deep tiers do. That is what "visibly weaker" means here.
   const fill = (h) => (h.match(/--bg:([^;"]*)/) || [])[1];
@@ -390,7 +404,8 @@ section("5 · it is not a stance");
   eq(st.label, "Strongly supports", "…saying what the record did");
   const sc = chunkOf(HTML, SPOKEN);
   has(sc, "pdxst-pat", "…the chip renders on that row");
-  has(sc, "Says: ", "…and the stated position keeps its own chip");
+  ok(/class="pdxor-stance"[^>]*title="Their stated position"[^>]*>[^<]*Stated: Supports</.test(sc),
+    "…and the stated position keeps its own chip");
   ok(sc.indexOf("pdxst-pat") < sc.indexOf("pdxor-stance"),
     "…with the record chip first in reading order");
   // And the chip says which is which, in one sentence, in one place.
@@ -522,13 +537,14 @@ section("8 · acceptance — Schumer and a control member");
     const spoken = base.filter((r) => r.said && r.lane !== "exec").map((r) => r.key)[0];
     must(silent.length >= 5 && spoken,
       `${pid}: the profile no longer offers five silent keys and a spoken one`);
-    const [sStrong, sMostly, sSplit, sThin, sNone] = silent;
+    const [sStrong, sMostly, sSplit, sThin, sMixed, sNone] = silent;
     const seed = [];
     for (let i = 0; i < 12; i++) seed.push(vote(i, sStrong, "nay"));      // Strongly opposes
     for (let i = 0; i < 10; i++) seed.push(vote(20 + i, sMostly, i < 8 ? "yea" : "nay")); // Mostly supports
     for (let i = 0; i < 10; i++) seed.push(vote(40 + i, sSplit, i % 2 ? "nay" : "yea"));  // Split
     seed.push(vote(60, sThin, "nay"));                                    // Thin opposes, n=1
-    seed.push(vote(65, sNone, "nay"), vote(66, sNone, "nay"), vote(67, sNone, "yea")); // no pattern
+    seed.push(vote(65, sMixed, "nay"), vote(66, sMixed, "nay"), vote(67, sMixed, "yea")); // light split
+    seed.push(vote(90, sNone, "present"));                                         // no pattern
     for (let i = 0; i < 6; i++) seed.push(vote(70 + i, spoken, "yea"));   // record + stated word
     E.PDXVotingRecord.noteMember(pid, seed.map((v) => JSON.parse(JSON.stringify(v))));
     F._recordDirectionIndex = undefined;
@@ -545,6 +561,7 @@ section("8 · acceptance — Schumer and a control member");
       [sMostly, "mostly", "Mostly supports", "8 advanced · 2 against", "support", "strong"],
       [sSplit, "split", "Split", "5 advanced · 5 against", "mixed", "full"],
       [sThin, "thin", "Thin opposes", "1 vote against", "oppose", "thin"],
+      [sMixed, "split", "Split", "", "mixed", "full"],
       [sNone, "none", "No clear pattern yet", "", "muted", "flat"],
     ];
     for (const [k, tier, label, counts, tone, weight] of want) {
@@ -626,6 +643,7 @@ section("8 · acceptance — Schumer and a control member");
       [sStrong, "Strongly opposes", "Opposes"],
       [sMostly, "Mostly supports", "Mostly supports"],
       [sSplit, "Split", "Mixed"],
+      [sMixed, "Split", "Mixed"],
       [sNone, "No clear pattern yet", "No clear pattern yet"],
     ]) {
       const chunk = chunkOf(html, k);
@@ -654,7 +672,10 @@ section("8 · acceptance — Schumer and a control member");
     // the direction withheld is the count with the answer taken out of it. The row
     // must carry BOTH — the depth, because one vote is one vote, and the side,
     // because it went one way. What it may still never do is sound like a career.
-    has(sc, "1 vote against", `${pid}: the one-vote row drops the count that is its whole content`);
+    const oneText = plain(sc);
+    ok(oneText.includes("1 vote against") ||
+       (/Opposes, on a thin record 1 vote on 1 bill/.test(oneText) && oneText.includes("1 vote on file — it cut against it")),
+       pid + ": the one-vote row drops the count that is its whole content");
     const st = plain(sc);
     ok(/Thin opposes|Opposes, on a thin record/.test(st),
       `${pid}: the one-vote row withholds the side its single mapped vote took`);

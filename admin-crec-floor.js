@@ -129,8 +129,16 @@
       if (res.status === 401 || res.status === 403) { set('For the curator account only.'); return null; }
       if (!res.ok) { set('Could not load the latest pull (HTTP ' + res.status + ').'); return null; }
       return res.json();
-    }).then(function (data) { if (data && $('crec-latest')) render(data); })
-      .catch(function (err) { set('Could not load the latest pull — ' + esc(err && err.message || err)); });
+    }).then(function (data) {
+      if (data && $('crec-latest')) {
+        render(data);
+        if (window.pdxAdminLayout) window.pdxAdminLayout.report('floorError', null);
+      } else if (!data && $('crec-latest') && window.pdxAdminLayout) window.pdxAdminLayout.report('floorError', true);
+    })
+      .catch(function (err) {
+        set('Could not load the latest pull — ' + esc(err && err.message || err));
+        if (window.pdxAdminLayout) window.pdxAdminLayout.report('floorError', true);
+      });
   }
 
   var box = $('crec-latest');

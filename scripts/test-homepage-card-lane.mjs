@@ -616,7 +616,12 @@ section("9 · twin boot — the six showcase cards say what HEAD said");
   // The rotation's first six, as scripts/gen-hero-showcase.mjs writes them. The
   // ground-truth stated positions pass (Nov 2026) gave Talarico and Massie enough
   // stated positions to move up the rotation, so they now open it after Trump.
-  const SHOWCASE = ["trump", "james_talarico", "massie", "bennie_thompson", "lee", "jayapal"];
+  // Read live from the generated invitation list rather than pinned names: the list is
+  // rebuilt whenever the most-talked-about ranking refreshes (e.g. #2039, Dec 30, 2026),
+  // and scripts/test-hero-showcase.mjs gates that the file matches the generator's rules.
+  const SHOWCASE = JSON.parse(R("hero-showcase-data.js").slice(
+    R("hero-showcase-data.js").indexOf("["), R("hero-showcase-data.js").lastIndexOf("]") + 1))
+    .slice(0, 6).map((c) => c.pid);
   let headSrc = null;
   try {
     headSrc = FILES.map((f) => [f, execFileSync("git", ["show", `HEAD:${f}`],
