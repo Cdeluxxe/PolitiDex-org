@@ -539,6 +539,13 @@
       "note": "Guest piece (locker-guest-v1): reposted on their site but written by someone else (byline: Zachariah Hughes), and the excerpt is not a quote attributed to them. Not their words. Kept in the Locker, not deleted.",
       "by": "locker-guest-v1 review",
       "date": "2026-12-16"
+    },
+    {
+      "key": "garbarino/gov_services/d0e623adaf3695bb.json",
+      "status": "hidden",
+      "note": "Misfiled: the source only denies an accusation about Medicaid and states no position on government services or Medicaid. Withdrawn with the owner's approval; the government services card now cites the TSA hearing.",
+      "by": "manual review",
+      "date": "2027-01-01"
     }
   ]
 }
