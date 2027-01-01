@@ -90,6 +90,19 @@ function explicit(obj, field) {
   return null;
 }
 
+// Descriptions may contain quoted passages written about the politician by
+// their office. Keep the wording, but remove the quotation marks around it.
+export function plainDescription(v, name) {
+  const whole = clean(v);
+  if (describesPerson(whole, name) && quotedContent(whole)) return quotedContent(whole);
+  return whole
+    .replace(/“([^”]+)(?:”|$)|"([^"]+)(?:"|$)/g, (match, curly, straight) => {
+      const inner = curly ?? straight ?? "";
+      return describesPerson(inner, name) ? inner : match;
+    })
+    .trim();
+}
+
 // Decide from the current record whether it carries the politician's own words.
 // When the source data replaces a summary with a verbatim quote, the next
 // generated shard marks that entry as a quote automatically.

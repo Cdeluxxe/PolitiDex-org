@@ -152,6 +152,9 @@ check(() => {
   assert.equal(format.verbatimFrom({ text: "We will cut taxes.", verbatim: true }, "text", "Mike Lee"), "We will cut taxes.");
   assert.equal(format.verbatimFrom({ text: "“We will cut taxes.”", verbatim: false }, "text", "Mike Lee"), "");
 
+  assert.equal(format.plainDescription('The press release states: "Today, Senator Mike Lee introduced the bill."', "Mike Lee"), "The press release states: Today, Senator Mike Lee introduced the bill.");
+  assert.equal(format.plainDescription('Called the law a "trick".', "Mike Lee"), 'Called the law a "trick".');
+
   const html = renderer.personSummary({
     stances: [
       { k: "a", h: "A", q: "We will cut taxes.", vq: 1 },

@@ -17,7 +17,7 @@
 //   node scripts/gen-seo-crawl.mjs --check
 
 import { STANCE_FILES } from "./stance-bundle-files.mjs";
-import { clip, clean, quotedContent, verbatimFrom, voteTitle } from "./seo-crawl-format.mjs";
+import { clip, clean, plainDescription, quotedContent, verbatimFrom, voteTitle } from "./seo-crawl-format.mjs";
 import { existsSync, readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -107,7 +107,7 @@ function stanceCard(s, name = "") {
 
   // Not verbatim: keep the card's description, without adding quotation marks.
   // If the stored text was wrapped in quotes but describes the person, unwrap it.
-  const body = spoken || quotedContent(quote) || quote;
+  const body = spoken || plainDescription(quote, name);
   for (const src of sources) {
     if (url && date) break;
     if (!src) continue;
