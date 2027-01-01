@@ -30,6 +30,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { addPwa } from "./pwa-build.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const tag = "build-assets";
@@ -72,6 +73,7 @@ function assetFile(urlPath) {
 async function main() {
   const { transform } = await import("esbuild");
   const pages = htmlFiles(root);
+  addPwa(root, pages);
 
   // 1. Find every local asset an HTML tag loads.
   const wanted = new Set();
