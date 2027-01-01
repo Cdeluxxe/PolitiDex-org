@@ -50,6 +50,35 @@ export function dbStore(db) {
           RETURNING id`));
         return { inserted: retried.length > 0, id: retried[0]?.id ?? null };
       }
+      const recoveryConflict = ["published", "attached", "review"].includes(r.decision)
+        ? sql`
+        ON CONFLICT (card_hash) DO UPDATE
+        SET decision = EXCLUDED.decision, reasons = EXCLUDED.reasons, gates = EXCLUDED.gates,
+            speaker = EXCLUDED.speaker, summary = EXCLUDED.summary, confidence = EXCLUDED.confidence,
+            ground_truth = EXCLUDED.ground_truth, conflict = EXCLUDED.conflict,
+            batch = EXCLUDED.batch, updated_at = now()
+        WHERE pdx_pipeline_two_intake.pipeline_label = 'pipeline_two'
+          AND pdx_pipeline_two_intake.decision = 'duplicate'
+          AND pdx_pipeline_two_intake.review_status = 'pending'
+          AND pdx_pipeline_two_intake.reviewed_by IS NULL
+          AND pdx_pipeline_two_intake.reviewed_at IS NULL
+          AND pdx_pipeline_two_intake.review_note IS NULL
+          AND pdx_pipeline_two_intake.stated_position_id IS NULL
+          AND pdx_pipeline_two_intake.politician_id = EXCLUDED.politician_id
+          AND pdx_pipeline_two_intake.issue_key = EXCLUDED.issue_key
+          AND pdx_pipeline_two_intake.stance = EXCLUDED.stance
+          AND EXCLUDED.decision IN ('published', 'attached', 'review')
+          AND pdx_pipeline_two_intake.reasons IN (
+            '["already a live card from the same source"]'::jsonb,
+            '["already taken in by Pipeline Two from the same source"]'::jsonb,
+            '["duplicate within this batch (same person, key and source)"]'::jsonb,
+            '["the existing card already cites this source and quote"]'::jsonb
+          )
+`
+        : sql`ON CONFLICT (card_hash) DO NOTHING`;
+      // Preserve existing intake rows, except unreviewed duplicates discarded by
+      // the former source-only or fuzzy rules. A resend must pass today's gates
+      // before that old duplicate can become supporting evidence or a review.
       const res = rowsOf(await db.execute(sql`
         INSERT INTO pdx_pipeline_two_intake (card_hash, pipeline_label, source_lane, politician_id, issue_key, stance, quote, summary, title,
           source_url, source_label, source_date, confidence, decision, reasons, gates, speaker, ground_truth, batch, conflict)
@@ -57,7 +86,7 @@ export function dbStore(db) {
           ${r.summary || null}, ${r.title || null}, ${r.sourceUrl || ""}, ${r.sourceLabel || null}, ${r.date || null}, ${r.confidence},
           ${r.decision}, ${JSON.stringify(r.reasons || [])}::jsonb, ${JSON.stringify(r.gates || {})}::jsonb, ${r.speaker ? JSON.stringify(r.speaker) : null}::jsonb,
           ${r.groundTruth || null}, ${batch || null}, ${r.conflict ? JSON.stringify(r.conflict) : null}::jsonb)
-        ON CONFLICT (card_hash) DO NOTHING
+        ${recoveryConflict}
         RETURNING id`));
       if (!res.length && r.retryRequested && ["published", "attached", "review"].includes(r.decision)) {
         // Recover a card automatically rejected only because its quote or speaker

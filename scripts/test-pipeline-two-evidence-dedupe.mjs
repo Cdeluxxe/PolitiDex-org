@@ -4,7 +4,7 @@ import fs from "node:fs";
 import { evaluateCard } from "../netlify/lib/pipeline-two-gates.mjs";
 import { REFERENCE, runIntake } from "../netlify/lib/pipeline-two-intake-core.mjs";
 import { appendSupportingSource } from "../netlify/lib/pipeline-two-supporting.mjs";
-import { sameCitationSource, sameCitationQuote } from "../netlify/lib/pipeline-two-evidence-dedupe.mjs";
+import { sameCitationSource, sameCitationQuote, normalizedCitationPresent } from "../netlify/lib/pipeline-two-evidence-dedupe.mjs";
 
 let pass = 0;
 function t(name, fn) {
@@ -94,7 +94,7 @@ t("a conflicting direction still goes to admin review", () => {
 });
 
 const first = { personId: pid, issueKey: key, polarity: "support", title: "Small Business Support", quote, url: short, sourceText: quote, speakerCheck: "Williams", sourceLabel: "YouTube interview" };
-const q2 = "protect small businesses from burdensome rules and expensive paperwork";
+const q2 = "WE  must protect small businesses from burdensome rules, and expensive paperwork!";
 const second = { ...first, url: watch, quote: q2, sourceText: q2 };
 const batch = await runIntake({ cards: [first, second] }, { dryRun: true,
   reference: { ...REFERENCE, ...curated("https://williams.house.gov/primary", "Curated statement differs here.") } });
@@ -102,7 +102,7 @@ t("two matching attachments in the same batch are deduplicated", () => {
   assert.deepEqual(batch.results.map((r) => r.decision), ["attached", "duplicate"], JSON.stringify(batch.results.map((r) => r.reasons)));
 });
 
-t("actual curated citations from the December 31 videos are duplicates", () => {
+t("actual curated citations distinguish repeated quotes from different excerpts", () => {
   const cases = [
     ["trump", "cannabis_reform", "https://youtu.be/qCbfTN-caFI?t=1520",
       "And we put out a statement that we can live with the marijuana. It's gotta be a certain age, gotta be a certain age to buy it. It's gotta be done in a very concerted, lawful way."],
@@ -115,7 +115,19 @@ t("actual curated citations from the December 31 videos are duplicates", () => {
     const r = evaluateCard({ personId, issueKey, polarity: "support", title: "Existing position", quote: q, url,
       speakerCheck: personId, sourceLabel: "YouTube interview" },
       { ...REFERENCE, existingRows: new Map(), intakeRows: new Map(), batchSeen: new Map(), sourceText: q, sourceIsHtml: false });
-    assert.equal(r.decision, "duplicate", personId + "|" + issueKey + ": " + r.decision + " " + JSON.stringify(r.reasons));
+    const pk = personId + "|" + issueKey;
+    const citations = [...(REFERENCE.curatedEvidence.get(pk) || []), ...(REFERENCE.curatedCitations.get(pk) || [])];
+    const exact = normalizedCitationPresent(url, q, citations);
+    const expected = issueKey === "pesticide_rules" ? "duplicate" : "attached";
+    assert.equal(!!exact, expected === "duplicate");
+    assert.equal(r.decision, expected, pk + ": " + r.decision + " " + JSON.stringify(r.reasons));
+    if (!exact) {
+      const stored = citations[0];
+      const again = evaluateCard({ personId, issueKey, polarity: "support", title: "Existing position", quote: stored.quote, url: stored.sourceUrl,
+        speakerCheck: personId, sourceLabel: stored.sourceLabel },
+        { ...REFERENCE, existingRows: new Map(), intakeRows: new Map(), batchSeen: new Map(), sourceText: stored.quote, sourceIsHtml: false });
+      assert.equal(again.decision, "duplicate", JSON.stringify(again.reasons));
+    }
   }
   assert.equal(sameCitationQuote("I don't support the war in Iran.", "But part of the reason I lost is Republicans still like the war and I was against the war."), false);
 });

@@ -137,5 +137,58 @@ await t("explicit retry recovers a card previously rejected for speaker attribut
  }
 });
 
+
+const ernstHearing=[
+ "COMMITTEE ON SMALL BUSINESS AND ENTREPRENEURSHIP",
+ "ONE HUNDRED NINETEENTH CONGRESS",
+ "JONI ERNST, Iowa, Chair",
+ "EDWARD J. MARKEY, Massachusetts, Ranking Member",
+ "C O N T E N T S",
+ "The committee met, pursuant to notice, at 2:30 p.m., Hon. Jon Husted, presiding.",
+ "Senator Husted. Let me turn to our chair of the committee, Senator Ernst.",
+ "Chair. I appreciate that, and thank you, Senator Husted for chairing today's activities.",
+ "Alongside Senator Coons, I am leading the Made in America Manufacturing Finance Act, and this will raise the SBA loan limit for manufacturers from $5 million up to $10 million.",
+ "Mr. Hill. Senators, thank you very much for the question.",
+ "Chair. Well, thank you.",
+ "Mr. Hill. Not that I have an opinion at all.",
+ "Chair. I think many do share thoughts on that as well.",
+ "Mr. Zoeller, the Working Families Tax Cuts Act that was passed by Congress last year is encouraging a lot of our small businesses to invest in their operations and allowing American workers to keep more of their hard-earned dollars in their own pockets. That's really important.",
+ "Mr. Zoeller. Thank you for the question. This is the witness speaking about manufacturing.",
+ "Vice Chairman. This separate vice chair statement should not be credited to the committee chair."
+];
+await t("bare Chair labels resolve to the chair named by the hearing, not the presiding member",()=>{
+ const source=doc(...ernstHearing);
+ for(const q of ["Alongside Senator Coons, I am leading the Made in America Manufacturing Finance Act, and this will raise the SBA loan limit for manufacturers from $5 million up to $10 million.","Mr. Zoeller, the Working Families Tax Cuts Act that was passed by Congress last year is encouraging a lot of our small businesses to invest in their operations and allowing American workers to keep more of their hard-earned dollars in their own pockets. That's really important."]){
+  const r=speakerAttribution(source,q,"Joni Ernst");
+  assert.equal(r.status,"match",JSON.stringify(r));
+  assert.match(r.speaker,/JONI ERNST/);
+  for(const other of ["Jon Husted","Edward Hill","Edward Markey"])
+   assert.notEqual(speakerAttribution(source,q,other).status,"match",other);
+  const c={...cards[0],personId:"ernst",politician:"Joni Ernst",quote:q,packageId:"CHRG-119shrg63970",
+   url:"https://www.govinfo.gov/content/pkg/CHRG-119shrg63970/html/CHRG-119shrg63970.htm"};
+  const evaluated=evaluateCard(c,{...REFERENCE,people:{...REFERENCE.people,ernst:{n:"Joni Ernst"},husted:{n:"Jon Husted"}},
+   curatedPairs:new Set(),batchSeen:new Map(),sourceText:source});
+  assert.equal(evaluated.gates.speaker,"match",evaluated.reasons.join("; "));
+ }
+ assert.equal(speakerAttribution(source,"This is the witness speaking about manufacturing.","Joni Ernst").status,"other");
+ assert.equal(speakerAttribution(source,"This separate vice chair statement should not be credited to the committee chair.","Joni Ernst").status,"unresolved");
+ for(const label of ["Chair.","Chairman.","Chairwoman.","Chairperson.","Chair [continuing]."]){
+  const s=doc(...ernstHearing.slice(0,5),"Senator Husted. Welcome.",label+" Yes. "+quote);
+  assert.equal(speakerAttribution(s,quote,"Joni Ernst").status,"match",label);
+  assert.notEqual(speakerAttribution(s,quote,"Jon Husted").status,"match",label);
+ }
+ assert.equal(speakerAttribution(doc("Senator Husted. Welcome.","Chair. "+quote),quote,"Joni Ernst").status,"unresolved");
+ assert.equal(speakerAttribution(doc(...ernstHearing.slice(0,5),"Chairman Husted. "+quote),quote,"Jon Husted").status,"match");
+});
+
+await t("chair fallback uses an explicitly named chair and ignores a merely presiding member",()=>{
+ const intro="The committee met, pursuant to notice, Hon. Harriet M. Hageman [Chair of the Subcommittee] presiding.";
+ assert.equal(speakerAttribution(doc(intro,"Chair. "+quote),quote,"Harriet M. Hageman").status,"match");
+ const presiding="The committee met, pursuant to notice, Hon. Jon Husted, presiding.";
+ assert.equal(speakerAttribution(doc(presiding,"Chair. "+quote),quote,"Jon Husted").status,"unresolved");
+ const mixed=doc("COMMITTEE ON HOMELAND SECURITY","Mark E. Green, MD, Tennessee, Chairman","C O N T E N T S","Chair. "+quote);
+ assert.equal(speakerAttribution(mixed,quote,"Mark Green").status,"match");
+});
+
 console.log(pass+" passed, "+fail+" failed");
 process.exit(fail?1:0);

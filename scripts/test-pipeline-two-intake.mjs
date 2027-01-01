@@ -45,7 +45,7 @@ await t("live rows: same person, key and source already live is a duplicate", as
   const quote = "We must protect small businesses from burdensome rules.";
   const url = "https://williams.house.gov/media/x";
   const body = { cards: [{ personId: "roger_williams", issueKey: "econ_smallbiz", polarity: "support", title: "Small Business Support", quote, url, speakerCheck: "Williams" }] };
-  const existingRows = new Map([["roger_williams|econ_smallbiz", { sourceUrl: url, status: "active" }]]);
+  const existingRows = new Map([["roger_williams|econ_smallbiz", { sourceUrl: url, quote, stance: "support", status: "active" }]]);
   const out = await core.runIntake(body, { dryRun: true, existingRows, fetchImpl: async () => new Response(quote) });
   assert.equal(out.results[0].decision, "duplicate");
 });
