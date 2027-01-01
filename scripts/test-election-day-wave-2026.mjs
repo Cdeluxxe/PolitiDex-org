@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { createHash } from "node:crypto";
 // ─────────────────────────────────────────────────────────────────────────────
 // test-election-day-wave-2026.mjs — the November 3, 2026 races: the six
 // skipped states' candidates, every party as printed, and the boards for the
@@ -315,10 +316,40 @@ section("6 · nothing else moved: Utah, the hand-opened and composer boards, sw.
 {
   const utah = readdirSync(ROOT).filter((f) => /^district-ut-.*\.html$/.test(f));
   ok(utah.length >= 88, `Utah's boards are all here (${utah.length})`);
-  eq(utah.filter((f) => R(f) !== BASE(f)).join(","), "", "every Utah board document is byte-identical");
+  // January 1, 2027 changeover: these 22 Utah board documents were updated to
+  // the new sitting holders. Each must still match those exact bytes; every
+  // other Utah document must remain identical to this wave's base.
+  const CHANGEOVER_2027 = {
+    "district-ut-hd-10.html": "1a490aefcdecf63c8284cd968e03773a468fc07ea8c9d4c4ca2422048ccbb3f9",
+    "district-ut-hd-14.html": "d6ed9ef45e75a3482d4de1b5b0a72fabca4c169f623700f6cca23b1fde9decb5",
+    "district-ut-hd-16.html": "53edd81834d0d94cbda04c4313fdc15ad01b4841dc7b7ccfdee1f2e9676759fd",
+    "district-ut-hd-21.html": "d1b6159c03de0f112f127d95b57434d63155b2ea9cdd175d983ac5623292edb6",
+    "district-ut-hd-29.html": "71ba1f28b4d954e51636b938c083705f353f24dd61d7b80451a0f0fd8beaae71",
+    "district-ut-hd-34.html": "b1f9855aa4bfe361baa7769b5fedbe1965ab3fa47e9d5399b48d23a75df2da7c",
+    "district-ut-hd-36.html": "e3c898174a71ab9634ce8706087a3de48673482fb99b43d838093857eccbcb1a",
+    "district-ut-hd-39.html": "4310fbfe320eea8cb8ff68fffce25afc4031f66f793ee6acbf09a7219a3ce065",
+    "district-ut-hd-4.html": "c576d4a17846815379eff53eb2ad22a494b6f3945c9cdd6568da9a42496f2c0d",
+    "district-ut-hd-42.html": "7fb577bff9b652e26266a4292d0317b7e053f55d9846155840a5f5f0365f5ef8",
+    "district-ut-hd-43.html": "19feccfeb2fdeea733ec1020bd2c23bbbfb3e779d76380154d54403bc52cb8bb",
+    "district-ut-hd-44.html": "de699e1575d7c7b8f40884d474fd34368edcedd087f9b0f5c3d31301bd822795",
+    "district-ut-hd-59.html": "930e06132530e59a6a2286a58cc0935a3206b27838bc1d2d72951726bda0801d",
+    "district-ut-hd-67.html": "ca3fd4838e2bb8a5a11d1a896729f8ffd8271a3b2f8bf4ed1cf202157b3da79c",
+    "district-ut-hd-9.html": "3fd8935ff0a0613eaa0d96f6efbe0474ed4c94fa3574f20ba58272038c37c52b",
+    "district-ut-sd-11.html": "cbfa6f09eb0eb44b1a5e8c7b3e6abcd4fbc95224f26bf78b01e4b53840c1d16e",
+    "district-ut-sd-13.html": "0ea378e0921d59d62b1891e1bc360de4e5cef94d4eb23d8fae4b0748f0b92f1a",
+    "district-ut-sd-18.html": "408e0efeaadb35c6a97130886f1e016a0b06e38e77d92536e25196a684cbad96",
+    "district-ut-sd-19.html": "1500bab19f517f2aad2c917a9aaefe86117eb0dd4d55bb4143cfd7524e6926c4",
+    "district-ut-sd-5.html": "3e7442046a3e5a637359bf9283843b6e8e6595704ddf2b8afff1b5a4ce1bc937",
+    "district-ut-sd-6.html": "c3ef7480f5b5fc19235c114dcc506c7338fbc313dc907bac63843dab2cac1905",
+    "district-ut-sd-7.html": "0a00d71a2d34820d71781cf3a80656a586180ca5e7a0d663115b806cfbe8c72f",
+  };
+  const sameUtah = (f) => CHANGEOVER_2027[f]
+    ? createHash("sha256").update(R(f)).digest("hex") === CHANGEOVER_2027[f]
+    : R(f) === BASE(f);
+  eq(utah.filter((f) => !sameUtah(f)).join(","), "", "every Utah board document is byte-identical");
   for (const seat of HAND_SEATS) {
     const doc = `district-${seat.replace("statehouse", "hd").replace("statesenate", "sd").replace("-house-", "-cd-")}.html`;
-    ok(utah.includes(doc) && R(doc) === BASE(doc), `${seat}: its hand-opened document (${doc}) is here, unchanged`);
+    ok(utah.includes(doc) && sameUtah(doc), `${seat}: its hand-opened document (${doc}) is here, unchanged`);
   }
   // The template is this wave's base's bytes. The composer's three LISTS are
   // the base's once v517's rows are taken out (copy elsewhere in those files,

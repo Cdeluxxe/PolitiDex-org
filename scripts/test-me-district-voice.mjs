@@ -991,14 +991,15 @@ function seatLinkFaults(win) {
 section("9 · each boarded seat line reads '<seat> · <sitting member>' and links its board");
 
 const LAYTON_PEOPLE = {
-  tlee: { name: "Trevor Lee", office: "Utah State Representative", state: "UT District 16" },
-  sadams: { name: "Stuart Adams", office: "Utah State Senator", state: "UT District 7" },
+  // Jan. 1, 2027 holders.
+  bob_j_stevenson_ut: { name: "Bob J Stevenson", office: "Utah State Representative", state: "UT District 16" },
+  stephanie_hollist: { name: "Stephanie Hollist", office: "Utah State Senator", state: "UT District 7" },
   maloy: { name: "Celeste Maloy", office: "U.S. Representative", state: "UT-2" },
 };
 const LAYTON_NAMED = Object.assign({}, LAYTON_OPTS, { people: LAYTON_PEOPLE, seated: true, usHouse: { 2: "maloy" } });
 const LAYTON_LINES = [
-  ["State House District 16 \u00b7 Trevor Lee", "/district/ut-hd-16"],
-  ["State Senate District 7 \u00b7 Stuart Adams", "/district/ut-sd-7"],
+  ["State House District 16 \u00b7 Bob J Stevenson", "/district/ut-hd-16"],
+  ["State Senate District 7 \u00b7 Stephanie Hollist", "/district/ut-sd-7"],
   ["U.S. House District 2 \u00b7 Celeste Maloy", "/district/ut-cd-2"],
 ];
 function namedLineFaults(win) {
@@ -1035,7 +1036,7 @@ function namedLineFaults(win) {
 {
   const slot = slotOf(bootDesk(Object.assign({}, LAYTON_NAMED, { levels: [LV_HD17] })));
   ok(!/<a\b[^>]*href="\/district\//.test(slot), "named dark: a seat with no board produced a board link");
-  ok(!/Trevor Lee|Stuart Adams|Celeste Maloy/.test(slot), "named dark: a member was named on a seat with no board");
+  ok(!/Trevor Lee|Stuart Adams|Bob J Stevenson|Stephanie Hollist|Celeste Maloy/.test(slot), "named dark: a member was named on a seat with no board");
 }
 // MUTATION: a seat line that omits the name fails.
 {

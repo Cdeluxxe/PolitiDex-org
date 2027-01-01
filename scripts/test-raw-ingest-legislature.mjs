@@ -122,7 +122,10 @@ await t("a page-less state legislator receives an official legislature URL on a 
   assert.deepEqual(w.sources.map((x) => x.url), ["https://senate.utah.gov/sen/WILSOCH/"]);
   assert.equal(w.tier, 3);
   assert.ok(core.planRun({}, { roster: [w], counts: {} }).sources.some((x) => x.url === w.sources[0].url), "planned like any other page");
-  for (const pid of ["dowens_st", "stewart_e_barlow"]) assert.ok(rowOf(core.ROSTER, pid).sources.some((x) => x.resolved_by === "legislature_directory"), `${pid} resolved`);
+  for (const pid of ["dowens_st", "rosemary_lesser"]) assert.ok(rowOf(core.ROSTER, pid).sources.some((x) => x.resolved_by === "legislature_directory"), `${pid} resolved`);
+  // Stewart E. Barlow left office December 31, 2026; a former member gets no new sitting-member page.
+  assert.deepEqual(rowOf(core.ROSTER, "stewart_e_barlow").sources, [], "former Utah representative stays without a page");
+  assert.ok(!core.RESOLUTION.resolved.some((x) => x.politician_id === "stewart_e_barlow"));
 });
 
 await t("ambiguous, wrong-chamber, non-matching and other unclean cases stay without a page", () => {
@@ -147,9 +150,14 @@ await t("ambiguous, wrong-chamber, non-matching and other unclean cases stay wit
   }
   const plan = core.planRun({}, { roster, counts: {}, max: 36 });
   for (const pid of Object.keys(cases)) assert.ok(!plan.politicians.includes(pid), `${pid} is still skipped`);
-  // Real roster: James Dunnigan's site portrait names a different legislature ID, so he is not resolved.
+  // Real roster: James Dunnigan left office December 31, 2026 and stays without a page.
   assert.deepEqual(rowOf(core.ROSTER, "james_dunnigan").sources, []);
-  assert.match(core.RESOLUTION.unresolved.find((u) => u.politician_id === "james_dunnigan").why, /portrait/);
+  assert.ok(!core.RESOLUTION.resolved.some((x) => x.politician_id === "james_dunnigan"));
+  // His 2026 identity still conflicts with the real directory: the site portrait names a different legislature ID.
+  const dunnigan2026 = R.identityOf("james_dunnigan", { n: "James Dunnigan", o: "Utah State Representative", s: "UT District 36", p: "R" });
+  const conflict = R.resolveLegislature(dunnigan2026, { directory: DIR });
+  assert.equal(conflict.ok, false);
+  assert.match(conflict.why, /portrait for james_dunnigan names member DUNNIGJ, the directory match is DUNNIJA/);
   // Real roster: a Utah state House candidate stays page-less.
   const cand = core.ROSTER.find((r) => r.full_roster && /^Utah State House Candidate/.test(read("db/share-index.json").people[r.politician_id]?.o || ""));
   assert.ok(cand && !cand.sources.some((s) => s.resolved_by === "legislature_directory"), `${cand?.politician_id} not resolved by the directory`);

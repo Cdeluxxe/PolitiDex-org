@@ -84,7 +84,12 @@ eq([...block.matchAll(/^ "([a-z0-9_]+)": \{ "office"/gm)].map((m) => m[1]).join(
 ok(REC.rows.every((r) => DECLARED_CANDIDACIES.pids.indexOf(r.pid) >= 0), "every row is on the declared candidacy list");
 // A member who has since left office ("Former ...", e.g. Jon Husted after the Dec. 15, 2026
 // Ohio Senate changeover) is no longer a sitting `held` member.
-const expected = NOV.held.filter((h) => SIX.includes(h.state) && RO[h.pid] && !RO[h.pid].candidate && !/^Former /.test(RO[h.pid].office) && heldKind(RO[h.pid].office) !== seekKind(h.office));
+// Jan. 1, 2027 changeover: Rob McColley and C. Allison Russo left the Ohio General
+// Assembly when their terms ended December 31, 2026, and their rows read "Former ..."
+// with termEnd 2026-12-31. The November record still lists them, so a Former row
+// whose legislative term ended on that date still counts here.
+const leftAtChangeover = (row) => /^Former /.test(row.office) && row.termEnd === "2026-12-31";
+const expected = NOV.held.filter((h) => SIX.includes(h.state) && RO[h.pid] && !RO[h.pid].candidate && (!/^Former /.test(RO[h.pid].office) || leftAtChangeover(RO[h.pid])) && heldKind(String(RO[h.pid].office).replace(/^Former /, "")) !== seekKind(h.office));
 eq(REC.rows.map((r) => r.pid).sort().join(","), expected.map((h) => h.pid).sort().join(","), "the record is every sitting `held` member seeking a different office, and nobody else");
 for (const pid of ["barry_moore", "tommy_tuberville", "andy_biggs", "chris_pappas"]) ok(REC.rows.some((r) => r.pid === pid), `${pid}: in the record`);
 for (const r of REC.rows) {
@@ -128,7 +133,8 @@ for (const r of REC.rows) {
   if (!ok(!!row, `${r.pid}: an existing roster row`)) continue;
   ok(!row.candidate, `${r.pid}: a sitting record, not a candidate row`);
   eq(row.name, r.name, `${r.pid}: the record's own name`);
-  eq(row.office, r.holds, `${r.pid}: the row still says the office held`);
+  if (leftAtChangeover(row)) eq(row.office, `Former ${r.holds}`, `${r.pid}: the row says the office held, marked Former after the January 1, 2027 changeover`);
+  else eq(row.office, r.holds, `${r.pid}: the row still says the office held`);
   const [first, last] = [norm(row.name)[0], norm(row.name).slice(-1)[0]];
   const twins = Object.keys(RO).filter((p) => p !== r.pid && RO[p].state === row.state && norm(RO[p].name).slice(-1)[0] === last
     && norm(RO[p].name).some((t) => t === first || norm(r.nameAsFiled).includes(t)) && norm(RO[p].name).length > 0

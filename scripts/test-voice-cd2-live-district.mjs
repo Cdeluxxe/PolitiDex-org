@@ -265,11 +265,19 @@ section("4 · no named row: the on-file sentence stays, never yet");
 section("5 · the other cards");
 // ═════════════════════════════════════════════════════════════════════════════
 {
-  const cf = voicePage(CLEARFIELD).list();
-  has(cardFor(cf, "State Senate District 6"), ">Jerry Stevenson</a>", "Clearfield SD-6 names Jerry Stevenson");
-  has(cardFor(cf, "State House District 14"), ">Karianne Lisonbee</a>", "Clearfield HD-14 names Karianne Lisonbee");
-  has(cardFor(voicePage(LAYTON).list(), "State House District 16"),
-    'Sitting member: <a class="pdxvr-name" href="/p/tlee">Trevor Lee</a>', "Layton HD-16 names Trevor Lee");
+  // Jan. 1, 2027: the live index for these cards includes the new sitting members.
+  const live2027 = { ...LIVE,
+    tamara_tran_kaysville: { name: "Tamara Tran", office: "Utah State Senator", state: "UT District 6", district: "SD 6" },
+    john_taylor: { name: "John Taylor", office: "Utah State Representative", state: "UT District 14" },
+    bob_j_stevenson_ut: { name: "Bob J Stevenson", office: "Utah State Representative", state: "UT District 16" },
+  };
+  const cf = voicePage(CLEARFIELD, { live: live2027 }).list();
+  has(cardFor(cf, "State Senate District 6"), ">Tamara Tran</a>", "Clearfield SD-6 names Tamara Tran");
+  no(cardFor(cf, "State Senate District 6"), "Jerry Stevenson", "Clearfield SD-6 no longer names Jerry Stevenson");
+  has(cardFor(cf, "State House District 14"), ">John Taylor</a>", "Clearfield HD-14 names John Taylor");
+  no(cardFor(cf, "State House District 14"), "Karianne Lisonbee", "Clearfield HD-14 no longer names Karianne Lisonbee");
+  has(cardFor(voicePage(LAYTON, { live: live2027 }).list(), "State House District 16"),
+    'Sitting member: <a class="pdxvr-name" href="/p/bob_j_stevenson_ut">Bob J Stevenson</a>', "Layton HD-16 names Bob J Stevenson");
   has(cardFor(voicePage(LAYTON_15).list(), "State House District 15"),
     'Sitting member: <a class="pdxvr-name" href="/p/defay_h15">Ariel Defay</a>', "Layton HD-15 names Ariel Defay");
   const w = makeSandbox();

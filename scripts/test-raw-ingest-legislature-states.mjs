@@ -110,7 +110,8 @@ await t("a page-less legislator in a newly covered state receives an official pa
   assert.ok(newlyResolved.length >= 30, `${newlyResolved.length} new legislature pages`);
   for (const [pid, seat, url] of [
     ["hardy_vt", "vt-statesenate-", "https://legislature.vermont.gov/people/single/2026/30978"],
-    ["bendett_ny", "ny-statehouse-107", "https://nyassembly.gov/mem/Scott-Bendett"],
+    // Scott Bendett left this seat December 31, 2026; Judy Griffin is a sitting New York example.
+    ["griffin_ny", "ny-statehouse-21", "https://nyassembly.gov/mem/Judy-Griffin"],
     ["coleman_pa", "pa-statesenate-16", "https://www.palegis.us/senate/members/bio/2008/sen-coleman"],
   ]) {
     assert.ok(Object.entries(SEAT_HOLDERS).some(([k, h]) => k.startsWith(seat) && h.pid === pid), `${pid} holds a ${seat} board seat`);
@@ -122,6 +123,9 @@ await t("a page-less legislator in a newly covered state receives an official pa
     const plan = core.planRun({}, { roster: [r], counts: {} });
     assert.ok(plan.politicians.includes(pid) && plan.sources.some((s) => s.url === url), `${pid} is planned`);
   }
+  assert.equal(SEAT_HOLDERS["ny-statehouse-107"]?.pid, "chloe_pierce");
+  assert.deepEqual(rowOf(core.ROSTER, "bendett_ny").sources, [], "former New York Assembly member stays without a page");
+  assert.ok(!newlyResolved.some((x) => x.politician_id === "bendett_ny"));
   // Each new page is in the member's own state and chamber, and the member's listed name matches the roster name.
   for (const x of newlyResolved) {
     const r = rowOf(core.ROSTER, x.politician_id);
