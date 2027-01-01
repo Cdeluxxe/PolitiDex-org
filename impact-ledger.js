@@ -75,9 +75,9 @@
     } catch (e) {}
   }
 
-  function fmtDate(iso) {
+  function fmtDate(iso, record) {
     if (!iso) return '';
-    try { return new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'short' }); }
+    try { return window.PDXOfficialDate.format(iso, record, { year: 'numeric', month: 'short' }, undefined); }
     catch (e) { return String(iso).slice(0, 7); }
   }
 

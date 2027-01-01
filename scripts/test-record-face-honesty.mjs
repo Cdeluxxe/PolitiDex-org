@@ -104,6 +104,7 @@ for (const pid of [THIN, DEEP, COLLIDE, ALIGNED, MIXED, OMNI]) {
 ctx.window._getPhotoUrl = () => "";
 
 const sandbox = vm.createContext(ctx);
+vm.runInContext(readFileSync(join(ROOT, "official-date.js"), "utf8"), sandbox);
 for (const file of ["stance-helpers.js", "voting-record.js", "exec-record.js", "pdx-learn.js", "consistency.js"]) {
   vm.runInContext(readFileSync(join(ROOT, file), "utf8"), sandbox, { filename: file });
 }

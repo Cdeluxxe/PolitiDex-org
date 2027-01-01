@@ -30,7 +30,7 @@ const pilotBills = [
   ["2024GS|H.B. 453", 5, "2024-03-12"],
   ["2025GS|H.B. 446", 4, "2025-03-24"],
   ["2025GS|H.B. 285", 3, "2025-03-24"],
-  ["2026GS|H.B. 392", 3, "2026-02-13"],
+  ["2026GS|H.B. 392", 2, "2026-02-13"],
 ];
 
 for (const [key, minIssues, signedDate] of pilotBills) {
@@ -120,7 +120,25 @@ const waterContradicts = coxWaterReceipts.filter(r => r.verdict && r.verdict.key
 ok(waterConsistent.length >= 4, "Cox water receipts include >= 4 backing-up-his-word (consistent) items (got " + waterConsistent.length + ")");
 ok(waterContradicts.length >= 3, "Cox water receipts include >= 3 contradicting/tension items (got " + waterContradicts.length + ")");
 ok(coxWaterReceipts.every(r => r.said && r.said.text), "Every Cox water receipt pairs DID with Cox's stated SAID position");
-ok(coxDcWaterReceipts.some(r => r.verdict && r.verdict.key === "contradicts"), "Cox datacenter_water has contradicting receipt for ag-to-data-center carve-outs");
+const dec21 = "news-release-gov-cox-issues-proclamation-closing-additional-great-salt-lake-basin-areas-to-new-water-right-appropriations";
+const coxDec21 = allReceipts.filter(r => r.pid === "cox" && r.source && String(r.source.url || "").includes(dec21));
+ok(!allReceipts.some(r => r.pid === "cox" && r.verdict && r.verdict.key === "contradicts" &&
+  (String(r.source && r.source.url || "").includes(dec21) || String(r.source && r.source.url || "").includes("utahnewsdispatch.com/2026/12/21"))),
+  "Cox Dec. 21 water-rights pause is not presented as a contradiction");
+ok(coxDcWaterReceipts.length === 0 && coxWaterReceipts.filter(r => String(r.source && r.source.url || "").includes(dec21)).length === 1,
+  "Cox water receipts keep one backing receipt for the Dec. 21 proclamation");
+const coxLake = allReceipts.filter(r => r.pid === "cox" && r.issueKey === "great_salt_lake");
+ok(coxLake.length === 1 && coxLake[0].verdict && coxLake[0].verdict.key === "consistent" &&
+  coxLake[0].said && coxLake[0].said.text && coxDec21.includes(coxLake[0]) &&
+  new URL(coxLake[0].source.url).hostname === "governor.utah.gov",
+  "Cox Great Salt Lake share receipt pairs his statement with the official Dec. 21 proclamation");
+const coxDc = (coxStances || []).filter(s => ["datacenter_growth", "datacenter_water", "datacenter_power"].includes(s.issueKey));
+ok(coxDc.length >= 3 && coxDc.every(s => !/deseret\.com|deseretnews\.com|utahnewsdispatch\.com|grist\.org|documentcloud\.org/.test(JSON.stringify(s))) &&
+  coxDc.every(s => s.source && /youtube\.com/.test(s.source.url || "")),
+  "Cox data center stances cite his own videos instead of news articles");
+ok(coxDc.filter(s => s.issueKey !== "datacenter_growth").every(s =>
+  (s.sources || []).some(x => String(x.link || "").startsWith("https://governor.utah.gov/") && /Executive Order 2026-03/.test(x.label || ""))),
+  "Cox water and power stances cite Executive Order 2026-03 from governor.utah.gov");
 
 // 6. Verify PDXConsistency.sayVsDo + issueVerdict score Cox's Word vs Action on water
 const C = sandbox.window.PDXConsistency;
@@ -176,12 +194,21 @@ const fi = sandbox.window.PDXFormalIndex || sandbox.window.PDX_FORMAL_INDEX || s
 const coxFormal = fi && (fi.byId?.cox || fi.counts?.cox || fi.cox || (typeof fi.get === "function" && fi.get("cox")) || (typeof fi.forPerson === "function" && fi.forPerson("cox")) || (typeof fi.has === "function" && fi.has("cox")));
 ok(!!fi && !!coxFormal, "formal-index.js resolves Cox formal record (" + JSON.stringify(coxFormal) + ")");
 
-// 8. H.B. 285 (2025GS) cuts against water, and the issue drawer stacks on phones
+// 8. H.B. 285 (2025GS) supports water administration; H.B. 392 is not a water bill, and the issue drawer stacks on phones
 const hb285 = billDocs["2025GS|H.B. 285"];
 const hb285Water = (hb285 && hb285.m || []).find(m => m.k === "water");
 const hb285Storage = (hb285 && hb285.m || []).find(m => m.k === "water_storage");
 const hb285Infra = (hb285 && hb285.m || []).find(m => m.k === "infrastructure");
-ok(!!hb285Water && hb285Water.d === "o", "db/bill-docs.json maps 2025GS H.B. 285 water as opposes (got " + (hb285Water && hb285Water.d) + ")");
+ok(!!hb285Water && hb285Water.d === "s", "db/bill-docs.json maps 2025GS H.B. 285 water as supports (got " + (hb285Water && hb285Water.d) + ")");
+const hb392 = billDocs["2026GS|H.B. 392"];
+ok(!!hb392 && !(hb392.m || []).some(m => m.k === "water" || m.k === "great_salt_lake"), "2026GS H.B. 392 court procedure is not mapped to water or the Great Salt Lake");
+for (const key of ["2025GS|H.B. 446", "2024GS|H.B. 453", "2023GS|H.B. 491", "2023GS|H.B. 349", "2026GS|H.B. 247", "2026GS|H.B. 296", "2026GS|H.B. 410", "2025S1|H.B. 1001"]) {
+  ok((billDocs[key]?.m || []).some(m => m.k === "great_salt_lake" && m.d === "s"), key + " maps directly to great_salt_lake");
+}
+for (const key of ["2026GS|H.B. 76", "2026GS|H.B. 187", "2026GS|S.B. 46", "2026GS|S.B. 252"]) {
+  const m = billDocs[key]?.m || [];
+  ok(m.some(x => x.k === "water") && !m.some(x => x.k === "great_salt_lake"), key + " maps to statewide water, not great_salt_lake");
+}
 ok(!!hb285Storage && hb285Storage.d === "s" && !!hb285Infra && hb285Infra.d === "s", "2025GS H.B. 285 keeps water_storage and infrastructure as supports");
 
 const idxSrc = fs.readFileSync(path.join(ROOT, "bill-search-index.js"), "utf8");
@@ -190,8 +217,8 @@ vm.runInNewContext(idxSrc, { window: idxWin });
 const idxRows = idxWin.PDX_BILL_SEARCH || [];
 const idx285 = idxRows.find(r => r[0] === "2025GS" && r[1] === "H.B. 285");
 const idxDir = idx285 && idx285[6];
-ok(!!idxDir && idxDir.water === "o" && idxDir.water_storage === "s" && idxDir.infrastructure === "s",
-  "bill-search-index.js maps 2025GS H.B. 285 water as o and keeps water_storage/infrastructure as s (got " + JSON.stringify(idxDir) + ")");
+ok(!!idxDir && idxDir.water === "s" && idxDir.water_storage === "s" && idxDir.infrastructure === "s",
+  "bill-search-index.js maps 2025GS H.B. 285 water as s and keeps water_storage/infrastructure as s (got " + JSON.stringify(idxDir) + ")");
 
 const mig1057 = fs.readFileSync(path.join(ROOT, "netlify/database/migrations/20270101001057_vr_utah_cox_gsl_pilot.sql"), "utf8");
 const hb285Block = mig1057.slice(mig1057.indexOf("-- 2025GS H.B. 285"), mig1057.indexOf("-- 2026GS H.B. 392"));

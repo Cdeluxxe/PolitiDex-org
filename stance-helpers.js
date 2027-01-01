@@ -1191,6 +1191,54 @@
     // single net verdict + a human label, plus the first substantive consistent /
     // contradicting record so the UI can cite a concrete receipt. Pure — never
     // mutates `records`.
+    // Lens-level weight for approvals by a state board or authority where official
+    // records show the governor appointed (or removed and replaced) a majority of
+    // its sitting voting members at the time of the vote (Colt, Dec 31 2026).
+    // Weighs lighter than the governor's own signature; tune this one constant.
+    var BOARD_APPROVAL_WEIGHT = 0.5;
+    window.BOARD_APPROVAL_WEIGHT = BOARD_APPROVAL_WEIGHT;
+    // GOEO Economic Opportunity Board (now Economic Development Board): Utah Code
+    // 63N-1a-401 says voting members are "appointed by the executive director in
+    // consultation with the governor" with Senate confirmation, while the state's
+    // own page (business.utah.gov/boards/economic-opportunity-board/) states all
+    // 9 members were appointed by Gov. Cox. Keep true by default so GOEO approvals
+    // count in the Board-approved lens; flip to false to exclude GOEO items.
+    var GOEO_COUNTS_AS_GOVERNOR_APPOINTED = true;
+    window.GOEO_COUNTS_AS_GOVERNOR_APPOINTED = GOEO_COUNTS_AS_GOVERNOR_APPOINTED;
+    function _isGoeoBoardItem(item) {
+      if (!item) return false;
+      var num = String(item.number || '').trim().toUpperCase();
+      if (num.indexOf('GOEO-') === 0) return true;
+      var b = String(
+        (item.externalIds && item.externalIds.board) ||
+        (item.measureIdent && item.measureIdent.board && item.measureIdent.board.boardName) ||
+        (item.source && item.source.label) || ''
+      ).toLowerCase();
+      return b.indexOf('economic opportunity board') >= 0 || b.indexOf('economic development board') >= 0 || /\bgoeo\b/.test(b);
+    }
+    window._pdxIsGoeoBoardItem = _isGoeoBoardItem;
+    function _isRawBoardApproval(item) {
+      if (!item || item.kind === 'vote') return false;
+      var t = String(item.actionType || item.action || item.position || '')
+        .trim().toLowerCase().replace(/[\s-]+/g, '_');
+      if (t === 'board_approved') return true;
+      var mt = String(item.measureType || '').trim().toLowerCase().replace(/[\s-]+/g, '_');
+      return mt === 'board_approval';
+    }
+    function _isExcludedBoardApproval(item) {
+      if (!_isRawBoardApproval(item)) return false;
+      var goeoOn = (typeof window.GOEO_COUNTS_AS_GOVERNOR_APPOINTED === 'boolean')
+        ? window.GOEO_COUNTS_AS_GOVERNOR_APPOINTED : GOEO_COUNTS_AS_GOVERNOR_APPOINTED;
+      return !goeoOn && _isGoeoBoardItem(item);
+    }
+    window._pdxIsExcludedBoardApproval = _isExcludedBoardApproval;
+    function _isBoardApproval(item) {
+      if (!_isRawBoardApproval(item)) return false;
+      if (_isExcludedBoardApproval(item)) return false;
+      return true;
+    }
+    window._pdxIsBoardApproval = _isBoardApproval;
+
     function _issueRecordSummary(issueKey, stance, records) {
       records = Array.isArray(records) ? records : [];
       var counts = { consistent: 0, contradicts: 0, mixed: 0, noPosition: 0 };
@@ -1235,7 +1283,8 @@
           bm.sides.forEach(function (sm) {
             var seff = sm.supportMeaning === 'yea_opposes' ? !pt.advM : pt.advM;
             var sv = _stanceVoteVerdict(stance, seff);
-            var n = Number(sm.provisionPoints); n = (isFinite(n) && n > 0) ? n : 1;
+            var lensWBoth = _isBoardApproval(item) ? BOARD_APPROVAL_WEIGHT : 1;
+            var n = Number(sm.provisionPoints); n = ((isFinite(n) && n > 0) ? n : 1) * lensWBoth;
             var sw = _MAPPING_UNIT * n * pt.f;
             if (sv === 'consistent') {
               counts.consistent += n; consistentScore += sw;
@@ -1260,7 +1309,8 @@
         // ONE PER SCORED PROVISION: the bill's share is sized by how many of its
         // scored sections hit this topic (1 when none are listed). No weights.
         var w = _MAPPING_UNIT;
-        var share = (pt ? pt.p : 1) * (pt ? pt.x : _provisionFactor(mapping));
+        var lensW = _isBoardApproval(item) ? BOARD_APPROVAL_WEIGHT : 1;
+        var share = (pt ? pt.p : 1) * (pt ? pt.x : _provisionFactor(mapping)) * lensW;
         w = w * share * (pt ? pt.f : 1);
         if (verdict === 'consistent') {
           counts.consistent += share; consistentScore += w; if (pt && !billJudged[pt.g]) { billJudged[pt.g] = 1; judgedBills++; }
@@ -1508,6 +1558,8 @@
                         label: 'Signed',              one: 'signed bill',     many: 'signed bills' },
       gov_vetoed:     { key: 'gov_vetoed',     w: 0.70, floor: false,
                         label: 'Vetoed',              one: 'veto',            many: 'vetoes' },
+      board_approved: { key: 'board_approved', w: 0.70 * BOARD_APPROVAL_WEIGHT, floor: false,
+                        label: 'Board-approved',      one: 'board approval',  many: 'board approvals' },
       committee_vote: { key: 'committee_vote', w: 0.60, floor: false,
                         label: 'Committee vote',      one: 'committee vote',  many: 'committee votes' },
       sponsor:        { key: 'sponsor',        w: 0.45, floor: false,
@@ -1525,7 +1577,7 @@
     var _ACT_REFUSED = { statement: 'word_not_action' };
     // The order the mix is spoken in — strongest act first, so "1 committee vote
     // and 3 co-sponsorships" never comes out backwards.
-    var _ACT_ORDER = ['floor', 'gov_signed', 'gov_vetoed', 'committee_vote', 'sponsor', 'plaintiff', 'amicus', 'cosponsor'];
+    var _ACT_ORDER = ['floor', 'gov_signed', 'gov_vetoed', 'board_approved', 'committee_vote', 'sponsor', 'plaintiff', 'amicus', 'cosponsor'];
 
     // ONE ITEM → ONE ACT CLASS, or null for "not admitted to the pattern".
     // A floor vote is anything the API did NOT mark as a position — the same test

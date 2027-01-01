@@ -586,7 +586,7 @@
       var m = Math.floor(s / 60); if (m < 60) return m + 'm ago';
       var h = Math.floor(m / 60); if (h < 24) return h + 'h ago';
       var d = Math.floor(h / 24); if (d < 30) return d + 'd ago';
-      return new Date(t).toLocaleDateString();
+      return window.PDXOfficialDate.format(iso, false, {}, undefined);
     }
     // Count up a stat number so live figures feel alive, not static.
     function animateNum(el, to) {

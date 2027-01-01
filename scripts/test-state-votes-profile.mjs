@@ -88,7 +88,7 @@ section("1. state read path");
   eq(pg.source, "Open States / Georgia Legislature", "source named for the block");
   eq(pg.items[1].sourceUrl, "https://openstates.org/", "a non-http source URL is replaced, never emitted");
   eq(pg.items[2].sourceUrl, "https://www.legis.ga.gov/api/vote/1", "the stored official source URL is the link");
-  eq(pg.items[2].date, "2025-03-04", "date as a day");
+  eq(pg.items[2].date, "2025-03-04T12:00:00Z", "date retains its timestamp for the shared official-date formatter");
   eq(pg.kind, "state-legislature-votes", "payload says what it is");
   ok(d.calls.raw.length === 2, `one raw read per distinct raw_ref on the page (${d.calls.raw.length})`);
 
@@ -175,7 +175,7 @@ section("4. rendering");
   win.window = win; win.document = doc;
   const ctx = vm.createContext({ window: win, document: doc, console, setTimeout, clearTimeout, Promise, fetch: async () => ({ ok: false }), navigator: {}, history: { replaceState() {} }, location: win.location, sessionStorage: win.sessionStorage, localStorage: win.localStorage });
   let loaded = true;
-  try { vm.runInContext(src, ctx); } catch (e) { loaded = false; console.log("    load error:", e.message); }
+  try { vm.runInContext(read("official-date.js"), ctx); vm.runInContext(src, ctx); } catch (e) { loaded = false; console.log("    load error:", e.message); }
   const S = win.PDXStateVotes;
   ok(loaded && S && typeof S.rowHtml === "function", "voting-record.js exposes PDXStateVotes");
   if (S) {

@@ -96,7 +96,7 @@
     try {
       var d = new Date(iso);
       if (isNaN(d.getTime())) return '';
-      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      return window.PDXOfficialDate.format(iso, false, { month: 'short', day: 'numeric', year: 'numeric' }, 'en-US');
     } catch (e) { return ''; }
   }
 
