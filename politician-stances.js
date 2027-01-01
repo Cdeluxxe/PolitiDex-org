@@ -3794,9 +3794,9 @@
         ] },
 
       { topic:'School Choice', icon:'🎓', pos:'support', issueKey:'school_choice', issueStance:'support',
-        text:'Signed Utah\'s landmark school-choice law creating the "Utah Fits All" scholarship for private and home education.',
+        text:'Said at his Feb. 17, 2022 PBS Utah news conference: "I am an advocate for choice. I\'m a huge believer in choice." and "I believe in vouchers."',
         detail:'H.B. 215 paired roughly $8,000 per-student scholarships with across-the-board teacher salary raises.',
-        evidence:'Signed H.B. 215 (2023).' },
+        evidence:'PBS Utah Governor\'s Monthly News Conference, Feb. 17, 2022 (at 19:43): "I am an advocate for choice. I\'m a huge believer in choice." (at 21:13): "I\'m all in on vouchers... I believe in vouchers."', source:{ label:'YouTube, PBS Utah Governor\'s Monthly News Conference, Feb. 17, 2022 (at 19:43)', url:'https://www.youtube.com/watch?v=6XX2cnB8M04&t=1183s' } },
       { topic:'Technology Guardrails', icon:'🚀', pos:'mixed', issueKey:'tech_balance', issueStance:'support',
         text:'Pushed first-in-the-nation rules requiring age verification and parental consent for minors on social media.',
         detail:'Signed the 2023 Social Media Regulation Act, then signed a 2024 revision narrowing it after legal challenges while keeping the minor-protection goal.',
@@ -3809,9 +3809,9 @@
         text:'Set a public goal of 35,000 new starter homes and backs zoning and permitting reform to expand supply.',
         detail:'His "Utah First Homes" push leans on local zoning changes that have met resistance from some city governments.' },
       { topic:'Abortion', icon:'🕊', pos:'support', issueKey:'pro_life', issueStance:'support',
-        text:'Supports strong limits on abortion and signed Utah\'s ban on licensing abortion clinics.',
+        text:'In a June 24, 2022 joint statement on the Supreme Court ruling overturning Roe v. Wade, said the administration has been "dedicated to giving a voice to the most vulnerable in our society, including the unborn" and called themselves "pro-life advocates."',
         detail:'Utah\'s broader near-total trigger ban remains tied up in court; the clinic-licensing law restricts where procedures can be performed.',
-        evidence:'Signed H.B. 467 (2023).' },
+        evidence:'Gov. Cox and Lt. Gov. Henderson joint statement, June 24, 2022. Earlier, as lieutenant governor in 2019: "I oppose abortion, allowing only rare exceptions for rape, incest or life of the mother... I continue to be unapologetically pro-life."', source:{ label:'governor.utah.gov, Gov. Cox and Lt. Gov. Henderson joint statement on U.S. Supreme Court ruling, June 24, 2022', url:'https://governor.utah.gov/press/supreme-court-ruling/' } },
       // ── July 2026 priority-issue deepening (verified, sourced) ─────────────────
       { topic:'Energy & "Operation Gigawatt"', icon:'⚡', pos:'support', issueKey:'enviro_energy', issueStance:'support',
         text:'Launched "Operation Gigawatt," an initiative to double Utah\'s power production over ten years, leaning on new nuclear and geothermal generation plus expanded transmission.',

@@ -326,6 +326,47 @@
   // Everything else stays in the ledger, is shown as coverage, and is never scored.
   // It is a real position — it just cannot be its own test.
   var Q_RE = /["“”]/;
+  // A quotation mark is not automatically the politician's own words. Card text
+  // often puts a program, bill or law nickname in quotes ("Utah Fits All"
+  // scholarship, Georgia's "heartbeat" law) or scare-quotes a term ("deepfakes").
+  // A quoted span counts as their words only when it reads as something they said:
+  //   • it is introduced as speech (said, saying, posted, calling it, argued, a colon), or
+  //   • it is a clause or sentence (a pronoun, auxiliary or verb, or 6+ words).
+  // Otherwise it is a name or label and the rest of the card decides.
+  var QUOTE_SPAN_RE = /["“]([^"”]*)["”]/g;
+  var SPEECH_INTRO_RE = /(?:\b(?:said|says|saying|stated|states|stating|posted|posts|wrote|writes|writing|tweeted|argued|argues|arguing|declared|declares|remarked|noted|added|told|called it|calling it|calls it|promised|pledged|vowed)|:)[,]?\s*$/i;
+  var CLAUSE_RE = /\b(?:i|we|you|they|he|she|i'm|we're|it's|my|our|their|is|are|was|were|be|been|will|would|should|must|can|could|have|has|had|do|does|did|don't|doesn't|not|never|no)\b/i;
+  var LABEL_AFTER_RE = /^\s*(?:law|bill|act|scholarship|program|initiative|stance|pipeline|definition|measure|rule|tax|plan|policy|standard|provision)s?\b/i;
+  function spanIsSpoken(span, before, after) {
+    var s = String(span || '').trim();
+    if (!s) return false;
+    if (SPEECH_INTRO_RE.test(before)) return true;
+    var words = s.split(/\s+/).filter(Boolean);
+    if (LABEL_AFTER_RE.test(after) && words.length <= 5 && !CLAUSE_RE.test(s)) return false;
+    if (CLAUSE_RE.test(s)) return true;
+    if (words.length >= 6) return true;
+    if (/[.!?]$/.test(s) && words.length >= 4) return true;
+    // Short unattributed phrase: a slogan or quoted phrase ("not one more penny")
+    // still reads as words; a Capitalized name does not.
+    var content = words.filter(function (w, i) { return i === 0 || !/^(?:of|the|and|for|a|an|to|in|on)$/i.test(w); });
+    var titleCase = content.length > 0 && content.every(function (w) { return /^["'(]?[A-Z0-9]/.test(w); });
+    return !titleCase;
+  }
+  function hasSpokenQuotation(text) {
+    var t = String(text == null ? '' : text);
+    if (!Q_RE.test(t)) return false;
+    var re = new RegExp(QUOTE_SPAN_RE.source, 'g');
+    var m, found = false, any = false;
+    while ((m = re.exec(t))) {
+      any = true;
+      var before = t.slice(Math.max(0, m.index - 40), m.index);
+      var after = t.slice(m.index + m[0].length);
+      if (spanIsSpoken(m[1], before, after)) { found = true; break; }
+    }
+    // Unbalanced quote marks with no closed span: keep the old behavior.
+    if (!any) return true;
+    return found;
+  }
   var ASSERT_RE = /\b(argues?|argued|says?|said|calls?|called|warns?|warned|believes?|insists?|maintains?|contends?|opposes?|supports?|wants?|vows?|vowed|pledges?|pledged|promise[sd]?|recalls?|frames?|describes?|advocates?|campaigns? on|has long|has said)\b/i;
   var ACTION_LEAD_RE = /^\s*(?:voted|votes|co-?sponsored|co-?sponsors|sponsored|sponsors|introduced|introduces|reintroduced|filed|files|offers?|offered|authored|authors|led|lead sponsor|backed|backs|joined|joins|signed|signs|passed|broke with|breaks with)\b/i;
   var RECORD_SRC_RE = /house clerk|senate clerk|roll ?call|congress\.gov|govtrack|clerk\.house|congressional record/i;
@@ -333,7 +374,7 @@
   function isIndependentWord(text, source) {
     var t = String(text == null ? '' : text);
     var sl = String((source && (source.label || source.url)) || '');
-    if (Q_RE.test(t)) return true;                                     // their own words, verbatim
+    if (hasSpokenQuotation(t)) return true;                            // their own words, verbatim (not a quoted name or label)
     var narratesRecord = ACTION_LEAD_RE.test(t) && RECORD_SRC_RE.test(sl);
     if (ASSERT_RE.test(t)) return !narratesRecord;                     // a stated view, unless it is just vote narration
     return !ACTION_LEAD_RE.test(t) && !RECORD_SRC_RE.test(sl);
