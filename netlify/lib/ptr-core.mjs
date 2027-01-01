@@ -341,12 +341,26 @@ export async function runPtr({ roster, fetch, repo, pdfItems, log = () => {}, no
   let houseRows = null;
   try {
     houseRows = [];
+    let indexYearsRead = 0;
     for (const y of years) {
-      const res = await ok(await fetch(`${CLERK}financial-pdfs/${y}FD.zip`, { headers: { "user-agent": UA }, signal: deadline(SOURCE_TIMEOUT_MS) }), `House index ${y}`);
+      const got = await fetch(`${CLERK}financial-pdfs/${y}FD.zip`, { headers: { "user-agent": UA }, signal: deadline(SOURCE_TIMEOUT_MS) });
+      // The newest year in the window is the current calendar year. The Clerk
+      // publishes <year>FD.zip only once that year has filings, and the year is
+      // counted in UTC, so from 6 PM Central on Dec 31 (UTC midnight) until the
+      // new year's index appears the newest zip answers 404. That is "not
+      // published yet", not an outage: keep the earlier years already read.
+      // A 404 on an earlier year, or on the newest year when no earlier year
+      // was read, is still a failure.
+      if (got && got.status === 404 && y === years[years.length - 1] && indexYearsRead > 0) {
+        log(`ptr-trades: House index ${y} not published yet (HTTP 404); using the earlier years' indexes`);
+        continue;
+      }
+      const res = await ok(got, `House index ${y}`);
       const files = unzip(new Uint8Array(await res.arrayBuffer()));
       const txt = Object.keys(files).find((n) => /\.txt$/i.test(n));
       if (!txt || !files[txt]) throw new Error(`House index ${y}: no .txt in zip`);
       houseRows.push(...parseHouseIndex(files[txt].toString("utf8")));
+      indexYearsRead++;
     }
   } catch (e) {
     houseRows = null;
