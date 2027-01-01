@@ -600,7 +600,7 @@
       // Scrutiny of a programme is NOT coded as a cut — a review bill that reduces no
       // funding line is filed as secondary support.
       public_schools:     { label: '🍎 Invest in Public Schools', chip: 'Raise teacher pay and fund public schools and classrooms', cat: 'edu', lean: 'D', stanceKeys: [], keywords: ['public education','public school','teacher pay','teacher','school funding','education funding','student welfare','classroom'] },
-      // Added Jan 1, 2027 at the owner's request. Overlaps pipeline/new-key-backfill if that branch registers the same key.
+      // Added Jan 1, 2027 at the owner's request. Canonical definition for stance collection and backfills.
       // SCOPE (education_dept): whether the U.S. Department of Education should continue as a federal department. Support = keep the Department of Education and its federal role. Oppose = close it and return education to the states. School funding stays on public_schools; state versus federal authority generally stays on states_federal_power.
       // POLARITY: 'support' = keep the Department of Education. 'oppose' = close the Department of Education.
       education_dept: { label: '🏫 Keep the Department of Education', chip: 'Keep the U.S. Department of Education', cat: 'edu', stanceKeys: [], keywords: ['department of education','education department','close the department of education','abolish the department of education'] },
@@ -895,10 +895,10 @@
       // No `lean`.
       union_rights: { label: '🤝 Union & Bargaining Rights', chip: 'Protect workers’ right to form unions and bargain collectively', cat: 'econ', parent: 'econ_workers', stanceKeys: [], keywords: ['labor union','labor unions','union rights','collective bargaining','pro act','right-to-work','right to work','first contract','card check'] },
       econ_corp_account:  { label: '🏦 Corporate Accountability', chip: 'Use antitrust and anti-price-gouging enforcement to check large corporations', cat: 'econ', lean: 'D', stanceKeys: [], keywords: ['corporate accountability','price gouging','monopoly','antitrust','big corporation','wall street','profiteering','consumer protection','fair competition','executive pay'] },
-      // Added Jan 1, 2027 at the owner's request. Overlaps pipeline/new-key-backfill if that branch registers the same key.
+      // Added Jan 1, 2027 at the owner's request. Canonical definition for stance collection and backfills.
       // SCOPE (corporate_bailouts): taxpayer rescues of corporations, including bank, auto and later industry bailouts, and proposals to bail out companies if a bubble bursts. Support = oppose taxpayer bailouts. Ordinary spending cuts stay on cut_spending; antitrust stays on econ_corp_account.
       // POLARITY: 'support' = oppose taxpayer bailouts of corporations. 'oppose' = support providing those bailouts.
-      corporate_bailouts: { label: '🏦 No Taxpayer Bailouts', chip: 'Oppose taxpayer bailouts of corporations', cat: 'econ', stanceKeys: [], keywords: ['bailout','bailouts','taxpayer bailout','too big to fail','corporate bailout','bank bailout'] },
+      corporate_bailouts: { label: '🏦 No Taxpayer Bailouts', chip: 'Oppose taxpayer bailouts of corporations', cat: 'econ', stanceKeys: [], keywords: ['bailout','bailouts','bail out','bailing out','bailed out','bail-out','taxpayer bailout','government bailout','too big to fail','corporate bailout','bank bailout','troubled asset relief program'] },
       // More keys pass, batch 2 (Dec 2026); keys only, no position seeded.
       // SCOPE (antitrust_big_tech): competition enforcement aimed at the largest technology platforms —
       // lawsuits, breakups and bills that bar self-preferencing. A narrower key under
