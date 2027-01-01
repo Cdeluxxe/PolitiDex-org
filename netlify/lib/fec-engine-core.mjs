@@ -58,8 +58,15 @@ const cashOrNull = (v) => (v === null || v === undefined || v === "" || !Number.
 const num = (v) => (v === null || v === undefined || v === "" || !Number.isFinite(Number(v)) ? 0 : round(v));
 
 /** The two-year FEC cycle a date falls in (2025 and 2026 → 2026). */
+// The cycle turns over on Jan 1 in Washington, not at UTC midnight (6 PM
+// Central on Dec 31). Counting the UTC year moved every pull to the next,
+// still-empty cycle for those hours.
+export function cycleYear(now = new Date()) {
+  return Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric" }).format(now));
+}
+
 export function currentCycle(now = new Date()) {
-  const y = now.getUTCFullYear();
+  const y = cycleYear(now);
   return y % 2 ? y + 1 : y;
 }
 

@@ -577,5 +577,11 @@ ok(R("person.html").includes('<script defer src="/finance-lane.js"></script>'), 
 ok(R("index.html").includes('<script type="text/plain" data-pdx-lazy="money" src="/finance-lane.js"></script>'), "index.html lists the money lane for its lazy loader");
 ok(GLANCE_SRC.length > 5000 && GLANCE_SRC.startsWith("/*"), "the glance block is found inside finance-lane.js");
 
+// The cycle turns over on Jan 1 in Washington. From 6 PM Central on Dec 31 the
+// UTC date is already Jan 1, but it is still Dec 31 in Washington.
+eq(currentCycle(new Date("2027-01-01T01:07:00Z")), 2026, "Dec 31 evening Central (Jan 1 UTC): still the 2026 cycle");
+eq(currentCycle(new Date("2027-01-01T04:59:00Z")), 2026, "11:59 PM Eastern Dec 31: still the 2026 cycle");
+eq(currentCycle(new Date("2027-01-01T05:00:00Z")), 2028, "midnight Eastern Jan 1: the 2028 cycle begins");
+
 console.log(`\n${fail ? "FAIL" : "OK"} — ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
