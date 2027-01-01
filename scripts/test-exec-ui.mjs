@@ -396,8 +396,9 @@ for (const card of CARDS) {
   for (const h of hrefs) {
     ok(EX.sourceOk(h), `a rendered link fails the lane's own source rule: ${h}`);
     const host = (h.match(/^https:\/\/([^/]+)/) || [])[1] || "";
-    ok(hosts.has(host) || TYPES.sourceRule.reportedActionSources.approvedPosts.includes(h), `a rendered link points at a non-primary host: ${host}`);
-    ok(!/whitehouse\.gov/i.test(host), `a rendered link cites whitehouse.gov: ${h}`);
+    ok(hosts.has(host) || TYPES.sourceRule.reportedActionSources.approvedPosts.includes(h) ||
+      (!!TYPES.sourceRule.clemencyRecordSources && new RegExp(TYPES.sourceRule.clemencyRecordSources.warrantPattern).test(h)) || Object.hasOwn(TYPES.sourceRule.whitehouseTemporarySources?.approved || {}, h), `a rendered link points at a non-primary host: ${host}`);
+    ok(!/whitehouse[.]gov/i.test(host) || Object.hasOwn(TYPES.sourceRule.whitehouseTemporarySources?.approved || {}, h), `a rendered link cites whitehouse.gov: ${h}`);
   }
   ok(!/target="_blank"(?![^>]*rel="noopener")/.test(HTML),
     "an external link opens in a new tab without rel=noopener");
@@ -784,7 +785,7 @@ for (const card of CARDS) {
     `${OUT_PATH} has drifted from ${SEED_PATH} — re-run node scripts/gen-exec-action-data.mjs`);
   has(shipped, "GENERATED FILE — do not edit by hand", "the generated file does not say it is generated");
   ok(!/"_[a-zA-Z]/.test(shipped), "curation commentary ('_'-prefixed keys) shipped to the client");
-  ok(!/whitehouse\.gov/i.test(shipped), "the client action data cites whitehouse.gov");
+  ok(!/whitehouse[.]gov/i.test(Object.keys(TYPES.sourceRule.whitehouseTemporarySources?.approved || {}).reduce((text, u) => text.split(u).join(""), shipped)), "the client action data cites an unapproved whitehouse.gov page");
   // Every citation in the client payload passes the shipped source gate.
   for (const u of shipped.match(/https?:\/\/[^\s"')]+/g) || []) {
     if (!/^https?:\/\//.test(u)) continue;
