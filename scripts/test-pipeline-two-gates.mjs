@@ -137,8 +137,8 @@ t("review: contradicting card is routed, never published", () => {
 });
 
 console.log("dedupe and multi-key");
-t("duplicate: same person, key and source already live", () => {
-  const ctx = base(); ctx.existingRows = new Map([["roger_williams|china_policy", { sourceUrl: card().url, status: "active" }]]);
+t("duplicate: same person, key, source and quote already live", () => {
+  const ctx = base(); ctx.existingRows = new Map([["roger_williams|china_policy", { sourceUrl: card().url, quote: card().quote, status: "active" }]]);
   assert.equal(evaluateCard(card(), ctx).decision, "duplicate");
 });
 t("review: same person and key from another source is not overwritten", () => {

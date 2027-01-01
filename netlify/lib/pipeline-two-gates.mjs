@@ -31,11 +31,11 @@
 //   groundTruth  a card whose direction contradicts a locked ground-truth label
 //                for the same person and key goes to review, and the locked
 //                stance is never overwritten.
-//   dedupe       person + issue key + source against existing cards (curated
-//                cards, live pipeline rows, earlier Pipeline Two cards, and the
-//                same batch). The same person and key from another source is
-//                attached when the direction agrees; a direction conflict goes
-//                to review. Existing cards are never overwritten.
+//   dedupe       person + issue key + source + normalized quote against existing
+//                cards (curated cards, live pipeline rows, earlier Pipeline Two
+//                cards, and the same batch). A distinct quote is attached when
+//                the direction agrees; a direction conflict goes to review.
+//                Existing cards are never overwritten.
 //
 // CONFIDENCE. Hard failures reject. Cards that pass every hard gate but carry a
 // review reason go to review. The rest get a confidence score; at or above
@@ -44,7 +44,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { plainSummary } from "./pipeline-two-summary.mjs";
-import { citationAlreadyPresent } from "./pipeline-two-evidence-dedupe.mjs";
+import { normalizedCitationPresent, sameNormalizedQuote } from "./pipeline-two-evidence-dedupe.mjs";
 import { canonicalPolarityMismatch } from "./pipeline-two-polarity.mjs";
 import { primarySourceRejection } from "./primary-source-gate.mjs";
 import { LOCKED_GROUND_TRUTH_INDEX, lockedLabelFor } from "./locked-ground-truth.mjs";
@@ -778,9 +778,24 @@ export function evaluateCard(card, ctx = {}) {
       };
     }
 
-    if (row && normalizeSourceUrl(row.sourceUrl ?? row.source_url) === nurl) duplicate = "already a live card from the same source";
-    else if (prior.some((r) => normalizeSourceUrl(r.sourceUrl ?? r.source_url) === nurl)) duplicate = "already taken in by Pipeline Two from the same source";
-    else if (batch.includes(nurl)) duplicate = "duplicate within this batch (same person, key and source)";
+    // A different quote from the same source is additional evidence. The
+    // ordinary attachment, curated-card, withdrawal and conflict rules follow.
+    let liveEvidence = row?.evidence;
+    if (typeof liveEvidence === "string") { try { liveEvidence = JSON.parse(liveEvidence); } catch { liveEvidence = []; } }
+    if (!Array.isArray(liveEvidence)) liveEvidence = [];
+    const sameLiveQuote = row && (
+      (normalizeSourceUrl(row.sourceUrl ?? row.source_url) === nurl && sameNormalizedQuote(row.quote || row.text, quote)) ||
+      normalizedCitationPresent(url, quote, liveEvidence));
+    const batchDetails = batchCardDetails.get(batch) || [];
+    const curatedDuplicate = curatedIds.some((id) => normalizedCitationPresent(url, quote,
+      [...(ctx.curatedEvidence?.get(id + "|" + key) || []), ...(ctx.curatedCitations?.get(id + "|" + key) || [])]));
+    const sameBatchQuote = batchDetails.some((r) => normalizeSourceUrl(r.sourceUrl ?? r.source_url) === nurl && sameNormalizedQuote(r.quote, quote));
+    // Older or external callers may supply only the source list for a batch.
+    const unknownBatchQuote = batch.includes(nurl) && batchDetails.length < batch.length;
+    if (sameLiveQuote) duplicate = "already a live card with the same quote from the same source";
+    else if (prior.some((r) => normalizeSourceUrl(r.sourceUrl ?? r.source_url) === nurl && sameNormalizedQuote(r.quote, quote))) duplicate = "already taken in by Pipeline Two: same quote from the same source";
+    else if (sameBatchQuote || unknownBatchQuote) duplicate = "duplicate within this batch (same person, key, source and quote)";
+    else if (curatedDuplicate && existingDirection === stance) duplicate = "the existing card already cites this source and quote";
     else if (curated || (row && row.status !== "withdrawn")) {
       if (existingDirection && existingDirection === stance) attaching = true;
       else {
@@ -862,14 +877,14 @@ export function evaluateCard(card, ctx = {}) {
         r.reviewStatus !== "rejected" && r.review_status !== "rejected"));
       const live = ctx.existingRows?.get(k);
       if (live && live.status !== "withdrawn") {
-        citations.push({ sourceUrl: live.sourceUrl ?? live.source_url, quote: live.quote });
+        citations.push({ sourceUrl: live.sourceUrl ?? live.source_url, quote: live.quote || live.text });
         let extra = live.evidence;
         if (typeof extra === "string") { try { extra = JSON.parse(extra); } catch { extra = []; } }
         if (Array.isArray(extra)) citations.push(...extra);
       }
     }
     citations.push(...(batchCardDetails.get(ctx.batchSeen?.get(pk)) || []).filter((r) => r.decision === "published" || r.decision === "attached"));
-    const present = citationAlreadyPresent(url, quote, citations);
+    const present = normalizedCitationPresent(url, quote, citations);
     if (present) {
       decision = "duplicate";
       duplicate = "the existing card already cites this source and quote";
