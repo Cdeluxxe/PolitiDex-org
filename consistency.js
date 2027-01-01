@@ -17461,9 +17461,24 @@
     }
     var act = String(it.action || (d && d.question) || (d && d.act) || '').trim();
     var at = String(it.actionType || '').toLowerCase();
+    // The clerk's question wins over a stored catch-all 'passage' classification.
+    // These are display labels only; the scoring engine keeps its own rules.
+    if (/decision of the chair|chair'?s (?:ruling|decision)|appeal.*ruling of the chair/i.test(act)) return { word: 'Decision of the Chair', group: 'result', known: true };
+    if (/point of order/i.test(act)) return { word: 'Point of Order', group: 'result', known: true };
+    if (/closing portions/i.test(act)) return { word: 'Conference Closing', group: 'result', known: true };
+    if (/cloture/i.test(act) && at !== 'amendment' && it.isAmendment !== true) return { word: 'Cloture', group: 'result', known: true };
+    if (/\bmotion to table\b|\bon tabling\b/i.test(act)) return { word: 'Motion to Table', group: 'result', known: true };
     if (at === 'amendment' || it.isAmendment === true) return { word: 'Amendment', group: 'change', known: true };
     if (/recommit/i.test(act)) return { word: 'Recommit', group: 'result', known: true };
-    if (/^on motion to commit\b/i.test(act)) return { word: 'Commit', group: 'result', known: true };
+    if (/\bmotion to commit\b/i.test(act)) return { word: 'Commit', group: 'result', known: true };
+    if (/\bmotion to proceed\b/i.test(act)) return { word: 'Motion to Proceed', group: 'result', known: true };
+    if (/\bmotion to waive\b/i.test(act)) return { word: 'Motion to Waive', group: 'result', known: true };
+    if (/\breconsider|\bmotion to refer\b|previous question/i.test(act)) return { word: /reconsider/i.test(act) ? 'Motion to Reconsider' : /previous question/i.test(act) ? 'Previous Question' : 'Motion to Refer', group: 'result', known: true };
+    if (at === 'passage' && /\bon (?:the )?amendment\b|\bon agreeing to (?:the )?amendment\b/i.test(act)) return { word: 'Amendment', group: 'change', known: true };
+    if (at === 'passage' && /\bconcur/i.test(act)) return { word: 'Concurrence', group: 'result', known: true };
+    if (at === 'veto_override') return { word: 'Veto Override', group: 'result', known: true };
+    if (at === 'nomination') return { word: 'Nomination', group: 'result', known: true };
+    if (at === 'motion' || at === 'procedural') return { word: 'Procedural', group: 'result', known: true };
     if (at === 'passage') return { word: 'Passage', group: 'result', known: true };
     if (at === 'concurrence') return { word: 'Concurrence', group: 'result', known: true };
     // Cloture is procedural (Dec 17, 2026) and scores like any motion; the label
@@ -18544,6 +18559,100 @@
     for (var s = 0; s < seen.length; s++) if (names.indexOf(seen[s]) < 0) names.push(seen[s]);
     return names.map(function (w) { return { word: w, n: n[w] }; });
   }
+  // Shared by the grouped ledger and Latest bills & orders. The last final vote
+  // leads; votes on amendments and motions keep their own counts.
+  function _dosFinalKind(p) {
+    var k = p.kind || {}, w = k.word || '';
+    if (k.group === 'change' || k.group === 'exec') return '';
+    if (w === 'Passage' || w === 'Concurrence' || w === 'Veto Override' || w === 'Nomination') return w;
+    if (k.known) return '';
+    if (w && /^(?:on )?(?:final passage|passage|passing)|\bon suspending the rules and passing\b|^on motion to suspend the rules and pass|^on agreeing to (?:the )?(?:conference report|resolution)/i.test(w)) return 'Passage';
+    return '';
+  }
+  function _dosProceduralKind(p) {
+    var k = p.kind || {}, w = k.word || '';
+    return ['Procedural', 'Motion to Proceed', 'Motion to Table', 'Motion to Waive', 'Motion to Reconsider', 'Motion to Refer', 'Previous Question', 'Cloture', 'Recommit', 'Commit', 'Decision of the Chair', 'Point of Order', 'Conference Closing'].indexOf(w) >= 0 ||
+      (!k.known && /\b(?:motion|cloture|previous question)\b/i.test(w));
+  }
+  function _dosVoteSummary(rows, voteNoun) {
+    var exec = voteNoun === 'act' || rows.some(function (p) { return (p.kind && p.kind.group === 'exec') || _dosIsExecRow(p.d); });
+    if (exec) return [_dosKindMix(rows, voteNoun), _dosVoteMix(rows)].filter(Boolean);
+    var finals = [], earlier = [], amendments = [], procedural = [], other = [];
+    var final = null;
+    function order(a, b) {
+      var da = String((a.d && a.d.date) || ''), db = String((b.d && b.d.date) || '');
+      if (da !== db) return da < db ? -1 : 1;
+      var ia = (a.d && a.d.item) || {}, ib = (b.d && b.d.item) || {};
+      return (Number(ia.rollNumber || ia.rollcallId) || 0) - (Number(ib.rollNumber || ib.rollcallId) || 0);
+    }
+    rows.forEach(function (p) {
+      if (_dosFinalKind(p)) finals.push(p);
+      else if (p.kind && p.kind.group === 'change') amendments.push(p);
+      else if (_dosProceduralKind(p)) procedural.push(p);
+      else other.push(p);
+    });
+    finals.sort(order);
+    var overrides = finals.filter(function (p) { return _dosFinalKind(p) === 'Veto Override'; });
+    if (overrides.length) final = overrides[overrides.length - 1];
+    else if (finals.length) final = finals[finals.length - 1];
+    earlier = finals.filter(function (p) { return p !== final; });
+
+    var parts = [];
+    if (final) {
+      var d = final.d || {}, it = d.item || {};
+      var act = String(it.action || d.question || d.act || '');
+      var fk = _dosFinalKind(final);
+      var target = fk === 'Concurrence' ? 'agreeing to the other chamber’s version' :
+        fk === 'Veto Override' ? 'overriding the veto' :
+        fk === 'Nomination' ? 'the nomination' :
+        /conference report/i.test(act) ? 'the conference report' : 'final passage';
+      var v = String((final.vote && final.vote.word) || '');
+      var pos = String(it.position || '').toLowerCase();
+      if (pos === 'not_voting' || pos === 'did_not_vote') v = 'Did not vote';
+      parts.push(v === 'Yea' ? 'Voted yes on ' + target :
+        v === 'Nay' ? 'Voted no on ' + target :
+        v === 'Did not vote' || v === 'Not voting' ? 'Did not vote on ' + target :
+        v === 'Present' ? 'Voted present on ' + target :
+        (v ? v + ' on ' : 'Vote recorded on ') + target);
+    }
+    function count(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+    function add(list, one, many, detail) {
+      if (!list.length) return;
+      var mix = _dosVoteMix(list);
+      parts.push(count(list.length, one, many) + (detail ? ' (' + detail + ')' : '') + (mix ? ': ' + mix : ''));
+    }
+    if (earlier.length) add(earlier, 'earlier final vote', 'earlier final votes', '');
+    add(amendments, 'amendment vote', 'amendment votes', '');
+    var names = {
+      'Recommit': ['motion to recommit', 'motions to recommit'],
+      'Commit': ['motion to send back to committee', 'motions to send back to committee'],
+      'Cloture': ['cloture vote', 'cloture votes'],
+      'Decision of the Chair': ['vote on the chair’s ruling', 'votes on the chair’s rulings'],
+      'Point of Order': ['point of order', 'points of order'],
+      'Conference Closing': ['vote on closing conference portions', 'votes on closing conference portions'],
+      'Motion to Proceed': ['motion to proceed', 'motions to proceed'],
+      'Motion to Table': ['motion to table', 'motions to table'],
+      'Motion to Waive': ['motion to waive a rule', 'motions to waive rules'],
+      'Motion to Reconsider': ['motion to reconsider', 'motions to reconsider'],
+      'Motion to Refer': ['motion to refer', 'motions to refer'],
+      'Previous Question': ['previous question vote', 'previous question votes'],
+      'Procedural': ['other procedural vote', 'other procedural votes']
+    };
+    var pp = _dosCountParts(procedural, function (p) {
+      var w = p.kind.word;
+      return Object.prototype.hasOwnProperty.call(names, w) ? w : 'Procedural';
+    }, null);
+    pp.sort(function (a, b) { return b.n - a.n; });
+    var detail = pp.length === 1 && pp[0].word === 'Procedural' ? '' :
+      pp.map(function (x) { var n = names[x.word]; return pp.length === 1 ? n[x.n === 1 ? 0 : 1] : count(x.n, n[0], n[1]); }).join(', ');
+    add(procedural, 'procedural vote', 'procedural votes', detail);
+    if (other.length) {
+      var labels = _dosCountParts(other, function (p) { return (p.kind && p.kind.word) || ''; }, null)
+        .map(function (x) { return x.word; });
+      add(other, 'other recorded action', 'other recorded actions', labels.length <= 2 ? labels.join(', ') : '');
+    }
+    return parts;
+  }
   function _dosKindMix(rows, voteNoun) {
     var parts = _dosCountParts(rows, function (p) { return p.kind && p.kind.word; }, _DOS_KIND_ORDER);
     var one = voteNoun === 'act' ? 'act' : 'vote';
@@ -18655,16 +18764,15 @@
     var ident = d0.ident || d0.billNum || 'Measure';
     var num = _dosDoor('pdxlg-num', d0, esc(ident));
     if (!d0.docUrl) num += (_billPageDoor(d0.billNum, d0.billSit, d0.ident) || _dosDirectBillLink(d0));
-    var kinds = _dosKindMix(rows, voteNoun);
-    var votes = _dosVoteMix(rows);
+    var summary = _dosVoteSummary(rows, voteNoun);
     var n = rows.length;
     var noun = voteNoun === 'act' ? (n === 1 ? 'act' : 'acts') : (n === 1 ? 'vote' : 'votes');
-    var sum = esc(ident) + (kinds ? ' \u00b7 ' + esc(kinds) : '') + (votes ? ' \u00b7 ' + esc(votes) : '');
-    var aria = ident + (kinds ? ' · ' + kinds : '') + (votes ? ' · ' + votes : '') + '. Show the ' + n + ' ' + noun + '.';
+    var summaryText = summary.join(' · ');
+    var aria = ident + (summaryText ? ' · ' + summaryText : '') + '. Show the ' + n + ' ' + noun + '.';
     return '<tr class="pdxlg-fold-h" data-pdxlg-fold-h="' + escAttr(cluster.key) + '">' +
       '<td class="pdxlg-d">' + esc(_dosFoldDate(rows)) + '</td>' +
       '<td colspan="3"><div class="pdxlg-fold-sum">' + num +
-        (kinds || votes ? '<span class="pdxlg-fold-mix">' + (kinds ? '<span class="pdxlg-fold-ln">' + esc(kinds) + '</span>' : '') + (votes ? '<span class="pdxlg-fold-ln">' + esc(votes) + '</span>' : '') + '</span>' : '') +
+        (summary.length ? '<span class="pdxlg-fold-mix">' + summary.map(function (part) { return '<span class="pdxlg-fold-ln">' + esc(part) + '</span>'; }).join('') + '</span>' : '') +
       '</div></td>' +
       '<td class="pdxlg-c">' + _dosFoldDirHtml(rows, issueKey) +
         '<button type="button" class="pdxlg-fold-tog" data-pdxlg-fold-tog="' + escAttr(cluster.key) + '"' +
@@ -24124,9 +24232,16 @@
     var items = cl.map(function (c) {
       var d0 = c.rows[0].d || {}, last = '';
       c.rows.forEach(function (p) { var dy = _dosDay(p.d && p.d.date) || ''; if (dy > last) last = dy; });
-      var mix = c.rows.length > 1 ? c.rows.length + ' votes' : '1 ' + (c.rows[0].kind && c.rows[0].kind.group === 'exec' ? 'act' : 'vote');
-      var vm = ''; try { vm = _dosVoteMix(c.rows); } catch (e2) { vm = ''; }
-      return { last: last, text: [d0.ident || d0.billNum || 'Measure', last, mix + (vm ? ': ' + vm : '')].filter(Boolean).join(' \u00b7 ') };
+      var isExec = c.rows.some(function (p) { return (p.kind && p.kind.group === 'exec') || _dosIsExecRow(p.d); });
+      var description = '';
+      if (isExec) {
+        var mix = c.rows.length > 1 ? c.rows.length + ' votes' : '1 act';
+        var vm = ''; try { vm = _dosVoteMix(c.rows); } catch (e2) { vm = ''; }
+        description = mix + (vm ? ': ' + vm : '');
+      } else {
+        description = _dosVoteSummary(c.rows, 'vote').join(' · ');
+      }
+      return { last: last, text: [d0.ident || d0.billNum || 'Measure', last, description].filter(Boolean).join(' \u00b7 ') };
     });
     items.sort(function (a, b) { return a.last < b.last ? 1 : a.last > b.last ? -1 : 0; });
     return items.slice(0, _GAP_QP_VOTES);
