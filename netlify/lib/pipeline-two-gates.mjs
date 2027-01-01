@@ -476,6 +476,36 @@ function flatIndex(raw) {
   return { flat: parts.join(""), map: map.subarray(0, n) };
 }
 
+/** Additional chair names when the older member-list parser finds none. */
+function fallbackHearingChair(text) {
+  const met = text.search(/\bmet,?\s+pursuant\b/i);
+  const contents = text.search(/C\s*O\s*N\s*T\s*E\s*N\s*T\s*S|CONTENTS/);
+  const limits = [met, contents].filter((n) => n > 0);
+  const head = text.slice(0, limits.length ? Math.min(...limits) : 12000);
+  const lines = head.split(/\r?\n/);
+  const committee = [], subcommittee = [];
+  let section = committee;
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (/^SUBCOMMITTEE\b/.test(line) && committee.length) section = subcommittee;
+    const column = line.split(/[ \t]{2,}/)[0].trim();
+    const m = /^([A-Z][A-Za-z.'" -]*?),\s+(?:(?:Jr\.?|Sr\.?|MD|M\.D\.|II|III|Ph\.D\.),\s+)?([A-Z]{2}|[A-Z][a-z]+(?:[ \t]+[A-Z][a-z]+)*),\s+(?:Chairman|Chairwoman|Chairperson|Chair)$/.exec(column);
+    if (!m) continue;
+    const context = lines.slice(Math.max(0, i - 6), i).join("\n");
+    if (!/\b(?:COMMITTEE|SUBCOMMITTEE|COMMISSION|CONGRESS)\b/.test(context)) continue;
+    section.push(m[1].trim());
+  }
+  const printed = head.search(/Printed for the use of/i);
+  const cover = head.slice(0, printed > 0 ? printed : 1500).replace(/\s+/g, " ");
+  const isSubcommittee = /\bBEFORE\s+THE\s+SUBCOMMITTEE\b/i.test(cover);
+  const introText = met >= 0 ? text.slice(met, met + 800).replace(/\s+/g, " ") : "";
+  const intro = /Hon\.\s+([A-Z][^,\[\]()]*?)\s*,?\s*(?:\[\s*|\(\s*)?(Chair(?:man|woman|person)?)\s+(?:of\s+the\s+)?(Subcommittee|Committee)\b/i.exec(introText);
+  if (isSubcommittee && subcommittee.length) return [...new Set(subcommittee)];
+  if (intro && (!isSubcommittee || /subcommittee/i.test(intro[3]))) return [intro[1].trim().replace(/,$/, "")];
+  if (!isSubcommittee && committee.length) return [...new Set(committee)];
+  return [];
+}
+
 function speakerDocument(sourceHtml, sourceCache) {
   const doc = preparedSource(sourceCache, sourceHtml);
   if (doc.speaker) return doc.speaker;
@@ -483,7 +513,31 @@ function speakerDocument(sourceHtml, sourceCache) {
   const { flat, map } = flatIndex(raw);
   const marks = [];
   for (const m of raw.matchAll(TURN_RE)) marks.push({ at: m.index, kind: "turn", label: m[0].trim(), title: m[1], name: m[2] || null });
+  // Some transcripts label the chair simply "Chair." A period ends the speaker
+  // label, so "Chair. Yes." is the chair speaking, not a speaker named Yes.
   const parsedTurns = new Set(marks.filter((m) => m.kind === "turn").map((m) => m.at));
+  const bareChair = new RegExp("\\n(?:[ \\t]{2,}|\\u2003+)(Chairman|Chairwoman|Chairperson|Chair|The Chairperson)" + SPEAKER_ANNOTATION + "\\.(?=[ \\t]|\\r?\\n|$)", "g");
+  for (const m of raw.matchAll(bareChair)) {
+    const existing = marks.find((x) => x.at === m.index);
+    const turn = { at: m.index, kind: "turn", label: m[0].trim(), title: m[1], name: null };
+    if (existing) {
+      // Retain the legacy named reading only when the hearing itself identifies
+      // no chair, e.g. an excerpt beginning with "Chairman. Greer."
+      if (!doc.chairForBareLabel) {
+        const roles = doc.roles ??= committeeRoles(raw);
+        doc.chairForBareLabel = (roles.chair.length ? roles.chair : (doc.fallbackChair ??= fallbackHearingChair(raw)));
+      }
+      if (!doc.chairForBareLabel.length) continue;
+      Object.assign(existing, turn);
+    } else marks.push(turn);
+    parsedTurns.add(m.index);
+  }
+  for (const m of raw.matchAll(/\n(?:[ \t]{2,}|\u2003+)((?:The[ \t]+)?(?:Vice|Acting|Co-)[ \t-]?Chair(?:man|woman|person)?)(?:[ \t]+\[[^\]\n]+\])?\.(?=[ \t]|\r?\n|$)/g)) {
+    if (!parsedTurns.has(m.index) && !marks.some((x) => x.at === m.index)) {
+      marks.push({ at: m.index, kind: "unknown", label: m[0].trim(), title: null, name: null });
+      parsedTurns.add(m.index);
+    }
+  }
   for (const m of raw.matchAll(UNPARSED_TURN_RE)) {
     if (!parsedTurns.has(m.index)) marks.push({ at: m.index, kind: "unknown", label: m[0].trim(), title: null, name: null });
   }
@@ -547,7 +601,10 @@ export function speakerAttribution(sourceHtml, quote, personName, people = null,
   const t = fold(last.title);
   let holders = null;
   if (/ranking/.test(t)) holders = roles.ranking;
-  else if (/chair/.test(t)) holders = roles.chair;
+  else if (/chair/.test(t)) {
+    holders = roles.chair;
+    if (!holders.length) holders = prepared.doc.fallbackChair ??= fallbackHearingChair(raw);
+  }
   if (holders && holders.length) {
     if (holders.some((h) => nameMatches(h, surname))) return { status: "match", speaker: last.label + " (" + holders.join("; ") + ")", how: "role resolved from the committee list" };
     return { status: "unresolved", speaker: last.label + " (" + holders.join("; ") + ")", how: "role label held by another member; needs a check" };
