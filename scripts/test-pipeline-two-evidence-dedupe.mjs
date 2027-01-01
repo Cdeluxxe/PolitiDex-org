@@ -87,10 +87,17 @@ t("different quotes, distant timestamps and different sources still attach", () 
 });
 
 t("a conflicting direction still goes to admin review", () => {
-  const c = curated(watch);
+  const c = curated(watch, "Farmers deserve reliable markets for the crops they grow.");
   c.curatedDirections = new Map([[pk, "oppose"]]);
   c.curatedEvidence.get(pk)[0].stance = "oppose";
   assert.equal(run({}, c).decision, "review");
+});
+
+t("the same curated quote is a duplicate even when the stored direction differs", () => {
+  const c = curated(watch);
+  c.curatedDirections = new Map([[pk, "oppose"]]);
+  c.curatedEvidence.get(pk)[0].stance = "oppose";
+  assert.equal(run({}, c).decision, "duplicate");
 });
 
 const first = { personId: pid, issueKey: key, polarity: "support", title: "Small Business Support", quote, url: short, sourceText: quote, speakerCheck: "Williams", sourceLabel: "YouTube interview" };
@@ -118,7 +125,9 @@ t("actual curated citations distinguish repeated quotes from different excerpts"
     const pk = personId + "|" + issueKey;
     const citations = [...(REFERENCE.curatedEvidence.get(pk) || []), ...(REFERENCE.curatedCitations.get(pk) || [])];
     const exact = normalizedCitationPresent(url, q, citations);
-    const expected = issueKey === "pesticide_rules" ? "duplicate" : "attached";
+    // Massie's "right?" variant and Trump's shorter cannabis excerpt are already
+    // cited by the curated card, so both are duplicates. A different quote attaches.
+    const expected = "duplicate";
     assert.equal(!!exact, expected === "duplicate");
     assert.equal(r.decision, expected, pk + ": " + r.decision + " " + JSON.stringify(r.reasons));
     if (!exact) {
@@ -130,6 +139,33 @@ t("actual curated citations distinguish repeated quotes from different excerpts"
     }
   }
   assert.equal(sameCitationQuote("I don't support the war in Iran.", "But part of the reason I lost is Republicans still like the war and I was against the war."), false);
+});
+
+
+t("a longer quote that adds words still attaches", () => {
+  const longer = quote + " And family farms should get the same protection.";
+  const r = run({ quote: longer, sourceText: longer }, curated(watch, quote));
+  assert.equal(r.decision, "attached", JSON.stringify(r.reasons));
+});
+
+t("a quote already inside a curated timeline is a duplicate", () => {
+  const timelineQuote = "Congress should audit every dollar of foreign aid before it is sent overseas.";
+  const c = curated(watch, "A different primary statement about small business paperwork.");
+  c.curatedCitations = new Map([[pk, [{ sourceUrl: watch, quote: timelineQuote }]]]);
+  const r = run({ quote: "Congress should audit every dollar of foreign aid before it is sent overseas", sourceText: "Congress should audit every dollar of foreign aid before it is sent overseas" }, c);
+  assert.equal(r.decision, "duplicate", JSON.stringify(r.reasons));
+});
+
+t("a genuinely different quote attaches as extra proof", () => {
+  const other = "Family farms need reliable credit and fair access to local markets.";
+  const r = run({ quote: other, sourceText: other }, curated(watch, quote));
+  assert.equal(r.decision, "attached", JSON.stringify(r.reasons));
+});
+
+t("case, punctuation and a trailing filler tag do not hide a repeated quote", () => {
+  const variant = "WE must protect small businesses from burdensome rules and expensive paperwork, right?";
+  const r = run({ quote: variant, sourceText: variant }, curated(watch, quote));
+  assert.equal(r.decision, "duplicate", JSON.stringify(r.reasons));
 });
 
 t("serving a card does not append evidence it already cites", () => {

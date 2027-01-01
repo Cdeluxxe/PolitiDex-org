@@ -120,9 +120,33 @@ export function normalizedEvidenceQuote(value) {
     .trim();
 }
 
+const TRAILING_FILLER = /(?:\s+(?:right|you know|okay|ok))+$/;
+
+function duplicateQuoteKey(value) {
+  let s = normalizedEvidenceQuote(value)
+    .replace(/\bgonna\b/g, "going to")
+    .replace(/\bwanna\b/g, "want to")
+    .replace(/\bgotta\b/g, "got to");
+  s = s.replace(TRAILING_FILLER, "").trim();
+  return s;
+}
+
+function ellipsisParts(value) {
+  return String(value ?? "").split(/\.{3,}|…/).map(duplicateQuoteKey).filter(Boolean);
+}
+
+/** Same quote after case, punctuation, whitespace, caption contractions and a trailing filler tag. */
 export function sameNormalizedQuote(a, b) {
-  const x = normalizedEvidenceQuote(a);
-  return x !== "" && x === normalizedEvidenceQuote(b);
+  const x = duplicateQuoteKey(a);
+  const y = duplicateQuoteKey(b);
+  if (!x || !y) return false;
+  if (x === y) return true;
+  if (ellipsisParts(a).includes(y) || ellipsisParts(b).includes(x)) return true;
+  // The incoming quote is already inside a longer stored citation.
+  // A longer incoming quote that adds words is additional evidence.
+  const incomingWords = x.split(" ").length;
+  if (incomingWords >= 6 && (" " + y + " ").includes(" " + x + " ")) return true;
+  return false;
 }
 
 export function normalizedCitationPresent(url, quote, citations) {
