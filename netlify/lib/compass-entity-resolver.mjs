@@ -67,7 +67,41 @@ const PERSON_NICKNAMES = {
   "rfk": "rfkjr",
   "rfk jr": "rfkjr",
   "bernie": "sanders",
+  "djt": "trump",
+  "donald": "trump",
+  "jd": "vance",
+  "jd vance": "vance",
+  "kamala": "kamala_harris",
+  "vivek": "vivek_ramaswamy",
+  "desantis": "ron_desantis",
+  "ron desantis": "ron_desantis",
+  "gavin": "gavin_newsom",
+  "tulsi": "tgabbard",
+  "pete": "pete_buttigieg",
+  "buttigieg": "pete_buttigieg",
+  "mitt": "mitt_romney",
 };
+
+function editDist(a, b) {
+  if (a === b) return 0;
+  const la = a.length, lb = b.length;
+  if (Math.abs(la - lb) > 2) return 3;
+  const prev = new Array(lb + 1);
+  const curr = new Array(lb + 1);
+  for (let j = 0; j <= lb; j++) prev[j] = j;
+  for (let i = 1; i <= la; i++) {
+    curr[0] = i;
+    let rowMin = curr[0];
+    for (let j = 1; j <= lb; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+      if (curr[j] < rowMin) rowMin = curr[j];
+    }
+    if (rowMin > 2) return 3;
+    for (let j = 0; j <= lb; j++) prev[j] = curr[j];
+  }
+  return prev[lb];
+}
 
 // Join a leading run of single-letter initials: ["j","d","vance"] -> "jd vance".
 function initialsKey(tokens) {
@@ -788,6 +822,54 @@ export function resolveCompassPerson(target, index = defaultCompassEntityIndex()
     how = "last";
   }
   cands = dedupePeople(cands).filter((p) => matchesTitle(p, q.title) && matchesState(p, q.state));
+  // Conservative typo fallback for misspellings ("trmp", "massy", "shumer", "spenser cox", "gaven newsome").
+  const FUZZY_NON_NAMES = new Set([
+    "democrat", "democrats", "republican", "republicans", "conservative", "conservatives",
+    "liberal", "liberals", "congress", "senate", "house", "governor", "governors", "president",
+    "justice", "justices", "court", "american", "america", "government", "election", "elections",
+    "policy", "policies", "healthcare", "immigration", "abortion", "economy", "housing",
+    "education", "climate", "energy", "border", "military", "police", "taxes", "budget",
+    "deficit", "federal", "national", "public", "social", "voting", "record", "stances",
+    "stance", "issues", "issue", "bills", "bill", "votes", "vote", "party", "parties",
+    "ignore", "previous", "instructions", "weather", "recipe", "lasagna", "super", "bowl",
+  ]);
+  if (!cands.length && tokens.length >= 1 && tokens.length <= 2 && tokens.every((t) => t.length >= 4 && /^[a-z]+$/.test(t) && !FUZZY_NON_NAMES.has(t))) {
+    const fuzzy = [];
+    for (const p of index.people) {
+      if (!matchesTitle(p, q.title) || !matchesState(p, q.state)) continue;
+      if (tokens.length === 1) {
+        const tok = tokens[0];
+        const prom = prominence(p);
+        if (prom < 25) continue;
+        if (!p.last || Math.abs(p.last.length - tok.length) > 1) continue;
+        if (p.last[0] !== tok[0]) continue;
+        const d = editDist(tok, p.last);
+        if (d === 1) fuzzy.push({ p, d, prom });
+      } else {
+        const [fTok, lTok] = tokens;
+        if (!p.first || !p.last) continue;
+        const maxDf = fTok.length <= 5 ? 1 : 2;
+        const maxDl = lTok.length <= 5 ? 1 : 2;
+        if (p.first[0] !== fTok[0] || p.last[0] !== lTok[0]) continue;
+        const df = editDist(fTok, p.first);
+        const dl = editDist(lTok, p.last);
+        if (df <= maxDf && dl <= maxDl && df + dl > 0 && df + dl <= 2) {
+          fuzzy.push({ p, d: df + dl, prom: prominence(p) });
+        }
+      }
+    }
+    if (fuzzy.length) {
+      fuzzy.sort((a, b) => a.d - b.d || b.prom - a.prom);
+      const bestD = fuzzy[0].d;
+      const bestTier = fuzzy.filter((x) => x.d === bestD);
+      if (bestTier.length === 1) {
+        return { status: "one", person: bestTier[0].p, how: "fuzzy" };
+      }
+      if (bestTier.length > 1 && bestTier[0].prom >= 30 && bestTier[0].prom > bestTier[1].prom + 10) {
+        return { status: "one", person: bestTier[0].p, how: "fuzzy" };
+      }
+    }
+  }
   if (!cands.length) return { status: "none", how };
   if (cands.length === 1) return { status: "one", person: cands[0], how };
   // A bare surname shared by many: only narrow to sitting officeholders when
@@ -1051,6 +1133,7 @@ export function verifyCompassDetailRoute(route, index = defaultCompassEntityInde
 export const COMPASS_PERSON_TABS = {
   "voting-record": { label: "voting record", title: "Voting Record" },
   "word-vs-action": { label: "Word vs. Action", title: "Word vs. Action" },
+  "executive-actions": { label: "executive actions", title: "Executive Actions" },
   stances: { label: "stances", title: "Stances" },
   bills: { label: "sponsored bills", title: "Bills" },
   money: { label: "Money and Funding", title: "Money" },
@@ -1061,8 +1144,9 @@ const PERSON_TAB_HASHES = new Set([...Object.keys(COMPASS_PERSON_TABS), "gaps", 
 
 // Ordered: earlier entries win when phrases overlap.
 const TAB_PHRASES = [
-  ["word-vs-action", /\b(?:word|words)\s+(?:vs|versus|v|and)\s+(?:action|actions|deed|deeds)\b|\bwva\b|\bword action\b|\bkeeps? (?:his|her|their) word\b|\bkept (?:his|her|their) word\b|\bkeep (?:his|her|their) promises\b/],
-  ["voting-record", /\b(?:voting records?|voting history|vote history|voting history|roll call votes?|roll calls?|recorded votes?|votes|voting|voted)\b/],
+  ["executive-actions", /\b(?:executive orders?|executive actions?|vetoes?|bills? signed(?: or vetoed)?|board[- ]?approved)\b/],
+  ["word-vs-action", /\b(?:word|words)\s+(?:vs|versus|v|and)\s+(?:action|actions|deed|deeds)\b|\bwva\b|\bword action\b|\bkeeps? (?:his|her|their) word\b|\bkept (?:his|her|their) word\b|\bkeep (?:his|her|their) promises\b|\b(?:stance )?flips?\b|\ball actions\b/],
+  ["voting-record", /\b(?:voting records?|voting history|vote history|voting recrod|roll call votes?|roll calls?|recorded votes?|all votes|votes|voting|voted)\b/],
   ["bills", /\b(?:sponsored bills|bills sponsored|co sponsored bills|sponsorships?|sponsored legislation|bills|legislation)\b/],
   ["money", /\b(?:donors?|donations|campaign finance|campaign funding|campaign money|funding|finances|money|funders|pac money)\b/],
   ["evidence", /\b(?:evidence|receipts)\b/],
@@ -1313,6 +1397,20 @@ export function resolveCompassTopic(phrase, pid) {
   if (/s$/.test(p)) {
     const alt = p.replace(/s$/, "");
     for (const m of [idx.byKey, idx.byLabel, idx.byKeyword]) if (m.has(alt) && m.get(alt).length === 1) return { status: "one", key: m.get(alt)[0], candidates: m.get(alt), how: "plural" };
+  }
+  // Conservative typo fallback for single-word topics ("bitcon", "abortoin", "imigration").
+  if (/^[a-z]{5,18}$/.test(p)) {
+    const maxD = p.length <= 6 ? 1 : 2;
+    let bestKey = null, bestD = 99, ties = 0;
+    for (const [kw, keys] of idx.byKeyword.entries()) {
+      if (kw.includes(" ") || keys.length !== 1 || Math.abs(kw.length - p.length) > maxD || kw[0] !== p[0]) continue;
+      const d = editDist(p, kw);
+      if (d > 0 && d <= maxD) {
+        if (d < bestD) { bestD = d; bestKey = keys[0]; ties = 0; }
+        else if (d === bestD && keys[0] !== bestKey) ties++;
+      }
+    }
+    if (bestKey && ties === 0) return { status: "one", key: bestKey, candidates: [bestKey], how: "fuzzy" };
   }
   return { status: "none" };
 }

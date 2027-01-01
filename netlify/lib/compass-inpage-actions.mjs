@@ -147,6 +147,7 @@ export const COMPASS_INPAGE_ACTIONS = Object.freeze({
   mandate_team: { page: "/mandate", kind: "click", toggle: true, label: "Involves my picks" },
 
   me_tab: { page: "/me", kind: "click", values: oneOf(Object.keys(COMPASS_ME_TABS)), label: "PersonalDex section" },
+  person_lens: { page: "/p/", kind: "click", values: oneOf(["all", "bundled", "board"]), label: "Word vs Action lens" },
 
   sunlight_section: {
     page: "/sunlight", kind: "scroll", values: oneOf(Object.keys(COMPASS_SUNLIGHT_SECTIONS)), label: "Sunlight chapter",
@@ -420,7 +421,35 @@ export function resolveCompassStateLegislatorList(text) {
   const t = normText(raw).replace(/[?!.]+$/, "").trim();
   if (/\b(my|our)\b/.test(t)) return null; // "my state legislators" stays with Who Reps Me (/find)
   if (/\b(voted|vote|votes|support|supports|oppose|opposes|against|for)\b/.test(t)) return null;
-  const m = /\b(?:state\s+(?:legislators?|lawmakers?)|(?:legislators?|lawmakers?)\s+(?:in|from)\s+the\s+state)\b/.exec(t);
+  // "Show me all governors" / "list governors"
+  if (/\b(?:all\s+)?governors\b/.test(t) && !/\b(?:of|for|in)\s+[a-z]+\s+governor\b/.test(t) && /^(?:please\s+)?(?:show|list|see|view|open|find|browse|display|take me to|go to|pull up|all)?\b/.test(t)) {
+    let state = "";
+    const names = Object.entries(STATE_ABBR).sort((a, b) => b[1].length - a[1].length);
+    for (const [ab, name] of names) {
+      if (new RegExp("\\b" + name.toLowerCase() + "\\b").test(t)) { state = ab; break; }
+    }
+    const code = state ? state.toUpperCase() : "";
+    const name = state ? STATE_ABBR[state] : "";
+    const route = "/tracker?office=governor" + (code ? "&state=" + code : "");
+    const action = { id: "tracker_office", page: "/tracker", value: "governor" };
+    if (name) action.state = name;
+    return turn(
+      name ? "Opening the Politician Tracker filtered to " + name + " governors." : "Opening the Politician Tracker filtered to governors.",
+      { route, label: name ? name + " governors" : "Governors" },
+      action,
+      { status: "match", kind: "governor_list", route, state: code || null }
+    );
+  }
+  // "Show me the bill library" / "open bill library"
+  if (/\b(?:bill|legislation)\s+library\b/.test(t) && /^(?:please\s+)?(?:show|list|see|view|open|find|browse|display|take me to|go to|pull up)?\b/.test(t)) {
+    return turn(
+      "Opening the Legislation Library where you can browse and filter bills.",
+      { route: "/library?mode=legislation", label: "Legislation Library" },
+      { id: "library_mode", page: "/library", value: "legislation" },
+      { status: "match", kind: "library", route: "/library?mode=legislation" }
+    );
+  }
+  const m = /\b(?:state\s+(?:legislators?|lawmakers?|legislature|senate|house)|(?:legislators?|lawmakers?)\s+(?:in|from)\s+the\s+state)\b/.exec(t);
   if (!m) return null;
   if (!/^(?:please\s+)?(?:show|list|see|view|open|find|browse|display|who are|which are|take me to|go to|pull up)?\b/.test(t)) return null;
   let state = "";
@@ -694,4 +723,39 @@ export function compassInpageActionPromptLines() {
     "- Never send a CSS selector, element id, script, URL or any action id that is not listed. Never save, confirm, submit, delete, sign in or sign out for the visitor.",
     '- HARD RULE: Compass NEVER saves or auto-confirms a stance and NEVER clicks "Confirm & Save" or any save button, on /me, /my-stances or anywhere else. Only the visitor\'s own click saves.',
   ];
+}
+
+
+/**
+ * Switch the Word vs Action lens on a politician profile ("Switch to All Actions",
+ * "Switch to All Votes", "Switch to Bills Signed or Vetoed", "Switch to Board-approved").
+ */
+export function resolveCompassLensSwitch(text, pageManifest = null) {
+  const raw = String(text || "").trim();
+  if (!raw || raw.length > 160) return null;
+  const t = normText(raw).replace(/[?!.]+$/, "").trim();
+  const path = pageManifest && typeof pageManifest.path === "string" ? pageManifest.path : "";
+  const pm = /^(\/p\/[a-z0-9_]+)/i.exec(path);
+  if (!pm) return null;
+  if (!/\b(?:switch|change|show|use|toggle|view|open|go)\b/.test(t)) return null;
+  let value = "";
+  let label = "";
+  if (/\b(?:board[- ]?approved|board\s+approvals?|board\s+lens)\b/.test(t)) {
+    value = "board";
+    label = "Board-approved";
+  } else if (/\b(?:bills?\s+signed(?:\s+or\s+vetoed)?|bills?\s+only|bills?\s+lens)\b/.test(t)) {
+    value = "bundled";
+    label = "Bills Signed or Vetoed";
+  } else if (/\b(?:all\s+actions?|all\s+votes?)\b/.test(t)) {
+    value = "all";
+    label = /\bvotes?\b/.test(t) ? "All Votes" : "All Actions";
+  }
+  if (!value) return null;
+  const route = pm[1] + "#word-vs-action";
+  return turn(
+    "Switching the Word vs Action lens to " + label + " on this profile.",
+    { route, label: label + " lens" },
+    { id: "person_lens", page: "/p/", value },
+    { status: "match", kind: "person_lens", route, lens: value }
+  );
 }

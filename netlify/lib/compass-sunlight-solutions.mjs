@@ -162,9 +162,25 @@ export function sunlightSolutionPromptLines() {
 }
 
 /** Deterministic, budget-free Compass turn for a clear solution question. */
+function sunlightNavForTopic(topic) {
+  switch (topic) {
+    case "pharma": return { route: L.pharma, label: "Sunlight Pharma & Drug Pricing" };
+    case "healthcare": return { route: L.healthcare, label: "Sunlight Healthcare" };
+    case "insurance": return { route: L.banking, label: "Sunlight Banking" };
+    case "housing": return { route: L.concrete, label: "Sunlight Concrete" };
+    case "corporate": return { route: L.banking, label: "Sunlight Banking" };
+    case "utilities": return { route: L.rmp, label: "Rocky Mountain Power Rate Case" };
+    case "publicworks": return { route: L.concrete, label: "Sunlight Concrete" };
+    case "waste": return { route: L.rmp, label: "Rocky Mountain Power Rate Case" };
+    default: return { route: L.hub, label: "Sunlight Governance" };
+  }
+}
+
 export function buildSunlightSolutionTurn(text, transcript = null, budget = null) {
+  const hit = detectSunlightSolutionIntent(text);
   const reply = buildSunlightSolutionReply(text);
   if (!reply) return null;
+  const nav = sunlightNavForTopic(hit && hit.topic);
   return {
     mode: "frontier",
     interrupted: false,
@@ -174,7 +190,10 @@ export function buildSunlightSolutionTurn(text, transcript = null, budget = null
     proposed_stance: null,
     suggested_topics: [],
     actions: [],
-    stage_directions: null,
+    stage_directions: {
+      navigate: nav,
+      page_nav: { kind: "sunlight", collapse: false },
+    },
     saved: false,
     sunlight_solution: true,
     transcript,

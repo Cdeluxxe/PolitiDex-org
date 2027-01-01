@@ -2093,18 +2093,20 @@ html[data-pdx-compass-surface="active"] #pdx-eye-compass-btn {
   left: max(8px, env(safe-area-inset-left, 0px));
   right: max(8px, env(safe-area-inset-right, 0px));
   margin-inline: auto;
-  max-width: 34rem;
+  max-width: min(38rem, calc(100vw - 16px));
   z-index: 2147483003;
   display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 7px 12px;
-  border-radius: 14px;
-  border: 1px solid rgba(245, 197, 66, 0.6);
-  background: rgba(11, 22, 40, 0.94);
-  color: #f3f7ff;
-  font: 500 0.84rem/1.3 "Barlow", system-ui, sans-serif;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: 11px;
+  border: 1px solid rgba(245, 197, 66, 0.55);
+  background: rgba(11, 22, 40, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #e6eefc;
+  font: 500 0.76rem/1.28 "Barlow", system-ui, sans-serif;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.42);
   box-sizing: border-box;
   pointer-events: none;
 }
@@ -2122,7 +2124,50 @@ html[data-pdx-compass-tour="active"] .pdx-co-glimpse[data-kind="handoff"] { disp
 .pdx-co-tourbar[hidden],
 .pdx-co-guide-prompt[hidden],
 .pdx-co-hear[hidden] { pointer-events: none !important; }
-.pdx-co-glimpse-text { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.pdx-co-glimpse-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-height: 2.65em;
+  word-break: break-word;
+}
+.pdx-co-glimpse-text[data-karaoke="live"] {
+  display: block;
+  max-height: 2.62em;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.pdx-co-glimpse-text[data-karaoke="live"]::-webkit-scrollbar { display: none; }
+.pdx-co-glimpse .pdx-co-kw {
+  color: rgba(219, 231, 255, 0.56);
+  transition: color 120ms ease;
+}
+.pdx-co-glimpse .pdx-co-kw.is-said { color: #f3f7ff; }
+.pdx-co-glimpse .pdx-co-kw.is-now {
+  color: #f5c542;
+  font-weight: 700;
+}
+@media (max-width: 640px) {
+  .pdx-co-glimpse {
+    padding: 4px 9px;
+    font-size: 0.72rem;
+    line-height: 1.24;
+    border-radius: 10px;
+  }
+}
+/* Hide redundant "Compass answered — tap to read" pill and lock orbWrap width while actively pointing */
+#pdx-compass-overlay[data-compass-pointing="true"] .pdx-co-reply-pill { display: none !important; }
+#pdx-compass-overlay[data-compass-pointing="true"] .pdx-co-orb-wrap { width: 64px; max-width: 64px; }
+@media (max-width: 640px) {
+  #pdx-compass-overlay[data-compass-pointing="true"] .pdx-co-orb-wrap { width: 56px; max-width: 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pdx-co-glimpse .pdx-co-kw { transition: none !important; color: #f3f7ff; }
+  .pdx-co-glimpse .pdx-co-kw.is-now { color: #f5c542; }
+}
+#pdx-compass-overlay.pdx-co-reduced-motion ~ .pdx-co-glimpse .pdx-co-kw,
+html.pdx-co-reduced-motion .pdx-co-glimpse .pdx-co-kw { transition: none !important; color: #f3f7ff; }
 
 /* ══ First welcome: mic muted + locked, then unlock cue ══ */
 .pdx-co-dockbtn.is-locked, .pdx-co-bar-btn.is-locked {
@@ -3175,3 +3220,6 @@ html.pdx-co-reduced-motion #pdx-compass-overlay[data-compass-pointing="true"] .p
 
 #pdx-compass-overlay .pdx-co-orb { isolation: isolate; }
 #pdx-compass-overlay#pdx-compass-overlay[data-compass-pointing="true"] .pdx-co-orb .pdx-co-rose { scale: 1.3; }
+
+/* Never duplicate the floating karaoke bubble while the top karaoke strip is visible */
+body:has(#pdx-compass-glimpse:not([hidden])) #pdx-compass-karaoke { display: none !important; }

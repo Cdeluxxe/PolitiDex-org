@@ -1348,7 +1348,68 @@
     try { stopClip(); } catch (e) {}
   }
 
-  function showChat(opts) {
+  /* ── Back-button / swipe-back sentinel (Colt, Dec 31 2026) ───────────────
+     When Compass is open (expanded overlay/welcome or actively guiding a page),
+     browser/phone Back (Android back gesture, iOS swipe-back) collapses Compass
+     to its docked state instead of leaving PolitiDex. When already minimized,
+     Back follows normal in-site history. Cleaned up on normal close so the
+     history stack never grows and repeated opens never stack entries. */
+  var compassBackSentinel = false;
+  var compassBackPopping = false;
+  var compassBackPopTimer = null;
+
+  function isCompassExpandedOrGuiding() {
+    if (!ui) return false;
+    var chatOpen = ui.chat && !ui.chat.hidden;
+    var welcomeShown = ui.welcome && !ui.welcome.hidden;
+    var guiding = ui.root && (ui.root.getAttribute('data-compass-pointing') === 'true' || ui.root.getAttribute('data-compass-guided') === 'active');
+    return !!(chatOpen || welcomeShown || guiding);
+  }
+
+  function pushCompassBackSentinel() {
+    if (compassBackSentinel) return;
+    try {
+      if (!root.history || typeof root.history.pushState !== 'function') return;
+      if (root.history.state && root.history.state.pdxCompassOpen === true) {
+        compassBackSentinel = true;
+        return;
+      }
+      var nextState = Object.assign({}, (root.history.state && typeof root.history.state === 'object') ? root.history.state : {}, { pdxCompassOpen: true });
+      root.history.pushState(nextState, '', root.location.href);
+      compassBackSentinel = true;
+    } catch (e) {}
+  }
+
+  function clearCompassBackSentinel(fromPopstate) {
+    if (!compassBackSentinel) return;
+    compassBackSentinel = false;
+    if (fromPopstate) return;
+    try {
+      if (root.history && root.history.state && root.history.state.pdxCompassOpen === true && typeof root.history.back === 'function') {
+        compassBackPopping = true;
+        if (compassBackPopTimer) clearTimeout(compassBackPopTimer);
+        compassBackPopTimer = setTimeout(function () { compassBackPopping = false; compassBackPopTimer = null; }, 500);
+        root.history.back();
+      }
+    } catch (e) { compassBackPopping = false; }
+  }
+
+  try {
+    root.addEventListener('popstate', function () {
+      if (compassBackPopping) {
+        compassBackPopping = false;
+        if (compassBackPopTimer) { clearTimeout(compassBackPopTimer); compassBackPopTimer = null; }
+        return;
+      }
+      if (!compassBackSentinel && !isCompassExpandedOrGuiding()) return;
+      compassBackSentinel = false;
+      try { if (glimpseEl) glimpseEl.hidden = true; } catch (e) {}
+      try { if (typeof returnPointingEmblemHome === 'function') returnPointingEmblemHome(); } catch (e) {}
+      try { sitBack(true); } catch (e) {}
+    });
+  } catch (e) {}
+
+    function showChat(opts) {
     if (!ui) return;
     opts = opts || {};
     if (handoffTimer) { clearTimeout(handoffTimer); handoffTimer = null; }
@@ -1376,9 +1437,10 @@
     autoGrowInput();
     syncDrawerToViewport();
     if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
+    if (typeof pushCompassBackSentinel === 'function') pushCompassBackSentinel();
   }
 
-  function sitBack() {
+  function sitBack(fromPopstate) {
     if (!ui) return;
     if (handoffTimer) { clearTimeout(handoffTimer); handoffTimer = null; }
     cancelIntro(true);
@@ -1407,6 +1469,9 @@
     syncDrawerToViewport();
     if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
     try { placeDockControls(); } catch (e) {}
+    if (!emblemOut && (!ui || ui.root.getAttribute('data-compass-pointing') !== 'true')) {
+      if (typeof clearCompassBackSentinel === 'function') clearCompassBackSentinel(fromPopstate === true);
+    }
   }
 
   var speakSeq = 0;
@@ -4784,7 +4849,9 @@
     if (newTarget) scheduleEmblemArrival(el);
     dockTarget = el;
     dockScrollY = root.pageYOffset || 0;
-    var pos = emblemPointPosition(el.getBoundingClientRect(), root.innerWidth || 1024, root.innerHeight || 768, el);
+    var safeVw = Math.min(root.innerWidth || 1024, (doc.documentElement && doc.documentElement.clientWidth) || (root.innerWidth || 1024));
+    var safeVh = Math.min(root.innerHeight || 768, (doc.documentElement && doc.documentElement.clientHeight) || (root.innerHeight || 768));
+    var pos = emblemPointPosition(el.getBoundingClientRect(), safeVw, safeVh, el);
     if (!pos) return false;
     var apply = function () {
       if (!emblemOut || emblemPointEl !== el) return;
@@ -4795,13 +4862,16 @@
     if (prefersReducedMotion()) { emblemSetTransition(false); apply(); }
     else { emblemSetTransition(true); requestAnimationFrame(apply); }
     if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
+    if (typeof pushCompassBackSentinel === 'function') pushCompassBackSentinel();
     return true;
   }
 
   // Re-place beside the same target after layout shifts, without restarting the flight.
   function refreshEmblemPoint() {
     if (!emblemOut || !emblemPointEl || !doc.contains(emblemPointEl)) return;
-    var pos = emblemPointPosition(emblemPointEl.getBoundingClientRect(), root.innerWidth || 1024, root.innerHeight || 768, emblemPointEl);
+    var safeVw2 = Math.min(root.innerWidth || 1024, (doc.documentElement && doc.documentElement.clientWidth) || (root.innerWidth || 1024));
+    var safeVh2 = Math.min(root.innerHeight || 768, (doc.documentElement && doc.documentElement.clientHeight) || (root.innerHeight || 768));
+    var pos = emblemPointPosition(emblemPointEl.getBoundingClientRect(), safeVw2, safeVh2, emblemPointEl);
     if (!pos) return;
     var wrap = ui.orbWrap;
     if (wrap.style.left !== pos.left + 'px') wrap.style.left = pos.left + 'px';
@@ -4833,6 +4903,7 @@
     setNeedle(0);
     ui.root.removeAttribute('data-compass-pointing');
     ui.root.setAttribute('data-compass-settled', 'true');
+    if (ui.chat && ui.chat.hidden && (!ui.welcome || ui.welcome.hidden) && typeof clearCompassBackSentinel === 'function') if (typeof clearCompassBackSentinel === 'function') clearCompassBackSentinel(false);
     var home = emblemHome;
     var finish = function () {
       emblemReturnTimer = null;
@@ -5311,7 +5382,8 @@
     mandate_sort: { page: '/mandate', kind: 'click', values: ['top', 'new'] },
     mandate_team: { page: '/mandate', kind: 'click', toggle: true },
     me_tab: { page: '/me', kind: 'click', values: ['positions', 'stars', 'ballot', 'saved'] },
-    sunlight_section: { page: '/sunlight', kind: 'scroll', values: ['sh-ledger', 'sh-bill', 'sh-before-after', 'sh-graph-h', 'sh-aim'] }
+    sunlight_section: { page: '/sunlight', kind: 'scroll', values: ['sh-ledger', 'sh-bill', 'sh-before-after', 'sh-graph-h', 'sh-aim'] },
+    person_lens: { page: '/p/', kind: 'click', values: ['all', 'bundled', 'board'] }
   };
   var COMPASS_ACTION_UNSAFE_RE = /\b(save|saved|confirm|submit|delete|remove|logout|log\s*out|sign\s*out|sign\s*in|log\s*in|publish|send|post|pay|checkout|purchase|revoke|disconnect|deactivate|clear\s*all|unfollow|unsubscribe)\b/i;
   var COMPASS_ME_TAB_SECTIONS = { positions: 'me-positions', stars: 'me-stars', ballot: 'me-ballot', saved: 'me-saved' };
@@ -5481,6 +5553,32 @@
     var a = validateCompassInpageAction(action);
     if (!a) return false;
     var spec = COMPASS_INPAGE_ACTIONS[a.id];
+    if (a.id === 'person_lens') {
+      if (compassActionPath().indexOf('/p/') !== 0) return false;
+      var switched = false;
+      try {
+        if (root.PDXVotingRecord && typeof root.PDXVotingRecord.setBillFocusLens === 'function') {
+          root.PDXVotingRecord.setBillFocusLens(a.value);
+          switched = true;
+        }
+      } catch (e) {}
+      if (!switched) {
+        var lensRe = a.value === 'board' ? /board[- ]?approved/i : (a.value === 'bundled' ? /bills?\s+signed|bills?\s+only/i : /all\s+(?:actions|votes)/i);
+        var btns = doc.querySelectorAll('button[data-lens], button[data-bill-lens], .pdx-wva-lens-btn, #pdxsec-wva button');
+        for (var bi = 0; bi < btns.length; bi++) {
+          if (lensRe.test(String(btns[bi].textContent || '')) && isSafeCompassActionControl(btns[bi], 'click')) {
+            btns[bi].click();
+            switched = true;
+            break;
+          }
+        }
+      }
+      var wvaSec = doc.getElementById('pdxsec-wva') || doc.querySelector('[data-pdx-section="word-vs-action"]');
+      if (wvaSec) {
+        try { wvaSec.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' }); } catch (e) {}
+      }
+      return switched;
+    }
     if (compassActionPath() !== spec.page) return false;
     var sel = compassActionHook(a.id, a.value);
     if (!sel) return false;
@@ -6933,6 +7031,7 @@
   }
   function openWelcome() {
     releaseWelcomeHold();
+    if (typeof pushCompassBackSentinel === 'function') pushCompassBackSentinel();
     handoffPending = false;
     if (handoffTimer) { clearTimeout(handoffTimer); handoffTimer = null; }
     if (ui && ui.handoff) ui.handoff.hidden = true;
@@ -8893,13 +8992,16 @@
     placeKaraoke();
   }
   function karaokePaint(idx) {
-    if (!karaokeEl) return;
+    if (!karaokeEl && !glimpseEl) return;
     // Compass fix #7: paint each caption surface by its own word index (data-w).
     // Previously the bubble spans and the top-strip spans were concatenated, so the
     // top strip's words sat at offsets >= word count and never got highlighted.
     var topEl = doc.getElementById('pdx-compass-topstrip-text');
-    var lists = [karaokeEl.querySelectorAll('.pdx-co-kw')];
+    var glText = glimpseEl ? glimpseEl.querySelector('.pdx-co-glimpse-text') : null;
+    var lists = [];
+    if (karaokeEl) lists.push(karaokeEl.querySelectorAll('.pdx-co-kw'));
     if (topEl && topEl.getAttribute('data-karaoke') === 'live') lists.push(topEl.querySelectorAll('.pdx-co-kw'));
+    if (glText && glText.getAttribute('data-karaoke') === 'live') lists.push(glText.querySelectorAll('.pdx-co-kw'));
     for (var L = 0; L < lists.length; L++) {
       var spans = lists[L];
       for (var i = 0; i < spans.length; i++) {
@@ -8907,6 +9009,10 @@
         if (isNaN(wi)) wi = i;
         spans[i].classList.toggle('is-said', wi < idx);
         spans[i].classList.toggle('is-now', wi === idx);
+        if (wi === idx && glText && spans[i].parentNode === glText && glText.scrollHeight > glText.clientHeight + 2) {
+          var targetScroll = Math.max(0, spans[i].offsetTop - 2);
+          if (Math.abs(glText.scrollTop - targetScroll) > 4) glText.scrollTop = targetScroll;
+        }
       }
     }
   }
@@ -9480,15 +9586,43 @@
     return t.replace(/[ \t]{2,}/g, ' ').replace(/\s+([.,;:!?])/g, '$1').trim();
   }
 
+  var glimpseKaraokeTimer = null;
+  function stopGlimpseKaraoke() {
+    if (glimpseKaraokeTimer) { clearInterval(glimpseKaraokeTimer); glimpseKaraokeTimer = null; }
+  }
   function setGlimpse(text, kind, autoHideMs, followup) {
     var el = ensureGlimpse();
     if (glimpseTimer) { clearTimeout(glimpseTimer); glimpseTimer = null; }
+    stopGlimpseKaraoke();
     if (!text) { el.hidden = true; return; }
     if (kind === 'handoff' && tourActive) { dismissHandoffGlimpse(); return; }
     var clean = plainCompassText(text).replace(/\s+/g, ' ').trim();
     var maxLen = kind === 'reply' ? 420 : 180;
     if (clean.length > maxLen) clean = clean.slice(0, maxLen - 3).trimEnd() + '…';
-    el.querySelector('.pdx-co-glimpse-text').textContent = clean;
+    var textEl = el.querySelector('.pdx-co-glimpse-text');
+    if ((kind === 'reply' || !kind) && clean) {
+      var words = clean.split(/\s+/).filter(Boolean);
+      textEl.innerHTML = words.map(function (w, i) {
+        return '<span class="pdx-co-kw" data-w="' + i + '">' + w.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>';
+      }).join(' ');
+      textEl.setAttribute('data-karaoke', 'live');
+      textEl.scrollTop = 0;
+      if (prefersReducedMotion()) {
+        karaokePaint(words.length);
+      } else {
+        var kIdx = 0;
+        karaokePaint(0);
+        glimpseKaraokeTimer = setInterval(function () {
+          if (andrewKaraoke) { stopGlimpseKaraoke(); return; }
+          kIdx++;
+          if (kIdx >= words.length) { karaokePaint(words.length); stopGlimpseKaraoke(); return; }
+          karaokePaint(kIdx);
+        }, 210);
+      }
+    } else {
+      textEl.removeAttribute('data-karaoke');
+      textEl.textContent = clean;
+    }
     var fu = el.querySelector('.pdx-co-glimpse-followup');
     if (fu) {
       var fuText = followup ? plainCompassText(followup).replace(/\s+/g, ' ').trim() : '';

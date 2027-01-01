@@ -33,7 +33,7 @@ import {
   resolveCompassBillChoiceFollowup,
   verifyCompassDetailRoute,
 } from "./compass-entity-resolver.mjs";
-import { validateCompassInpageAction, verifyCompassZipExists, compassZipNotFoundTurn } from "./compass-inpage-actions.mjs";
+import { validateCompassInpageAction, verifyCompassZipExists, compassZipNotFoundTurn, resolveCompassLensSwitch } from "./compass-inpage-actions.mjs";
 import { issueGuidePromptBlock } from "./compass-issue-guide.mjs";
 import { validateCursorAction } from "./compass-handsfree-cursor.mjs";
 import {
@@ -926,6 +926,48 @@ function politicianIssueNavTurn(text, transcript, budgetEval) {
   }
 }
 
+// Resolve follow-up pronouns ("his", "her", "their", "he", "she") using the
+// active /p/<slug> profile page or the most recent politician in chat history.
+function resolveFollowupPronouns(text, pageManifest, history) {
+  const raw = String(text || "").trim();
+  if (!raw || raw.length > 260) return raw;
+  if (!/\b(?:his|her|their|he|she|him)\b/i.test(raw)) return raw;
+  const idx = defaultCompassEntityIndex();
+  let person = null;
+  const path = pageManifest && typeof pageManifest.path === "string" ? pageManifest.path : "";
+  const pm = /^\/p\/([a-z0-9_]+)/i.exec(path);
+  if (pm) person = idx.bySlug.get(pm[1].toLowerCase()) || null;
+  if (!person && Array.isArray(history)) {
+    for (let i = history.length - 1; i >= 0; i--) {
+      const h = String((history[i] && (history[i].text || history[i].content)) || "");
+      const hm = /\/p\/([a-z0-9_]+)/i.exec(h);
+      if (hm && idx.bySlug.has(hm[1].toLowerCase())) {
+        person = idx.bySlug.get(hm[1].toLowerCase());
+        break;
+      }
+    }
+  }
+  if (!person) return raw;
+  if (new RegExp("\\b" + person.last + "\\b", "i").test(raw)) return raw;
+  const poss = /s$/i.test(person.name) ? person.name + "'" : person.name + "'s";
+  return raw
+    .replace(/\b(?:his|her|their)\b/gi, poss)
+    .replace(/\b(?:he|she|him)\b/gi, person.name);
+}
+
+// Bare politician name or nickname ("JD Vance", "Bernie", "AOC", "sleepy joe", "Spencer Cox")
+// resolves deterministically to their profile + guided answer instead of spending AI quota.
+function barePersonJumpTurn(text, transcript, budgetEval) {
+  const raw = String(text || "").trim().replace(/[?!.]+$/, "").trim();
+  if (!raw || raw.length > 48 || /\?/.test(String(text || ""))) return null;
+  const words = raw.split(/\s+/);
+  if (words.length < 1 || words.length > 3) return null;
+  if (/\b(?:what|who|where|when|why|how|did|does|do|is|are|was|were|can|could|should|would|tell|show|open|compare|vs|versus|hello|hi|hey|thanks|help|stop|weather|recipe)\b/i.test(raw)) return null;
+  const turn = resolveCompassEntityNavigation("take me to " + raw, defaultCompassEntityIndex());
+  if (!turn || !turn.entity_jump || turn.entity_jump.status !== "match" || turn.entity_jump.kind !== "person") return null;
+  return annotateCompassPageNav({ ...turn, transcript, budget: budgetEval });
+}
+
 async function directAnswerTurn(text, transcript, budgetEval, deps, history) {
   try {
     // "The first one" / "4405" right after Compass asked which bill is a choice,
@@ -1030,22 +1072,34 @@ async function handleAgentRequestCore(body, deps) {
     if (sunlightTurn) return sunlightTurn;
   }
 
+  const activeManifest = body?.page_manifest || body?.pageManifest || null;
+  const effectiveTypedMessage = (mode !== "voice" && typeof body?.message === "string")
+    ? resolveFollowupPronouns(body.message, activeManifest, body?.history)
+    : body?.message;
+
+  if (mode !== "voice" && typeof effectiveTypedMessage === "string") {
+    const lensTurn = resolveCompassLensSwitch(effectiveTypedMessage, activeManifest);
+    if (lensTurn) return { ...lensTurn, transcript: null, budget: budgetEval };
+  }
+
   // Direct answers (Colt, Dec 31 2026): person/stance questions are answered in
   // chat from the site's record, with the profile link after the answer. This
   // runs ahead of the page jumps, so a question is answered instead of being
   // turned into an "Opening ..." jump. A question this path cannot answer
   // returns null and keeps its existing jump or Q&A path.
-  if (mode !== "voice" && typeof body?.message === "string") {
-    const direct = await directAnswerTurn(body.message, null, budgetEval, deps, body?.history);
+  if (mode !== "voice" && typeof effectiveTypedMessage === "string") {
+    const direct = await directAnswerTurn(effectiveTypedMessage, null, budgetEval, deps, body?.history);
     if (direct) return direct;
   }
 
-  if (mode !== "voice" && typeof body?.message === "string") {
-    const entityTurn = await resolveEntityJumpTurn(body.message, null, budgetEval, deps, body?.history);
+  if (mode !== "voice" && typeof effectiveTypedMessage === "string") {
+    const entityTurn = await resolveEntityJumpTurn(effectiveTypedMessage, null, budgetEval, deps, body?.history);
     if (entityTurn) return entityTurn;
-    const piTurn = politicianIssueNavTurn(body.message, null, budgetEval);
+    const barePerson = barePersonJumpTurn(effectiveTypedMessage, null, budgetEval);
+    if (barePerson) return barePerson;
+    const piTurn = politicianIssueNavTurn(effectiveTypedMessage, null, budgetEval);
     if (piTurn) return piTurn;
-    const ifTurn = issueFileNavTurn(body.message, null, budgetEval);
+    const ifTurn = issueFileNavTurn(effectiveTypedMessage, null, budgetEval);
     if (ifTurn) return ifTurn;
   }
 
@@ -1056,7 +1110,7 @@ async function handleAgentRequestCore(body, deps) {
   }
 
 
-  let userText = String(body?.message || "").trim();
+  let userText = String((mode !== "voice" ? effectiveTypedMessage : body?.message) || "").trim();
   let transcript = null;
 
   if (mode === "voice") {

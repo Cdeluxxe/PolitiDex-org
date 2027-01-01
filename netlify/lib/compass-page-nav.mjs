@@ -59,7 +59,7 @@ function norm(text) {
 
 // ── My reps / ballot lookup ────────────────────────────────────────────────
 const MY_REPS_RE =
-  /\b(my|our) (reps?|representatives?|senators?|congress(man|woman|member|people)|house member|legislators?|lawmakers?|elected officials?|delegation)\b|\bwho (represents|is representing) (me|us)\b|\bwho are (my|our)\b|\bwho('s| is| are) (my|our)\b|\bmy (ballot|districts?)\b|\b(ballot (and|&) location)\b/;
+  /\b(my|our) (repz|reps?|representatives?|senators?|congress(man|woman|member|people)|house member|legislators?|lawmakers?|elected officials?|delegation)\b|\bwho (represents|is representing) (me|us)\b|\bwho (?:are|r) (my|our)\b|\bwho('s| is| are| r) (my|our)\b|\bmy (ballot|districts?)\b|\b(ballot (and|&) location)\b/;
 
 export function detectCompassMyRepsIntent(text) {
   const t = norm(text);

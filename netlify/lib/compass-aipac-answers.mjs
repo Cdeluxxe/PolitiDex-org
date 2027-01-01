@@ -88,6 +88,14 @@ function personFromQuestion(text) {
   if (!t) return null;
   const r = resolveCompassPerson(t);
   if (r && r.status === "one" && r.person) return r.person;
+  if (r && r.status === "many" && Array.isArray(r.people) && r.people.length) {
+    // AIPAC / NORPAC / UDP are federal FEC filings only: prefer a unique
+    // candidate with FEC filings on file, or a unique federal officeholder.
+    const withFec = r.people.filter((p) => Boolean(DIRECT.people[p.pid] || (UDP.people[p.pid] && UDP.people[p.pid].length)));
+    if (withFec.length === 1) return withFec[0];
+    const federal = r.people.filter((p) => /\b(?:u\.?s\.?\s*(?:senator|representative)|president|vice president)\b/i.test(String(p.office || "")));
+    if (federal.length === 1) return federal[0];
+  }
   return null;
 }
 
