@@ -149,7 +149,7 @@ let blockedCount = 0, blockedBytes = 0, publicCount = 0, publicBytes = 0;
 for (const f of dbFiles) {
   const url = "/" + f;
   const r = await run(url);
-  if (allow.includes(url)) {
+  if (allow.includes(url) || /^db\/seo-crawl\/(person|issue)\/[a-z0-9_-]+\.json$/.test(f)) {
     publicCount++; publicBytes += statSync(join(ROOT, f)).size;
     ok(r.nexted, `${url} is public`);
   } else {
@@ -175,6 +175,13 @@ for (const v of ["/db/bill%2Ddocs.json", "/DB/bill-docs.json", "/%64b/share-inde
 }
 
 // Non-GET methods on a public file are not needed by the browser.
+ok((await run("/db/seo-crawl/person/lee.json")).nexted, "public SEO shard passes");
+ok((await run("/db/seo-crawl/person/lee.json", "POST")).status === 404, "POST to an SEO shard is refused");
+for (const v of ["/db/seo-crawl.json", "/db/seo-crawl/", "/db/seo-crawl/other/lee.json", "/db/seo-crawl/person/../../share-stances.json", "/db/seo-crawl/person/nested/lee.json"]) {
+  const r = await run(v);
+  ok(r.status === 404 && !r.nexted, v + " is blocked");
+}
+
 const post = await run("/db/bill-docs.json", "POST");
 ok(post.status === 404, "POST to a db/ file is refused");
 
@@ -202,6 +209,11 @@ for (const f of serverFiles) {
     if (/\/db\//.test(m[1])) httpDb.push(`${f}: ${m[1].slice(0, 100)}`);
   }
 }
+// The one exception: share-preview loads a single public SEO summary shard per
+// request (netlify/lib/seo-crawl.ts), which is what keeps that data out of the edge bundle.
+const seoModule = readFileSync(join(ROOT, "netlify/lib/seo-crawl.ts"), "utf8");
+ok(seoModule.includes('"/db/seo-crawl/" + kind + "/" + id + ".json"'), "SEO summary loader fetches one shard");
+httpDb = httpDb.filter((x) => !(x.startsWith("netlify/lib/seo-crawl.ts: ") && x.includes('"/db/seo-crawl/" + kind + "/" + id + ".json"')));
 ok(httpDb.length === 0, `no server code fetches /db/ over HTTP ${httpDb.join("; ")}`);
 
 console.log(`\n${fail ? "✗" : "✓"} db public access: ${pass} passed, ${fail} failed`);

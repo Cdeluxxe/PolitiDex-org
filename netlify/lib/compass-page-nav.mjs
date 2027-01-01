@@ -484,7 +484,7 @@ export function compassWvaTierForPct(pct) {
 
 function tierIssueLabel(key) {
   const labels = (SHARE_INDEX_FIX6 && SHARE_INDEX_FIX6.issues) || {};
-  const RESULT_LABELS = { result_grocery_prices: "Grocery prices promise", result_gas_prices: "Gas prices promise", result_end_ukraine_war: "Promise to end the Ukraine war" };
+  const RESULT_LABELS = { result_grocery_prices: "Grocery prices promise", result_gas_prices: "Gas prices promise", result_end_ukraine_war: "Promise to end the Ukraine war", result_manufacturing_jobs: "Manufacturing jobs promise", result_factory_construction: "Factory construction promise" };
   if (RESULT_LABELS[key]) return RESULT_LABELS[key];
   if (!labels[key] && key.startsWith("result_")) return "Promised result: " + key.slice(7).replace(/_/g, " ");
   return String(labels[key] || key.replace(/_/g, " ")).replace(/^[^\p{L}\p{N}]+/u, "").trim();

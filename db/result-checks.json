@@ -1,6 +1,15 @@
 {
   "_generatedBy": "scripts/gen-result-checks.mjs. Do not hand-edit.",
-  "asOf": "2026-12-29",
+  "asOf": "2027-01-01",
+  "quotes": {
+    "trump_liberation_day_jobs_factories": {
+      "date": "2025-04-02",
+      "quote": "Jobs and factories will come roaring back into our country",
+      "sourceUrl": "https://www.govinfo.gov/content/pkg/DCPD-202500423/html/DCPD-202500423.htm",
+      "sourceType": "official transcript (Daily Compilation of Presidential Documents, GovInfo)",
+      "sourceLabel": "GovInfo: Remarks announcing additional tariff actions on foreign imports, April 2, 2025"
+    }
+  },
   "topics": [
     {
       "pid": "trump",
@@ -332,6 +341,302 @@
           "label": "Deadline",
           "end": "2034-10-08",
           "status": "too_early"
+        }
+      ]
+    },
+    {
+      "pid": "trump",
+      "term": "47",
+      "termStart": "2025-01-20",
+      "termYears": 4,
+      "parent": "tariffs_growth",
+      "parentLabel": "Tariffs & American Industry",
+      "kind": "annual_average",
+      "rule": {
+        "type": "above_baseline"
+      },
+      "measuredAgainst": "inauguration-day baseline, year-long average",
+      "showLatest": true,
+      "quoteId": "trump_liberation_day_jobs_factories",
+      "sharedQuoteNote": "One quote, two checks: this sentence promised both jobs and factories, so each is checked separately.",
+      "key": "result_manufacturing_jobs",
+      "label": "Manufacturing Jobs",
+      "icon": "🏭",
+      "series": "mfg_jobs",
+      "leadSubject": "Manufacturing jobs",
+      "seriesInfo": {
+        "label": "BLS Current Employment Statistics, all employees, manufacturing, seasonally adjusted (CES3000000001)",
+        "url": "https://data.bls.gov/timeseries/CES3000000001",
+        "unit": "thousands_jobs",
+        "cadence": "monthly",
+        "id": "CES3000000001"
+      },
+      "baseline": {
+        "period": "2025-01",
+        "value": 12673
+      },
+      "latest": {
+        "period": "2026-11",
+        "value": 12697,
+        "changePct": 0.2
+      },
+      "checkpoints": [
+        {
+          "id": "result_manufacturing_jobs:y1",
+          "label": "Year 1",
+          "start": "2025-01-20",
+          "end": "2026-01-19",
+          "status": "not_delivered",
+          "average": 12624.667,
+          "changePct": -0.4,
+          "readings": 12,
+          "firstReading": "2025-02",
+          "lastReading": "2026-01",
+          "missing": []
+        },
+        {
+          "id": "result_manufacturing_jobs:y2",
+          "label": "Year 2",
+          "start": "2026-01-20",
+          "end": "2027-01-19",
+          "status": "too_early"
+        }
+      ]
+    },
+    {
+      "pid": "trump",
+      "term": "47",
+      "termStart": "2025-01-20",
+      "termYears": 4,
+      "parent": "tariffs_growth",
+      "parentLabel": "Tariffs & American Industry",
+      "kind": "annual_average",
+      "rule": {
+        "type": "above_baseline"
+      },
+      "measuredAgainst": "inauguration-day baseline, year-long average",
+      "showLatest": true,
+      "quoteId": "trump_liberation_day_jobs_factories",
+      "sharedQuoteNote": "One quote, two checks: this sentence promised both jobs and factories, so each is checked separately.",
+      "key": "result_factory_construction",
+      "label": "Factories: Manufacturing Construction Spending",
+      "icon": "🏗️",
+      "series": "mfg_construction",
+      "leadSubject": "Factory construction spending",
+      "targetNote": "Factories are measured by Census manufacturing construction spending, in nominal dollars (seasonally adjusted, not adjusted for price changes)",
+      "seriesInfo": {
+        "label": "Census Bureau Construction Spending (C30), manufacturing, seasonally adjusted annual rate, nominal dollars",
+        "url": "https://www.census.gov/construction/c30/xlsx/totsatime.xlsx",
+        "unit": "millions_usd_saar",
+        "cadence": "monthly",
+        "id": "C30-total-manufacturing"
+      },
+      "baseline": {
+        "period": "2025-01",
+        "value": 237485
+      },
+      "latest": {
+        "period": "2026-10",
+        "value": 168637,
+        "changePct": -29
+      },
+      "checkpoints": [
+        {
+          "id": "result_factory_construction:y1",
+          "label": "Year 1",
+          "start": "2025-01-20",
+          "end": "2026-01-19",
+          "status": "not_delivered",
+          "average": 210923.333,
+          "changePct": -11.2,
+          "readings": 12,
+          "firstReading": "2025-02",
+          "lastReading": "2026-01",
+          "missing": []
+        },
+        {
+          "id": "result_factory_construction:y2",
+          "label": "Year 2",
+          "start": "2026-01-20",
+          "end": "2027-01-19",
+          "status": "too_early"
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "pid": "trump",
+      "parent": "tariffs_growth",
+      "term": "47",
+      "baselineMonth": "2025-01",
+      "title": "What it cost and who paid",
+      "note": "Context only. These figures are not scored; only the jobs and factory checks above count.",
+      "items": [
+        {
+          "kind": "change",
+          "series": "mfg_jobs",
+          "label": "Manufacturing jobs since January 2025",
+          "seriesInfo": {
+            "label": "BLS Current Employment Statistics, all employees, manufacturing, seasonally adjusted (CES3000000001)",
+            "url": "https://data.bls.gov/timeseries/CES3000000001",
+            "unit": "thousands_jobs"
+          },
+          "from": {
+            "period": "2025-01",
+            "value": 12673
+          },
+          "to": {
+            "period": "2026-11",
+            "value": 12697
+          },
+          "change": 24,
+          "changePct": 0.2
+        },
+        {
+          "kind": "change",
+          "series": "mfg_pay_hourly",
+          "label": "Average hourly pay in manufacturing",
+          "seriesInfo": {
+            "label": "BLS Current Employment Statistics, average hourly earnings of all employees, manufacturing (CES3000000003)",
+            "url": "https://data.bls.gov/timeseries/CES3000000003",
+            "unit": "usd_per_hour"
+          },
+          "from": {
+            "period": "2025-01",
+            "value": 34.73
+          },
+          "to": {
+            "period": "2026-11",
+            "value": 37.33
+          },
+          "change": 2.6,
+          "changePct": 7.5
+        },
+        {
+          "kind": "change",
+          "series": "mfg_pay_weekly",
+          "label": "Average weekly pay in manufacturing",
+          "seriesInfo": {
+            "label": "BLS Current Employment Statistics, average weekly earnings of all employees, manufacturing (CES3000000030)",
+            "url": "https://data.bls.gov/timeseries/CES3000000030",
+            "unit": "usd_per_week"
+          },
+          "from": {
+            "period": "2025-01",
+            "value": 1161.99
+          },
+          "to": {
+            "period": "2026-11",
+            "value": 1282.98
+          },
+          "change": 120.99,
+          "changePct": 10.4
+        },
+        {
+          "kind": "change",
+          "series": "mfg_construction",
+          "label": "Manufacturing construction spending since January 2025",
+          "seriesInfo": {
+            "label": "Census Bureau Construction Spending (C30), manufacturing, seasonally adjusted annual rate, nominal dollars",
+            "url": "https://www.census.gov/construction/c30/xlsx/totsatime.xlsx",
+            "unit": "millions_usd_saar"
+          },
+          "from": {
+            "period": "2025-01",
+            "value": 237485
+          },
+          "to": {
+            "period": "2026-10",
+            "value": 168637
+          },
+          "change": -68848,
+          "changePct": -29
+        },
+        {
+          "kind": "change",
+          "series": "steel_ppi",
+          "label": "Domestic steel mill prices since the June 2025 increase of steel tariffs from 25% to 50%",
+          "from": {
+            "period": "2025-05",
+            "value": 326.743
+          },
+          "note": "Compared with May 2025, the last full month before Proclamation 10947 raised steel tariffs to 50% on June 4, 2025.",
+          "extraSources": [
+            {
+              "label": "Federal Register: Proclamation 10947, June 3, 2025 (90 FR 24199)",
+              "url": "https://www.federalregister.gov/documents/2025/06/09/2025-10524/adjusting-imports-of-aluminum-and-steel-into-the-united-states"
+            }
+          ],
+          "seriesInfo": {
+            "label": "BLS Producer Price Index, steel mill products, not seasonally adjusted (WPU1017)",
+            "url": "https://data.bls.gov/timeseries/WPU1017",
+            "unit": "index"
+          },
+          "to": {
+            "period": "2026-11",
+            "value": 404.979
+          },
+          "change": 78.236,
+          "changePct": 23.9
+        },
+        {
+          "kind": "sum",
+          "series": "customs_duties",
+          "label": "Customs duties collected, January 2025 through the latest month",
+          "from": "2025-01",
+          "seriesInfo": {
+            "label": "Treasury Monthly Treasury Statement, Table 4, Customs Duties receipts and refunds",
+            "url": "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/receipts-of-the-u-s-government",
+            "unit": "usd"
+          },
+          "to": "2026-11",
+          "months": 23,
+          "gross": 548978861389,
+          "refunds": 162597560722,
+          "net": 386381300668
+        },
+        {
+          "kind": "fact",
+          "label": "IEEPA tariff refunds certified by CBP",
+          "text": "As of Nov. 24, 2026, refunds of IEEPA duties plus interest of approximately $130.94 billion had been certified by CBP and sent to Treasury, out of approximately $138.73 billion in potential and certified refunds accepted for processing.",
+          "sources": [
+            {
+              "label": "Court of International Trade, Freestyle World, Inc. v. U.S. Customs and Border Protection, No. 26-01088, Document 74, Declaration of Brandon Lord (CBP), filed Dec. 1, 2026",
+              "url": "https://storage.courtlistener.com/recap/gov.uscourts.cit.19175/gov.uscourts.cit.19175.74.0.pdf"
+            }
+          ]
+        },
+        {
+          "kind": "change",
+          "series": "goods_balance",
+          "label": "Goods trade deficit (monthly, seasonally adjusted)",
+          "seriesInfo": {
+            "label": "Census Bureau, U.S. trade in goods with world, seasonally adjusted, balance (FT-900 basis)",
+            "url": "https://www.census.gov/foreign-trade/balance/c0004.html",
+            "unit": "millions_usd"
+          },
+          "from": {
+            "period": "2025-01",
+            "value": -151704.5
+          },
+          "to": {
+            "period": "2026-10",
+            "value": -149676.2
+          },
+          "change": 2028.3,
+          "changePct": -1.3
+        },
+        {
+          "kind": "fact",
+          "label": "Who can receive IEEPA refunds",
+          "text": "Consumers who paid higher prices are not eligible for CBP refunds, which go only to the importer of record or its designated notify party.",
+          "sources": [
+            {
+              "label": "CBP: IEEPA Duty Refunds, \"Is CBP sending refunds directly to consumers who may have paid additional money because of an IEEPA duty?\" (updated May 20, 2026)",
+              "url": "https://www.cbp.gov/trade/programs-administration/trade-remedies/ieepa-duty-refunds"
+            }
+          ]
         }
       ]
     }
@@ -867,6 +1172,702 @@
       {
         "period": "2026-12-28",
         "value": 3.318
+      }
+    ],
+    "mfg_jobs": [
+      {
+        "period": "2025-01",
+        "value": 12673
+      },
+      {
+        "period": "2025-02",
+        "value": 12671
+      },
+      {
+        "period": "2025-03",
+        "value": 12666
+      },
+      {
+        "period": "2025-04",
+        "value": 12662
+      },
+      {
+        "period": "2025-05",
+        "value": 12651
+      },
+      {
+        "period": "2025-06",
+        "value": 12636
+      },
+      {
+        "period": "2025-07",
+        "value": 12625
+      },
+      {
+        "period": "2025-08",
+        "value": 12615
+      },
+      {
+        "period": "2025-09",
+        "value": 12612
+      },
+      {
+        "period": "2025-10",
+        "value": 12603
+      },
+      {
+        "period": "2025-11",
+        "value": 12593
+      },
+      {
+        "period": "2025-12",
+        "value": 12580
+      },
+      {
+        "period": "2026-01",
+        "value": 12582
+      },
+      {
+        "period": "2026-02",
+        "value": 12583
+      },
+      {
+        "period": "2026-03",
+        "value": 12598
+      },
+      {
+        "period": "2026-04",
+        "value": 12597
+      },
+      {
+        "period": "2026-05",
+        "value": 12595
+      },
+      {
+        "period": "2026-06",
+        "value": 12608
+      },
+      {
+        "period": "2026-07",
+        "value": 12628
+      },
+      {
+        "period": "2026-08",
+        "value": 12649
+      },
+      {
+        "period": "2026-09",
+        "value": 12664
+      },
+      {
+        "period": "2026-10",
+        "value": 12684
+      },
+      {
+        "period": "2026-11",
+        "value": 12697
+      }
+    ],
+    "mfg_construction": [
+      {
+        "period": "2025-01",
+        "value": 237485
+      },
+      {
+        "period": "2025-02",
+        "value": 237155
+      },
+      {
+        "period": "2025-03",
+        "value": 227339
+      },
+      {
+        "period": "2025-04",
+        "value": 227640
+      },
+      {
+        "period": "2025-05",
+        "value": 223805
+      },
+      {
+        "period": "2025-06",
+        "value": 219564
+      },
+      {
+        "period": "2025-07",
+        "value": 215594
+      },
+      {
+        "period": "2025-08",
+        "value": 211142
+      },
+      {
+        "period": "2025-09",
+        "value": 205019
+      },
+      {
+        "period": "2025-10",
+        "value": 202687
+      },
+      {
+        "period": "2025-11",
+        "value": 195150
+      },
+      {
+        "period": "2025-12",
+        "value": 181798
+      },
+      {
+        "period": "2026-01",
+        "value": 184187
+      },
+      {
+        "period": "2026-02",
+        "value": 181879
+      },
+      {
+        "period": "2026-03",
+        "value": 179814
+      },
+      {
+        "period": "2026-04",
+        "value": 177023
+      },
+      {
+        "period": "2026-05",
+        "value": 173641
+      },
+      {
+        "period": "2026-06",
+        "value": 171232
+      },
+      {
+        "period": "2026-07",
+        "value": 169908
+      },
+      {
+        "period": "2026-08",
+        "value": 169491
+      },
+      {
+        "period": "2026-09",
+        "value": 169486
+      },
+      {
+        "period": "2026-10",
+        "value": 168637
+      }
+    ],
+    "mfg_pay_hourly": [
+      {
+        "period": "2025-01",
+        "value": 34.73
+      },
+      {
+        "period": "2025-02",
+        "value": 34.88
+      },
+      {
+        "period": "2025-03",
+        "value": 35.25
+      },
+      {
+        "period": "2025-04",
+        "value": 35.13
+      },
+      {
+        "period": "2025-05",
+        "value": 35.31
+      },
+      {
+        "period": "2025-06",
+        "value": 35.37
+      },
+      {
+        "period": "2025-07",
+        "value": 35.51
+      },
+      {
+        "period": "2025-08",
+        "value": 35.58
+      },
+      {
+        "period": "2025-09",
+        "value": 35.7
+      },
+      {
+        "period": "2025-10",
+        "value": 35.87
+      },
+      {
+        "period": "2025-11",
+        "value": 35.99
+      },
+      {
+        "period": "2025-12",
+        "value": 36.08
+      },
+      {
+        "period": "2026-01",
+        "value": 36.2
+      },
+      {
+        "period": "2026-02",
+        "value": 36.39
+      },
+      {
+        "period": "2026-03",
+        "value": 36.53
+      },
+      {
+        "period": "2026-04",
+        "value": 36.64
+      },
+      {
+        "period": "2026-05",
+        "value": 36.71
+      },
+      {
+        "period": "2026-06",
+        "value": 36.75
+      },
+      {
+        "period": "2026-07",
+        "value": 36.84
+      },
+      {
+        "period": "2026-08",
+        "value": 36.93
+      },
+      {
+        "period": "2026-09",
+        "value": 37.07
+      },
+      {
+        "period": "2026-10",
+        "value": 37.29
+      },
+      {
+        "period": "2026-11",
+        "value": 37.33
+      }
+    ],
+    "mfg_pay_weekly": [
+      {
+        "period": "2025-01",
+        "value": 1161.99
+      },
+      {
+        "period": "2025-02",
+        "value": 1175.06
+      },
+      {
+        "period": "2025-03",
+        "value": 1188.61
+      },
+      {
+        "period": "2025-04",
+        "value": 1177.92
+      },
+      {
+        "period": "2025-05",
+        "value": 1184.49
+      },
+      {
+        "period": "2025-06",
+        "value": 1188.59
+      },
+      {
+        "period": "2025-07",
+        "value": 1197.65
+      },
+      {
+        "period": "2025-08",
+        "value": 1193.1
+      },
+      {
+        "period": "2025-09",
+        "value": 1198.02
+      },
+      {
+        "period": "2025-10",
+        "value": 1205.46
+      },
+      {
+        "period": "2025-11",
+        "value": 1218.35
+      },
+      {
+        "period": "2025-12",
+        "value": 1212.86
+      },
+      {
+        "period": "2026-01",
+        "value": 1225.85
+      },
+      {
+        "period": "2026-02",
+        "value": 1241.34
+      },
+      {
+        "period": "2026-03",
+        "value": 1243.34
+      },
+      {
+        "period": "2026-04",
+        "value": 1251.74
+      },
+      {
+        "period": "2026-05",
+        "value": 1256.32
+      },
+      {
+        "period": "2026-06",
+        "value": 1263.93
+      },
+      {
+        "period": "2026-07",
+        "value": 1266.12
+      },
+      {
+        "period": "2026-08",
+        "value": 1269.88
+      },
+      {
+        "period": "2026-09",
+        "value": 1273.76
+      },
+      {
+        "period": "2026-10",
+        "value": 1279.21
+      },
+      {
+        "period": "2026-11",
+        "value": 1282.98
+      }
+    ],
+    "steel_ppi": [
+      {
+        "period": "2025-01",
+        "value": 261.563
+      },
+      {
+        "period": "2025-02",
+        "value": 268.865
+      },
+      {
+        "period": "2025-03",
+        "value": 287.362
+      },
+      {
+        "period": "2025-04",
+        "value": 303.829
+      },
+      {
+        "period": "2025-05",
+        "value": 326.743
+      },
+      {
+        "period": "2025-06",
+        "value": 309.231
+      },
+      {
+        "period": "2025-07",
+        "value": 305.538
+      },
+      {
+        "period": "2025-08",
+        "value": 308.772
+      },
+      {
+        "period": "2025-09",
+        "value": 304.579
+      },
+      {
+        "period": "2025-10",
+        "value": 300.665
+      },
+      {
+        "period": "2025-11",
+        "value": 291.556
+      },
+      {
+        "period": "2025-12",
+        "value": 312.41
+      },
+      {
+        "period": "2026-01",
+        "value": 315.369
+      },
+      {
+        "period": "2026-02",
+        "value": 325.105
+      },
+      {
+        "period": "2026-03",
+        "value": 331.357
+      },
+      {
+        "period": "2026-04",
+        "value": 341.57
+      },
+      {
+        "period": "2026-05",
+        "value": 349.997
+      },
+      {
+        "period": "2026-06",
+        "value": 359.945
+      },
+      {
+        "period": "2026-07",
+        "value": 374.679
+      },
+      {
+        "period": "2026-08",
+        "value": 381.212
+      },
+      {
+        "period": "2026-09",
+        "value": 389.074
+      },
+      {
+        "period": "2026-10",
+        "value": 398.942
+      },
+      {
+        "period": "2026-11",
+        "value": 404.979
+      }
+    ],
+    "customs_duties": [
+      {
+        "period": "2025-01",
+        "gross": 7880269161,
+        "refunds": 538853224,
+        "net": 7341415937
+      },
+      {
+        "period": "2025-02",
+        "gross": 7675438239,
+        "refunds": 428625564,
+        "net": 7246812675
+      },
+      {
+        "period": "2025-03",
+        "gross": 8748882130,
+        "refunds": 580973670,
+        "net": 8167908460
+      },
+      {
+        "period": "2025-04",
+        "gross": 16303025094,
+        "refunds": 669107745,
+        "net": 15633917349
+      },
+      {
+        "period": "2025-05",
+        "gross": 22821056680,
+        "refunds": 648492141,
+        "net": 22172564539
+      },
+      {
+        "period": "2025-06",
+        "gross": 27154576587,
+        "refunds": 522912355,
+        "net": 26631664232
+      },
+      {
+        "period": "2025-07",
+        "gross": 28440326022,
+        "refunds": 770271990,
+        "net": 27670054031
+      },
+      {
+        "period": "2025-08",
+        "gross": 30131974469,
+        "refunds": 629031720,
+        "net": 29502942750
+      },
+      {
+        "period": "2025-09",
+        "gross": 30492813435,
+        "refunds": 817860113,
+        "net": 29674953322
+      },
+      {
+        "period": "2025-10",
+        "gross": 33090387638,
+        "refunds": 1736886557,
+        "net": 31353501081
+      },
+      {
+        "period": "2025-11",
+        "gross": 31733113017,
+        "refunds": 977160997,
+        "net": 30755952020
+      },
+      {
+        "period": "2025-12",
+        "gross": 29334073867,
+        "refunds": 1441691832,
+        "net": 27892382035
+      },
+      {
+        "period": "2026-01",
+        "gross": 29545184792,
+        "refunds": 1802736572,
+        "net": 27742448220
+      },
+      {
+        "period": "2026-02",
+        "gross": 27168874676,
+        "refunds": 575065965,
+        "net": 26593808711
+      },
+      {
+        "period": "2026-03",
+        "gross": 24016942432,
+        "refunds": 1862068031,
+        "net": 22154874401
+      },
+      {
+        "period": "2026-04",
+        "gross": 23875041675,
+        "refunds": 1750908128,
+        "net": 22124133547
+      },
+      {
+        "period": "2026-05",
+        "gross": 21929881344,
+        "refunds": 21972185911,
+        "net": -42304566
+      },
+      {
+        "period": "2026-06",
+        "gross": 23627651033,
+        "refunds": 49183319474,
+        "net": -25555668441
+      },
+      {
+        "period": "2026-07",
+        "gross": 24834855901,
+        "refunds": 33381297808,
+        "net": -8546441907
+      },
+      {
+        "period": "2026-08",
+        "gross": 23376796898,
+        "refunds": 10541269608,
+        "net": 12835527290
+      },
+      {
+        "period": "2026-09",
+        "gross": 25271564478,
+        "refunds": 19361162228,
+        "net": 5910402250
+      },
+      {
+        "period": "2026-10",
+        "gross": 25951273084,
+        "refunds": 6734044624,
+        "net": 19217228460
+      },
+      {
+        "period": "2026-11",
+        "gross": 25574858737,
+        "refunds": 5671634465,
+        "net": 19903224272
+      }
+    ],
+    "goods_balance": [
+      {
+        "period": "2025-01",
+        "value": -151704.5
+      },
+      {
+        "period": "2025-02",
+        "value": -144901.4
+      },
+      {
+        "period": "2025-03",
+        "value": -158729.3
+      },
+      {
+        "period": "2025-04",
+        "value": -85539
+      },
+      {
+        "period": "2025-05",
+        "value": -91545.4
+      },
+      {
+        "period": "2025-06",
+        "value": -84172.8
+      },
+      {
+        "period": "2025-07",
+        "value": -101284.5
+      },
+      {
+        "period": "2025-08",
+        "value": -85156.7
+      },
+      {
+        "period": "2025-09",
+        "value": -82730.2
+      },
+      {
+        "period": "2025-10",
+        "value": -61441.1
+      },
+      {
+        "period": "2025-11",
+        "value": -86833.4
+      },
+      {
+        "period": "2025-12",
+        "value": -100580.8
+      },
+      {
+        "period": "2026-01",
+        "value": -79023.6
+      },
+      {
+        "period": "2026-02",
+        "value": -81736.7
+      },
+      {
+        "period": "2026-03",
+        "value": -85118.3
+      },
+      {
+        "period": "2026-04",
+        "value": -82231.3
+      },
+      {
+        "period": "2026-05",
+        "value": -105326.5
+      },
+      {
+        "period": "2026-06",
+        "value": -101054.7
+      },
+      {
+        "period": "2026-07",
+        "value": -118855.7
+      },
+      {
+        "period": "2026-08",
+        "value": -132126.6
+      },
+      {
+        "period": "2026-09",
+        "value": -135166.6
+      },
+      {
+        "period": "2026-10",
+        "value": -149676.2
       }
     ]
   }

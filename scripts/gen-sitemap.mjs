@@ -645,6 +645,7 @@ const urls = [
   // exist and a record that has not cleared the floor. A court is not a
   // document either: region B's court headings are sections of one page.
   "/courts",
+  "/utah",
   // ── THE THREE ROOMS THE FRONT PAGE GAVE UP ────────────────────────────────
   // /mandate, /voice and /money, appended last on the same convention every list
   // above follows: a new address is added at the end, so it can never move,

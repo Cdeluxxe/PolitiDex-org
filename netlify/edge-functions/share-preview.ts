@@ -46,6 +46,7 @@ import {
 } from "../lib/share-target.ts";
 import { installBillPagesReader } from "../lib/bill-pages-reader.ts";
 import { searchMeta, T } from "../lib/search-meta.ts";
+import { loadPersonShard, loadIssueShard, personSummary, issueSummary, personJsonLd, issueJsonLd, injectSummary, injectJsonLd } from "../lib/seo-crawl.ts";
 import shareIndex from "../../db/share-index.json" with { type: "json" };
 import { compactVisibleFrom, groupHistory } from "../lib/bill-history-milestones.ts";
 import { NO_RECORDED_VOTE_LINE, NO_RECORDED_VOTE_WHY, noRecordedVoteNotes } from "../lib/bill-no-recorded-vote.ts";
@@ -330,7 +331,7 @@ const CRAWL_STYLE =
   `#pdx-crawl-person ul{margin:0 0 6px;padding:0 0 0 18px;color:#c9d8f2;` +
   `font-size:.95rem;line-height:1.55;max-width:70ch;}` +
   `#pdx-crawl-person li{margin:0 0 2px;}` +
-  `#pdx-crawl-person[hidden]{display:none !important;}</style>`;
+  `#pdx-crawl-person[hidden]{display:none !important;}` +`#pdx-crawl-person .pdx-seo-summary{margin:12px 0 0;}` +`#pdx-crawl-person .pdx-seo-summary li{margin:0 0 4px;}` +`#pdx-crawl-person .pdx-seo-summary q{color:#eef4ff;}</style>`;
 
 // A president or governor is judged on executive actions — signed and vetoed
 // bills, executive orders, directives — not on votes they never cast. Vice
@@ -1226,7 +1227,7 @@ const TOPIC_CRAWL_STYLE =
   `border:1px solid rgba(255,255,255,0.18);border-radius:999px;color:#eef4ff;` +
   `text-decoration:none;font-weight:700;font-size:.9rem;}` +
   `#pdx-crawl-topic .pdx-crawl-jump:hover{border-color:#f5c842;}` +
-  `#pdx-crawl-topic[hidden]{display:none !important;}</style>`;
+  `#pdx-crawl-topic[hidden]{display:none !important;}` +`#pdx-crawl-topic .pdx-seo-summary{margin:12px 0 0;}` +`#pdx-crawl-topic .pdx-seo-summary h2{margin:14px 0 6px;font-size:1rem;color:#eef4ff;}` +`#pdx-crawl-topic .pdx-seo-summary ul{margin:0 0 6px;padding:0 0 0 18px;color:#c9d8f2;font-size:.95rem;line-height:1.55;max-width:70ch;}` +`#pdx-crawl-topic .pdx-seo-summary a{color:#f5c842;}</style>`;
 
 function topicCrawlBlock(r: Resolved, canonical: string, forPath: string): string {
   if (r.kind !== "topic" || !r.title) return "";
@@ -1552,7 +1553,17 @@ export default async (req: Request, context: Context): Promise<Response | undefi
       // PATH whose target is not a person leaves the seam empty — which is
       // unreachable today (a /p/ path always parses as a profile) and would be
       // the safe direction if it ever were not.
-      html = injectAfterBody(html, personCrawlBlock(resolved, canonical, forPath));
+      const personBlock = personCrawlBlock(resolved, canonical, forPath);
+      const personShard = resolved.person ? await loadPersonShard(url.origin, resolved.person.pid) : null;
+      html = injectAfterBody(html, injectSummary(personBlock, personSummary(personShard)));
+      if (resolved.person && resolved.person.name) {
+        html = injectJsonLd(html, personJsonLd({
+          name: resolved.person.name,
+          office: resolved.person.office || undefined,
+          state: resolved.person.state || undefined,
+          url: canonical,
+        }));
+      }
     }
 
     // The topic file's crawl header and the "See all bills" jump, only on the
@@ -1560,7 +1571,10 @@ export default async (req: Request, context: Context): Promise<Response | undefi
     // returns null and we fail open, leaving issue.html's generic head).
     const topicAsked = TOPIC_PATH.exec(url.pathname);
     if (topicAsked && resolved.kind === "topic") {
-      html = injectAfterBody(html, topicCrawlBlock(resolved, canonical, "/i/" + topicAsked[1]));
+      const topicBlock = topicCrawlBlock(resolved, canonical, "/i/" + topicAsked[1]);
+      const issueShard = await loadIssueShard(url.origin, topicAsked[1]);
+      html = injectAfterBody(html, injectSummary(topicBlock, issueSummary(topicAsked[1], issueShard)));
+      if (resolved.title) html = injectJsonLd(html, issueJsonLd(resolved.title, canonical));
     }
 
     const headers = new Headers(res.headers);
