@@ -3348,3 +3348,19 @@ body:has(#pdx-compass-glimpse:not([hidden])) #pdx-compass-karaoke { display: non
 @media (max-width: 520px) {
   #pdx-compass-overlay .pdx-co-chat .pdx-co-form .pdx-co-input:not(.is-grown)::placeholder { font-size: 0.8rem; }
 }
+
+/* Batch C follow-up: in the compact control row the status ("Ready") was
+   shrunk to ~17px and its text painted over the Minimize button. Keep the
+   status at its natural width and let the row scroll sideways if needed. */
+#pdx-compass-overlay .pdx-co-chat .pdx-co-livebar .pdx-co-status {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  margin-right: 0.25rem;
+}
+@media (max-width: 420px) {
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-livebar { gap: 0.22rem; }
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-livebar .pdx-co-btn,
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-livebar .pdx-co-minimize { padding-left: 0.38rem; padding-right: 0.38rem; font-size: 0.74rem; }
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-livebar .pdx-co-status { font-size: 0.7rem; margin-right: 0.1rem; }
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-livebar .pdx-co-more > summary { padding: 0.2rem 0.32rem; }
+}
