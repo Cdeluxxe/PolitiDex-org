@@ -544,7 +544,10 @@ export function execHistoryRows(a) {
   const signedVerb = cls === "vetoed_law" ? "Vetoed" : cls === "directive" ? "Issued" : "Signed";
   if (a.actedAt) rows.push({ date: a.actedAt, stage: signedVerb, text: signedVerb + " by the President", ord: 0 });
   const status = (a.status || []).filter((s) => s && s.status);
-  if (a.publishedAt || a.frCitation) {
+  if (a.publishedAt && !a.frCitation && /^https:[/][/]www[.]whitehouse[.]gov[/]presidential-actions[/]/i.test(a.sourceUrl || "")) {
+    rows.push({ date: a.publishedAt, stage: "Published by the White House", text: "Published by the White House", ord: 1,
+      sourceUrl: a.sourceUrl, sourceLabel: a.sourceLabel || "" });
+  } else if (a.publishedAt || a.frCitation) {
     const cite = a.frCitation ? " at " + a.frCitation : "";
     rows.push({ date: a.publishedAt || "", stage: "Published in the Federal Register", text: "Published in the Federal Register" + cite, ord: 1,
       sourceUrl: a.sourceUrl || "", sourceLabel: a.sourceLabel || "" });
@@ -878,7 +881,8 @@ function issuesSection(a, ctx) {
   const issues = (a.issues || []).filter((m) => m && m.issueKey);
   const touch = issueTouchpoints(a, ctx.fr);
   if (!issues.length) {
-    return '<section class="pdx-bill-issues pdx-bill-topics-one" data-pdx-bill-issues><h2>Every issue this action touches</h2>' +
+    return (a.unmappedSummary ? '<p class="pdx-exec-read" data-pdx-exec-unmapped-description>' + esc(a.unmappedSummary) + '</p>' : '') +
+      '<section class="pdx-bill-issues pdx-bill-topics-one" data-pdx-bill-issues><h2>Every issue this action touches</h2>' +
       '<p class="pdx-bill-issues-none">No issues are mapped to this action yet.</p></section>';
   }
   const card = (m) => {

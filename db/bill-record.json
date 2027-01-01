@@ -100665,6 +100665,81 @@
     }
    ]
   },
+  "2021GS|H.B. 98": {
+   "src": "https://le.utah.gov/~2021/bills/static/HB0098.html",
+   "ch": "house",
+   "in": "2021-01-19",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "RAYP",
+     "n": "Rep. Ray, Paul",
+     "h": "H"
+    },
+    {
+     "r": "floor_sponsor",
+     "id": "SANDASD",
+     "n": "Sen. Sandall, Scott D.",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2021-01-19",
+     "s": "introduced",
+     "c": "house",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2021-02-24",
+     "s": "reported",
+     "c": "house",
+     "x": "House Comm - Substitute Recommendation"
+    },
+    {
+     "d": "2021-02-26",
+     "s": "passed",
+     "c": "house",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2021-03-01",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2021-03-02",
+     "s": "reported",
+     "c": "senate",
+     "x": "Senate Comm - Amendment Recommendation"
+    },
+    {
+     "d": "2021-03-04",
+     "s": "passed",
+     "c": "senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension"
+    },
+    {
+     "d": "2021-03-04",
+     "s": "resolved",
+     "c": "house",
+     "x": "House/ concurs with Senate amendment"
+    },
+    {
+     "d": "2021-03-15",
+     "s": "presented",
+     "c": "",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2021-03-24",
+     "s": "vetoed",
+     "c": "",
+     "x": "Governor Vetoed"
+    }
+   ]
+  },
   "2021GS|H.B. 223": {
    "src": "https://le.utah.gov/~2021/bills/static/HB0223.html",
    "ch": "house",
@@ -100890,6 +100965,144 @@
     }
    ]
   },
+  "2021GS|S.B. 39": {
+   "src": "https://le.utah.gov/~2021/bills/static/SB0039.html",
+   "ch": "senate",
+   "in": "2021-01-19",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "HINKIDP",
+     "n": "Sen. Hinkins, David P.",
+     "h": "S"
+    },
+    {
+     "r": "floor_sponsor",
+     "id": "DAILEJ",
+     "n": "Rep. Dailey-Provost, Jennifer",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2021-01-19",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2021-02-23",
+     "s": "reported",
+     "c": "senate",
+     "x": "Senate Comm - Substitute Recommendation"
+    },
+    {
+     "d": "2021-03-01",
+     "s": "passed",
+     "c": "senate",
+     "x": "Senate/ passed 3rd reading"
+    },
+    {
+     "d": "2021-03-01",
+     "s": "introduced",
+     "c": "house",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2021-03-05",
+     "s": "passed",
+     "c": "house",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2021-03-15",
+     "s": "presented",
+     "c": "",
+     "x": "Senate/ to Governor"
+    },
+    {
+     "d": "2021-03-24",
+     "s": "vetoed",
+     "c": "",
+     "x": "Governor Vetoed"
+    }
+   ]
+  },
+  "2021GS|S.B. 187": {
+   "src": "https://le.utah.gov/~2021/bills/static/SB0187.html",
+   "ch": "senate",
+   "in": "2021-02-12",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "WINTER",
+     "n": "Sen. Winterton, Ronald M.",
+     "h": "S"
+    },
+    {
+     "r": "floor_sponsor",
+     "id": "THURSNK",
+     "n": "Rep. Thurston, Norman K.",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2021-02-12",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2021-02-18",
+     "s": "reported",
+     "c": "senate",
+     "x": "Senate Comm - Substitute Recommendation"
+    },
+    {
+     "d": "2021-02-26",
+     "s": "passed",
+     "c": "senate",
+     "x": "Senate/ passed 3rd reading"
+    },
+    {
+     "d": "2021-02-26",
+     "s": "introduced",
+     "c": "house",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2021-03-02",
+     "s": "committee_returned",
+     "c": "house",
+     "x": "House Comm - Returned to Rules"
+    },
+    {
+     "d": "2021-03-05",
+     "s": "passed",
+     "c": "house",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2021-03-05",
+     "s": "resolved",
+     "c": "senate",
+     "x": "Senate/ concurs with House amendment"
+    },
+    {
+     "d": "2021-03-15",
+     "s": "presented",
+     "c": "",
+     "x": "Senate/ to Governor"
+    },
+    {
+     "d": "2021-03-24",
+     "s": "vetoed",
+     "c": "",
+     "x": "Governor Vetoed"
+    }
+   ]
+  },
   "2021GS|S.B. 199": {
    "src": "https://le.utah.gov/~2021/bills/static/SB0199.html",
    "ch": "senate",
@@ -100962,6 +101175,150 @@
      "s": "signed",
      "c": "",
      "x": "Governor Signed"
+    }
+   ]
+  },
+  "2021GS|S.B. 228": {
+   "src": "https://le.utah.gov/~2021/bills/static/SB0228.html",
+   "ch": "senate",
+   "in": "2021-02-23",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "MCKELMK",
+     "n": "Sen. McKell, Michael K.",
+     "h": "S"
+    },
+    {
+     "r": "floor_sponsor",
+     "id": "BRAMMB",
+     "n": "Rep. Brammer, Brady",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2021-02-23",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2021-02-25",
+     "s": "reported",
+     "c": "senate",
+     "x": "Senate Comm - Substitute Recommendation"
+    },
+    {
+     "d": "2021-03-01",
+     "s": "passed",
+     "c": "senate",
+     "x": "Senate/ passed 3rd reading"
+    },
+    {
+     "d": "2021-03-01",
+     "s": "introduced",
+     "c": "house",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2021-03-04",
+     "s": "passed",
+     "c": "house",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2021-03-04",
+     "s": "resolved",
+     "c": "senate",
+     "x": "Senate/ concurs with House amendment"
+    },
+    {
+     "d": "2021-03-15",
+     "s": "presented",
+     "c": "",
+     "x": "Senate/ to Governor"
+    },
+    {
+     "d": "2021-03-23",
+     "s": "vetoed",
+     "c": "",
+     "x": "Governor Vetoed"
+    }
+   ]
+  },
+  "2022GS|H.B. 11": {
+   "src": "https://le.utah.gov/~2022/bills/static/HB0011.html",
+   "ch": "house",
+   "in": "2022-01-18",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "BIRKEK",
+     "n": "Rep. Birkeland, Kera",
+     "h": "H"
+    },
+    {
+     "r": "floor_sponsor",
+     "id": "BRAMBCS",
+     "n": "Sen. Bramble, Curtis S.",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2022-01-18",
+     "s": "introduced",
+     "c": "house",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2022-02-14",
+     "s": "reported",
+     "c": "house",
+     "x": "House Comm - Substitute Recommendation"
+    },
+    {
+     "d": "2022-02-16",
+     "s": "passed",
+     "c": "house",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2022-02-17",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2022-02-23",
+     "s": "reported",
+     "c": "senate",
+     "x": "Senate Comm - Favorable Recommendation"
+    },
+    {
+     "d": "2022-03-04",
+     "s": "passed",
+     "c": "senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension"
+    },
+    {
+     "d": "2022-03-04",
+     "s": "resolved",
+     "c": "house",
+     "x": "House/ concurs with Senate amendment"
+    },
+    {
+     "d": "2022-03-15",
+     "s": "presented",
+     "c": "",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2022-03-25",
+     "s": "vetoed",
+     "c": "",
+     "x": "Governor Vetoed"
     }
    ]
   },
@@ -108543,6 +108900,93 @@
     }
    ]
   },
+  "2023GS|S.B. 152": {
+   "src": "https://le.utah.gov/~2023/bills/static/SB0152.html",
+   "ch": "senate",
+   "in": "2023-01-30",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "MCKELMK",
+     "n": "Sen. McKell, Michael K.",
+     "h": "S"
+    },
+    {
+     "r": "floor_sponsor",
+     "id": "TEUSCJ",
+     "n": "Rep. Teuscher, Jordan D.",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2023-01-30",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2023-01-31",
+     "s": "reported",
+     "c": "senate",
+     "x": "Senate Comm - Amendment Recommendation"
+    },
+    {
+     "d": "2023-02-06",
+     "s": "failed_vote",
+     "c": "senate",
+     "x": "Senate/ failed"
+    },
+    {
+     "d": "2023-02-06",
+     "s": "filed",
+     "c": "senate",
+     "x": "Senate/ filed — Senate Secretary"
+    },
+    {
+     "d": "2023-02-15",
+     "s": "passed",
+     "c": "senate",
+     "x": "Senate/ passed 3rd reading"
+    },
+    {
+     "d": "2023-02-15",
+     "s": "introduced",
+     "c": "house",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2023-02-21",
+     "s": "reported",
+     "c": "house",
+     "x": "House Comm - Substitute Recommendation"
+    },
+    {
+     "d": "2023-03-01",
+     "s": "passed",
+     "c": "house",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2023-03-01",
+     "s": "resolved",
+     "c": "senate",
+     "x": "Senate/ concurs with House amendment"
+    },
+    {
+     "d": "2023-03-13",
+     "s": "presented",
+     "c": "",
+     "x": "Senate/ to Governor"
+    },
+    {
+     "d": "2023-03-23",
+     "s": "signed",
+     "c": "",
+     "x": "Governor Signed"
+    }
+   ]
+  },
   "2023GS|S.B. 153": {
    "src": "https://le.utah.gov/~2023/bills/static/SB0153.html",
    "ch": "senate",
@@ -113403,6 +113847,75 @@
     }
    ]
   },
+  "2024GS|H.B. 412": {
+   "src": "https://le.utah.gov/~2024/bills/static/HB0412.html",
+   "ch": "house",
+   "in": "2024-01-26",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "BALLAMG",
+     "n": "Rep. Ballard, Melissa G.",
+     "h": "H"
+    },
+    {
+     "r": "floor_sponsor",
+     "id": "HARPEWA",
+     "n": "Sen. Harper, Wayne A.",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2024-01-26",
+     "s": "introduced",
+     "c": "house",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2024-02-12",
+     "s": "reported",
+     "c": "house",
+     "x": "House Comm - Substitute Recommendation"
+    },
+    {
+     "d": "2024-02-21",
+     "s": "passed",
+     "c": "house",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2024-02-22",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2024-02-26",
+     "s": "reported",
+     "c": "senate",
+     "x": "Senate Comm - Favorable Recommendation"
+    },
+    {
+     "d": "2024-03-01",
+     "s": "passed",
+     "c": "senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension"
+    },
+    {
+     "d": "2024-03-11",
+     "s": "presented",
+     "c": "",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2024-03-21",
+     "s": "vetoed",
+     "c": "",
+     "x": "Governor Vetoed"
+    }
+   ]
+  },
   "2024GS|H.B. 424": {
    "src": "https://le.utah.gov/~2024/bills/static/HB0424.html",
    "ch": "house",
@@ -114090,6 +114603,81 @@
      "s": "filed",
      "c": "house",
      "x": "House/ filed — House file for bills not passed"
+    }
+   ]
+  },
+  "2024GS|H.B. 464": {
+   "src": "https://le.utah.gov/~2024/bills/static/HB0464.html",
+   "ch": "house",
+   "in": "2024-02-05",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "TEUSCJ",
+     "n": "Rep. Teuscher, Jordan D.",
+     "h": "H"
+    },
+    {
+     "r": "floor_sponsor",
+     "id": "CULLIKA",
+     "n": "Sen. Cullimore, Kirk A.",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2024-02-05",
+     "s": "introduced",
+     "c": "house",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2024-02-14",
+     "s": "reported",
+     "c": "house",
+     "x": "House Comm - Amendment Recommendation"
+    },
+    {
+     "d": "2024-02-22",
+     "s": "passed",
+     "c": "house",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2024-02-23",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2024-02-26",
+     "s": "reported",
+     "c": "senate",
+     "x": "Senate Comm - Amendment Recommendation"
+    },
+    {
+     "d": "2024-03-01",
+     "s": "passed",
+     "c": "senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension"
+    },
+    {
+     "d": "2024-03-01",
+     "s": "resolved",
+     "c": "house",
+     "x": "House/ concurs with Senate amendment"
+    },
+    {
+     "d": "2024-03-12",
+     "s": "presented",
+     "c": "",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2024-03-13",
+     "s": "signed",
+     "c": "",
+     "x": "Governor Signed"
     }
    ]
   },
@@ -115377,6 +115965,69 @@
      "s": "filed",
      "c": "senate",
      "x": "Senate/ filed — Senate file for bills not passed"
+    }
+   ]
+  },
+  "2024GS|S.B. 89": {
+   "src": "https://le.utah.gov/~2024/bills/static/SB0089.html",
+   "ch": "senate",
+   "in": "2024-01-16",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "CULLIKA",
+     "n": "Sen. Cullimore, Kirk A.",
+     "h": "S"
+    },
+    {
+     "r": "floor_sponsor",
+     "id": "TEUSCJ",
+     "n": "Rep. Teuscher, Jordan D.",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2024-01-16",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2024-01-17",
+     "s": "reported",
+     "c": "senate",
+     "x": "Senate Comm - Favorable Recommendation"
+    },
+    {
+     "d": "2024-01-18",
+     "s": "passed",
+     "c": "senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension"
+    },
+    {
+     "d": "2024-01-18",
+     "s": "introduced",
+     "c": "house",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2024-01-19",
+     "s": "passed",
+     "c": "house",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2024-01-19",
+     "s": "presented",
+     "c": "",
+     "x": "Senate/ to Governor"
+    },
+    {
+     "d": "2024-01-19",
+     "s": "signed",
+     "c": "",
+     "x": "Governor Signed"
     }
    ]
   },
@@ -124140,6 +124791,87 @@
     }
    ]
   },
+  "2025GS|S.B. 106": {
+   "src": "https://le.utah.gov/~2025/bills/static/SB0106.html",
+   "ch": "senate",
+   "in": "2025-01-21",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "HARPEWA",
+     "n": "Sen. Harper, Wayne A.",
+     "h": "S"
+    },
+    {
+     "r": "floor_sponsor",
+     "id": "CLANCT",
+     "n": "Rep. Clancy, Tyler",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-01-21",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2025-02-12",
+     "s": "reported",
+     "c": "senate",
+     "x": "Senate Comm - Substitute Recommendation (4-0-2)"
+    },
+    {
+     "d": "2025-02-20",
+     "s": "passed",
+     "c": "senate",
+     "x": "Senate/ passed 3rd reading (22-0-7)"
+    },
+    {
+     "d": "2025-02-21",
+     "s": "introduced",
+     "c": "house",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2025-02-27",
+     "s": "reported",
+     "c": "house",
+     "x": "House Comm - Favorable Recommendation (10-0-2)"
+    },
+    {
+     "d": "2025-03-04",
+     "s": "failed_vote",
+     "c": "house",
+     "x": "House/ failed (35-40-0)"
+    },
+    {
+     "d": "2025-03-04",
+     "s": "passed",
+     "c": "house",
+     "x": "House/ passed 3rd reading (63-11-1)"
+    },
+    {
+     "d": "2025-03-05",
+     "s": "resolved",
+     "c": "senate",
+     "x": "Senate/ concurs with House amendment (27-0-2)"
+    },
+    {
+     "d": "2025-03-17",
+     "s": "presented",
+     "c": "",
+     "x": "Senate/ to Governor"
+    },
+    {
+     "d": "2025-03-27",
+     "s": "vetoed",
+     "c": "",
+     "x": "Governor Vetoed"
+    }
+   ]
+  },
   "2025GS|S.B. 114": {
    "src": "https://le.utah.gov/~2025/bills/static/SB0114.html",
    "ch": "senate",
@@ -124629,6 +125361,81 @@
     },
     {
      "d": "2025-03-27",
+     "s": "signed",
+     "c": "",
+     "x": "Governor Signed"
+    }
+   ]
+  },
+  "2025GS|S.B. 142": {
+   "src": "https://le.utah.gov/~2025/bills/static/SB0142.html",
+   "ch": "senate",
+   "in": "2025-01-21",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "WEILET",
+     "n": "Sen. Weiler, Todd",
+     "h": "S"
+    },
+    {
+     "r": "floor_sponsor",
+     "id": "DUNNIJA",
+     "n": "Rep. Dunnigan, James A.",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-01-21",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2025-01-28",
+     "s": "reported",
+     "c": "senate",
+     "x": "Senate Comm - Substitute Recommendation (7-0-1)"
+    },
+    {
+     "d": "2025-02-10",
+     "s": "passed",
+     "c": "senate",
+     "x": "Senate/ passed 3rd reading (24-1-4)"
+    },
+    {
+     "d": "2025-02-10",
+     "s": "introduced",
+     "c": "house",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2025-02-19",
+     "s": "reported",
+     "c": "house",
+     "x": "House Comm - Substitute Recommendation (8-0-2)"
+    },
+    {
+     "d": "2025-03-04",
+     "s": "passed",
+     "c": "house",
+     "x": "House/ passed 3rd reading (64-3-8)"
+    },
+    {
+     "d": "2025-03-05",
+     "s": "resolved",
+     "c": "senate",
+     "x": "Senate/ concurs with House amendment (25-1-3)"
+    },
+    {
+     "d": "2025-03-17",
+     "s": "presented",
+     "c": "",
+     "x": "Senate/ to Governor"
+    },
+    {
+     "d": "2025-03-26",
      "s": "signed",
      "c": "",
      "x": "Governor Signed"
@@ -125415,6 +126222,81 @@
      "s": "signed",
      "c": "",
      "x": "Governor Signed"
+    }
+   ]
+  },
+  "2025GS|S.B. 197": {
+   "src": "https://le.utah.gov/~2025/bills/static/SB0197.html",
+   "ch": "senate",
+   "in": "2025-01-31",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "MCCAYD",
+     "n": "Sen. McCay, Daniel",
+     "h": "S"
+    },
+    {
+     "r": "floor_sponsor",
+     "id": "KYLEJB",
+     "n": "Rep. Kyle, Jason B.",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-01-31",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2025-02-03",
+     "s": "reported",
+     "c": "senate",
+     "x": "Senate Comm - Favorable Recommendation (4-2-1)"
+    },
+    {
+     "d": "2025-02-24",
+     "s": "passed",
+     "c": "senate",
+     "x": "Senate/ passed 3rd reading (15-10-4)"
+    },
+    {
+     "d": "2025-02-25",
+     "s": "introduced",
+     "c": "house",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2025-02-28",
+     "s": "reported",
+     "c": "house",
+     "x": "House Comm - Substitute Recommendation (10-0-1)"
+    },
+    {
+     "d": "2025-03-07",
+     "s": "passed",
+     "c": "house",
+     "x": "House/ passed 3rd reading (42-32-1)"
+    },
+    {
+     "d": "2025-03-07",
+     "s": "resolved",
+     "c": "senate",
+     "x": "Senate/ concurs with House amendment (18-7-4)"
+    },
+    {
+     "d": "2025-03-14",
+     "s": "presented",
+     "c": "",
+     "x": "Senate/ to Governor"
+    },
+    {
+     "d": "2025-03-27",
+     "s": "vetoed",
+     "c": "",
+     "x": "Governor Vetoed"
     }
    ]
   },
@@ -126618,6 +127500,63 @@
     }
    ]
   },
+  "2025S2|H.B. 2001": {
+   "src": "https://le.utah.gov/~2025S2/bills/static/HB2001.html",
+   "ch": "house",
+   "in": "2025-12-09",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "TEUSCJ",
+     "n": "Rep. Teuscher, Jordan D.",
+     "h": "H"
+    },
+    {
+     "r": "floor_sponsor",
+     "id": "CULLIKA",
+     "n": "Sen. Cullimore, Kirk A.",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-12-09",
+     "s": "introduced",
+     "c": "house",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2025-12-09",
+     "s": "passed",
+     "c": "house",
+     "x": "House/ passed 3rd reading (60-9-6)"
+    },
+    {
+     "d": "2025-12-09",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2025-12-09",
+     "s": "passed",
+     "c": "senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension (26-1-2)"
+    },
+    {
+     "d": "2025-12-10",
+     "s": "presented",
+     "c": "",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2025-12-11",
+     "s": "signed",
+     "c": "",
+     "x": "Governor Signed"
+    }
+   ]
+  },
   "2026GS|H.B. 60": {
    "src": "https://le.utah.gov/~2026/bills/static/HB0060.html",
    "ch": "house",
@@ -127638,6 +128577,81 @@
     }
    ]
   },
+  "2026GS|H.B. 462": {
+   "src": "https://le.utah.gov/~2026/bills/static/HB0462.html",
+   "ch": "house",
+   "in": "2026-02-03",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "AUXIET",
+     "n": "Rep. Auxier, Tiara",
+     "h": "H"
+    },
+    {
+     "r": "floor_sponsor",
+     "id": "HINKIDP",
+     "n": "Sen. Hinkins, David P.",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-02-03",
+     "s": "introduced",
+     "c": "house",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-02-17",
+     "s": "committee_failed",
+     "c": "house",
+     "x": "House Comm - Not Considered"
+    },
+    {
+     "d": "2026-02-18",
+     "s": "reported",
+     "c": "house",
+     "x": "House Comm - Favorable Recommendation (11-0-4)"
+    },
+    {
+     "d": "2026-02-24",
+     "s": "passed",
+     "c": "house",
+     "x": "House/ passed 3rd reading (59-6-10)"
+    },
+    {
+     "d": "2026-02-25",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-03-02",
+     "s": "reported",
+     "c": "senate",
+     "x": "Senate Comm - Favorable Recommendation (3-0-4)"
+    },
+    {
+     "d": "2026-03-04",
+     "s": "passed",
+     "c": "senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension (26-0-3)"
+    },
+    {
+     "d": "2026-03-11",
+     "s": "presented",
+     "c": "",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2026-03-26",
+     "s": "vetoed",
+     "c": "",
+     "x": "Governor Vetoed"
+    }
+   ]
+  },
   "2026GS|H.B. 473": {
    "src": "https://le.utah.gov/~2026/bills/static/HB0473.html",
    "ch": "house",
@@ -127953,6 +128967,75 @@
     },
     {
      "d": "2026-03-24",
+     "s": "signed",
+     "c": "",
+     "x": "Governor Signed"
+    }
+   ]
+  },
+  "2026GS|S.B. 134": {
+   "src": "https://le.utah.gov/~2026/bills/static/SB0134.html",
+   "ch": "senate",
+   "in": "2026-01-20",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "WILSOCH",
+     "n": "Sen. Wilson, Chris H.",
+     "h": "S"
+    },
+    {
+     "r": "floor_sponsor",
+     "id": "SNIDEC",
+     "n": "Rep. Snider, Casey",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-01-20",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-01-22",
+     "s": "reported",
+     "c": "senate",
+     "x": "Senate Comm - Substitute Recommendation (9-0-0)"
+    },
+    {
+     "d": "2026-01-26",
+     "s": "passed",
+     "c": "senate",
+     "x": "Senate/ passed 3rd reading (21-8-0)"
+    },
+    {
+     "d": "2026-01-26",
+     "s": "introduced",
+     "c": "house",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2026-01-28",
+     "s": "reported",
+     "c": "house",
+     "x": "House Comm - Favorable Recommendation (7-2-2)"
+    },
+    {
+     "d": "2026-01-30",
+     "s": "passed",
+     "c": "house",
+     "x": "House/ passed 3rd reading (57-18-0)"
+    },
+    {
+     "d": "2026-01-30",
+     "s": "presented",
+     "c": "",
+     "x": "Senate/ to Governor"
+    },
+    {
+     "d": "2026-01-31",
      "s": "signed",
      "c": "",
      "x": "Governor Signed"

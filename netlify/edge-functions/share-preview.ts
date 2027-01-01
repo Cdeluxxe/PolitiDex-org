@@ -49,7 +49,7 @@ import { compactVisibleFrom, groupHistory } from "../lib/bill-history-milestones
 import { NO_RECORDED_VOTE_LINE, NO_RECORDED_VOTE_WHY, noRecordedVoteNotes } from "../lib/bill-no-recorded-vote.ts";
 import { topicLinesFrom, uniqueTopicItems } from "../lib/bill-topic-line.ts";
 import { statusMotion, stepMotion, stanceOf, MOTION_WORD, STANCE_WORD, extractVoteTally, headlineTallies } from "../lib/bill-timeline-stance.mjs";
-import { isBillTextUrl, sourceLinkLabel } from "../lib/bill-section-link.mjs";
+import { isBillTextUrl, isUtahEnrolledXml, sourceLinkLabel } from "../lib/bill-section-link.mjs";
 
 // /b/ addresses the snapshot does not hold are also looked up among the bill
 // pages the scheduled bill job generates (Blobs "bill-pages").
@@ -1084,7 +1084,7 @@ function billDocBlock(d: BillDoc, forPath: string): string {
           const r = k ? topicRows.get(k) : undefined;
           const srcLink = x.url
             ? `<p class="pdx-bill-iss-src" data-pdx-bill-issue-src>` +
-              `<a class="pdx-bill-iss-src-link" href="${attr(x.url)}" target="_blank" rel="noopener noreferrer">${text(sourceLinkLabel(x.ref || "", isBillTextUrl(x.url)))} ↗</a>` +
+              `<a class="pdx-bill-iss-src-link" href="${attr(x.url)}" target="_blank" rel="noopener noreferrer">${text(sourceLinkLabel(x.ref || "", isBillTextUrl(x.url) || isUtahEnrolledXml(x.url)))} ↗</a>` +
               `</p>`
             : "";
           const counts = r
