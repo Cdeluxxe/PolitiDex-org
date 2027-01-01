@@ -264,5 +264,8 @@ ok(/CREATE TABLE "pdx_lda_lobbying"/.test(R("netlify/database/migrations/2026122
 const ROSTER = JSON.parse(R("db/person-ptr-roster.json")).people;
 ok(Object.keys(ROSTER).every((p) => NAMES_ALL[p] && NAMES_ALL[p].last === ROSTER[p].last && NAMES_ALL[p].state === ROSTER[p].state), "the names file covers every sitting member on the roster");
 
+eq(cycleOf(Date.parse("2027-01-01T01:07:00Z")).label, "2025–26", "Dec 31 evening Central (Jan 1 UTC): lobbying is still the 2025–26 cycle");
+eq(cycleOf(Date.parse("2027-01-01T05:00:00Z")).label, "2027–28", "midnight Eastern Jan 1: the 2027–28 cycle begins");
+
 console.log(`\n${fail ? "FAIL" : "OK"} — ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
