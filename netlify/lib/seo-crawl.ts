@@ -50,6 +50,10 @@ async function loadShard(origin: string, kind: "person" | "issue", id: string): 
   }
 }
 
+const SUMMARY_STYLE =
+  "<style>#pdx-crawl-person .pdx-seo-summary,#pdx-crawl-person .pdx-seo-summary *,#pdx-crawl-topic .pdx-seo-summary,#pdx-crawl-topic .pdx-seo-summary *{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}" +
+  "#pdx-crawl-person .pdx-seo-summary ul,#pdx-crawl-topic .pdx-seo-summary ul{max-width:600px}</style>";
+
 function text(s: unknown): string {
   return String(s ?? "")
     .replace(/&/g, "&amp;")
@@ -96,8 +100,8 @@ function voteItem(v: Vote): string {
       ? '<a href="' + attr(v.h) + '">' + text(label) + "</a>"
       : text(label);
   const src = v.u ? ' <a href="' + attr(v.u) + '" rel="nofollow noopener">Official record</a>' : "";
-  const when = v.d ? ' <time datetime="' + attr(v.d) + '">' + text(v.d) + "</time>" : "";
-  return "<li>" + text(posWord(v.pos)) + " on " + link + when + src + "</li>";
+  const when = v.d ? ' · <time datetime="' + attr(v.d) + '">' + text(v.d) + "</time>" : "";
+  return "<li>" + text(posWord(v.pos)) + " on " + link + when + (src ? " ·" + src : "") + "</li>";
 }
 
 export function personSummary(rec: PersonCrawl | null | undefined): string {
@@ -121,7 +125,7 @@ export function personSummary(rec: PersonCrawl | null | undefined): string {
   }
   if (links.length) parts.push("<h2>Related profiles</h2><p>" + links.join(" · ") + "</p>");
   if (!parts.length) return "";
-  return '<section class="pdx-seo-summary" data-pdx-seo-summary>' + parts.join("") + "</section>";
+  return SUMMARY_STYLE + '<section class="pdx-seo-summary" data-pdx-seo-summary>' + parts.join("") + "</section>";
 }
 
 export function issueSummary(key: string, rec: IssueCrawl | null | undefined): string {
@@ -138,7 +142,7 @@ export function issueSummary(key: string, rec: IssueCrawl | null | undefined): s
     );
   }
   if (!parts.length) return "";
-  return '<section class="pdx-seo-summary" data-pdx-seo-summary>' + parts.join("") + "</section>";
+  return SUMMARY_STYLE + '<section class="pdx-seo-summary" data-pdx-seo-summary>' + parts.join("") + "</section>";
 }
 
 function ld(obj: unknown): string {
