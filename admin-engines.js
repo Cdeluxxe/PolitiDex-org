@@ -342,7 +342,13 @@
   var current = null;
   var doc = typeof document !== 'undefined' ? document : null;
   function box() { return doc && doc.getElementById ? doc.getElementById('engines-dash') : null; }
-  function paint() { var b = box(); if (b && current) b.innerHTML = render(current); }
+  function paint() {
+    var b = box();
+    if (b && current) {
+      b.innerHTML = render(current);
+      if (root && root.pdxAdminLayout) root.pdxAdminLayout.report('engines', current);
+    }
+  }
   function msg(text, bad) { var b = box(); var m = b && b.querySelector ? b.querySelector('[data-eng-msg]') : null; if (m) { m.textContent = text; m.className = 'text-xs mb-2 ' + (bad ? 'text-red-300' : 'text-green-200'); } }
   function post(payload) {
     var user = typeof auth !== 'undefined' && auth ? auth.currentUser : null;
