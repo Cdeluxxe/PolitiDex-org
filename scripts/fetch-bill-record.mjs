@@ -56,7 +56,8 @@ import url from "node:url";
 import { measureAddresses } from "./vr-measure-addresses.mjs";
 // The action classifiers are shared with the vote-actions job, which builds the
 // same record for bill pages it generates (netlify/lib/vote-actions-pages.ts).
-import { clean, day, pickActions } from "../netlify/lib/bill-record-stages.mjs";
+import { utahBillId, utahRecordFromData, utahPageSponsors } from "./utah-bill-record.mjs";
+export { utahPageSponsors };
 import { NOMINATION_PN, federalReader, renderBillRecord } from "../netlify/lib/bill-record-federal.mjs";
 
 const ROOT = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), "..");
@@ -95,32 +96,6 @@ async function getJson(u, cacheName) {
 // pages through lists by handing in `&offset=`.
 const readFederal = federalReader((p, cacheName, extra) => getJson(`${API}/${p}?format=json&limit=250${extra || ""}&api_key=${KEY}`, cacheName));
 
-// ── Utah ────────────────────────────────────────────────────────────────────
-// le.utah.gov's action codes and descriptions. The description is the text the
-// bill page prints, so it is what `x` carries.
-function utahStage(a) {
-  const code = String(a.actionCode || "");
-  const t = clean(a.description);
-  const ch = /^S/.test(code) || /^Senate/.test(t) ? "senate" : /^H/.test(code) || /^House/.test(t) ? "house" : "";
-  const vote = clean(a.voteStr);
-  const withVote = vote ? `${t} (${vote})` : t;
-  if (/1st reading \(Introduced\)/i.test(t)) return ["introduced", ch, t];
-  if (/Comm - (Favorable|Substitute|Amendment|Consent Calendar) Recommendation$/i.test(t)) return ["reported", ch, withVote];
-  if (/Comm - (Motion to Recommend Failed|Held|Not Considered)$/i.test(t)) return ["committee_failed", ch, withVote];
-  if (/Comm - (Recommends )?Returned to Rules$/i.test(t)) return ["committee_returned", ch, withVote];
-  if (/\/ strike enacting clause$/i.test(t)) return ["enacting_clause_struck", ch, t];
-  if (/\/ passed (3rd reading|2nd & 3rd readings)/i.test(t)) return ["passed", ch, withVote];
-  if (/^(House|Senate)\/ failed$/i.test(t)) return ["failed_vote", ch, withVote];
-  if (/\/ concurs with (Senate|House) amendment/i.test(t)) return ["resolved", ch, withVote];
-  if (/\/ to Governor$/i.test(t)) return ["presented", "", t];
-  if (/^Governor Signed$/i.test(t)) return ["signed", "", t];
-  if (/^Governor Vetoed/i.test(t)) return ["vetoed", "", t];
-  if (/^Became Law w(\/o|ithout) (the )?Governor'?s? Signature/i.test(t)) return ["law", "", t];
-  if (/veto override/i.test(t)) return [/fail/i.test(t) ? "override_failed" : "override_passed", ch, withVote];
-  if (/^(House|Senate)\/ filed$/i.test(t)) return ["filed", ch, `${t} — ${clean(a.owner)}`];
-  return null;
-}
-
 // The bill page itself, for the two older sessions: their /data/ file names each
 // sponsor by legislator code only, and the static page prints the name.
 async function getText(u, cacheName) {
@@ -140,45 +115,12 @@ async function getText(u, cacheName) {
   throw new Error(`could not read ${u}`);
 }
 
-export function utahPageSponsors(html) {
-  const t = clean(String(html || "").replace(/<!--[\s\S]*?-->/g, " "));
-  const prime = /(?<!Floor )Sponsor:\s+((?:Rep|Sen)\. [^:]+?)\s+(?:Floor Sponsor:|Drafting Attorney:)/.exec(t);
-  const floor = /Floor Sponsor:\s+((?:Rep|Sen)\. [^:]+?)\s+(?:Substitute Sponsor:|Drafting Attorney:|Fiscal Analyst:)/.exec(t);
-  return { prime: prime ? prime[1].trim() : "", floor: floor ? floor[1].trim() : "" };
-}
-
 async function utahBill(sitting, number) {
-  const m = /^(H|S)\.B\. (\d+)$/.exec(number);
-  if (!m) return null;
-  const code = `${m[1]}B${m[2].padStart(4, "0")}`;
-  const j = await getJson(`https://le.utah.gov/data/${sitting}/${code}.json`, `utah-${sitting}-${code}`);
+  const code = utahBillId(sitting, number);
+  if (!code) return null;
+  const j = await getJson("https://le.utah.gov/data/" + sitting + "/" + code + ".json", "utah-" + sitting + "-" + code);
   if (!j) return null;
-  const year = sitting.slice(0, 4);
-  const src = `https://le.utah.gov/~${/S\d+$/i.test(sitting) ? sitting : sitting.slice(0, 4)}/bills/static/${code}.html`;
-  const houseOf = (name, fallback) => (/^Sen\./.test(name) ? "S" : /^Rep\./.test(name) ? "H" : fallback || "");
-  const sp = [];
-  let acts;
-  if (j.actionHistoryList) {
-    // The current file format: names, chambers and roll-call tallies inline.
-    acts = j.actionHistoryList.map((a) => ({ ...a, actionDate: day(a.actionDate) }));
-    const active = (j.billVersionList || []).find((v) => v.activeVersion) || {};
-    if (j.primeSponsor) sp.push({ r: "sponsor", id: j.primeSponsor, n: clean(j.primeSponsorName), h: j.primeSponsorHouse || houseOf(j.primeSponsorName, m[1]) });
-    if (j.floorSponsor) sp.push({ r: "floor_sponsor", id: j.floorSponsor, n: clean(j.floorSponsorName), h: j.floorSponsorHouse || houseOf(j.floorSponsorName) });
-    for (const c of active.coSponsorList || []) {
-      const id = c && (c.id || c.legislator || c.sponsor);
-      const n = clean(c && (c.name || c.fullName || c.sponsorName || ""));
-      if (id && n) sp.push({ r: "cosponsor", id, n, h: c.house || houseOf(n) });
-    }
-  } else {
-    // The 2023/2024 format: {date, action, location}, sponsors as codes.
-    acts = (j.actionhistory || []).map((a) => ({ actionDate: day(a.date), description: a.action, owner: a.location, actionCode: "" }));
-    const names = utahPageSponsors(await getText(src, `utahpage-${sitting}-${code}`));
-    if (j.sponsor && names.prime) sp.push({ r: "sponsor", id: j.sponsor, n: names.prime, h: houseOf(names.prime, m[1]) });
-    if (j.floorsponsor && names.floor) sp.push({ r: "floor_sponsor", id: j.floorsponsor, n: names.floor, h: houseOf(names.floor) });
-  }
-  const a = pickActions(acts, utahStage, false);
-  const intro = a.find((x) => x.s === "introduced");
-  return { src, ch: m[1] === "H" ? "house" : "senate", in: intro ? intro.d : "", sp, a };
+  return utahRecordFromData(sitting, number, j, (src) => getText(src, "utahpage-" + sitting + "-" + code));
 }
 
 // ── The bill documents to read ──────────────────────────────────────────────

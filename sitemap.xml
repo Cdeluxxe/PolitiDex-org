@@ -119,6 +119,7 @@
   <url><loc>https://politidex.fyi/p/amy_slavensky</loc></url>
   <url><loc>https://politidex.fyi/p/andre_carson</loc></url>
   <url><loc>https://politidex.fyi/p/andrea_joy_campbell</loc></url>
+  <url><loc>https://politidex.fyi/p/andrea_romero_nm</loc></url>
   <url><loc>https://politidex.fyi/p/andrew_clyde</loc></url>
   <url><loc>https://politidex.fyi/p/andrew_ferguson</loc></url>
   <url><loc>https://politidex.fyi/p/andrew_gerena</loc></url>
@@ -177,6 +178,7 @@
   <url><loc>https://politidex.fyi/p/bessent</loc></url>
   <url><loc>https://politidex.fyi/p/beth_fuller</loc></url>
   <url><loc>https://politidex.fyi/p/bettencourt_tx</loc></url>
+  <url><loc>https://politidex.fyi/p/betty_mccollum</loc></url>
   <url><loc>https://politidex.fyi/p/biden</loc></url>
   <url><loc>https://politidex.fyi/p/bill_ferguson</loc></url>
   <url><loc>https://politidex.fyi/p/bill_foster</loc></url>
@@ -454,6 +456,7 @@
   <url><loc>https://politidex.fyi/p/emendenhall</loc></url>
   <url><loc>https://politidex.fyi/p/emily_buss</loc></url>
   <url><loc>https://politidex.fyi/p/emmer</loc></url>
+  <url><loc>https://politidex.fyi/p/enget_nd</loc></url>
   <url><loc>https://politidex.fyi/p/eric_gray</loc></url>
   <url><loc>https://politidex.fyi/p/eric_johnson_dallas</loc></url>
   <url><loc>https://politidex.fyi/p/eric_sorensen</loc></url>
@@ -759,6 +762,7 @@
   <url><loc>https://politidex.fyi/p/kelly_armstrong</loc></url>
   <url><loc>https://politidex.fyi/p/kelly_ayotte</loc></url>
   <url><loc>https://politidex.fyi/p/kelly_loeffler</loc></url>
+  <url><loc>https://politidex.fyi/p/kelly_mt</loc></url>
   <url><loc>https://politidex.fyi/p/ken_calvert</loc></url>
   <url><loc>https://politidex.fyi/p/ken_mccool</loc></url>
   <url><loc>https://politidex.fyi/p/kennedy</loc></url>
@@ -814,6 +818,7 @@
   <url><loc>https://politidex.fyi/p/leila_namvar</loc></url>
   <url><loc>https://politidex.fyi/p/leland_pollock_garfield</loc></url>
   <url><loc>https://politidex.fyi/p/lenise_peterman_helper</loc></url>
+  <url><loc>https://politidex.fyi/p/lenz_mt</loc></url>
   <url><loc>https://politidex.fyi/p/lescamilla</loc></url>
   <url><loc>https://politidex.fyi/p/letitia_james</loc></url>
   <url><loc>https://politidex.fyi/p/libby_shelton</loc></url>
@@ -1023,6 +1028,7 @@
   <url><loc>https://politidex.fyi/p/nolan_gunnell</loc></url>
   <url><loc>https://politidex.fyi/p/noland_mt</loc></url>
   <url><loc>https://politidex.fyi/p/norma_torres</loc></url>
+  <url><loc>https://politidex.fyi/p/novak_nd</loc></url>
   <url><loc>https://politidex.fyi/p/nthurston</loc></url>
   <url><loc>https://politidex.fyi/p/obama</loc></url>
   <url><loc>https://politidex.fyi/p/omar</loc></url>
@@ -1272,6 +1278,7 @@
   <url><loc>https://politidex.fyi/p/terry_willis_price</loc></url>
   <url><loc>https://politidex.fyi/p/teuscher_h44</loc></url>
   <url><loc>https://politidex.fyi/p/tgabbard</loc></url>
+  <url><loc>https://politidex.fyi/p/thane_mt</loc></url>
   <url><loc>https://politidex.fyi/p/tharon_chandler</loc></url>
   <url><loc>https://politidex.fyi/p/theresa_brooks</loc></url>
   <url><loc>https://politidex.fyi/p/theresa_gavarone</loc></url>
@@ -2056,7 +2063,15 @@
   <url><loc>https://politidex.fyi/b/119/S.J.Res.%20218</loc></url>
   <url><loc>https://politidex.fyi/b/119/S.Res.%20526</loc></url>
   <url><loc>https://politidex.fyi/b/119/Vought%20%E2%80%94%20OMB</loc></url>
+  <url><loc>https://politidex.fyi/b/2021GS/H.B.%2098</loc></url>
+  <url><loc>https://politidex.fyi/b/2021GS/H.B.%20223</loc></url>
+  <url><loc>https://politidex.fyi/b/2021GS/H.B.%20297</loc></url>
+  <url><loc>https://politidex.fyi/b/2021GS/H.B.%20388</loc></url>
+  <url><loc>https://politidex.fyi/b/2021GS/S.B.%2039</loc></url>
+  <url><loc>https://politidex.fyi/b/2021GS/S.B.%20187</loc></url>
   <url><loc>https://politidex.fyi/b/2021GS/S.B.%20199</loc></url>
+  <url><loc>https://politidex.fyi/b/2021GS/S.B.%20228</loc></url>
+  <url><loc>https://politidex.fyi/b/2022GS/H.B.%2011</loc></url>
   <url><loc>https://politidex.fyi/b/2022GS/H.B.%2033</loc></url>
   <url><loc>https://politidex.fyi/b/2022GS/H.B.%2037</loc></url>
   <url><loc>https://politidex.fyi/b/2022GS/H.B.%20121</loc></url>
@@ -2124,12 +2139,14 @@
   <url><loc>https://politidex.fyi/b/2023GS/H.B.%20370</loc></url>
   <url><loc>https://politidex.fyi/b/2023GS/H.B.%20371</loc></url>
   <url><loc>https://politidex.fyi/b/2023GS/H.B.%20386</loc></url>
+  <url><loc>https://politidex.fyi/b/2023GS/H.B.%20389</loc></url>
   <url><loc>https://politidex.fyi/b/2023GS/H.B.%20398</loc></url>
   <url><loc>https://politidex.fyi/b/2023GS/H.B.%20400</loc></url>
   <url><loc>https://politidex.fyi/b/2023GS/H.B.%20407</loc></url>
   <url><loc>https://politidex.fyi/b/2023GS/H.B.%20412</loc></url>
   <url><loc>https://politidex.fyi/b/2023GS/H.B.%20422</loc></url>
   <url><loc>https://politidex.fyi/b/2023GS/H.B.%20425</loc></url>
+  <url><loc>https://politidex.fyi/b/2023GS/H.B.%20426</loc></url>
   <url><loc>https://politidex.fyi/b/2023GS/H.B.%20427</loc></url>
   <url><loc>https://politidex.fyi/b/2023GS/H.B.%20449</loc></url>
   <url><loc>https://politidex.fyi/b/2023GS/H.B.%20451</loc></url>
@@ -2167,6 +2184,7 @@
   <url><loc>https://politidex.fyi/b/2023GS/S.B.%20134</loc></url>
   <url><loc>https://politidex.fyi/b/2023GS/S.B.%20136</loc></url>
   <url><loc>https://politidex.fyi/b/2023GS/S.B.%20144</loc></url>
+  <url><loc>https://politidex.fyi/b/2023GS/S.B.%20152</loc></url>
   <url><loc>https://politidex.fyi/b/2023GS/S.B.%20153</loc></url>
   <url><loc>https://politidex.fyi/b/2023GS/S.B.%20156</loc></url>
   <url><loc>https://politidex.fyi/b/2023GS/S.B.%20174</loc></url>
@@ -2197,6 +2215,7 @@
   <url><loc>https://politidex.fyi/b/2024GS/H.B.%2098</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/H.B.%20111</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/H.B.%20119</loc></url>
+  <url><loc>https://politidex.fyi/b/2024GS/H.B.%20124</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/H.B.%20137</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/H.B.%20141</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/H.B.%20149</loc></url>
@@ -2218,8 +2237,10 @@
   <url><loc>https://politidex.fyi/b/2024GS/H.B.%20269</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/H.B.%20273</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/H.B.%20275</loc></url>
+  <url><loc>https://politidex.fyi/b/2024GS/H.B.%20280</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/H.B.%20284</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/H.B.%20289</loc></url>
+  <url><loc>https://politidex.fyi/b/2024GS/H.B.%20295</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/H.B.%20303</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/H.B.%20307</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/H.B.%20309</loc></url>
@@ -2235,15 +2256,19 @@
   <url><loc>https://politidex.fyi/b/2024GS/H.B.%20405</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/H.B.%20406</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/H.B.%20409</loc></url>
+  <url><loc>https://politidex.fyi/b/2024GS/H.B.%20410</loc></url>
+  <url><loc>https://politidex.fyi/b/2024GS/H.B.%20412</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/H.B.%20424</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/H.B.%20425</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/H.B.%20429</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/H.B.%20430</loc></url>
+  <url><loc>https://politidex.fyi/b/2024GS/H.B.%20433</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/H.B.%20453</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/H.B.%20459</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/H.B.%20460</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/H.B.%20461</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/H.B.%20463</loc></url>
+  <url><loc>https://politidex.fyi/b/2024GS/H.B.%20464</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/H.B.%20465</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/H.B.%20471</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/H.B.%20473</loc></url>
@@ -2255,6 +2280,7 @@
   <url><loc>https://politidex.fyi/b/2024GS/H.B.%20534</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/H.B.%20560</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/H.B.%20562</loc></url>
+  <url><loc>https://politidex.fyi/b/2024GS/S.B.%2017</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/S.B.%2018</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/S.B.%2044</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/S.B.%2057</loc></url>
@@ -2262,6 +2288,7 @@
   <url><loc>https://politidex.fyi/b/2024GS/S.B.%2061</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/S.B.%2069</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/S.B.%2071</loc></url>
+  <url><loc>https://politidex.fyi/b/2024GS/S.B.%2089</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/S.B.%20111</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/S.B.%20118</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/S.B.%20125</loc></url>
@@ -2278,6 +2305,7 @@
   <url><loc>https://politidex.fyi/b/2024GS/S.B.%20208</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/S.B.%20210</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/S.B.%20211</loc></url>
+  <url><loc>https://politidex.fyi/b/2024GS/S.B.%20214</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/S.B.%20224</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/S.B.%20233</loc></url>
   <url><loc>https://politidex.fyi/b/2024GS/S.B.%20242</loc></url>
@@ -2288,6 +2316,7 @@
   <url><loc>https://politidex.fyi/b/2024GS/S.B.%20275</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/H.B.%2037</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/H.B.%2041</loc></url>
+  <url><loc>https://politidex.fyi/b/2025GS/H.B.%2047</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/H.B.%2067</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/H.B.%2070</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/H.B.%2072</loc></url>
@@ -2319,6 +2348,7 @@
   <url><loc>https://politidex.fyi/b/2025GS/H.B.%20240</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/H.B.%20243</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/H.B.%20246</loc></url>
+  <url><loc>https://politidex.fyi/b/2025GS/H.B.%20249</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/H.B.%20250</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/H.B.%20252</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/H.B.%20256</loc></url>
@@ -2335,10 +2365,12 @@
   <url><loc>https://politidex.fyi/b/2025GS/H.B.%20303</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/H.B.%20306</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/H.B.%20310</loc></url>
+  <url><loc>https://politidex.fyi/b/2025GS/H.B.%20311</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/H.B.%20312</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/H.B.%20316</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/H.B.%20325</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/H.B.%20332</loc></url>
+  <url><loc>https://politidex.fyi/b/2025GS/H.B.%20340</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/H.B.%20350</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/H.B.%20355</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/H.B.%20359</loc></url>
@@ -2361,6 +2393,7 @@
   <url><loc>https://politidex.fyi/b/2025GS/H.B.%20473</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/H.B.%20474</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/H.B.%20477</loc></url>
+  <url><loc>https://politidex.fyi/b/2025GS/H.B.%20478</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/H.B.%20488</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/H.B.%20497</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/H.B.%20508</loc></url>
@@ -2382,6 +2415,7 @@
   <url><loc>https://politidex.fyi/b/2025GS/S.B.%2090</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/S.B.%2097</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/S.B.%20102</loc></url>
+  <url><loc>https://politidex.fyi/b/2025GS/S.B.%20106</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/S.B.%20114</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/S.B.%20115</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/S.B.%20124</loc></url>
@@ -2389,6 +2423,7 @@
   <url><loc>https://politidex.fyi/b/2025GS/S.B.%20130</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/S.B.%20132</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/S.B.%20137</loc></url>
+  <url><loc>https://politidex.fyi/b/2025GS/S.B.%20142</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/S.B.%20144</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/S.B.%20154</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/S.B.%20155</loc></url>
@@ -2400,6 +2435,7 @@
   <url><loc>https://politidex.fyi/b/2025GS/S.B.%20189</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/S.B.%20190</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/S.B.%20195</loc></url>
+  <url><loc>https://politidex.fyi/b/2025GS/S.B.%20197</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/S.B.%20203</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/S.B.%20204</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/S.B.%20214</loc></url>
@@ -2418,18 +2454,29 @@
   <url><loc>https://politidex.fyi/b/2025GS/S.B.%20330</loc></url>
   <url><loc>https://politidex.fyi/b/2025GS/S.B.%20336</loc></url>
   <url><loc>https://politidex.fyi/b/2025S1/H.B.%201001</loc></url>
+  <url><loc>https://politidex.fyi/b/2025S2/H.B.%202001</loc></url>
   <url><loc>https://politidex.fyi/b/2026GS/H.B.%2060</loc></url>
+  <url><loc>https://politidex.fyi/b/2026GS/H.B.%2063</loc></url>
+  <url><loc>https://politidex.fyi/b/2026GS/H.B.%2069</loc></url>
   <url><loc>https://politidex.fyi/b/2026GS/H.B.%2076</loc></url>
+  <url><loc>https://politidex.fyi/b/2026GS/H.B.%2078</loc></url>
   <url><loc>https://politidex.fyi/b/2026GS/H.B.%2093</loc></url>
   <url><loc>https://politidex.fyi/b/2026GS/H.B.%20187</loc></url>
+  <url><loc>https://politidex.fyi/b/2026GS/H.B.%20238</loc></url>
   <url><loc>https://politidex.fyi/b/2026GS/H.B.%20247</loc></url>
+  <url><loc>https://politidex.fyi/b/2026GS/H.B.%20251</loc></url>
   <url><loc>https://politidex.fyi/b/2026GS/H.B.%20296</loc></url>
   <url><loc>https://politidex.fyi/b/2026GS/H.B.%20348</loc></url>
   <url><loc>https://politidex.fyi/b/2026GS/H.B.%20392</loc></url>
   <url><loc>https://politidex.fyi/b/2026GS/H.B.%20410</loc></url>
+  <url><loc>https://politidex.fyi/b/2026GS/H.B.%20462</loc></url>
+  <url><loc>https://politidex.fyi/b/2026GS/H.B.%20473</loc></url>
   <url><loc>https://politidex.fyi/b/2026GS/H.B.%20507</loc></url>
+  <url><loc>https://politidex.fyi/b/2026GS/H.B.%20514</loc></url>
   <url><loc>https://politidex.fyi/b/2026GS/H.B.%20585</loc></url>
   <url><loc>https://politidex.fyi/b/2026GS/S.B.%2046</loc></url>
+  <url><loc>https://politidex.fyi/b/2026GS/S.B.%20134</loc></url>
+  <url><loc>https://politidex.fyi/b/2026GS/S.B.%20135</loc></url>
   <url><loc>https://politidex.fyi/b/2026GS/S.B.%20252</loc></url>
   <url><loc>https://politidex.fyi/b/2026GS/S.B.%20282</loc></url>
   <url><loc>https://politidex.fyi/b/2026GS/S.B.%20318</loc></url>
