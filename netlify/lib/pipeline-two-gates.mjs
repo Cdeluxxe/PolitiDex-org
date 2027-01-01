@@ -784,18 +784,18 @@ export function evaluateCard(card, ctx = {}) {
     if (typeof liveEvidence === "string") { try { liveEvidence = JSON.parse(liveEvidence); } catch { liveEvidence = []; } }
     if (!Array.isArray(liveEvidence)) liveEvidence = [];
     const sameLiveQuote = row && (
-      (normalizeSourceUrl(row.sourceUrl ?? row.source_url) === nurl && sameNormalizedQuote(row.quote || row.text, quote)) ||
+      (normalizeSourceUrl(row.sourceUrl ?? row.source_url) === nurl && sameNormalizedQuote(quote, row.quote || row.text)) ||
       normalizedCitationPresent(url, quote, liveEvidence));
     const batchDetails = batchCardDetails.get(batch) || [];
     const curatedDuplicate = curatedIds.some((id) => normalizedCitationPresent(url, quote,
       [...(ctx.curatedEvidence?.get(id + "|" + key) || []), ...(ctx.curatedCitations?.get(id + "|" + key) || [])]));
-    const sameBatchQuote = batchDetails.some((r) => normalizeSourceUrl(r.sourceUrl ?? r.source_url) === nurl && sameNormalizedQuote(r.quote, quote));
+    const sameBatchQuote = batchDetails.some((r) => normalizeSourceUrl(r.sourceUrl ?? r.source_url) === nurl && sameNormalizedQuote(quote, r.quote));
     // Older or external callers may supply only the source list for a batch.
     const unknownBatchQuote = batch.includes(nurl) && batchDetails.length < batch.length;
     if (sameLiveQuote) duplicate = "already a live card with the same quote from the same source";
-    else if (prior.some((r) => normalizeSourceUrl(r.sourceUrl ?? r.source_url) === nurl && sameNormalizedQuote(r.quote, quote))) duplicate = "already taken in by Pipeline Two: same quote from the same source";
+    else if (prior.some((r) => normalizeSourceUrl(r.sourceUrl ?? r.source_url) === nurl && sameNormalizedQuote(quote, r.quote))) duplicate = "already taken in by Pipeline Two: same quote from the same source";
     else if (sameBatchQuote || unknownBatchQuote) duplicate = "duplicate within this batch (same person, key, source and quote)";
-    else if (curatedDuplicate && existingDirection === stance) duplicate = "the existing card already cites this source and quote";
+    else if (curatedDuplicate) duplicate = "the existing card already cites this source and quote";
     else if (curated || (row && row.status !== "withdrawn")) {
       if (existingDirection && existingDirection === stance) attaching = true;
       else {
