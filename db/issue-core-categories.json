@@ -1,6 +1,6 @@
 {
   "_generatedBy": "scripts/gen-issue-core-categories.mjs (from CORE_NATIONAL_ISSUES in issue-map.js)",
-  "count": 269,
+  "count": 271,
   "categoryOf": {
     "aca_subsidies": "healthcare",
     "ai_content_labels": "economy_cost_of_living",
@@ -40,6 +40,7 @@
     "congress_oversight": "checks_and_balances",
     "congress_pay": "checks_and_balances",
     "contraception_access": "abortion_repro",
+    "corporate_bailouts": "economy_cost_of_living",
     "corporate_tax_rate": "spending_debt_waste",
     "cost_living": "economy_cost_of_living",
     "counter_extremism": "crime_safety",
@@ -73,6 +74,7 @@
     "edu_balance": "education_parental",
     "edu_college_cost": "education_parental",
     "edu_parental": "education_parental",
+    "education_dept": "education_parental",
     "election_integrity": "election_integrity",
     "election_security": "election_integrity",
     "electoral_college": "election_integrity",

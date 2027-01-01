@@ -1,0 +1,127 @@
+{
+  "_note": "Per-key search terms and direction patterns for scripts/backfill-new-key.mjs. Direction is read from the politician's own words. For corporate_bailouts, support = oppose government bailouts of companies. For education_dept, support = keep a federal Department of Education role. A quote with no clear position is not turned into a card.",
+  "keys": {
+    "corporate_bailouts": {
+      "terms": [
+        "bailout",
+        "bail out",
+        "bailouts",
+        "bailing out",
+        "bailed out",
+        "bail-out",
+        "too big to fail",
+        "troubled asset relief program",
+        "TARP"
+      ],
+      "titles": {
+        "support": "Against government bailouts of private companies",
+        "oppose": "For government bailouts of private companies",
+        "mixed": "Mixed position on government bailouts of companies"
+      },
+      "direction": [
+        {
+          "stance": "support",
+          "patterns": [
+            "\\b(oppose[sd]?|against|no more|never|should not|shouldn't|do not|don't|won't|will not|stop|end)\\b[^.?!]{0,60}\\bbail(ing|ed)?[ -]?outs?\\b",
+            "\\bbail(ing|ed)?[ -]?outs?\\b[^.?!]{0,50}\\b(wrong|mistake|unfair|should not|shouldn't|never again|oppose)",
+            "\\bnot\\b[^.?!]{0,30}\\bbail(ing)? out\\b",
+            "\\btaxpayers?\\b[^.?!]{0,40}\\b(should not|shouldn't|must not|never)\\b[^.?!]{0,40}\\b(bail|rescue)",
+            "\\b(let|allow)\\b[^.?!]{0,30}\\b(fail|go bankrupt)\\b",
+            "\\btoo big to fail\\b[^.?!]{0,60}\\b(end|ended|problem|must|should not|shouldn't|no longer|against)",
+            "\\bno\\b[^.?!]{0,20}\\btaxpayer\\b[^.?!]{0,20}\\bbail",
+            "\\bworst thing\\b[^.?!]{0,60}\\bbail out\\b",
+            "\\b(I|we)\\s+voted against\\b[^.?!]{0,80}\\bbail\\s?out\\b",
+            "\\btaxpayers? (have|had) to bail out the (banks|damn banks)\\b"
+          ]
+        },
+        {
+          "stance": "oppose",
+          "patterns": [
+            "\\b(support(ed|s)?|voted for|back(ed)?|favor(ed)?|in favor of)\\b[^.?!]{0,40}\\b(bail(ing|ed)?[ -]?outs?|rescue|TARP|troubled asset)",
+            "\\b(I|we)\\b(?![^.?!]{0,40}\\b(not|never|avoid)\\b)[^.?!]{0,40}\\b(bail(ing|ed)?[ -]?outs?|rescue)\\b[^.?!]{0,50}\\b(necessary|needed|worked|saved|essential|right thing)",
+            "\\b(we|I|congress|government)\\s+(must|need to|should|have to)\\s+(bail out|rescue|save)\\b[^.?!]{0,40}\\b(banks?|wall street|auto|automakers|industry|company|companies|airlines)"
+          ]
+        }
+      ],
+      "contextDirection": false
+    },
+    "education_dept": {
+      "terms": [
+        "Department of Education",
+        "Education Department",
+        "role of the Department"
+      ],
+      "titles": {
+        "support": "For keeping a federal Department of Education role",
+        "oppose": "For closing or abolishing the Department of Education",
+        "mixed": "Mixed position on the Department of Education"
+      },
+      "direction": [
+        {
+          "stance": "oppose",
+          "patterns": [
+            "\\bI\\b(?![^.?!]{0,20}\\b(do not|don\\'t|never|not)\\b)[^.?!]{0,40}\\b(support|favor|want|believe|agree)\\w*\\b[^.?!]{0,50}\\b(abolish|close|closing|eliminat|dismantl|shutting down|getting rid of)\\w*\\b[^.?!]{0,40}\\b(Department of Education|Education Department)",
+            "\\bmy bill\\b[^.?!]{0,40}\\b(eliminates|abolishes|closes)\\b[^.?!]{0,30}\\bDepartment of Education",
+            "\\b(we|congress) should\\b[^.?!]{0,30}\\b(abolish|close|eliminate|dismantle)\\b[^.?!]{0,30}\\b(Department of Education|Education Department)",
+            "\\b(Department of Education|Education Department)\\b[^.?!]{0,30}\\bshould be\\b[^.?!]{0,15}\\b(abolished|closed|eliminated|dismantled)",
+            "\\bI\\b[^.?!]{0,60}\\bagree\\b[^.?!]{0,80}\\b(send|return)\\w* education back to (our |the )?states",
+            "\\b(we|I)\\b[^.?!]{0,20}\\bmust\\b[^.?!]{0,20}\\b(send|return) education back to (our |the )?states",
+            "\\bone-sentence bill that eliminates the Department of Education\\b",
+            "\\bCongress is the one out of line with the Constitution in establishing a Department of Education\\b"
+          ]
+        },
+        {
+          "stance": "support",
+          "patterns": [
+            "\\b(illegal|illegally|reckless|wrong|attack|disaster|concerned|afraid|harm)\\w*\\b[^.?!]{0,200}\\b(dismantl|abolish|eliminat|closing|shutting down|shut down)\\w*\\b[^.?!]{0,40}\\b(Department of Education|Education Department)",
+            "\\b(dismantl|abolish|eliminat|closing|shutting down)\\w*\\b[^.?!]{0,40}\\b(Department of Education|Education Department)\\b[^.?!]{0,60}\\b(illegal|wrong|reckless|harm|hurt)",
+            "\\b(Federal |federal )?Department of Education is so vital\\b",
+            "\\b(keep|protect|defend|preserve|save)\\w*\\b[^.?!]{0,30}\\b(Department of Education|Education Department)\\b",
+            "\\brole of the Department\\b[^.?!]{0,200}\\b(carried out by the Department|civil rights)",
+            "\\bcannot eliminate the Department of Education without an act of Congress\\b",
+            "\\boppose\\w*\\b[^.?!]{0,50}\\b(dismantl|abolish|eliminat|shutting down|closing)\\w*\\b[^.?!]{0,30}\\bDepartment of Education",
+            "\\bnot to dictate local curriculum\\b[^.?!]{0,120}\\bcarried out by the Department\\b",
+            "\\bdo not agree with\\b[^.?!]{0,40}\\b(shutting down|dismantl|abolish|eliminat|closing)\\w*\\b[^.?!]{0,30}\\bDepartment of Education"
+          ]
+        }
+      ],
+      "contextDirection": false
+    },
+    "disaster_resilience": {
+      "terms": [
+        "disaster resilience",
+        "disaster preparedness",
+        "hazard mitigation",
+        "wildfire mitigation",
+        "flood mitigation",
+        "pre-disaster mitigation",
+        "disaster recovery",
+        "FEMA"
+      ],
+      "titles": {
+        "support": "For preparing for disasters and speeding recovery",
+        "oppose": "Against disaster preparedness, mitigation or recovery efforts",
+        "mixed": "Mixed position on disaster resilience and recovery"
+      },
+      "direction": [
+        {
+          "stance": "support",
+          "patterns": [
+            "\\b(we|I)\\b[^.?!]{0,30}\\b(must|need to|should|have to)\\b[^.?!]{0,60}\\b(invest|fund|strengthen|improve|prepare|mitigat|speed|rebuild)\\w*",
+            "\\b(invest|investing|investment)\\w*\\b[^.?!]{0,40}\\b(pre-disaster mitigation|hazard mitigation|disaster resilience|mitigation strategies|preparedness)",
+            "\\bstop cutting\\b[^.?!]{0,30}\\bFEMA",
+            "\\bheld FEMA grants hostage\\b",
+            "\\bwe should strengthen FEMA\\b"
+          ]
+        },
+        {
+          "stance": "oppose",
+          "patterns": [
+            "\\b(I|we)\\b(?![^.?!]{0,30}\\bnot\\b)[^.?!]{0,30}\\b(support|favor|want)\\w*\\b[^.?!]{0,30}\\b(eliminating|abolishing)\\b[^.?!]{0,10}\\bFEMA\\b"
+          ]
+        }
+      ],
+      "contextDirection": false
+    }
+  }
+}
