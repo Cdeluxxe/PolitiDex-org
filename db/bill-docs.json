@@ -47390,6 +47390,26 @@
    ],
    "rs": "https://www.congress.gov/nomination/119th-congress/11/22"
   },
+  "2021GS|H.B. 98": {
+   "s": "2021GS",
+   "n": "H.B. 98",
+   "c": "utah house",
+   "t": "Local Government Building Regulation Amendments",
+   "m": [
+    {
+     "i": "Build More Housing",
+     "k": "housing_build",
+     "d": "s",
+     "u": "https://le.utah.gov/~2021/bills/hbillenr/HB0098.htm"
+    },
+    {
+     "i": "Faster Permits & Reviews",
+     "k": "permitting_reform",
+     "d": "s",
+     "u": "https://le.utah.gov/~2021/bills/hbillenr/HB0098.htm"
+    }
+   ]
+  },
   "2021GS|H.B. 223": {
    "s": "2021GS",
    "n": "H.B. 223",
@@ -47620,6 +47640,34 @@
    ],
    "rs": "https://le.utah.gov/~2021/bills/static/HB0388.html"
   },
+  "2021GS|S.B. 39": {
+   "s": "2021GS",
+   "n": "S.B. 39",
+   "c": "utah senate",
+   "t": "Hemp Regulation Amendments",
+   "m": [
+    {
+     "i": "Cannabis Reform",
+     "k": "cannabis_reform",
+     "d": "o",
+     "u": "https://le.utah.gov/~2021/bills/sbillenr/SB0039.htm"
+    }
+   ]
+  },
+  "2021GS|S.B. 187": {
+   "s": "2021GS",
+   "n": "S.B. 187",
+   "c": "utah senate",
+   "t": "Local Education Agency Policies Amendments",
+   "m": [
+    {
+     "i": "Medical Freedom",
+     "k": "medical_freedom",
+     "d": "s",
+     "u": "https://le.utah.gov/~2021/bills/sbillenr/SB0187.htm"
+    }
+   ]
+  },
   "2021GS|S.B. 199": {
    "s": "2021GS",
    "n": "S.B. 199",
@@ -47693,6 +47741,45 @@
     }
    ],
    "rs": "https://le.utah.gov/~2021/bills/static/SB0199.html"
+  },
+  "2021GS|S.B. 228": {
+   "s": "2021GS",
+   "n": "S.B. 228",
+   "c": "utah senate",
+   "t": "Electronic Free Speech Amendments",
+   "m": [
+    {
+     "i": "Free Speech Protections",
+     "k": "free_speech",
+     "d": "s",
+     "u": "https://le.utah.gov/~2021/bills/sbillenr/SB0228.htm"
+    },
+    {
+     "i": "Smart Tech Guardrails",
+     "k": "tech_balance",
+     "u": "https://le.utah.gov/~2021/bills/sbillenr/SB0228.htm"
+    }
+   ]
+  },
+  "2022GS|H.B. 11": {
+   "s": "2022GS",
+   "n": "H.B. 11",
+   "c": "utah house",
+   "t": "Student Eligibility in Interscholastic Activities",
+   "m": [
+    {
+     "i": "Protect LGBTQ+ Rights",
+     "k": "lgbtq_rights",
+     "d": "o",
+     "u": "https://le.utah.gov/~2022/bills/hbillenr/HB0011.htm"
+    },
+    {
+     "i": "Transgender Athletes",
+     "k": "trans_athletes",
+     "d": "o",
+     "u": "https://le.utah.gov/~2022/bills/static/HB0011.html"
+    }
+   ]
   },
   "2022GS|H.B. 33": {
    "s": "2022GS",
@@ -51536,6 +51623,12 @@
      "l": "Barred a social media company from using a design or feature that causes a minor to have an addiction, and allowed private suits.",
      "d": "s",
      "u": "https://le.utah.gov/~2023/bills/hbillenr/HB0311.htm"
+    },
+    {
+     "i": "Kids Online Safety",
+     "k": "kids_online_safety",
+     "d": "s",
+     "u": "https://le.utah.gov/~2023/bills/static/HB0311.html"
     }
    ],
    "st": "enacted",
@@ -55846,6 +55939,20 @@
     }
    ],
    "rs": "https://le.utah.gov/~2023/bills/static/SB0144.html"
+  },
+  "2023GS|S.B. 152": {
+   "s": "2023GS",
+   "n": "S.B. 152",
+   "c": "utah senate",
+   "t": "Social Media Regulation Amendments",
+   "m": [
+    {
+     "i": "Kids Online Safety",
+     "k": "kids_online_safety",
+     "d": "s",
+     "u": "https://le.utah.gov/~2023/bills/static/SB0152.html"
+    }
+   ]
   },
   "2023GS|S.B. 153": {
    "s": "2023GS",
@@ -61012,6 +61119,20 @@
    ],
    "rs": "https://le.utah.gov/~2024/bills/static/HB0410.html"
   },
+  "2024GS|H.B. 412": {
+   "s": "2024GS",
+   "n": "H.B. 412",
+   "c": "utah house",
+   "t": "Legislative Auditor General Amendments",
+   "m": [
+    {
+     "i": "Audit Spending & the Fed",
+     "k": "audit_spending",
+     "d": "s",
+     "u": "https://le.utah.gov/~2024/bills/hbillint/HB0412S01.htm"
+    }
+   ]
+  },
   "2024GS|H.B. 424": {
    "s": "2024GS",
    "n": "H.B. 424",
@@ -61774,6 +61895,20 @@
     }
    ],
    "rs": "https://le.utah.gov/~2024/bills/static/HB0463.html"
+  },
+  "2024GS|H.B. 464": {
+   "s": "2024GS",
+   "n": "H.B. 464",
+   "c": "utah house",
+   "t": "Social Media Amendments",
+   "m": [
+    {
+     "i": "Kids Online Safety",
+     "k": "kids_online_safety",
+     "d": "s",
+     "u": "https://le.utah.gov/~2024/bills/static/HB0464.html"
+    }
+   ]
   },
   "2024GS|H.B. 465": {
    "s": "2024GS",
@@ -63139,6 +63274,20 @@
    ],
    "rs": "https://le.utah.gov/~2024/bills/static/SB0071.html"
   },
+  "2024GS|S.B. 89": {
+   "s": "2024GS",
+   "n": "S.B. 89",
+   "c": "utah senate",
+   "t": "Social Media Modifications",
+   "m": [
+    {
+     "i": "Kids Online Safety",
+     "k": "kids_online_safety",
+     "d": "o",
+     "u": "https://le.utah.gov/~2024/bills/static/SB0089.html"
+    }
+   ]
+  },
   "2024GS|S.B. 111": {
    "s": "2024GS",
    "n": "S.B. 111",
@@ -63923,6 +64072,12 @@
    "c": "utah senate",
    "t": "Social Media Regulation Amendments",
    "m": [
+    {
+     "i": "Kids Online Safety",
+     "k": "kids_online_safety",
+     "d": "s",
+     "u": "https://le.utah.gov/~2024/bills/static/SB0194.html"
+    },
     {
      "i": "Privacy & Big-Tech Accountability",
      "k": "privacy_rights",
@@ -67971,6 +68126,12 @@
      "l": "Barred public employers from recognizing a labor organization as a bargaining agent or entering into collective bargaining contracts.",
      "d": "o",
      "u": "https://le.utah.gov/~2025/bills/static/HB0267.html"
+    },
+    {
+     "i": "Union & Bargaining Rights",
+     "k": "union_rights",
+     "d": "o",
+     "u": "https://le.utah.gov/~2025/bills/static/HB0267.html"
     }
    ],
    "st": "enacted",
@@ -68510,6 +68671,12 @@
      "i": "Expand Voting Access",
      "k": "voting_access",
      "l": "Provided that, beginning in 2029, a voter will not receive a ballot by mail unless the voter requests one, with certain exceptions.",
+     "d": "o",
+     "u": "https://le.utah.gov/~2025/bills/static/HB0300.html"
+    },
+    {
+     "i": "Vote by Mail",
+     "k": "mail_voting",
      "d": "o",
      "u": "https://le.utah.gov/~2025/bills/static/HB0300.html"
     },
@@ -72502,6 +72669,20 @@
    ],
    "rs": "https://le.utah.gov/~2025/bills/static/SB0102.html"
   },
+  "2025GS|S.B. 106": {
+   "s": "2025GS",
+   "n": "S.B. 106",
+   "c": "utah senate",
+   "t": "Utah-Ireland Trade Commission",
+   "m": [
+    {
+     "i": "Cut Waste, Not Services",
+     "k": "gov_waste",
+     "d": "o",
+     "u": "https://le.utah.gov/~2025/bills/static/SB0106.html"
+    }
+   ]
+  },
   "2025GS|S.B. 114": {
    "s": "2025GS",
    "n": "S.B. 114",
@@ -73028,6 +73209,20 @@
     }
    ],
    "rs": "https://le.utah.gov/~2025/bills/static/SB0137.html"
+  },
+  "2025GS|S.B. 142": {
+   "s": "2025GS",
+   "n": "S.B. 142",
+   "c": "utah senate",
+   "t": "App Store Accountability Act",
+   "m": [
+    {
+     "i": "Kids Online Safety",
+     "k": "kids_online_safety",
+     "d": "s",
+     "u": "https://le.utah.gov/~2025/bills/static/SB0142.html"
+    }
+   ]
   },
   "2025GS|S.B. 144": {
    "s": "2025GS",
@@ -73849,6 +74044,26 @@
     }
    ],
    "rs": "https://le.utah.gov/~2025/bills/static/SB0195.html"
+  },
+  "2025GS|S.B. 197": {
+   "s": "2025GS",
+   "n": "S.B. 197",
+   "c": "utah senate",
+   "t": "Property Tax Amendments",
+   "m": [
+    {
+     "i": "Cut Income & Business Taxes",
+     "k": "lower_taxes",
+     "d": "o",
+     "u": "https://le.utah.gov/~2025/bills/static/SB0197.html"
+    },
+    {
+     "i": "Property Tax Relief",
+     "k": "prop_tax",
+     "d": "o",
+     "u": "https://le.utah.gov/~2025/bills/static/SB0197.html"
+    }
+   ]
   },
   "2025GS|S.B. 203": {
    "s": "2025GS",
@@ -75148,6 +75363,20 @@
    ],
    "rs": "https://le.utah.gov/~2025S1/bills/static/HB1001.html"
   },
+  "2025S2|H.B. 2001": {
+   "s": "2025S2",
+   "n": "H.B. 2001",
+   "c": "utah house",
+   "t": "Public Sector Labor Union Modification",
+   "m": [
+    {
+     "i": "Union & Bargaining Rights",
+     "k": "union_rights",
+     "d": "s",
+     "u": "https://le.utah.gov/~2025S2/bills/static/HB2001.html"
+    }
+   ]
+  },
   "2026GS|H.B. 60": {
    "s": "2026GS",
    "n": "H.B. 60",
@@ -76263,6 +76492,19 @@
    ],
    "rs": "https://le.utah.gov/~2026GS/bills/static/HB0410.html"
   },
+  "2026GS|H.B. 462": {
+   "s": "2026GS",
+   "n": "H.B. 462",
+   "c": "utah house",
+   "t": "School Bus Internet Access",
+   "m": [
+    {
+     "i": "Smart Tech Guardrails",
+     "k": "tech_balance",
+     "u": "https://le.utah.gov/~2026/bills/static/HB0462.html"
+    }
+   ]
+  },
   "2026GS|H.B. 473": {
    "s": "2026GS",
    "n": "H.B. 473",
@@ -76672,6 +76914,21 @@
     }
    ],
    "rs": "https://le.utah.gov/~2026GS/bills/static/SB0046.html"
+  },
+  "2026GS|S.B. 134": {
+   "s": "2026GS",
+   "n": "S.B. 134",
+   "c": "utah senate",
+   "t": "Court Amendments",
+   "m": [
+    {
+     "i": "Court Orders on the Executive",
+     "k": "judicial_check",
+     "d": "o",
+     "u": "https://le.utah.gov/~2026/bills/static/SB0134.html#:~:text=SEC.%202.",
+     "r": "Sec. 2"
+    }
+   ]
   },
   "2026GS|S.B. 135": {
    "s": "2026GS",
