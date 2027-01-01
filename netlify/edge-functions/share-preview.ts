@@ -45,6 +45,8 @@ import {
   type BillDoc,
 } from "../lib/share-target.ts";
 import { installBillPagesReader } from "../lib/bill-pages-reader.ts";
+import { searchMeta, T } from "../lib/search-meta.ts";
+import shareIndex from "../../db/share-index.json" with { type: "json" };
 import { compactVisibleFrom, groupHistory } from "../lib/bill-history-milestones.ts";
 import { NO_RECORDED_VOTE_LINE, NO_RECORDED_VOTE_WHY, noRecordedVoteNotes } from "../lib/bill-no-recorded-vote.ts";
 import { topicLinesFrom, uniqueTopicItems } from "../lib/bill-topic-line.ts";
@@ -138,9 +140,10 @@ function ogImageUrl(origin: string, ogQuery: string): string {
 }
 
 function applyMeta(html: string, r: Resolved, origin: string, canonical: string): string {
-  const title = pageTitle(r);
+  const seo = searchMeta(r);
+  const title = seo ? seo.title : pageTitle(r);
   const tAttr = attr(title);
-  const dAttr = attr(r.description);
+  const dAttr = attr(seo ? seo.description : r.description);
   const image = ogImageUrl(origin, r.ogQuery);
 
   html = html.replace(/<title>[^<]*<\/title>/i, `<title>${text(title)}</title>`);
@@ -157,6 +160,17 @@ function applyMeta(html: string, r: Resolved, origin: string, canonical: string)
   html = setMeta(html, "name", "twitter:description", dAttr);
   html = setMeta(html, "name", "twitter:image", attr(image));
   html = setMeta(html, "name", "description", dAttr);
+  if (seo) {
+    const params = new URLSearchParams(r.ogQuery);
+    const id = r.person ? r.person.pid : params.get("slug") || params.get("key") || "";
+    const marker =
+      '<meta name="pdx-seo" content="' + attr(r.kind) + '" data-id="' + attr(id) +
+      '" data-name="' + attr(r.person ? r.person.name : r.title) +
+      '" data-title="' + tAttr + '" data-description="' + dAttr +
+      '" data-canonical="' + attr(canonical) + '" />';
+    html = html.replace(/<metas+name="pdx-seo"[^>]*>/i, "");
+    html = html.replace(/<\/head>/i, () => marker + String.fromCharCode(10) + "</head>");
+  }
 
   // An article-ish surface still reads best as og:type=website here; leaving the
   // static value alone keeps this rewrite to text the reader actually sees.
@@ -1294,6 +1308,128 @@ function notFoundPage(origin: string, message: string): Response {
   });
 }
 
+
+function decodeHtml(s: string): string {
+  const named: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", middot: "·", mdash: "—", ndash: "–", rsquo: "’", lsquo: "‘", ldquo: "“", rdquo: "”", nbsp: " " };
+  return s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (all, k: string) => {
+    if (k[0] === "#") {
+      const n = k[1].toLowerCase() === "x" ? parseInt(k.slice(2), 16) : parseInt(k.slice(1), 10);
+      return n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : all;
+    }
+    return named[k.toLowerCase()] ?? all;
+  });
+}
+
+function htmlResponse(res: Response, html: string, extra: Record<string, string> = {}): Response {
+  const headers = new Headers(res.headers);
+  headers.set("content-type", "text/html; charset=utf-8");
+  headers.set("cache-control", "public, max-age=300");
+  headers.delete("content-length");
+  headers.delete("content-encoding");
+  for (const [k, v] of Object.entries(extra)) headers.set(k, v);
+  return new Response(html, { status: res.status, headers });
+}
+
+// Replace the shell's existing "index, follow" tag: leaving both would send
+// crawlers two contradictory instructions.
+function noindexProfile(html: string): string {
+  html = html.replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?>\s*/gi, "");
+  const title = "Profile not found | PolitiDex";
+  const description = "PolitiDex could not find a profile at this address. Search for a politician or official from the PolitiDex homepage.";
+  html = html.replace(/<title>[^<]*<\/title>/i, "<title>" + title + "</title>");
+  html = setMeta(html, "name", "description", attr(description));
+  html = setMeta(html, "property", "og:title", attr(title));
+  html = setMeta(html, "name", "twitter:title", attr(title));
+  html = setMeta(html, "property", "og:description", attr(description));
+  html = setMeta(html, "name", "twitter:description", attr(description));
+  // Keep the canonical element so the browser can point it at a profile that loads later.
+  html = setCanonical(html, attr(ORIGIN + "/"));
+  return html.replace(/<\/head>/i, '<meta name="robots" content="noindex, follow" data-pdx-unknown-profile /></head>');
+}
+
+async function unknownProfileResponse(context: Context, forPath: string): Promise<Response> {
+  const bare = await context.next();
+  const ct = bare.headers.get("content-type") || "";
+  if (!ct.includes("text/html")) return bare;
+  let html = noindexProfile(await bare.text());
+  if (forPath) html = injectAfterBody(html, genericCrawlBlock(forPath));
+  return htmlResponse(bare, html);
+}
+
+function districtName(key: string): string {
+  const m = /^([a-z]{2})-(statehouse|hd|house|statesenate|sd|cd)-(\d+)$/.exec(key);
+  if (!m) return "";
+  const st = STATES_BY_CODE[m[1].toUpperCase()];
+  if (!st) return "";
+  if (m[2] === "statehouse" || m[2] === "hd") return st + " House District " + m[3];
+  if (m[2] === "statesenate" || m[2] === "sd") return st + " Senate District " + m[3];
+  return st + " Congressional District " + m[3];
+}
+
+const STATES_BY_CODE: Record<string, string> = Object.fromEntries(
+  ("AL Alabama|AK Alaska|AZ Arizona|AR Arkansas|CA California|CO Colorado|CT Connecticut|DE Delaware|FL Florida|GA Georgia|HI Hawaii|ID Idaho|IL Illinois|IN Indiana|IA Iowa|KS Kansas|KY Kentucky|LA Louisiana|ME Maine|MD Maryland|MA Massachusetts|MI Michigan|MN Minnesota|MS Mississippi|MO Missouri|MT Montana|NE Nebraska|NV Nevada|NH New Hampshire|NJ New Jersey|NM New Mexico|NY New York|NC North Carolina|ND North Dakota|OH Ohio|OK Oklahoma|OR Oregon|PA Pennsylvania|RI Rhode Island|SC South Carolina|SD South Dakota|TN Tennessee|TX Texas|UT Utah|VT Vermont|VA Virginia|WA Washington|WV West Virginia|WI Wisconsin|WY Wyoming")
+    .split("|").map((x) => [x.slice(0, 2), x.slice(3)])
+);
+
+async function districtResponse(url: URL, context: Context): Promise<Response> {
+  const res = await context.next();
+  const ct = res.headers.get("content-type") || "";
+  if (res.status !== 200 || !ct.includes("text/html")) return res;
+  let html = await res.text();
+  let title = "";
+  let description = "";
+  let canonical = "";
+  const path = url.pathname;
+  const board = /^\/district\/([A-Za-z0-9_-]+?)(?:\/|\.html)?$/.test(path) || /^\/district-[A-Za-z0-9_-]+\.html$/.test(path);
+  if (board) {
+    // The board document already names its district and its one canonical
+    // address (alternate spellings carry the same canonical).
+    const oldTitle = decodeHtml((/<title>([^<]*)<\/title>/i.exec(html) || [])[1] || "");
+    const oldCanonical = decodeHtml((/<link\s+rel="canonical"\s+href="([^"]*)"/i.exec(html) || [])[1] || "");
+    if (oldTitle && /^https:\/\/politidex\.fyi\/district\/[A-Za-z0-9_-]+$/.test(oldCanonical)) {
+      const name = oldTitle.replace(/\s*·\s*district board.*$/i, "").trim();
+      title = T.first([
+        name + ": Representatives & District Board | PolitiDex",
+        name + ": District Votes & Board | PolitiDex",
+        name + " District Board | PolitiDex",
+        name + " | PolitiDex",
+      ]) || T.words(name, 53) + " | PolitiDex";
+      description = name + ": see who holds this seat, the district board and the measures on its agenda.";
+      if (description.length > 155) description = T.words(name, 90) + ": district board and measures on its agenda.";
+      canonical = oldCanonical;
+    }
+  } else if (/^\/d\/ut-(?:statehouse|hd)-68\/?$/.test(path)) {
+    title = "Utah House District 68: Representative & Issues | PolitiDex";
+    description = "Utah House District 68 in Vernal, Uintah and Duchesne County: its representative, local seats and the issues residents are discussing.";
+    canonical = ORIGIN + "/d/ut-statehouse-68";
+  } else {
+    const room = /^\/d\/([a-z]{2}-[a-z]+-\d+)\/([A-Za-z0-9_-]+)\/?$/.exec(path);
+    const name = room ? districtName(room[1]) : "";
+    const issues = (shareIndex as unknown as { issues: Record<string, string> }).issues;
+    const raw = room && Object.prototype.hasOwnProperty.call(issues, room[2]) ? issues[room[2]] : "";
+    if (room && name && raw) {
+      const label = raw.replace(/^[^\p{L}\p{N}]+/u, "").trim();
+      title = T.first([name + ": " + label + " | PolitiDex", name + ": " + label]) || name + ": " + T.words(label, Math.max(10, 62 - name.length));
+      description = "Discussion of " + label + " in " + name + ". Read what neighbors are saying about this issue.";
+      canonical = ORIGIN + "/d/" + room[1] + "/" + room[2];
+    }
+  }
+  if (!canonical) return htmlResponse(res, html);
+  const image = ORIGIN + "/assets/og-image.png";
+  html = html.replace(/<title>[^<]*<\/title>/i, () => "<title>" + text(title) + "</title>");
+  html = setCanonical(html, attr(canonical));
+  html = setMeta(html, "name", "description", attr(description));
+  html = setMeta(html, "property", "og:title", attr(title));
+  html = setMeta(html, "property", "og:description", attr(description));
+  html = setMeta(html, "property", "og:url", attr(canonical));
+  html = setMeta(html, "property", "og:image", attr(image));
+  html = setMeta(html, "property", "og:image:alt", attr(title));
+  html = setMeta(html, "name", "twitter:title", attr(title));
+  html = setMeta(html, "name", "twitter:description", attr(description));
+  html = setMeta(html, "name", "twitter:image", attr(image));
+  return htmlResponse(res, html);
+}
+
 export default async (req: Request, context: Context): Promise<Response | undefined> => {
   let url: URL;
   try {
@@ -1305,8 +1441,22 @@ export default async (req: Request, context: Context): Promise<Response | undefi
   // "My Stances" share links belong to stance-share.ts. Leave them entirely alone.
   if (url.searchParams.has("views")) return;
 
+  if (url.pathname.startsWith("/d/") || url.pathname.startsWith("/district/") || /^\/district-[A-Za-z0-9_-]+\.html$/.test(url.pathname)) {
+    try {
+      if (!url.searchParams.get("p")) return await districtResponse(url, context);
+    } catch {
+      return;
+    }
+  }
+
   const target = parseTarget(url);
-  if (!target) return; // not a share link — straight through, nothing to do
+  if (!target) {
+    // /p/ addresses outside the id alphabet, and sentinel ids such as /p/null.
+    if (url.pathname.startsWith("/p/")) {
+      try { return await unknownProfileResponse(context, ""); } catch { return; }
+    }
+    return; // not a share link — straight through, nothing to do
+  }
 
   try {
     const resolved = await resolveTarget(target, url.origin);
@@ -1367,17 +1517,11 @@ export default async (req: Request, context: Context): Promise<Response | undefi
       // What the body gets is the generic block: the seam is filled so no cache
       // layer can fill it with another member's header. Every other unknown link
       // still passes straight through, untouched.
-      if (!forPath) return;
-      const bare = await context.next();
-      const bareCt = bare.headers.get("content-type") || "";
-      if (!bareCt.includes("text/html")) return bare;
-      const generic = injectAfterBody(await bare.text(), genericCrawlBlock(forPath));
-      const bareHeaders = new Headers(bare.headers);
-      bareHeaders.set("content-type", "text/html; charset=utf-8");
-      bareHeaders.set("cache-control", "public, max-age=300");
-      bareHeaders.delete("content-length");
-      bareHeaders.delete("content-encoding");
-      return new Response(generic, { status: bare.status, headers: bareHeaders });
+      if (!forPath) {
+        if (url.pathname.startsWith("/p/")) return await unknownProfileResponse(context, "");
+        return;
+      }
+      return await unknownProfileResponse(context, forPath);
     }
 
     const res = await context.next();
@@ -1389,7 +1533,9 @@ export default async (req: Request, context: Context): Promise<Response | undefi
     // an /issue/ path, the ?issue= form of a Spotlight that also has a clean
     // path — normalizes to the one address that opens this record. og:url gets
     // the same value so three shares of one record unfurl as one entity.
-    const canonical = resolved.bill ? ORIGIN + billDocPath(resolved.bill) : ORIGIN + canonicalPath(target);
+    const canonical = resolved.bill ? ORIGIN + billDocPath(resolved.bill)
+      : target.kind === "profile" && resolved.person ? ORIGIN + "/p/" + encodeURIComponent(resolved.person.pid)
+      : ORIGIN + canonicalPath(target);
     let html = applyMeta(await res.text(), resolved, url.origin, canonical);
 
     // The body block, on a person file's own address only. Scoped by the PATH and
@@ -1449,5 +1595,5 @@ export const config: Config = {
   // /b/* SERVES /bill.html, and it is the one path here whose BODY is written as
   // well as its head (see billSeam): the bill document is a template with a
   // marked seam, and this function fills it with the measure or the empty.
-  path: ["/", "/index.html", "/issue/*", "/vote/*", "/p/*", "/b/*", "/i/*"],
+  path: ["/", "/index.html", "/issue/*", "/vote/*", "/p/*", "/b/*", "/i/*", "/d/*", "/district/*"],
 };

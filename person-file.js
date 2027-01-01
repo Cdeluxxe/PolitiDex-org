@@ -1153,7 +1153,93 @@
   // most-quoted string on the page — it is what a bookmark, a tab strip and a
   // pasted link all show — and a verdict in it would be the headline everywhere
   // the file itself is not. Name and product, nothing else.
-  var HOME_TITLE = 'PolitiDex | Bound by Truth';
+// BEGIN shared search titles (netlify/lib/search-meta.ts)
+function pdxSeoTitles() {
+  function clean(v) { return String(v == null ? "" : v).replace(/\s+/g, " ").trim(); }
+  function first(list) {
+    for (var i = 0; i < list.length; i++) if (list[i] && list[i].length <= 65) return list[i];
+    return "";
+  }
+  function words(s, max) {
+    s = clean(s);
+    if (s.length <= max) return s;
+    var cut = s.slice(0, max + 1);
+    var at = cut.lastIndexOf(" ");
+    if (at > 0) cut = cut.slice(0, at);
+    else cut = s.slice(0, max);
+    for (;;) {
+      var next = cut.replace(/[\s,;:.\-–—(&]+$/, "").replace(/\s+(?:a|an|and|or|the|of|to|for|in|on|with|by|from|as|at)$/i, "");
+      var open = next.lastIndexOf("(");
+      if (open > next.lastIndexOf(")")) next = next.slice(0, open);
+      if ((next.match(/[“"]/g) || []).length === 1) next = next.replace(/[“"][^”"]*$/, "");
+      if (next === cut) break;
+      cut = next;
+    }
+    return cut.trim();
+  }
+  function profile(name, alias, place) {
+    name = clean(name);
+    alias = clean(alias);
+    var who = alias && name.toLowerCase().indexOf(alias.toLowerCase()) < 0 ? name + " (" + alias + ")" : name;
+    var list = [];
+    var fullSuffix = " Voting Record & Positions: Words vs. Votes | PolitiDex";
+    // The full requested title is already 63 characters for Mike Lee. Keep it
+    // for names of ordinary length and shorten only longer names.
+    if (place && (who + " (" + place + ")" + fullSuffix).length <= 70) return who + " (" + place + ")" + fullSuffix;
+    if (!place && (who + fullSuffix).length <= 70) return who + fullSuffix;
+    if (place) {
+        return first([
+          who + " (" + place + ") Voting Record & Positions | PolitiDex",
+          name + " (" + place + "): Votes & Positions | PolitiDex",
+          name + " (" + place + ") Voting Record | PolitiDex",
+          name + " (" + place + ") Votes | PolitiDex",
+          name + " (" + place + "): Votes & Positions"
+        ]) || name + " (" + place + "): Votes";
+      }
+      list.push(
+        who + " Voting Record & Positions: Words vs. Votes | PolitiDex",
+        ...(who !== name ? [who + " Voting Record & Positions | PolitiDex", who + ": Votes & Positions | PolitiDex"] : []),
+        name + " Voting Record & Positions: Words vs. Votes | PolitiDex",
+        who + " Voting Record & Positions | PolitiDex",
+        name + " Voting Record & Positions | PolitiDex",
+        who + ": Votes & Positions | PolitiDex",
+        name + ": Votes & Positions | PolitiDex",
+        name + " Voting Record | PolitiDex"
+      );
+    return first(list) || words(name, 43) + " Record | PolitiDex";
+  }
+  function topic(label, spotlight, place) {
+    label = clean(String(label || "").replace(/^[^\p{L}\p{N}]+/u, "")).replace(/(?:…|\.\.\.)$/, "");
+    var list = spotlight
+      ? [label + ": Issue Guide & Positions | PolitiDex", label + ": Issue Guide | PolitiDex", label + " Guide | PolitiDex", label + " | PolitiDex"]
+      : [label + ": Where Politicians Stand vs. How They Vote | PolitiDex", label + ": Where Politicians Stand vs. How They Vote", label + ": Positions vs. Votes | PolitiDex", label + ": Words vs. Votes | PolitiDex", label + ": Positions vs. Votes", label + " | PolitiDex"];
+    if (place) {
+      var p = clean(place);
+      if (p && !/^(national|u\.s\.|united states)$/i.test(p) && p.length <= 24 && label.toLowerCase().indexOf(p.toLowerCase()) < 0) {
+        list = [label + " in " + p + (spotlight ? ": Issue Guide | PolitiDex" : ": Positions vs. Votes | PolitiDex"), label + " (" + p + ") | PolitiDex", label + " (" + p + ")"];
+      }
+    }
+    var found = first(list);
+    if (found) return found;
+    var parts = label.split(/\s+:\s+|:\s+/);
+    if (parts.length > 1 && parts[0].length >= 12) {
+      var head = parts[0] + (spotlight ? ": Issue Guide | PolitiDex" : ": Positions vs. Votes | PolitiDex");
+      if (head.length <= 65) return head;
+    }
+    return words(label, spotlight ? 40 : 37) + (spotlight ? ": Issue Guide | PolitiDex" : ": Positions vs. Votes | PolitiDex");
+  }
+  return { clean: clean, first: first, words: words, profile: profile, topic: topic };
+}
+var seoTitles = pdxSeoTitles();
+function servedSeo(kind, id) {
+  try {
+    var m = document.querySelector('meta[name="pdx-seo"]');
+    if (m && m.getAttribute('content') === kind && m.getAttribute('data-id') === String(id)) return m;
+  } catch (e) {}
+  return null;
+}
+// END shared search titles
+  var HOME_TITLE = 'PolitiDex | See If Politicians Vote the Way They Talk';
   var _homeTitle = (function () {
     // NOT just document.title. On a cold /p/<pid> the edge
     // (netlify/edge-functions/share-preview.ts) has ALREADY rewritten <title> to
@@ -1198,7 +1284,15 @@
     var name = pid ? displayName(pid) : '';
     try {
       if (!pid) document.title = _homeTitle;
-      else if (name) document.title = name + ' · PolitiDex';
+      else if (name) {
+        var served = servedSeo('profile', pid) || servedSeo('profile', canonId(pid)) || servedSeo('profile', resolve(pid));
+        if (served) document.title = served.getAttribute('data-title');
+        else {
+          var aliases = { aoc: 'AOC', alexandria_ocasio_cortez: 'AOC', mtg: 'MTG', marjorie_taylor_greene: 'MTG', rfkjr: 'RFK' };
+          var alias = aliases[String(pid).toLowerCase()] || aliases[String(name).toLowerCase().replace(/[^a-z0-9]+/g, '_')];
+          document.title = seoTitles.profile(name, alias || '', '');
+        }
+      }
     } catch (e) {}
     if (!pid || !name) return name;
     // The same crumb showProfile() records, through the same call. PDXJourney
@@ -1233,9 +1327,39 @@
   //     reader can read this person's name off the file itself.
   // A repeat call (openModal re-runs after the lazy document lands) hides an
   // already-hidden node and re-takes a mark that keeps its first value.
+  function restoreResolvedProfileIndex(pid) {
+    try {
+      var robots = document.querySelector('meta[name="robots"][data-pdx-unknown-profile]');
+      if (!robots || !pid) return;
+      var d = record(pid);
+      if (!d) return;
+      var name = displayName(pid);
+      if (!name) return;
+      var aliases = { aoc: 'AOC', mtg: 'MTG', rfkjr: 'RFK' };
+      var title = seoTitles.profile(name, aliases[pid] || '', '');
+      var description = seoTitles.clean(name + ': see positions and compare stated positions with the official record on PolitiDex.');
+      var canonical = 'https://politidex.fyi/p/' + encodeURIComponent(pid);
+      robots.setAttribute('content', 'index, follow');
+      robots.removeAttribute('data-pdx-unknown-profile');
+      document.title = title;
+      var set = function (sel, attrName, value) {
+        var el = document.querySelector(sel);
+        if (el) el.setAttribute(attrName, value);
+      };
+      set('link[rel="canonical"]', 'href', canonical);
+      set('meta[name="description"]', 'content', description);
+      set('meta[property="og:title"]', 'content', title);
+      set('meta[property="og:description"]', 'content', description);
+      set('meta[property="og:url"]', 'content', canonical);
+      set('meta[name="twitter:title"]', 'content', title);
+      set('meta[name="twitter:description"]', 'content', description);
+    } catch (e) {}
+  }
+
   function mounted(pid) {
     perf('file-named');
     try { crawlDone(); } catch (e) {}
+    restoreResolvedProfileIndex(pid);
     return true;
   }
 

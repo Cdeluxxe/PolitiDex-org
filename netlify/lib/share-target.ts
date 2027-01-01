@@ -42,6 +42,7 @@ import { provisionsForPage, type PagedProvisions } from "./bill-provisions-core.
 import { lobbyingForPage } from "./lda-bill-core.mjs";
 import { isBillTextUrl } from "./bill-section-link.mjs";
 import { familyToken } from "./issue-color-tokens.ts";
+import { livePerson } from "./live-roster-preview.ts";
 
 // ── The generated index (see scripts/gen-share-index.mjs) ────────────────────
 type PersonRec = { n: string; o?: string; s?: string; p?: string };
@@ -71,6 +72,7 @@ type ShareIndex = {
   // than present-and-empty, because the crawl block's rule is that a thin
   // unpublished file prints no record section at all.
   personRecord?: Record<string, RecordLine[]>;
+  judicialPeople?: Record<string, PersonRec>;
 };
 const INDEX = shareIndex as unknown as ShareIndex;
 const PERSON_ALIASES: Record<string, string> = INDEX.personAliases || {};
@@ -598,6 +600,7 @@ export type Comparison = { said?: Said; did?: Did };
 // What a resolved link is allowed to say about itself.
 export type Resolved = {
   kind: TargetKind;
+  judicial?: boolean;
   // Card + <title> chrome.
   eyebrow: string;
   accent: string;
@@ -1128,6 +1131,24 @@ export function prettyDate(iso: string): string {
 }
 
 // ── resolveTarget ────────────────────────────────────────────────────────────
+// A profile outside the bundled political roster: a judge, or a person the
+// browser loads from the live roster. The page renders the judge file whenever
+// the judicial registry holds the id, so the judge comes first here too.
+async function extraPerson(id: string, origin: string): Promise<{ id: string; rec: PersonRec; judicial: boolean } | null> {
+  const own = (o: Record<string, any>, k: string) => Object.prototype.hasOwnProperty.call(o, k);
+  const judges = INDEX.judicialPeople || {};
+  for (const k of [id, id.toLowerCase()]) {
+    if (own(judges, k)) return { id: k, rec: judges[k], judicial: true };
+  }
+  const lower = id.toLowerCase();
+  if (own(INDEX.people, lower)) return { id: lower, rec: INDEX.people[lower], judicial: false };
+  const alias = own(PERSON_ALIASES, lower) ? PERSON_ALIASES[lower] : "";
+  if (alias && own(INDEX.people, alias)) return { id: alias, rec: INDEX.people[alias], judicial: false };
+  if (!/^[A-Za-z0-9_]+$/.test(id) || SENTINEL_ID.test(id)) return null;
+  const live = await livePerson(origin, id);
+  return live ? { ...live, judicial: false } : null;
+}
+
 export async function resolveTarget(
   t: Target,
   origin: string
@@ -1135,14 +1156,21 @@ export async function resolveTarget(
   const chrome = CHROME[t.kind];
 
   if (t.kind === "profile") {
-    const rec = INDEX.people[t.id];
+    let pid = t.id;
+    let rec: PersonRec | undefined = Object.prototype.hasOwnProperty.call(INDEX.people, t.id) ? INDEX.people[t.id] : undefined;
+    let judicial = false;
+    if (!rec) {
+      const extra = await extraPerson(t.id, origin);
+      if (extra) { pid = extra.id; rec = extra.rec; judicial = extra.judicial; }
+    }
     if (!rec) return null; // unknown id — fall back to the site card, don't guess
     const sub = personLine(rec);
-    const positions = positionsOnFile(t.id, rec.n, await pipelineKeys(origin).catch(() => null));
+    const positions = judicial ? 0 : positionsOnFile(pid, rec.n, await pipelineKeys(origin).catch(() => null));
     const said = positionsPhrase(positions);
     return {
       kind: t.kind,
       ...chrome,
+      ...(judicial ? { judicial: true, eyebrow: "JUDICIAL PROFILE" } : {}),
       title: rec.n,
       subtitle: sub,
       description: squeeze(
@@ -1150,13 +1178,13 @@ export async function resolveTarget(
         200
       ),
       footnote: said ? `${said} · every claim links to its source.` : "Every claim on the profile links to its source.",
-      ogQuery: `kind=profile&id=${encodeURIComponent(t.id)}`,
+      ogQuery: `kind=profile&id=${encodeURIComponent(pid)}`,
       // t.id is already the canonical roster id — parseTarget resolved it — so the
       // crawl header, the canonical and the card all name the same person by the
       // same id. Office and state are passed through as themselves. No party
       // letter is in the title, the card or this block.
       person: {
-        pid: t.id,
+        pid,
         name: rec.n,
         office: rec.o || "",
         state: rec.s || "",
@@ -1164,7 +1192,7 @@ export async function resolveTarget(
         // rather than [] when the snapshot holds nothing for this person: the
         // difference is what tells the caller to omit the section instead of
         // rendering an empty one.
-        record: PERSON_RECORD[t.id] && PERSON_RECORD[t.id].length ? PERSON_RECORD[t.id] : undefined,
+        record: !judicial && PERSON_RECORD[pid] && PERSON_RECORD[pid].length ? PERSON_RECORD[pid] : undefined,
         positions,
       },
     };
