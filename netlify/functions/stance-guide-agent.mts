@@ -23,6 +23,7 @@ import {
   handleAgentRequest,
 } from "../lib/stance-guide-agent-core.mjs";
 import { getStore } from "@netlify/blobs";
+import { compassWvaOrigin, createCompassWvaLoader } from "../lib/compass-wva-live.mjs";
 import { verifyUser } from "../../db/firebase-auth.js";
 import {
   GUEST_USAGE_STORE,
@@ -306,6 +307,21 @@ export default async (req: Request, context?: { waitUntil?: (p: Promise<unknown>
   // deterministic resolvers in stance-guide-agent-core.mjs, and the visitor's exact
   // federal + state reps come from that page's own address lookup.
 
+  // Same live profile inputs as the visitor's page. Five-minute memory cache,
+  // plus a deploy-specific shared cache so cold instances do not recompute.
+  // A failed live read returns undefined, and Compass keeps the committed snapshot.
+  const wvaOrigin = compassWvaOrigin(req);
+  const waitUntil = context && typeof context.waitUntil === "function" ? (p: Promise<unknown>) => context!.waitUntil!(p) : undefined;
+  const loadLiveWva = createCompassWvaLoader({
+    origin: wvaOrigin,
+    namespace: (process.env.DEPLOY_ID || "current") + "/" + wvaOrigin,
+    waitUntil,
+    sharedCache: {
+      get: (key: string) => getStore("compass-live-wva").get(key, { type: "json" }),
+      set: (key: string, value: unknown) => getStore("compass-live-wva").setJSON(key, value as any),
+    },
+  });
+
   const result = await handleAgentRequest(
     { ...body, budget: mergedBudget },
     {
@@ -315,7 +331,8 @@ export default async (req: Request, context?: { waitUntil?: (p: Promise<unknown>
       loadExtraBillRows,
       loadLiveStances,
       loadLiveVotingRecord,
-      waitUntil: context && typeof context.waitUntil === "function" ? (p: Promise<unknown>) => context!.waitUntil!(p) : undefined,
+      loadLiveWva,
+      waitUntil,
       guestGate,
       viewerTier,
       env: {

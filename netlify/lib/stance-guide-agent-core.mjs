@@ -46,6 +46,8 @@ import {
 import { COMPASS_BILL_ROWS } from "./compass-entity-bills.mjs";
 import { evaluateGuestTaste, buildGuestCapResponse, guestTasteMeta, COMPASS_USAGE_TIERS } from "./compass-guest-cap.mjs";
 import { resolveCompassSiteKnowledge } from "./compass-site-knowledge.mjs";
+import { runWithCompassWva } from "./compass-wva-store.mjs";
+import { prefetchCompassWva } from "./compass-wva-live.mjs";
 import { buildCompassDirectAnswerTurn } from "./compass-direct-answers.mjs";
 import { validateGuidedAnswer, attachCompassGuidedAnswer, buildOfflineBillOrIssueTurn } from "./compass-guided-answers.mjs";
 import { enrichVoteNavigationTurn } from "./compass-site-knowledge-p2.mjs";
@@ -1088,6 +1090,10 @@ async function handleAgentRequestCore(body, deps) {
     ? resolveFollowupPronouns(body.message, activeManifest, body?.history)
     : body?.message;
 
+  if (mode !== "voice" && typeof effectiveTypedMessage === "string" && effectiveTypedMessage.trim()) {
+    await prefetchCompassWva(effectiveTypedMessage, body, deps);
+  }
+
   if (mode !== "voice" && typeof effectiveTypedMessage === "string") {
     const lensTurn = resolveCompassLensSwitch(effectiveTypedMessage, activeManifest);
     if (lensTurn) return { ...lensTurn, transcript: null, budget: budgetEval };
@@ -1202,6 +1208,7 @@ async function handleAgentRequestCore(body, deps) {
     : userText;
   if (mode === "voice") {
     userText = effectiveVoiceMessage;
+    await prefetchCompassWva(effectiveVoiceMessage, body, deps);
     const lensTurn = resolveCompassLensSwitch(effectiveVoiceMessage, activeManifest);
     if (lensTurn) return { ...lensTurn, transcript, budget: budgetEval };
     const tierTurn = resolveCompassWvaTierTurn(effectiveVoiceMessage, activeManifest);
@@ -1398,6 +1405,13 @@ async function settleCompassFrictionLog(p, deps) {
 }
 
 export async function handleAgentRequest(body, deps) {
+  if (deps && typeof deps.loadLiveWva === "function" && String(body?.mode || "turn").toLowerCase() !== "interrupt") {
+    return runWithCompassWva(deps.loadLiveWva, () => handleAgentRequestInContext(body, deps));
+  }
+  return handleAgentRequestInContext(body, deps);
+}
+
+async function handleAgentRequestInContext(body, deps) {
   let result;
   try {
     result = await handleAgentRequestCore(body, deps);

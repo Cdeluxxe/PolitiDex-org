@@ -59,7 +59,7 @@ export function normalizeEntityText(s) {
 }
 
 // Spoken nicknames that name a profiled politician.
-const PERSON_NICKNAMES = {
+export const PERSON_NICKNAMES = {
   "sleepy joe": "biden",
   "joe": "biden",
   "aoc": "aoc",

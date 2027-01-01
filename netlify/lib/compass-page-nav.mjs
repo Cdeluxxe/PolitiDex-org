@@ -466,7 +466,7 @@ export function stripFalseCompassOpenedClaim(turn) {
 // Issue by issue tabs, ranked by the actual per-topic match percentages on the
 // default lens (db/compass-wva-scores.json), and use the five-tier ladder
 // wording site-wide instead of "Aligns" / "Cuts against".
-import WVA_SCORES_TIERS from "../../db/compass-wva-scores.json" with { type: "json" };
+import { COMPASS_WVA_VIEW as WVA_SCORES_TIERS } from "./compass-wva-store.mjs";
 
 export const COMPASS_WVA_TIERS = Object.freeze([
   { token: "backed_up", label: "Backed up", min: 85 },

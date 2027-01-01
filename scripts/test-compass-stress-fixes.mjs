@@ -91,7 +91,7 @@ await test("Massie and the debt ceiling returns H.R. 3746 and his score", async 
   const r = await p2.resolveCompassSiteKnowledgeP2("My friend says Massie voted for the debt ceiling, is that true?");
   assert.equal(r.matched, true);
   assert.match(r.promptBlock, /H\.R\. 3746/);
-  assert.match(r.promptBlock, /Word vs Action on the site's saved record/);
+  assert.match(r.promptBlock, /Word vs Action on the profile/);
 });
 
 console.log("ZIP validation");

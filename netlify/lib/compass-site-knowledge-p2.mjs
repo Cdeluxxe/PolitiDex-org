@@ -22,7 +22,7 @@ import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import SHARE_INDEX from "../../db/share-index.json" with { type: "json" };
-import WVA_SCORES from "../../db/compass-wva-scores.json" with { type: "json" };
+import { COMPASS_WVA_VIEW as WVA_SCORES, ensureLiveCompassWva } from "./compass-wva-store.mjs";
 import {
   compassBillRoute,
   compassPersonRoute,
@@ -568,7 +568,7 @@ function wvaLinesForPid(pid) {
   const word = (pct) => (pct >= 85 ? "Backed up" : pct >= 70 ? "Mostly backs it up" : pct >= 50 ? "Mixed record" : pct >= 30 ? "Mostly contradicts" : "Says one thing, does another");
   const def = row.lenses && row.def && row.lenses[row.def];
   if (def) {
-    out.push("- Word vs Action on the site's saved record, default lens '" + (labels[row.def] || row.def) + "': " + def[0] + "% (" + word(def[0]) + ") across " + def[1] + " tested issue(s).");
+    out.push("- Word vs Action on the profile, default lens '" + (labels[row.def] || row.def) + "': " + def[0] + "% (" + word(def[0]) + ") across " + def[1] + " tested issue(s).");
     const others = Object.entries(row.lenses).filter(([l]) => l !== row.def).map(([l, v]) => (labels[l] || l) + ": " + v[0] + "% (" + word(v[0]) + ")");
     if (others.length) out.push("  Other lenses: " + others.join("; ") + ".");
   }
@@ -1636,6 +1636,7 @@ export async function resolveCompassSiteKnowledgeP2(text, opts = {}) {
     base.politician = vr.politician;
     base.topic = topicMeta;
     base.votingRecord = vr;
+    if (vr && vr.politician && vr.politician.id) await ensureLiveCompassWva(vr.politician.id);
     base.gap = vr.gap;
     base.disclosure = vr.disclosure;
     base.routes = [vr.politician?.recordRoute, ...vr.votes.slice(0, 3).map((v) => v.route)].filter(Boolean);

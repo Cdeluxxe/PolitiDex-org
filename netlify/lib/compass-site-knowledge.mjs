@@ -14,7 +14,7 @@
 //      gap payload for Netlify Blobs (compass-demand-gaps.mjs).
 
 import SHARE_INDEX from "../../db/share-index.json" with { type: "json" };
-import WVA_SCORES from "../../db/compass-wva-scores.json" with { type: "json" };
+import { COMPASS_WVA_VIEW as WVA_SCORES, ensureLiveCompassWva } from "./compass-wva-store.mjs";
 import SHARE_STANCES from "../../db/share-stances.json" with { type: "json" };
 import ISSUE_CORE_TABLE from "./issue-core-of.json" with { type: "json" };
 import {
@@ -229,6 +229,11 @@ function scoreRow(pid, opts) {
  */
 export async function lookupPoliticianWvaSummary(pid, opts = {}) {
   const id = canonicalPid(pid);
+  if (id && !opts.wvaScores) {
+    await ensureLiveCompassWva(id);
+    const raw = String(pid || "").trim().toLowerCase();
+    if (raw && raw !== id) await ensureLiveCompassWva(raw);
+  }
   const empty = {
     hasVerdict: false,
     overallScore: null,
