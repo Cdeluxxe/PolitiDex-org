@@ -1533,6 +1533,7 @@ export default async (req: Request, context: Context): Promise<Response | undefi
     // an /issue/ path, the ?issue= form of a Spotlight that also has a clean
     // path — normalizes to the one address that opens this record. og:url gets
     // the same value so three shares of one record unfurl as one entity.
+    if ("notFound" in resolved) return;
     const canonical = resolved.bill ? ORIGIN + billDocPath(resolved.bill)
       : target.kind === "profile" && resolved.person ? ORIGIN + "/p/" + encodeURIComponent(resolved.person.pid)
       : ORIGIN + canonicalPath(target);
