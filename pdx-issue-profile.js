@@ -180,7 +180,120 @@
   // issue address — reading the live title THERE would risk capturing a title
   // written for the file as if it were the front page's, which is the defect
   // person-file.js documents at length for /p/.
-  var HOME_TITLE = 'PolitiDex | Bound by Truth';
+// BEGIN shared search titles (netlify/lib/search-meta.ts)
+function pdxSeoTitles() {
+  function clean(v) { return String(v == null ? "" : v).replace(/\s+/g, " ").trim(); }
+  function first(list) {
+    for (var i = 0; i < list.length; i++) if (list[i] && list[i].length <= 65) return list[i];
+    return "";
+  }
+  function words(s, max) {
+    s = clean(s);
+    if (s.length <= max) return s;
+    var cut = s.slice(0, max + 1);
+    var at = cut.lastIndexOf(" ");
+    if (at > 0) cut = cut.slice(0, at);
+    else cut = s.slice(0, max);
+    for (;;) {
+      var next = cut.replace(/[\s,;:.\-–—(&]+$/, "").replace(/\s+(?:a|an|and|or|the|of|to|for|in|on|with|by|from|as|at)$/i, "");
+      var open = next.lastIndexOf("(");
+      if (open > next.lastIndexOf(")")) next = next.slice(0, open);
+      if ((next.match(/[“"]/g) || []).length === 1) next = next.replace(/[“"][^”"]*$/, "");
+      if (next === cut) break;
+      cut = next;
+    }
+    return cut.trim();
+  }
+  function profileKind(office, judicial) {
+    if (judicial) return "judicial";
+    var o = clean(office).toLowerCase();
+    if (!o) return "legislative";
+    if (/\b(judges?|magistrate|judicial|justice|supreme court|court of appeals|district court)\b/.test(o) && !/department of justice/.test(o)) return "judicial";
+    if (/\b(senator|representative|assembly member|assemblyman|assemblywoman|delegate|legislator|congressman|congresswoman|speaker|council|councilman|councilwoman|councilmember|alderman)\b/.test(o)) return "legislative";
+    if (/\bboard\b/.test(o)) return "legislative";
+    if (/\b(governor|president|mayor|sheriff|attorney general|secretary|treasurer|auditor|comptroller|controller|superintendent|county executive|city manager|director|administrator|ambassador|envoy|prosecutor|district attorney|county attorney|clerk|assessor|recorder|chief of staff|advisor|adviser|counselor|czar)\b/.test(o)) {
+      if (/\b(vice[ -]president|lieutenant governor|lt\.? governor)\b/.test(o)) return "executive";
+      if (/\b(senate|house) (president)\b|president of the senate|president pro tem/.test(o)) return "legislative";
+      return "executive";
+    }
+    return "legislative";
+  }
+  function profile(name, alias, place, office, judicial) {
+    name = clean(name);
+    alias = clean(alias);
+    var who = alias && name.toLowerCase().indexOf(alias.toLowerCase()) < 0 ? name + " (" + alias + ")" : name;
+    var list = [];
+    var kind = profileKind(office, judicial);
+    if (kind !== "legislative") {
+      var label = name + (place ? " (" + place + ")" : "");
+      var fullLabel = who + (place ? " (" + place + ")" : "");
+      var other = kind === "judicial"
+        ? [fullLabel + ": Rulings, Record & Positions | PolitiDex", label + ": Rulings, Record & Positions | PolitiDex",
+           label + ": Rulings & Positions | PolitiDex", label + ": Judicial Record | PolitiDex",
+           label + ": Rulings & Record", label + " | PolitiDex", label]
+        : [fullLabel + ": Record & Positions | PolitiDex", label + ": Record & Positions | PolitiDex",
+           label + ": Public Record | PolitiDex", label + ": Record & Positions", label + " | PolitiDex", label];
+      for (var j = 0; j < other.length; j++) if (other[j].length <= 60) return other[j];
+      return words(name, 47) + " | PolitiDex";
+    }
+    var fullSuffix = " Voting Record & Positions: Words vs. Votes | PolitiDex";
+    // The full requested title is already 63 characters for Mike Lee. Keep it
+    // for names of ordinary length and shorten only longer names.
+    if (place && (who + " (" + place + ")" + fullSuffix).length <= 70) return who + " (" + place + ")" + fullSuffix;
+    if (!place && (who + fullSuffix).length <= 70) return who + fullSuffix;
+    if (place) {
+        return first([
+          who + " (" + place + ") Voting Record & Positions | PolitiDex",
+          name + " (" + place + "): Votes & Positions | PolitiDex",
+          name + " (" + place + ") Voting Record | PolitiDex",
+          name + " (" + place + ") Votes | PolitiDex",
+          name + " (" + place + "): Votes & Positions"
+        ]) || name + " (" + place + "): Votes";
+      }
+      list.push(
+        who + " Voting Record & Positions: Words vs. Votes | PolitiDex",
+        ...(who !== name ? [who + " Voting Record & Positions | PolitiDex", who + ": Votes & Positions | PolitiDex"] : []),
+        name + " Voting Record & Positions: Words vs. Votes | PolitiDex",
+        who + " Voting Record & Positions | PolitiDex",
+        name + " Voting Record & Positions | PolitiDex",
+        who + ": Votes & Positions | PolitiDex",
+        name + ": Votes & Positions | PolitiDex",
+        name + " Voting Record | PolitiDex"
+      );
+    return first(list) || words(name, 43) + " Record | PolitiDex";
+  }
+  function topic(label, spotlight, place) {
+    label = clean(String(label || "").replace(/^[^\p{L}\p{N}]+/u, "")).replace(/(?:…|\.\.\.)$/, "");
+    var list = spotlight
+      ? [label + ": Issue Guide & Positions | PolitiDex", label + ": Issue Guide | PolitiDex", label + " Guide | PolitiDex", label + " | PolitiDex"]
+      : [label + ": Where Politicians Stand vs. How They Vote | PolitiDex", label + ": Where Politicians Stand vs. How They Vote", label + ": Positions vs. Votes | PolitiDex", label + ": Words vs. Votes | PolitiDex", label + ": Positions vs. Votes", label + " | PolitiDex"];
+    if (place) {
+      var p = clean(place);
+      if (p && !/^(national|u\.s\.|united states)$/i.test(p) && p.length <= 24 && label.toLowerCase().indexOf(p.toLowerCase()) < 0) {
+        list = [label + " in " + p + (spotlight ? ": Issue Guide | PolitiDex" : ": Positions vs. Votes | PolitiDex"), label + " (" + p + ") | PolitiDex", label + " (" + p + ")"];
+      }
+    }
+    var found = first(list);
+    if (found) return found;
+    var parts = label.split(/\s+:\s+|:\s+/);
+    if (parts.length > 1 && parts[0].length >= 12) {
+      var head = parts[0] + (spotlight ? ": Issue Guide | PolitiDex" : ": Positions vs. Votes | PolitiDex");
+      if (head.length <= 65) return head;
+    }
+    return words(label, spotlight ? 40 : 37) + (spotlight ? ": Issue Guide | PolitiDex" : ": Positions vs. Votes | PolitiDex");
+  }
+  return { clean: clean, first: first, words: words, profile: profile, profileKind: profileKind, topic: topic };
+}
+var seoTitles = pdxSeoTitles();
+function servedSeo(kind, id) {
+  try {
+    var m = document.querySelector('meta[name="pdx-seo"]');
+    if (m && m.getAttribute('content') === kind && m.getAttribute('data-id') === String(id)) return m;
+  } catch (e) {}
+  return null;
+}
+// END shared search titles
+  var HOME_TITLE = 'PolitiDex | See If Politicians Vote the Way They Talk';
   var _homeTitle = (function () {
     try {
       if (!fromPath(location.pathname) && document.title) return String(document.title);
@@ -217,9 +330,11 @@
   // lane and the brand — no count, no verdict, no direction word.
   function title(key) {
     var D = desk();
+    var served = servedSeo('topic', String(key || '').toLowerCase());
+    if (served) return served.getAttribute('data-title');
     var label = key;
     try { if (D && fn(D.issueLabelFor)) label = D.issueLabelFor(key) || key; } catch (e) {}
-    return label + ' — the formal record · PolitiDex';
+    return seoTitles.topic(label, false, '');
   }
 
   // ── The honest miss ───────────────────────────────────────────────────────

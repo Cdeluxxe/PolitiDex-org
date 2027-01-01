@@ -34,7 +34,7 @@ const chamberName = (c: string) => (c === "senate" ? "Senate" : "House");
 const money = (n: number) => "$" + Math.round(Number(n) || 0).toLocaleString("en-US");
 
 // ── shared document chrome ─────────────────────────────────────────────────
-function page(o: { title: string; description: string; canonical?: string; noindex?: boolean; eyebrow: string; body: string }) {
+function page(o: { title: string; description: string; canonical?: string; noindex?: boolean; eyebrow: string; body: string; image?: string }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -45,7 +45,7 @@ ${o.noindex ? '<meta name="robots" content="noindex" />\n' : ""}<meta name="desc
 ${o.canonical ? `<link rel="canonical" href="${attr(o.canonical)}" />\n` : ""}<meta property="og:type" content="website" />
 <meta property="og:title" content="${attr(o.title)}" />
 <meta property="og:description" content="${attr(o.description)}" />
-${o.canonical ? `<meta property="og:url" content="${attr(o.canonical)}" />\n` : ""}<meta name="twitter:card" content="summary" />
+${o.canonical ? `<meta property="og:url" content="${attr(o.canonical)}" />\n` : ""}${o.image ? '<meta property="og:image" content="' + attr(o.image) + '" />' + String.fromCharCode(10) + '<meta property="og:image:width" content="1200" />' + String.fromCharCode(10) + '<meta property="og:image:height" content="630" />' + String.fromCharCode(10) + '<meta property="og:image:alt" content="PolitiDex" />' + String.fromCharCode(10) + '<meta name="twitter:image" content="' + attr(o.image) + '" />' + String.fromCharCode(10) : ""}<meta name="twitter:card" content="${o.image ? "summary_large_image" : "summary"}" />
 <meta name="twitter:title" content="${attr(o.title)}" />
 <meta name="twitter:description" content="${attr(o.description)}" />
 <link rel="icon" href="/favicon.ico" />
@@ -180,7 +180,7 @@ export function committeePageHtml(d: any): string {
 ${subs ? `<div class="group" data-pdx-cmte-subs><h2>Subcommittees</h2><ul>${subs}</ul></div>` : ""}
 <p class="note" data-pdx-cmte-source>From the official membership files${srcs ? `: ${srcs}` : ""}.${d.asOf ? ` Data as of <span data-pdx-asof>${text(d.asOf)}</span>.` : ""} Only members PolitiDex has a file for are listed, and titles are shown only where the file prints one. Membership is not a measure of anything.</p>
 <p class="sub"><a href="/changes">What changed recently</a></p>`;
-  return page({ title: `${d.name} · PolitiDex`, description: desc, canonical: ORIGIN + `/committee/${encodeURIComponent(d.code)}`, eyebrow: d.parent ? "Subcommittee" : "Committee", body });
+  return page({ title: `${d.name} · PolitiDex`, description: desc, canonical: ORIGIN + `/committee/${encodeURIComponent(d.code)}`, image: ORIGIN + "/assets/og-image.png", eyebrow: d.parent ? "Subcommittee" : "Committee", body });
 }
 
 export function committeeNotFoundHtml(code: string | null): string {

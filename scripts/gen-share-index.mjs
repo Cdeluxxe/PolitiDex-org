@@ -355,9 +355,44 @@ if (!Object.keys(cores).length) {
 // finding about the person rather than a gap in our curation.
 const { personRecord, stats: recordStats } = buildCrawlRecord(ROOT);
 
+// Judges are separate from people: the rest of the server uses people as the
+// political roster. The preview reads this table to give each judge a title,
+// description, canonical and share card.
+const judicialPeople = {};
+{
+  const jd = loadDataGlobals(["judicial-data.js"]).PDX_JUDICIAL || {};
+  const courts = Object.fromEntries((jd.COURTS || []).map((c) => [c.key, c.label]));
+  for (const id of Object.keys(jd.JUDGES || {}).sort()) {
+    const j = jd.JUDGES[id];
+    if (!j || !j.name) continue;
+    const court = courts[j.court] || String(j.court || "Utah Court");
+    const role = String(j.role || "Judge").trim();
+    judicialPeople[id] = { n: trim(j.name, 80), o: trim(role + ", " + court, 100), s: String(jd.STATE || "Utah") };
+  }
+}
+
+// Initialisms people search for (AOC, MTG, RFK), from the verified nickname table.
+const searchAliases = {};
+{
+  const nickSource = readFileSync(join(ROOT, "netlify/lib/compass-entity-resolver.mjs"), "utf8");
+  const nicknames = evalLiteral(
+    extractLiteral(nickSource, /export const PERSON_NICKNAMES = /, "{", "}", "PERSON_NICKNAMES"),
+    "PERSON_NICKNAMES"
+  );
+  for (const [nick, id] of Object.entries(nicknames)) {
+    const p = people[id];
+    if (!p) continue;
+    const words = String(p.n).replace(/\./g, "").split(/[ -]+/).filter(Boolean);
+    const initials = words.map((w) => w[0].toLowerCase()).join("");
+    if (/^[a-z]{3,5}$/.test(nick) && initials.startsWith(nick) && !searchAliases[id]) {
+      searchAliases[id] = nick.toUpperCase();
+    }
+  }
+}
+
 const payload = {
   _generatedBy:
-    "scripts/gen-share-index.mjs (from cmp-data.js, spotlights-data.js, alignment-tool.js, gen-crawl-record.mjs)",
+    "scripts/gen-share-index.mjs (from cmp-data.js, spotlights-data.js, alignment-tool.js, gen-crawl-record.mjs, judicial-data.js)",
   _note:
     "Read by netlify/edge-functions/share-preview.ts and share-og.ts to build per-link social previews. Titles and descriptions only — no scores, no verdicts. personAliases maps an arriving person id to the one roster id it means (PDX_PROFILE_ALIAS, then the unambiguous display-name slug — the same precedence person-file.js resolve() uses); it holds no facts about anybody. personRecord is the person-file crawl block's formal-record lines, keyed on canonical roster id: p=pattern label, i=issue label, c=side counts where the profile brief prints them. It is a BUILD-TIME PROJECTION of the shipped roll-call and committee seeds read through the live formalPatternIndex/execRecordSummary engines, capped at 6 lines in the brief's own order, and it exists so the crawl block never has to call the voting-record API on an anonymous first byte. A pid with no readable pattern is absent by design; do not fill one in.",
   counts: {
@@ -367,8 +402,11 @@ const payload = {
     cores: Object.keys(cores).length,
     issues: Object.keys(issues).length,
     personRecord: Object.keys(personRecord).length,
+    judicialPeople: Object.keys(judicialPeople).length,
   },
   people,
+  judicialPeople,
+  searchAliases,
   personAliases,
   spotlights,
   cores,
@@ -553,7 +591,7 @@ if (process.argv.includes("--check")) {
   console.log(`--check (dry run, nothing written)`);
   console.log(`db/share-index.json: ${staleIndex ? "WOULD CHANGE" : "current"}`);
   if (staleIndex) {
-    for (const t of ["people", "personAliases", "spotlights", "cores", "issues", "personRecord"]) {
+    for (const t of ["people", "judicialPeople", "searchAliases", "personAliases", "spotlights", "cores", "issues", "personRecord"]) {
       diffTable(t, curIndex[t], payload[t]);
     }
   }

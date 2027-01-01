@@ -1034,7 +1034,7 @@ const FILED = await (async () => {
   eq(w.location.pathname, "/", "closing the issue file left /i/<key> in the address bar");
   eq(w.__canonical.attrs.href, `${ORIGIN}/`,
     "closing the issue file left rel=canonical pointing at the closed ledger");
-  eq(w.document.title, "PolitiDex | Bound by Truth",
+  eq(w.document.title, "PolitiDex | See If Politicians Vote the Way They Talk",
     "closing the issue file left the tab on the issue");
   console.log("      close → / · canonical / · tab home · ledger dropped");
 }

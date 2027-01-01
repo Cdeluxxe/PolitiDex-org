@@ -700,9 +700,7 @@ const urls = [
   "/about",
   // ── /tracker ──────────────────────────────────────────────────────────────
   // The Politician Tracker (once called the Promise Tracker), a public browse of every politician on file, which the
-  // front page held closed until it became a document of its own. Appended
-  // last. /reps is deliberately NOT here: like /ballot and /me it is one
-  // reader's own seats, read from the location saved on their device.
+  // front page held closed until it became a document of its own. Appended last.
   "/tracker",
   // ── /terms and /privacy ───────────────────────────────────────────────────
   // Public legal documents with their own canonicals, on the same terms as
@@ -727,6 +725,13 @@ const urls = [
   // document with its own canonical; what it shows is built on the reader's
   // device from their own stances. Appended last: no existing line moves.
   "/align",
+  // ── /find and /reps ───────────────────────────────────────────────────────
+  // Public directory pages, each a document with its own canonical: /find is
+  // the map that names a reader's districts, and /reps names who holds those
+  // seats. Listed together at Colt's request (Jan 1, 2027), which supersedes the
+  // earlier decision to leave /reps out. Appended last: no existing line moves.
+  "/find",
+  "/reps",
 ];
 
 // Two addresses reaching the same page would be this file recommending a record

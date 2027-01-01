@@ -540,7 +540,7 @@ globalThis.fetch = realFetch;
 const PRE_SRC = readFileSync(join(ROOT, "netlify/edge-functions/share-preview.ts"), "utf8");
 ok(/searchParams\.has\(["'`]views["'`]\)\s*\)\s*return/.test(PRE_SRC),
   "share-preview: hands ?views= links back to stance-share.ts untouched");
-ok(/if \(!target\) return;/.test(PRE_SRC), "share-preview: a URL it does not recognise passes straight through");
+ok(PRE_SRC.includes("if (!target) {") && PRE_SRC.includes("return; // not a share link — straight through, nothing to do"), "share-preview: a URL it does not recognise passes straight through");
 ok(/catch\s*{\s*\n?\s*return;/.test(PRE_SRC), "share-preview: any throw serves the original page");
 ok(/headers\.delete\(["'`]content-length["'`]\)/.test(PRE_SRC) &&
    /headers\.delete\(["'`]content-encoding["'`]\)/.test(PRE_SRC),

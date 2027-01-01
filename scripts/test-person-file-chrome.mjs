@@ -101,7 +101,7 @@ function sandbox(opts) {
   const clock = makeClock();
   let title = Object.prototype.hasOwnProperty.call(opts, "title")
     ? opts.title
-    : "PolitiDex | Bound by Truth";
+    : "PolitiDex | See If Politicians Vote the Way They Talk";
   const doc = {
     readyState: "complete",
     _listeners: {},
@@ -362,7 +362,7 @@ section("3 · document.title and the crumb name the file that is open");
 {
   const c = cold("/p/aaron_bean");
   c.clock.tick(20000);
-  eq(c.doc.title, "Aaron Bean · PolitiDex", "the tab did not follow the adopted person file");
+  eq(c.doc.title, "Aaron Bean Voting Record & Positions: Words vs. Votes | PolitiDex", "the tab did not follow the adopted person file");
   eq(c.calls.journey.length, 1, "the arrival recorded no breadcrumb for the person it opened");
   eq(c.calls.journey[0].kind, "profile", "the crumb is not a profile step");
   eq(c.calls.journey[0].pid, "aaron_bean", "the crumb names somebody else");
@@ -382,30 +382,30 @@ section("3 · document.title and the crumb name the file that is open");
   c.P.open("lee");
   eq(c.calls.assign[c.calls.assign.length - 1], "/p/lee",
      `the hop to another person file did not navigate (saw ${JSON.stringify(c.calls.assign)})`);
-  eq(c.doc.title, "Aaron Bean · PolitiDex",
+  eq(c.doc.title, "Aaron Bean Voting Record & Positions: Words vs. Votes | PolitiDex",
      "the hop renamed the tab on the document it was leaving");
   eq(c.calls.journey.length, 1,
      `the hop recorded a crumb on the document it was leaving (saw ${JSON.stringify(c.calls.journey)})`);
 
   // Close: the front page's own wording, not a person and not a blank.
   c.P.restore();
-  eq(c.doc.title, "PolitiDex | Bound by Truth", "closing the file left the tab on the person");
+  eq(c.doc.title, "PolitiDex | See If Politicians Vote the Way They Talk", "closing the file left the tab on the person");
   eq(c.calls.journey.length, 1, "closing the file recorded a breadcrumb — closing is the end of a step, not one");
 }
 
 // A HOMEPAGE SESSION keeps whatever title the document arrived with, because on
 // "/" the served title is the shell's own and there is nothing to prefer over it.
 {
-  const c = sandbox({ title: "PolitiDex | Bound by Truth" });
+  const c = sandbox({ title: "PolitiDex | See If Politicians Vote the Way They Talk" });
   c.P.open("lee");
   // …and it keeps it through the open, too, because the open leaves: person.html
   // is what names the tab for a person, and it does it on arrival.
   eq(c.calls.assign[c.calls.assign.length - 1], "/p/lee",
      `opening a person from the homepage did not navigate (saw ${JSON.stringify(c.calls.assign)})`);
-  eq(c.doc.title, "PolitiDex | Bound by Truth",
+  eq(c.doc.title, "PolitiDex | See If Politicians Vote the Way They Talk",
      "the homepage renamed its own tab for a person it was navigating away to");
   c.P.restore();
-  eq(c.doc.title, "PolitiDex | Bound by Truth", "an in-app close did not put the front page back");
+  eq(c.doc.title, "PolitiDex | See If Politicians Vote the Way They Talk", "an in-app close did not put the front page back");
 }
 
 // A COLD /p/ ARRIVAL MUST NOT ADOPT THE EDGE'S TITLE AS "HOME". share-preview.ts
@@ -416,7 +416,7 @@ section("3 · document.title and the crumb name the file that is open");
   const c = cold("/p/aaron_bean", { title: "Aaron Bean — U.S. Representative · PolitiDex" });
   c.clock.tick(20000);
   c.P.restore();
-  eq(c.doc.title, "PolitiDex | Bound by Truth",
+  eq(c.doc.title, "PolitiDex | See If Politicians Vote the Way They Talk",
      "closing a cold-arrival file restored the edge's person title as the front page");
 }
 
@@ -428,7 +428,7 @@ section("3 · document.title and the crumb name the file that is open");
      `document.title is written in ${setters.length} places in person-file.js — the helper is one function with one person branch and one home branch`);
   has(src, "chrome(pid)", "open() does not call the tab helper");
   has(src, "chrome('')", "restore() does not call the same helper to come home");
-  has(src, "HOME_TITLE = 'PolitiDex | Bound by Truth'", "the front page's own wording is not the constant it restores to");
+  has(src, "HOME_TITLE = 'PolitiDex | See If Politicians Vote the Way They Talk'", "the front page's own wording is not the constant it restores to");
   // NO FINDING IN THE TAB. It is the most-quoted string on the page.
   const chromeFn = src.slice(src.indexOf("function chrome(pid)"));
   const body = chromeFn.slice(0, chromeFn.indexOf("\n  }"));
@@ -446,7 +446,7 @@ section("3 · document.title and the crumb name the file that is open");
   // A pid it cannot name must not blank a good title.
   c.P.chrome("aaron_bean");
   c.P.chrome("nobody_at_all");
-  eq(c.doc.title, "Aaron Bean · PolitiDex",
+  eq(c.doc.title, "Aaron Bean Voting Record & Positions: Words vs. Votes | PolitiDex",
      "an unnameable pid overwrote the tab with a title built from nothing");
   ok(!c.calls.titles.some((t) => /undefined|null|^ · /.test(t)),
      `the tab was written with a placeholder name (saw ${JSON.stringify(c.calls.titles)})`);
