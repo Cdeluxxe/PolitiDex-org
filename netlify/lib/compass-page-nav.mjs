@@ -59,7 +59,7 @@ function norm(text) {
 
 // ── My reps / ballot lookup ────────────────────────────────────────────────
 const MY_REPS_RE =
-  /\b(my|our) (reps?|representatives?|senators?|congress(man|woman|member|people)|house member|legislators?|lawmakers?|elected officials?|delegation)\b|\bwho (represents|is representing) (me|us)\b|\bwho are (my|our)\b|\bwho('s| is| are) (my|our)\b|\bmy (ballot|districts?)\b|\b(ballot (and|&) location)\b/;
+  /\b(my|our) (repz|reps?|representatives?|senators?|congress(man|woman|member|people)|house member|legislators?|lawmakers?|elected officials?|delegation)\b|\bwho (represents|is representing) (me|us)\b|\bwho (?:are|r) (my|our)\b|\bwho('s| is| are| r) (my|our)\b|\bmy (ballot|districts?)\b|\b(ballot (and|&) location)\b/;
 
 export function detectCompassMyRepsIntent(text) {
   const t = norm(text);
@@ -70,6 +70,7 @@ export function detectCompassMyRepsIntent(text) {
   // on the page: the spatial guide (page manifest) answers that in place.
   if (/\bwhere (can|do|could|would|should) (i|we) (find|see|look)\b|\bshow me where\b/.test(t)) return false;
   if (/\bhow (do|does|can) (i|we)\b.*\bset (my|our) stances?\b/.test(t)) return false;
+  if (/\b(align|aligns|aligned|alignment|match|matches|matching)\b/.test(t)) return false;
   return MY_REPS_RE.test(t);
 }
 
@@ -278,9 +279,9 @@ export function resolveCompassPoliticianIssueNavigation(text, index = defaultCom
   if (topic) {
     reply = "Opening " + possessive(name) + " page at " + topic.phrase + " in All Issues by Topic.";
   } else if (wantsAlignsFilter && topAligned.length) {
-    reply = possessive(name) + " record most aligns on " + formatTopicList(topAligned) + ". Opening All Issues by Topic filtered to Aligns.";
+    reply = "Opening " + possessive(name) + " Word vs Action card to see where their record backs up what they said.";
   } else if (wantsAlignsFilter) {
-    reply = "Opening " + possessive(name) + " page at All Issues by Topic filtered to Aligns so you can see where their record lines up.";
+    reply = "Opening " + possessive(name) + " Word vs Action card to see where their record backs up what they said.";
   } else {
     reply = "Opening " + possessive(name) + " page at All Issues by Topic so you can see where they stand.";
   }
@@ -457,4 +458,263 @@ export function stripFalseCompassOpenedClaim(turn) {
     .replace(/\bOpening\b/g, "Here is")
     .replace(/\bopening\b/g, "here is");
   return { ...turn, reply };
+}
+
+// ── Items 4 + 8 (Colt, Dec 31 2026 videos): Word vs Action tier tabs ─────────
+// "Which issue is Trump most aligned with or conflicts with the most?" and
+// "open the Says one thing, does another tab" go to the Word vs Action card's
+// Issue by issue tabs, ranked by the actual per-topic match percentages on the
+// default lens (db/compass-wva-scores.json), and use the five-tier ladder
+// wording site-wide instead of "Aligns" / "Cuts against".
+import { COMPASS_WVA_VIEW as WVA_SCORES_TIERS } from "./compass-wva-store.mjs";
+
+export const COMPASS_WVA_TIERS = Object.freeze([
+  { token: "backed_up", label: "Backed up", min: 85 },
+  { token: "mostly_backed", label: "Mostly backs it up", min: 70 },
+  { token: "mixed", label: "Mixed record", min: 50 },
+  { token: "mostly_contradicts", label: "Mostly contradicts", min: 30 },
+  { token: "contradicted", label: "Says one thing, does another", min: 0 },
+]);
+
+export function compassWvaTierForPct(pct) {
+  const n = Number(pct);
+  for (const t of COMPASS_WVA_TIERS) if (n >= t.min) return t;
+  return COMPASS_WVA_TIERS[COMPASS_WVA_TIERS.length - 1];
+}
+
+function tierIssueLabel(key) {
+  const labels = (SHARE_INDEX_FIX6 && SHARE_INDEX_FIX6.issues) || {};
+  const RESULT_LABELS = { result_grocery_prices: "Grocery prices promise", result_gas_prices: "Gas prices promise", result_end_ukraine_war: "Promise to end the Ukraine war" };
+  if (RESULT_LABELS[key]) return RESULT_LABELS[key];
+  if (!labels[key] && key.startsWith("result_")) return "Promised result: " + key.slice(7).replace(/_/g, " ");
+  return String(labels[key] || key.replace(/_/g, " ")).replace(/^[^\p{L}\p{N}]+/u, "").trim();
+}
+
+export function compassWvaTopicRanking(pid) {
+  const person = WVA_SCORES_TIERS && WVA_SCORES_TIERS.people && WVA_SCORES_TIERS.people[pid];
+  const topics = person && person.topics && typeof person.topics === "object" ? person.topics : null;
+  if (!topics) return [];
+  const rows = [];
+  for (const [key, v] of Object.entries(topics)) {
+    const pct = Array.isArray(v) ? Number(v[0]) : Number(v);
+    const tested = Array.isArray(v) ? Number(v[1]) : 1;
+    if (!Number.isFinite(pct) || !(tested > 0)) continue;
+    rows.push({ key, pct, tested, label: tierIssueLabel(key) });
+  }
+  rows.sort((a, b) => b.pct - a.pct || b.tested - a.tested || a.label.localeCompare(b.label));
+  return rows;
+}
+
+function tierList(rows) {
+  return formatTopicList(rows.map((r) => r.label + " (" + Math.round(r.pct) + "%, " + compassWvaTierForPct(r.pct).label + ")"));
+}
+
+const TIER_TAB_PHRASES = [
+  ["contradicted", /\b(says one thing,? (?:and )?does another|said one thing)\b/],
+  ["mostly_contradicts", /\bmostly contradicts\b/],
+  ["mixed", /\bmixed record\b/],
+  ["mostly_backed", /\bmostly backs (?:it )?up\b/],
+  ["backed_up", /\bbacked up\b/],
+];
+
+function tierTurn(reply, pid, name, token) {
+  const route = "/p/" + pid + "#word-vs-action";
+  const tier = COMPASS_WVA_TIERS.find((t) => t.token === token);
+  return {
+    ...baseTurn(reply, {
+      navigate: { route, label: name + " · Word vs Action" },
+      action: { id: "person_wva_tier", page: "/p/", value: token },
+      page_nav: { kind: "person", collapse: true, scroll: "wva_tier" },
+    }),
+    entity_jump: { status: "match", kind: "person_wva_tier", route, tier: token },
+    wva_tier: { pid, tier: token, label: tier ? tier.label : token },
+  };
+}
+
+function profilePidFromManifest(pageManifest) {
+  const path = pageManifest && typeof pageManifest.path === "string" ? pageManifest.path : "";
+  const m = /^\/p\/([a-z0-9_]+)/i.exec(path);
+  return m ? m[1].toLowerCase() : "";
+}
+
+export function resolveCompassWvaTierTurn(text, pageManifest = null, index = defaultCompassEntityIndex()) {
+  const raw = String(text || "").trim();
+  if (!raw || raw.length > 260) return null;
+  const t = norm(raw);
+  if (/\b(compare|versus|vs\.?|sunlight)\b/.test(t) && !/word vs\.? action/.test(t)) return null;
+  if (FIRST_PERSON_RE.test(t)) return null;
+
+  let pid = "";
+  let name = "";
+  const found = findPerson(raw, index);
+  if (found && found.many) return null;
+  if (found && found.person) { pid = found.person.pid; name = found.person.name || found.phrase; }
+  if (!pid) {
+    pid = profilePidFromManifest(pageManifest);
+    if (pid) {
+      const people = (SHARE_INDEX_FIX6 && SHARE_INDEX_FIX6.people) || {};
+      const p = people[pid];
+      name = (p && (p.n || p.name)) || pid.replace(/_/g, " ");
+    }
+  }
+  if (!pid || !/^[a-z0-9_]{1,80}$/.test(pid)) return null;
+
+  // Explicit tab request: "open the Says one thing, does another tab".
+  if (/\b(tab|bucket|tier)\b/.test(t) && /\b(open|show|switch|go|see|jump|take|pull)\b/.test(t)) {
+    for (const [token, re] of TIER_TAB_PHRASES) {
+      if (re.test(t)) {
+        const tier = COMPASS_WVA_TIERS.find((x) => x.token === token);
+        return tierTurn("Here is the " + tier.label + " tab on " + possessive(name) + " Word vs Action card, under Issue by issue.", pid, name, token);
+      }
+    }
+  }
+
+  const asksBest = /\b(most(ly)?\s+align\w*|align\w*\s+(the\s+)?most|best\s+align\w*|most\s+consistent|backs?\s+(it\s+)?up\s+(the\s+)?most|backs?\s+up\s+(?:his|her|their)\s+words?|kept\s+(?:his|her|their)\s+word|most\s+backed|strongest)\b/.test(t);
+  const asksWorst = /\b(conflicts?|conflicting|contradict\w*|clash\w*|cuts?\s+against|worst|least\s+align\w*|most\s+inconsistent)\b/.test(t);
+  if (!asksBest && !asksWorst) return null;
+  // "Where does Trump contradict himself (most)?" names no issue or topic,
+  // but it asks the same thing: where the record contradicts what they said.
+  const selfContradict = /\bcontradict\w*\s+(himself|herself|themself|themselves)\b/.test(t);
+  if (!selfContradict && !/\b(issues?|topics?|record|stances?|words?|align\w*)\b/.test(t)) return null;
+
+  const ranked = compassWvaTopicRanking(pid);
+  if (!ranked.length) {
+    const token = asksWorst && !asksBest ? "contradicted" : "backed_up";
+    const tier = COMPASS_WVA_TIERS.find((x) => x.token === token);
+    return tierTurn("Opening the " + tier.label + " tab on " + possessive(name) + " Word vs Action card, under Issue by issue.", pid, name, token);
+  }
+  const top = ranked[0].pct;
+  const bottom = ranked[ranked.length - 1].pct;
+  const best = ranked.filter((r) => r.pct === top).slice(0, 3);
+  const worst = ranked.filter((r) => r.pct === bottom).slice(-3);
+  const bestTier = compassWvaTierForPct(top);
+  const worstTier = compassWvaTierForPct(bottom);
+
+  if (asksBest && asksWorst) {
+    const token = worstTier.token;
+    return tierTurn(
+      possessive(name) + " record backs up " + tierList(best) + " the most, and conflicts most on " + tierList(worst) +
+      ", ranked by each topic's actual match percentage on the default lens. Opening the " + worstTier.label + " tab on the Word vs Action card.",
+      pid, name, token);
+  }
+  if (selfContradict && !asksBest) {
+    const tier = COMPASS_WVA_TIERS.find((x) => x.token === "contradicted");
+    return tierTurn(
+      possessive(name) + " record conflicts most on " + tierList(worst) + ", the lowest topic match " + (worst.length > 1 ? "percentages" : "percentage") +
+      " on the default lens. Opening the " + tier.label + " tab on the Word vs Action card.",
+      pid, name, "contradicted");
+  }
+  if (asksWorst) {
+    return tierTurn(
+      possessive(name) + " record conflicts most on " + tierList(worst) + ", the lowest topic match " + (worst.length > 1 ? "percentages" : "percentage") +
+      " on the default lens. Opening the " + worstTier.label + " tab on the Word vs Action card.",
+      pid, name, worstTier.token);
+  }
+  return tierTurn(
+    possessive(name) + " record is most backed up on " + tierList(best) + ", the highest topic match " + (best.length > 1 ? "percentages" : "percentage") +
+    " on the default lens. Opening the " + bestTier.label + " tab on the Word vs Action card.",
+    pid, name, bestTier.token);
+}
+
+
+// ── Deterministic site-page, stances & alignment navigation ──────────────────
+// Ensures high-intent user asks ("Take me to my stances", "Which politicians
+// match my stances?", "Show me who aligns with me on my ballot", "Open District
+// Voice", "Take me to the education hub", "Where can I see lobbying money?")
+// actually act and navigate instead of falling through to text-only replies.
+export function resolveCompassSitePageNavigation(text) {
+  const raw = String(text || "").trim();
+  if (!raw || raw.length > 260) return null;
+  const t = norm(raw);
+  if (!t) return null;
+  if (/\b(compare|versus|vs\.?|side by side)\b/.test(t)) return null;
+  if (/\b(h\.?\s*r\.?|s\.?\s*res|h\.?\s*res|s\.?)\s*\d+\b/.test(t)) return null;
+  if (/\badmin\b/.test(t)) return null;
+
+  // 1. Alignment & matching politicians (/align + optional align_scope)
+  if (
+    /\b(which|what|who)\b.*\b(politicians?|candidates?|reps?|representatives?|lawmakers?|people)\b.*\b(match|matches|align|aligns|line up)\b.*\b(my|me|our|us)\b/.test(t) ||
+    /\b(who|everyone|politicians?)\b.*\b(aligns?|matches?)\s+(with\s+)?(me|my|us|our)\b/.test(t) ||
+    /\b(show|take|open|go to)\b.*\b(my\s+)?alignment\b/.test(t)
+  ) {
+    if (/\b(ballot|my\s+ballot|on\s+my\s+ballot)\b/.test(t)) {
+      return baseTurn(
+        "Opening Alignment filtered to your ballot so you can see which candidates on your ballot line up with your stances.",
+        {
+          navigate: { route: "/align", label: "Alignment · My Ballot" },
+          action: { id: "align_scope", page: "/align", value: "ballot" },
+          page_nav: { kind: "align", collapse: true },
+        }
+      );
+    }
+    if (/\b(nationwide|everyone|all\s+politicians|across\s+the\s+country|whole\s+country)\b/.test(t)) {
+      return baseTurn(
+        "Opening Alignment across all politicians nationwide so you can see who lines up with your stances.",
+        {
+          navigate: { route: "/align", label: "Alignment · Everyone" },
+          action: { id: "align_scope", page: "/align", value: "all" },
+          page_nav: { kind: "align", collapse: true },
+        }
+      );
+    }
+    return baseTurn(
+      "Opening Alignment so you can see which politicians match your stances and whether their record backs it up.",
+      {
+        navigate: { route: "/align", label: "Alignment" },
+        page_nav: { kind: "align", collapse: true },
+      }
+    );
+  }
+
+  // 2. Setting, viewing, or changing the user's own stances (/my-stances)
+  if (
+    /\b(take me to|go to|open|show me|start|begin)\b.*\b(my\s+stances?|stance\s+quiz|my\s+positions?)\b/.test(t) ||
+    /\b(what\s+do\s+i\s+believe|where\s+do\s+i\s+stand)\b/.test(t) ||
+    /\b(i\s+want\s+to|help\s+me|let\s+me|can\s+i)\s+(change|update|edit|set|review)\s+(my\s+)?stances?\b/.test(t)
+  ) {
+    return baseTurn(
+      "Opening Your Stances so you can review or update where you stand. Nothing is saved until you click Confirm & Save.",
+      {
+        navigate: { route: "/my-stances", label: "Your Stances" },
+        page_nav: { kind: "stances", collapse: true },
+      }
+    );
+  }
+
+  // 3. Explicit navigation to core PolitiDex destinations
+  const explicitNav = /^(?:please\s+)?(?:take me to|go to|open|show me|bring me to|head to|jump to|navigate to|where can i see|where do i see|where is)\b/.test(t);
+  if (!explicitNav) return null;
+
+  if (/\b(education\s+hub|voter\s+academy|academy|learn\s+hub)\b/.test(t)) {
+    return baseTurn("Opening Voter Academy, PolitiDex's education hub with short plain-English lessons on how power, money, and your vote work.", {
+      navigate: { route: "/academy", label: "Voter Academy" },
+      page_nav: { kind: "site", collapse: true },
+    });
+  }
+  if (/\b(district\s+voice|community\s+rooms?|voice\s+rooms?)\b/.test(t)) {
+    return baseTurn("Opening District Voice, where you can join your district room, USA Voice, and the community boards.", {
+      navigate: { route: "/voice", label: "District Voice" },
+      page_nav: { kind: "site", collapse: true },
+    });
+  }
+  if (/\b(people'?s\s+mandate|mandate\s+page|the\s+mandate|proposals?\s+page)\b/.test(t)) {
+    return baseTurn("Opening The People's Mandate, where people across the country propose and vote on what they want representatives to do.", {
+      navigate: { route: "/mandate", label: "The People's Mandate" },
+      page_nav: { kind: "site", collapse: true },
+    });
+  }
+  if (/\b(evidence\s+locker)\b/.test(t)) {
+    return baseTurn("Opening the Evidence Locker, where every documented receipt lives in one public place.", {
+      navigate: { route: "/evidence", label: "Evidence Locker" },
+      page_nav: { kind: "site", collapse: true },
+    });
+  }
+  if (/\b(follow\s+the\s+money|money\s+page|campaign\s+donations?|lobbying\s+money|who\s+funds)\b/.test(t) && !/\b(aipac|norpac|udp)\b/.test(t)) {
+    return baseTurn("Opening Follow the Money, where you can inspect campaign donations, PACs, and lobbying filings from FEC and disclosure records.", {
+      navigate: { route: "/money", label: "Follow the Money" },
+      page_nav: { kind: "site", collapse: true },
+    });
+  }
+
+  return null;
 }

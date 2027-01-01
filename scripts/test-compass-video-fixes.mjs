@@ -70,7 +70,9 @@ console.log("1. Voice lock + cache-busting");
 
 console.log("2. Sunlight hijack");
 const siteQs = ["How can I set my stances?", "How do I compare reps?", "How can I use PolitiDex?", "How can I find my rep?", "How do I set my stances on my profile?"];
-const fixQs = ["How do we fix it?", "How do we fix Congress?", "How can we stop lobbying?", "How can we stop corruption?", "How do we fix drug prices?", "What is Sunlight Governance?"];
+// Sunlight is offered only for issues with a dedicated ledger, or when asked about directly.
+const fixQs = ["How do we fix drug prices?", "How do we fix health care costs?", "What is Sunlight Governance?"];
+const genericFixQs = ["How do we fix it?", "How do we fix Congress?", "How can we stop lobbying?", "How can we stop corruption?"];
 {
   const win = loadOverlay();
   const O = win.PDXCompassOverlay;
@@ -81,6 +83,10 @@ const fixQs = ["How do we fix it?", "How do we fix Congress?", "How can we stop 
   for (const q of fixQs) {
     check("server: solution question still triggers Sunlight: " + q, !!detectSunlightSolutionIntent(q));
     check("browser fallback: solution question still triggers Sunlight: " + q, !!O.detectSunlightSolutionIntent(q));
+  }
+  for (const q of genericFixQs) {
+    check("server: solution question without a dedicated ledger skips Sunlight: " + q, !detectSunlightSolutionIntent(q));
+    check("browser fallback: solution question without a dedicated ledger skips Sunlight: " + q, !O.detectSunlightSolutionIntent(q));
   }
   check("browser fallback detects 'How can I set my stances?'", isSetStancesHowTo("How can I set my stances?") && typeof O.buildSetStancesHowToReply === "function");
   const local = O.buildSetStancesHowToReply && O.buildSetStancesHowToReply("How can I set my stances?");
@@ -94,7 +100,9 @@ const fixQs = ["How do we fix it?", "How do we fix Congress?", "How can we stop 
   check("server answers 'How can I set my stances?' directly without a model call", r1 && r1.site_howto === "set_stances" && modelCalls === 0 && !r1.sunlight_solution, JSON.stringify(r1 && r1.reply));
   check("server answer points to /me and not Sunlight", r1 && /\]\(\/me\)/.test(r1.reply) && !/sunlight/i.test(r1.reply), r1 && r1.reply);
   const r2 = await handleAgentRequest({ message: "How do we fix it?" }, deps);
-  check("server still answers 'How do we fix it?' with Sunlight Governance", r2 && r2.sunlight_solution === true && /\]\(\/sunlight\)/.test(r2.reply));
+  check("server does not answer generic 'How do we fix it?' with Sunlight Governance", r2 && r2.sunlight_solution !== true);
+  const rDrug = await handleAgentRequest({ message: "How do we fix drug prices?" }, deps);
+  check("server still answers 'How do we fix drug prices?' with Sunlight Governance", rDrug && rDrug.sunlight_solution === true && /\]\(\/sunlight(?:-[a-z]+)?\)/.test(rDrug.reply));
   const r3 = await handleAgentRequest({ message: "How can I set my stances?" , budget: { spentUsd: 99, turnsUsed: 999 } }, deps);
   check("stances how-to answer works when the monthly allowance is used up", r3 && r3.site_howto === "set_stances");
 }

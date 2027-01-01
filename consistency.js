@@ -1384,7 +1384,36 @@
   // president is the day an undeclared precedence starts double-counting.
   // Lanes 1 and 2 add a documented flip inside their record summaries. This covers
   // curated formal actions and topics where the flip is the only scored entry.
+  // Memoized: one executive profile asks officialIssue tens of thousands of
+  // times while it renders. Keyed on the data epoch, the active lens, the exec
+  // term scope, the live record array and the inputs. Callers get a copy,
+  // because officialIssue writes `flip` onto what it returns.
+  var _oiMemo = new Map(), _oiMemoEpoch = null;
+  function _pdxClonePlain(v) {
+    if (v === null || typeof v !== 'object') return v;
+    if (Array.isArray(v)) { var a = new Array(v.length); for (var i = 0; i < v.length; i++) a[i] = _pdxClonePlain(v[i]); return a; }
+    var o = {};
+    for (var k in v) if (Object.prototype.hasOwnProperty.call(v, k)) o[k] = _pdxClonePlain(v[k]);
+    return o;
+  }
   function officialIssue(pid, issueKey) {
+    var key = null;
+    try {
+      var ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0;
+      if (_oiMemoEpoch !== ep) { _oiMemo = new Map(); _oiMemoEpoch = ep; }
+      var live = null;
+      try { var VR = window.PDXVotingRecord; if (VR && VR._records) live = VR._records[pid] || null; } catch (e) { live = null; }
+      key = String(pid) + '||' + String(issueKey) + '||' + _pdxLensTag() + '||' + String(_execTermScope) + '||' + (live ? live.length : -1);
+      var hit = _oiMemo.get(key);
+      if (hit && hit.live === live) return _pdxClonePlain(hit.val);
+      var val = officialIssueCompute(pid, issueKey);
+      _oiMemo.set(key, { live: live, val: _pdxClonePlain(val) });
+      return val;
+    } catch (e) {
+      return officialIssueCompute(pid, issueKey);
+    }
+  }
+  function officialIssueCompute(pid, issueKey) {
     var ov = officialIssueBase(pid, issueKey);
     var TL = window.PDXStanceTimeline;
     if (!ov || !TL || typeof TL.flipFor !== 'function') return ov;
@@ -16294,15 +16323,32 @@
   // be addressed as the 116th Congress's resolution and find its line. No twin,
   // no guess: the row keeps the official address it stores, or stays text.
   function _dosExecNum(s) { return String(s == null ? '' : s).replace(/[\s.]+/g, '').toLowerCase(); }
+  // The twin lookup runs tens of thousands of times while one executive profile
+  // renders (every dossier row, tally and pattern line asks again), and each call
+  // used to re-normalise every seed entry. Index the seed once per list, keyed by
+  // normalised number + day, keeping the first match so the result is identical
+  // to the old scan. This was most of the multi-second block before the Word vs
+  // Action tier tabs existed.
+  var _dosTwinIdx = typeof WeakMap === 'function' ? new WeakMap() : null;
+  var _dosTwinIdxFallback = null;
+  function _dosTwinIndex(list) {
+    var idx = _dosTwinIdx ? _dosTwinIdx.get(list) : (_dosTwinIdxFallback && _dosTwinIdxFallback.list === list ? _dosTwinIdxFallback.idx : null);
+    if (idx) return idx;
+    idx = new Map();
+    for (var i = 0; i < list.length; i++) {
+      var a = list[i];
+      if (!a) continue;
+      var k = _dosExecNum(a.measureNumber || a.documentId) + '|' + String(a.actedAt || '').slice(0, 10);
+      if (!idx.has(k)) idx.set(k, a);
+    }
+    if (_dosTwinIdx) _dosTwinIdx.set(list, idx); else _dosTwinIdxFallback = { list: list, idx: idx };
+    return idx;
+  }
   function _dosExecTwin(pid, item) {
     var list = (window.EXEC_ACTIONS && window.EXEC_ACTIONS[pid]) || [];
     var num = _dosExecNum(item && item.number), day = String((item && item.date) || '').slice(0, 10);
     if (!num || !day || !list.length) return null;
-    for (var i = 0; i < list.length; i++) {
-      var a = list[i];
-      if (a && _dosExecNum(a.measureNumber || a.documentId) === num && String(a.actedAt || '').slice(0, 10) === day) return a;
-    }
-    return null;
+    return _dosTwinIndex(list).get(num + '|' + day) || null;
   }
   function _dosSeedPlain(tw, issueKey) {
     var ms = (tw && tw.issues) || [];

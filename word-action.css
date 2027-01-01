@@ -864,6 +864,13 @@
   transition: background 0.15s ease, box-shadow 0.15s ease;
 }
 .pdxwa-oc-tab-n {
+  /* Item 6: tier counts (e.g. "18") never wrap onto two lines. */
+  white-space: nowrap;
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  font-variant-numeric: tabular-nums;
   font-family: 'Barlow Condensed', sans-serif;
   font-weight: 700;
   font-size: 1.05rem;

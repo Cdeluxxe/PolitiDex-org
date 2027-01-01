@@ -47,8 +47,10 @@ check("intro speech greets and says Compass can click buttons and move around pa
   js.includes("Hey, I'm Compass. Welcome to PolitiDex. I'm here to help, and I can even click buttons and move around the pages for you"));
 check("big hero intro card with the Compass emblem", js.includes("pdx-co-hero-emblem") && js.includes("Hey, I&rsquo;m Compass. Welcome to PolitiDex.") && css.includes(".pdx-co-hero {"));
 check("hero intro shrinks/docks toward the corner orb", js.includes("is-docking") && js.includes("function dockHero"));
-check("tour points at the four Welcome directions with the Spatial Agency pointer + spotlight",
-  js.includes("data-pdxfc-tile=\"join\"") && js.includes("data-pdxfc-tile=\"voice\"") && js.includes("ensurePointerEl()") && js.includes("pdx-co-spotlight"));
+check("tour points at the four Welcome directions with the Compass emblem + spotlight",
+  js.includes("data-pdxfc-tile=\"join\"") && js.includes("data-pdxfc-tile=\"voice\"") && js.includes("function moveEmblemNear(target)") &&
+  /function tourGo\(i\)[\s\S]*?el\.classList\.add\('pdx-co-tour-spot'\);[\s\S]*?moveEmblemNear\(el\);/.test(js) &&
+  js.includes("pdx-co-spotlight"));
 check("corner open-ended question invites issues they care about and first stances, plus the four tabs",
   js.includes("broken in government") && js.includes("first few stances") && js.includes("walk you through these four tabs") && js.includes("pdx-compass-followup"));
 check("'Tap to mute' control kept; 'Tap to hear Compass' pill offered when mobile autoplay blocks the intro clip", js.includes("Tap to mute") && js.includes("Tap to hear Compass") && js.includes("showHearCue('hear')"));

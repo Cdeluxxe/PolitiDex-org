@@ -451,6 +451,10 @@
     var ids = Array.isArray(spec) ? spec : [spec];
     var tries = 0;
     var attemptJump = function () {
+      // Compass is landing on a Word vs Action tier tab: it scrolls to that tab
+      // itself. The hash jump's retries (every 500 ms) kept pulling the profile
+      // back to the section start, leaving the tab below the fold on phones.
+      try { if (window._pdxCompassTierLandingUntil && Date.now() < window._pdxCompassTierLandingUntil) return; } catch (e) {}
       for (var i = 0; i < ids.length; i++) {
         var id = ids[i];
         var present = false;

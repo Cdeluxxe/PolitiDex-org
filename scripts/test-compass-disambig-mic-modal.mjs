@@ -57,7 +57,22 @@ check("\"farm bill\" after the question is not treated as a choice", resolveComp
 check("\"the first one\" with no prior choice is ignored", resolveCompassBillChoiceFollowup("the first one", [{ role: "assistant", content: "Opening H.R. 1." }]) === null);
 check("follow-up ignored when a newer reply replaced the choice", resolveCompassBillChoiceFollowup("the first one", [...hist, { role: "user", content: "farm bill" }, { role: "assistant", content: "Opening H.R. 11270." }]) === null);
 const core = R("netlify/lib/stance-guide-agent-core.mjs");
-check("agent core checks bill-choice follow-ups with chat history", core.includes("resolveCompassBillChoiceFollowup(text, history") && (core.match(/deps, body\?\.history\)/g) || []).length === 2);
+// Four history hand-offs: two for typed messages and two for spoken ones, and a
+// turn is only one of those. In each turn, the direct-answer path first reads
+// the history to step aside when the message answers a pending bill choice.
+// If it does not answer, the existing entity-jump path reads the history and
+// performs that choice. These are read-only checks: the resolver neither stores
+// nor changes history, and a direct answer returns before the entity jump runs.
+const historyHandOffs = [
+  'directAnswerTurn(effectiveTypedMessage, null, budgetEval, deps, body?.history)',
+  'resolveEntityJumpTurn(effectiveTypedMessage, null, budgetEval, deps, body?.history)',
+  'directAnswerTurn(userText, transcript, budgetEval, deps, body?.history)',
+  'resolveEntityJumpTurn(userText, transcript, budgetEval, deps, body?.history)',
+];
+check("agent core checks bill-choice follow-ups with chat history", core.includes("resolveCompassBillChoiceFollowup(text, history")
+  && (core.match(/deps, body\?\.history\)/g) || []).length === 4
+  && historyHandOffs.every((call) => core.split(call).length === 2)
+  && /const effectiveTypedMessage = [^;]*\? resolveFollowupPronouns\(body\.message, activeManifest, body\?\.history\)\s*: body\?\.message;/.test(core));
 
 console.log("\n3 · Clickable /b/ links in chat");
 const overlay = R("compass-overlay.js");

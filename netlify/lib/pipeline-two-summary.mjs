@@ -374,8 +374,22 @@ export function plainSummary(card, { name = null, issueLabel = null } = {}) {
   if (!phrase) reasons.push("no title or issue label to state the outcome");
   if (!["support", "oppose", "mixed"].includes(stance)) reasons.push("no direction for the summary");
 
+  // Leading reporting verbs describe how the politician spoke, not a stance.
+  // "Says X" states the claim X; criticism verbs keep their own wording.
+  let reported = "";
+  const rep = /^(says|said|argues|argued|warns|warned|claims|claimed|notes|states|stated)\s+(?:that\s+)?/i.exec(phrase);
+  const crit = /^(criticizes|criticises|criticized|criticised|slams|slammed|blasts|blasted)\s+/i.exec(phrase);
+  if (rep) {
+    reported = "says";
+    phrase = phrase.slice(rep[0].length).trim();
+  } else if (crit) {
+    const cw = crit[1].toLowerCase();
+    reported = cw.startsWith("critici") ? "criticize" : cw.startsWith("slam") ? "slam" : "blast";
+    phrase = phrase.slice(crit[0].length).trim();
+  }
+
   let lead = "";
-  const m = EXPLICIT.exec(phrase);
+  const m = reported ? null : EXPLICIT.exec(phrase);
   if (m) {
     lead = m[1].toLowerCase();
     // "Help ..." etc. are not stance prefixes. "Support for ..." is a noun phrase.
@@ -421,6 +435,12 @@ export function plainSummary(card, { name = null, issueLabel = null } = {}) {
     else if (/^power of the purse$/i.test(phrase) || /^protect Congress's power of the purse$/i.test(phrase))
       special = who + (stance === "oppose" ? " says the President should have more control over federal spending" : stance === "mixed" ? " has mixed views on who should control federal spending" : " says Congress, not the President, should control federal spending");
     if (special) summary = special + ".";
+  }
+
+  if (!summary && reported && who && phrase) {
+    if (reported === "says") summary = who + " says " + withClauseArticle(phrase);
+    else summary = who + " " + reported + "s " + phrase;
+    summary = summary.replace(/\s+/g, " ").trim().replace(/[.]+$/, "") + ".";
   }
 
   if (!summary && who && phrase && ["support", "oppose", "mixed"].includes(stance)) {

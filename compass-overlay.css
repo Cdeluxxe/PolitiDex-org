@@ -1350,7 +1350,7 @@ html.pdx-co-reduced-motion .pdx-co-spotlight { animation: none !important; }
 
 /* ════════════════════════════════════════════════════════════════════════════
    Scale-and-Focus Easing (Attention Swell -> Tight Lock-On)
-   & Visible Compass Guided Pointer (Multi-Step Walkthrough)
+   (Multi-Step Walkthrough)
    ════════════════════════════════════════════════════════════════════════════ */
 #pdx-compass-overlay .pdx-co-orb {
   transition: transform 320ms cubic-bezier(0.22, 1.24, 0.36, 1), filter 320ms ease-out;
@@ -1389,95 +1389,6 @@ html.pdx-co-reduced-motion #pdx-compass-overlay.is-focus-lock .pdx-co-orb {
   transition: none !important;
   transform: scale(1) !important;
 }
-
-/* Visible Compass Guided Pointer */
-.pdx-co-pointer {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 2147483645;
-  pointer-events: none;
-  opacity: 0;
-  transform: translate3d(-4px, -3px, 0);
-  transition:
-    left 420ms cubic-bezier(0.22, 1, 0.36, 1),
-    top 420ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 180ms ease;
-  will-change: left, top, opacity;
-}
-.pdx-co-pointer.is-visible {
-  opacity: 1;
-}
-.pdx-co-pointer-tip {
-  position: relative;
-  width: 34px;
-  height: 34px;
-}
-.pdx-co-pointer-icon {
-  position: relative;
-  z-index: 2;
-  display: block;
-  width: 32px;
-  height: 32px;
-  transform-origin: 4px 3px;
-  filter:
-    drop-shadow(0 0 8px rgba(82, 200, 255, 0.72))
-    drop-shadow(0 3px 10px rgba(0, 0, 0, 0.55));
-  transition: transform 140ms cubic-bezier(0.22, 1.3, 0.36, 1);
-}
-.pdx-co-pointer.is-tapping .pdx-co-pointer-icon {
-  transform: scale(0.84) rotate(-6deg);
-}
-.pdx-co-pointer-ripple {
-  position: absolute;
-  left: 4px;
-  top: 3px;
-  width: 14px;
-  height: 14px;
-  margin-left: -7px;
-  margin-top: -7px;
-  border-radius: 50%;
-  border: 2.5px solid #F5C542;
-  background: radial-gradient(circle, rgba(82, 200, 255, 0.45), rgba(245, 197, 66, 0.14) 65%, transparent 100%);
-  box-shadow: 0 0 14px rgba(245, 197, 66, 0.65), 0 0 22px rgba(82, 200, 255, 0.5);
-  opacity: 0;
-  transform: scale(0.35);
-  z-index: 1;
-}
-.pdx-co-pointer.is-tapping .pdx-co-pointer-ripple {
-  animation: pdxCoPointerRipple 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-@keyframes pdxCoPointerRipple {
-  0% { opacity: 0.95; transform: scale(0.35); }
-  55% { opacity: 0.72; transform: scale(2.6); }
-  100% { opacity: 0; transform: scale(3.5); }
-}
-.pdx-co-pointer-pill {
-  position: absolute;
-  left: 28px;
-  top: 20px;
-  max-width: 220px;
-  padding: 0.28rem 0.64rem;
-  border-radius: 999px;
-  background: linear-gradient(155deg, rgba(16, 30, 56, 0.96), rgba(9, 18, 34, 0.96));
-  border: 1.5px solid rgba(245, 197, 66, 0.78);
-  color: #FFF4C4;
-  font: 700 0.76rem/1.2 "Barlow", system-ui, sans-serif;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), 0 0 14px rgba(82, 200, 255, 0.24);
-}
-.pdx-co-pointer-pill:empty { display: none; }
-@media (prefers-reduced-motion: reduce) {
-  .pdx-co-pointer { transition: none !important; }
-  .pdx-co-pointer-icon { transition: none !important; }
-  .pdx-co-pointer.is-tapping .pdx-co-pointer-ripple { animation: none !important; opacity: 0.75; transform: scale(1.8); }
-}
-html.pdx-co-reduced-motion .pdx-co-pointer { transition: none !important; }
-html.pdx-co-reduced-motion .pdx-co-pointer-icon { transition: none !important; }
-html.pdx-co-reduced-motion .pdx-co-pointer.is-tapping .pdx-co-pointer-ripple { animation: none !important; opacity: 0.75; transform: scale(1.8); }
 
 /* ══ Compass first-visit intro: big hello → tab tour → corner dock ══════════ */
 .pdx-co-hero {
@@ -1899,15 +1810,6 @@ html[data-pdx-compass-surface="active"] #pdx-eye-compass-btn {
    blank band above the Compass header. Reset it so the header sits at the card padding. */
 #pdx-compass-overlay section.pdx-co-card.pdx-co-chat,
 #pdx-compass-overlay section.pdx-co-card.pdx-co-welcome { padding-top: 0.6rem !important; padding-bottom: 1rem !important; }
-/* First-visit hero tour on phones: drop the pointer's step label below the
-   "Tap to let Compass introduce PolitiDex" button so it never sits on the hero subtitle. */
-@media (max-width: 640px) {
-  .pdx-co-pointer[data-intro-tour="active"] .pdx-co-pointer-pill { top: 250px; left: 18px; }
-  /* Tour steps on the right-hand tiles: hang the step label back to the left so it
-     never runs off the right edge of a 390px phone. */
-  .pdx-co-pointer[data-intro-tour="active"][data-intro-step="1"] .pdx-co-pointer-pill { left: -36px; }
-  .pdx-co-pointer[data-intro-tour="active"][data-intro-step="3"] .pdx-co-pointer-pill { left: -12px; }
-}
 /* First-visit hero on phones: shift the Compass hello card down so the Welcome
    card's PolitiDex logo stays visible above it while it covers the "Join the people" panel. */
 @media (max-width: 640px) {
@@ -2191,18 +2093,20 @@ html[data-pdx-compass-surface="active"] #pdx-eye-compass-btn {
   left: max(8px, env(safe-area-inset-left, 0px));
   right: max(8px, env(safe-area-inset-right, 0px));
   margin-inline: auto;
-  max-width: 34rem;
+  max-width: min(38rem, calc(100vw - 16px));
   z-index: 2147483003;
   display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 7px 12px;
-  border-radius: 14px;
-  border: 1px solid rgba(245, 197, 66, 0.6);
-  background: rgba(11, 22, 40, 0.94);
-  color: #f3f7ff;
-  font: 500 0.84rem/1.3 "Barlow", system-ui, sans-serif;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: 11px;
+  border: 1px solid rgba(245, 197, 66, 0.55);
+  background: rgba(11, 22, 40, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #e6eefc;
+  font: 500 0.76rem/1.28 "Barlow", system-ui, sans-serif;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.42);
   box-sizing: border-box;
   pointer-events: none;
 }
@@ -2220,7 +2124,57 @@ html[data-pdx-compass-tour="active"] .pdx-co-glimpse[data-kind="handoff"] { disp
 .pdx-co-tourbar[hidden],
 .pdx-co-guide-prompt[hidden],
 .pdx-co-hear[hidden] { pointer-events: none !important; }
-.pdx-co-glimpse-text { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.pdx-co-glimpse-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-height: 2.65em;
+  word-break: break-word;
+}
+.pdx-co-glimpse-text[data-karaoke="live"] {
+  display: block;
+  max-height: 2.62em;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.pdx-co-glimpse-text[data-karaoke="live"]::-webkit-scrollbar { display: none; }
+.pdx-co-glimpse .pdx-co-kw {
+  color: rgba(219, 231, 255, 0.56);
+  transition: color 120ms ease;
+}
+.pdx-co-glimpse .pdx-co-kw.is-said { color: #f3f7ff; }
+#pdx-compass-glimpse .pdx-co-kw.is-now,
+.pdx-co-glimpse .pdx-co-kw.is-now {
+  background: #f5c542 !important;
+  color: #0B1628 !important;
+  -webkit-text-fill-color: #0B1628 !important;
+  text-shadow: none !important;
+  transition: none !important;
+  font-weight: 700;
+  border-radius: 3px;
+  padding: 0 2px;
+}
+@media (max-width: 640px) {
+  .pdx-co-glimpse {
+    padding: 4px 9px;
+    font-size: 0.72rem;
+    line-height: 1.24;
+    border-radius: 10px;
+  }
+}
+/* Hide redundant "Compass answered — tap to read" pill and lock orbWrap width while actively pointing */
+#pdx-compass-overlay[data-compass-pointing="true"] .pdx-co-reply-pill { display: none !important; }
+#pdx-compass-overlay[data-compass-pointing="true"] .pdx-co-orb-wrap { width: 64px; max-width: 64px; }
+@media (max-width: 640px) {
+  #pdx-compass-overlay[data-compass-pointing="true"] .pdx-co-orb-wrap { width: 56px; max-width: 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pdx-co-glimpse .pdx-co-kw { transition: none !important; color: #f3f7ff; }
+  .pdx-co-glimpse .pdx-co-kw.is-now { color: #0B1628 !important; }
+}
+#pdx-compass-overlay.pdx-co-reduced-motion ~ .pdx-co-glimpse .pdx-co-kw,
+html.pdx-co-reduced-motion .pdx-co-glimpse .pdx-co-kw { transition: none !important; color: #f3f7ff; }
 
 /* ══ First welcome: mic muted + locked, then unlock cue ══ */
 .pdx-co-dockbtn.is-locked, .pdx-co-bar-btn.is-locked {
@@ -3044,4 +2998,369 @@ body.pdx-district-map-open #pdx-compass-topstrip {
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
+}
+
+/* Guided answers: the follow-up question sits under the answer, outside the line clamp. */
+.pdx-co-glimpse-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.pdx-co-glimpse-followup { font-weight: 600; color: #f5c542; }
+.pdx-co-glimpse-followup[hidden] { display: none !important; }
+
+/* ══ Compass emblem is the cursor ═══════════════════════════════════════
+   The little Compass emblem flies out of its minimized spot and glides
+   beside what it points at. No separate cursor is drawn. */
+#pdx-compass-overlay[data-compass-pointing="true"] .pdx-co-orb-wrap {
+  position: fixed;
+  z-index: 9402;
+  transition: left 700ms cubic-bezier(.2,.8,.2,1), top 700ms cubic-bezier(.2,.8,.2,1);
+}
+#pdx-compass-overlay[data-compass-pointing="true"] .pdx-co-label { opacity: 0; }
+#pdx-compass-overlay[data-compass-pointing="true"] .pdx-co-orb {
+  filter: drop-shadow(0 0 12px rgba(245, 197, 66, 0.7)) drop-shadow(0 0 18px rgba(82, 200, 255, 0.45));
+}
+/* During the first-visit hero the corner emblem is hidden; show it while it points. */
+#pdx-compass-overlay[data-hero-intro="active"][data-compass-pointing="true"] .pdx-co-orb-wrap {
+  opacity: 1;
+}
+#pdx-compass-overlay.is-walkthrough-tap[data-compass-pointing="true"] .pdx-co-orb { transform: scale(0.92); }
+@media (prefers-reduced-motion: reduce) {
+  #pdx-compass-overlay[data-compass-pointing="true"] .pdx-co-orb-wrap { transition: none !important; }
+}
+html.pdx-co-reduced-motion #pdx-compass-overlay[data-compass-pointing="true"] .pdx-co-orb-wrap { transition: none !important; }
+
+/* ── Pinned, high-contrast pointing emblem ─────────────────────────────── */
+#pdx-compass-overlay#pdx-compass-overlay[data-compass-pointing="true"] .pdx-co-orb-wrap {
+  opacity: 1;
+  transform: none;
+}
+#pdx-compass-overlay#pdx-compass-overlay[data-compass-pointing="true"] .pdx-co-orb {
+  width: 64px !important;
+  height: 64px !important;
+  min-width: 64px !important;
+  min-height: 64px !important;
+  max-width: 64px !important;
+  max-height: 64px !important;
+  box-sizing: border-box;
+  align-self: center;
+  flex: 0 0 64px;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  opacity: 1 !important;
+  border: 1.5px solid rgba(255, 220, 120, 0.95) !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle, #132447 0 58%, #091326 100%) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.85), 0 0 0 3px rgba(7, 15, 30, 0.8), 0 0 18px rgba(245, 197, 66, 0.65) !important;
+  filter: none !important;
+}
+#pdx-compass-overlay#pdx-compass-overlay[data-compass-pointing="true"] .pdx-co-orb .pdx-co-rose {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  transform: rotate(var(--pdx-co-rot, 0deg)) !important;
+}
+
+/* Arrival: one short ring when the emblem lands. */
+#pdx-compass-overlay[data-compass-arrival="true"] .pdx-co-orb-wrap,
+#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb-wrap {
+  isolation: isolate;
+}
+#pdx-compass-overlay[data-compass-arrival="true"] .pdx-co-orb-wrap::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  width: 76px;
+  height: 76px;
+  margin-left: -38px;
+  pointer-events: none;
+  border: 2px solid #FFE18A;
+  border-radius: 50%;
+  box-shadow: 0 0 18px 5px rgba(245, 197, 66, 0.7);
+  z-index: -1;
+  animation: pdxCoArrivalRing 1s ease-out 1 both;
+}
+@keyframes pdxCoArrivalRing {
+  0% { opacity: 0; transform: scale(0.78); }
+  20% { opacity: 1; transform: scale(0.95); }
+  100% { opacity: 0; transform: scale(1.45); }
+}
+
+/* Idle and returned emblems are still. */
+#pdx-compass-overlay:not(:is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"])):not([data-orb-state="listening"]) .pdx-co-orb-wrap,
+#pdx-compass-overlay:not(:is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"])):not([data-orb-state="listening"]) .pdx-co-orb,
+#pdx-compass-overlay:not(:is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"])):not([data-orb-state="listening"]) .pdx-co-orb *,
+#pdx-compass-overlay[data-compass-settled="true"]:not([data-orb-state="listening"]) .pdx-co-orb-wrap,
+#pdx-compass-overlay[data-compass-settled="true"]:not([data-orb-state="listening"]) .pdx-co-orb,
+#pdx-compass-overlay[data-compass-settled="true"]:not([data-orb-state="listening"]) .pdx-co-orb * {
+  animation: none !important;
+}
+#pdx-compass-overlay:not(:is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"])):not([data-orb-state="listening"]) .pdx-co-stars,
+#pdx-compass-overlay[data-compass-settled="true"]:not([data-orb-state="listening"]) .pdx-co-stars {
+  opacity: 0 !important;
+}
+
+/* Thinking and talking build on the existing sun rays and outer stars. */
+#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb,
+#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb-wrap {
+  animation: none !important;
+}
+#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb * {
+  animation: none;
+}
+#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"])[data-compass-pointing="true"] .pdx-co-orb::before,
+#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb::before {
+  content: "";
+  position: absolute;
+  display: block !important;
+  inset: -42%;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(circle, rgba(255, 220, 130, 0.5) 0%, rgba(245, 197, 66, 0.38) 38%, rgba(245, 197, 66, 0.16) 52%, rgba(245, 197, 66, 0) 70%);
+  animation: pdxCoAliveGlow 2.8s ease-in-out infinite;
+}
+#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb .pdx-tn-rays {
+  transform-box: view-box;
+  transform-origin: 60px 60px;
+  animation: pdxCoAliveRays 12s linear infinite !important;
+}
+#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb .pdx-tn-ray {
+  stroke-dashoffset: 0;
+  animation: pdxCoAliveShimmer 2.8s ease-in-out infinite !important;
+}
+#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb .pdx-co-stars {
+  display: block;
+  opacity: 1 !important;
+  animation: none;
+}
+#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb .pdx-co-stars i {
+  display: none;
+}
+#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb .pdx-co-stars i:nth-child(2),
+#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb .pdx-co-stars i:nth-child(4),
+#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb .pdx-co-stars i:nth-child(5) {
+  display: block;
+  width: 9px;
+  height: 9px;
+  background: #FFE699;
+  z-index: 3;
+  animation: pdxCoAliveSparkle 2.4s ease-in-out infinite !important;
+}
+#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb .pdx-co-stars i:nth-child(4) { animation-delay: -0.8s !important; }
+#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb .pdx-co-stars i:nth-child(5) { animation-delay: -1.6s !important; }
+
+@keyframes pdxCoAliveRays { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes pdxCoAliveShimmer { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+@keyframes pdxCoAliveGlow {
+  0%, 100% { opacity: 0.55; transform: scale(0.94); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+@keyframes pdxCoAliveSparkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.65); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 640px) {
+  #pdx-compass-overlay#pdx-compass-overlay[data-compass-pointing="true"] .pdx-co-orb {
+    width: 56px !important;
+    height: 56px !important;
+    min-width: 56px !important;
+    min-height: 56px !important;
+    max-width: 56px !important;
+    max-height: 56px !important;
+    flex-basis: 56px;
+  }
+  #pdx-compass-overlay[data-compass-arrival="true"] .pdx-co-orb-wrap::after {
+    width: 68px;
+    height: 68px;
+    margin-left: -34px;
+  }
+  #pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"])[data-compass-pointing="true"] .pdx-co-orb::before,
+  #pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb::before {
+    inset: -42%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+#pdx-compass-overlay#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb-wrap,
+#pdx-compass-overlay#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb,
+#pdx-compass-overlay#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb *,
+#pdx-compass-overlay#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb *::before,
+#pdx-compass-overlay#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb::before,
+#pdx-compass-overlay#pdx-compass-overlay[data-compass-arrival="true"] .pdx-co-orb-wrap::after,
+#pdx-compass-overlay#pdx-compass-overlay[data-compass-pointing="true"] .pdx-co-orb {
+  animation: none !important;
+}
+#pdx-compass-overlay#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb::before {
+  opacity: 0.9;
+  transform: none;
+}
+#pdx-compass-overlay#pdx-compass-overlay:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb .pdx-co-stars i {
+  opacity: 0.85;
+  transform: none;
+}
+#pdx-compass-overlay#pdx-compass-overlay[data-compass-arrival="true"] .pdx-co-orb-wrap::after { display: none; }
+#pdx-compass-overlay#pdx-compass-overlay[data-compass-pointing="true"] .pdx-co-orb .pdx-co-rose { transition: none !important; }
+
+}
+#pdx-compass-overlay#pdx-compass-overlay.pdx-co-reduced-motion:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb-wrap,
+#pdx-compass-overlay#pdx-compass-overlay.pdx-co-reduced-motion:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb,
+#pdx-compass-overlay#pdx-compass-overlay.pdx-co-reduced-motion:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb *,
+#pdx-compass-overlay#pdx-compass-overlay.pdx-co-reduced-motion:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb *::before,
+#pdx-compass-overlay#pdx-compass-overlay.pdx-co-reduced-motion:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb::before,
+#pdx-compass-overlay#pdx-compass-overlay.pdx-co-reduced-motion[data-compass-arrival="true"] .pdx-co-orb-wrap::after,
+#pdx-compass-overlay#pdx-compass-overlay.pdx-co-reduced-motion[data-compass-pointing="true"] .pdx-co-orb {
+  animation: none !important;
+}
+#pdx-compass-overlay#pdx-compass-overlay.pdx-co-reduced-motion:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb::before {
+  opacity: 0.9;
+  transform: none;
+}
+#pdx-compass-overlay#pdx-compass-overlay.pdx-co-reduced-motion:not([data-compass-settled="true"]):is([data-orb-state="thinking"],[data-orb-state="talking"],[data-state="thinking"],[data-state="speaking"],[data-compass-guided="active"][data-compass-pointing="true"]) .pdx-co-orb .pdx-co-stars i {
+  opacity: 0.85;
+  transform: none;
+}
+#pdx-compass-overlay#pdx-compass-overlay.pdx-co-reduced-motion[data-compass-arrival="true"] .pdx-co-orb-wrap::after { display: none; }
+#pdx-compass-overlay#pdx-compass-overlay.pdx-co-reduced-motion[data-compass-pointing="true"] .pdx-co-orb .pdx-co-rose { transition: none !important; }
+
+
+#pdx-compass-overlay .pdx-co-orb { isolation: isolate; }
+#pdx-compass-overlay#pdx-compass-overlay[data-compass-pointing="true"] .pdx-co-orb .pdx-co-rose { scale: 1.3; }
+
+/* Never duplicate the floating karaoke bubble while the top karaoke strip is visible */
+body:has(#pdx-compass-glimpse:not([hidden])) #pdx-compass-karaoke { display: none !important; }
+
+/* ══ Items 3 + 10 (Colt, Dec 31 2026 videos): obvious Minimize, labeled Pause / Resume, ack line ══ */
+#pdx-compass-overlay .pdx-co-minimize {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 40px;
+  padding: 0.45rem 0.95rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  border: 2px solid #f5c542;
+  background: rgba(245, 197, 66, 0.2);
+  color: #fff3c4;
+  border-radius: 10px;
+}
+#pdx-compass-overlay .pdx-co-minimize .pdx-co-minimize-ico { font-size: 1.2rem; line-height: 0.6; }
+#pdx-compass-overlay .pdx-co-playback {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 36px;
+}
+#pdx-compass-overlay .pdx-co-playback .pdx-co-playback-ico,
+#pdx-compass-overlay .pdx-co-playback .pdx-co-playback-ico svg { width: 16px; height: 16px; display: inline-flex; }
+#pdx-compass-overlay .pdx-co-playback.is-paused,
+.pdx-co-dockbtn[data-dock="playback"].is-paused {
+  border-color: rgba(245, 197, 66, 0.9);
+  background: rgba(245, 197, 66, 0.22);
+  color: #fef08a;
+}
+#pdx-compass-overlay .pdx-co-msg-ack { opacity: 0.78; font-style: italic; }
+
+/* ── Batch C (item 2, Colt Dec 31 videos): compact Compass panel ───────────
+   One-row input at rest; while typing it grows upward as an overlay over the
+   log. Controls sit in one compact row; help + budget lines move out of the
+   way into a small "More" disclosure. Small emblem at the top of the panel. */
+#pdx-compass-overlay .pdx-co-head-emblem {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 1.5px rgba(245, 197, 66, 0.7), 0 2px 8px rgba(0, 0, 0, 0.45);
+  margin-right: 0.35rem;
+}
+#pdx-compass-overlay .pdx-co-head-emblem img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#pdx-compass-overlay .pdx-co-chat .pdx-co-card-head { display: flex; align-items: center; }
+#pdx-compass-overlay .pdx-co-chat .pdx-co-form { position: relative; }
+#pdx-compass-overlay .pdx-co-chat .pdx-co-form .pdx-co-input,
+#pdx-compass-overlay .pdx-co-input {
+  min-height: 2.6rem;
+  transition: height 120ms ease;
+}
+#pdx-compass-overlay .pdx-co-chat .pdx-co-form.is-typing .pdx-co-input.is-grown {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  margin-bottom: 0.35rem;
+  z-index: 6;
+  width: 100%;
+  box-shadow: 0 -10px 24px rgba(0, 0, 0, 0.55);
+  background: #0b1628;
+}
+@media (max-width: 520px) {
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-form .pdx-co-input { min-height: 2.6rem; }
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-livebar {
+    flex-wrap: nowrap;
+    gap: 0.3rem;
+    margin-top: 0.35rem;
+    padding-top: 0.35rem;
+    overflow-x: auto;
+  }
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-livebar .pdx-co-btn,
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-livebar .pdx-co-minimize {
+    padding: 0.3rem 0.5rem;
+    font-size: 0.78rem;
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-livebar .pdx-co-status { min-width: 0; flex: 0 1 auto; font-size: 0.74rem; }
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-form .pdx-co-btn-sm { min-height: 2.4rem; }
+}
+#pdx-compass-overlay .pdx-co-more { flex: 0 0 auto; }
+#pdx-compass-overlay .pdx-co-more > summary {
+  list-style: none;
+  cursor: pointer;
+  font-size: 0.74rem;
+  color: #93a6c9;
+  padding: 0.2rem 0.4rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+#pdx-compass-overlay .pdx-co-more > summary::-webkit-details-marker { display: none; }
+#pdx-compass-overlay .pdx-co-more-body {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 2.6rem;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 10px;
+  background: #0b1628;
+  border: 1px solid rgba(245, 197, 66, 0.45);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+  max-width: calc(100% - 1.2rem);
+}
+#pdx-compass-overlay .pdx-co-more-body .pdx-co-budget { flex-basis: auto; }
+/* Batch C: the resting one-row input shows the placeholder on one line. */
+#pdx-compass-overlay .pdx-co-chat .pdx-co-form .pdx-co-input:not(.is-grown) { padding-top: 0.55rem; padding-bottom: 0.55rem; }
+#pdx-compass-overlay .pdx-co-chat .pdx-co-form .pdx-co-input:not(.is-grown)::placeholder { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 520px) {
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-form .pdx-co-input:not(.is-grown)::placeholder { font-size: 0.8rem; }
+}
+
+/* Batch C follow-up: in the compact control row the status ("Ready") was
+   shrunk to ~17px and its text painted over the Minimize button. Keep the
+   status at its natural width and let the row scroll sideways if needed. */
+#pdx-compass-overlay .pdx-co-chat .pdx-co-livebar .pdx-co-status {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  margin-right: 0.25rem;
+}
+@media (max-width: 420px) {
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-livebar { gap: 0.22rem; }
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-livebar .pdx-co-btn,
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-livebar .pdx-co-minimize { padding-left: 0.38rem; padding-right: 0.38rem; font-size: 0.74rem; }
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-livebar .pdx-co-status { font-size: 0.7rem; margin-right: 0.1rem; }
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-livebar .pdx-co-more > summary { padding: 0.2rem 0.32rem; }
 }

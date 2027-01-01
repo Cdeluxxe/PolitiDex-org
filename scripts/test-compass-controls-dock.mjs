@@ -197,8 +197,11 @@ if (!playwright) {
         };
       });
       check(vp.label + ": Compass chat opens from the bottom-right Compass", open.mode === "chat", JSON.stringify(open));
-      check(vp.label + ": with chat open the dock pill stays in the bottom half, not the top-right",
-        open.dockVisible && open.dockTop > open.vh / 2, JSON.stringify(open));
+      // Batch C (item 2): the compact chat panel carries Minimize / Pause /
+      // End session itself, and the parked corner pill sat on top of that row,
+      // so the pill now steps aside while the chat is open.
+      check(vp.label + ": with chat open the dock pill steps aside (the panel has its own controls)",
+        !open.dockVisible, JSON.stringify(open));
       check(vp.label + ": Compass modal header has no Write only and shows Tutorial on visit 1",
         !open.writeOnly && open.tutorial === "Tutorial" && open.tutorialVisible && open.visits === "1", JSON.stringify(open));
       check(vp.label + ": Eye strip does not say Compass lines and does not overlap the Compass modal",

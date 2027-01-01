@@ -61,9 +61,19 @@ check("accessible unread label", js.includes("'Compass answered — 1 unread rep
 {
   const hr = js.slice(js.indexOf("  function handleResult(res, spoken) {"));
   const body = hr.slice(0, hr.indexOf("\n  }\n"));
-  const exits = (body.match(/return;/g) || []).length;
+  const lines = body.split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("//"));
+  // Every early return, and the final fall-through, must finish the turn immediately before exiting.
+  const returnIndexes = lines.flatMap((l, i) => (l.includes("return;") ? [i] : []));
+  const earlyExitsFinish = returnIndexes.every((i) => lines[i] === "return;" && lines[i - 1] === "finishCompassTurnForResult(res);");
+  const finalFinishes = lines[lines.length - 1] === "finishCompassTurnForResult(res);";
+  const exits = returnIndexes.length;
   const finished = (body.match(/finishCompassTurnForResult\(res\);/g) || []).length;
-  check("every handleResult exit (including !res) marks the turn finished", exits + 1 === finished && /if \(!res\) \{ setState\('idle'\); finishCompassTurnForResult\(res\); return; \}/.test(body), "returns=" + exits + " finished=" + finished);
+  const emptyStart = body.indexOf("if (!res) {");
+  const emptyBlock = emptyStart >= 0 ? body.slice(emptyStart, body.indexOf("return;", emptyStart) + 7) : "";
+  const emptyStopsAck = emptyBlock.includes("stopTurnAck();") && emptyBlock.includes("setState('idle');") && /finishCompassTurnForResult\(res\);\s*return;/.test(emptyBlock);
+  check("every handleResult exit (including !res) marks the turn finished",
+    exits >= 3 && exits + 1 === finished && earlyExitsFinish && finalFinishes && emptyStopsAck,
+    "returns=" + exits + " finished=" + finished);
 }
 check("client navigation reply raises the unread alert", /appendMessage\('compass', nav\.reply\);\n\s*noteCompassClientReply\(nav\.reply\);/.test(js));
 check("page-nav fallback reply raises the unread alert", /appendMessage\('compass', fb\.reply\);\n\s*noteCompassClientReply\(fb\.reply\);/.test(js));
@@ -150,6 +160,7 @@ console.log("4. One welcome modal at a time + dock controls clear of 'Not right 
       showFollowup() { log.push("followup"); },
       releaseWelcomeHold() { c.hold = false; log.push("release"); },
       showAskCompassLink() { log.push("ask"); },
+      emblemOut: false, guidedAnswerRunning: () => false, returnPointingEmblemHome() { log.push("emblem home"); },
       welcomeExtrasDone: false,
       returningAtLoad: !!opts.lapsed,
       VISIT_KIND: opts.lapsed ? "lapsed" : "first",

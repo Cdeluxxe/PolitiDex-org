@@ -33,7 +33,8 @@ const index = resolver.defaultCompassEntityIndex();
 // ── 1. Index vs repo data ──────────────────────────────────────────────────
 console.log("Entity index vs repo data");
 const peopleCount = Object.keys(share.people || {}).length;
-check("indexes every profiled official in db/share-index.json (" + peopleCount + ")", index.people.length === peopleCount && peopleCount > 9000, index.people.length + " vs " + peopleCount);
+const judgeCount = Object.keys(JSON.parse(read("netlify/lib/compass-judicial-roster.json")).judges || {}).length;
+check("indexes every profiled official in db/share-index.json (" + peopleCount + ") plus the judicial roster (" + judgeCount + ")", index.people.length === peopleCount + judgeCount && peopleCount > 9000 && judgeCount > 0, index.people.length + " vs " + (peopleCount + judgeCount));
 globalThis.window = {};
 (0, eval)(read("bill-search-index.js"));
 const searchRows = (globalThis.window.PDX_BILL_SEARCH || []).map((r) => r.slice(0, 3));
@@ -129,18 +130,34 @@ for (const q of [
   "What did Ro Khanna vote on H.R. 8035?",
   "Take me to where I can set my stances",
   "Tell me about the Laken Riley Act",
-  "Bernie Sanders",
   "take me to my profile",
   "show me the bills page",
 ]) {
   const a = await ask(q);
   check(JSON.stringify(q) + " goes to the AI backend", a.ai && !a.r?.entity_jump, JSON.stringify({ ai: a.ai, route: a.route, ej: a.r?.entity_jump }));
 }
+
+{
+  // A bare politician name opens that profile without spending an AI call (1b282278).
+  const a = await ask("Bernie Sanders");
+  const ej = a.r?.entity_jump;
+  check('"Bernie Sanders" opens his profile without the AI backend',
+    !a.ai && a.route === "/p/sanders" && ej && ej.status === "match" && ej.kind === "person",
+    JSON.stringify({ ai: a.ai, route: a.route, ej }));
+}
 {
   // Compare + topic jumps: a politician + issue question now opens that stance row.
   const q = "Where does Bernie Sanders stand on healthcare?";
   const a = await ask(q);
-  check(JSON.stringify(q) + " opens /p/sanders?topic=healthcare#stances", a.route === "/p/sanders?topic=healthcare#stances" && !a.ai, JSON.stringify({ ai: a.ai, route: a.route, ej: a.r?.entity_jump }));
+  const reply = String(a.r?.reply || "");
+  const answered = a.route === "/p/sanders" && !a.route.includes("?topic=") && Boolean(a.r?.stage_directions?.guided_answer?.steps?.length) && !a.ai && a.r?.direct_answer === true && /Bernie Sanders on health ?care: \S/.test(reply) &&
+    /Word vs Action/.test(reply) && /\d+% \(|not yet tested/.test(reply) && /\]\(\/p\/sanders\?topic=healthcare#stances\)/.test(reply);
+  check(JSON.stringify(q) + " is answered in chat with his stance, the score and a link to /p/sanders?topic=healthcare#stances", answered, JSON.stringify({ ai: a.ai, route: a.route, reply }));
+}
+{
+  const q = "Show me Bernie Sanders' stance on healthcare";
+  const a = await ask(q);
+  check(JSON.stringify(q) + " still opens /p/sanders?topic=healthcare#stances", a.route === "/p/sanders?topic=healthcare#stances" && !a.ai, JSON.stringify({ ai: a.ai, route: a.route, ej: a.r?.entity_jump }));
 }
 {
   const before = modelCalls;
