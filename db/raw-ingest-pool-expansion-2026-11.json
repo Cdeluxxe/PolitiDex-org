@@ -4,7 +4,7 @@
  "summary": {
   "new_politicians": 836,
   "newly_elected": 88,
-  "new_pages": 1814,
+  "new_pages": 1813,
   "new_issue_pairs": 3325,
   "existing_pages_with_extra_pairs": 153,
   "existing_extra_pairs": 475,
@@ -25655,8 +25655,11 @@
      "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-media-press-releases-rep-ansari-and-bipartisan-coalition-int",
-     "url": "https://ansari.house.gov/media/press-releases/rep-ansari-and-bipartisan-coalition-introduce-the-international-ai-safety-act"
+     "source_id": "pool-media-press-releases-ansari-calls-on-congressional-leadershi",
+     "url": "https://ansari.house.gov/media/press-releases/ansari-calls-on-congressional-leadership-to-close-critical-ai-security-gaps-in-fy2027-defense-bill",
+     "issue_pairs": [
+      "military_cyber_ai"
+     ]
     },
     {
      "politician_id": "yassamin_ansari",
@@ -25666,15 +25669,6 @@
      "source_tier": 1,
      "source_id": "pool-media-press-releases-ansari-votes-no-on-funding-bill-that-co",
      "url": "https://ansari.house.gov/media/press-releases/ansari-votes-no-on-funding-bill-that-continues-trumps-unpopular-reckless-war-in-iran"
-    },
-    {
-     "politician_id": "yassamin_ansari",
-     "topic": "military_cyber_ai",
-     "source_type": "official press release",
-     "source_class": "curated_page",
-     "source_tier": 1,
-     "source_id": "pool-media-press-releases-ansari-calls-on-congressional-leadershi",
-     "url": "https://ansari.house.gov/media/press-releases/ansari-calls-on-congressional-leadership-to-close-critical-ai-security-gaps-in-fy2027-defense-bill"
     }
    ]
   },

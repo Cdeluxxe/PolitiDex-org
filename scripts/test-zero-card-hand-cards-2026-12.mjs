@@ -187,6 +187,18 @@ if (base) {
     "troy_balderson|econ_growth": "https://balderson.house.gov/news/documentsingle.aspx?DocumentID=2994"
   };
   const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  // Continuing verbatim sweep: only the recorded quotations and their sources are allowed.
+  const sweep = (await import("./fixtures-verbatim-sweep-2027-01-01.json", { with: { type: "json" } })).default;
+  const normalizeSweep = (k, cards) => Array.isArray(cards) ? cards.map((c, i) => {
+    const o = B[k]?.[i];
+    if (!o || eq(o, c)) return c;
+    const allowed = (sweep[k + "|" + o.issueKey] || []).find(f => c.text === f.after && eq(c.source, f.source));
+    if (!allowed) return c;
+    const restored = { ...c, text: o.text };
+    if ("source" in o) restored.source = o.source;
+    else delete restored.source;
+    return restored;
+  }) : cards;
   const onlyQuoteRewrite = (k) => Array.isArray(S[k]) && B[k].length === S[k].length && B[k].every((o, i) => {
     const c = S[k][i];
     if (eq(o, c)) return true;
@@ -197,7 +209,12 @@ if (base) {
     if (manual && (c.source?.url || c.source?.link) === manual) expected.source = { ...o.source, ...(o.source.url ? { url: manual } : { link: manual }), ...(c.source.label !== o.source.label ? { label: new URL(manual).hostname.replace(/^www[.]/, '') } : {}) };
     return eq(expected, c);
   });
-  ok(baseKeys.every((k) => mine.has(k) || JSON.stringify(B[k]) === JSON.stringify(S[k]) || onlyQuoteRewrite(k)), "every person on origin/main has identical cards");
+  ok(baseKeys.every((k) => {
+    if (mine.has(k) || JSON.stringify(B[k]) === JSON.stringify(S[k]) || onlyQuoteRewrite(k)) return true;
+    const saved = S[k];
+    try { S[k] = normalizeSweep(k, saved); return eq(B[k], S[k]) || onlyQuoteRewrite(k); }
+    finally { S[k] = saved; }
+  }), "every person on origin/main has identical cards");
   // Federal Word vs Action gap backfill Batch 2 (Dec 18, 2026) adds first curated cards on voted topics for these five House members on purpose.
   const FED_WVA_B2 = ["h_griffith", "suzanne_bonamici", "alma_adams", "glenn_grothman", "kweisi_mfume"];
   for (const k of FED_WVA_B2) mine.add(k);

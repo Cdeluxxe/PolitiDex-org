@@ -6246,7 +6246,7 @@
         ] },
       // ── Speaker Mike Johnson × Wave 2 Massie-overlap stance sweep (Dec 25, 2026) ──
       { topic:'Religious Liberty Focus', icon:'⛪', pos:'support', issueKey:'religious_liberty', issueStance:'support',
-        text:'A former constitutional law litigator who has “long argued that the Johnson Amendment is unconstitutional,” welcoming an IRS consent judgment to restore churches\' right “to speak freely without losing their tax-exempt status.”',
+        text:'"As a former constitutional law litigator, I – along with many of my former colleagues – have long argued that the Johnson Amendment is unconstitutional."',
         evidence:'Speaker\'s op-ed, “The True Meaning of The Separation of Church and State,” Jul. 12, 2025.',
         source:{label:'speaker.gov', url:'https://www.speaker.gov/2025/07/12/speaker-johnson-op-ed-the-true-meaning-of-the-separation-of-church-and-state/'},
         sources:[
@@ -12795,7 +12795,7 @@
     jonah_johnson: [ // Jonah Johnson
       { topic:'Housing Affordability', icon:'🏗', pos:'support', issueKey:'housing_build', issueStance:'support', text:'Campaigned on a commitment to lower the cost of living and expand housing.' },
       { topic:'Transparency & Accountability', icon:'🔍', pos:'support', issueKey:'gov_transparency', issueStance:'support', text:'Campaigned on a commitment to defend parental rights and local control.' },
-      { topic:'Parental Rights in Schools', icon:'👪', pos:'support', issueKey:'edu_parental', issueStance:'support', text:'Pledges to keep parents as primary decision-makers and demand school transparency.', source:{label:'Jonah for Utah', url:'https://jonahforutah.com/'} },
+      { topic:'Parental Rights in Schools', icon:'👪', pos:'support', issueKey:'edu_parental', issueStance:'support', text:'"I believe parents, not government institutions, are best positioned to guide their children\'s upbringing, values, and development."', source:{label:'Jonah for Utah', url:'https://jonahforutah.com/'} },
       { topic:'Cost of Living', icon:'🛒', pos:'support', issueKey:'cost_living', issueStance:'support', text:'"I believe lowering the cost of living starts with restoring a clear path to homeownership."', source:{label:'Jonah for Utah', url:'https://jonahforutah.com/'} },
       { topic:'Small Business', icon:'🏪', pos:'support', issueKey:'econ_smallbiz', issueStance:'support', text:'Runs on supporting small business and reducing regulation.', source:{label:'Jonah for Utah', url:'https://jonahforutah.com/'} },
     ],
@@ -14605,7 +14605,7 @@
         detail:'Campaign claim, not a vote — Stinnett for Senate — Medicare for All (campaign site).', source:{label:'Stinnett for Senate — Medicare for All (campaign site)', url:'https://www.stinnettforsenate.org/main-ideas/medicare-for-all'} },
       { topic:'Codify Roe', icon:'✊', pos:'support', issueKey:'pro_choice', issueStance:'support', claim:'campaign', text:'Will utterly oppose making abortion illegal.',
         detail:'Campaign claim, not a vote — Stinnett for Senate — Codify Roe (campaign site).', source:{label:'Stinnett for Senate — Codify Roe (campaign site)', url:'https://www.stinnettforsenate.org/main-ideas/codify-roe'} },
-      { topic:'A Living Wage', icon:'🛠', pos:'support', issueKey:'econ_workers', issueStance:'support', claim:'campaign', text:'Would tie the federal minimum wage to the MIT Living Wage Calculator for a single adult with no children.',
+      { topic:'A Living Wage', icon:'🛠', pos:'support', issueKey:'econ_workers', issueStance:'support', claim:'campaign', text:'"I propose we tie the federal minimum wage to the MIT Living Wage Calculator set to single adult with no kids."',
         detail:'Campaign claim, not a vote — Stinnett for Senate — Living Wage (campaign site).', source:{label:'Stinnett for Senate — Living Wage (campaign site)', url:'https://www.stinnettforsenate.org/main-ideas/living-wage'} },
       { topic:'Energy & Climate', icon:'🌱', pos:'support', issueKey:'climate_action', issueStance:'support', claim:'campaign', text:'Wants investment in energy infrastructure, saying fossil fuels are accelerating climate change.',
         detail:'Campaign claim, not a vote — Ballotpedia Candidate Connection survey (archived).', source:{label:'Ballotpedia Candidate Connection survey (archived)', url:'https://web.archive.org/web/20260820144327/https://ballotpedia.org/Curtis_Stinnett'} },
@@ -20203,7 +20203,7 @@
     // and is marked claim:'campaign' (a stated position, not a vote). Nothing is inferred from party.
     nicholas_begich: [ // Nicholas J. Begich III — U.S. Representative (AK-AL); zero-stance backfill Batch 2 (Dec 17, 2026), own official page or release
       { topic:"Faster Permits & Reviews", icon:"⏱", pos:"support", issueKey:"permitting_reform", issueStance:"support", claim:'campaign',
-        text:"In his Dec. 1, 2026 statement on House passage of a federal permitting overhaul, he said “comprehensive permitting reform is paramount to unlocking Alaska’s resource potential” and “If we can’t permit it, we can’t build it.”",
+        text:"\"Since coming to Congress, I have made clear that comprehensive permitting reform is paramount to unlocking Alaska's resource potential and strengthening America's critical mineral supply chain.\"",
         detail:"Campaign claim, not a vote — begich.house.gov — official press release, 2026-12-01.",
         source:{label:"begich.house.gov — official press release, 2026-12-01", url:"https://begich.house.gov/media/press-releases/congressman-begich-votes-pass-landmark-permitting-reform-legislation"},
         sources:[
@@ -20425,9 +20425,9 @@
     // and is marked claim:'campaign' (a stated position, not a vote). Nothing is inferred from party.
     yassamin_ansari: [ // Yassamin Ansari — U.S. Representative (AZ-03); zero-stance backfill Batch 3 (Dec 17, 2026), own official release
       { topic:"AI Safety & Guardrails", icon:"🤖", pos:"support", issueKey:"ai_regulation", issueStance:"support", claim:'campaign',
-        text:"Introducing the International AI Safety Act on Dec. 14, 2026, she said: “We are at a watershed moment for artificial intelligence. As this technology continues to rapidly advance, we must strengthen safety guardrails to keep pace and prevent its development from posing an existential threat to humanity.”",
+        text:"\"I write to urge you to seize this pivotal opportunity to fortify our nation's frontier artificial intelligence (AI) security and serve the mission effectiveness of the Department.\"",
         detail:"Campaign claim, not a vote — ansari.house.gov — official press release, 2026-12-14.",
-        source:{label:"ansari.house.gov — official press release, 2026-12-14", url:"https://ansari.house.gov/media/press-releases/rep-ansari-and-bipartisan-coalition-introduce-the-international-ai-safety-act"},
+        source:{"label":"ansari.house.gov","url":"https://ansari.house.gov/media/press-releases/ansari-calls-on-congressional-leadership-to-close-critical-ai-security-gaps-in-fy2027-defense-bill"},
         sources:[
           { type:"official press release", label:"ansari.house.gov — official press release, 2026-12-14", date:"2026-12-14", link:"https://ansari.house.gov/media/press-releases/rep-ansari-and-bipartisan-coalition-introduce-the-international-ai-safety-act", excerpt:"\"We are at a watershed moment for artificial intelligence. As this technology continues to rapidly advance, we must strengthen safety guardrails to keep pace and prevent its development from posing an existential threat to humanity.\"" },
         ] },
@@ -22925,7 +22925,7 @@
           { type:"official House issues page", label:"yakym.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://yakym.house.gov/issues/helping-hoosier-farmers", excerpt:"\"Agriculture is vital to Indiana's economy, a more than $31 billion industry that accounts for nearly 200,000 jobs here in the Hoosier State. We grow some of the best product anywhere in the world right here in Indiana's Second District. I am focused on farms and fighting for the families who run them.\"" },
         ] },
       { topic:"Cutting Federal Red Tape & Regulation", icon:"📋", pos:"oppose", issueKey:"gov_regulation", issueStance:"oppose", claim:'campaign',
-        text:"On his official Cutting Red Tape issues page, he writes: \"Every rule and regulation comes with a price tag, and Hoosiers are the ones left on the hook to pay it. So I've rolled up my sleeves and gone to work cutting the red tape that increases costs for families and keeps Hoosier businesses from growing, hiring, and thriving.\"",
+        text:"\"Every rule and regulation comes with a price tag, and Hoosiers are the ones left on the hook to pay it. So I've rolled up my sleeves and gone to work cutting the red tape that increases costs for families and keeps Hoosier businesses from growing, hiring, and thriving.\"",
         detail:"Campaign claim, not a vote — yakym.house.gov — official issue page, read 2026-12-18.",
         source:{label:"yakym.house.gov — official issue page, read 2026-12-18", url:"https://yakym.house.gov/issues/cutting-red-tape"},
         sources:[
