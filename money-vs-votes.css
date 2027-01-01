@@ -1,0 +1,387 @@
+/* ==========================================================================
+   money-vs-votes.css — Money vs. Votes (distinct teal accent, separate from
+   Word vs Action's five-tier verdict palette)
+   ========================================================================== */
+:root {
+  --mvv-accent: #2dd4bf;
+  --mvv-accent-strong: #14b8a6;
+  --mvv-bg: rgba(15, 118, 110, 0.14);
+  --mvv-bg-soft: rgba(20, 184, 166, 0.08);
+  --mvv-border: rgba(45, 212, 191, 0.36);
+  --mvv-border-soft: rgba(45, 212, 191, 0.22);
+  --mvv-text: #e6fffa;
+  --mvv-muted: #99d5cc;
+  --mvv-panel: #0d1624;
+  --mvv-panel-border: rgba(148, 163, 184, 0.22);
+}
+
+/* ── Profile Header Second Badge (beside Word vs Action) ───────────────── */
+.pdxmvv-hdr-badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.14rem;
+  margin-top: 0.45rem;
+  padding: 0.42rem 0.78rem;
+  border-radius: 10px;
+  background: var(--mvv-bg);
+  border: 1.5px solid var(--mvv-border);
+  color: var(--mvv-text);
+  font-family: 'Barlow', system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+.pdxmvv-hdr-badge:hover {
+  background: rgba(15, 118, 110, 0.24);
+  border-color: var(--mvv-accent);
+  transform: translateY(-1px);
+}
+.pdxmvv-hdr-kicker {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mvv-accent);
+}
+.pdxmvv-hdr-val {
+  font-family: 'Bebas Neue', 'Barlow Condensed', sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.03em;
+  line-height: 1.05;
+  color: #f0fdfa;
+}
+.pdxmvv-hdr-sub {
+  font-size: 0.72rem;
+  color: var(--mvv-muted);
+}
+.pdxmvv-hdr-badge.is-nodata {
+  background: rgba(100, 116, 139, 0.14);
+  border-color: rgba(148, 163, 184, 0.32);
+}
+.pdxmvv-hdr-badge.is-nodata .pdxmvv-hdr-kicker { color: #cbd5e1; }
+.pdxmvv-hdr-badge.is-nodata .pdxmvv-hdr-val { font-size: 0.88rem; font-family: 'Barlow', sans-serif; font-weight: 600; color: #cbd5e1; }
+
+/* ── Topic Row Money Icon (on .pdxtree-leaf) ───────────────────────────── */
+.pdxmvv-topic-ico {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  margin-left: 0.38rem;
+  padding: 0.1rem 0.42rem;
+  border-radius: 999px;
+  background: var(--mvv-bg);
+  border: 1px solid var(--mvv-border);
+  color: var(--mvv-accent);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  vertical-align: middle;
+}
+.pdxmvv-topic-ico:hover {
+  background: rgba(20, 184, 166, 0.24);
+  border-color: var(--mvv-accent);
+  color: #f0fdfa;
+}
+
+/* ── Main Section Container (Profile, Topic, Bill) ─────────────────────── */
+.pdxmvv-sec {
+  margin: 1.25rem 0;
+  padding: 1.15rem 1.2rem;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(13, 28, 38, 0.94), rgba(11, 20, 34, 0.96));
+  border: 1px solid var(--mvv-border);
+  color: #e2e8f0;
+  font-family: 'Barlow', system-ui, sans-serif;
+}
+.pdxmvv-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--mvv-border-soft);
+}
+.pdxmvv-eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mvv-accent);
+}
+.pdxmvv-title {
+  margin: 0.15rem 0 0;
+  font-family: 'Bebas Neue', 'Barlow Condensed', sans-serif;
+  font-size: 1.55rem;
+  letter-spacing: 0.03em;
+  color: #f8fafc;
+}
+.pdxmvv-lead {
+  margin: 0.25rem 0 0;
+  font-size: 0.88rem;
+  color: #cbd5e1;
+  max-width: 68ch;
+  line-height: 1.45;
+}
+.pdxmvv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+.pdxmvv-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  background: var(--mvv-bg);
+  border: 1px solid var(--mvv-border);
+  color: var(--mvv-text);
+  font-family: 'Barlow', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+.pdxmvv-btn:hover {
+  background: rgba(20, 184, 166, 0.24);
+  border-color: var(--mvv-accent);
+}
+
+/* ── Stat Strip ────────────────────────────────────────────────────────── */
+.pdxmvv-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+.pdxmvv-stat {
+  padding: 0.65rem 0.8rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+.pdxmvv-stat-k {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+.pdxmvv-stat-v {
+  margin-top: 0.18rem;
+  font-family: 'Bebas Neue', 'Barlow Condensed', sans-serif;
+  font-size: 1.45rem;
+  color: var(--mvv-accent);
+  line-height: 1.1;
+}
+.pdxmvv-stat-s {
+  margin-top: 0.15rem;
+  font-size: 0.76rem;
+  color: #cbd5e1;
+}
+
+/* ── Subheadings & Filter Bar ──────────────────────────────────────────── */
+.pdxmvv-subh {
+  margin: 1rem 0 0.5rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #99d5cc;
+}
+.pdxmvv-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0.75rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  background: var(--mvv-bg-soft);
+  border: 1px solid var(--mvv-border-soft);
+  font-size: 0.82rem;
+}
+
+/* ── Top Donors Grid ───────────────────────────────────────────────────── */
+.pdxmvv-donors {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pdxmvv-donor {
+  padding: 0.55rem 0.7rem;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  font-size: 0.82rem;
+}
+.pdxmvv-donor-n { font-weight: 600; color: #f1f5f9; }
+.pdxmvv-donor-m { margin-top: 0.18rem; color: #94a3b8; font-size: 0.75rem; display: flex; justify-content: space-between; gap: 0.4rem; }
+.pdxmvv-donor-a { color: var(--mvv-accent); font-weight: 700; }
+
+/* ── Vote-by-Vote Cards ────────────────────────────────────────────────── */
+.pdxmvv-votes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pdxmvv-vote {
+  padding: 0.75rem 0.85rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+.pdxmvv-vote.is-matched { border-left: 3px solid var(--mvv-accent); }
+.pdxmvv-vote.is-opposite { border-left: 3px solid #60a5fa; }
+.pdxmvv-vote.is-unscored { border-left: 3px solid #64748b; }
+.pdxmvv-vote-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.pdxmvv-bill-link {
+  color: #f8fafc;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+.pdxmvv-bill-link:hover { color: var(--mvv-accent); text-decoration: underline; }
+.pdxmvv-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.pdxmvv-pill-matched { background: rgba(20, 184, 166, 0.2); color: #5eead4; border: 1px solid rgba(45, 212, 191, 0.4); }
+.pdxmvv-pill-opposite { background: rgba(59, 130, 246, 0.18); color: #93c5fd; border: 1px solid rgba(96, 165, 250, 0.35); }
+.pdxmvv-pill-unscored { background: rgba(100, 116, 139, 0.2); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); }
+.pdxmvv-pill-vote { background: rgba(255, 255, 255, 0.07); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.16); }
+
+.pdxmvv-groups {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.pdxmvv-group {
+  font-size: 0.81rem;
+  color: #cbd5e1;
+  line-height: 1.4;
+}
+.pdxmvv-group a { color: var(--mvv-accent); text-decoration: none; }
+.pdxmvv-group a:hover { text-decoration: underline; }
+.pdxmvv-topics-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+  margin-top: 0.45rem;
+}
+.pdxmvv-topic-chip {
+  font-size: 0.72rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  color: #99d5cc;
+  text-decoration: none;
+}
+.pdxmvv-topic-chip:hover { border-color: var(--mvv-accent); color: #f0fdfa; }
+
+/* ── Member Votes Table (Topic & Bill pages) ───────────────────────────── */
+.pdxmvv-member-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.45rem;
+}
+.pdxmvv-member-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.55rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  color: #e2e8f0;
+  font-size: 0.78rem;
+  text-decoration: none;
+}
+.pdxmvv-member-chip:hover { border-color: var(--mvv-accent); color: #f0fdfa; }
+
+/* ── Compare Cell & Find Your Rep Badge ────────────────────────────────── */
+.pdxmvv-cmp-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.12rem;
+  text-align: center;
+}
+.pdxmvv-cmp-pct {
+  font-family: 'Bebas Neue', 'Barlow Condensed', sans-serif;
+  font-size: 1.2rem;
+  color: var(--mvv-accent);
+  line-height: 1.1;
+}
+.pdxmvv-cmp-sub {
+  font-size: 0.7rem;
+  color: #94a3b8;
+}
+.pdxmvv-rep-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: var(--mvv-bg);
+  border: 1px solid var(--mvv-border);
+  color: var(--mvv-text);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.pdxmvv-rep-badge:hover { border-color: var(--mvv-accent); background: rgba(20, 184, 166, 0.22); }
+.pdxmvv-rep-badge.is-nodata {
+  background: rgba(100, 116, 139, 0.14);
+  border-color: rgba(148, 163, 184, 0.28);
+  color: #cbd5e1;
+}
+
+/* ── Fine Print & Sources ──────────────────────────────────────────────── */
+.pdxmvv-fineprint {
+  margin-top: 0.9rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  font-size: 0.76rem;
+  color: #94a3b8;
+  line-height: 1.5;
+}
+.pdxmvv-fineprint a { color: var(--mvv-accent); text-decoration: none; }
+.pdxmvv-fineprint a:hover { text-decoration: underline; }

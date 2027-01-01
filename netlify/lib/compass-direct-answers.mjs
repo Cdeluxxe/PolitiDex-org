@@ -14,6 +14,7 @@ import { isCompassStanceQuestion, compassPersonTopicRoute, resolveCompassPerson 
 import { buildPersonStanceGuidedPlan, buildJudicialGuidedPlan } from "./compass-guided-answers.mjs";
 import SOURCE_LABELS from "./compass-source-labels.json" with { type: "json" };
 import { buildCompassAipacAnswerTurn } from "./compass-aipac-answers.mjs";
+import { buildCompassMoneyVotesAnswerTurn } from "./compass-money-votes.mjs";
 
 // Questions about a person's stance or record, including ones with no topic.
 const STANCE_ASK_RE =
@@ -170,6 +171,8 @@ export async function buildCompassDirectAnswerTurn(text, opts = {}) {
   try {
     const aipac = buildCompassAipacAnswerTurn(raw);
     if (aipac) return aipac;
+    const mvv = buildCompassMoneyVotesAnswerTurn(raw);
+    if (mvv) return mvv;
   } catch {}
   // Judicial profile questions (judges intentionally have no Word vs Action scores).
   try {
