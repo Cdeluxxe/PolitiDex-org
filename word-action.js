@@ -5728,6 +5728,12 @@
           : 'The roll-call record did not load, so the match cannot be read. That is a loading failure, not an empty file — reload to try again.');
       }
       armBriefDeadline(pid, p);
+      // The formal record can already be painted while the promoted stated
+      // positions are still arriving. That hold must not say the record itself
+      // is still loading.
+      if (!c.warming && briefShaped(pid)) {
+        return gap('Their stated positions have not arrived yet, so the match cannot be read until they do.');
+      }
       return gap(formalHasRecord(pid)
         ? 'Their formal record is on file and still loading — the match cannot be read until it lands.'
         : 'Still loading the roll-call record — the match cannot be read until it lands.');
