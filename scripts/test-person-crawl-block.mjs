@@ -552,7 +552,7 @@ section("6 · the copy walls the block ships under");
   // headline or the meta tags either.
   ok(!/\((R|D|I|L|G)\)/.test(block), "the block carries no party letter");
   ok(!/\((R|D|I|L|G)\)/.test(LEE.html.slice(0, LEE.html.indexOf("</head>"))), "…and the head (title, og, twitter, description) carries none");
-  has(LEE.html, "<title>Mike Lee — U.S. Senator · Utah · PolitiDex</title>", "…the title is office and state only");
+  has(LEE.html, "<title>Mike Lee Voting Record &amp; Positions: Words vs. Votes | PolitiDex</title>", "…the title names the person and their voting record without a score");
 
   // ORDER IS AN ARGUMENT. The formal record is named before Word vs Action,
   // because that is what the file leads with — and Word vs Action is described as
