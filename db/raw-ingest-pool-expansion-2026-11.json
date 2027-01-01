@@ -5,9 +5,9 @@
   "new_politicians": 836,
   "newly_elected": 88,
   "new_pages": 1814,
-  "new_issue_pairs": 3329,
+  "new_issue_pairs": 3325,
   "existing_pages_with_extra_pairs": 153,
-  "existing_extra_pairs": 477,
+  "existing_extra_pairs": 475,
   "newly_elected_federal_with_pairs": 13,
   "tier2_pages": 30,
   "tier2_by_class": {
@@ -2740,6 +2740,15 @@
      "source_tier": 1,
      "source_id": "pool-media-columns-strengthening-nebraskas-manufacturing-future",
      "url": "https://adriansmith.house.gov/media/columns/strengthening-nebraskas-manufacturing-future"
+    },
+    {
+     "politician_id": "adrian_smith",
+     "topic": "health_rural",
+     "source_type": "official issue page",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-media-columns-bringing-healthcare-closer-home-0",
+     "url": "https://adriansmith.house.gov/media/columns/bringing-healthcare-closer-home-0"
     }
    ]
   },
@@ -3169,8 +3178,8 @@
      "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-media-press-releases-congressman-andy-kim-votes-for-addition",
-     "url": "https://kim.house.gov/media/press-releases/congressman-andy-kim-votes-for-additional-gun-violence-prevention-measures"
+     "source_id": "pool-press-release-senator-kim-introduces-legislation-to-increase",
+     "url": "https://www.kim.senate.gov/press_release/senator-kim-introduces-legislation-to-increase-transparency-into-gun-records-and-combat-gun-violence/"
     }
    ]
   },
@@ -8114,14 +8123,13 @@
     },
     {
      "politician_id": "don_bacon",
-     "topic": "strong_defense",
+     "topic": "gov_balance",
      "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
      "source_id": "pool-news",
      "url": "https://bacon.house.gov/news/",
      "issue_pairs": [
-      "gov_balance",
       "israel_support",
       "immig_balance",
       "repro_balance"
@@ -9925,15 +9933,6 @@
    "has_board": true,
    "has_stances": true,
    "sources": [
-    {
-     "politician_id": "gilbert_cisneros",
-     "topic": "econ_smallbiz",
-     "source_type": "official press release",
-     "source_class": "curated_page",
-     "source_tier": 1,
-     "source_id": "pool-media-press-releases-rep-cisneros-and-commissioner-hernandez",
-     "url": "https://cisneros.house.gov/media/press-releases/rep-cisneros-and-commissioner-hernandez-introduce-bill-strengthen-small"
-    },
     {
      "politician_id": "gilbert_cisneros",
      "topic": "veterans",
@@ -12385,11 +12384,11 @@
     {
      "politician_id": "jim_costa",
      "topic": "water",
-     "source_type": "official issue page",
+     "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-issues-water",
-     "url": "https://costa.house.gov/issues/water"
+     "source_id": "pool-media-press-releases-costa-statement-540-million-central-val",
+     "url": "https://costa.house.gov/media/press-releases/costa-statement-540-million-central-valley-water-projects"
     },
     {
      "politician_id": "jim_costa",
@@ -13010,13 +13009,14 @@
    "sources": [
     {
      "politician_id": "jon_atkin",
-     "topic": "gov_transparency",
+     "topic": "back_police",
      "source_type": "campaign issues page",
      "source_class": "curated_page",
      "source_tier": 1,
      "source_id": "pool-page",
      "url": "https://atkin4sheriff.com/",
      "issue_pairs": [
+      "gov_transparency",
       "gov_waste"
      ]
     }
@@ -17116,10 +17116,7 @@
      "source_class": "curated_page",
      "source_tier": 1,
      "source_id": "pool-page",
-     "url": "https://www.ed.gov/",
-     "issue_pairs": [
-      "edu_college_cost"
-     ]
+     "url": "https://www.ed.gov/"
     }
    ]
   },
@@ -19061,15 +19058,6 @@
      "source_tier": 1,
      "source_id": "pool-posts-icymi-budzinski-presses-larry-ellison-on-oracle-va-hea",
      "url": "https://budzinski.house.gov/posts/icymi-budzinski-presses-larry-ellison-on-oracle-va-health-record-failures-and-17-5-billion-cost-increase"
-    },
-    {
-     "politician_id": "nicole_nikki_budzinski",
-     "topic": "farm_programs",
-     "source_type": "official press release",
-     "source_class": "curated_page",
-     "source_tier": 1,
-     "source_id": "pool-posts-budzinski-introduces-bipartisan-bill-to-boost-agricult",
-     "url": "https://budzinski.house.gov/posts/budzinski-introduces-bipartisan-bill-to-boost-agricultural-research-funding"
     }
    ]
   },
@@ -19167,11 +19155,11 @@
     {
      "politician_id": "norma_torres",
      "topic": "veterans",
-     "source_type": "official issue page",
+     "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-issue-veterans",
-     "url": "https://torres.house.gov/issue/veterans"
+     "source_id": "pool-media-center-press-releases-congresswoman-torres-condemns-re",
+     "url": "https://torres.house.gov/media-center/press-releases/congresswoman-torres-condemns-republican-funding-bill-which-places-veterans-servicemembers-and-families-in-jeopardy"
     },
     {
      "politician_id": "norma_torres",
@@ -20464,14 +20452,13 @@
    "sources": [
     {
      "politician_id": "rick_larsen",
-     "topic": "infrastructure",
+     "topic": "transit",
      "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
      "source_id": "pool-page",
      "url": "https://larsen.house.gov/media/press-releases",
      "issue_pairs": [
-      "transit",
       "climate_action",
       "foreign_balance"
      ]
@@ -22324,21 +22311,21 @@
     },
     {
      "politician_id": "scott_perry",
+     "topic": "cut_spending",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-news-documentsingle-aspx",
+     "url": "https://perry.house.gov/news/documentsingle.aspx?DocumentID=403140"
+    },
+    {
+     "politician_id": "scott_perry",
      "topic": "strong_defense",
      "source_type": "official issue page",
      "source_class": "curated_page",
      "source_tier": 1,
      "source_id": "pool-members-p000605",
      "url": "https://clerk.house.gov/members/P000605"
-    },
-    {
-     "politician_id": "scott_perry",
-     "topic": "israel_support",
-     "source_type": "official press release",
-     "source_class": "curated_page",
-     "source_tier": 1,
-     "source_id": "pool-news-documentsingle-aspx",
-     "url": "https://perry.house.gov/news/documentsingle.aspx?DocumentID=402801"
     }
    ]
   },
@@ -23027,19 +23014,19 @@
      "source_class": "curated_page",
      "source_tier": 1,
      "source_id": "pool-about-committees",
-     "url": "https://bice.house.gov/about/committees",
-     "issue_pairs": [
-      "gov_transparency"
-     ]
+     "url": "https://bice.house.gov/about/committees"
     },
     {
      "politician_id": "stephanie_bice",
-     "topic": "cut_spending",
+     "topic": "gov_transparency",
      "source_type": "official issue page",
      "source_class": "curated_page",
      "source_tier": 1,
      "source_id": "pool-issues-budget-and-spending",
-     "url": "https://bice.house.gov/issues/budget-and-spending"
+     "url": "https://bice.house.gov/issues/budget-and-spending",
+     "issue_pairs": [
+      "cut_spending"
+     ]
     },
     {
      "politician_id": "stephanie_bice",
@@ -24357,10 +24344,18 @@
      "source_type": "official press release",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-page",
+     "source_id": "pool-media-press-releases-reps-ritchie-torres-and-mike-lawler-urg",
+     "url": "https://ritchietorres.house.gov/media/press-releases/reps-ritchie-torres-and-mike-lawler-urge-president-joe-biden-to-nominate-abraham-accords-special-envoy"
+    },
+    {
+     "politician_id": "torres",
+     "topic": "housing",
+     "source_type": "official press release",
+     "source_class": "curated_page",
+     "source_tier": 1,
+     "source_id": "pool-media-press-releases",
      "url": "https://ritchietorres.house.gov/media/press-releases",
      "issue_pairs": [
-      "housing",
       "crypto_cbdc",
       "cost_living"
      ]
@@ -25754,7 +25749,6 @@
      "source_id": "pool-page",
      "url": "https://clarke.house.gov/media/press-releases",
      "issue_pairs": [
-      "tech_balance",
       "healthcare",
       "voting_access"
      ]
@@ -26114,7 +26108,8 @@
     "election_integrity"
    ],
    "https://boebert.house.gov/issues/oversight-and-accountability": [
-    "cut_spending"
+    "cut_spending",
+    "privacy_rights"
    ]
   },
   "tom_cole": {
@@ -26227,8 +26222,7 @@
   },
   "massie": {
    "https://massie.house.gov": [
-    "war_powers",
-    "states_federal_power"
+    "war_powers"
    ]
   },
   "omar": {
@@ -26510,7 +26504,6 @@
   "ernst": {
    "https://www.ernst.senate.gov/news/press-releases": [
     "cut_spending",
-    "strong_defense",
     "foreign_balance",
     "rural_ag"
    ]
@@ -26835,7 +26828,6 @@
   },
   "merkley": {
    "https://www.merkley.senate.gov/news/press-releases": [
-    "climate_action",
     "campaign_finance",
     "democracy_balance",
     "housing_build"

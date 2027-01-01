@@ -133,8 +133,8 @@
       text:"Minority Leader since 2022 of a Democratic caucus holding just 6 of 35 seats; a former educator the Boise press once dubbed the Legislature's 'Ironwoman.'",
       source:{ label:"Idaho Capital Sun", url:"https://idahocapitalsun.com/2022/11/30/idaho-democrats-elect-wintrow-to-top-senate-minority-leadership-post/" } },
     { topic:"Health & Judiciary Focus", icon:"🏥", pos:"support", issueKey:"healthcare", issueStance:"support",
-      text:"A Boise Democrat (District 19) who sits on the Health & Welfare and Judiciary & Rules committees, pressing health-access and civil-liberties concerns in a supermajority chamber.",
-      source:{ label:"Ballotpedia", url:"https://ballotpedia.org/Melissa_Wintrow" } },
+      text:"\"I will continue to fight for access to health care, including behavioral health, and fight any attacks on our healthcare system and Medicaid program.\"",
+      source:{"label":"wintrowforidaho.com","url":"https://www.wintrowforidaho.com/priorities/"} },
     { topic:"From Classroom to Capitol", icon:"🍎", pos:"support", issueKey:"public_schools", issueStance:"support",
       text:"A former university educator who served three House terms before the Senate and advocates public-education investment.",
       source:{ label:"Wikipedia", url:"https://en.wikipedia.org/wiki/Melissa_Wintrow" } }
