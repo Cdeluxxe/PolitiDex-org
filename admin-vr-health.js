@@ -100,9 +100,6 @@
     $('vrh-parity').innerHTML = results.length ? '<ul>' + results.map(function (r) {
       var tone = r.status === 'match' ? 'ok' : r.status === 'mismatch' ? 'error' : 'warning';
       var hasDiff = Array.isArray(r.mismatches) && r.mismatches.length > 0;
-      return '<li class="text-xs text-steel-300"><span class="font-700">' + esc(m.field) + (m.count != null ? ' (' + esc(m.count) + ')' : '') + '</span>: stored ' +
-          '<code>' + esc(JSON.stringify(m.stored)) + '</code> · live <code>' + esc(JSON.stringify(m.live)) + '</code></li>';
-      }).join('');
       return '<li class="py-2 border-b border-white/5"><div class="flex flex-wrap items-center gap-2">' + pill(String(r.status).replace(/_/g, ' '), tone) +
         '<span class="font-condensed text-xs font-700 tracking-wide text-steel-300">' + (r.kind === 'exec' ? 'Executive order' : 'Roll call') + ' · ' + esc(r.item) + '</span></div>' +
         (r.note ? '<div class="text-xs text-steel-500 mt-1">' + esc(r.note) + '</div>' : '') +
