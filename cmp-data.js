@@ -39508,9 +39508,13 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // Montana — https://leg.mt.gov/legislator-information/
+ // == Montana Legislature changeover, Jan. 4, 2027 (outgoing member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "duram_mt": {
-  "name": "Neil Duram", "office": "Montana State Representative",
-  "state": "Montana", "district": "HD 1", "candidate": false,
+  "name": "Neil Duram", "office": "Former Montana State Representative",
+  "state": "Montana", "district": "HD 1", "candidate": false, "termEnd": "2027-01-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -39538,9 +39542,13 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (outgoing member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "reksten_mt": {
-  "name": "Linda Reksten", "office": "Montana State Representative",
-  "state": "Montana", "district": "HD 13", "candidate": false,
+  "name": "Linda Reksten", "office": "Former Montana State Representative",
+  "state": "Montana", "district": "HD 13", "candidate": false, "termEnd": "2027-01-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -39556,21 +39564,33 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (chamber move) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "running_wolf_mt": {
-  "name": "Tyson Running Wolf", "office": "Montana State Representative",
-  "state": "Montana", "district": "HD 16", "candidate": false,
+  "name": "Tyson Running Wolf", "office": "Montana State Senator",
+  "state": "Montana", "district": "SD 8", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (outgoing member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "wirth_mt": {
-  "name": "Zack Wirth", "office": "Montana State Representative",
-  "state": "Montana", "district": "HD 17", "candidate": false,
+  "name": "Zack Wirth", "office": "Former Montana State Representative",
+  "state": "Montana", "district": "HD 17", "candidate": false, "termEnd": "2027-01-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (chamber move) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "jones_mt": {
-  "name": "Llew Jones", "office": "Montana State Representative",
-  "state": "Montana", "district": "HD 18", "candidate": false,
+  "name": "Llew Jones", "office": "Montana State Senator",
+  "state": "Montana", "district": "SD 9", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -39586,21 +39606,33 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (outgoing member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "nikolakakos_mt": {
-  "name": "Melissa Nikolakakos", "office": "Montana State Representative",
-  "state": "Montana", "district": "HD 20", "candidate": false,
+  "name": "Melissa Nikolakakos", "office": "Former Montana State Representative",
+  "state": "Montana", "district": "HD 20", "candidate": false, "termEnd": "2027-01-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (outgoing member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "buttrey_mt": {
-  "name": "Ed Buttrey", "office": "Montana State Representative",
-  "state": "Montana", "district": "HD 21", "candidate": false,
+  "name": "Ed Buttrey", "office": "Former Montana State Representative",
+  "state": "Montana", "district": "HD 21", "candidate": false, "termEnd": "2027-01-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (chamber move) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "george_nikolakakos_mt": {
-  "name": "George Nikolakakos", "office": "Montana State Representative",
-  "state": "Montana", "district": "HD 22", "candidate": false,
+  "name": "George Nikolakakos", "office": "Montana State Senator",
+  "state": "Montana", "district": "SD 12", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -39634,9 +39666,13 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (chamber move) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "albus_mt": {
-  "name": "Eric Albus", "office": "Montana State Representative",
-  "state": "Montana", "district": "HD 28", "candidate": false,
+  "name": "Eric Albus", "office": "Montana State Senator",
+  "state": "Montana", "district": "SD 14", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -39658,9 +39694,13 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (outgoing member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "smith_mt": {
-  "name": "Frank J. Smith", "office": "Montana State Representative",
-  "state": "Montana", "district": "HD 31", "candidate": false,
+  "name": "Frank J. Smith", "office": "Former Montana State Representative",
+  "state": "Montana", "district": "HD 31", "candidate": false, "termEnd": "2027-01-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -39688,9 +39728,13 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (chamber move) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "kmetz_mt": {
-  "name": "Greg Kmetz", "office": "Montana State Representative",
-  "state": "Montana", "district": "HD 36", "candidate": false,
+  "name": "Greg Kmetz", "office": "Montana State Senator",
+  "state": "Montana", "district": "SD 18", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -39712,9 +39756,13 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (outgoing member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "bennett_mt": {
-  "name": "Lyn Bennett", "office": "Montana State Representative",
-  "state": "Montana", "district": "HD 4", "candidate": false,
+  "name": "Lyn Bennett", "office": "Former Montana State Representative",
+  "state": "Montana", "district": "HD 4", "candidate": false, "termEnd": "2027-01-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -39772,9 +39820,13 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (outgoing member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "essmann_mt": {
-  "name": "Sherry Essmann", "office": "Montana State Representative",
-  "state": "Montana", "district": "HD 49", "candidate": false,
+  "name": "Sherry Essmann", "office": "Former Montana State Representative",
+  "state": "Montana", "district": "HD 49", "candidate": false, "termEnd": "2027-01-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -39784,9 +39836,13 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (outgoing member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "nicastro_mt": {
-  "name": "Anthony Nicastro", "office": "Montana State Representative",
-  "state": "Montana", "district": "HD 50", "candidate": false,
+  "name": "Anthony Nicastro", "office": "Former Montana State Representative",
+  "state": "Montana", "district": "HD 50", "candidate": false, "termEnd": "2027-01-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -39802,9 +39858,13 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (outgoing member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "nicol_mt": {
-  "name": "Nelly Nicol", "office": "Montana State Representative",
-  "state": "Montana", "district": "HD 53", "candidate": false,
+  "name": "Nelly Nicol", "office": "Former Montana State Representative",
+  "state": "Montana", "district": "HD 53", "candidate": false, "termEnd": "2027-01-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -39826,9 +39886,13 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (chamber move) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "rosenzweig_mt": {
-  "name": "Scott Rosenzweig", "office": "Montana State Representative",
-  "state": "Montana", "district": "HD 57", "candidate": false,
+  "name": "Scott Rosenzweig", "office": "Montana State Senator",
+  "state": "Montana", "district": "SD 29", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -39844,9 +39908,13 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (chamber move) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "regier_mt": {
-  "name": "Amy Regier", "office": "Montana State Representative",
-  "state": "Montana", "district": "HD 6", "candidate": false,
+  "name": "Amy Regier", "office": "Montana State Senator",
+  "state": "Montana", "district": "SD 4", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -39856,9 +39924,13 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (district move: HD 61 to HD 57) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "edwards_mt": {
   "name": "Becky Edwards", "office": "Montana State Representative",
-  "state": "Montana", "district": "HD 61", "candidate": false,
+  "state": "Montana", "district": "HD 57", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -39874,9 +39946,13 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (chamber move) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "kortum_mt": {
-  "name": "Kelly Kortum", "office": "Montana State Representative",
-  "state": "Montana", "district": "HD 64", "candidate": false,
+  "name": "Kelly Kortum", "office": "Montana State Senator",
+  "state": "Montana", "district": "SD 32", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -39898,15 +39974,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (chamber move) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "caleb_hinkle_mt": {
-  "name": "Caleb Hinkle", "office": "Montana State Representative",
-  "state": "Montana", "district": "HD 68", "candidate": false,
+  "name": "Caleb Hinkle", "office": "Montana State Senator",
+  "state": "Montana", "district": "SD 34", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (outgoing member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "walsh_mt": {
-  "name": "Ken Walsh", "office": "Montana State Representative",
-  "state": "Montana", "district": "HD 69", "candidate": false,
+  "name": "Ken Walsh", "office": "Former Montana State Representative",
+  "state": "Montana", "district": "HD 69", "candidate": false, "termEnd": "2027-01-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -39952,9 +40036,13 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (outgoing member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "john_fitzpatrick_mt": {
-  "name": "John Fitzpatrick", "office": "Montana State Representative",
-  "state": "Montana", "district": "HD 76", "candidate": false,
+  "name": "John Fitzpatrick", "office": "Former Montana State Representative",
+  "state": "Montana", "district": "HD 76", "candidate": false, "termEnd": "2027-01-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -39982,15 +40070,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (outgoing member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "romano_mt": {
-  "name": "Melissa Romano", "office": "Montana State Representative",
-  "state": "Montana", "district": "HD 80", "candidate": false,
+  "name": "Melissa Romano", "office": "Former Montana State Representative",
+  "state": "Montana", "district": "HD 80", "candidate": false, "termEnd": "2027-01-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (outgoing member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "caferro_mt": {
-  "name": "Mary Caferro", "office": "Montana State Representative",
-  "state": "Montana", "district": "HD 81", "candidate": false,
+  "name": "Mary Caferro", "office": "Former Montana State Representative",
+  "state": "Montana", "district": "HD 81", "candidate": false, "termEnd": "2027-01-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -40000,27 +40096,43 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (outgoing member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "cohenour_mt": {
-  "name": "Jill Cohenour", "office": "Montana State Representative",
-  "state": "Montana", "district": "HD 83", "candidate": false,
+  "name": "Jill Cohenour", "office": "Former Montana State Representative",
+  "state": "Montana", "district": "HD 83", "candidate": false, "termEnd": "2027-01-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (outgoing member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "darling_mt": {
-  "name": "Julie Darling", "office": "Montana State Representative",
-  "state": "Montana", "district": "HD 84", "candidate": false,
+  "name": "Julie Darling", "office": "Former Montana State Representative",
+  "state": "Montana", "district": "HD 84", "candidate": false, "termEnd": "2027-01-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (outgoing member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "love_mt": {
-  "name": "Kathy Love", "office": "Montana State Representative",
-  "state": "Montana", "district": "HD 85", "candidate": false,
+  "name": "Kathy Love", "office": "Former Montana State Representative",
+  "state": "Montana", "district": "HD 85", "candidate": false, "termEnd": "2027-01-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (chamber move) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "bedey_mt": {
-  "name": "Dave Bedey", "office": "Montana State Representative",
-  "state": "Montana", "district": "HD 86", "candidate": false,
+  "name": "Dave Bedey", "office": "Montana State Senator",
+  "state": "Montana", "district": "SD 43", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -40048,9 +40160,13 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (outgoing member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "cochran_mt": {
-  "name": "Curt Cochran", "office": "Montana State Representative",
-  "state": "Montana", "district": "HD 90", "candidate": false,
+  "name": "Curt Cochran", "office": "Former Montana State Representative",
+  "state": "Montana", "district": "HD 90", "candidate": false, "termEnd": "2027-01-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -40060,21 +40176,33 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (outgoing member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "keogh_mt": {
-  "name": "Connie Keogh", "office": "Montana State Representative",
-  "state": "Montana", "district": "HD 92", "candidate": false,
+  "name": "Connie Keogh", "office": "Former Montana State Representative",
+  "state": "Montana", "district": "HD 92", "candidate": false, "termEnd": "2027-01-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (outgoing member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "sullivan_mt": {
-  "name": "Katie Sullivan", "office": "Montana State Representative",
-  "state": "Montana", "district": "HD 93", "candidate": false,
+  "name": "Katie Sullivan", "office": "Former Montana State Representative",
+  "state": "Montana", "district": "HD 93", "candidate": false, "termEnd": "2027-01-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (outgoing member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "marler_mt": {
-  "name": "Marilyn Marler", "office": "Montana State Representative",
-  "state": "Montana", "district": "HD 94", "candidate": false,
+  "name": "Marilyn Marler", "office": "Former Montana State Representative",
+  "state": "Montana", "district": "HD 94", "candidate": false, "termEnd": "2027-01-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -40108,27 +40236,43 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (outgoing member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "cuffe_mt": {
-  "name": "Mike Cuffe", "office": "Montana State Senator",
-  "state": "Montana", "district": "SD 1", "candidate": false,
+  "name": "Mike Cuffe", "office": "Former Montana State Senator",
+  "state": "Montana", "district": "SD 1", "candidate": false, "termEnd": "2027-01-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (outgoing member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "trebas_mt": {
-  "name": "Jeremy Trebas", "office": "Montana State Senator",
-  "state": "Montana", "district": "SD 10", "candidate": false,
+  "name": "Jeremy Trebas", "office": "Former Montana State Senator",
+  "state": "Montana", "district": "SD 10", "candidate": false, "termEnd": "2027-01-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (outgoing member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "emrich_mt": {
-  "name": "Daniel Emrich", "office": "Montana State Senator",
-  "state": "Montana", "district": "SD 11", "candidate": false,
+  "name": "Daniel Emrich", "office": "Former Montana State Senator",
+  "state": "Montana", "district": "SD 11", "candidate": false, "termEnd": "2027-01-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (outgoing member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "mckamey_mt": {
-  "name": "Wendy McKamey", "office": "Montana State Senator",
-  "state": "Montana", "district": "SD 12", "candidate": false,
+  "name": "Wendy McKamey", "office": "Former Montana State Senator",
+  "state": "Montana", "district": "SD 12", "candidate": false, "termEnd": "2027-01-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -40138,9 +40282,13 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (outgoing member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "tempel_mt": {
-  "name": "Russel Tempel", "office": "Montana State Senator",
-  "state": "Montana", "district": "SD 14", "candidate": false,
+  "name": "Russel Tempel", "office": "Former Montana State Senator",
+  "state": "Montana", "district": "SD 14", "candidate": false, "termEnd": "2027-01-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -40162,15 +40310,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (outgoing member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "bogner_mt": {
-  "name": "Ken Bogner", "office": "Montana State Senator",
-  "state": "Montana", "district": "SD 18", "candidate": false,
+  "name": "Ken Bogner", "office": "Former Montana State Senator",
+  "state": "Montana", "district": "SD 18", "candidate": false, "termEnd": "2027-01-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (outgoing member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "usher_mt": {
-  "name": "Barry Usher", "office": "Montana State Senator",
-  "state": "Montana", "district": "SD 19", "candidate": false,
+  "name": "Barry Usher", "office": "Former Montana State Senator",
+  "state": "Montana", "district": "SD 19", "candidate": false, "termEnd": "2027-01-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -40234,9 +40390,13 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (outgoing member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "esp_mt": {
-  "name": "John Esp", "office": "Montana State Senator",
-  "state": "Montana", "district": "SD 29", "candidate": false,
+  "name": "John Esp", "office": "Former Montana State Senator",
+  "state": "Montana", "district": "SD 29", "candidate": false, "termEnd": "2027-01-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -40252,15 +40412,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (outgoing member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "pat_flowers": {
-  "name": "Pat Flowers", "office": "Montana State Senator",
-  "state": "Montana", "district": "SD 31", "candidate": false,
+  "name": "Pat Flowers", "office": "Former Montana State Senator",
+  "state": "Montana", "district": "SD 31", "candidate": false, "termEnd": "2027-01-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (outgoing member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "hayman_mt": {
-  "name": "Denise Hayman", "office": "Montana State Senator",
-  "state": "Montana", "district": "SD 32", "candidate": false,
+  "name": "Denise Hayman", "office": "Former Montana State Senator",
+  "state": "Montana", "district": "SD 32", "candidate": false, "termEnd": "2027-01-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -40270,9 +40438,13 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (outgoing member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "vance_mt": {
-  "name": "Shelley Vance", "office": "Montana State Senator",
-  "state": "Montana", "district": "SD 34", "candidate": false,
+  "name": "Shelley Vance", "office": "Former Montana State Senator",
+  "state": "Montana", "district": "SD 34", "candidate": false, "termEnd": "2027-01-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -40306,9 +40478,13 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (outgoing member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "fuller_mt": {
-  "name": "John Fuller", "office": "Montana State Senator",
-  "state": "Montana", "district": "SD 4", "candidate": false,
+  "name": "John Fuller", "office": "Former Montana State Senator",
+  "state": "Montana", "district": "SD 4", "candidate": false, "termEnd": "2027-01-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -40318,9 +40494,13 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (chamber move) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "ellis_mt": {
-  "name": "Janet Ellis", "office": "Montana State Senator",
-  "state": "Montana", "district": "SD 41", "candidate": false,
+  "name": "Janet Ellis", "office": "Montana State Representative",
+  "state": "Montana", "district": "HD 81", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -40330,9 +40510,13 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (outgoing member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "jason_ellsworth": {
-  "name": "Jason Ellsworth", "office": "Montana State Senator",
-  "state": "Montana", "district": "SD 43", "candidate": false,
+  "name": "Jason Ellsworth", "office": "Former Montana State Senator",
+  "state": "Montana", "district": "SD 43", "candidate": false, "termEnd": "2027-01-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -40396,15 +40580,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (outgoing member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "webber_mt": {
-  "name": "Susan Webber", "office": "Montana State Senator",
-  "state": "Montana", "district": "SD 8", "candidate": false,
+  "name": "Susan Webber", "office": "Former Montana State Senator",
+  "state": "Montana", "district": "SD 8", "candidate": false, "termEnd": "2027-01-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (chamber move) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "gillespie_mt": {
-  "name": "Butch Gillespie", "office": "Montana State Senator",
-  "state": "Montana", "district": "SD 9", "candidate": false,
+  "name": "Butch Gillespie", "office": "Montana State Representative",
+  "state": "Montana", "district": "HD 18", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -43190,10 +43382,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // Montana — https://candidatefiling.mt.gov/candidatefiling/CandidateList.aspx?e=450002987
+ // == Montana Legislature changeover, Jan. 4, 2027 (incoming member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "steve_gunderson": {
-  "name": "Steve Gunderson", "office": "Montana State Senate Candidate (District 1)",
-  "state": "Montana", "district": "1",
-  "party": "R", "partyFiled": "REP", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Steve Gunderson", "office": "Montana State Senator",
+  "state": "Montana", "district": "SD 1",
+  "party": "R", "partyFiled": "REP", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -43239,17 +43435,25 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (incoming member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "margaret_mitchell": {
-  "name": "Margaret Mitchell", "office": "Montana State Senate Candidate (District 10)",
-  "state": "Montana", "district": "10",
-  "party": "D", "partyFiled": "DEM", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Margaret Mitchell", "office": "Montana State Senator",
+  "state": "Montana", "district": "SD 10",
+  "party": "D", "partyFiled": "DEM", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (incoming member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "steven_galloway": {
-  "name": "Steven Galloway", "office": "Montana State Senate Candidate (District 11)",
-  "state": "Montana", "district": "11",
-  "party": "R", "partyFiled": "REP", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Steven Galloway", "office": "Montana State Senator",
+  "state": "Montana", "district": "SD 11",
+  "party": "R", "partyFiled": "REP", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -43288,10 +43492,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (incoming member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "chris_rindal": {
-  "name": "Chris Rindal", "office": "Montana State Senate Candidate (District 19)",
-  "state": "Montana", "district": "19",
-  "party": "R", "partyFiled": "REP", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Chris Rindal", "office": "Montana State Senator",
+  "state": "Montana", "district": "SD 19",
+  "party": "R", "partyFiled": "REP", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -43330,10 +43538,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (incoming member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "kathleen_williams": {
-  "name": "Kathleen Williams", "office": "Montana State Senate Candidate (District 31)",
-  "state": "Montana", "district": "31",
-  "party": "D", "partyFiled": "DEM", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Kathleen Williams", "office": "Montana State Senator",
+  "state": "Montana", "district": "SD 31",
+  "party": "D", "partyFiled": "DEM", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -43351,10 +43563,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (incoming member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "erin_olsen": {
-  "name": "Erin Farris-Olsen", "office": "Montana State Senate Candidate (District 41)",
-  "state": "Montana", "district": "41",
-  "party": "D", "partyFiled": "DEM", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Erin Farris-Olsen", "office": "Montana State Senator",
+  "state": "Montana", "district": "SD 41",
+  "party": "D", "partyFiled": "DEM", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -43386,10 +43602,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (incoming member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "michelle_bianco": {
-  "name": "Michelle Bianco", "office": "Montana State House Candidate (District 1)",
-  "state": "Montana", "district": "1",
-  "party": "R", "partyFiled": "REP", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Michelle Bianco", "office": "Montana State Representative",
+  "state": "Montana", "district": "HD 1",
+  "party": "R", "partyFiled": "REP", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -43414,10 +43634,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (incoming member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "paula_koch": {
-  "name": "Paula Koch", "office": "Montana State House Candidate (District 4)",
-  "state": "Montana", "district": "4",
-  "party": "D", "partyFiled": "DEM", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Paula Koch", "office": "Montana State Representative",
+  "state": "Montana", "district": "HD 4",
+  "party": "D", "partyFiled": "DEM", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -43442,10 +43666,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (incoming member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "jim_riley": {
-  "name": "Jim Riley", "office": "Montana State House Candidate (District 6)",
-  "state": "Montana", "district": "6",
-  "party": "R", "partyFiled": "REP", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Jim Riley", "office": "Montana State Representative",
+  "state": "Montana", "district": "HD 6",
+  "party": "R", "partyFiled": "REP", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -43498,10 +43726,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (incoming member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "finley_warden": {
-  "name": "Finley Warden", "office": "Montana State House Candidate (District 13)",
-  "state": "Montana", "district": "13",
-  "party": "R", "partyFiled": "REP", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Finley Warden", "office": "Montana State Representative",
+  "state": "Montana", "district": "HD 13",
+  "party": "R", "partyFiled": "REP", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -43519,10 +43751,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (incoming member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "lona_wolf": {
-  "name": "Lona R Running Wolf", "office": "Montana State House Candidate (District 16)",
-  "state": "Montana", "district": "16",
-  "party": "D", "partyFiled": "DEM", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Lona R Running Wolf", "office": "Montana State Representative",
+  "state": "Montana", "district": "HD 16",
+  "party": "D", "partyFiled": "DEM", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -43533,10 +43769,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (incoming member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "justin_cleveland": {
-  "name": "Justin W Cleveland", "office": "Montana State House Candidate (District 17)",
-  "state": "Montana", "district": "17",
-  "party": "R", "partyFiled": "REP", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Justin W Cleveland", "office": "Montana State Representative",
+  "state": "Montana", "district": "HD 17",
+  "party": "R", "partyFiled": "REP", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -43554,17 +43794,25 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (incoming member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "steve_keller": {
-  "name": "Steve Keller", "office": "Montana State House Candidate (District 20)",
-  "state": "Montana", "district": "20",
-  "party": "D", "partyFiled": "DEM", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Steve Keller", "office": "Montana State Representative",
+  "state": "Montana", "district": "HD 20",
+  "party": "D", "partyFiled": "DEM", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (incoming member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "trevor_funseth": {
-  "name": "Trevor P Funseth", "office": "Montana State House Candidate (District 21)",
-  "state": "Montana", "district": "21",
-  "party": "R", "partyFiled": "REP", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Trevor P Funseth", "office": "Montana State Representative",
+  "state": "Montana", "district": "HD 21",
+  "party": "R", "partyFiled": "REP", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -43575,10 +43823,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (incoming member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "jason_lorang": {
-  "name": "Jason Lorang", "office": "Montana State House Candidate (District 22)",
-  "state": "Montana", "district": "22",
-  "party": "R", "partyFiled": "REP", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Jason Lorang", "office": "Montana State Representative",
+  "state": "Montana", "district": "HD 22",
+  "party": "R", "partyFiled": "REP", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -43624,10 +43876,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (incoming member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "chisholm_christensen": {
-  "name": "Chisholm B Christensen", "office": "Montana State House Candidate (District 28)",
-  "state": "Montana", "district": "28",
-  "party": "R", "partyFiled": "REP", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Chisholm B Christensen", "office": "Montana State Representative",
+  "state": "Montana", "district": "HD 28",
+  "party": "R", "partyFiled": "REP", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -43645,10 +43901,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (incoming member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "natalie_oneal": {
-  "name": "Natalie Oneal", "office": "Montana State House Candidate (District 31)",
-  "state": "Montana", "district": "31",
-  "party": "D", "partyFiled": "DEM", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Natalie Oneal", "office": "Montana State Representative",
+  "state": "Montana", "district": "HD 31",
+  "party": "D", "partyFiled": "DEM", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -43680,10 +43940,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (incoming member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "ty_linger": {
-  "name": "Ty Linger", "office": "Montana State House Candidate (District 36)",
-  "state": "Montana", "district": "36",
-  "party": "R", "partyFiled": "REP", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Ty Linger", "office": "Montana State Representative",
+  "state": "Montana", "district": "HD 36",
+  "party": "R", "partyFiled": "REP", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -43764,10 +44028,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (incoming member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "charlie_loveridge": {
-  "name": "Charlie Loveridge", "office": "Montana State House Candidate (District 49)",
-  "state": "Montana", "district": "49",
-  "party": "R", "partyFiled": "REP", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Charlie Loveridge", "office": "Montana State Representative",
+  "state": "Montana", "district": "HD 49",
+  "party": "R", "partyFiled": "REP", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -43778,10 +44046,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (incoming member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "stewart_harris": {
-  "name": "Stewart Harris", "office": "Montana State House Candidate (District 50)",
-  "state": "Montana", "district": "50",
-  "party": "R", "partyFiled": "REP", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Stewart Harris", "office": "Montana State Representative",
+  "state": "Montana", "district": "HD 50",
+  "party": "R", "partyFiled": "REP", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -43806,10 +44078,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (incoming member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "troy_charbonneau": {
-  "name": "Troy Charbonneau", "office": "Montana State House Candidate (District 53)",
-  "state": "Montana", "district": "53",
-  "party": "R", "partyFiled": "REP", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Troy Charbonneau", "office": "Montana State Representative",
+  "state": "Montana", "district": "HD 53",
+  "party": "R", "partyFiled": "REP", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -43869,10 +44145,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (incoming member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "rio_roland": {
-  "name": "Rio Roland", "office": "Montana State House Candidate (District 61)",
-  "state": "Montana", "district": "61",
-  "party": "D", "partyFiled": "DEM", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Rio Roland", "office": "Montana State Representative",
+  "state": "Montana", "district": "HD 61",
+  "party": "D", "partyFiled": "DEM", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -43890,10 +44170,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (incoming member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "brady_bremer": {
-  "name": "Brady Bremer", "office": "Montana State House Candidate (District 64)",
-  "state": "Montana", "district": "64",
-  "party": "D", "partyFiled": "DEM", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Brady Bremer", "office": "Montana State Representative",
+  "state": "Montana", "district": "HD 64",
+  "party": "D", "partyFiled": "DEM", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -43925,10 +44209,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (incoming member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "randy_chamberlin": {
-  "name": "Randy Chamberlin", "office": "Montana State House Candidate (District 68)",
-  "state": "Montana", "district": "68",
-  "party": "R", "partyFiled": "REP", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Randy Chamberlin", "office": "Montana State Representative",
+  "state": "Montana", "district": "HD 68",
+  "party": "R", "partyFiled": "REP", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -43939,10 +44227,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (incoming member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "trevor_walter": {
-  "name": "Trevor Walter", "office": "Montana State House Candidate (District 69)",
-  "state": "Montana", "district": "69",
-  "party": "R", "partyFiled": "REP", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Trevor Walter", "office": "Montana State Representative",
+  "state": "Montana", "district": "HD 69",
+  "party": "R", "partyFiled": "REP", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -43995,10 +44287,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (incoming member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "trish_schreiber": {
-  "name": "Trish Schreiber", "office": "Montana State House Candidate (District 76)",
-  "state": "Montana", "district": "76",
-  "party": "R", "partyFiled": "REP", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Trish Schreiber", "office": "Montana State Representative",
+  "state": "Montana", "district": "HD 76",
+  "party": "R", "partyFiled": "REP", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -44030,10 +44326,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (incoming member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "megan_lane": {
-  "name": "Megan Lane", "office": "Montana State House Candidate (District 80)",
-  "state": "Montana", "district": "80",
-  "party": "D", "partyFiled": "DEM", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Megan Lane", "office": "Montana State Representative",
+  "state": "Montana", "district": "HD 80",
+  "party": "D", "partyFiled": "DEM", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -44051,10 +44351,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (incoming member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "joe_cohenour": {
-  "name": "Joe Cohenour", "office": "Montana State House Candidate (District 83)",
-  "state": "Montana", "district": "83",
-  "party": "D", "partyFiled": "DEM", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Joe Cohenour", "office": "Montana State Representative",
+  "state": "Montana", "district": "HD 83",
+  "party": "D", "partyFiled": "DEM", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -44065,10 +44369,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (incoming member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "roy_caldwell": {
-  "name": "Roy Caldwell", "office": "Montana State House Candidate (District 84)",
-  "state": "Montana", "district": "84",
-  "party": "R", "partyFiled": "REP", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Roy Caldwell", "office": "Montana State Representative",
+  "state": "Montana", "district": "HD 84",
+  "party": "R", "partyFiled": "REP", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -44079,10 +44387,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (incoming member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "kim_dailey": {
-  "name": "Kim Dailey", "office": "Montana State House Candidate (District 85)",
-  "state": "Montana", "district": "85",
-  "party": "R", "partyFiled": "REP", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Kim Dailey", "office": "Montana State Representative",
+  "state": "Montana", "district": "HD 85",
+  "party": "R", "partyFiled": "REP", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -44093,10 +44405,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (incoming member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "wayne_rusk": {
-  "name": "Wayne Rusk", "office": "Montana State House Candidate (District 86)",
-  "state": "Montana", "district": "86",
-  "party": "R", "partyFiled": "REP", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Wayne Rusk", "office": "Montana State Representative",
+  "state": "Montana", "district": "HD 86",
+  "party": "R", "partyFiled": "REP", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -44128,10 +44444,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (incoming member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "jeff_stanek": {
-  "name": "Jeff Stanek", "office": "Montana State House Candidate (District 90)",
-  "state": "Montana", "district": "90",
-  "party": "R", "partyFiled": "REP", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Jeff Stanek", "office": "Montana State Representative",
+  "state": "Montana", "district": "HD 90",
+  "party": "R", "partyFiled": "REP", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -44142,17 +44462,25 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (incoming member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "monica_tranel": {
-  "name": "Monica Tranel", "office": "Montana State House Candidate (District 92)",
-  "state": "Montana", "district": "92",
-  "party": "D", "partyFiled": "DEM", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Monica Tranel", "office": "Montana State Representative",
+  "state": "Montana", "district": "HD 92",
+  "party": "D", "partyFiled": "DEM", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (incoming member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "ben_davis": {
-  "name": "Ben Davis", "office": "Montana State House Candidate (District 93)",
-  "state": "Montana", "district": "93",
-  "party": "D", "partyFiled": "DEM", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Ben Davis", "office": "Montana State Representative",
+  "state": "Montana", "district": "HD 93",
+  "party": "D", "partyFiled": "DEM", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -44163,10 +44491,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Montana Legislature changeover, Jan. 4, 2027 (incoming member) ==
+// Legislators' terms of service begin on the first Monday of January following the election (MCA 5-2-102),
+// Jan. 4, 2027. Seats are the official 70th Legislature roster in the Montana Legislature's Legislator Explorer
+// (https://legislators.legmt.gov/, legislators API session id 3). Score, stances and votes are untouched.
  "robin_kendall": {
-  "name": "Robin Kendall", "office": "Montana State House Candidate (District 94)",
-  "state": "Montana", "district": "94",
-  "party": "D", "partyFiled": "DEM", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "name": "Robin Kendall", "office": "Montana State Representative",
+  "state": "Montana", "district": "HD 94",
+  "party": "D", "partyFiled": "DEM", "candidate": false, "termStart": "2027-01-04",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -80126,30 +80458,6 @@ window.CMP_CANDIDACIES = {
  "reimer_sd": { "office": "South Dakota State Senate Candidate (District 26)", "state": "South Dakota", "district": "26", "partyFiled": "REP", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // SD State Senate District 27 · IND
  "pourier_sd": { "office": "South Dakota State Senate Candidate (District 27)", "state": "South Dakota", "district": "27", "partyFiled": "IND", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // MT State Senate District 4 · REP
- "regier_mt": { "office": "Montana State Senate Candidate (District 4)", "state": "Montana", "district": "4", "partyFiled": "REP", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // MT State Senate District 8 · DEM
- "running_wolf_mt": { "office": "Montana State Senate Candidate (District 8)", "state": "Montana", "district": "8", "partyFiled": "DEM", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // MT State Senate District 9 · REP
- "jones_mt": { "office": "Montana State Senate Candidate (District 9)", "state": "Montana", "district": "9", "partyFiled": "REP", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // MT State Senate District 12 · REP
- "george_nikolakakos_mt": { "office": "Montana State Senate Candidate (District 12)", "state": "Montana", "district": "12", "partyFiled": "REP", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // MT State Senate District 14 · REP
- "albus_mt": { "office": "Montana State Senate Candidate (District 14)", "state": "Montana", "district": "14", "partyFiled": "REP", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // MT State Senate District 18 · REP
- "kmetz_mt": { "office": "Montana State Senate Candidate (District 18)", "state": "Montana", "district": "18", "partyFiled": "REP", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // MT State Senate District 29 · DEM
- "rosenzweig_mt": { "office": "Montana State Senate Candidate (District 29)", "state": "Montana", "district": "29", "partyFiled": "DEM", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // MT State Senate District 32 · DEM
- "kortum_mt": { "office": "Montana State Senate Candidate (District 32)", "state": "Montana", "district": "32", "partyFiled": "DEM", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // MT State Senate District 34 · REP
- "caleb_hinkle_mt": { "office": "Montana State Senate Candidate (District 34)", "state": "Montana", "district": "34", "partyFiled": "REP", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // MT State Senate District 43 · REP
- "bedey_mt": { "office": "Montana State Senate Candidate (District 43)", "state": "Montana", "district": "43", "partyFiled": "REP", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // MT State House District 57 · DEM
- "edwards_mt": { "office": "Montana State House Candidate (District 57)", "state": "Montana", "district": "57", "partyFiled": "DEM", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // MT State House District 81 · DEM
- "ellis_mt": { "office": "Montana State House Candidate (District 81)", "state": "Montana", "district": "81", "partyFiled": "DEM", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // AK State Senate District C · Registered Republican
  "stutes_ak": { "office": "Alaska State Senate Candidate (District C)", "state": "Alaska", "district": "C", "partyFiled": "Registered Republican", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // AK State Senate District Q · Registered Republican

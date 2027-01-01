@@ -24905,20 +24905,6 @@
   to = "/district-ms-hd-119.html"
   status = 200
 
-# Montana House District 1 — duram_mt
-[[redirects]]
-  from = "/district/mt-hd-1"
-  to = "/district-mt-hd-1.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-1/"
-  to = "/district-mt-hd-1.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-1.html"
-  to = "/district-mt-hd-1.html"
-  status = 200
-
 # Montana House District 10 — falk_mt
 [[redirects]]
   from = "/district/mt-hd-10"
@@ -24975,20 +24961,6 @@
   to = "/district-mt-hd-12.html"
   status = 200
 
-# Montana House District 13 — reksten_mt
-[[redirects]]
-  from = "/district/mt-hd-13"
-  to = "/district-mt-hd-13.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-13/"
-  to = "/district-mt-hd-13.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-13.html"
-  to = "/district-mt-hd-13.html"
-  status = 200
-
 # Montana House District 14 — fielder_mt
 [[redirects]]
   from = "/district/mt-hd-14"
@@ -25017,46 +24989,32 @@
   to = "/district-mt-hd-15.html"
   status = 200
 
-# Montana House District 16 — running_wolf_mt
+# Montana Senate District 8 — running_wolf_mt
 [[redirects]]
-  from = "/district/mt-hd-16"
-  to = "/district-mt-hd-16.html"
+  from = "/district/mt-sd-8"
+  to = "/district-mt-sd-8.html"
   status = 200
 [[redirects]]
-  from = "/district/mt-hd-16/"
-  to = "/district-mt-hd-16.html"
+  from = "/district/mt-sd-8/"
+  to = "/district-mt-sd-8.html"
   status = 200
 [[redirects]]
-  from = "/district/mt-hd-16.html"
-  to = "/district-mt-hd-16.html"
-  status = 200
-
-# Montana House District 17 — wirth_mt
-[[redirects]]
-  from = "/district/mt-hd-17"
-  to = "/district-mt-hd-17.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-17/"
-  to = "/district-mt-hd-17.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-17.html"
-  to = "/district-mt-hd-17.html"
+  from = "/district/mt-sd-8.html"
+  to = "/district-mt-sd-8.html"
   status = 200
 
-# Montana House District 18 — jones_mt
+# Montana Senate District 9 — jones_mt
 [[redirects]]
-  from = "/district/mt-hd-18"
-  to = "/district-mt-hd-18.html"
+  from = "/district/mt-sd-9"
+  to = "/district-mt-sd-9.html"
   status = 200
 [[redirects]]
-  from = "/district/mt-hd-18/"
-  to = "/district-mt-hd-18.html"
+  from = "/district/mt-sd-9/"
+  to = "/district-mt-sd-9.html"
   status = 200
 [[redirects]]
-  from = "/district/mt-hd-18.html"
-  to = "/district-mt-hd-18.html"
+  from = "/district/mt-sd-9.html"
+  to = "/district-mt-sd-9.html"
   status = 200
 
 # Montana House District 19 — weber_mt
@@ -25087,46 +25045,18 @@
   to = "/district-mt-hd-2.html"
   status = 200
 
-# Montana House District 20 — nikolakakos_mt
+# Montana Senate District 12 — george_nikolakakos_mt
 [[redirects]]
-  from = "/district/mt-hd-20"
-  to = "/district-mt-hd-20.html"
+  from = "/district/mt-sd-12"
+  to = "/district-mt-sd-12.html"
   status = 200
 [[redirects]]
-  from = "/district/mt-hd-20/"
-  to = "/district-mt-hd-20.html"
+  from = "/district/mt-sd-12/"
+  to = "/district-mt-sd-12.html"
   status = 200
 [[redirects]]
-  from = "/district/mt-hd-20.html"
-  to = "/district-mt-hd-20.html"
-  status = 200
-
-# Montana House District 21 — buttrey_mt
-[[redirects]]
-  from = "/district/mt-hd-21"
-  to = "/district-mt-hd-21.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-21/"
-  to = "/district-mt-hd-21.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-21.html"
-  to = "/district-mt-hd-21.html"
-  status = 200
-
-# Montana House District 22 — george_nikolakakos_mt
-[[redirects]]
-  from = "/district/mt-hd-22"
-  to = "/district-mt-hd-22.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-22/"
-  to = "/district-mt-hd-22.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-22.html"
-  to = "/district-mt-hd-22.html"
+  from = "/district/mt-sd-12.html"
+  to = "/district-mt-sd-12.html"
   status = 200
 
 # Montana House District 23 — tilleman_mt
@@ -25199,18 +25129,18 @@
   to = "/district-mt-hd-27.html"
   status = 200
 
-# Montana House District 28 — albus_mt
+# Montana Senate District 14 — albus_mt
 [[redirects]]
-  from = "/district/mt-hd-28"
-  to = "/district-mt-hd-28.html"
+  from = "/district/mt-sd-14"
+  to = "/district-mt-sd-14.html"
   status = 200
 [[redirects]]
-  from = "/district/mt-hd-28/"
-  to = "/district-mt-hd-28.html"
+  from = "/district/mt-sd-14/"
+  to = "/district-mt-sd-14.html"
   status = 200
 [[redirects]]
-  from = "/district/mt-hd-28.html"
-  to = "/district-mt-hd-28.html"
+  from = "/district/mt-sd-14.html"
+  to = "/district-mt-sd-14.html"
   status = 200
 
 # Montana House District 29 — moore_mt
@@ -25253,20 +25183,6 @@
 [[redirects]]
   from = "/district/mt-hd-30.html"
   to = "/district-mt-hd-30.html"
-  status = 200
-
-# Montana House District 31 — smith_mt
-[[redirects]]
-  from = "/district/mt-hd-31"
-  to = "/district-mt-hd-31.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-31/"
-  to = "/district-mt-hd-31.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-31.html"
-  to = "/district-mt-hd-31.html"
   status = 200
 
 # Montana House District 32 — fox_mt
@@ -25325,18 +25241,18 @@
   to = "/district-mt-hd-35.html"
   status = 200
 
-# Montana House District 36 — kmetz_mt
+# Montana Senate District 18 — kmetz_mt
 [[redirects]]
-  from = "/district/mt-hd-36"
-  to = "/district-mt-hd-36.html"
+  from = "/district/mt-sd-18"
+  to = "/district-mt-sd-18.html"
   status = 200
 [[redirects]]
-  from = "/district/mt-hd-36/"
-  to = "/district-mt-hd-36.html"
+  from = "/district/mt-sd-18/"
+  to = "/district-mt-sd-18.html"
   status = 200
 [[redirects]]
-  from = "/district/mt-hd-36.html"
-  to = "/district-mt-hd-36.html"
+  from = "/district/mt-sd-18.html"
+  to = "/district-mt-sd-18.html"
   status = 200
 
 # Montana House District 37 — klakken_mt
@@ -25379,20 +25295,6 @@
 [[redirects]]
   from = "/district/mt-hd-39.html"
   to = "/district-mt-hd-39.html"
-  status = 200
-
-# Montana House District 4 — bennett_mt
-[[redirects]]
-  from = "/district/mt-hd-4"
-  to = "/district-mt-hd-4.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-4/"
-  to = "/district-mt-hd-4.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-4.html"
-  to = "/district-mt-hd-4.html"
   status = 200
 
 # Montana House District 40 — vinton_mt
@@ -25521,20 +25423,6 @@
   to = "/district-mt-hd-48.html"
   status = 200
 
-# Montana House District 49 — essmann_mt
-[[redirects]]
-  from = "/district/mt-hd-49"
-  to = "/district-mt-hd-49.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-49/"
-  to = "/district-mt-hd-49.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-49.html"
-  to = "/district-mt-hd-49.html"
-  status = 200
-
 # Montana House District 5 — mitchell_mt
 [[redirects]]
   from = "/district/mt-hd-5"
@@ -25547,20 +25435,6 @@
 [[redirects]]
   from = "/district/mt-hd-5.html"
   to = "/district-mt-hd-5.html"
-  status = 200
-
-# Montana House District 50 — nicastro_mt
-[[redirects]]
-  from = "/district/mt-hd-50"
-  to = "/district-mt-hd-50.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-50/"
-  to = "/district-mt-hd-50.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-50.html"
-  to = "/district-mt-hd-50.html"
   status = 200
 
 # Montana House District 51 — etchart_mt
@@ -25589,20 +25463,6 @@
 [[redirects]]
   from = "/district/mt-hd-52.html"
   to = "/district-mt-hd-52.html"
-  status = 200
-
-# Montana House District 53 — nicol_mt
-[[redirects]]
-  from = "/district/mt-hd-53"
-  to = "/district-mt-hd-53.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-53/"
-  to = "/district-mt-hd-53.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-53.html"
-  to = "/district-mt-hd-53.html"
   status = 200
 
 # Montana House District 54 — deming_mt
@@ -25647,18 +25507,18 @@
   to = "/district-mt-hd-56.html"
   status = 200
 
-# Montana House District 57 — rosenzweig_mt
+# Montana Senate District 29 — rosenzweig_mt
 [[redirects]]
-  from = "/district/mt-hd-57"
-  to = "/district-mt-hd-57.html"
+  from = "/district/mt-sd-29"
+  to = "/district-mt-sd-29.html"
   status = 200
 [[redirects]]
-  from = "/district/mt-hd-57/"
-  to = "/district-mt-hd-57.html"
+  from = "/district/mt-sd-29/"
+  to = "/district-mt-sd-29.html"
   status = 200
 [[redirects]]
-  from = "/district/mt-hd-57.html"
-  to = "/district-mt-hd-57.html"
+  from = "/district/mt-sd-29.html"
+  to = "/district-mt-sd-29.html"
   status = 200
 
 # Montana House District 58 — isaly_mt
@@ -25689,18 +25549,18 @@
   to = "/district-mt-hd-59.html"
   status = 200
 
-# Montana House District 6 — regier_mt
+# Montana Senate District 4 — regier_mt
 [[redirects]]
-  from = "/district/mt-hd-6"
-  to = "/district-mt-hd-6.html"
+  from = "/district/mt-sd-4"
+  to = "/district-mt-sd-4.html"
   status = 200
 [[redirects]]
-  from = "/district/mt-hd-6/"
-  to = "/district-mt-hd-6.html"
+  from = "/district/mt-sd-4/"
+  to = "/district-mt-sd-4.html"
   status = 200
 [[redirects]]
-  from = "/district/mt-hd-6.html"
-  to = "/district-mt-hd-6.html"
+  from = "/district/mt-sd-4.html"
+  to = "/district-mt-sd-4.html"
   status = 200
 
 # Montana House District 60 — griffith_mt
@@ -25717,18 +25577,18 @@
   to = "/district-mt-hd-60.html"
   status = 200
 
-# Montana House District 61 — edwards_mt
+# Montana House District 57 — edwards_mt
 [[redirects]]
-  from = "/district/mt-hd-61"
-  to = "/district-mt-hd-61.html"
+  from = "/district/mt-hd-57"
+  to = "/district-mt-hd-57.html"
   status = 200
 [[redirects]]
-  from = "/district/mt-hd-61/"
-  to = "/district-mt-hd-61.html"
+  from = "/district/mt-hd-57/"
+  to = "/district-mt-hd-57.html"
   status = 200
 [[redirects]]
-  from = "/district/mt-hd-61.html"
-  to = "/district-mt-hd-61.html"
+  from = "/district/mt-hd-57.html"
+  to = "/district-mt-hd-57.html"
   status = 200
 
 # Montana House District 62 — seckinger_mt
@@ -25759,18 +25619,18 @@
   to = "/district-mt-hd-63.html"
   status = 200
 
-# Montana House District 64 — kortum_mt
+# Montana Senate District 32 — kortum_mt
 [[redirects]]
-  from = "/district/mt-hd-64"
-  to = "/district-mt-hd-64.html"
+  from = "/district/mt-sd-32"
+  to = "/district-mt-sd-32.html"
   status = 200
 [[redirects]]
-  from = "/district/mt-hd-64/"
-  to = "/district-mt-hd-64.html"
+  from = "/district/mt-sd-32/"
+  to = "/district-mt-sd-32.html"
   status = 200
 [[redirects]]
-  from = "/district/mt-hd-64.html"
-  to = "/district-mt-hd-64.html"
+  from = "/district/mt-sd-32.html"
+  to = "/district-mt-sd-32.html"
   status = 200
 
 # Montana House District 65 — close_mt
@@ -25815,32 +25675,18 @@
   to = "/district-mt-hd-67.html"
   status = 200
 
-# Montana House District 68 — caleb_hinkle_mt
+# Montana Senate District 34 — caleb_hinkle_mt
 [[redirects]]
-  from = "/district/mt-hd-68"
-  to = "/district-mt-hd-68.html"
+  from = "/district/mt-sd-34"
+  to = "/district-mt-sd-34.html"
   status = 200
 [[redirects]]
-  from = "/district/mt-hd-68/"
-  to = "/district-mt-hd-68.html"
+  from = "/district/mt-sd-34/"
+  to = "/district-mt-sd-34.html"
   status = 200
 [[redirects]]
-  from = "/district/mt-hd-68.html"
-  to = "/district-mt-hd-68.html"
-  status = 200
-
-# Montana House District 69 — walsh_mt
-[[redirects]]
-  from = "/district/mt-hd-69"
-  to = "/district-mt-hd-69.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-69/"
-  to = "/district-mt-hd-69.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-69.html"
-  to = "/district-mt-hd-69.html"
+  from = "/district/mt-sd-34.html"
+  to = "/district-mt-sd-34.html"
   status = 200
 
 # Montana House District 7 — sprunger_mt
@@ -25941,20 +25787,6 @@
   to = "/district-mt-hd-75.html"
   status = 200
 
-# Montana House District 76 — john_fitzpatrick_mt
-[[redirects]]
-  from = "/district/mt-hd-76"
-  to = "/district-mt-hd-76.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-76/"
-  to = "/district-mt-hd-76.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-76.html"
-  to = "/district-mt-hd-76.html"
-  status = 200
-
 # Montana House District 77 — gillette_mt
 [[redirects]]
   from = "/district/mt-hd-77"
@@ -26011,34 +25843,6 @@
   to = "/district-mt-hd-8.html"
   status = 200
 
-# Montana House District 80 — romano_mt
-[[redirects]]
-  from = "/district/mt-hd-80"
-  to = "/district-mt-hd-80.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-80/"
-  to = "/district-mt-hd-80.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-80.html"
-  to = "/district-mt-hd-80.html"
-  status = 200
-
-# Montana House District 81 — caferro_mt
-[[redirects]]
-  from = "/district/mt-hd-81"
-  to = "/district-mt-hd-81.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-81/"
-  to = "/district-mt-hd-81.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-81.html"
-  to = "/district-mt-hd-81.html"
-  status = 200
-
 # Montana House District 82 — elverum_mt
 [[redirects]]
   from = "/district/mt-hd-82"
@@ -26053,60 +25857,18 @@
   to = "/district-mt-hd-82.html"
   status = 200
 
-# Montana House District 83 — cohenour_mt
+# Montana Senate District 43 — bedey_mt
 [[redirects]]
-  from = "/district/mt-hd-83"
-  to = "/district-mt-hd-83.html"
+  from = "/district/mt-sd-43"
+  to = "/district-mt-sd-43.html"
   status = 200
 [[redirects]]
-  from = "/district/mt-hd-83/"
-  to = "/district-mt-hd-83.html"
+  from = "/district/mt-sd-43/"
+  to = "/district-mt-sd-43.html"
   status = 200
 [[redirects]]
-  from = "/district/mt-hd-83.html"
-  to = "/district-mt-hd-83.html"
-  status = 200
-
-# Montana House District 84 — darling_mt
-[[redirects]]
-  from = "/district/mt-hd-84"
-  to = "/district-mt-hd-84.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-84/"
-  to = "/district-mt-hd-84.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-84.html"
-  to = "/district-mt-hd-84.html"
-  status = 200
-
-# Montana House District 85 — love_mt
-[[redirects]]
-  from = "/district/mt-hd-85"
-  to = "/district-mt-hd-85.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-85/"
-  to = "/district-mt-hd-85.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-85.html"
-  to = "/district-mt-hd-85.html"
-  status = 200
-
-# Montana House District 86 — bedey_mt
-[[redirects]]
-  from = "/district/mt-hd-86"
-  to = "/district-mt-hd-86.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-86/"
-  to = "/district-mt-hd-86.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-86.html"
-  to = "/district-mt-hd-86.html"
+  from = "/district/mt-sd-43.html"
+  to = "/district-mt-sd-43.html"
   status = 200
 
 # Montana House District 87 — nelson_mt
@@ -26165,20 +25927,6 @@
   to = "/district-mt-hd-9.html"
   status = 200
 
-# Montana House District 90 — cochran_mt
-[[redirects]]
-  from = "/district/mt-hd-90"
-  to = "/district-mt-hd-90.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-90/"
-  to = "/district-mt-hd-90.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-90.html"
-  to = "/district-mt-hd-90.html"
-  status = 200
-
 # Montana House District 91 — fyant_mt
 [[redirects]]
   from = "/district/mt-hd-91"
@@ -26191,48 +25939,6 @@
 [[redirects]]
   from = "/district/mt-hd-91.html"
   to = "/district-mt-hd-91.html"
-  status = 200
-
-# Montana House District 92 — keogh_mt
-[[redirects]]
-  from = "/district/mt-hd-92"
-  to = "/district-mt-hd-92.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-92/"
-  to = "/district-mt-hd-92.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-92.html"
-  to = "/district-mt-hd-92.html"
-  status = 200
-
-# Montana House District 93 — sullivan_mt
-[[redirects]]
-  from = "/district/mt-hd-93"
-  to = "/district-mt-hd-93.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-93/"
-  to = "/district-mt-hd-93.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-93.html"
-  to = "/district-mt-hd-93.html"
-  status = 200
-
-# Montana House District 94 — marler_mt
-[[redirects]]
-  from = "/district/mt-hd-94"
-  to = "/district-mt-hd-94.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-94/"
-  to = "/district-mt-hd-94.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-hd-94.html"
-  to = "/district-mt-hd-94.html"
   status = 200
 
 # Montana House District 95 — zephyr_mt
@@ -26305,62 +26011,6 @@
   to = "/district-mt-hd-99.html"
   status = 200
 
-# Montana Senate District 1 — cuffe_mt
-[[redirects]]
-  from = "/district/mt-sd-1"
-  to = "/district-mt-sd-1.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-sd-1/"
-  to = "/district-mt-sd-1.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-sd-1.html"
-  to = "/district-mt-sd-1.html"
-  status = 200
-
-# Montana Senate District 10 — trebas_mt
-[[redirects]]
-  from = "/district/mt-sd-10"
-  to = "/district-mt-sd-10.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-sd-10/"
-  to = "/district-mt-sd-10.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-sd-10.html"
-  to = "/district-mt-sd-10.html"
-  status = 200
-
-# Montana Senate District 11 — emrich_mt
-[[redirects]]
-  from = "/district/mt-sd-11"
-  to = "/district-mt-sd-11.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-sd-11/"
-  to = "/district-mt-sd-11.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-sd-11.html"
-  to = "/district-mt-sd-11.html"
-  status = 200
-
-# Montana Senate District 12 — mckamey_mt
-[[redirects]]
-  from = "/district/mt-sd-12"
-  to = "/district-mt-sd-12.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-sd-12/"
-  to = "/district-mt-sd-12.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-sd-12.html"
-  to = "/district-mt-sd-12.html"
-  status = 200
-
 # Montana Senate District 13 — kassmier_mt
 [[redirects]]
   from = "/district/mt-sd-13"
@@ -26373,20 +26023,6 @@
 [[redirects]]
   from = "/district/mt-sd-13.html"
   to = "/district-mt-sd-13.html"
-  status = 200
-
-# Montana Senate District 14 — tempel_mt
-[[redirects]]
-  from = "/district/mt-sd-14"
-  to = "/district-mt-sd-14.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-sd-14/"
-  to = "/district-mt-sd-14.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-sd-14.html"
-  to = "/district-mt-sd-14.html"
   status = 200
 
 # Montana Senate District 15 — hunter_mt
@@ -26429,34 +26065,6 @@
 [[redirects]]
   from = "/district/mt-sd-17.html"
   to = "/district-mt-sd-17.html"
-  status = 200
-
-# Montana Senate District 18 — bogner_mt
-[[redirects]]
-  from = "/district/mt-sd-18"
-  to = "/district-mt-sd-18.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-sd-18/"
-  to = "/district-mt-sd-18.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-sd-18.html"
-  to = "/district-mt-sd-18.html"
-  status = 200
-
-# Montana Senate District 19 — usher_mt
-[[redirects]]
-  from = "/district/mt-sd-19"
-  to = "/district-mt-sd-19.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-sd-19/"
-  to = "/district-mt-sd-19.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-sd-19.html"
-  to = "/district-mt-sd-19.html"
   status = 200
 
 # Montana Senate District 2 — fern_mt
@@ -26599,20 +26207,6 @@
   to = "/district-mt-sd-28.html"
   status = 200
 
-# Montana Senate District 29 — esp_mt
-[[redirects]]
-  from = "/district/mt-sd-29"
-  to = "/district-mt-sd-29.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-sd-29/"
-  to = "/district-mt-sd-29.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-sd-29.html"
-  to = "/district-mt-sd-29.html"
-  status = 200
-
 # Montana Senate District 3 — glimm_mt
 [[redirects]]
   from = "/district/mt-sd-3"
@@ -26641,34 +26235,6 @@
   to = "/district-mt-sd-30.html"
   status = 200
 
-# Montana Senate District 31 — pat_flowers
-[[redirects]]
-  from = "/district/mt-sd-31"
-  to = "/district-mt-sd-31.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-sd-31/"
-  to = "/district-mt-sd-31.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-sd-31.html"
-  to = "/district-mt-sd-31.html"
-  status = 200
-
-# Montana Senate District 32 — hayman_mt
-[[redirects]]
-  from = "/district/mt-sd-32"
-  to = "/district-mt-sd-32.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-sd-32/"
-  to = "/district-mt-sd-32.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-sd-32.html"
-  to = "/district-mt-sd-32.html"
-  status = 200
-
 # Montana Senate District 33 — pope_mt
 [[redirects]]
   from = "/district/mt-sd-33"
@@ -26681,20 +26247,6 @@
 [[redirects]]
   from = "/district/mt-sd-33.html"
   to = "/district-mt-sd-33.html"
-  status = 200
-
-# Montana Senate District 34 — vance_mt
-[[redirects]]
-  from = "/district/mt-sd-34"
-  to = "/district-mt-sd-34.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-sd-34/"
-  to = "/district-mt-sd-34.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-sd-34.html"
-  to = "/district-mt-sd-34.html"
   status = 200
 
 # Montana Senate District 35 — tezak_mt
@@ -26767,20 +26319,6 @@
   to = "/district-mt-sd-39.html"
   status = 200
 
-# Montana Senate District 4 — fuller_mt
-[[redirects]]
-  from = "/district/mt-sd-4"
-  to = "/district-mt-sd-4.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-sd-4/"
-  to = "/district-mt-sd-4.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-sd-4.html"
-  to = "/district-mt-sd-4.html"
-  status = 200
-
 # Montana Senate District 40 — laura_smith_mt
 [[redirects]]
   from = "/district/mt-sd-40"
@@ -26795,18 +26333,18 @@
   to = "/district-mt-sd-40.html"
   status = 200
 
-# Montana Senate District 41 — ellis_mt
+# Montana House District 81 — ellis_mt
 [[redirects]]
-  from = "/district/mt-sd-41"
-  to = "/district-mt-sd-41.html"
+  from = "/district/mt-hd-81"
+  to = "/district-mt-hd-81.html"
   status = 200
 [[redirects]]
-  from = "/district/mt-sd-41/"
-  to = "/district-mt-sd-41.html"
+  from = "/district/mt-hd-81/"
+  to = "/district-mt-hd-81.html"
   status = 200
 [[redirects]]
-  from = "/district/mt-sd-41.html"
-  to = "/district-mt-sd-41.html"
+  from = "/district/mt-hd-81.html"
+  to = "/district-mt-hd-81.html"
   status = 200
 
 # Montana Senate District 42 — dunwell_mt
@@ -26821,20 +26359,6 @@
 [[redirects]]
   from = "/district/mt-sd-42.html"
   to = "/district-mt-sd-42.html"
-  status = 200
-
-# Montana Senate District 43 — jason_ellsworth
-[[redirects]]
-  from = "/district/mt-sd-43"
-  to = "/district-mt-sd-43.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-sd-43/"
-  to = "/district-mt-sd-43.html"
-  status = 200
-[[redirects]]
-  from = "/district/mt-sd-43.html"
-  to = "/district-mt-sd-43.html"
   status = 200
 
 # Montana Senate District 44 — manzella_mt
@@ -26977,32 +26501,508 @@
   to = "/district-mt-sd-7.html"
   status = 200
 
-# Montana Senate District 8 — webber_mt
+# Montana House District 18 — gillespie_mt
 [[redirects]]
-  from = "/district/mt-sd-8"
-  to = "/district-mt-sd-8.html"
+  from = "/district/mt-hd-18"
+  to = "/district-mt-hd-18.html"
   status = 200
 [[redirects]]
-  from = "/district/mt-sd-8/"
-  to = "/district-mt-sd-8.html"
+  from = "/district/mt-hd-18/"
+  to = "/district-mt-hd-18.html"
   status = 200
 [[redirects]]
-  from = "/district/mt-sd-8.html"
-  to = "/district-mt-sd-8.html"
+  from = "/district/mt-hd-18.html"
+  to = "/district-mt-hd-18.html"
   status = 200
 
-# Montana Senate District 9 — gillespie_mt
+# Montana Senate District 1 — steve_gunderson
 [[redirects]]
-  from = "/district/mt-sd-9"
-  to = "/district-mt-sd-9.html"
+  from = "/district/mt-sd-1"
+  to = "/district-mt-sd-1.html"
   status = 200
 [[redirects]]
-  from = "/district/mt-sd-9/"
-  to = "/district-mt-sd-9.html"
+  from = "/district/mt-sd-1/"
+  to = "/district-mt-sd-1.html"
   status = 200
 [[redirects]]
-  from = "/district/mt-sd-9.html"
-  to = "/district-mt-sd-9.html"
+  from = "/district/mt-sd-1.html"
+  to = "/district-mt-sd-1.html"
+  status = 200
+
+# Montana Senate District 10 — margaret_mitchell
+[[redirects]]
+  from = "/district/mt-sd-10"
+  to = "/district-mt-sd-10.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-sd-10/"
+  to = "/district-mt-sd-10.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-sd-10.html"
+  to = "/district-mt-sd-10.html"
+  status = 200
+
+# Montana Senate District 11 — steven_galloway
+[[redirects]]
+  from = "/district/mt-sd-11"
+  to = "/district-mt-sd-11.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-sd-11/"
+  to = "/district-mt-sd-11.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-sd-11.html"
+  to = "/district-mt-sd-11.html"
+  status = 200
+
+# Montana Senate District 19 — chris_rindal
+[[redirects]]
+  from = "/district/mt-sd-19"
+  to = "/district-mt-sd-19.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-sd-19/"
+  to = "/district-mt-sd-19.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-sd-19.html"
+  to = "/district-mt-sd-19.html"
+  status = 200
+
+# Montana Senate District 31 — kathleen_williams
+[[redirects]]
+  from = "/district/mt-sd-31"
+  to = "/district-mt-sd-31.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-sd-31/"
+  to = "/district-mt-sd-31.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-sd-31.html"
+  to = "/district-mt-sd-31.html"
+  status = 200
+
+# Montana Senate District 41 — erin_olsen
+[[redirects]]
+  from = "/district/mt-sd-41"
+  to = "/district-mt-sd-41.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-sd-41/"
+  to = "/district-mt-sd-41.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-sd-41.html"
+  to = "/district-mt-sd-41.html"
+  status = 200
+
+# Montana House District 1 — michelle_bianco
+[[redirects]]
+  from = "/district/mt-hd-1"
+  to = "/district-mt-hd-1.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-1/"
+  to = "/district-mt-hd-1.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-1.html"
+  to = "/district-mt-hd-1.html"
+  status = 200
+
+# Montana House District 4 — paula_koch
+[[redirects]]
+  from = "/district/mt-hd-4"
+  to = "/district-mt-hd-4.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-4/"
+  to = "/district-mt-hd-4.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-4.html"
+  to = "/district-mt-hd-4.html"
+  status = 200
+
+# Montana House District 6 — jim_riley
+[[redirects]]
+  from = "/district/mt-hd-6"
+  to = "/district-mt-hd-6.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-6/"
+  to = "/district-mt-hd-6.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-6.html"
+  to = "/district-mt-hd-6.html"
+  status = 200
+
+# Montana House District 13 — finley_warden
+[[redirects]]
+  from = "/district/mt-hd-13"
+  to = "/district-mt-hd-13.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-13/"
+  to = "/district-mt-hd-13.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-13.html"
+  to = "/district-mt-hd-13.html"
+  status = 200
+
+# Montana House District 16 — lona_wolf
+[[redirects]]
+  from = "/district/mt-hd-16"
+  to = "/district-mt-hd-16.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-16/"
+  to = "/district-mt-hd-16.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-16.html"
+  to = "/district-mt-hd-16.html"
+  status = 200
+
+# Montana House District 17 — justin_cleveland
+[[redirects]]
+  from = "/district/mt-hd-17"
+  to = "/district-mt-hd-17.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-17/"
+  to = "/district-mt-hd-17.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-17.html"
+  to = "/district-mt-hd-17.html"
+  status = 200
+
+# Montana House District 20 — steve_keller
+[[redirects]]
+  from = "/district/mt-hd-20"
+  to = "/district-mt-hd-20.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-20/"
+  to = "/district-mt-hd-20.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-20.html"
+  to = "/district-mt-hd-20.html"
+  status = 200
+
+# Montana House District 21 — trevor_funseth
+[[redirects]]
+  from = "/district/mt-hd-21"
+  to = "/district-mt-hd-21.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-21/"
+  to = "/district-mt-hd-21.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-21.html"
+  to = "/district-mt-hd-21.html"
+  status = 200
+
+# Montana House District 22 — jason_lorang
+[[redirects]]
+  from = "/district/mt-hd-22"
+  to = "/district-mt-hd-22.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-22/"
+  to = "/district-mt-hd-22.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-22.html"
+  to = "/district-mt-hd-22.html"
+  status = 200
+
+# Montana House District 28 — chisholm_christensen
+[[redirects]]
+  from = "/district/mt-hd-28"
+  to = "/district-mt-hd-28.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-28/"
+  to = "/district-mt-hd-28.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-28.html"
+  to = "/district-mt-hd-28.html"
+  status = 200
+
+# Montana House District 31 — natalie_oneal
+[[redirects]]
+  from = "/district/mt-hd-31"
+  to = "/district-mt-hd-31.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-31/"
+  to = "/district-mt-hd-31.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-31.html"
+  to = "/district-mt-hd-31.html"
+  status = 200
+
+# Montana House District 36 — ty_linger
+[[redirects]]
+  from = "/district/mt-hd-36"
+  to = "/district-mt-hd-36.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-36/"
+  to = "/district-mt-hd-36.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-36.html"
+  to = "/district-mt-hd-36.html"
+  status = 200
+
+# Montana House District 49 — charlie_loveridge
+[[redirects]]
+  from = "/district/mt-hd-49"
+  to = "/district-mt-hd-49.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-49/"
+  to = "/district-mt-hd-49.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-49.html"
+  to = "/district-mt-hd-49.html"
+  status = 200
+
+# Montana House District 50 — stewart_harris
+[[redirects]]
+  from = "/district/mt-hd-50"
+  to = "/district-mt-hd-50.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-50/"
+  to = "/district-mt-hd-50.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-50.html"
+  to = "/district-mt-hd-50.html"
+  status = 200
+
+# Montana House District 53 — troy_charbonneau
+[[redirects]]
+  from = "/district/mt-hd-53"
+  to = "/district-mt-hd-53.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-53/"
+  to = "/district-mt-hd-53.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-53.html"
+  to = "/district-mt-hd-53.html"
+  status = 200
+
+# Montana House District 61 — rio_roland
+[[redirects]]
+  from = "/district/mt-hd-61"
+  to = "/district-mt-hd-61.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-61/"
+  to = "/district-mt-hd-61.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-61.html"
+  to = "/district-mt-hd-61.html"
+  status = 200
+
+# Montana House District 64 — brady_bremer
+[[redirects]]
+  from = "/district/mt-hd-64"
+  to = "/district-mt-hd-64.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-64/"
+  to = "/district-mt-hd-64.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-64.html"
+  to = "/district-mt-hd-64.html"
+  status = 200
+
+# Montana House District 68 — randy_chamberlin
+[[redirects]]
+  from = "/district/mt-hd-68"
+  to = "/district-mt-hd-68.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-68/"
+  to = "/district-mt-hd-68.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-68.html"
+  to = "/district-mt-hd-68.html"
+  status = 200
+
+# Montana House District 69 — trevor_walter
+[[redirects]]
+  from = "/district/mt-hd-69"
+  to = "/district-mt-hd-69.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-69/"
+  to = "/district-mt-hd-69.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-69.html"
+  to = "/district-mt-hd-69.html"
+  status = 200
+
+# Montana House District 76 — trish_schreiber
+[[redirects]]
+  from = "/district/mt-hd-76"
+  to = "/district-mt-hd-76.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-76/"
+  to = "/district-mt-hd-76.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-76.html"
+  to = "/district-mt-hd-76.html"
+  status = 200
+
+# Montana House District 80 — megan_lane
+[[redirects]]
+  from = "/district/mt-hd-80"
+  to = "/district-mt-hd-80.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-80/"
+  to = "/district-mt-hd-80.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-80.html"
+  to = "/district-mt-hd-80.html"
+  status = 200
+
+# Montana House District 83 — joe_cohenour
+[[redirects]]
+  from = "/district/mt-hd-83"
+  to = "/district-mt-hd-83.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-83/"
+  to = "/district-mt-hd-83.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-83.html"
+  to = "/district-mt-hd-83.html"
+  status = 200
+
+# Montana House District 84 — roy_caldwell
+[[redirects]]
+  from = "/district/mt-hd-84"
+  to = "/district-mt-hd-84.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-84/"
+  to = "/district-mt-hd-84.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-84.html"
+  to = "/district-mt-hd-84.html"
+  status = 200
+
+# Montana House District 85 — kim_dailey
+[[redirects]]
+  from = "/district/mt-hd-85"
+  to = "/district-mt-hd-85.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-85/"
+  to = "/district-mt-hd-85.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-85.html"
+  to = "/district-mt-hd-85.html"
+  status = 200
+
+# Montana House District 86 — wayne_rusk
+[[redirects]]
+  from = "/district/mt-hd-86"
+  to = "/district-mt-hd-86.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-86/"
+  to = "/district-mt-hd-86.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-86.html"
+  to = "/district-mt-hd-86.html"
+  status = 200
+
+# Montana House District 90 — jeff_stanek
+[[redirects]]
+  from = "/district/mt-hd-90"
+  to = "/district-mt-hd-90.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-90/"
+  to = "/district-mt-hd-90.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-90.html"
+  to = "/district-mt-hd-90.html"
+  status = 200
+
+# Montana House District 92 — monica_tranel
+[[redirects]]
+  from = "/district/mt-hd-92"
+  to = "/district-mt-hd-92.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-92/"
+  to = "/district-mt-hd-92.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-92.html"
+  to = "/district-mt-hd-92.html"
+  status = 200
+
+# Montana House District 93 — ben_davis
+[[redirects]]
+  from = "/district/mt-hd-93"
+  to = "/district-mt-hd-93.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-93/"
+  to = "/district-mt-hd-93.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-93.html"
+  to = "/district-mt-hd-93.html"
+  status = 200
+
+# Montana House District 94 — robin_kendall
+[[redirects]]
+  from = "/district/mt-hd-94"
+  to = "/district-mt-hd-94.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-94/"
+  to = "/district-mt-hd-94.html"
+  status = 200
+[[redirects]]
+  from = "/district/mt-hd-94.html"
+  to = "/district-mt-hd-94.html"
   status = 200
 
 # Nebraska Senate District 1 — hallstrom_ne
