@@ -372,9 +372,25 @@ export const sideRatioText = (r) => `support ${r.support}, oppose ${r.oppose}, m
  * Returns the plan; when the switch is off `upserts` is empty and the
  * candidates that were not written are in `skipped` ({ issueKey, stance, strength, reason }).
  */
+// Preserve verified verbatim replacements when the Locker sync recomputes a card.
+let verbatimReplacements = null;
+export function preserveVerbatimPromotions(pid, promotions, replacements) {
+  const out = {};
+  for (const [key, p] of Object.entries(promotions || {})) {
+    const f = replacements[pid + "|" + key];
+    const raw = String(p?.text || "").trim();
+    const displayed = raw ? "“" + raw.replace(/^[“"]+|[”"]+$/g, "") + "”" : "";
+    if (f && p.sourceUrl === f[2] && (raw === f[0] || displayed === f[0])) {
+      out[key] = { ...p, text: f[1], textKind: p.textKind === "headline" ? null : (p.textKind ?? null) };
+    } else out[key] = p;
+  }
+  return out;
+}
+
 export async function syncPolitician(pid, entries, { db, now = () => new Date(), log = console.log, promotionEnabled = stancePromotionEnabled() } = {}) {
   try {
-    const promotions = promoteEntries(entries, { pid });
+    verbatimReplacements ??= (await import("./live-stance-verbatim-quotes.json", { with: { type: "json" } })).default;
+    const promotions = preserveVerbatimPromotions(pid, promoteEntries(entries, { pid }), verbatimReplacements);
     const rows = await db.rowsFor(pid);
     const plan = planSync(promotions, rows, { reviewedKeys: reviewedKeysOf(entries) });
     const at = now();

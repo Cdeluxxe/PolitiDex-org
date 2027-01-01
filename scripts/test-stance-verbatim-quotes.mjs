@@ -45,6 +45,17 @@ vm.createContext(mono);
 vm.runInContext(fs.readFileSync(new URL("../politician-stances.js", import.meta.url), "utf8"), mono);
 assert.equal(mono.window.ISSUE_STANCE_DATA.julie_fedorchak.find((c) => c.issueKey === "cut_spending").text, fedorchak.text);
 
+const liveCore = await import('../netlify/lib/stated-positions-core.mjs');
+const liveFixes = JSON.parse(fs.readFileSync(new URL('../netlify/lib/live-stance-verbatim-quotes.json', import.meta.url), 'utf8'));
+const scott = liveFixes['tim_scott|sanctuary_cities'];
+assert.ok(scott, 'Tim Scott replacement is registered');
+const promotion = { stance: 'support', text: scott[0].slice(1, -1), textKind: 'headline', sourceUrl: scott[2] };
+const preserved = liveCore.preserveVerbatimPromotions('tim_scott', { sanctuary_cities: promotion }, liveFixes).sanctuary_cities;
+assert.deepEqual(preserved, { ...promotion, text: scott[1], textKind: null });
+const different = { ...promotion, text: 'A different statement about sanctuary cities.' };
+assert.equal(liveCore.preserveVerbatimPromotions('tim_scott', { sanctuary_cities: different }, liveFixes).sanctuary_cities, different);
+await liveCore.syncPolitician('tim_scott', [], { db: { rowsFor: async () => [], upsert: async () => {}, withdraw: async () => {} }, log: () => {} });
+
 const { scanned, flagged } = scanCurated();
 assert.ok(scanned > 8000);
 console.log(`test-stance-verbatim-quotes: ok (${scanned} curated cards scanned, ${flagged.length} still not verbatim)`);
