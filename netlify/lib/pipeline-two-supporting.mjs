@@ -8,6 +8,7 @@ import curatedDirectionFile from "./pipeline-two-curated-directions.json" with {
 import { LOCKED_GROUND_TRUTH_INDEX, lockedLabelFor } from "./locked-ground-truth.mjs";
 import { primarySourceRejection } from "./primary-source-gate.mjs";
 import { heldOnlyForEarlierIntake } from "./pipeline-two-gates.mjs";
+import { citationAlreadyPresent } from "./pipeline-two-evidence-dedupe.mjs";
 
 const CODES = { s: "support", o: "oppose", m: "mixed" };
 const CURATED_SET = new Set(curatedPairs);
@@ -84,6 +85,10 @@ export function appendSupportingSource(card, entry) {
       excerpt: String(card.text || "").replace(/^[“"]+|[”"]+$/g, "") });
   }
   if (sources.some((s) => s && typeof s === "object" && (s.link || s.url) === entry.link && s.excerpt === entry.excerpt)) return card;
+  const citations = [...sources];
+  if (card.source && typeof card.source === "object") citations.push({ ...card.source, quote: card.quote || card.source.excerpt || card.source.quote });
+  if (Array.isArray(card.timeline)) citations.push(...card.timeline);
+  if (citationAlreadyPresent(entry.link || entry.url, entry.excerpt, citations)) return card;
   sources.push(entry);
   return { ...card, sources };
 }
