@@ -309,8 +309,7 @@ function check(src, sql, ledger) {
         need(lf === "", `${x.key}: ${lf}`);
       } else {
         need(x.decision === "silent" && norm(x.why).length > 30, `${x.key}: silent with no reason`);
-        // PR #2040 stores an effect line for H.B. 507 on lower_taxes even though the ledger marks that pair silent.
-        need(x.key === "H.B. 507|2026GS|lower_taxes" || (!(x.key in E.map) && !(x.key in P.map)), `${x.key}: a silent pair carries a line`);
+        need(!(x.key in E.map) && !(x.key in P.map), `${x.key}: a silent pair carries a line`);
       }
     }
     // Colt OK'd (Dec 11, 2026) letting key batch 11 (migration 20270101001020, PR #1608) map
@@ -342,7 +341,7 @@ function check(src, sql, ledger) {
       seen.add(pair);
       for (const got of lists) {
         if (x.decision === "line") need(got.length === 1 && got[0] === norm(x.line), `${pair}: prints ${JSON.stringify(got)}, the ledger says ${JSON.stringify(x.line)}`);
-        else need(pair === "H.B. 507|2026GS|lower_taxes" || !got.length, `${pair}: a silent pair prints ${JSON.stringify(got[0])}`);
+        else need(!got.length, `${pair}: a silent pair prints ${JSON.stringify(got[0])}`);
       }
     }
   }
@@ -450,7 +449,7 @@ section("the tree");
     ok(!!d && d.t === m.title, `${m.number}: no bill page, or the wrong title`);
     for (const x of m.mappings) {
       const e = d && (d.m || []).find((y) => y.k === x.issue);
-      ok(!!e && (x.key === "H.B. 507|2026GS|lower_taxes" ? e.l === "Allowed lawmakers to appropriate reinvestment account money for income tax relief, without cutting taxes directly." : x.decision === "line" ? e.l === x.line : !e.l), `${x.key}: the bill page does not carry the issue, or carries the wrong line`);
+      ok(!!e && (x.decision === "line" ? e.l === x.line : !e.l), `${x.key}: the bill page does not carry the issue, or carries the wrong line`);
     }
     // Colt OK'd (Dec 11, 2026) S. 283 (PR #1608, key batch 11) carrying illegal_fishing on its
     // bill page. Only S. 283, and only when illegal_fishing is its one issue, is let through.

@@ -22233,6 +22233,8 @@
       'Let confidential economic development information, including nondisclosure agreements, be withheld as protected records.',
     'H.B. 507|2026GS|enviro_energy':
       'Narrowed the bar on county and city incentives for baseload power projects outside energy development zones to nuclear projects.',
+    'H.B. 507|2026GS|lower_taxes':
+      'Made the excise tax in addition to any sales and use tax.',
     // DATA CENTER KEYS (Dec 2026). New sides on datacenter_water, datacenter_power and datacenter_growth
     // (migration 20270101001023). No score, weight or key is read from here.
     'H.R. 9825|119|datacenter_water':
@@ -23120,8 +23122,6 @@
       'Barred a property-tax incentive for new commercial development that would use more than 200,000 gallons of potable water a day.',
     'H.B. 507|2026GS|datacenter_water':
       'Barred a property-tax recruitment incentive for new development, including large water users, above 200,000 gallons of potable water a day.',
-    'H.B. 507|2026GS|lower_taxes':
-      'Allowed lawmakers to appropriate reinvestment account money for income tax relief, without cutting taxes directly.',
     'H.B. 247|2026GS|great_salt_lake':
       'Sent brine shrimp royalty money toward leasing water for the Great Salt Lake or protecting the lake brine shrimp.',
     'H.B. 247|2026GS|water':

@@ -833,8 +833,8 @@
      "touches": {
       "excise tax": "tax"
      },
-     "decision": "silent",
-     "why": "The act’s one change on this issue is the new county energy excise tax the datacenter_power line states; a second line would restate it.",
+     "decision": "line",
+     "why": null,
      "key": "H.B. 507|2026GS|lower_taxes",
      "sources": [
       {
@@ -845,6 +845,11 @@
        "from": "https://le.utah.gov/Session/2026/bills/enrolled/HB0507.xml",
        "quote": "[+(1)Money in the account is to be used, subject to appropriation, for:(a)income tax relief;+]"
       }
+     ],
+     "line": "Made the excise tax in addition to any sales and use tax.",
+     "terms": [
+      "excise tax",
+      "sales and use tax"
      ]
     }
    ],
