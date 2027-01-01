@@ -26,6 +26,25 @@ assert.ok(isVerbatimQuoteSlot(johnson.text), 'Ron Johnson transparency card quot
 const card = toCard({ politicianId: 'raul_ruiz', issueKey: 'health_rural', stance: 'support', text: 'Raul Ruiz supports reauthorizing programs that strengthen rural healthcare.', quote: 'The committee is considering a bipartisan bill today that I support.', pipelineLabel: 'pipeline_two', sourceUrl: 'https://www.govinfo.gov/x', sourceLabel: 'GovInfo' });
 assert.equal(card.text, '“The committee is considering a bipartisan bill today that I support.”');
 
+// One verbatim sentence may support several topics for the same person.
+for (const [a, b] of [["air_quality", "water"]]) {
+  const first = d.james_talarico.find((c) => c.issueKey === a);
+  const second = d.james_talarico.find((c) => c.issueKey === b);
+  assert.ok(isVerbatimQuoteSlot(first.text));
+  assert.equal(first.text, second.text);
+  assert.equal(first.issueStance, "support");
+  assert.equal(second.issueStance, "support");
+}
+const banks = d.banks.find((c) => c.issueKey === "border_security");
+assert.equal(banks.issueStance, "support");
+assert.match(banks.text, /^"No illegals behind the wheel of a semi-truck/);
+const fedorchak = d.julie_fedorchak.find((c) => c.issueKey === "cut_spending");
+assert.equal(fedorchak.text, "\"North Dakotans understand the importance of living within their means, and it's time Washington does the same.\"");
+const mono = { window: {} };
+vm.createContext(mono);
+vm.runInContext(fs.readFileSync(new URL("../politician-stances.js", import.meta.url), "utf8"), mono);
+assert.equal(mono.window.ISSUE_STANCE_DATA.julie_fedorchak.find((c) => c.issueKey === "cut_spending").text, fedorchak.text);
+
 const { scanned, flagged } = scanCurated();
 assert.ok(scanned > 8000);
 console.log(`test-stance-verbatim-quotes: ok (${scanned} curated cards scanned, ${flagged.length} still not verbatim)`);
