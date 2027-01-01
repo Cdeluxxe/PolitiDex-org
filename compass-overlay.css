@@ -2146,8 +2146,11 @@ html[data-pdx-compass-tour="active"] .pdx-co-glimpse[data-kind="handoff"] { disp
 .pdx-co-glimpse .pdx-co-kw.is-said { color: #f3f7ff; }
 #pdx-compass-glimpse .pdx-co-kw.is-now,
 .pdx-co-glimpse .pdx-co-kw.is-now {
-  background: rgba(245, 197, 66, 0.18) !important;
-  color: #f5c542 !important;
+  background: #f5c542 !important;
+  color: #0B1628 !important;
+  -webkit-text-fill-color: #0B1628 !important;
+  text-shadow: none !important;
+  transition: none !important;
   font-weight: 700;
   border-radius: 3px;
   padding: 0 2px;
@@ -2168,7 +2171,7 @@ html[data-pdx-compass-tour="active"] .pdx-co-glimpse[data-kind="handoff"] { disp
 }
 @media (prefers-reduced-motion: reduce) {
   .pdx-co-glimpse .pdx-co-kw { transition: none !important; color: #f3f7ff; }
-  .pdx-co-glimpse .pdx-co-kw.is-now { color: #f5c542; }
+  .pdx-co-glimpse .pdx-co-kw.is-now { color: #0B1628 !important; }
 }
 #pdx-compass-overlay.pdx-co-reduced-motion ~ .pdx-co-glimpse .pdx-co-kw,
 html.pdx-co-reduced-motion .pdx-co-glimpse .pdx-co-kw { transition: none !important; color: #f3f7ff; }

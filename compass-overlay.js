@@ -5637,6 +5637,7 @@
         if (!ok && a.value !== '') return false;
         try { root._pdxSetStateFilter(a.value); return true; } catch (e) { return false; }
       }
+      if (a.id === 'tracker_office' && typeof root._pdxManageTrackerUrl === 'function') root._pdxManageTrackerUrl();
       var setOk = compassSetSelect(el, a.value);
       if (setOk && a.id === 'tracker_office' && a.state) {
         var stEl2 = doc.getElementById('myteam-browse-state');
@@ -5699,10 +5700,144 @@
     return a.page;
   }
 
-  function scheduleCompassActionRetries(action) {
+  var compassTrackerPointSeq = 0;
+  function pointCompassAtTrackerList(action) {
+    var seq = ++compassTrackerPointSeq;
+    var tries = 0;
+    var userMoved = false;
+    var events = ['wheel', 'touchstart', 'keydown'];
+    function onUser(ev) {
+      if (ev && ev.type === 'keydown' && !/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(ev.key || '')) return;
+      userMoved = true;
+    }
+    function cleanup() {
+      events.forEach(function (name) { try { root.removeEventListener(name, onUser, true); } catch (e) {} });
+    }
+    events.forEach(function (name) { try { root.addEventListener(name, onUser, { capture: true, passive: true }); } catch (e) {} });
+
+    function target() {
+      var grid = doc.getElementById('myteam-browse-grid');
+      if (!grid) return null;
+      var first = grid.querySelector('.browse-type-group') || grid.firstElementChild;
+      if (first) return first;
+      var empty = doc.getElementById('myteam-browse-empty');
+      return empty && !empty.classList.contains('hidden') ? empty : null;
+    }
+    function anchor() {
+      return doc.getElementById('browse-office-results') || doc.getElementById('myteam-browse-count-label') || target();
+    }
+    function position() {
+      var a = anchor();
+      if (!a) return;
+      if (glimpseEl && !glimpseEl.hidden) placeGlimpse();
+      var bottom = 80;
+      var bars = doc.querySelectorAll('header, #pdx-topnav, #pdx-compass-standalone-strip, #pdx-eye, #pdx-compass-glimpse, #browse-toolbar');
+      for (var i = 0; i < bars.length; i++) {
+        var bar = bars[i];
+        if (bar.hidden) continue;
+        var cs = root.getComputedStyle(bar);
+        if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+        if (bar.id !== 'pdx-compass-glimpse' && cs.position !== 'fixed' && cs.position !== 'sticky') continue;
+        var br = bar.getBoundingClientRect();
+        if (br.width <= 0 || br.height <= 0 || br.top > (root.innerHeight || 800) * 0.4 || br.bottom <= 0) continue;
+        // The tracker toolbar is tall; scrolling starts below it, but it should
+        // not consume the whole mobile screen.
+        if (bar.id === 'browse-toolbar' && (br.bottom > 190 || bar.contains(a))) continue;
+        bottom = Math.max(bottom, br.bottom + 12);
+      }
+      var r = a.getBoundingClientRect();
+      programmaticScrollUntil = Date.now() + 1200;
+      root.scrollTo({ top: Math.max(0, (root.pageYOffset || 0) + r.top - bottom), behavior: 'instant' });
+    }
+    function mark() {
+      var el = target();
+      if (!el) return false;
+      if (typeof highlightEl !== 'undefined' && highlightEl && highlightEl !== el) {
+        highlightEl.classList.remove('pdx-co-highlight');
+      }
+      highlightEl = el;
+      // Highlight the top of the first filtered group; a whole group can extend
+      // thousands of pixels.
+      var visible = el.querySelector('.browse-type-header') || el;
+      highlightEl = visible;
+      visible.classList.add('pdx-co-highlight');
+      return true;
+    }
+    (function attempt() {
+      if (seq !== compassTrackerPointSeq || compassActionPath() !== '/tracker') { cleanup(); return; }
+      var settings = readSettings();
+      if (!settings.screenGuide) { cleanup(); return; }
+      if (!ui || !target()) {
+        if (tries++ < 40) { setTimeout(attempt, 150); return; }
+        cleanup();
+        return;
+      }
+      try { dismissBlockingWelcomeForPageNav(); } catch (e) {}
+      try { if (ui.chat && !ui.chat.hidden) collapseCompassPanelForPageNav(); } catch (e) {}
+      if (!userMoved) position();
+      try { clearHighlight(); } catch (e) {}
+      mark();
+      // The summary directly above the list already names the active filter.
+      var trackerGrid = doc.getElementById('myteam-browse-grid');
+      var trackerObserver = null;
+      if (trackerGrid && typeof root.MutationObserver === 'function') {
+        trackerObserver = new root.MutationObserver(function () {
+          if (seq !== compassTrackerPointSeq) { trackerObserver.disconnect(); return; }
+          var t = target();
+          var h = t && (t.querySelector('.browse-type-header') || t);
+          if (h && !h.classList.contains('pdx-co-highlight')) mark();
+        });
+        trackerObserver.observe(trackerGrid, { childList: true, subtree: false });
+      }
+      ui.root.setAttribute('data-compass-pointing', 'true');
+      function aim() {
+        var current = highlightEl;
+        if (!current) return;
+        try { lookAtElement(current); dockBeside(current); } catch (e) {}
+        try { placePill(); } catch (e) {}
+      }
+      setTimeout(function () { if (seq === compassTrackerPointSeq) aim(); }, prefersReducedMotion() ? 0 : 250);
+      // Late roster data can rebuild the list and shift the page. Reapply the
+      // highlight and keep the list in view unless the visitor has scrolled.
+      [700, 1600, 3000].forEach(function (ms) {
+        setTimeout(function () {
+          if (seq !== compassTrackerPointSeq || compassActionPath() !== '/tracker') return;
+          var t = target();
+          if (!t) return;
+          if (!highlightEl || !highlightEl.isConnected) {
+            mark();
+            pillTarget = highlightEl;
+          } else {
+            highlightEl.classList.add('pdx-co-highlight');
+          }
+          if (!userMoved) {
+            var a = anchor();
+            var ar = a && a.getBoundingClientRect();
+            var gb = glimpseEl && !glimpseEl.hidden ? glimpseEl.getBoundingClientRect().bottom : 80;
+            if (ar && (ar.top < gb || ar.top > (root.innerHeight || 800) * 0.55)) position();
+          }
+          aim();
+        }, ms);
+      });
+      setTimeout(function () {
+        cleanup();
+        if (seq === compassTrackerPointSeq) ui.root.removeAttribute('data-compass-pointing');
+      }, 3200);
+      if (trackerObserver) {
+        setTimeout(function () { trackerObserver.disconnect(); }, 12000);
+      }
+    })();
+  }
+
+  function scheduleCompassActionRetries(action, point) {
     var tries = 0;
     (function attempt() {
-      if (runCompassInpageAction(action)) return;
+      if (runCompassInpageAction(action)) {
+        if (point && action && action.value && (action.id === 'tracker_office' || action.id === 'tracker_state')) {
+          try { pointCompassAtTrackerList(action); } catch (e) {}
+        }
+        return;
+      }
       if (tries++ < 30) setTimeout(attempt, 200);
     })();
   }
@@ -5712,7 +5847,7 @@
     var a = validateCompassInpageAction(rawAction);
     if (!a) return false;
     if (compassActionPath() === a.page) {
-      scheduleCompassActionRetries(a);
+      scheduleCompassActionRetries(a, true);
       return true;
     }
     var href = compassActionHref(a, navRoute);
@@ -5742,14 +5877,14 @@
   function resumeCompassInpageAction() {
     var fromUrl = compassTrackerFiltersFromUrl();
     if (fromUrl && !takeCompassActionHandoff(true)) {
-      scheduleCompassActionRetries(fromUrl);
+      scheduleCompassActionRetries(fromUrl, true);
       return;
     }
     var a = takeCompassActionHandoff(true);
     if (!a) return;
     if (compassActionPath() !== a.page) return; // belongs to another page: leave it for that page
     takeCompassActionHandoff(false);
-    scheduleCompassActionRetries(a);
+    scheduleCompassActionRetries(a, true);
   }
   /* ══ Compass fix #3: "show, don't tell" page navigation ═══════════════════
      Colt's Dec 21 mobile tests: Compass should drive the real page instead of
@@ -6361,6 +6496,11 @@
         var br = box.getBoundingClientRect();
         var er = el.getBoundingClientRect();
         var offset = el.offsetHeight > box.clientHeight * 0.7 ? 72 : Math.max(72, (box.clientHeight - er.height) / 2);
+        if (typeof glimpseEl !== 'undefined' && glimpseEl && !glimpseEl.hidden) {
+          if (typeof placeGlimpse === 'function') placeGlimpse();
+          var captionRect = glimpseEl.getBoundingClientRect();
+          if (captionRect.height > 0) offset = Math.max(offset, Math.round(captionRect.bottom - br.top + 12));
+        }
         var top = box.scrollTop + (er.top - br.top) - offset;
         box.scrollTo({ top: Math.max(0, top), behavior: behavior });
       } else {
@@ -9053,6 +9193,19 @@
     el.innerHTML = html;
     // The top strip is the caption for live replies; without it, use the bubble.
     el.hidden = false; // captions stay with Compass, not the All-Seeing Eye strip
+    if (clean && !tourActive && typeof setGlimpse === 'function' && ui && ui.chat && ui.chat.hidden) {
+      setGlimpse(clean, 'reply', 0);
+      stopGlimpseKaraoke();
+      var liveTop = glimpseEl.querySelector('.pdx-co-glimpse-text');
+      if (liveTop) {
+        liveTop.innerHTML = karaokeWords.map(function (w, i) {
+          return '<span class="pdx-co-kw" data-w="' + i + '">' + w.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>';
+        }).join(' ');
+        liveTop.setAttribute('data-karaoke', 'live');
+        liveTop.setAttribute('data-andrew-live', '1');
+        placeGlimpse();
+      }
+    }
     if (!el.hidden) placeKaraoke();
     el.setAttribute('data-clip', 'andrew-live');
     var txtEl = null; // Eye strip no longer carries Compass captions
@@ -9079,6 +9232,16 @@
       txtEl.textContent = plain;
     }
     if (karaokeEl && karaokeEl.getAttribute('data-clip') === 'andrew-live') karaokeEl.hidden = true;
+    var finishedTop = typeof glimpseEl !== 'undefined' && glimpseEl ? glimpseEl.querySelector('.pdx-co-glimpse-text[data-andrew-live="1"]') : null;
+    if (finishedTop) {
+      finishedTop.removeAttribute('data-andrew-live');
+      if (glimpseTimer) clearTimeout(glimpseTimer);
+      var finishedHtml = finishedTop.innerHTML;
+      glimpseTimer = setTimeout(function () {
+        glimpseTimer = null;
+        if (glimpseEl && !voiceLoop && finishedTop.innerHTML === finishedHtml) glimpseEl.hidden = true;
+      }, 4000);
+    }
   }
   // Streamed / chunked MP3s can report duration NaN or Infinity until fully
   // buffered; fall back to a spoken-rate estimate (~165 wpm) so the highlight runs.
@@ -9540,19 +9703,113 @@
     glimpseEl = el;
     return el;
   }
+  var glimpsePlacementBound = false;
+  var glimpsePlacementFrame = 0;
+  var glimpsePlacementTimer = null;
+
   function placeGlimpse() {
     if (!glimpseEl) return;
     var top = 8;
     try {
-      var eye = doc.getElementById('pdx-eye');
-      var anchor = eye ? (eye.closest('.pdx-eye-row') || eye) : null;
-      if (anchor) {
-        var r = anchor.getBoundingClientRect();
-        if (r.bottom > 0 && r.bottom < (root.innerHeight || 800) * 0.5) top = Math.round(r.bottom + 6);
+      var vh = root.innerHeight || 800;
+      var vw = (doc.documentElement && doc.documentElement.clientWidth) || root.innerWidth || 1200;
+      var stripW = Math.min(608, vw - 16);
+      var left = (vw - stripW) / 2;
+      var right = left + stripW;
+      var own = glimpseEl.getBoundingClientRect();
+      if (own.width > 0) { left = own.left; right = own.right; }
+      var height = own.height || (vw <= 640 ? 44 : 48);
+
+      var selectors = [
+        '#pdx-eye', '.pdx-eye-row', '#pdx-compass-standalone-strip', '#pdx-topnav',
+        '#modal-top-bar', 'header', '#pdx-sticky-jump', '#pdx-profile-nav',
+        '.vr-quickjump', '#browse-toolbar'
+      ];
+      var candidates = Array.prototype.slice.call(doc.querySelectorAll(selectors.join(',')));
+      var body = doc.getElementById('modal-body');
+      if (body) {
+        for (var b = 0; b < body.children.length && b < 8; b++) {
+          if (candidates.indexOf(body.children[b]) === -1) candidates.push(body.children[b]);
+        }
+      }
+
+      var obstacles = [];
+      for (var i = 0; i < candidates.length; i++) {
+        var el = candidates[i];
+        if (el === glimpseEl || el.hidden || (el.closest && el.closest('#pdx-compass-overlay, #pdx-compass-hero'))) continue;
+        var r = el.getBoundingClientRect();
+        if (r.width <= 0 || r.height <= 0 || r.bottom <= 0 || r.top >= vh) continue;
+        if (r.right <= left || r.left >= right) continue;
+        var cs = root.getComputedStyle ? root.getComputedStyle(el) : null;
+        if (cs && (cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0')) continue;
+        var fixed = !!(cs && (cs.position === 'fixed' || cs.position === 'sticky'));
+        var mandatory = el.id === 'pdx-eye' || el.id === 'pdx-compass-standalone-strip' ||
+          el.id === 'pdx-topnav' || el.id === 'modal-top-bar' ||
+          (el.classList && el.classList.contains('pdx-eye-row')) ||
+          (el.tagName === 'HEADER' && (fixed || r.top <= 160));
+        if (r.height > Math.max(240, vh * 0.35)) continue;
+        if (!mandatory) {
+          if (!fixed) continue;
+          // Side rails (the desktop profile outline) are not horizontal headers.
+          if (r.height > 130 && r.width < vw * 0.4) continue;
+        }
+        if (mandatory) {
+          // Ignore content that has moved far down the page; a header near the top
+          // still pushes the caption below it.
+          if (r.top > vh * 0.45) continue;
+          top = Math.max(top, Math.round(r.bottom + 6));
+        } else {
+          obstacles.push(r);
+        }
+      }
+      // Sticky navigation inside a profile or the tracker can sit directly below
+      // the header. Move past any bar the caption would touch.
+      obstacles.sort(function (a, b2) { return a.top - b2.top; });
+      for (var j = 0; j < obstacles.length; j++) {
+        var o = obstacles[j];
+        if (o.top < top + height + 4 && o.bottom > top) top = Math.round(o.bottom + 6);
       }
     } catch (e) {}
-    glimpseEl.style.top = top + 'px';
+    var value = top + 'px';
+    if (glimpseEl.style.top !== value) glimpseEl.style.top = value;
   }
+
+  function watchGlimpsePlacement() {
+    if (glimpsePlacementBound) {
+      startGlimpsePlacementTimer();
+      return;
+    }
+    glimpsePlacementBound = true;
+    function schedule() {
+      if (!glimpseEl || glimpseEl.hidden || glimpsePlacementFrame) return;
+      if (root.requestAnimationFrame) {
+        glimpsePlacementFrame = root.requestAnimationFrame(function () {
+          glimpsePlacementFrame = 0;
+          if (glimpseEl && !glimpseEl.hidden) placeGlimpse();
+        });
+      } else placeGlimpse();
+    }
+    if (root.addEventListener) {
+      root.addEventListener('scroll', schedule, { capture: true, passive: true });
+      root.addEventListener('resize', schedule, { passive: true });
+      root.addEventListener('load', schedule, true);
+    }
+    startGlimpsePlacementTimer();
+  }
+
+  function startGlimpsePlacementTimer() {
+    if (glimpsePlacementTimer) return;
+    // Headers and the Eye bar can mount or change height after the reply appears.
+    glimpsePlacementTimer = setInterval(function () {
+      if (!glimpseEl || glimpseEl.hidden) {
+        clearInterval(glimpsePlacementTimer);
+        glimpsePlacementTimer = null;
+        return;
+      }
+      placeGlimpse();
+    }, 300);
+  }
+
   /* Plain, spoken-style text for banners and speech: markdown links become
      their label, source parentheticals that only hold a link are dropped,
      bare URLs and markdown marks are removed, and bullets become pauses. */
@@ -9629,9 +9886,11 @@
       fu.textContent = fuText;
       fu.hidden = !fuText;
     }
+    textEl.removeAttribute('data-andrew-live');
     el.setAttribute('data-kind', kind || 'reply');
     el.hidden = false;
     placeGlimpse();
+    watchGlimpsePlacement();
     if (autoHideMs) glimpseTimer = setTimeout(function () { glimpseTimer = null; if (glimpseEl && !voiceLoop) glimpseEl.hidden = true; }, autoHideMs);
   }
   /* PD-646: the first-welcome AI-guide handoff bubble ("I'm your AI guide for
