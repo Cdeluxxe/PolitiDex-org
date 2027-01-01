@@ -41,6 +41,7 @@ import { execFileSync } from "node:child_process";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import { changeover2027 } from "./changeover-2027-test-checks.mjs";
 import { R, AT, boot, levelOf, band, isElectionDay, isElectionDayLine, withoutElectionDayRewrites, withoutElectionDayDistrict, ELECTION_DAY_CANDIDATES, WAVE5_CANDIDATES, ELECTION_DAY_CROSS_OFFICE, withElectionDayDistricts, withoutEveryBoardVoice, isEveryBoardSeat } from "./state-leg-harness.mjs";
 import { planBoards, STATE_LEG_BOARD_STATES, GOVERNOR_STATES, STATE_LEG_SEAT_COUNTS, STATE_LEG_BOARD_SEATS, FEDERAL_READ_ONLY_SEATS } from "./gen-district-boards.mjs";
 
@@ -138,27 +139,122 @@ section("2 · every legislative seat in the four has a board");
 // ═════════════════════════════════════════════════════════════════════════════
 for (const [c] of FOUR) ok(STATE_LEG_BOARD_STATES.has(c), `STATE_LEG_BOARD_STATES lacks ${c}`);
 must(REC.rows.length > 300, "the record lists no shells");
+// January 1, 2027 changeover: Michigan seats whose holder changed in the
+// November 2026 election. The October 2026 record remains the historical source.
+const MI_2027 = {
+  "mi-statehouse-2": "joanna_whaley",
+  "mi-statehouse-4": "regina_ross",
+  "mi-statehouse-5": "candace_calloway",
+  "mi-statehouse-6": "melanie_macey",
+  "mi-statehouse-8": "chris_gilmer_hill",
+  "mi-statehouse-9": "willie_burton",
+  "mi-statehouse-11": "kimberly_fisher",
+  "mi-statehouse-15": "jalal_abdallah",
+  "mi-statehouse-18": "kelly_garrett",
+  "mi-statehouse-22": "lisa_mcintyre",
+  "mi-statehouse-27": "jaime_churches",
+  "mi-statehouse-28": "sherry_berecz",
+  "mi-statehouse-31": "shannon_wayne",
+  "mi-statehouse-41": "jen_strebs",
+  "mi-statehouse-44": "jim_haadsma",
+  "mi-statehouse-46": "jan_maino",
+  "mi-statehouse-54": "sarah_pounds",
+  "mi-statehouse-55": "alex_hawkins",
+  "mi-statehouse-57": "tom_turner",
+  "mi-statehouse-58": "katrina_manetta",
+  "mi-statehouse-59": "sylvia_grot",
+  "mi-statehouse-63": "pamela_hornberger",
+  "mi-statehouse-68": "matt_schlinker",
+  "mi-statehouse-74": "harold_pope",
+  "mi-statehouse-78": "brandon_strong",
+  "mi-statehouse-80": "lily_cheng_schulting",
+  "mi-statehouse-84": "khristian_silvis",
+  "mi-statehouse-86": "joseph_mcclusky",
+  "mi-statehouse-89": "joe_moss",
+  "mi-statehouse-90": "lynn_afendoulis",
+  "mi-statehouse-97": "briar_bearss",
+  "mi-statehouse-101": "jaxon_deur",
+  "mi-statehouse-108": "larry_johnson",
+  "mi-statehouse-109": "anna_rink",
+  "mi-statesenate-1": "justin_onwenu",
+  "mi-statesenate-2": "abbas_alawieh",
+  "mi-statesenate-3": "john_conyers",
+  "mi-statesenate-5": "koleszar_mi",
+  "mi-statesenate-7": "hoskins_mi",
+  "mi-statesenate-8": "polehanki_mi",
+  "mi-statesenate-9": "theresa_brooks",
+  "mi-statesenate-10": "price_mi",
+  "mi-statesenate-13": "sean_carlson",
+  "mi-statesenate-15": "felicia_brabec",
+  "mi-statesenate-19": "rogers_mi",
+  "mi-statesenate-20": "chris_moraitis",
+  "mi-statesenate-22": "mike_murphy",
+  "mi-statesenate-23": "steele_mi",
+  "mi-statesenate-24": "wozniak_mi",
+  "mi-statesenate-25": "andrew_beeler",
+  "mi-statesenate-26": "bierlein_mi",
+  "mi-statesenate-28": "rashida_harrison",
+  "mi-statesenate-29": "abbie_groff_blaszak",
+  "mi-statesenate-30": "glanville_mi",
+  "mi-statesenate-31": "john_wetzel",
+  "mi-statesenate-32": "rebecca_amidon",
+  "mi-statesenate-33": "johnsen_mi",
+  "mi-statesenate-38": "prestin_mi",
+};
+const SEATED_CANDIDATES_2027 = new Set(["abbas_alawieh","abbie_groff_blaszak","alex_hawkins","andrew_beeler","anna_rink","brandon_strong","briar_bearss","candace_calloway","chris_gilmer_hill","chris_moraitis","felicia_brabec","harold_pope","jaime_churches","jalal_abdallah","jan_maino","jaxon_deur","jen_strebs","jim_haadsma","joanna_whaley","joe_moss","john_conyers","john_wetzel","joseph_mcclusky","justin_onwenu","katrina_manetta","kelly_garrett","khristian_silvis","kimberly_fisher","larry_johnson","lily_cheng_schulting","lisa_mcintyre","lynn_afendoulis","matt_schlinker","melanie_macey","mike_murphy","pamela_hornberger","rashida_harrison","rebecca_amidon","regina_ross","sarah_pounds","sean_carlson","shannon_wayne","sherry_berecz","sylvia_grot","theresa_brooks","tom_turner","willie_burton"]);
+const ENDED_CROSS_SEAT_2027 = new Set(["bierlein_mi","glanville_mi","hoskins_mi","johnsen_mi","koleszar_mi","polehanki_mi","prestin_mi","price_mi","rogers_mi","steele_mi","wozniak_mi"]);
+
+const { NEW_ROWS_2027, CHANGED_ROWS_2027, BOARDS_2027, checkBoard2027, checkChanged2027, checkNew2027 } = changeover2027({ RO, ok, eq, failures, must });
+
 const holders = [...REC.rows, ...REC.alreadyHeld, ...REC.districtSet, ...REC.seatedFromCandidacy];
 const boardOfPid = new Map(PLAN.filter((b) => b.stateLeg && inFour(b.seat)).map((b) => [b.pid, b]));
 for (const r of REC.rows) {
   const row = RO[r.pid];
   if (!ok(row, `${r.pid}: listed in the record but not in cmp-data.js`)) continue;
   eq(row.name, r.name, `${r.pid}: name`);
-  eq(row.district, r.district, `${r.pid}: district`);
+  const moved = r.state === "Michigan" && row.termStart === "2027-01-01" ? Object.entries(MI_2027).find(([, pid]) => pid === r.pid) : null;
+  eq(row.district, moved ? (moved[0].startsWith("mi-statesenate-") ? "SD " : "HD ") + moved[0].split("-")[2] : r.district, `${r.pid}: district`);
   eq(row.position, r.position, `${r.pid}: position`);
   eq(row.candidate, false, `${r.pid}: not marked in office`);
   eq(RO0[r.pid], undefined, `${r.pid}: the pid already existed before this pass`);
 }
 for (const r of REC.seatedFromCandidacy) {
   ok(RO0[r.pid], `${r.pid}: not an existing row`);
-  eq(RO[r.pid].district, r.district, `${r.pid}: district not set`);
-  eq(RO[r.pid].office, r.office, `${r.pid}: does not name the seat held`);
+  const movedHere = r.state === "Michigan" && RO[r.pid].termStart === "2027-01-01" ? Object.entries(MI_2027).find(([, pid]) => pid === r.pid) : null;
+  const leftHere = r.state === "Michigan" && RO[r.pid].termEnd === "2026-12-31";
+  eq(RO[r.pid].district, movedHere ? (movedHere[0].startsWith("mi-statesenate-") ? "SD " : "HD ") + movedHere[0].split("-")[2] : r.district, `${r.pid}: district not set`);
+  if (movedHere) {
+    eq(BY.get(movedHere[0])?.pid, r.pid, `${r.pid}: moved board`);
+    eq(BY.get(movedHere[0])?.office, RO[r.pid].office, `${r.pid}: does not name the new seat held`);
+  } else {
+    eq(RO[r.pid].office, leftHere ? "Former " + r.office : r.office, `${r.pid}: does not name the seat held`);
+  }
   eq(RO[r.pid].candidate, false, `${r.pid}: still a candidate row`);
   eq(JSON.stringify(W1.CMP_CANDIDACIES[r.pid]), JSON.stringify(r.candidacy), `${r.pid}: candidacy not carried in CMP_CANDIDACIES`);
   eq(RO0[r.pid].office, r.candidacy.office, `${r.pid}: the carried candidacy is not the one the row held`);
 }
-for (const r of holders) ok(boardOfPid.has(r.pid), `${r.pid} (${r.state} ${r.chamber} ${r.district}): no board`);
-eq(boardOfPid.size, holders.length, "a board in the four names a pid the record does not list");
+const expectedFour = new Set();
+for (const r of holders) {
+  const seat = r.state === "Michigan" ? "mi-" + r.chamber + "-" + String(r.district).replace(/[^0-9]/g, "") : "";
+  const next = MI_2027[seat];
+  if (!next) {
+    expectedFour.add(r.pid);
+    ok(boardOfPid.has(r.pid), `${r.pid} (${r.state} ${r.chamber} ${r.district}): no board`);
+    continue;
+  }
+  expectedFour.add(next);
+  const b = BY.get(seat);
+  ok(b && b.pid === next, `${r.pid} (${r.state} ${r.chamber} ${r.district}): board does not name the 2027 holder ${next}`);
+  eq(RO[next]?.termStart, "2027-01-01", `${next}: 2027 term start`);
+  const prev = RO[r.pid] || {};
+  if (r.pid !== next) {
+    ok((prev.termEnd === "2026-12-31" && /^Former /.test(prev.office || "")) || prev.termStart === "2027-01-01",
+      `${r.pid}: the previous holder is neither former nor seated in another 2027 seat`);
+  }
+}
+for (const seat of Object.keys(MI_2027)) ok(BY.has(seat), `${seat}: 2027 board missing`);
+eq(boardOfPid.size, expectedFour.size, "a board in the four names a pid neither the record nor the 2027 changeover lists");
+eq([...boardOfPid.keys()].filter((pid) => !expectedFour.has(pid)).join(","), "", "boards in the four name only expected holders");
 const PER = REC.membersPerDistrict.Vermont;
 for (const [code, name] of FOUR) {
   const legB = PLAN.filter((b) => b.stateLeg && b.seat.startsWith(code + "-"));
@@ -173,7 +269,10 @@ for (const [code, name] of FOUR) {
     eq(isEveryBoardSeat(b.seat), !voiced, `${name}: ${b.seat} voice`);
     onContract(b, `${name} ${b.seat}`, voiced);
     // A board that already existed is byte-for-byte what it was.
-    if (BASE(b.doc) !== null) eq(R(b.doc), BASE(b.doc), `${b.seat}: an existing board moved`);
+    if (BASE(b.doc) !== null) {
+      if (BOARDS_2027[b.doc]) checkBoard2027(b.doc);
+      else eq(R(b.doc), BASE(b.doc), `${b.seat}: an existing board moved`);
+    }
   }
   const skippedHere = SKIPPED.filter((s) => s.seat.startsWith(code + "-state")).map((s) => s.seat).sort();
   const want = ["statesenate", "statehouse"].flatMap((ch) => REC.vacant[name][ch].map((n) => `${code}-${ch}-${n}`)).sort();
@@ -290,7 +389,11 @@ let same = 0;
 for (const f of docs) {
   if (CODES.has(f.slice(9, 11))) continue;
   if (isElectionDay(f) && BASE(f) === null) continue;   // the election-day wave's own board
-  if (ok(R(f) === BASE(f), `${f}: another state's board moved`)) same++;
+  if (BOARDS_2027[f]) {
+    const beforeFailures = failures.length;
+    checkBoard2027(f);
+    if (failures.length === beforeFailures) same++;
+  } else if (ok(R(f) === BASE(f), `${f}: another state's board moved`)) same++;
 }
 ok(same > 1700, `only ${same} other-state documents compared`);
 // The allow-lists: every line outside the four states is the base's, but for
@@ -329,10 +432,21 @@ for (const [f, edits] of Object.entries(POSITION_EDITS)) {
 let rows = 0;
 for (const pid of Object.keys(RO0)) {
   if (NAMES.has(String(RO0[pid].state || "").split(" ·")[0])) continue;
+  if (CHANGED_ROWS_2027[pid]) {
+    const beforeFailures = failures.length;
+    checkChanged2027(pid);
+    if (failures.length === beforeFailures) rows++;
+    continue;
+  }
   if (ok(JSON.stringify(withoutElectionDayDistrict(pid, RO[pid])) === JSON.stringify(RO0[pid]), `${pid}: an existing roster row outside the four moved`)) rows++;
 }
 ok(rows > 5000, `only ${rows} roster rows compared`);
-for (const pid of Object.keys(RO)) if (!(pid in RO0) && !ELECTION_DAY_CANDIDATES.has(pid) && !WAVE5_CANDIDATES.has(pid)) ok(NAMES.has(RO[pid].state), `${pid}: a new roster row outside the four states`);
+for (const pid of Object.keys(RO)) if (!(pid in RO0) && !ELECTION_DAY_CANDIDATES.has(pid) && !WAVE5_CANDIDATES.has(pid)) {
+  if (NEW_ROWS_2027[pid]) {
+    checkNew2027(pid);
+  } else ok(NAMES.has(RO[pid].state), `${pid}: a new roster row outside the four states`);
+}
+for (const pid of Object.keys(NEW_ROWS_2027)) ok(RO[pid], pid + ": declared 2027 officeholder missing");
 for (const pid of Object.keys(W0.CMP_CANDIDACIES)) eq(JSON.stringify(W1.CMP_CANDIDACIES[pid]), JSON.stringify(W0.CMP_CANDIDACIES[pid]), `${pid}: an existing candidacy moved`);
 for (const pid of Object.keys(W1.CMP_CANDIDACIES)) if (!(pid in W0.CMP_CANDIDACIES) && !ELECTION_DAY_CROSS_OFFICE.has(pid)) ok(NAMES.has(W1.CMP_CANDIDACIES[pid].state), `${pid}: a new candidacy outside the four`);
 // The resolver, walked at the base's sources and at this pass's, for a reader
@@ -353,12 +467,25 @@ const NEIGH = [
 for (const loc of NEIGH) {
   const A = boot(Object.assign({}, loc)), B = boot(Object.assign({}, loc), baseFiles);
   const pick = (w) => JSON.stringify((w.pdxRepsForMe().levels || []).map((l) => [l.key, l.pid, l.district, l.distLabel, (l.positions || []).map((p) => p.pid)]));
-  eq(pick(A), pick(B), `${loc.state}: the resolver walk moved`);
+  let expectedWalk = pick(B);
+  // January 2027 changed these two State Senate seats; every other level must stay the same.
+  const senate2027 = {
+    "New York": ["palumbo_ny", "e_christopher_murray_ny"],
+    "Ohio": ["rob_mccolley", "craig_s_riedel_oh"],
+  }[loc.state];
+  if (senate2027) {
+    const [oldPid, nextPid] = senate2027;
+    eq(levelOf(A, "statesenate")?.pid, nextPid, loc.state + ": Senate 1 does not resolve to the 2027 senator");
+    eq(RO[nextPid]?.termStart, "2027-01-01", nextPid + ": 2027 term start");
+    eq(RO[oldPid]?.termEnd, "2026-12-31", oldPid + ": previous senator's term end");
+    expectedWalk = JSON.stringify(JSON.parse(expectedWalk).map((l) => l[0] === "statesenate" && l[1] === oldPid ? [l[0], nextPid, ...l.slice(2)] : l));
+  }
+  eq(pick(A), expectedWalk, `${loc.state}: the resolver walk moved`);
   eq(band(A), band(B), `${loc.state}: the card moved`);
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-section("6b · every 2026 legislative candidate on file is on the roster, and none is seated");
+section("6b · every 2026 legislative candidate on file is on the roster, and only the listed 2027 winners are seated");
 // ═════════════════════════════════════════════════════════════════════════════
 {
   const CR = JSON.parse(R("db/roster-candidates-legislative-mi-tn-vt-2026-oct.json"));
@@ -374,6 +501,21 @@ section("6b · every 2026 legislative candidate on file is on the roster, and no
     const row = RO[r.pid];
     if (!ok(row, `${r.pid}: candidate row missing`)) continue;
     eq(RO0[r.pid], undefined, `${r.pid}: the pid already existed before this pass`);
+    if (SEATED_CANDIDATES_2027.has(r.pid)) {
+      const senate = / Senate Candidate /.test(r.office);
+      const seat = "mi-" + (senate ? "statesenate" : "statehouse") + "-" + r.district;
+      eq(r.state, "Michigan", r.pid + ": only Michigan candidates in this record were seated in 2027");
+      eq(MI_2027[seat], r.pid, r.pid + ": not the listed 2027 winner of the seat sought");
+      eq(row.name, r.name, r.pid + ": seated winner's name");
+      eq(row.state, r.state, r.pid + ": seated winner's state");
+      eq(row.candidate, false, r.pid + ": still a candidate after taking office");
+      eq(row.office, "Michigan State " + (senate ? "Senator" : "Representative"), r.pid + ": office");
+      eq(row.district, (senate ? "SD " : "HD ") + r.district, r.pid + ": seated district");
+      eq(row.termStart, "2027-01-01", r.pid + ": 2027 term start");
+      eq(row.candidacyStatus, undefined, r.pid + ": seated winner retains an active candidacy status");
+      eq(PLAN.filter((b) => b.pid === r.pid).map((b) => b.seat).join(","), seat, r.pid + ": seated winner does not hold exactly the seat won");
+      continue;
+    }
     eq(row.candidate, true, `${r.pid}: not a candidate row`);
     eq(row.office, r.office, `${r.pid}: office`);
     ok(/ State (?:Senate|House) Candidate \(District /.test(row.office), `${r.pid}: office is not a legislative candidacy`);
@@ -381,14 +523,27 @@ section("6b · every 2026 legislative candidate on file is on the roster, and no
   }
   for (const h of CR.alreadyHeld) eq(RO[h.pid] && RO[h.pid].candidate === true, false, `${h.pid}: an incumbent's row is a candidate row`);
   for (const h of CR.crossSeat) {
-    ok(CY[h.pid] && CY[h.pid].office === h.office, `${h.pid}: cross-seat candidacy not in CMP_CANDIDACIES`);
+    if (ENDED_CROSS_SEAT_2027.has(h.pid)) {
+      // These winners took the Michigan Senate seats they sought; no active candidacy remains.
+      const seat = "mi-statesenate-" + h.district;
+      eq(CY[h.pid], undefined, h.pid + ": completed candidacy remains in CMP_CANDIDACIES");
+      eq(h.state, "mi", h.pid + ": completed candidacy state");
+      eq(h.runsFor, "statesenate " + h.district, h.pid + ": completed candidacy seat");
+      eq(MI_2027[seat], h.pid, h.pid + ": completed candidacy was not won");
+      eq(RO[h.pid]?.office, "Michigan State Senator", h.pid + ": completed candidacy office");
+      eq(RO[h.pid]?.district, "SD " + h.district, h.pid + ": completed candidacy district");
+      eq(RO[h.pid]?.termStart, "2027-01-01", h.pid + ": completed candidacy term start");
+      eq(BY.get(seat)?.pid, h.pid, h.pid + ": completed candidacy board");
+    } else ok(CY[h.pid] && CY[h.pid].office === h.office, `${h.pid}: cross-seat candidacy not in CMP_CANDIDACIES`);
     ok(RO[h.pid] && RO[h.pid].candidate !== true, `${h.pid}: a cross-seat candidate lost the seat they hold`);
   }
-  // A candidate is never seated: Matt Koleszar runs for Senate 5 from House 22,
-  // and a reader there is seated with Dayna Polehanki, who holds it.
+  // January 1, 2027: Matt Koleszar now holds Senate 5, Lisa McIntyre holds
+  // House 22, and Dayna Polehanki holds Senate 8. Unseated candidates above
+  // must still never hold a board.
   const W = boot(at("Michigan", "5", "22"));
-  eq(levelOf(W, "statehouse").pid, "koleszar_mi", "Michigan: Matt Koleszar no longer holds House 22");
-  eq(levelOf(W, "statesenate").pid, "polehanki_mi", "Michigan: Senate 5 is not Dayna Polehanki's");
+  eq(levelOf(W, "statehouse").pid, "lisa_mcintyre", "Michigan: Lisa McIntyre does not hold House 22");
+  eq(levelOf(W, "statesenate").pid, "koleszar_mi", "Michigan: Senate 5 is not Matt Koleszar's");
+  eq(levelOf(boot(at("Michigan", "8", "22")), "statesenate").pid, "polehanki_mi", "Michigan: Senate 8 is not Dayna Polehanki's");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════

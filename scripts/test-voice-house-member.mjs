@@ -632,8 +632,24 @@ section("3b · Layton HD-16 names Trevor Lee, SD-7 names Stuart Adams, HD-15 nam
   const html16 = v16.list();
   eq(JSON.stringify(hd16Faults(html16)), "[]", "layton HD-16: the card names Trevor Lee under the board's door");
   // THE BOARD NAMES THE SAME PERSON, by the same canonical pid.
-  ok(/'ut-statehouse-16':\s*\{[\s\S]{0,400}?pid:\s*'tlee'/.test(DB),
-    "layton HD-16: the board's own row no longer seats tlee, so the two answers are not being compared");
+  // January 1, 2027: Bob J Stevenson succeeded Trevor Lee in HD-16. The alias
+  // checks around this block retain the original Trevor Lee fixture; the board
+  // and the hallway must now both name his successor.
+  ok(/'ut-statehouse-16':\s*\{[\s\S]{0,400}?pid:\s*'bob_j_stevenson_ut'/.test(DB),
+    "layton HD-16: the board's own row no longer seats bob_j_stevenson_ut, so the two answers are not being compared");
+  {
+    const current = { ...S16, canon: "bob_j_stevenson_ut", filed: "bob_j_stevenson_ut", name: "Bob J Stevenson" };
+    CMP.bob_j_stevenson_ut = { name: "Bob J Stevenson", office: "Utah State Representative", state: "UT District 16", party: "R" };
+    const h = homeCtx(current);
+    eq(bandName(h, h.pdxRepsForMe()), current.name, "layton HD-16: the front page names the successor");
+    const v = voiceCtx(current, memoFor(current));
+    v.paint();
+    const card = cardFor(v.list(), "State House District 16");
+    has(card, 'Sitting member: <a class="pdxvr-name" href="/p/bob_j_stevenson_ut">Bob J Stevenson</a>',
+      "layton HD-16: the card does not name the successor seated on the board");
+    no(card, "Trevor Lee", "layton HD-16: the current card still names the former member");
+    ok(/<a class="pdxvr-door" href="\/district\/ut-hd-16">/.test(card), "layton HD-16: the successor's card does not open the HD-16 board");
+  }
   eq(v16.win.PDXVoice.boardPath("ut-statehouse-16"), "/district/ut-hd-16", "layton HD-16: the board left the allow-list");
   // SD-7, ON THE SAME CARD LIST, STILL NAMES STUART ADAMS.
   const sd7 = cardFor(html16, "State Senate District 7");

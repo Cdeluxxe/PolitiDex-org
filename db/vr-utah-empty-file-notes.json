@@ -89,6 +89,156 @@
       "reason": "left_before",
       "note": "A former-member record from before the earliest session on file, and one under review: the name looks like a garbled John Knotwell and the district on it belongs to a sitting representative.",
       "basis": "UTAH-LAUNCH-CLEANUP-TRACKER.md — 'jknotts \"John Knotts\" reads District 65 (Doug Welton's) under a name that looks like a garbled John Knotwell'"
+    },
+    "angela_choberka": {
+      "reason": "seated_after",
+      "note": "Current term began January 1, 2027, after every session on file; this file holds no formal act from the sessions on file.",
+      "basis": "roster termStart 2027-01-01"
+    },
+    "blake_townsend": {
+      "reason": "seated_after",
+      "note": "Current term began January 1, 2027, after every session on file; this file holds no formal act from the sessions on file.",
+      "basis": "roster termStart 2027-01-01"
+    },
+    "bob_j_stevenson_ut": {
+      "reason": "seated_after",
+      "note": "Current term began January 1, 2027, after every session on file; this file holds no formal act from the sessions on file.",
+      "basis": "roster termStart 2027-01-01"
+    },
+    "brooks_benson": {
+      "reason": "seated_after",
+      "note": "Current term began January 1, 2027, after every session on file; this file holds no formal act from the sessions on file.",
+      "basis": "roster termStart 2027-01-01"
+    },
+    "celeste_johnson": {
+      "reason": "seated_after",
+      "note": "Current term began January 1, 2027, after every session on file; this file holds no formal act from the sessions on file.",
+      "basis": "roster termStart 2027-01-01"
+    },
+    "christina_cj_hernandez": {
+      "reason": "seated_after",
+      "note": "Current term began January 1, 2027, after every session on file; this file holds no formal act from the sessions on file.",
+      "basis": "roster termStart 2027-01-01"
+    },
+    "david_chappell": {
+      "reason": "seated_after",
+      "note": "Current term began January 1, 2027, after every session on file; this file holds no formal act from the sessions on file.",
+      "basis": "roster termStart 2027-01-01"
+    },
+    "drew_howells": {
+      "reason": "seated_after",
+      "note": "Current term began January 1, 2027, after every session on file; this file holds no formal act from the sessions on file.",
+      "basis": "roster termStart 2027-01-01"
+    },
+    "erik_r_craythorne": {
+      "reason": "seated_after",
+      "note": "Current term began January 1, 2027, after every session on file; this file holds no formal act from the sessions on file.",
+      "basis": "roster termStart 2027-01-01"
+    },
+    "iva_williams": {
+      "reason": "seated_after",
+      "note": "Current term began January 1, 2027, after every session on file; this file holds no formal act from the sessions on file.",
+      "basis": "roster termStart 2027-01-01"
+    },
+    "jake_hunsaker": {
+      "reason": "seated_after",
+      "note": "Current term began January 1, 2027, after every session on file; this file holds no formal act from the sessions on file.",
+      "basis": "roster termStart 2027-01-01"
+    },
+    "jess_birtcher": {
+      "reason": "seated_after",
+      "note": "Current term began January 1, 2027, after every session on file; this file holds no formal act from the sessions on file.",
+      "basis": "roster termStart 2027-01-01"
+    },
+    "john_taylor": {
+      "reason": "seated_after",
+      "note": "Current term began January 1, 2027, after every session on file; this file holds no formal act from the sessions on file.",
+      "basis": "roster termStart 2027-01-01"
+    },
+    "jr_bird": {
+      "reason": "seated_after",
+      "note": "Current term began January 1, 2027, after every session on file; this file holds no formal act from the sessions on file.",
+      "basis": "roster termStart 2027-01-01"
+    },
+    "julie_jackson": {
+      "reason": "seated_after",
+      "note": "Current term began January 1, 2027, after every session on file; this file holds no formal act from the sessions on file.",
+      "basis": "roster termStart 2027-01-01"
+    },
+    "kim_james": {
+      "reason": "seated_after",
+      "note": "Current term began January 1, 2027, after every session on file; this file holds no formal act from the sessions on file.",
+      "basis": "roster termStart 2027-01-01"
+    },
+    "lili_bitner": {
+      "reason": "seated_after",
+      "note": "Current term began January 1, 2027, after every session on file; this file holds no formal act from the sessions on file.",
+      "basis": "roster termStart 2027-01-01"
+    },
+    "liz_oates": {
+      "reason": "seated_after",
+      "note": "Current term began January 1, 2027, after every session on file; this file holds no formal act from the sessions on file.",
+      "basis": "roster termStart 2027-01-01"
+    },
+    "michael_finch": {
+      "reason": "seated_after",
+      "note": "Current term began January 1, 2027, after every session on file; this file holds no formal act from the sessions on file.",
+      "basis": "roster termStart 2027-01-01"
+    },
+    "ofa_matagi": {
+      "reason": "seated_after",
+      "note": "Current term began January 1, 2027, after every session on file; this file holds no formal act from the sessions on file.",
+      "basis": "roster termStart 2027-01-01"
+    },
+    "patrick_belmont": {
+      "reason": "seated_after",
+      "note": "Current term began January 1, 2027, after every session on file; this file holds no formal act from the sessions on file.",
+      "basis": "roster termStart 2027-01-01"
+    },
+    "phil_graves": {
+      "reason": "seated_after",
+      "note": "Current term began January 1, 2027, after every session on file; this file holds no formal act from the sessions on file.",
+      "basis": "roster termStart 2027-01-01"
+    },
+    "sergio_sotelo": {
+      "reason": "seated_after",
+      "note": "Current term began January 1, 2027, after every session on file; this file holds no formal act from the sessions on file.",
+      "basis": "roster termStart 2027-01-01"
+    },
+    "shana_anderson": {
+      "reason": "seated_after",
+      "note": "Current term began January 1, 2027, after every session on file; this file holds no formal act from the sessions on file.",
+      "basis": "roster termStart 2027-01-01"
+    },
+    "sheldon_birch": {
+      "reason": "seated_after",
+      "note": "Current term began January 1, 2027, after every session on file; this file holds no formal act from the sessions on file.",
+      "basis": "roster termStart 2027-01-01"
+    },
+    "silvia_catten": {
+      "reason": "seated_after",
+      "note": "Current term began January 1, 2027, after every session on file; this file holds no formal act from the sessions on file.",
+      "basis": "roster termStart 2027-01-01"
+    },
+    "stephanie_hollist": {
+      "reason": "seated_after",
+      "note": "Current term began January 1, 2027, after every session on file; this file holds no formal act from the sessions on file.",
+      "basis": "roster termStart 2027-01-01"
+    },
+    "stephen_otterstrom": {
+      "reason": "seated_after",
+      "note": "Current term began January 1, 2027, after every session on file; this file holds no formal act from the sessions on file.",
+      "basis": "roster termStart 2027-01-01"
+    },
+    "tamara_tran_kaysville": {
+      "reason": "seated_after",
+      "note": "Current term began January 1, 2027, after every session on file; this file holds no formal act from the sessions on file.",
+      "basis": "roster termStart 2027-01-01"
+    },
+    "zane_woolstenhulme": {
+      "reason": "seated_after",
+      "note": "Current term began January 1, 2027, after every session on file; this file holds no formal act from the sessions on file.",
+      "basis": "roster termStart 2027-01-01"
     }
   }
 }

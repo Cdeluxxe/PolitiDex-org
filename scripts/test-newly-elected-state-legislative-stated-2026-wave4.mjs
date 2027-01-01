@@ -120,6 +120,12 @@ const lbl = (k) => String(win.ISSUE_MAP[k].label).replace(/^[^A-Za-z0-9]+/, "").
 const S = win.ISSUE_STANCE_DATA;
 
 // ═════════════════════════════════════════════════════════════════════════════
+// These winners took office on January 1, 2027 on the same seats. They retain
+// their recorded campaign positions. Every other row keeps its original check.
+const SEATED_2027 = {
+  iva_williams: {"seat": "ut-statehouse-42", "name": "Iva Williams", "office": "Utah State Representative", "state": "UT District 42", "district": null},
+};
+
 section("1 · the defined set holds stated positions on existing issue keys");
 // ═════════════════════════════════════════════════════════════════════════════
 {
@@ -153,8 +159,19 @@ section("1 · the defined set holds stated positions on existing issue keys");
       ok(BASE(b) != null || BASE_LS() == null, `${m.pid}: the board ${b} was opened by this pass`);
     }
     const p = win.CMP_DATA[m.pid] || {};
-    ok(p.state && m.office.indexOf(p.state) === 0 && String(p.district) === String(m.district), `${m.pid}: the roster row is not on ${m.seat} (${m.district})`);
-    ok(p.candidate === true && /State (Senate|House)/.test(p.office || "") && (/statesenate/.test(m.seat) === /State Senate/.test(p.office)), `${m.pid}: the roster row is not a candidate row for this chamber`);
+    const seated2027 = SEATED_2027[m.pid];
+    if (seated2027) {
+      ok(seated2027.seat === m.seat && p.state === seated2027.state && (p.district ?? null) === seated2027.district,
+        m.pid + ": the seated roster row is not on " + m.seat);
+    } else {
+      ok(p.state && m.office.indexOf(p.state) === 0 && String(p.district) === String(m.district), `${m.pid}: the roster row is not on ${m.seat} (${m.district})`);
+    }
+    if (seated2027) {
+      ok(p.candidate === false && p.termStart === "2027-01-01" && !p.termEnd && p.office === seated2027.office,
+        m.pid + ": the roster row is not the officeholder seated on January 1, 2027 for this chamber");
+    } else {
+      ok(p.candidate === true && /State (Senate|House)/.test(p.office || "") && (/statesenate/.test(m.seat) === /State Senate/.test(p.office)), `${m.pid}: the roster row is not a candidate row for this chamber`);
+    }
     ok(/^https:\/\//.test(m.source || ""), `${m.pid}: no campaign source`);
     for (const e of S[m.pid] || []) eq(e.source && e.source.url, m.source, `${m.pid} × ${e.issueKey}: not sourced from the campaign page the record names`);
   }

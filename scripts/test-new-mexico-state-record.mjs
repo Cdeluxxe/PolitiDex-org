@@ -23,26 +23,30 @@ const rosterSrc = fs.readFileSync(path.join(ROOT, "roster-seats/new-mexico.js"),
 const rosterRows = JSON.parse(rosterSrc.match(/var rows = (\{[\s\S]*?\});/)[1]);
 
 let pass = 0;
-function test(name, fn) {
-  fn();
+async function test(name, fn) {
+  await fn();
   pass++;
   console.log("  ok  " + name);
 }
 
 console.log("New Mexico State record tests:");
 
-test("roster-seats/new-mexico.js has 42 Senators and 69 sitting Representatives (HD 64 vacant)", () => {
+await test("roster-seats/new-mexico.js has 42 Senators and 70 sitting Representatives (HD 64 filled January 1, 2027)", () => {
   const sen = Object.entries(rosterRows).filter(([, r]) => r.office === "New Mexico State Senator");
   const rep = Object.entries(rosterRows).filter(([, r]) => r.office === "New Mexico State Representative");
   assert.equal(sen.length, 42);
-  assert.equal(rep.length, 69);
+  // Jan. 1, 2027: HD 64, vacant in Dec 2026, is held by Andrea R. Reeb, the certified winner.
+  assert.equal(rep.length, 70);
   assert.ok(rosterRows.lori_martinez_nm && rosterRows.lori_martinez_nm.district === "District 37");
   assert.ok(rosterRows.yolanda_jaramillo_nm && rosterRows.yolanda_jaramillo_nm.district === "District 41");
-  assert.ok(rosterRows.zamora_nm && rosterRows.zamora_nm.district === "District 63");
-  assert.equal(rep.some(([, r]) => r.district === "District 64"), false, "HD 64 should remain vacant");
+  // Jan. 1, 2027: Martin R. Zamora's term ended December 31, 2026; HD 63 is held by
+  // Seth H. Martin, the certified winner.
+  assert.equal(rosterRows.zamora_nm, undefined, "Martin R. Zamora is no longer a seated HD 63 row");
+  assert.ok(rosterRows.seth_h_martin_nm && rosterRows.seth_h_martin_nm.district === "District 63" && rosterRows.seth_h_martin_nm.office === "New Mexico State Representative", "HD 63 is held by Seth H. Martin from January 1, 2027");
+  assert.ok(rep.some(([id, r]) => id === "andrea_r_reeb_nm" && r.district === "District 64"), "HD 64 is held by Andrea R. Reeb from January 1, 2027");
 });
 
-test("db/vr-new-mexico-bills.json has 35-50 bills, documented _refused, canonical keys, and ZERO weights", () => {
+await test("db/vr-new-mexico-bills.json has 35-50 bills, documented _refused, canonical keys, and ZERO weights", () => {
   assert.ok(bills.bills.length >= 35 && bills.bills.length <= 50, "expected 35-50 mapped bills, got " + bills.bills.length);
   assert.ok(Array.isArray(bills._refused) && bills._refused.length >= 5, "expected documented _refused bills");
   const allowedFields = new Set(["issueKey", "supportMeaning", "rationale"]);
@@ -64,10 +68,21 @@ test("db/vr-new-mexico-bills.json has 35-50 bills, documented _refused, canonica
   }
 });
 
-test("db/nm-legislature-votes.json matches tallies, has valid pids, and isolates departed members", () => {
+await test("db/nm-legislature-votes.json matches tallies, has valid pids, and isolates departed members", async () => {
   assert.equal(votes.jurisdiction, "NM");
   assert.ok(votes.rolls.length >= 60, "expected >= 60 official rolls");
   const allPids = new Set(Object.keys(rosterRows));
+  // Jan. 1, 2027 changeover: legislators whose terms ended December 31, 2026 are
+  // no longer roster-seats rows, but they cast these 2025-2026 votes.
+  {
+    const vm = await import("node:vm");
+    const sb = {};
+    sb.window = sb;
+    vm.runInNewContext(fs.readFileSync(path.join(ROOT, "cmp-data.js"), "utf8"), sb);
+    for (const [id, row] of Object.entries(sb.window.CMP_DATA || {})) {
+      if (row && row.state === "New Mexico" && /^Former New Mexico State (Senator|Representative)/.test(row.office || "") && row.termEnd === "2026-12-31") allPids.add(id);
+    }
+  }
   for (const r of votes.rolls) {
     assert.ok(r.c === "H" || r.c === "S");
     assert.ok(/^https:\/\/(?:www\.)?nmlegis\.gov\//.test(r.u));
@@ -84,7 +99,7 @@ test("db/nm-legislature-votes.json matches tallies, has valid pids, and isolates
   }
 });
 
-test("db/nm-legislature-audit.json passes 30/30 Tier 2 audit (15 H + 15 S, >=90% match)", () => {
+await test("db/nm-legislature-audit.json passes 30/30 Tier 2 audit (15 H + 15 S, >=90% match)", () => {
   assert.equal(audit.jurisdiction, "NM");
   assert.equal(audit.tier2Criteria.sampleSize, 30);
   assert.equal(audit.tier2Criteria.houseSampleSize, 15);
@@ -107,7 +122,7 @@ buildSync({
 });
 const mod = await import(pathToFileURL(tmpOut).href);
 
-test("nmMappingOk rejects weights, primary labels, and non-nmlegis.gov URLs", () => {
+await test("nmMappingOk rejects weights, primary labels, and non-nmlegis.gov URLs", () => {
   assert.equal(mod.nmMappingOk(bills.bills[0]), true);
   assert.equal(mod.nmMappingOk({
     ...bills.bills[0],
@@ -123,7 +138,7 @@ test("nmMappingOk rejects weights, primary labels, and non-nmlegis.gov URLs", ()
   }), false);
 });
 
-test("nmAttachStateRecord attaches State record for NM Senators and Representatives", () => {
+await test("nmAttachStateRecord attaches State record for NM Senators and Representatives", () => {
   for (const pid of ["peter_wirth", "mimi_stewart", "javier_martinez_nm", "zamora_nm"]) {
     const page = mod.nmAttachStateRecord(null, pid, { page: 1, pageSize: 50 });
     assert.ok(page && page.stateRecord, "expected stateRecord for " + pid);

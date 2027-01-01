@@ -1939,8 +1939,8 @@ export const REQUESTED_POLITICIANS = [
   {
     "name": "Sean McCann",
     "politician_id": "sean_mccann",
-    "tier": 1,
-    "has_board": true,
+    "tier": 2,
+    "has_board": false,
     "has_stances": true,
     "page": {
       "url": "https://seanmccannforcongress.com/issues/",
@@ -2107,8 +2107,8 @@ export const REQUESTED_POLITICIANS = [
   {
     "name": "Jeremy Moss",
     "politician_id": "jeremy_moss",
-    "tier": 2,
-    "has_board": true,
+    "tier": 3,
+    "has_board": false,
     "has_stances": false,
     "note": "No usable official or campaign page found in the existing roster or source list; source skipped."
   },

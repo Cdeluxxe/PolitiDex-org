@@ -175,6 +175,30 @@ function whereOf(state, n) {
   return m ? m[1].trim() : `District ${n} as the 2022 legislative plan draws it`;
 }
 
+// January 1, 2027: these districts kept their boundaries, but the newly seated
+// members' roster rows do not carry the previous members' parenthetical place
+// names. Keep the place label already recorded for each district.
+const UTAH_DISTRICT_PLACES = {
+  "ut-statehouse-4": "Morgan / Summit / Rich County",
+  "ut-statehouse-9": "Ogden / Weber Co.",
+  "ut-statehouse-10": "South Ogden, Weber County",
+  "ut-statehouse-14": "Clearfield / Syracuse",
+  "ut-statehouse-21": "Salt Lake City",
+  "ut-statehouse-29": "Tooele / Grantsville",
+  "ut-statehouse-34": "Holladay, Salt Lake County",
+  "ut-statehouse-36": "Taylorsville, Salt Lake County",
+  "ut-statehouse-39": "West Jordan",
+  "ut-statehouse-42": "Sandy, Salt Lake County",
+  "ut-statehouse-43": "Sandy, Salt Lake County",
+  "ut-statehouse-44": "South Jordan",
+  "ut-statehouse-59": "Heber City, Wasatch / Summit County",
+  "ut-statehouse-67": "Price, Carbon County",
+  "ut-statesenate-11": "Eagle Mountain / Tooele, Utah County",
+  "ut-statesenate-13": "Millcreek / Salt Lake City",
+  "ut-statesenate-18": "Riverton / Herriman",
+  "ut-statesenate-19": "Sandy / Draper / Cottonwood Heights",
+};
+
 // ── THE PLAN ────────────────────────────────────────────────────────────────
 // Every seat, with either a board row or the reason it has none.
 export function planBoards() {
@@ -213,7 +237,8 @@ export function planBoards() {
         seat, alias, chamber, district: n, pid,
         member: row.name, office: row.office,
         h1: `Utah ${body} District ${n}`,
-        where: whereOf(row.state, n),
+        where: /\(([^)]+)\)\s*$/.test(String(row.state || "")) ? whereOf(row.state, n)
+          : (UTAH_DISTRICT_PLACES[seat] || whereOf(row.state, n)),
         kick: `${body} District ${n} board`,
       });
     }

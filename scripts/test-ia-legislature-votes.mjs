@@ -32,6 +32,38 @@ const activeIa = Object.entries(cmpSb.window.CMP_DATA || {}).filter(
 const ACTIVE_IA_IDS = new Set(activeIa.map(([id]) => id));
 const ACTIVE_IA_SENATE = activeIa.filter(([id, v]) => /^Iowa State Senator$/i.test(v.heldOffice || v.office || ""));
 const ACTIVE_IA_HOUSE = activeIa.filter(([id, v]) => !/^Iowa State Senator$/i.test(v.heldOffice || v.office || ""));
+
+// Jan. 1, 2027 changeover. These records are the 2025-2026 session, so the roster
+// they are checked against is the membership of that session, not the members seated
+// on January 1, 2027. Rebuild it from the current roster: drop members whose term began
+// 2027-01-01 and who cast no vote in these records (newly elected members), keep those
+// who did (sitting legislators who moved seats), and add back the legislators whose
+// terms ended 2026-12-31 and whose rows now read "Former ...".
+{
+  const sessionText = fs.readFileSync(path.join(ROOT, "db/ia-legislature-votes.json"), "utf8") + fs.readFileSync(path.join(ROOT, "db/ia-legislature-audit.json"), "utf8");
+  const inSession = (id) => sessionText.includes(JSON.stringify(id));
+  const newlyElected = (id) => cmpSb.window.CMP_DATA[id].termStart === "2027-01-01" && !inSession(id);
+  for (let i = activeIa.length - 1; i >= 0; i--) if (newlyElected(activeIa[i][0])) activeIa.splice(i, 1);
+  for (const [id, v] of Object.entries(cmpSb.window.CMP_DATA || {})) {
+    if (!v || v.state !== "Iowa" || v.termEnd !== "2026-12-31" || !/^Former /.test(v.office || "")) continue;
+    const office = v.office.replace(/^Former /, "");
+    const held = String(v.heldOffice || "").replace(/^Former /, "");
+    if (/^(Iowa State Senator|Iowa State Representative)$/i.test(held || office) || (id === "pat_grassley" && /^State House Speaker$/i.test(office))) { if (!activeIa.some(([x]) => x === id)) activeIa.push([id, Object.assign({}, v, { office: held || office })]); }
+  }
+  ACTIVE_IA_IDS.clear();
+  for (const [id] of activeIa) ACTIVE_IA_IDS.add(id);
+  ACTIVE_IA_SENATE.length = 0;
+  ACTIVE_IA_HOUSE.length = 0;
+  // A sitting representative who won a Senate seat is a senator now but voted in
+  // the House during this session, so the chamber comes from the rolls they voted in.
+  const iaRolls = JSON.parse(fs.readFileSync(path.join(ROOT, "db/ia-legislature-votes.json"), "utf8")).rolls;
+  const chamberOf = (id) => { const c = new Set(iaRolls.filter((r) => id in (r.v || {})).map((r) => r.c)); return c.size === 1 ? [...c][0] : null; };
+  for (const e of activeIa) {
+    const c = chamberOf(e[0]);
+    const senate = c ? c === "S" : /^Iowa State Senator$/i.test(e[1].heldOffice || e[1].office || "");
+    (senate ? ACTIVE_IA_SENATE : ACTIVE_IA_HOUSE).push(e);
+  }
+}
 const CROSSOVER_IA = { sarah_trone_garriott: ["S", "Trone Garriott", "Iowa State Senator", "SD 14"], josh_turek: ["H", "Turek", "Iowa State Representative", "HD 20"], lindsay_james: ["H", "James", "Iowa State Representative", "HD 71"] };
 const BILL_URL = /^https:\/\/www\.legis\.iowa\.gov\/legislation\/billTracking\/billHistory\?billName=[HS]F%20\d+&ga=91$/;
 const VOTE_URL = /^https:\/\/www\.legis\.iowa\.gov\/legislation\/findLegislation\/floorVotes\?action=result&calendarItemID=\d+&useFile=true&chamberID=[HS]$/;
@@ -222,7 +254,10 @@ test("selected roll calls are each chamber's final binding passage vote and keep
     assert.equal(x.heldOffice, heldOffice, x.id);
     assert.equal(x.heldDistrict, heldDistrict, x.id);
     const p = cmpSb.window.CMP_DATA[x.id];
-    assert.equal(p.heldOffice, heldOffice, x.id);
+    // After January 1, 2027 a crossover member whose legislative term ended is
+    // still the same candidacy row, with the former legislative office recorded.
+    const currentHeld = p.termEnd === "2026-12-31" ? "Former " + heldOffice : heldOffice;
+    assert.equal(p.heldOffice, currentHeld, x.id);
     assert.equal(p.heldDistrict, heldDistrict, x.id);
     assert.equal(p.candidate, true, x.id + " display row stays the candidacy");
   }

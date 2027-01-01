@@ -501,7 +501,8 @@ eq(seatedFor("house", 68), null,
   "and 68 names no U.S. House district, so it resolves to nobody rather than a state rep");
 eq(seatedFor("ut-statesenate-26"), "dhinkins", "a state senate key reads the senate map");
 eq(seatedFor("ut-statehouse-1"), "thomas_peterson", "HD-1 resolves to its curated member");
-eq(seatedFor("ut-statehouse-62"), "nthurston", "and so does HD-62, the Provo seat");
+// Jan. 1, 2027: David Chappell took Utah House District 62 from Norm Thurston.
+eq(seatedFor("ut-statehouse-62"), "david_chappell", "and so does HD-62, the Provo seat");
 eq(seatedFor("ut-statehouse-76"), null, "a district the map does not hold resolves to null");
 eq(seatedFor("statehouse", 0), null, "and so does a number that is not a district");
 eq(seatedFor("", 68), null, "a seat key that names no chamber resolves to nobody");

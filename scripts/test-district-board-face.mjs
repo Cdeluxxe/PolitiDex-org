@@ -146,7 +146,10 @@ section("4 · HD-29 and ut-gov paint through the same renderer");
 {
   const hd = boot("ut-hd-29");
   const gov = boot("ut-gov");
-  eq(hd.M.PID, "bolinder_h68", "ut-hd-29: the holder");
+  // January 1, 2027: Sheldon Birch succeeded Bridger Bolinder in Utah House 29.
+  eq(hd.M.PID, "sheldon_birch", "ut-hd-29: the holder");
+  eq(hd.win.CMP_DATA.sheldon_birch.termStart, "2027-01-01", "ut-hd-29: the holder term start");
+  eq(hd.win.CMP_DATA.bolinder_h68.office, "Former Utah State Representative", "ut-hd-29: the previous holder is Former");
   eq(gov.M.PID, "cox", "ut-gov: the holder");
   for (const [alias, b] of [["ut-hd-29", hd], ["ut-gov", gov]]) {
     const pid = b.M.PID;
@@ -199,12 +202,25 @@ function checkAll(mod, strip = null) {
   const fx = checkAll(MOD, "john_johnson");
   for (const m of fx.bad) failures.push("fixture: " + m);
   ok(fx.marks >= 1 && fx.photos > 20, `both shapes are exercised (${fx.photos} photos, ${fx.marks} marks, one field removed)`);
-  // The two seats whose face used to be filed under another key now hold it on
-  // their own row, so the board needs no alias hop to find it.
-  for (const [alias, pid] of [["ut-hd-44", "teuscher_h44"], ["ut-sd-18", "mccay_s11"]]) {
+  // The two seats whose face used to be filed under another key held it on
+  // their own row. Since January 1, 2027 those members are Former: their own
+  // portraits remain on their rows, and the board paints only the successor.
+  for (const [alias, pid, previous] of [["ut-hd-44", "jess_birtcher", "teuscher_h44"], ["ut-sd-18", "doug_fiefia", "mccay_s11"]]) {
     const r = boot(alias);
-    eq(r.M.PID, pid, `${alias}: the holder`);
-    ok(!!r.win.CMP_DATA[pid].photo && srcOf(r.html) === r.win.CMP_DATA[pid].photo, `${alias}: the face is on ${pid}'s own row`);
+    const row = r.win.CMP_DATA[pid], old = r.win.CMP_DATA[previous];
+    eq(r.M.PID, pid, alias + ": the holder");
+    eq(row.termStart, "2027-01-01", alias + ": the holder term start");
+    eq(old.termEnd, "2026-12-31", alias + ": the previous holder term end");
+    ok(/^Former /.test(old.office) && !!old.photo, alias + ": the previous holder keeps their own portrait");
+    no(r.html, old.photo, alias + ": the board does not paint the previous holder");
+    if (pid === "jess_birtcher") {
+      // Jess Birtcher has no portrait on file, so the board shows the building mark.
+      eq(row.photo || "", "", alias + ": Jess Birtcher has no roster portrait");
+      no(r.html, "<img", alias + ": no portrait image for Jess Birtcher");
+      has(r.html, 'data-pdxdb-face="mark"', alias + ": Jess Birtcher shows the building mark");
+    } else {
+      ok(!!row.photo && srcOf(r.html) === row.photo, alias + ": the face is on " + pid + "'s own row");
+    }
   }
 }
 {
