@@ -135,17 +135,19 @@ const MIGRATION_RELS = [
   "netlify/database/migrations/20270101001124_trump_score_distortions_group_b.sql",
   // Wave 36: the July 3, 2026 pardon of Adam R. Kidan, cited to the signed warrant
   // published by the Office of the Pardon Attorney.
-  "netlify/database/migrations/20270101001165_seed_exec_actions_wave36_trump_action_leads_batch1.sql",
+  "netlify/database/migrations/20270101001175_seed_exec_actions_wave36_trump_action_leads_batch1.sql",
   // Wave 37: Trump action leads, batch 1, group 1 (Federal Register documents).
-  "netlify/database/migrations/20270101001167_seed_exec_actions_wave37_trump_action_leads_group1.sql",
+  "netlify/database/migrations/20270101001177_seed_exec_actions_wave37_trump_action_leads_group1.sql",
   // Wave 38: Trump action leads, batch 1, group 2 (Federal Register documents).
-  "netlify/database/migrations/20270101001168_seed_exec_actions_wave38_trump_action_leads_group2.sql",
+  "netlify/database/migrations/20270101001178_seed_exec_actions_wave38_trump_action_leads_group2.sql",
   // Wave 39: Trump action leads, batch 1, group 3 (Federal Register documents).
-  "netlify/database/migrations/20270101001169_seed_exec_actions_wave39_trump_action_leads_group3.sql",
+  "netlify/database/migrations/20270101001179_seed_exec_actions_wave39_trump_action_leads_group3.sql",
   // Wave 40: Trump action leads, batch 1, group 4 (Federal Register documents).
-  "netlify/database/migrations/20270101001170_seed_exec_actions_wave40_trump_action_leads_group4.sql",
+  "netlify/database/migrations/20270101001180_seed_exec_actions_wave40_trump_action_leads_group4.sql",
   // Wave 41: four December 30, 2026 actions, temporarily cited to the White House.
-  "netlify/database/migrations/20270101001171_seed_exec_actions_wave41_trump_dec30_2026.sql",
+  "netlify/database/migrations/20270101001181_seed_exec_actions_wave41_trump_dec30_2026.sql",
+  // Wave 42: three December 31, 2026 actions, temporarily cited to the White House.
+  "netlify/database/migrations/20270101001182_seed_exec_actions_wave42_trump_dec31_2026.sql",
   // Not a wave: the forward migration that gives wave 13's two DCPD-only
   // documents their published_dcpd standing. Standing rows only.
   "netlify/database/migrations/20261108000000_vr_exec_dcpd_publication_standing.sql"
@@ -177,7 +179,7 @@ const REKEY_RELS = [
   "netlify/database/migrations/20270101001125_trump_score_distortions_group_c.sql",
   // December 2026: Proclamation 10887 moves from yea_supports to yea_opposes on
   // pardon_power, matching Proclamation 10989.
-  "netlify/database/migrations/20270101001166_exec_proc_10887_pardon_power_opposes.sql"
+  "netlify/database/migrations/20270101001176_exec_proc_10887_pardon_power_opposes.sql"
 ];
 const REKEY_SQL = REKEY_RELS.map(R).join("\n").replace(/^\s*--.*$/gm, "");
 const SEED_TEXT = R("db/exec-action-seed.json");
@@ -210,7 +212,7 @@ const REPORTED = TYPES.sourceRule.reportedActionSources;
 const CLEMENCY = TYPES.sourceRule.clemencyRecordSources || null;
 const clemencyOk = (a, u) => !!CLEMENCY && a.actionClass === CLEMENCY.actionClass &&
   new RegExp(CLEMENCY.warrantPattern).test(u);
-// December 2026: temporary exception for four exact White House pages only.
+// December 2026: temporary exception for seven exact White House pages only.
 // Each page is bound to one action and its class. Remove an entry after swapping
 // that action to its Federal Register citation.
 const WHITEHOUSE = TYPES.sourceRule.whitehouseTemporarySources || null;
@@ -283,7 +285,7 @@ section("1 · shape and vocabulary");
 // Raised from 732 to 736 for the four wave 32 military strikes (December 2026).
 // Raised from 736 to 737 for the wave 33 Iran war letter (December 2026).
 // Raised from 738 to 748 for the ten wave 35 signed laws (December 2026).
-ok(ACTIONS.length === 908, `the seed carries nine hundred eight actions — 5 from wave 1, 1 from wave 2, 11 from wave 3, 10 from wave 4, 9 from wave 5, 4 from wave 6, 8 from wave 7, 8 from wave 8, 1 from wave 9, 5 from wave 10, 15 from wave 11, 3 from wave 12, 3 from wave 13, 5 from wave 14, 1 from wave 15, 1 from wave 16, 8 from wave 17, 31 from wave 18, 1 from wave 19 EO 14387, 30 from wave 19 batch 2, 38 from wave 20 batch 3, 38 from wave 21 batch 4, 38 from wave 22 batch 5, 38 from wave 23 batch 6, 38 from wave 24 batch 7, 28 from wave 25 batch 8, 40 from wave 26 Term 1 batch 1, 40 from wave 27 Term 1 batch 2, 40 from wave 28 Term 1 batch 3, 40 from wave 29 Term 1 batch 4, 26 from wave 30 Term 1 batch 5, 168 from wave 31 Trump proclamations and memoranda, 4 from wave 32 military strikes, 1 from wave 33, 1 from wave 34 (got ${ACTIONS.length})`);
+ok(ACTIONS.length === 911, `the seed carries nine hundred eleven actions — 5 from wave 1, 1 from wave 2, 11 from wave 3, 10 from wave 4, 9 from wave 5, 4 from wave 6, 8 from wave 7, 8 from wave 8, 1 from wave 9, 5 from wave 10, 15 from wave 11, 3 from wave 12, 3 from wave 13, 5 from wave 14, 1 from wave 15, 1 from wave 16, 8 from wave 17, 31 from wave 18, 1 from wave 19 EO 14387, 30 from wave 19 batch 2, 38 from wave 20 batch 3, 38 from wave 21 batch 4, 38 from wave 22 batch 5, 38 from wave 23 batch 6, 38 from wave 24 batch 7, 28 from wave 25 batch 8, 40 from wave 26 Term 1 batch 1, 40 from wave 27 Term 1 batch 2, 40 from wave 28 Term 1 batch 3, 40 from wave 29 Term 1 batch 4, 26 from wave 30 Term 1 batch 5, 168 from wave 31 Trump proclamations and memoranda, 4 from wave 32 military strikes, 1 from wave 33, 1 from wave 34 (got ${ACTIONS.length})`);
 
 /* TERM SCOPE IS REAL, and this is the assertion that keeps it real.
    This line used to read `a.term === EX.currentTerm("trump")`, which was true of
@@ -404,13 +406,16 @@ const TEMPORARY_WHITEHOUSE_URLS = [
   "https://www.whitehouse.gov/presidential-actions/2026/12/to-take-certain-actions-under-the-african-growth-and-opportunity-act-and-for-other-purposes/",
   "https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/",
   "https://www.whitehouse.gov/presidential-actions/2026/12/addressing-threats-to-the-united-states-posed-by-the-situation-in-somalia/",
-  "https://www.whitehouse.gov/presidential-actions/2026/12/joint-declaration-by-the-shield-of-the-americas-on-cuba/"
+  "https://www.whitehouse.gov/presidential-actions/2026/12/joint-declaration-by-the-shield-of-the-americas-on-cuba/",
+  "https://www.whitehouse.gov/presidential-actions/2026/12/investigation-and-enforcement-of-the-communist-control-act-against-persons-and-organizations-involved-with-the-communist-cuban-regime/",
+  "https://www.whitehouse.gov/presidential-actions/2026/12/strengthening-actions-taken-to-adjust-imports-of-automobiles-and-their-parts-into-the-united-states/",
+  "https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-american-automotive-manufacturing-and-adjusting-imports-of-automobiles-and-automobile-parts-into-the-united-states/"
 ];
 const disallowedWhitehouse = (u) => /whitehouse[.]gov/i.test(u) &&
   !(whitehouseUrls.has(u) && TEMPORARY_WHITEHOUSE_URLS.includes(u));
-ok([...whitehouseUrls].every((u) => TEMPORARY_WHITEHOUSE_URLS.includes(u)), "only the four listed White House pages have a temporary exception");
-ok(![...SEED_URLS].some(disallowedWhitehouse), "no whitehouse.gov URL in the seed except the four temporary citations");
-ok(![...urlsIn(SQL)].some(disallowedWhitehouse), "no whitehouse.gov URL in the migration except the four temporary citations");
+ok([...whitehouseUrls].every((u) => TEMPORARY_WHITEHOUSE_URLS.includes(u)), "only the seven listed White House pages have a temporary exception");
+ok(![...SEED_URLS].some(disallowedWhitehouse), "no whitehouse.gov URL in the seed except the seven temporary citations");
+ok(![...urlsIn(SQL)].some(disallowedWhitehouse), "no whitehouse.gov URL in the migration except the seven temporary citations");
 for (const a of ACTIONS.filter((x) => /whitehouse[.]gov/i.test(x.sourceUrl))) {
   ok(whitehouseOk(a, a.sourceUrl), a.documentId + ": White House citation belongs to this action");
   ok(/Federal Register/.test(a._citationNote || "") && /swap/i.test(a._citationNote || ""),
@@ -812,8 +817,8 @@ if (sum && sumAll) {
 
   ok(sum.score === null, "summary score is null");
   // Directives raised from 196 to 200 for the four wave 32 military strikes.
-  ok(C.signed_law === 21 && C.executive_order === 519 && C.directive === 361 && C.vetoed_law === 7,
-    `class split is 21 laws + 519 orders + 361 directives + 7 vetoes (got ${C.signed_law}+${C.executive_order}+${C.directive}+${C.vetoed_law})`);
+  ok(C.signed_law === 21 && C.executive_order === 519 && C.directive === 364 && C.vetoed_law === 7,
+    `class split is 21 laws + 519 orders + 364 directives + 7 vetoes (got ${C.signed_law}+${C.executive_order}+${C.directive}+${C.vetoed_law})`);
   // The veto class existed in the vocabulary for six waves with no row using it.
   // Pinned so a later edit cannot quietly empty it again: an unexercised class is a
   // pipeline nobody has proven works.
