@@ -9,7 +9,7 @@
 // db/seo-crawl/issue/<key>.json. Each request fetches only its own shard from
 // the published static file, so the edge bundle does not carry the corpus.
 
-type Stance = { k?: string; q: string; h?: string; w?: string; d?: string; s?: string; u?: string; id?: string; n?: string };
+type Stance = { k?: string; q: string; vq?: number; h?: string; w?: string; d?: string; s?: string; u?: string; id?: string; n?: string };
 type Vote = { d: string; pos: string; t: string; n?: string; q?: string; b?: string; h?: string; u?: string; a?: number };
 type PersonCrawl = {
   score?: { pct: number; label: string; lens?: string; n?: number };
@@ -84,7 +84,10 @@ function posWord(pos: string): string {
 function stanceItem(card: Stance, who?: string): string {
   const issue = card.k ? '<a href="/i/' + attr(encodeURIComponent(card.k)) + '">' + text(card.h || card.k) + "</a>" : text(card.h || "");
   const person = card.id ? '<a href="/p/' + attr(encodeURIComponent(card.id)) + '">' + text(who || card.n || card.id) + "</a>: " : "";
-  const quote = "<q>" + text(card.q) + "</q>";
+  // Only entries the generator identified as the politician's verbatim words get quotation marks.
+  const quote = card.vq === 1
+    ? '<span class="pdx-seo-quote" data-verbatim="1">“' + text(card.q) + "”</span>"
+    : '<span class="pdx-seo-description">' + text(card.q) + "</span>";
   const bits: string[] = [];
   if (card.d) bits.push("<time datetime=\"" + attr(card.d) + "\">" + text(card.d) + "</time>");
   if (card.u) bits.push('<a href="' + attr(card.u) + '" rel="nofollow noopener">' + text(card.s || "Source") + "</a>");
@@ -92,8 +95,32 @@ function stanceItem(card: Stance, who?: string): string {
   return "<li>" + person + (issue ? issue + ": " : "") + quote + (bits.length ? " (" + bits.join(", ") + ")" : "") + "</li>";
 }
 
+function mentionsBill(title: string, number: string): boolean {
+  const parts = String(number || "").match(/[A-Za-z]+|\d+/g) || [];
+  if (!parts.length) return false;
+  return new RegExp("(?<![A-Za-z0-9])" + parts.join("[\\s.]*") + "(?![A-Za-z0-9])", "i").test(title);
+}
+
+function billLabel(number: string | undefined, title: string): string {
+  const n = String(number || "").trim();
+  const t = String(title || "").trim();
+  if (!n) return t || "Vote";
+  if (!t) return n;
+  if (mentionsBill(t, n)) {
+    const parts = n.match(/[A-Za-z]+|\d+/g) || [];
+    const lead = new RegExp("^" + parts.join("[\\s.]*") + "(?![A-Za-z0-9])[\\s,;:·–—-]*", "i");
+    const m = lead.exec(t);
+    if (m) {
+      const rest = t.slice(m[0].length);
+      return rest ? n + " · " + rest : n;
+    }
+    return t;
+  }
+  return n + " · " + t;
+}
+
 function voteItem(v: Vote): string {
-  const label = (v.n ? v.n + " " : "") + (v.t || v.q || "Vote");
+  const label = billLabel(v.n, v.t || (v.n ? "" : v.q || ""));
   const link = v.b
     ? '<a href="' + attr(billPath(...(v.b.split("|") as [string, string]))) + '">' + text(label) + "</a>"
     : v.h
@@ -137,7 +164,7 @@ export function issueSummary(key: string, rec: IssueCrawl | null | undefined): s
   if (rec.bills && rec.bills.length) {
     parts.push(
       "<h2>Bills on this issue</h2><ul>" +
-        rec.bills.map((b) => '<li><a href="' + attr(billPath(b.s, b.n)) + '">' + text(b.n + " · " + b.t) + "</a></li>").join("") +
+        rec.bills.map((b) => '<li><a href="' + attr(billPath(b.s, b.n)) + '">' + text(billLabel(b.n, b.t)) + "</a></li>").join("") +
         "</ul>",
     );
   }

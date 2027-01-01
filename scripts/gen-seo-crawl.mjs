@@ -3,7 +3,7 @@
 // of /p/<pid> and /i/<key>, plus the Utah hub document.
 //
 // Writes:
-//   db/seo-crawl.json   per-person score, stance cards, recent votes/actions,
+//   db/seo-crawl/       per-person score, stance cards, recent votes/actions,
 //                       related profiles; per-issue stance cards, bills, people
 //   utah.html           /utah hub, linking the Utah delegation, state
 //                       legislators, the governor and Utah judges
@@ -17,6 +17,7 @@
 //   node scripts/gen-seo-crawl.mjs --check
 
 import { STANCE_FILES } from "./stance-bundle-files.mjs";
+import { clip, clean, quotedContent, verbatimFrom, voteTitle } from "./seo-crawl-format.mjs";
 import { existsSync, readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -66,33 +67,65 @@ function cleanUrl(u) {
   return s;
 }
 
-function stanceCard(s) {
-  const quote = String(s.text || s.topic || "").replace(/\s+/g, " ").trim();
+function stanceCard(s, name = "") {
+  const quote = clean(s.text || s.topic);
   if (!quote || !s.issueKey) return null;
   const sources = Array.isArray(s.sources) ? s.sources : [];
   const primary = s.source && typeof s.source === "object" ? s.source : {};
   let url = cleanUrl(primary.url || primary.link);
   let label = String(primary.label || "").trim();
   let date = isoDate(primary.date) || dateFromLabel(label);
-  let excerpt = "";
+
+  // A verbatim entry keeps the date and link of the source that carries it.
+  const denied = s.verbatim === false || s.isVerbatim === false;
+  const own = denied ? "" : verbatimFrom(s, "text", name);
+  let spoken = own;
+  if (own) {
+    const match = sources.find((src) => {
+      if (!src || !src.excerpt) return false;
+      const ex = quotedContent(src.excerpt) || clean(src.excerpt);
+      return ex.includes(own) || (ex.length > 20 && own.includes(ex));
+    });
+    if (match && cleanUrl(match.link || match.url)) {
+      url = cleanUrl(match.link || match.url);
+      label = String(match.label || "").trim();
+      date = isoDate(match.date) || dateFromLabel(label);
+    }
+  }
+  if (!spoken && !denied) spoken = verbatimFrom(primary, "excerpt", name);
+  if (!spoken && !denied) {
+    for (const src of sources) {
+      const v = verbatimFrom(src, "excerpt", name);
+      if (!v) continue;
+      spoken = v;
+      url = cleanUrl(src.link || src.url);
+      label = String(src.label || "").trim();
+      date = isoDate(src.date) || dateFromLabel(label);
+      break;
+    }
+  }
+
+  // Not verbatim: keep the card's description, without adding quotation marks.
+  // If the stored text was wrapped in quotes but describes the person, unwrap it.
+  const body = spoken || quotedContent(quote) || quote;
   for (const src of sources) {
+    if (url && date) break;
     if (!src) continue;
     const u = cleanUrl(src.link || src.url);
     const d = isoDate(src.date) || dateFromLabel(src.label);
-    if (u && (!url || (d && !date))) url = u;
+    // Fill gaps from the same source, or from any source if no link is known yet.
+    if (url && u !== url && spoken) continue;
+    if (u && !url) url = u;
     if (src.label && (!label || (d && !date))) label = String(src.label).trim();
     if (!date && d) date = d;
-    if (!excerpt && src.excerpt) excerpt = String(src.excerpt).replace(/\s+/g, " ").trim();
-    if (url && date) break;
   }
-  // A quoted excerpt is the person's own words when the card stored one.
-  const spoken = excerpt && /[“"]/.test(excerpt) ? excerpt : "";
-  const card = { k: s.issueKey, q: (spoken || quote).slice(0, 420) };
-  if (s.topic) card.h = String(s.topic).slice(0, 90);
+  const card = { k: s.issueKey, q: clip(body, 420) };
+  if (spoken) card.vq = 1;
+  if (s.topic) card.h = clip(s.topic, 90);
   const word = s.issueStance || s.pos || "";
-  if (word) card.w = String(word).slice(0, 16);
+  if (word) card.w = clip(word, 16);
   if (date) card.d = date;
-  if (label) card.s = label.slice(0, 160);
+  if (label) card.s = clip(label, 160);
   if (url) card.u = url;
   return card;
 }
@@ -232,9 +265,13 @@ function pickVotes(rows, billDocs) {
   const passage = uniq.filter((r) => r.passage);
   const chosen = (passage.length >= 3 ? passage : uniq).slice(0, 6);
   return chosen.map((r) => {
-    const out = { d: r.d, pos: r.pos, t: String(r.t || r.q || "").slice(0, 160) };
+    const doc = r.b && billDocs[r.b] ? billDocs[r.b].t : "";
+    const out = { d: r.d, pos: r.pos, t: clip(voteTitle(r.t || r.q || "", r.n, doc), 160) };
     if (r.n) out.n = r.n;
-    if (r.q && r.q !== r.t) out.q = String(r.q).slice(0, 140);
+    if (r.q && r.q !== r.t) {
+      const question = clip(r.q, 140);
+      if (question) out.q = question;
+    }
     if (r.b && billDocs[r.b]) out.b = r.b;
     if (r.h) out.h = r.h;
     if (r.u) out.u = r.u;
@@ -339,8 +376,9 @@ function build() {
     const cards = [];
     const seenQ = new Set();
     const seenK = new Set();
-    const ranked = list.map(stanceCard).filter(Boolean);
-    ranked.sort((a, b) => Number(!!b.u) - Number(!!a.u) || Number(!!b.d) - Number(!!a.d));
+    const name = peopleIndex[pid] ? peopleIndex[pid].n : "";
+    const ranked = list.map((s) => s && typeof s === "object" ? stanceCard(s, name) : null).filter(Boolean);
+    ranked.sort((a, b) => Number(!!b.u) - Number(!!a.u) || Number(!!b.vq) - Number(!!a.vq) || Number(!!b.d) - Number(!!a.d));
     for (const c of ranked) {
       const qk = c.q.toLowerCase();
       if (seenQ.has(qk) || seenK.has(c.k)) continue;
@@ -386,13 +424,14 @@ function build() {
   const issueNames = index.issues || {};
   for (const key of Object.keys(issueNames).sort()) {
     const holders = (issuePeople[key] || []).slice();
-    holders.sort((a, b) => a.n.localeCompare(b.n) || a.id.localeCompare(b.id));
+    holders.sort((a, b) => Number(!!b.card.vq) - Number(!!a.card.vq) || a.n.localeCompare(b.n) || a.id.localeCompare(b.id));
     const cards = [];
     const seen = new Set();
     for (const h of holders) {
       if (seen.has(h.id)) continue;
       seen.add(h.id);
       const c = { id: h.id, n: h.n, q: h.card.q };
+      if (h.card.vq) c.vq = 1;
       if (h.card.d) c.d = h.card.d;
       if (h.card.s) c.s = h.card.s;
       if (h.card.u) c.u = h.card.u;

@@ -78,7 +78,7 @@ check(() => {
   assert.ok(leeSum, "lee summary missing");
   assert.match(leeSum, /Word vs Action: 71%/);
   assert.match(leeSum, /Mostly backs it up/);
-  assert.match(leeSum, /<q>/);
+  assert.match(leeSum, /data-verbatim="1"/);
   assert.match(leeSum, /<time datetime="/);
   assert.match(leeSum, /href="https:\/\//);
   assert.match(leeSum, /Recent key votes/);
@@ -104,7 +104,7 @@ check(() => {
   assert.match(coxSum, /Backed up/);
   assert.match(coxSum, /Recent key actions/);
   assert.match(coxSum, /Signed/);
-  assert.match(coxSum, /<q>/);
+  assert.match(coxSum, /data-verbatim="1"/);
 });
 
 const issue = await serve("/i/ai_regulation", "issue.html");
@@ -112,7 +112,7 @@ const issueSum = summaryOf(issue.html);
 check(() => {
   assert.ok(issueSum, "issue summary missing");
   assert.match(issueSum, /href="\/p\//);
-  assert.match(issueSum, /<q>/);
+  assert.match(issueSum, /data-verbatim="1"/);
   assert.match(issueSum, /href="\/b\//);
   assert.ok(ldTypes(issue.html).includes("BreadcrumbList"));
 });
@@ -132,6 +132,76 @@ check(() => {
 
 check(() => {
   execFileSync(process.execPath, [path.join(ROOT, "scripts/gen-seo-crawl.mjs"), "--check"], { stdio: "pipe" });
+});
+
+const format = await import(pathToFileURL(path.join(ROOT, "scripts/seo-crawl-format.mjs")).href);
+const renderer = await bundleRenderer();
+async function bundleRenderer() {
+  const file = path.join(tmp, "renderer.mjs");
+  execFileSync(path.join(ROOT, "node_modules/.bin/esbuild"), [
+    path.join(ROOT, "netlify/lib/seo-crawl.ts"), "--bundle", "--platform=node", "--format=esm", "--outfile=" + file, "--log-level=error",
+  ], { stdio: "inherit" });
+  return import(pathToFileURL(file).href);
+}
+
+check(() => {
+  assert.equal(format.verbatimFrom({ text: "“We will cut taxes.”" }, "text", "Mike Lee"), "We will cut taxes.");
+  assert.equal(format.verbatimFrom({ text: "Supports cutting taxes." }, "text", "Mike Lee"), "");
+  assert.equal(format.verbatimFrom({ text: 'Called the law a "trick".' }, "text", "Mike Lee"), "");
+  assert.equal(format.verbatimFrom({ text: "“Today, Senator Mike Lee introduced the bill.”" }, "text", "Mike Lee"), "");
+  assert.equal(format.verbatimFrom({ text: "We will cut taxes.", verbatim: true }, "text", "Mike Lee"), "We will cut taxes.");
+  assert.equal(format.verbatimFrom({ text: "“We will cut taxes.”", verbatim: false }, "text", "Mike Lee"), "");
+
+  const html = renderer.personSummary({
+    stances: [
+      { k: "a", h: "A", q: "We will cut taxes.", vq: 1 },
+      { k: "b", h: "B", q: "Supports cutting taxes." },
+    ],
+    votes: [
+      { d: "2026-01-01", pos: "yea", n: "S. 2", t: "S. 2, As Amended" },
+      { d: "2026-01-01", pos: "nay", n: "H.J.Res. 131", t: "H.J. Res. 131" },
+    ],
+  });
+  assert.ok(html.includes("“We will cut taxes.”"));
+  assert.ok(html.includes('<span class="pdx-seo-description">Supports cutting taxes.</span>'));
+  assert.ok(!html.includes("<q>"));
+  assert.ok(html.includes(" on S. 2 · As Amended · <time"));
+  assert.ok(html.includes(" on H.J.Res. 131 · <time"));
+
+  const words = "Alpha beta gamma delta epsilon zeta eta theta iota kappa. Lambda mu nu xi omicron pi rho.";
+  const clipped = format.clip(words, 30);
+  assert.ok(clipped.endsWith("…"));
+  assert.ok(clipped.length <= 30);
+  assert.ok(words.startsWith(clipped.slice(0, -1)));
+  assert.equal(words[clipped.length - 1], " ");
+  assert.equal(format.clip(words, 60), "Alpha beta gamma delta epsilon zeta eta theta iota kappa…");
+  assert.equal(format.clip("Short text.", 60), "Short text.");
+
+  assert.equal(format.voteTitle("S. 22, As Amended", "S. 2"), "S. 22, As Amended");
+  assert.equal(format.voteTitle("On Passage of the Bill S. 2", "S. 2", "Example Act"), "Example Act");
+});
+
+check(() => {
+  for (const dir of ["person", "issue"]) {
+    for (const f of fs.readdirSync(path.join(ROOT, "db/seo-crawl", dir))) {
+      const shard = JSON.parse(read("db/seo-crawl/" + dir + "/" + f));
+      const html = dir === "person" ? renderer.personSummary(shard) : renderer.issueSummary(f.replace(/\.json$/, ""), shard);
+      const cards = shard.stances || shard.cards || [];
+      const quotes = (html.match(/data-verbatim="1"/g) || []).length;
+      const descriptions = (html.match(/class="pdx-seo-description"/g) || []).length;
+      assert.equal(quotes, cards.filter((c) => c.vq === 1).length, f + " quote count");
+      assert.equal(descriptions, cards.filter((c) => c.vq !== 1).length, f + " description count");
+      for (const c of cards) {
+        for (const [key, max] of [["q", 420], ["h", 90], ["s", 160]]) {
+          if (c[key]) assert.ok(c[key].length <= max, f + " " + key + " length");
+        }
+      }
+      for (const v of shard.votes || []) {
+        assert.ok(v.t.length <= 160 && (!v.q || v.q.length <= 140), f + " vote length");
+        if (v.n) assert.ok(!format.mentionsBill(v.t, v.n), f + " repeats " + v.n + ": " + v.t);
+      }
+    }
+  }
 });
 
 console.log("seo phase 2: " + checks + " checks passed");
