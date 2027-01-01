@@ -16,6 +16,64 @@
       "unit": "usd_per_gallon",
       "label": "EIA weekly U.S. regular gasoline retail price",
       "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=EMM_EPMR_PTE_NUS_DPG&f=W"
+    },
+    "mfg_jobs": {
+      "agency": "bls",
+      "id": "CES3000000001",
+      "cadence": "monthly",
+      "unit": "thousands_jobs",
+      "label": "BLS Current Employment Statistics, all employees, manufacturing, seasonally adjusted (CES3000000001)",
+      "url": "https://data.bls.gov/timeseries/CES3000000001"
+    },
+    "mfg_construction": {
+      "agency": "census",
+      "id": "C30-total-manufacturing",
+      "cadence": "monthly",
+      "unit": "millions_usd_saar",
+      "column": "Total Manufacturing",
+      "label": "Census Bureau Construction Spending (C30), manufacturing, seasonally adjusted annual rate, nominal dollars",
+      "url": "https://www.census.gov/construction/c30/xlsx/totsatime.xlsx"
+    },
+    "mfg_pay_hourly": {
+      "agency": "bls",
+      "id": "CES3000000003",
+      "cadence": "monthly",
+      "unit": "usd_per_hour",
+      "label": "BLS Current Employment Statistics, average hourly earnings of all employees, manufacturing (CES3000000003)",
+      "url": "https://data.bls.gov/timeseries/CES3000000003"
+    },
+    "mfg_pay_weekly": {
+      "agency": "bls",
+      "id": "CES3000000030",
+      "cadence": "monthly",
+      "unit": "usd_per_week",
+      "label": "BLS Current Employment Statistics, average weekly earnings of all employees, manufacturing (CES3000000030)",
+      "url": "https://data.bls.gov/timeseries/CES3000000030"
+    },
+    "steel_ppi": {
+      "agency": "bls",
+      "id": "WPU1017",
+      "cadence": "monthly",
+      "unit": "index",
+      "label": "BLS Producer Price Index, steel mill products, not seasonally adjusted (WPU1017)",
+      "url": "https://data.bls.gov/timeseries/WPU1017"
+    },
+    "customs_duties": {
+      "agency": "treasury",
+      "id": "MTS-table-4-customs-duties",
+      "cadence": "monthly",
+      "unit": "usd",
+      "label": "Treasury Monthly Treasury Statement, Table 4, Customs Duties receipts and refunds",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_table_4?filter=record_date:gte:2025-01-01",
+      "pageUrl": "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/receipts-of-the-u-s-government"
+    },
+    "goods_balance": {
+      "agency": "census_goods",
+      "id": "FT-900-goods-world-sa",
+      "cadence": "monthly",
+      "unit": "millions_usd",
+      "label": "Census Bureau, U.S. trade in goods with world, seasonally adjusted, balance (FT-900 basis)",
+      "url": "https://www.census.gov/foreign-trade/balance/c0004.html"
     }
   },
   "topics": [
@@ -254,6 +312,136 @@
         "support": "Will double Utah's power production over 10 years",
         "oppose": "Dropped the Operation Gigawatt doubling goal"
       }
+    },
+    {
+      "pid": "trump",
+      "term": "47",
+      "termStart": "2025-01-20",
+      "termYears": 4,
+      "parent": "tariffs_growth",
+      "parentLabel": "Tariffs & American Industry",
+      "kind": "annual_average",
+      "rule": {
+        "type": "above_baseline"
+      },
+      "measuredAgainst": "inauguration-day baseline, year-long average",
+      "showLatest": true,
+      "quoteId": "trump_liberation_day_jobs_factories",
+      "sharedQuoteNote": "One quote, two checks: this sentence promised both jobs and factories, so each is checked separately.",
+      "key": "result_manufacturing_jobs",
+      "label": "Manufacturing Jobs",
+      "icon": "🏭",
+      "series": "mfg_jobs",
+      "leadSubject": "Manufacturing jobs"
+    },
+    {
+      "pid": "trump",
+      "term": "47",
+      "termStart": "2025-01-20",
+      "termYears": 4,
+      "parent": "tariffs_growth",
+      "parentLabel": "Tariffs & American Industry",
+      "kind": "annual_average",
+      "rule": {
+        "type": "above_baseline"
+      },
+      "measuredAgainst": "inauguration-day baseline, year-long average",
+      "showLatest": true,
+      "quoteId": "trump_liberation_day_jobs_factories",
+      "sharedQuoteNote": "One quote, two checks: this sentence promised both jobs and factories, so each is checked separately.",
+      "key": "result_factory_construction",
+      "label": "Factories: Manufacturing Construction Spending",
+      "icon": "🏗️",
+      "series": "mfg_construction",
+      "leadSubject": "Factory construction spending",
+      "targetNote": "Factories are measured by Census manufacturing construction spending, in nominal dollars (seasonally adjusted, not adjusted for price changes)"
+    }
+  ],
+  "quotes": {
+    "trump_liberation_day_jobs_factories": {
+      "date": "2025-04-02",
+      "quote": "Jobs and factories will come roaring back into our country",
+      "sourceUrl": "https://www.govinfo.gov/content/pkg/DCPD-202500423/html/DCPD-202500423.htm",
+      "sourceType": "official transcript (Daily Compilation of Presidential Documents, GovInfo)",
+      "sourceLabel": "GovInfo: Remarks announcing additional tariff actions on foreign imports, April 2, 2025"
+    }
+  },
+  "context": [
+    {
+      "pid": "trump",
+      "parent": "tariffs_growth",
+      "term": "47",
+      "baselineMonth": "2025-01",
+      "title": "What it cost and who paid",
+      "note": "Context only. These figures are not scored; only the jobs and factory checks above count.",
+      "items": [
+        {
+          "kind": "change",
+          "series": "mfg_jobs",
+          "label": "Manufacturing jobs since January 2025"
+        },
+        {
+          "kind": "change",
+          "series": "mfg_pay_hourly",
+          "label": "Average hourly pay in manufacturing"
+        },
+        {
+          "kind": "change",
+          "series": "mfg_pay_weekly",
+          "label": "Average weekly pay in manufacturing"
+        },
+        {
+          "kind": "change",
+          "series": "mfg_construction",
+          "label": "Manufacturing construction spending since January 2025"
+        },
+        {
+          "kind": "change",
+          "series": "steel_ppi",
+          "label": "Domestic steel mill prices since the June 2025 increase of steel tariffs from 25% to 50%",
+          "from": "2025-05",
+          "note": "Compared with May 2025, the last full month before Proclamation 10947 raised steel tariffs to 50% on June 4, 2025.",
+          "extraSources": [
+            {
+              "label": "Federal Register: Proclamation 10947, June 3, 2025 (90 FR 24199)",
+              "url": "https://www.federalregister.gov/documents/2025/06/09/2025-10524/adjusting-imports-of-aluminum-and-steel-into-the-united-states"
+            }
+          ]
+        },
+        {
+          "kind": "sum",
+          "series": "customs_duties",
+          "label": "Customs duties collected, January 2025 through the latest month",
+          "from": "2025-01"
+        },
+        {
+          "kind": "fact",
+          "label": "IEEPA tariff refunds certified by CBP",
+          "text": "As of Nov. 24, 2026, refunds of IEEPA duties plus interest of approximately $130.94 billion had been certified by CBP and sent to Treasury, out of approximately $138.73 billion in potential and certified refunds accepted for processing.",
+          "sources": [
+            {
+              "label": "Court of International Trade, Freestyle World, Inc. v. U.S. Customs and Border Protection, No. 26-01088, Document 74, Declaration of Brandon Lord (CBP), filed Dec. 1, 2026",
+              "url": "https://storage.courtlistener.com/recap/gov.uscourts.cit.19175/gov.uscourts.cit.19175.74.0.pdf"
+            }
+          ]
+        },
+        {
+          "kind": "change",
+          "series": "goods_balance",
+          "label": "Goods trade deficit (monthly, seasonally adjusted)"
+        },
+        {
+          "kind": "fact",
+          "label": "Who can receive IEEPA refunds",
+          "text": "Consumers who paid higher prices are not eligible for CBP refunds, which go only to the importer of record or its designated notify party.",
+          "sources": [
+            {
+              "label": "CBP: IEEPA Duty Refunds, \"Is CBP sending refunds directly to consumers who may have paid additional money because of an IEEPA duty?\" (updated May 20, 2026)",
+              "url": "https://www.cbp.gov/trade/programs-administration/trade-remedies/ieepa-duty-refunds"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
