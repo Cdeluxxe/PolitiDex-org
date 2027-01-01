@@ -284,6 +284,15 @@ console.log("── 10 · GOEO switch and Cox four-source data additions ──"
   const bwrSql = R("netlify/database/migrations/20270101001157_vr_utah_cox_bwr_decisions.sql");
   ok(/BWR-2026-08-RE506/.test(bwrSql) && !/BWR-2026-08-RE506[\s\S]{0,1800}'great_salt_lake'/.test(bwrSql), "Moab (Colorado River Basin) is not mapped to great_salt_lake");
   ok(/BWR-2025-12-RM129[\s\S]{0,3000}'great_salt_lake'/.test(bwrSql), "Weber-Box Elder (GSL Basin) is mapped to great_salt_lake");
+  ok(migs.includes("20270101001158_vr_utah_cox_goeo_2021_minority.sql"), "Cox GOEO 2021 minority correction migration exists");
+  const fixSql = R("netlify/database/migrations/20270101001158_vr_utah_cox_goeo_2021_minority.sql");
+  ok(/DELETE FROM vr_measures[\s\S]{0,120}GOEO-2021-ARMSCOR/.test(fixSql), "Armscor is removed because no Cox appointee was seated on May 13, 2021");
+  ok(/'sittingVoting', 15/.test(fixSql) && /'governorAppointed', 3/.test(fixSql), "2021 GOEO items record 3 of 15, a minority");
+  ok((fixSql.match(/'vote', 'yes'/g) || []).length === 6, "TaxBit, Barnes Bullets and Lumio record the three Cox appointees' yes votes");
+  ok(/2021-07-08T00:00:00Z/.test(fixSql) && /2021-09-09T00:00:00Z/.test(fixSql) && !/2021-09-01/.test(fixSql), "placeholder 2021-09-01 dates are replaced with the minutes dates");
+  const minority = VR.boardAppointeeRule({ governorName: "Gov. Cox", boardName: "GOEO Economic Opportunity Board", sittingVoting: 15, governorAppointed: 3, appointeeVotes: [{ name: "Tanner Ainge", vote: "yes" }, { name: "Kira Slawson", vote: "yes" }, { name: "Geri Gamber", vote: "yes" }], boardApproved: true });
+  eq(minority.mode, "minority", "3 of 15 GOEO seats is minority mode");
+  ok(minority.counts, "recorded appointee yes votes count");
 }
 
 console.log("\nResult: " + pass + " passed, " + fail + " failed");
