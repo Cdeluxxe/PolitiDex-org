@@ -16293,15 +16293,32 @@
   // be addressed as the 116th Congress's resolution and find its line. No twin,
   // no guess: the row keeps the official address it stores, or stays text.
   function _dosExecNum(s) { return String(s == null ? '' : s).replace(/[\s.]+/g, '').toLowerCase(); }
+  // The twin lookup runs tens of thousands of times while one executive profile
+  // renders (every dossier row, tally and pattern line asks again), and each call
+  // used to re-normalise every seed entry. Index the seed once per list, keyed by
+  // normalised number + day, keeping the first match so the result is identical
+  // to the old scan. This was most of the multi-second block before the Word vs
+  // Action tier tabs existed.
+  var _dosTwinIdx = typeof WeakMap === 'function' ? new WeakMap() : null;
+  var _dosTwinIdxFallback = null;
+  function _dosTwinIndex(list) {
+    var idx = _dosTwinIdx ? _dosTwinIdx.get(list) : (_dosTwinIdxFallback && _dosTwinIdxFallback.list === list ? _dosTwinIdxFallback.idx : null);
+    if (idx) return idx;
+    idx = new Map();
+    for (var i = 0; i < list.length; i++) {
+      var a = list[i];
+      if (!a) continue;
+      var k = _dosExecNum(a.measureNumber || a.documentId) + '|' + String(a.actedAt || '').slice(0, 10);
+      if (!idx.has(k)) idx.set(k, a);
+    }
+    if (_dosTwinIdx) _dosTwinIdx.set(list, idx); else _dosTwinIdxFallback = { list: list, idx: idx };
+    return idx;
+  }
   function _dosExecTwin(pid, item) {
     var list = (window.EXEC_ACTIONS && window.EXEC_ACTIONS[pid]) || [];
     var num = _dosExecNum(item && item.number), day = String((item && item.date) || '').slice(0, 10);
     if (!num || !day || !list.length) return null;
-    for (var i = 0; i < list.length; i++) {
-      var a = list[i];
-      if (a && _dosExecNum(a.measureNumber || a.documentId) === num && String(a.actedAt || '').slice(0, 10) === day) return a;
-    }
-    return null;
+    return _dosTwinIndex(list).get(num + '|' + day) || null;
   }
   function _dosSeedPlain(tw, issueKey) {
     var ms = (tw && tw.issues) || [];
