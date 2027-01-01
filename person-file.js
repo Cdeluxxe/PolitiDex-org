@@ -1286,12 +1286,9 @@ function servedSeo(kind, id) {
       if (!pid) document.title = _homeTitle;
       else if (name) {
         var served = servedSeo('profile', pid) || servedSeo('profile', canonId(pid)) || servedSeo('profile', resolve(pid));
-        if (served) document.title = served.getAttribute('data-title');
-        else {
-          var aliases = { aoc: 'AOC', alexandria_ocasio_cortez: 'AOC', mtg: 'MTG', marjorie_taylor_greene: 'MTG', rfkjr: 'RFK' };
-          var alias = aliases[String(pid).toLowerCase()] || aliases[String(name).toLowerCase().replace(/[^a-z0-9]+/g, '_')];
-          document.title = seoTitles.profile(name, alias || '', '');
-        }
+        var aliases = { aoc: 'AOC', alexandria_ocasio_cortez: 'AOC', mtg: 'MTG', marjorie_taylor_greene: 'MTG', rfkjr: 'RFK' };
+        var alias = aliases[String(pid).toLowerCase()] || aliases[String(name).toLowerCase().replace(/[^a-z0-9]+/g, '_')];
+        document.title = served ? served.getAttribute('data-title') : seoTitles.profile(name, alias || '', '');
       }
     } catch (e) {}
     if (!pid || !name) return name;
@@ -1341,7 +1338,8 @@ function servedSeo(kind, id) {
       var canonical = 'https://politidex.fyi/p/' + encodeURIComponent(pid);
       robots.setAttribute('content', 'index, follow');
       robots.removeAttribute('data-pdx-unknown-profile');
-      document.title = title;
+      chrome(pid);
+      title = document.title;
       var set = function (sel, attrName, value) {
         var el = document.querySelector(sel);
         if (el) el.setAttribute(attrName, value);

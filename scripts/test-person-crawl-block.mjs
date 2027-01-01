@@ -458,7 +458,7 @@ section("5 · the homepage is untouched, and an unknown pid mints nobody");
 {
   const home = await serve("/");
   eq(home, null, "/ is not a share target — the edge hands the page back exactly as it was");
-  has(INDEX_HTML, "<title>PolitiDex | Bound by Truth</title>", "the homepage keeps its own title");
+  has(INDEX_HTML, "<title>PolitiDex | See If Politicians Vote the Way They Talk</title>", "the homepage keeps its own title");
   hasnt(INDEX_HTML, 'id="pdx-crawl-person"', "the homepage document carries no person crawl block of its own");
   hasnt(INDEX_HTML, "<h1>Mike Lee", "…and no person h1");
   hasnt(INDEX_HTML, "data-pdx-crawl-record", "…and no formal-record section: / is not about a person");
@@ -492,11 +492,11 @@ section("5 · the homepage is untouched, and an unknown pid mints nobody");
   hasnt(ghostBlock, 'data-pid="', "…and no pid, because it is about nobody");
   ok(!IDX.people.definitely_not_a_politician && !IDX.personAliases.definitely_not_a_politician,
     "…and nothing in the index answers to it");
-  // The head is untouched: there is no record to title or canonicalise, and
-  // index.html's own canonical pointing at "/" is the right answer for an address
-  // that names nothing.
-  has(ghost.html, "<title>PolitiDex | Bound by Truth</title>",
-    "an unknown pid keeps the shell's own title — nothing was invented for it");
+  // The head says no profile was found and tells crawlers not to index it.
+  has(ghost.html, "<title>Profile not found | PolitiDex</title>",
+    "an unknown pid gets the generic not-found title — nothing was invented for it");
+  has(ghost.html, '<meta name="robots" content="noindex, follow" data-pdx-unknown-profile />',
+    "an unknown pid is not indexed");
 
   // The same, for an id that is one edit away from a real one. A fuzzy match here
   // would be the worst possible failure: a confident h1 with the wrong person's
