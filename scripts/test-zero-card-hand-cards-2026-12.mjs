@@ -156,6 +156,9 @@ if (base) {
   // and adds primary-source cards or evidence for James Talarico, Jon Ossoff, and federal D.C. positions.
   const DAILY_DEC31 = ["isaly_mt","schubert_mt","reavis_mt","reinschmidt_mt","noland_mt","strand_mt","james_talarico","jon_ossoff","lee","andrew_ogles","adam_smith","van_hollen","eleanor_holmes_norton","welch"];
   for (const k of DAILY_DEC31) mine.add(k);
+  // Daily coverage (Jan 1, 2027) adds first cards for state legislators, hot-five evidence, and Iran, D.C., and Ukraine positions.
+  const DAILY_JAN1_2027 = ["abdul_el_sayed", "gina_hinojosa", "james_talarico", "jon_ossoff", "kelly_mt", "andrea_romero_nm", "enget_nd", "novak_nd", "lenz_mt", "thane_mt", "frank_mrvan", "hickenlooper", "duckworth", "durbin", "betty_mccollum", "bennet", "william_keating", "kevin_kiley", "steny_hoyer", "meeks", "whitehouse", "trump", "eleanor_holmes_norton", "don_bacon"];
+  for (const k of DAILY_JAN1_2027) mine.add(k);
   ok(baseKeys.every((k) => mine.has(k) || JSON.stringify(B[k]) === JSON.stringify(S[k])), "every person on origin/main has identical cards");
   // Federal Word vs Action gap backfill Batch 2 (Dec 18, 2026) adds first curated cards on voted topics for these five House members on purpose.
   const FED_WVA_B2 = ["h_griffith", "suzanne_bonamici", "alma_adams", "glenn_grothman", "kweisi_mfume"];
