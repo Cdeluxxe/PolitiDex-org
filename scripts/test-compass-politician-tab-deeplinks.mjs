@@ -160,10 +160,18 @@ for (const q of [
   "How did Senator Mike Lee vote on H.R. 8035?",
   "Show me Ted Cruz's voting record on immigration",
   "Tell me about the Laken Riley Act",
-  "Bernie Sanders",
 ]) {
   const a = await ask(q);
   check(JSON.stringify(q) + " stays with the AI backend", a.ai && !a.r?.entity_jump, JSON.stringify({ ai: a.ai, route: a.route, ej: a.r?.entity_jump }));
+}
+
+{
+  // A bare politician name opens that profile without spending an AI call (1b282278).
+  const a = await ask("Bernie Sanders");
+  const ej = a.r?.entity_jump;
+  check('"Bernie Sanders" opens his profile without the AI backend',
+    !a.ai && a.route === "/p/sanders" && ej && ej.status === "match" && ej.kind === "person",
+    JSON.stringify({ ai: a.ai, route: a.route, ej }));
 }
 {
   // Compare + topic jumps: a politician + issue question now opens that stance row.

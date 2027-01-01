@@ -9562,7 +9562,7 @@
       if (!synth || typeof root.SpeechSynthesisUtterance !== 'function') { turnAckFinish(st); return; }
       var mv = pickLockedMaleVoice(listVoices() || []);
       if (!mv) { turnAckFinish(st); return; }
-      var u = new root.SpeechSynthesisUtterance(st.text);
+      var u = new root.SpeechSynthesisUtterance(formatForSpeech(st.text));
       u.voice = mv;
       u.lang = mv.lang || 'en-US';
       u.rate = 1.05;

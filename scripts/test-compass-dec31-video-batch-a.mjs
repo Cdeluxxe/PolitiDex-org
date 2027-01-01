@@ -194,7 +194,9 @@ async function ask(p, text) {
     const ctx = await browser.newContext({ viewport: { width: W, height: 844 }, isMobile: true, hasTouch: true });
     const p = await ctx.newPage();
     await p.goto(base + "/p/trump", { waitUntil: "domcontentloaded" });
-    await p.waitForTimeout(3500);
+    // Word vs Action renders lazily; wait for the tier counts themselves.
+    await p.waitForFunction(() => document.querySelectorAll(".pdxwa-oc-tab-n").length > 0, null, { timeout: 30000 }).catch(() => {});
+    await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
     const res = await p.evaluate(() => {
       const out = [];
       document.querySelectorAll(".pdxwa-oc-tab-n").forEach((n) => {
