@@ -131,13 +131,17 @@ ok(body.startsWith(FILE), "the committed file is served unchanged ahead of the a
 // ── 2. the drawer links it ──────────────────────────────────────────────────
 section("2 · the person-page drawer links the generated page");
 const before = drawerWin(FILE).PDXConsistency.gapViewHtml(probe.pid, probe.issue) || "";
-ok(!before.includes(`href="${pUrl}"`), `premise: with the committed list alone, ${probe.pid}'s ${probe.issue} drawer has no link to ${pUrl}`);
+// A later direct link, "View bill", points at the same /b/ address when the
+// measure has no Bill page door yet. The premise is about the Bill page door,
+// which is the link the stored list is supposed to add.
+ok(!before.includes(`<a class="pdxbill-page" href="${pUrl}"`), `premise: with the committed list alone, ${probe.pid}'s ${probe.issue} drawer has no Bill page door to ${pUrl}`);
 const ON = drawerWin(body);
 const after = ON.PDXConsistency.gapViewHtml(probe.pid, probe.issue) || "";
 ok(after.includes(`<a class="pdxbill-page" href="${pUrl}"`), `the drawer prints a Bill page link to ${pUrl}`);
 eq(ON.PDXShareLinks.bill(pCong, pNum).replace(/^https?:\/\/[^/]+/, ""), pUrl, "the drawer's link is the generated page's own /b/ address");
 ok((after.match(/class="pdxbill-page"/g) || []).length === (before.match(/class="pdxbill-page"/g) || []).length + 1, "exactly one new link, nothing else in the drawer moved");
-eq(after.replace(/<a class="pdxbill-page"[^>]*>Bill page<\/a>/g, ""), before.replace(/<a class="pdxbill-page"[^>]*>Bill page<\/a>/g, ""), "the drawer is otherwise identical");
+const stripDoors = (h) => String(h).replace(/<a class="pdxbill-page"[^>]*>Bill page<\/a>/g, "").replace(/<a class="pdxlg-bill-link"[^>]*>View bill →<\/a>/g, "");
+eq(stripDoors(after), stripDoors(before), "the drawer is otherwise identical");
 // The snapshot probe the existing hop test uses still links.
 ok((ON.PDXConsistency.gapViewHtml("curtis", "housing") || "").includes('<a class="pdxbill-page" href="/b/119/H.R.%206644"'), "a snapshot bill still links as before");
 
