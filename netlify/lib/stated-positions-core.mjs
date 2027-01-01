@@ -405,7 +405,14 @@ export async function syncPolitician(pid, entries, { db, now = () => new Date(),
  */
 export function toCard(row, labels = {}) {
   const key = row.issueKey;
-  const text = String(row.text || "").trim();
+  const isPipelineTwo = row.pipelineLabel === "pipeline_two" || row.pipeline_label === "pipeline_two";
+  const verbatimQuote = String(row.quote || "").trim();
+  // Pipeline Two: the card's quote slot carries the politician's verbatim words
+  // (the stored quote), never the plain-outcome summary. The summary stays in
+  // its own column.
+  const text = isPipelineTwo && verbatimQuote
+    ? "“" + verbatimQuote.replace(/^[“"]+|[”"]+$/g, "") + "”"
+    : String(row.text || "").trim();
   const evidenceType = evidenceTypeOf({ sourceLabel: row.sourceLabel, sourceUrl: row.sourceUrl });
   return {
     topic: labels[key] || String(key).replace(/_/g, " "),

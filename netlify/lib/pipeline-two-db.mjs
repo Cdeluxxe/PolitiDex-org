@@ -161,7 +161,7 @@ export function dbStore(db) {
       const res = rowsOf(await db.execute(sql`
         INSERT INTO pdx_stated_positions (politician_id, issue_key, stance, text, source_url, source_label, confidence, strength,
           strong_count, weak_count, rules_version, status, provenance, evidence, pipeline_label, source_lane, quote, summary)
-        VALUES (${r.personId}, ${r.issueKey}, ${r.stance}, ${r.summary || ""}, ${r.sourceUrl}, ${r.sourceLabel || "Source"}, ${r.confidence},
+        VALUES (${r.personId}, ${r.issueKey}, ${r.stance}, ${r.quote || r.summary || ""}, ${r.sourceUrl}, ${r.sourceLabel || "Source"}, ${r.confidence},
           'strong', 1, 0, 'pipeline-two-v1', 'active', 'pipeline', '[]'::jsonb, 'pipeline_two', ${r.lane}, ${r.quote}, ${r.summary || null})
         ON CONFLICT (politician_id, issue_key) DO NOTHING
         RETURNING id`));
