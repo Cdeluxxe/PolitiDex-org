@@ -55,7 +55,7 @@ function page(storage = new Map(), options = {}) {
   }
   el('article', { id: 'engine-money' }, folds[0]);
   el('div', { id: 'vrh-parity' }, folds[2]);
-  const document = {
+  const document = { documentElement: { classList: { contains: c => !!options.auto && c === "pdx-admin" } },
     getElementById(id) { return elements[id] || null; },
     querySelectorAll(sel) { return sel.includes('[data-admin-fold]') ? folds : []; },
     querySelector(sel) { return null; },
@@ -197,6 +197,13 @@ await test('old suggestions bookmark opens the suggestions section', () => {
   p.layout.init();
   assert.equal(p.elements['admin-fold-suggestions'].open, true);
   assert.equal(p.elements['admin-fold-suggestions'].scrolled, 1);
+});
+
+await test('layout restores saved sections when its script loads after the gate', () => {
+  const p = page(new Map([['pdx-admin-sections-v1', '{"health":true}']]), { auto: true });
+  assert.equal(p.layout.ready(), true);
+  assert.equal(p.elements['admin-fold-health'].open, true);
+  assert.equal(p.elements['admin-fold-engines'].open, false);
 });
 
 await test('review header counts all pending cards, including when another filter is open', async () => {
