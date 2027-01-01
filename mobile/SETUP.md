@@ -39,7 +39,7 @@ They share the exact same live website and backend, with native push notificatio
    - `APNS_ENV` — `production` (or `sandbox` for Xcode debug builds)
 
 ### B. Firebase Cloud Messaging (FCM — Android)
-1. In Firebase Console (same Firebase project PolitiDex already uses), add an **Android app** with package name `fyi.politidex.app`.
+1. In Firebase Console (same Firebase project PolitiDex already uses), add an **Android app** with package name `org.politidex.app` (the Android applicationId; iOS keeps `fyi.politidex.app`).
 2. Download `google-services.json` and place it at `mobile/android/app/google-services.json` (do **not** commit it; it is gitignored).
 3. In Firebase Console → **Project Settings → Service accounts**, generate a private key JSON and set these Netlify env vars:
    - `FCM_PROJECT_ID` — Firebase `project_id`
