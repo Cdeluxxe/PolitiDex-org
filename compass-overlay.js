@@ -5782,6 +5782,31 @@
       setTimeout(finish, CAP_MS);
       armQuiet();
     }
+    // Visible band: below the profile's sticky header / top strip, above the
+    // bottom edge and any open Compass panel.
+    function wvaTierTabInView(tab) {
+      try {
+        var strip = tab.closest('.pdxwa-oc-seg') || tab;
+        var rr = strip.getBoundingClientRect();
+        var vh = root.innerHeight || 800;
+        var top = 8;
+        var sc = wvaScrollerOf(tab);
+        if (sc && sc !== doc.body && sc !== doc.documentElement) top = Math.max(top, sc.getBoundingClientRect().top + 4);
+        var heads = doc.querySelectorAll('#pdx-compass-standalone-strip, .pdx-person-sticky, #modal-topbar, .modal-topbar');
+        for (var i = 0; i < heads.length; i++) {
+          var hr = heads[i].getBoundingClientRect();
+          if (hr.height > 0 && hr.top < vh * 0.4 && hr.bottom > top) top = hr.bottom + 4;
+        }
+        var bottom = vh - 8;
+        try {
+          if (ui && ui.chat && !ui.chat.hidden) {
+            var pr = ui.chat.getBoundingClientRect();
+            if (pr.height > 0 && pr.top > vh * 0.3 && pr.top < bottom) bottom = pr.top - 4;
+          }
+        } catch (e) {}
+        return rr.height > 0 && rr.top >= top && rr.bottom <= bottom;
+      } catch (e) { return true; }
+    }
     // Late profile data can repaint the Word vs Action card after the tab
     // was selected and reset it to the default tier. Watch for that repaint
     // (MutationObserver, bounded to 12 s) and re-select the requested tier
@@ -5789,10 +5814,20 @@
     function keepWvaTierSelected(value, seq) {
       if (typeof root.MutationObserver !== 'function') return;
       var host = doc.getElementById('modal-content') || doc.getElementById('modal-body') || doc.body;
-      var until = Date.now() + 12000;
+      var until = Date.now() + 20000;
       var pending = false;
       var mo = null;
-      function stop() { try { if (mo) mo.disconnect(); } catch (e) {} }
+      var roKeep = null;
+      var ivKeep = 0;
+      function stop() { try { if (mo) mo.disconnect(); } catch (e) {} try { if (roKeep) roKeep.disconnect(); } catch (e) {} clearInterval(ivKeep); }
+      function kick() { if (pending) return; pending = true; setTimeout(check, 150); }
+      // A reader who scrolls or taps takes over; stop correcting.
+      var userStop = function () { stop(); };
+      try {
+        root.addEventListener('wheel', userStop, { passive: true, once: true });
+        root.addEventListener('touchmove', userStop, { passive: true, once: true });
+        root.addEventListener('keydown', userStop, { once: true });
+      } catch (e) {}
       function check() {
         pending = false;
         if (seq !== wvaTierSettleSeq || Date.now() > until) { stop(); return; }
@@ -5804,11 +5839,15 @@
           }
           return;
         }
-        if (tab.getAttribute('aria-selected') === 'true') return;
-        try { tab.click(); } catch (e) {}
-        var rr = tab.getBoundingClientRect();
-        var vh = root.innerHeight || 800;
-        if (rr.top < 60 || rr.bottom > vh - 40) scrollWvaTierTabIntoView(tab);
+        var reselected = false;
+        if (tab.getAttribute('aria-selected') !== 'true') {
+          try { tab.click(); } catch (e) {}
+          reselected = true;
+        }
+        // A late repaint or layout shift can leave the requested tab selected
+        // but pushed below the fold (top ~900 on an 844px phone). Put it back
+        // in view whenever it is off screen, not only when it was re-selected.
+        if (reselected || !wvaTierTabInView(tab)) scrollWvaTierTabIntoView(tab);
         try { if (pillEl) { pillTarget = tab; placePill(); } } catch (e) {}
       }
       try {
@@ -5819,10 +5858,18 @@
         });
         mo.observe(host, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-selected', 'class'] });
       } catch (e) { return; }
-      setTimeout(stop, 12000);
+      try {
+        if (typeof root.ResizeObserver === 'function') {
+          roKeep = new root.ResizeObserver(kick);
+          roKeep.observe(host);
+        }
+      } catch (e) {}
+      ivKeep = setInterval(kick, 700);
+      setTimeout(stop, 20000);
     }
     if (a.id === 'person_wva_tier') {
       if (compassActionPath().indexOf('/p/') !== 0) return false;
+      try { root._pdxCompassTierLandingUntil = Date.now() + 22000; } catch (e) {}
       // Open the Issue by issue lid if it is shut, then tap the real tier tab.
       var lid = doc.getElementById('pdxsp-lid-wa-index');
       if (lid && lid.classList && !lid.classList.contains('dd-open') && typeof root.toggleDD === 'function') {
@@ -9200,6 +9247,21 @@
       if (welcomeExtrasDone || tries > 80) clearInterval(t);
     }, 250);
   }
+
+  // A tier-tab action carried across navigation is known before the profile's
+  // hash jump runs, so mark the landing early and let that jump stand down.
+  function markTierLandingFromHandoff() {
+    try {
+      var st = ss();
+      var raw = st && st.getItem('pdx_compass_inpage_action_v1');
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (o && o.action && o.action.id === 'person_wva_tier' && (!o.at || Date.now() - o.at < 60000)) {
+        root._pdxCompassTierLandingUntil = Date.now() + 25000;
+      }
+    } catch (e) {}
+  }
+  try { markTierLandingFromHandoff(); } catch (e) {}
 
   function boot() {
     var kind = pageKind();
