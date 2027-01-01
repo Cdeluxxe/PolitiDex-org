@@ -24,7 +24,7 @@ BEGIN
   ) THEN
     INSERT INTO vr_measure_issues (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
     VALUES (
-      m_id, 'mail_voting', 1.0, false, 'yea_opposes',
+      m_id, 'mail_voting', 80, false, 'yea_opposes',
       'Phases out Utah''s automatic universal vote-by-mail system starting in 2029, requiring voters to opt in to receive a mail ballot.',
       'https://le.utah.gov/~2025/bills/static/HB0300.html'
     );
@@ -43,7 +43,7 @@ BEGIN
   ) THEN
     INSERT INTO vr_measure_issues (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
     VALUES (
-      m_id, 'trans_athletes', 1.0, false, 'yea_opposes',
+      m_id, 'trans_athletes', 80, false, 'yea_opposes',
       'Bars transgender girls from competing on female-designated public school interscholastic sports teams; Gov. Cox vetoed the bill on March 22, 2022.',
       'https://le.utah.gov/~2022/bills/static/HB0011.html'
     );
@@ -62,7 +62,7 @@ BEGIN
   ) THEN
     INSERT INTO vr_measure_issues (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
     VALUES (
-      m_id, 'union_rights', 1.0, true, 'yea_opposes',
+      m_id, 'union_rights', 80, false, 'yea_opposes',
       'Prohibits public employers in Utah from recognizing a labor union as a bargaining agent or entering collective bargaining agreements.',
       'https://le.utah.gov/~2025/bills/static/HB0267.html'
     );
@@ -91,7 +91,7 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'union_rights') THEN
     INSERT INTO vr_measure_issues (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
     VALUES (
-      m_id, 'union_rights', 1.0, true, 'yea_supports',
+      m_id, 'union_rights', 80, true, 'yea_supports',
       'Repeals the 2025 H.B. 267 ban on public-sector collective bargaining, restoring union recognition and bargaining rights for public employees.',
       'https://le.utah.gov/~2025S2/bills/static/HB2001.html'
     );
@@ -99,7 +99,7 @@ BEGIN
   IF NOT EXISTS (
     SELECT 1 FROM vr_positions WHERE measure_id = m_id AND politician_id = 'cox' AND action_type = 'gov_signed'
   ) THEN
-    INSERT INTO vr_positions (measure_id, politician_id, action_type, supports, action_date, source_url, notes)
+    INSERT INTO vr_positions (measure_id, politician_id, action_type, supports, acted_at, source_url, note)
     VALUES (
       m_id, 'cox', 'gov_signed', true, '2025-12-11T00:00:00-07:00'::timestamptz,
       'https://governor.utah.gov/press/gov-cox-signs-three-bills-of-the-second-special-session-of-the-sixty-sixth-legislature/',
