@@ -48,6 +48,7 @@
 // (writing the built copy).
 
 import type { Config, Context } from "@netlify/functions";
+import { AsyncLocalStorage } from "node:async_hooks";
 import { eq, inArray } from "drizzle-orm";
 import { getStore } from "@netlify/blobs";
 import { db } from "../../db/index.js";
@@ -126,8 +127,28 @@ async function keepSupporting(body: any, t: Timing, pids?: string[]): Promise<vo
     console.log("stated-positions: supporting evidence skipped " + String(e?.message || e));
   }
 }
-let memo: Snapshot | null = null;
-let rebuilding: Promise<void> | null = null;
+// Netlify Blobs getStore() is site-wide. Keep each deployment's built copy,
+// memory copy and rebuild lock separate: a preview has its own database branch,
+// and every deployment can apply new migrations. Tests and local runs use the
+// original keys.
+const requestScope = new AsyncLocalStorage<string>();
+const memos = new Map<string, Snapshot>();
+const rebuilds = new Map<string, Promise<void>>();
+
+function snapshotScope(url: URL, context?: Context): string {
+  const deploy = context?.deploy;
+  const host = url.hostname.toLowerCase();
+  const clean = (v: string) => v.replace(/[^a-zA-Z0-9.-]/g, "_");
+  if (deploy?.id) return clean(deploy.context || "deploy") + "/" + clean(deploy.id);
+  if (deploy?.context && deploy.context !== "production") return "preview/" + clean(host);
+  if (!deploy?.context && /--politidex-org\.netlify\.app$/.test(host)) return "preview/" + clean(host);
+  return "";
+}
+function scopedKey(key: string): string {
+  const scope = requestScope.getStore() || "";
+  return scope ? scope + "/" + key : key;
+}
+function scopeId(): string { return requestScope.getStore() || ""; }
 
 function snapshotStore() {
   return getStore({ name: SNAPSHOT_STORE_NAME, consistency: "strong" });
@@ -154,9 +175,9 @@ async function buildFullBody(t: Timing): Promise<any> {
 async function rebuildAndStore(t: Timing): Promise<any> {
   const body = await buildFullBody(t);
   const snap: Snapshot = { at: supportingFailed.has(body) ? Date.now() - SNAPSHOT_FRESH_MS : Date.now(), body, supporting: supportingBodies.get(body) || [] };
-  memo = snap;
+  memos.set(scopeId(), snap);
   try {
-    await timed(t, "snap", () => snapshotStore().setJSON(SNAPSHOT_KEY, snap));
+    await timed(t, "snap", () => snapshotStore().setJSON(scopedKey(SNAPSHOT_KEY), snap));
   } catch (e: any) {
     console.log(`stated-positions: built copy not stored ${e?.message || e}`);
   }
@@ -164,12 +185,14 @@ async function rebuildAndStore(t: Timing): Promise<any> {
 }
 
 async function readSnapshot(t: Timing): Promise<Snapshot | null> {
+  let memo = memos.get(scopeId()) || null;
   if (memo && Date.now() - memo.at < SNAPSHOT_FRESH_MS) return memo;
   try {
-    const snap = await timed(t, "blob", () => snapshotStore().get(SNAPSHOT_KEY, { type: "json" })) as Snapshot | null;
+    const snap = await timed(t, "blob", () => snapshotStore().get(scopedKey(SNAPSHOT_KEY), { type: "json" })) as Snapshot | null;
     if (snap && snap.body && typeof snap.at === "number") {
       if (!memo || snap.at > memo.at) {
         memo = snap;
+        memos.set(scopeId(), snap);
         supportingBodies.set(snap.body, snap.supporting || []);
       }
       return memo;
@@ -183,21 +206,23 @@ async function readSnapshot(t: Timing): Promise<Snapshot | null> {
 // Refresh the built copy in the background, at most one rebuild per lock window
 // across instances (a lock blob), so a burst of stale reads starts one rebuild.
 function scheduleRebuild(context: Context | undefined, t: Timing) {
-  if (rebuilding) return;
-  rebuilding = (async () => {
+  const id = scopeId();
+  if (rebuilds.has(id)) return;
+  const task = (async () => {
     try {
       const store = snapshotStore();
-      const lock = await store.get("rebuild-lock", { type: "json" }) as { at: number } | null;
+      const lock = await store.get(scopedKey("rebuild-lock"), { type: "json" }) as { at: number } | null;
       if (lock && Date.now() - lock.at < REBUILD_LOCK_MS) return;
-      await store.setJSON("rebuild-lock", { at: Date.now() });
+      await store.setJSON(scopedKey("rebuild-lock"), { at: Date.now() });
       await rebuildAndStore({});
     } catch (e: any) {
       console.log(`stated-positions: background rebuild failed ${e?.message || e}`);
     } finally {
-      rebuilding = null;
+      rebuilds.delete(id);
     }
   })();
-  if (context && typeof context.waitUntil === "function") context.waitUntil(rebuilding);
+  rebuilds.set(id, task);
+  if (context && typeof context.waitUntil === "function") context.waitUntil(task);
 }
 
 /** The gated cards for the requested politicians only, built from their own rows. */
@@ -238,6 +263,10 @@ function timingHeader(t: Timing, src: string): string {
 }
 
 export default async (req: Request, context?: Context): Promise<Response> => {
+  return requestScope.run(snapshotScope(new URL(req.url), context), () => handle(req, context));
+};
+
+async function handle(req: Request, context?: Context): Promise<Response> {
   if (req.method !== "GET") return new Response("Method not allowed", { status: 405 });
   const url = new URL(req.url);
   const keysView = url.searchParams.get("view") === "keys";
@@ -307,7 +336,7 @@ export default async (req: Request, context?: Context): Promise<Response> => {
     const empty = keysView ? { keys: {}, count: 0 } : { cards: {}, count: 0 };
     return Response.json({ ...empty, error: "unavailable" }, { status: 503, headers: publicCdnHeaders({ status: 503, body: { error: "unavailable" }, cacheControl: "no-store" }) });
   }
-};
+}
 
 export const config: Config = {
   path: "/api/stated-positions",

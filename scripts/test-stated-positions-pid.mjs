@@ -175,6 +175,44 @@ await t("endpoint: cached full, pid, cold pid, pipeline and keys responses prese
     assert.deepEqual(keys.keys.roger_williams, ["china_policy"]);
     assert.equal((await get(fresh, "?pid=")).supportingEvidence, undefined);
     assert.equal(supportReads, reads);
+
+    // Preview and production share the site-wide Blob store, but not their data.
+    store.clear(); h = load();
+    const callDeploy = async (host, deploy, q = "") => {
+      const pending = [];
+      const res = await h(new Request("https://" + host + "/api/stated-positions" + q), { deploy, waitUntil: (p) => pending.push(p) });
+      assert.equal(res.status, 200);
+      const body = await res.json();
+      await Promise.all(pending);
+      return body;
+    };
+    const prod = { id: "prod1", context: "production" };
+    const preview = { id: "preview1", context: "deploy-preview" };
+    const original = makeRows[0].stance;
+    makeRows[0].stance = "support";
+    await callDeploy("politidex.fyi", prod);
+    const prodSaved = structuredClone(store.get("production/prod1/cards-v2"));
+    assert.ok(prodSaved);
+    makeRows[0].stance = "oppose";
+    const previewHost = "deploy-preview-2062--politidex-org.netlify.app";
+    const cold = await callDeploy(previewHost, preview, "?pid=roger_williams");
+    assert.equal(cold.cards.roger_williams[0].issueStance, "oppose");
+    assert.equal(store.get("deploy-preview/preview1/cards-v2").body.cards.roger_williams[0].issueStance, "oppose");
+    assert.ok(store.has("deploy-preview/preview1/rebuild-lock"));
+    assert.ok(!store.has("production/prod1/rebuild-lock"));
+    assert.equal((await callDeploy(previewHost, preview)).cards.roger_williams[0].issueStance, "oppose");
+    assert.equal((await callDeploy("politidex.fyi", prod)).cards.roger_williams[0].issueStance, "support");
+    assert.deepEqual(store.get("production/prod1/cards-v2"), prodSaved);
+    makeRows[0].stance = "mixed";
+    assert.equal((await callDeploy(previewHost, { id: "preview2", context: "deploy-preview" })).cards.roger_williams[0].issueStance, "mixed");
+    h = load();
+    const [a, b] = await Promise.all([
+      callDeploy("politidex.fyi", prod),
+      callDeploy(previewHost, preview),
+    ]);
+    assert.equal(a.cards.roger_williams[0].issueStance, "support");
+    assert.equal(b.cards.roger_williams[0].issueStance, "oppose");
+    makeRows[0].stance = original;
   } finally {
     delete globalThis.__pdxSupportTest;
     delete globalThis.__pdxCoreTest;
