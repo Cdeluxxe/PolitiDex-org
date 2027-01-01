@@ -47,6 +47,9 @@ async function openPage(replyFor) {
   await ctx.addInitScript(() => {
     try { localStorage.setItem("pdx_compass_welcomed_v1", "1"); localStorage.setItem("pdx_compass_intro_seen_v1", "1"); sessionStorage.setItem("pdx_coach_visit", "1"); } catch {}
     window.__spoken = [];
+    window.__played = [];
+    const origPlay = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () { try { window.__played.push(String(this.src || this.currentSrc || "")); } catch (e) {} return origPlay.apply(this, arguments); };
     const synth = window.speechSynthesis;
     if (synth) {
       const orig = synth.speak.bind(synth);
@@ -96,19 +99,20 @@ async function ask(p, text) {
 
   const acks = [];
   for (const q of ["What did Trump promise on taxes?", "Show me the governors list", "How does the score work?", "Tell me about the border"]) {
-    await p.evaluate(() => { window.__spoken = []; window.__t0 = Date.now(); });
+    await p.evaluate(() => { window.__spoken = []; window.__played = []; window.__t0 = Date.now(); });
     await ask(p, q);
     await p.waitForTimeout(250);
     const r = await p.evaluate(() => {
       const els = document.querySelectorAll("#pdx-compass-overlay [data-compass-ack]");
       const last = els[els.length - 1];
-      return { ack: last ? last.textContent : "", spoken: window.__spoken.map((s) => s.text), dt: window.__spoken.length ? window.__spoken[0].at - window.__t0 : null };
+      return { ack: last ? last.textContent : "", spoken: window.__spoken.map((s) => s.text), clips: (window.__played || []).slice(), dt: window.__spoken.length ? window.__spoken[0].at - window.__t0 : null };
     });
     acks.push({ q, ...r });
     await p.waitForTimeout(2600);
   }
   check("Item 10: every typed turn gets an acknowledgement line in the log", acks.every((a) => a.ack), JSON.stringify(acks));
-  check("Item 10: acknowledgement is fitted to the question (name / governors list)", /Trump/.test(acks[0].ack) && /governors/i.test(acks[1].ack), JSON.stringify(acks.map((a) => a.ack)));
+  check("Item 10: acknowledgement is fitted to the question (record / governors list)", /record/i.test(acks[0].ack) && /governors/i.test(acks[1].ack), JSON.stringify(acks.map((a) => a.ack)));
+  check("Item 10: acknowledgement is played from a pre-generated Compass-voice clip, not the browser voice", acks.some((a) => a.clips.length) && acks.every((a) => a.clips.some((c) => /\/assets\/compass-audio\/acks\//.test(c))) && acks.every((a) => !a.spoken.length), JSON.stringify(acks.map((a) => ({ clips: a.clips, synth: a.spoken }))));
   check("Item 10: acknowledgement phrasing varies across turns", new Set(acks.map((a) => a.ack)).size >= 3, JSON.stringify(acks.map((a) => a.ack)));
   check("Item 10: acknowledgement never uses the old generic clip wording", acks.every((a) => !/pulling that up|checking that now/i.test(a.ack)));
 
@@ -123,7 +127,7 @@ async function ask(p, text) {
     spoken: window.__spoken.map((s) => s.text),
     log: document.querySelector("#pdx-compass-overlay .pdx-co-log").textContent,
   }));
-  check("Item 1: capped turn removes its own acknowledgement line", capAfter.acks === capEarly.acks - 1 && !/Good question, checking on Trump/.test(capAfter.log), JSON.stringify({ capEarly, capAfter }));
+  check("Item 1: capped turn removes its own acknowledgement line", capAfter.acks === capEarly.acks - 1 && !/checking on them/.test(capAfter.log), JSON.stringify({ capEarly, capAfter }));
   check("Item 1: cap card still shown in the log", capAfter.card);
   check("Item 1: no generic 'pulling that up' anywhere on a capped turn", !/pulling that up|checking that now/i.test(capAfter.log + capAfter.spoken.join(" ")));
 

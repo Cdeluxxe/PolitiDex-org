@@ -8989,6 +8989,9 @@
       } catch (e) {}
       didPause = true;
     }
+    if (turnAckState && turnAckState.audio && !turnAckState.audio.paused && !turnAckState.done) {
+      try { turnAckState.audio.pause(); didPause = true; } catch (eAck) {}
+    }
     if (didPause) {
       compassPaused = true;
       syncDockControls();
@@ -9010,6 +9013,9 @@
     }
     if (andrewActive && andrewEl && andrewEl.paused && !andrewEl.ended && andrewEl.src && !/^data:/.test(andrewEl.src)) {
       try { var ap = andrewEl.play(); if (ap && ap.catch) ap.catch(function () {}); setState('speaking'); } catch (e) {}
+    }
+    if (turnAckState && turnAckState.audio && turnAckState.audio.paused && !turnAckState.done) {
+      try { var ackP = turnAckState.audio.play(); if (ackP && ackP.catch) ackP.catch(function () {}); } catch (eAck) {}
     }
     if (root.speechSynthesis && root.speechSynthesis.paused && typeof root.speechSynthesis.resume === 'function') {
       try { root.speechSynthesis.resume(); } catch (e) {}
@@ -9096,51 +9102,112 @@
   var turnAckRotate = 0;
   var knownCappedScope = '';
 
-  function turnAckName(text) {
+  // Pre-generated in the Compass voice (en-US-AndrewNeural, the same voice as
+  // the answers and the intro / tour clips): assets/compass-audio/acks/<key>.mp3.
+  var TURN_ACK_POOLS = {
+    gov: [['gov-1', 'Sure, opening the governors list.'], ['gov-2', 'Okay, pulling up the governors.'], ['gov-3', 'Got it, let me get the governors list.']],
+    open: [['open-1', 'Sure, opening that for you.'], ['open-2', 'Okay, let me take you there.'], ['open-3', 'Got it, heading there now.']],
+    record: [['record-1', 'Good question, let me check their record on that.'], ['record-2', 'Sure, looking at their record.'], ['record-3', 'Okay, checking what they said and did.'], ['record-4', 'Let me look through their record.']],
+    person: [['person-1', 'Sure, let me look them up.'], ['person-2', 'Good question, checking on them.'], ['person-3', 'Okay, pulling together what I have on them.']],
+    hi: [['hi-1', 'Hey there, one moment.'], ['hi-2', 'Hi, let me get that for you.']],
+    question: [['question-1', 'Good question, let me check.'], ['question-2', 'Sure, let me look into that.'], ['question-3', 'Okay, checking that for you.'], ['question-4', 'Let me see what the record says.']],
+    general: [['general-1', 'Sure, one moment.'], ['general-2', 'Okay, let me check on that.'], ['general-3', 'Got it, give me a second.'], ['general-4', 'Alright, looking into that.']]
+  };
+  var TURN_ACK_NAME_RE = /\b(trump|biden|harris|vance|newsom|cruz|lee|cox|sanders|obama|desantis|ocasio-cortez|aoc|jeffries|schumer|johnson|scott|rubio|haley|kennedy|paul|warren|pelosi|mcconnell|booker|buttigieg|whitmer|shapiro|pritzker|abbott|khanna|massie|greene|jordan|omar|tlaib|schiff|padilla|fetterman|collins|murkowski|romney|hawley|graham|thune|klobuchar|warnock|ossoff|kelly|gallego|curtis|maloy|owens)\b/;
+
+  function turnAckHasName(text) {
     var raw = String(text || '');
-    var stop = /^(what|which|who|where|when|why|how|show|open|tell|does|do|did|is|are|can|could|would|will|the|a|an|please|hey|compass|ok|okay|and|so|i|me|my|take|go|pull|bring|give|list|find|about|on|in|of|for|to|was|were|has|have|let|lets|see|compare|switch|yes|no)$/i;
-    var m = raw.match(/\b([A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2})\b/g) || [];
-    for (var i = 0; i < m.length; i++) {
-      var words = m[i].split(/\s+/);
-      if (words.every(function (w) { return stop.test(w); })) continue;
-      if (i === 0 && raw.indexOf(m[i]) === 0 && words.length === 1 && !/\b(trump|biden|harris|vance|newsom|cruz|lee|cox|sanders|obama)\b/i.test(m[i])) continue;
-      return m[i];
-    }
-    var lower = raw.toLowerCase().match(/\b(trump|biden|harris|vance|newsom|cruz|mike lee|cox|sanders|obama|desantis|ocasio-cortez|aoc)\b/);
-    if (lower) return lower[1].replace(/\b\w/g, function (c) { return c.toUpperCase(); });
-    return '';
+    if (TURN_ACK_NAME_RE.test(raw.toLowerCase())) return true;
+    return /\b[A-Z][a-z]+\s+[A-Z][a-z]+\b/.test(raw);
   }
 
+  // Returns { key, text } so the spoken clip and the log line are the same words.
   function buildTurnAck(text) {
-    var t = String(text || '').toLowerCase();
-    var name = turnAckName(text);
-    var poss = name ? name + (/s$/i.test(name) ? "'" : "'s") : '';
-    var pool;
-    if (/\bgovernors?\b/.test(t) && /\b(list|show|open|which|who|all)\b/.test(t)) {
-      pool = ['Sure, opening the governors list.', 'Okay, pulling up the governors.', 'Got it, let me get the governors list.'];
-    } else if (/\b(open|show|take me|go to|bring up|jump to|navigate)\b/.test(t) && !name) {
-      pool = ['Sure, opening that for you.', 'Okay, let me take you there.', 'Got it, heading there now.'];
-    } else if (name && /\b(record|vote|votes|voted|stance|stances|stand|stands|position|word|action|promise|promised|said|align|conflict|contradict)\b/.test(t)) {
-      pool = ['Good question, let me check ' + poss + ' record on that.', 'Sure, looking at ' + poss + ' record.', 'Okay, checking what ' + name + ' said and did.', 'Let me look through ' + poss + ' record.'];
-    } else if (name) {
-      pool = ['Sure, let me look up ' + name + '.', 'Good question, checking on ' + name + '.', 'Okay, pulling together what I have on ' + name + '.'];
-    } else if (/^(hi|hello|hey)\b/.test(t)) {
-      pool = ['Hey there, one moment.', 'Hi, let me get that for you.'];
-    } else if (/\?$|^(what|which|who|where|when|why|how|does|do|did|is|are|can)\b/.test(t.trim())) {
-      pool = ['Good question, let me check.', 'Sure, let me look into that.', 'Okay, checking that for you.', 'Let me see what the record says.'];
-    } else {
-      pool = ['Sure, one moment.', 'Okay, let me check on that.', 'Got it, give me a second.', 'Alright, looking into that.'];
-    }
-    var pick = '';
+    var raw = String(text || '');
+    var t = raw.toLowerCase();
+    var name = turnAckHasName(raw);
+    var cat;
+    if (/\bgovernors?\b/.test(t) && /\b(list|show|open|which|who|all)\b/.test(t)) cat = 'gov';
+    else if (/\b(open|show|take me|go to|bring up|jump to|navigate)\b/.test(t) && !name) cat = 'open';
+    else if (name && /\b(record|vote|votes|voted|stance|stances|stand|stands|position|word|action|promise|promised|said|align|conflict|contradict)\b/.test(t)) cat = 'record';
+    else if (name) cat = 'person';
+    else if (/^(hi|hello|hey)\b/.test(t)) cat = 'hi';
+    else if (/\?$|^(what|which|who|where|when|why|how|does|do|did|is|are|can)\b/.test(t.trim())) cat = 'question';
+    else cat = 'general';
+    var pool = TURN_ACK_POOLS[cat];
+    var pick = null;
     for (var k = 0; k < pool.length; k++) {
       var cand = pool[(turnAckRotate + k) % pool.length];
-      if (turnAckRecent.indexOf(cand) === -1) { pick = cand; break; }
+      if (turnAckRecent.indexOf(cand[0]) === -1) { pick = cand; break; }
     }
     if (!pick) pick = pool[turnAckRotate % pool.length];
     turnAckRotate++;
-    turnAckRecent.push(pick);
+    turnAckRecent.push(pick[0]);
     if (turnAckRecent.length > 3) turnAckRecent.shift();
-    return pick;
+    return { key: pick[0], text: pick[1] };
+  }
+
+  var turnAckEl = null;
+  function ensureTurnAckEl() {
+    if (turnAckEl || typeof root.Audio !== 'function') return turnAckEl;
+    try { turnAckEl = new root.Audio(); turnAckEl.preload = 'auto'; turnAckEl.setAttribute('playsinline', ''); } catch (e) { turnAckEl = null; }
+    return turnAckEl;
+  }
+  var turnAckPreloaded = false;
+  function preloadTurnAcks() {
+    if (turnAckPreloaded || typeof root.Audio !== 'function') return;
+    turnAckPreloaded = true;
+    try {
+      Object.keys(TURN_ACK_POOLS).forEach(function (c) {
+        TURN_ACK_POOLS[c].forEach(function (pair) {
+          var a = new root.Audio();
+          a.preload = 'auto';
+          a.src = CLIP_BASE + 'acks/' + pair[0] + '.mp3' + CLIP_VERSION;
+          try { a.load(); } catch (e) {}
+        });
+      });
+    } catch (e) {}
+  }
+
+  // Browser voice only if the Compass-voice clip cannot play.
+  function speakTurnAckFallback(st) {
+    st.audio = null;
+    try {
+      var synth = root.speechSynthesis;
+      if (!synth || typeof root.SpeechSynthesisUtterance !== 'function') { turnAckFinish(st); return; }
+      var mv = pickLockedMaleVoice(listVoices() || []);
+      if (!mv) { turnAckFinish(st); return; }
+      var u = new root.SpeechSynthesisUtterance(st.text);
+      u.voice = mv;
+      u.lang = mv.lang || 'en-US';
+      u.rate = 1.05;
+      st.utter = u;
+      st.speaking = true;
+      u.onend = function () { if (turnAckState === st) turnAckFinish(st); };
+      u.onerror = function () { if (turnAckState === st) turnAckFinish(st); };
+      synth.speak(u);
+    } catch (e) { turnAckFinish(st); }
+  }
+
+  function playTurnAckClip(st) {
+    var a = ensureTurnAckEl();
+    if (!a) { speakTurnAckFallback(st); return; }
+    var started = false;
+    st.audio = a;
+    st.speaking = true;
+    try {
+      a.onplaying = function () { started = true; };
+      a.onended = function () { if (turnAckState === st) turnAckFinish(st); };
+      a.onerror = function () { if (turnAckState === st && !started) speakTurnAckFallback(st); };
+      a.src = CLIP_BASE + 'acks/' + st.key + '.mp3' + CLIP_VERSION;
+      a.muted = false;
+      a.volume = 1;
+      var pr = a.play();
+      if (pr && pr.then) pr.then(function () { started = true; }, function () {
+        if (turnAckState !== st || started) return;
+        speakTurnAckFallback(st);
+      });
+    } catch (e) { speakTurnAckFallback(st); }
   }
 
   function turnAckFinish(st) {
@@ -9155,7 +9222,8 @@
     var st = turnAckState;
     if (!st) return;
     if (st.speaking) {
-      try { var sy = root.speechSynthesis; if (sy && sy.cancel) sy.cancel(); } catch (e) {}
+      if (st.audio) { try { st.audio.pause(); } catch (eA) {} }
+      else { try { var sy = root.speechSynthesis; if (sy && sy.cancel) sy.cancel(); } catch (e) {} }
     }
     if (st.el && st.el.parentNode) st.el.parentNode.removeChild(st.el);
     turnAckFinish(st);
@@ -9165,8 +9233,9 @@
   function startTurnAck(text) {
     stopTurnAck();
     if (knownCappedScope) return; // capped: the cap message itself answers, no "let me check"
-    var line = buildTurnAck(text);
-    var st = { seq: ++turnAckSeq, text: line, speaking: false, done: false, el: null, waiters: [] };
+    var ack = buildTurnAck(text);
+    var line = ack.text;
+    var st = { seq: ++turnAckSeq, key: ack.key, text: line, speaking: false, done: false, el: null, waiters: [] };
     turnAckState = st;
     try {
       if (ui && ui.log) {
@@ -9182,23 +9251,9 @@
     } catch (e) {}
     var s = readSettings();
     if (compassDisconnected || isCompassMinimizedState() || !s.voiceAutoSpeak || s.voicePreset === 'text_only' || voiceMuted()) { turnAckFinish(st); return; }
-    try {
-      var synth = root.speechSynthesis;
-      if (!synth || typeof root.SpeechSynthesisUtterance !== 'function') { turnAckFinish(st); return; }
-      var mv = pickLockedMaleVoice(listVoices() || []);
-      if (!mv) { turnAckFinish(st); return; }
-      try { if (typeof pauseRecognitionForSpeech === 'function') pauseRecognitionForSpeech(); } catch (eP) {}
-      var u = new root.SpeechSynthesisUtterance(line);
-      u.voice = mv;
-      u.lang = mv.lang || 'en-US';
-      u.rate = 1.05;
-      st.utter = u;
-      st.speaking = true;
-      u.onend = function () { if (turnAckState === st) turnAckFinish(st); };
-      u.onerror = function () { if (turnAckState === st) turnAckFinish(st); };
-      synth.speak(u);
-      setTimeout(function () { if (turnAckState === st) turnAckFinish(st); }, 4000);
-    } catch (e) { turnAckFinish(st); }
+    try { if (typeof pauseRecognitionForSpeech === 'function') pauseRecognitionForSpeech(); } catch (eP) {}
+    playTurnAckClip(st);
+    setTimeout(function () { if (turnAckState === st) turnAckFinish(st); }, 6000);
   }
 
   // Run fn once the acknowledgement has finished speaking, so the real answer
@@ -10495,6 +10550,7 @@
     var bar = ensureTourBar();
     bar.hidden = false;
     preloadClips();
+    try { preloadTurnAcks(); } catch (eAck) {}
     tourGo(0);
     return true;
   }
@@ -10682,6 +10738,7 @@
     if (heroActive && !firstIntroLocked && !firstIntroHandoffStarted) beginFirstIntroLock();
     heroSpeechState = 'starting';
     preloadClips();
+    try { preloadTurnAcks(); } catch (eAck) {}
     playClip('intro', {
       onStart: function () {
         if (heroSpeechState === 'muted') { stopClip(); return; }
