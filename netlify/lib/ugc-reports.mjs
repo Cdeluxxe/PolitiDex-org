@@ -3,7 +3,7 @@ import { and, desc, eq, sql } from "drizzle-orm";
 import { db } from "../../db/index.js";
 import {
   pdxUgcReports, pdxUgcHidden, ceePosts, ceeComments, ceeItemComments,
-  pdxForumThreads, pdxForumReplies, ddPosts, voiceTakes, pdxProposals, ceePromoted,
+  pdxForumThreads, pdxForumReplies, ddPosts, voiceTakes, pdxProposals, ceePromoted, pdxLegacyComments,
 } from "../../db/schema.js";
 import { parseTarget } from "./sunlight-voice-core.mjs";
 
@@ -48,6 +48,10 @@ export async function loadContent(kind, id, authorization) {
   const key = normalizeId(kind, id);
   if (!REPORT_KINDS.has(kind) || !key) return null;
   if (kind === "chat_message") {
+    if (key.startsWith("db_")) {
+      const [r] = await db.select().from(pdxLegacyComments).where(eq(pdxLegacyComments.id, key));
+      return r ? { title: "Evidence room chat or politician comment", body: r.text, authorName: r.name, sourceUrl: null } : null;
+    }
     const res = await fetch(
       "https://firestore.googleapis.com/v1/projects/politidex-979bd/databases/(default)/documents/comments_v2/" + encodeURIComponent(key),
       { headers: authorization ? { Authorization: authorization } : {} }

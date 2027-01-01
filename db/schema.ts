@@ -2590,3 +2590,22 @@ export const pdxUgcHidden = pgTable(
     uniqueIndex("pdx_ugc_hidden_kind_content_idx").on(t.kind, t.contentId),
   ]
 );
+
+// Filtered older chat and politician comments when the server cannot write to
+// Firestore as an administrator (migration 20270101001212).
+export const pdxLegacyComments = pgTable(
+  "pdx_legacy_comments",
+  {
+    id: text().primaryKey(),
+    pid: text().notNull(),
+    name: text().notNull(),
+    text: text().notNull(),
+    parentId: text("parent_id"),
+    likes: integer().notNull().default(0),
+    dislikes: integer().notNull().default(0),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    index("pdx_legacy_comments_pid_idx").on(t.pid, t.createdAt),
+  ]
+);
