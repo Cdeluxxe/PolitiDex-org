@@ -39,6 +39,7 @@ import {
 import { filterFields, REJECT_MESSAGE } from "../lib/content-filter.mjs";
 import { loadBlocks, hidesUid, dropBlockedTree, authorBlocksViewer } from "../lib/user-blocks.mjs";
 import { verifyUser, publicViewer, type AuthUser } from "../../db/firebase-auth.js";
+import { checkLimits, clientIp, tooManyRequests } from "../lib/rate-limit.js";
 
 // Friendly, fixed topic buckets. Validated rather than trusting the client.
 const TOPICS = new Set([
@@ -573,6 +574,16 @@ export default async (req: Request): Promise<Response> => {
 
   try {
     // /threads
+    // Every write is rate-limited per signed-in account and per IP, so one
+    // account or machine cannot flood the board.
+    if (method === "POST" || method === "DELETE" || method === "PUT") {
+      const decision = await checkLimits("forum:write", [
+        { cls: "user", id: viewer?.uid || "", limit: { max: 60, windowSeconds: 600 } },
+        { cls: "ip", id: clientIp(req), limit: { max: 120, windowSeconds: 600 } },
+      ]);
+      if (!decision.ok) return tooManyRequests(decision.retryAfter);
+    }
+
     if (path === "/threads" || path === "") {
       if (method === "GET") return await listThreads(req, viewer);
       if (method === "POST") return await createThread(req, viewer);

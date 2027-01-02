@@ -60,6 +60,7 @@ import { hiddenIds } from "../lib/ugc-reports.mjs";
 // profile could never be answered. NOTE: regenerate it when profiles are added,
 // or leads for the new people will be rejected.
 import shareIndex from "../../db/share-index.json" with { type: "json" };
+import { checkLimits, clientIp, tooManyRequests } from "../lib/rate-limit.js";
 
 
 // The site's Firebase project — the audience every valid ID token must carry.
@@ -1335,6 +1336,16 @@ export default async (req: Request): Promise<Response> => {
 
   try {
     // /posts
+    // Every write is rate-limited per signed-in account and per IP, so one
+    // account or machine cannot flood the board.
+    if (method === "POST" || method === "DELETE" || method === "PUT") {
+      const decision = await checkLimits("community:write", [
+        { cls: "user", id: viewer?.uid || "", limit: { max: 60, windowSeconds: 600 } },
+        { cls: "ip", id: clientIp(req), limit: { max: 120, windowSeconds: 600 } },
+      ]);
+      if (!decision.ok) return tooManyRequests(decision.retryAfter);
+    }
+
     if (path === "/posts" || path === "") {
       if (method === "GET") return await listPosts(req, viewer);
       if (method === "POST") return await createPost(req, viewer);

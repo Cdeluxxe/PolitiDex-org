@@ -12,6 +12,7 @@
 import type { Config } from "@netlify/functions";
 import { verifyUser } from "../../db/firebase-auth.js";
 import { BLOCK_KINDS, addBlock, listBlocks, removeBlock } from "../lib/user-blocks.mjs";
+import { checkLimits, clientIp, tooManyRequests } from "../lib/rate-limit.js";
 
 function json(data: unknown, status = 200): Response {
   return new Response(JSON.stringify(data), {
@@ -23,6 +24,13 @@ function json(data: unknown, status = 200): Response {
 export default async (req: Request): Promise<Response> => {
   const viewer = await verifyUser(req);
   if (!viewer || viewer.isAnonymous) return json({ error: "Sign in to do that." }, 401);
+  if (["POST", "DELETE"].includes(req.method.toUpperCase())) {
+    const decision = await checkLimits("blocks:write", [
+      { cls: "user", id: viewer.uid, limit: { max: 60, windowSeconds: 600 } },
+      { cls: "ip", id: clientIp(req), limit: { max: 120, windowSeconds: 600 } },
+    ]);
+    if (!decision.ok) return tooManyRequests(decision.retryAfter);
+  }
   const url = new URL(req.url);
   const path = url.pathname.replace(/^\/api\/blocks/, "").replace(/\/+$/, "");
   const method = req.method.toUpperCase();
