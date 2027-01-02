@@ -22,6 +22,7 @@
     "conway_wa": {"name":"Steve Conway","office":"Washington State Senator","state":"Washington","district":"LD 29"},
     "cortes_wa": {"name":"Adrian Cortes","office":"Washington State Senator","state":"Washington","district":"LD 18"},
     "dave_paul_wa": {"name":"Dave Paul","office":"Washington State Representative","state":"Washington","district":"LD 10","position":2},
+    "delbene": {"name":"Suzan DelBene","office":"DCCC Chair","state":"Washington · WA-01","district":"WA-01","party":"D"},
     "dozier_wa": {"name":"Perry Dozier","office":"Washington State Senator","state":"Washington","district":"LD 16"},
     "emily_randall": {"name":"Emily Randall","office":"U.S. Representative","state":"Washington · WA-06","party":"D"},
     "fortunato_wa": {"name":"Phil Fortunato","office":"Washington State Senator","state":"Washington","district":"LD 31"},

@@ -105,7 +105,7 @@ ok(p.ops.some((o) => o.op === "profile_gold"), "draws the Option D gold letterhe
 const emblems = p.ops.filter((o) => o.op === "profile_emblem");
 ok(emblems.length === 2, "draws exactly two PDX emblems: Option D header + footer (no duplicate portrait mark)");
 ok(emblems[0].center === true && emblems[0].h === 38, "Option D header emblem is centered at 70% scale (38px)");
-ok(/119TH CONGRESS\s+·\s+U\.S\. HOUSE OF REPRESENTATIVES/.test(txt), "gold band prints 119TH CONGRESS · U.S. HOUSE OF REPRESENTATIVES");
+ok(/120TH CONGRESS\s+·\s+U\.S\. HOUSE OF REPRESENTATIVES/.test(txt), "gold band prints 120TH CONGRESS · U.S. HOUSE OF REPRESENTATIVES");
 
 // Verify portrait hex and identity column share the exact same top y (no 50px top spacer)
 const hexOp = p.ops.find((o) => o.op === "profile_hex");
@@ -141,7 +141,7 @@ ok(R.fileName(massie) === "politidex-profile-massie-card.png", "fileName formats
 
 // 2. Chamber/gold-band derivation across office types
 const sen = R.fromProfile({}, "barrasso");
-ok(sen.goldBand.left === "119TH CONGRESS" && sen.goldBand.right === "U.S. SENATE", "U.S. Senator gold band");
+ok(sen.goldBand.left === "120TH CONGRESS" && sen.goldBand.right === "U.S. SENATE", "U.S. Senator gold band");
 const gov = R.fromProfile({}, "cox");
 ok(gov.goldBand.left === "STATE OF UTAH" && gov.goldBand.right === "GOVERNOR", "Governor gold band");
 const srep = R.fromProfile({}, "state_rep");

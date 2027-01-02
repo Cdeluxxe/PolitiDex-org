@@ -247,7 +247,7 @@
     "woerner_ny": {"name":"Carrie Woerner","office":"New York State Assembly Member","state":"New York","district":"District 113"},
     "wright_ny": {"name":"Jordan J.G. Wright","office":"New York State Assembly Member","state":"New York","district":"District 70"},
     "yeger_ny": {"name":"Kalman Yeger","office":"New York State Assembly Member","state":"New York","district":"District 41"},
-    "yvette_clarke": {"name":"Yvette Clarke","office":"Congressional Black Caucus Chair","state":"New York","party":"D"},
+    "yvette_clarke": {"name":"Yvette Clarke","office":"Congressional Black Caucus Chair","state":"New York · NY-09","district":"NY-09","party":"D"},
     "zaccaro_ny": {"name":"John Zaccaro, Jr.","office":"New York State Assembly Member","state":"New York","district":"District 80"}
   };
   for (var k in rows) { if (Object.prototype.hasOwnProperty.call(rows, k) && !T[k]) T[k] = rows[k]; }

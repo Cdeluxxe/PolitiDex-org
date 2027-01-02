@@ -8007,6 +8007,20 @@
   to = "/district-ny-cd-8.html"
   status = 200
 
+# New York's 9th Congressional District — U.S. House join
+[[redirects]]
+  from = "/district/ny-cd-9"
+  to = "/district-ny-cd-9.html"
+  status = 200
+[[redirects]]
+  from = "/district/ny-cd-9/"
+  to = "/district-ny-cd-9.html"
+  status = 200
+[[redirects]]
+  from = "/district/ny-cd-9.html"
+  to = "/district-ny-cd-9.html"
+  status = 200
+
 # New York's 10th Congressional District — U.S. House join
 [[redirects]]
   from = "/district/ny-cd-10"
@@ -10023,6 +10037,20 @@
   to = "/district-tx-cd-10.html"
   status = 200
 
+# Texas's 11th Congressional District — U.S. House join
+[[redirects]]
+  from = "/district/tx-cd-11"
+  to = "/district-tx-cd-11.html"
+  status = 200
+[[redirects]]
+  from = "/district/tx-cd-11/"
+  to = "/district-tx-cd-11.html"
+  status = 200
+[[redirects]]
+  from = "/district/tx-cd-11.html"
+  to = "/district-tx-cd-11.html"
+  status = 200
+
 # Texas's 12th Congressional District — U.S. House join
 [[redirects]]
   from = "/district/tx-cd-12"
@@ -10443,6 +10471,20 @@
   to = "/district-tx-cd-36.html"
   status = 200
 
+# Texas's 37th Congressional District — U.S. House join
+[[redirects]]
+  from = "/district/tx-cd-37"
+  to = "/district-tx-cd-37.html"
+  status = 200
+[[redirects]]
+  from = "/district/tx-cd-37/"
+  to = "/district-tx-cd-37.html"
+  status = 200
+[[redirects]]
+  from = "/district/tx-cd-37.html"
+  to = "/district-tx-cd-37.html"
+  status = 200
+
 # Texas's 38th Congressional District — U.S. House join
 [[redirects]]
   from = "/district/tx-cd-38"
@@ -10721,6 +10763,20 @@
 [[redirects]]
   from = "/district/va-us-senate-warner.html"
   to = "/district-va-us-senate-warner.html"
+  status = 200
+
+# Washington's 1st Congressional District — U.S. House join
+[[redirects]]
+  from = "/district/wa-cd-1"
+  to = "/district-wa-cd-1.html"
+  status = 200
+[[redirects]]
+  from = "/district/wa-cd-1/"
+  to = "/district-wa-cd-1.html"
+  status = 200
+[[redirects]]
+  from = "/district/wa-cd-1.html"
+  to = "/district-wa-cd-1.html"
   status = 200
 
 # Washington's 2nd Congressional District — U.S. House join

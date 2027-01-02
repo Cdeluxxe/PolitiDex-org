@@ -262,7 +262,7 @@ for (const b of FED) {
 }
 const FIXTURES = [
   ["mo-cd-5", "emanuel_cleaver", "Emanuel Cleaver"],
-  ["wy-cd-1", "harriet_hageman", "Harriet M. Hageman"],
+  ["wy-cd-1", "chuck_gray", "Chuck Gray"],
   ["vt-cd-1", "becca_balint", "Becca Balint"],
   ["mo-us-senate-hawley", "hawley", "Josh Hawley"],
   ["tx-us-senate-cruz", "cruz", "Ted Cruz"],
@@ -401,22 +401,20 @@ const opens = (who, html, alias, pid) => {
 }
 {
   const { html } = voice({ state: "Wyoming", city: "Cheyenne", county: "Laramie County", district: "1" });
-  opens("Cheyenne", html, "wy-cd-1", "harriet_hageman");
+  opens("Cheyenne", html, "wy-cd-1", "chuck_gray");
 }
 {
-  // NEW YORK'S 9TH: the roster names nobody the House join admits (the
-  // election-day wave opened NY-9), so the House card has no door.
-  must(FED_SKIPPED.some((s) => s.seat === "ny-house-9"), "NY-9 is no longer a seat the roster names nobody for");
-  const { html, seats } = voice({ state: "New York", city: "Brooklyn", county: "Kings County", district: "9" });
-  const house = seats.filter((s) => s.key === "house")[0];
-  must(!!house, "Brooklyn: no U.S. House card");
-  eq(house.board, "", "Brooklyn: NY-9 has no board");
-  const card = cardWith(html, "U.S. House District 9");
-  must(!!card, "Brooklyn: the U.S. House card did not paint");
-  has(card, "Board not on hand for this seat.", "Brooklyn: NY-9 says the board is not on hand");
-  no(card, "Open board", "Brooklyn: NY-9 has no door");
-  no(card, "/district/", "Brooklyn: NY-9 offers no board address");
-  ok(!/\byet\b/i.test(card.replace(/<[^>]+>/g, " ")), "Brooklyn: NY-9's card never says \"yet\"");
+  // NEW YORK'S 9TH: Yvette Clarke holds this district; her caucus title does
+  // not remove her seat. An unknown district still offers no board.
+  must(!FED_SKIPPED.some((s) => s.seat === "ny-house-9"), "NY-9 is skipped");
+  const { html } = voice({ state: "New York", city: "Brooklyn", county: "Kings County", district: "9" });
+  opens("Brooklyn", html, "ny-cd-9", "yvette_clarke");
+  {
+    const missing = voice({ state: "New York", city: "Brooklyn", county: "Kings County", district: "99" });
+    const house = missing.seats.filter((s) => s.key === "house")[0];
+    if (house) eq(house.board, "", "New York: an unknown district has no board");
+    eq(V.boardPath("ny-house-99"), "", "New York: an unknown district has no board route");
+  }
   const sw = JOIN._pdxStatewideSeats("New York");
   for (const pid of sw.senators) opens("Brooklyn", html, `ny-us-senate-${pid}`, pid);
 }

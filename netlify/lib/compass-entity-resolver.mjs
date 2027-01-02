@@ -1000,7 +1000,7 @@ export function resolveCompassEntityNavigation(text, index = defaultCompassEntit
       if (r.status === "many") {
         return turn(
           "More than one PolitiDex bill file matches " + c.raw.toUpperCase() + ": " + listBills(r.bills) +
-            ". Which one should I open? You can say the Congress or session, for example \"the 119th Congress\".",
+            ". Which one should I open? You can say the Congress or session, for example \"the 120th Congress\".",
           null,
           { status: "ambiguous", kind: "bill", matches: r.bills.slice(0, 4).map((b) => b.route) }
         );

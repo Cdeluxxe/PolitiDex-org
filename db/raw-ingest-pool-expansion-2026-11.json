@@ -7476,7 +7476,7 @@
   {
    "politician_id": "delbene",
    "tier": 2,
-   "has_board": false,
+   "has_board": true,
    "has_stances": true,
    "sources": [
     {
@@ -19538,7 +19538,7 @@
   {
    "politician_id": "pfluger",
    "tier": 2,
-   "has_board": false,
+   "has_board": true,
    "has_stances": true,
    "sources": [
     {
@@ -25489,7 +25489,7 @@
   {
    "politician_id": "yvette_clarke",
    "tier": 2,
-   "has_board": false,
+   "has_board": true,
    "has_stances": true,
    "sources": [
     {
@@ -27571,7 +27571,7 @@
   "carlos_gimenez": true,
   "carlton_bowen": false,
   "carol_spackman_moss": false,
-  "casar": false,
+  "casar": true,
   "casey_snider": false,
   "casey_swensen": true,
   "cassidy": false,
@@ -27678,7 +27678,7 @@
   "debbie_wasserman_schultz": true,
   "deidre_henderson": false,
   "delauro": true,
-  "delbene": false,
+  "delbene": true,
   "delbert_hosemann": false,
   "delia_ramirez": true,
   "denise_powell": true,
@@ -28218,7 +28218,7 @@
   "peter_navarro": false,
   "peter_neronha": false,
   "peters": false,
-  "pfluger": false,
+  "pfluger": true,
   "phil_berger": false,
   "phil_scott": true,
   "phil_weiser": false,
@@ -28477,7 +28477,7 @@
   "yassamin_ansari": true,
   "yoshi_matthews": false,
   "young_kim": false,
-  "yvette_clarke": false,
+  "yvette_clarke": true,
   "zach_dembo": true,
   "zach_herbert": false,
   "zach_nunn": false,

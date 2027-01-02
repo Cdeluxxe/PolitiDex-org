@@ -167,6 +167,7 @@
     "perry_tx": {"name":"Charles Perry","office":"Texas State Senator","state":"Texas","district":"SD 28"},
     "pete_flores_tx": {"name":"Pete Flores","office":"Texas State Senator","state":"Texas","district":"SD 24"},
     "pete_sessions": {"name":"Pete Sessions","office":"U.S. Representative","state":"Texas · TX-17","party":"R"},
+    "pfluger": {"name":"August Pfluger","office":"Republican Study Committee Chair","state":"Texas · TX-11","district":"TX-11","party":"R"},
     "phelan_tx": {"name":"Dade Phelan","office":"Texas State Representative","state":"Texas","district":"HD 21"},
     "phil_king_tx": {"name":"Phil King","office":"Texas State Senator","state":"Texas","district":"SD 10"},
     "pierson_tx": {"name":"Katrina Pierson","office":"Texas State Representative","state":"Texas","district":"HD 33"},
