@@ -1350,8 +1350,8 @@
   function open() {
     var overlay = document.getElementById('auth-overlay');
     if (overlay && typeof window.openAuthModal === 'function') {
-      // Keep the sign-in sheet above the comment and evidence sheets.
-      overlay.style.zIndex = '150';
+      // Keep the sign-in sheet above the comment and evidence sheets and the Compass welcome.
+      overlay.style.zIndex = '2147483010';
       window.openAuthModal();
       return;
     }
