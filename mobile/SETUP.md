@@ -39,7 +39,7 @@ They share the exact same live website and backend, with native push notificatio
    - `APNS_ENV` — `production` (or `sandbox` for Xcode debug builds)
 
 ### B. Firebase Cloud Messaging (FCM — Android)
-1. In Firebase Console (same Firebase project PolitiDex already uses), add an **Android app** with package name `fyi.politidex.app`.
+1. In Firebase Console (same Firebase project PolitiDex already uses), add an **Android app** with package name `org.politidex.app` (the Android applicationId; iOS keeps `fyi.politidex.app`).
 2. Download `google-services.json` and place it at `mobile/android/app/google-services.json` (do **not** commit it; it is gitignored).
 3. In Firebase Console → **Project Settings → Service accounts**, generate a private key JSON and set these Netlify env vars:
    - `FCM_PROJECT_ID` — Firebase `project_id`
@@ -50,22 +50,37 @@ They share the exact same live website and backend, with native push notificatio
 
 ## Step 3 — Update Deep Link Verification Files
 1. Edit `.well-known/apple-app-site-association`: replace `REPLACE_WITH_APPLE_TEAM_ID` with your 10-character Apple Team ID.
-2. Edit `.well-known/assetlinks.json`: replace `REPLACE_WITH_RELEASE_KEYSTORE_SHA256_FINGERPRINT` with the SHA-256 certificate fingerprint from Google Play Console → **Setup → App signing**.
+2. `.well-known/assetlinks.json` already lists Google Play's app signing certificate for `org.politidex.app` (read Jan 1, 2027 from the Play-signed universal APK of versionCode 5 with `apksigner verify --print-certs`). If the app signing key ever changes, replace that entry with the **app signing key certificate** SHA-256 from Google Play Console → **Setup → App signing** (or **Test and release → App integrity → App signing**). Google Play signs the apps delivered to users with this key. The second entry in `sha256_cert_fingerprints` is the upload certificate, for builds signed directly with the upload key; keep it when adding Google's certificate. Get the upload certificate fingerprint with `keytool -printcert -jarfile mobile/android/app/build/outputs/bundle/release/app-release.aab`.
 
 ---
 
 ## Step 4 — Build & Submit Android (Google Play)
-1. Generate a release keystore (keep it safe & backed up):
+Requires Java 21 and the Android SDK (`platforms;android-35` and `build-tools;34.0.0` or `build-tools;35.0.0`). Set `ANDROID_HOME` to the Android SDK directory.
+
+1. Generate an **upload** keystore only if you don't already have one. Reuse the existing upload key for future releases, keep it outside the repository, and store a secure backup of both the keystore and its passwords:
    ```bash
-   keytool -genkey -v -keystore politidex-release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias politidex
+   mkdir -p "$HOME/politidex-signing"
+   keytool -genkeypair -storetype JKS -keystore "$HOME/politidex-signing/politidex-upload.jks" -keyalg RSA -keysize 2048 -validity 10000 -alias politidex-upload
+   chmod 600 "$HOME/politidex-signing/politidex-upload.jks"
    ```
-2. Place `google-services.json` in `mobile/android/app/`.
-3. Build a signed release App Bundle (`.aab`):
+2. Create a `keystore.properties` file with the following keys, filling in your own values. Use an absolute path for `storeFile`; a relative path is resolved from `mobile/android/`. In Java properties files, escape backslashes (for example, use forward slashes for Windows paths).
+   ```properties
+   storeFile=/absolute/path/to/politidex-upload.jks
+   storePassword=<keystore password>
+   keyAlias=politidex-upload
+   keyPassword=<key password>
+   ```
+   Restrict the file with `chmod 600 /path/to/keystore.properties`. Set `POLITIDEX_KEYSTORE_PROPERTIES` to its path, or place the file at `mobile/android/keystore.properties` as the fallback. Gradle uses the environment variable's path whenever that variable is set. Only release builds use this signing configuration. If the properties file does not exist, debug builds work as usual and release builds are unsigned, which keeps CI working without secrets. `*.jks`, `*.keystore`, and `keystore.properties` are gitignored under `mobile/`; never commit them.
+3. To enable push notifications, place `google-services.json` in `mobile/android/app/`. This is optional: without it, the app still builds, but push notifications remain off.
+4. Build a signed release App Bundle (`.aab`):
    ```bash
-   cd mobile && npm install && npx cap sync android
+   export POLITIDEX_KEYSTORE_PROPERTIES=/path/to/keystore.properties
+   cd mobile && npm ci && npx cap sync android
    cd android && ./gradlew bundleRelease
+   jarsigner -verify app/build/outputs/bundle/release/app-release.aab
    ```
-4. Upload `mobile/android/app/build/outputs/bundle/release/app-release.aab` to Google Play Console → **Testing → Internal testing**, test on an Android phone (including deep links, widget, and push), then promote to Production.
+   The verification output should include `jar verified`. A self-signed upload certificate also produces a warning, which is expected.
+5. Upload `mobile/android/app/build/outputs/bundle/release/app-release.aab` to Google Play Console → **Test and release → Testing → Closed testing** (or **Internal testing**), using Google Play App Signing. After the first upload, complete Step 3 with Google's app signing certificate, test on an Android phone (including deep links, widget, and push), then promote to Production. Increase `versionCode` in `mobile/android/app/build.gradle` for each subsequent upload.
 
 ---
 
