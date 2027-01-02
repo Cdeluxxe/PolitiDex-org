@@ -106,7 +106,8 @@ await test("db/mi-legislature-votes.json has 90 official roll calls (45 House + 
   };
   // Jan. 1, 2027 changeover. These rolls are the 2025-2026 session. A voter who
   // has since left (Former, term ended 2026-12-31) or who moved to the other
-  // chamber is no longer a roster-seats row of this chamber, but did cast these
+  // chamber or a statewide executive office is no longer a roster-seats row of
+  // this chamber, but did cast these
   // votes. Count them for the chamber they voted in, and nobody else.
   {
     const vm = await import("node:vm");
@@ -121,7 +122,15 @@ await test("db/mi-legislature-votes.json has 90 official roll calls (45 House + 
       if (!row) continue;
       const left = /^Former /.test(row.office || "") && row.termEnd === "2026-12-31" && isLeg(row.office.replace(/^Former /, ""));
       const moved = row.termStart === "2027-01-01" && (valid.H.has(id) || valid.S.has(id));
-      if (left || moved) valid[r.c].add(id);
+      // A 2025-2026 legislator who moved to a statewide executive office keeps
+      // the votes cast in the chamber recorded as their former held office.
+      const held = String(row.heldOffice || "");
+      const heldChamber = /^Former /.test(held) && /Senate/i.test(held) ? "S"
+        : /^Former /.test(held) && /House/i.test(held) ? "H" : null;
+      const toExecutive = row.state === "Michigan" && row.termStart === "2027-01-01"
+        && !/^Former /.test(row.office || "") && isLeg(held.replace(/^Former /, ""))
+        && heldChamber === r.c;
+      if (left || moved || toExecutive) valid[r.c].add(id);
     }
   }
   const perBill = new Map();
