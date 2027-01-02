@@ -64,7 +64,7 @@
     if (!pid) return Promise.resolve([]);
     return fetch('/api/legacy-comments?pid=' + encodeURIComponent(pid))
       .then(function (res) { if (!res.ok) throw new Error('Could not load comments'); return res.json(); })
-      .then(function (data) { _chatDbPoll = data.poll === true; return Array.isArray(data.comments) ? data.comments : []; });
+      .then(function (data) { return Array.isArray(data.comments) ? data.comments : []; });
   }
   function _chatVote(id, likes, dislikes) {
     return fetch('/api/legacy-comments/vote', {
@@ -81,17 +81,30 @@
   }
 
   var _chatDbTimer = null;
-  var _chatDbPoll = false;
+  var _chatLoaded = false;
+  var _chatPending = [];
+  function _chatSignature(list) {
+    return list.map(function (m) { return m.id + ':' + m.likes + ':' + m.dislikes; }).sort().join('|');
+  }
+  // The server endpoint returns every message for this chat: the older Firestore
+  // messages (read by the server) plus messages stored in the site database.
   function _loadChatDb() {
     var pid = _currentChatPid;
     return _chatLoad(pid).then(function (list) {
       if (pid !== _currentChatPid) return;
-      var before = _chatDbList.map(function (m) { return m.id + ':' + m.likes + ':' + m.dislikes; }).join('|');
-      var after = list.map(function (m) { return m.id + ':' + m.likes + ':' + m.dislikes; }).join('|');
-      _chatMessagesList = _chatMerge(_chatMessagesList.filter(function (m) { return String(m.id).indexOf('db_') !== 0; }), list);
+      var ids = {};
+      list.forEach(function (m) { ids[m.id] = true; });
+      _chatPending = _chatPending.filter(function (m) { return m.pid === pid && !ids[m.id]; });
+      var next = _chatMerge(list, _chatPending);
+      var changed = !_chatLoaded || _chatSignature(next) !== _chatSignature(_chatMessagesList);
+      _chatMessagesList = next;
       _chatDbList = list;
-      if (before !== after) renderChatMessages();
-    }).catch(function (err) { console.warn("Chat database read failed:", err); });
+      _chatLoaded = true;
+      if (changed) renderChatMessages();
+    }).catch(function (err) {
+      console.warn("Chat read failed:", err);
+      if (!_chatLoaded && pid === _currentChatPid) renderChatMessages();
+    });
   }
 
   function initChatSystem() {
@@ -139,6 +152,8 @@
   function startChatRealtimeListener() {
     _chatMessagesList = [];
     _chatDbList = [];
+    _chatPending = [];
+    _chatLoaded = false;
     if (_chatUnsubscribe) {
       _chatUnsubscribe();
       _chatUnsubscribe = null;
@@ -149,31 +164,13 @@
       container.innerHTML = '<div class="text-center py-8 text-steel-500 text-sm">Connecting to live stream...</div>';
     }
 
-    try {
-      _chatUnsubscribe = db.collection('comments_v2')
-        .where('pid', '==', _currentChatPid)
-        .onSnapshot(function(snapshot) {
-          var list = [];
-          snapshot.forEach(function(doc) {
-            var data = doc.data();
-            data.id = doc.id;
-            list.push(data);
-          });
-          _chatMessagesList = _chatMerge(list, _chatDbList);
-          renderChatMessages();
-        }, function(err) {
-          console.warn("Firestore chat subscription failed:", err);
-          renderChatMessages();
-        });
-    } catch (e) {
-      console.warn("Firestore chat subscription error:", e);
-      renderChatMessages();
-    }
+    // Messages are read through the server, never straight from Firestore:
+    // the live rules do not let browsers read comments_v2.
     _loadChatDb();
     if (!_chatDbTimer) {
       _chatDbTimer = setInterval(function () {
-        if (_chatDbPoll && !document.hidden) _loadChatDb();
-      }, 30000);
+        if (!document.hidden && document.getElementById('chat-messages-container')) _loadChatDb();
+      }, 15000);
     }
   }
 
@@ -385,28 +382,15 @@
     }
     renderChatMessages();
 
-    if (String(msgId).indexOf('db_') === 0) {
-      _chatDbList.forEach(function (m, i) {
-        _chatMessagesList.forEach(function (current) { if (current.id === msgId && m.id === msgId) _chatDbList[i] = current; });
-      });
-      _chatVote(msgId, likeChange, dislikeChange);
-      return;
-    }
-
-    // Sync to Firestore
-    db.collection('comments_v2').doc(msgId).get().then(function(doc) {
-      if (doc.exists) {
-        var d = doc.data();
-        var currentLikes = typeof d.likes === 'number' ? d.likes : 0;
-        var currentDislikes = typeof d.dislikes === 'number' ? d.dislikes : 0;
-        doc.ref.update({
-          likes: Math.max(0, currentLikes + likeChange),
-          dislikes: Math.max(0, currentDislikes + dislikeChange)
-        });
+    _chatDbList.forEach(function (m) {
+      if (m.id === msgId) {
+        m.likes = Math.max(0, (m.likes || 0) + likeChange);
+        m.dislikes = Math.max(0, (m.dislikes || 0) + dislikeChange);
       }
-    }).catch(function(e) {
-      console.warn("Firestore chat vote failed:", e);
     });
+    // Every vote goes through the server, which updates the database row or the
+    // Firestore message. Browsers cannot write comments_v2 directly.
+    _chatVote(msgId, likeChange, dislikeChange);
   }
 
   var _chatSubmitting = false;
@@ -440,8 +424,9 @@
           cancelChatReply();
         }
         if (pid === _currentChatPid) {
-          if (String(newMsg.id).indexOf('db_') === 0) _chatDbList = _chatMerge(_chatDbList, [newMsg]);
+          _chatPending = _chatMerge(_chatPending, [Object.assign({ pid: pid }, newMsg)]);
           _chatMessagesList = _chatMerge(_chatMessagesList, [newMsg]);
+          _chatLoaded = true;
           renderChatMessages();
         }
       })

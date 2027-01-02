@@ -1252,8 +1252,10 @@
       var live = {};
       list.forEach(function (c) { live[c.id] = c; });
       var localList = JSON.parse(localStorage.getItem('pdx_local_comments_v3') || '[]');
+      // The server list is complete for this politician, so a cached comment it
+      // no longer returns was removed by a moderator.
       localList = localList.filter(function (c) {
-        return c.pid !== pid || String(c.id).indexOf('db_') !== 0 || live[c.id];
+        return c.pid !== pid || live[c.id];
       });
       list.forEach(function (c) {
         var index = localList.findIndex(function (l) { return l.id === c.id; });
@@ -1355,34 +1357,27 @@
     if (e.target && e.target.id === 'cf-name') _updateUserAvatar();
   });
 
+  var _commentsPollTimer = null;
   function _startCommentsRealtimeListener() {
     _legacyDbComments = [];
-    _loadLegacyDbComments();
+    _firestoreComments = [];
     if (_commentsUnsubscribe) {
       _commentsUnsubscribe();
       _commentsUnsubscribe = null;
     }
-
-    try {
-      _commentsUnsubscribe = _commentsColl()
-        .where('pid', '==', _currentCommentPolitician)
-        .onSnapshot(function(snapshot) {
-          var list = [];
-          snapshot.forEach(function(doc) {
-            var data = doc.data();
-            data.id = doc.id;
-            list.push(data);
-          });
-          _firestoreComments = _legacyCommentMerge(list, _legacyDbComments.filter(function (c) { return c.pid === _currentCommentPolitician; }));
-          _loadCommentsAndRender();
-        }, function(err) {
-          console.warn("Firestore comments subscription failed:", err);
-          _loadCommentsAndRender();
-        });
-    } catch (e) {
-      console.warn("Firestore comments subscription error:", e);
-      _loadCommentsAndRender();
-    }
+    // Comments are read through the server, never straight from Firestore:
+    // the live rules do not let browsers read comments_v2.
+    _loadLegacyDbComments();
+    if (_commentsPollTimer) clearInterval(_commentsPollTimer);
+    _commentsPollTimer = setInterval(function () {
+      var overlay = document.getElementById('comment-overlay');
+      if (!overlay || overlay.style.display === 'none') {
+        clearInterval(_commentsPollTimer);
+        _commentsPollTimer = null;
+        return;
+      }
+      if (!document.hidden) _loadLegacyDbComments();
+    }, 15000);
   }
 
   function _loadCommentsAndRender() {
@@ -1608,27 +1603,9 @@
 
     _updateLocalVoteOnly(commentId, likeChange, dislikeChange);
 
-    if (String(commentId).indexOf('db_') === 0) {
-      _legacyCommentVote(commentId, likeChange, dislikeChange).then(_loadLegacyDbComments);
-      return;
-    }
-
-    _commentsColl().doc(commentId).get().then(function(doc) {
-      if (doc.exists) {
-        var d = doc.data();
-        var currentLikes = typeof d.likes === 'number' ? d.likes : 0;
-        var currentDislikes = typeof d.dislikes === 'number' ? d.dislikes : 0;
-        var newLikes = Math.max(0, currentLikes + likeChange);
-        var newDislikes = Math.max(0, currentDislikes + dislikeChange);
-
-        doc.ref.update({
-          likes: newLikes,
-          dislikes: newDislikes
-        });
-      }
-    }).catch(function(e) {
-      console.warn("Firestore vote failed:", e);
-    });
+    // Every vote goes through the server, which updates the database row or the
+    // Firestore message. Browsers cannot write comments_v2 directly.
+    _legacyCommentVote(commentId, likeChange, dislikeChange).then(_loadLegacyDbComments);
   }
 
   function _updateLocalVoteOnly(commentId, likeChange, dislikeChange) {
@@ -1645,6 +1622,10 @@
   }
 
   function closeCommentModal() {
+    if (_commentsPollTimer) {
+      clearInterval(_commentsPollTimer);
+      _commentsPollTimer = null;
+    }
     if (_commentsUnsubscribe) {
       _commentsUnsubscribe();
       _commentsUnsubscribe = null;
