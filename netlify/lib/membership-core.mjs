@@ -254,7 +254,12 @@ export async function handleMembership(req, deps) {
   if (method === "GET") {
     const tier = signedIn ? await tierFor(deps, user) : "guest";
     const member = tier === "member" || tier === "ultra";
-    if (!signedIn) return json({ signedIn, member });
+    if (!signedIn) {
+      // Signed-out readers still learn whether Grand Jury checkout is live, so
+      // Compass cap cards can show "Coming soon" instead of a dead upgrade.
+      const pub = (await deps.config()) || {};
+      return json({ signedIn, member, ultraCheckout: ultraConfigured(pub) });
+    }
     // Caller's own membership tier, Compass credit pack balance, checkout availability,
     // and one-time verification check state for /me.
     const cfg = (await deps.config()) || {};

@@ -19,7 +19,8 @@ import {
   nextDayReset,
   nextMonthReset,
   guestUsageKey,
-  FREE_ACCOUNT_DAILY_TURNS,
+  FREE_ACCOUNT_WEEKLY_CREDITS,
+  guestWeekKey,
   FREE_ACCOUNT_MONTHLY_TURNS,
   ACCOUNT_CAP_CTA_URL,
   ACCOUNT_CAP_CTA_LABEL,
@@ -91,28 +92,26 @@ await test("fresh guest is allowed", () => {
   assert.equal(ev.monthly.limit, GUEST_TASTE_MONTHLY_TURNS);
 });
 
-await test("guest is capped at the daily limit with daily reset", () => {
+await test("guest is capped after 18 general answers with the join offer (no daily cap)", () => {
   let u = null;
-  for (let i = 0; i < GUEST_TASTE_DAILY_TURNS - 1; i++) u = recordGuestTasteTurn(u, NOW);
-  assert.equal(evaluateGuestTaste(u, NOW).allowed, true, "under daily limit stays allowed");
+  for (let i = 0; i < 17; i++) u = recordGuestTasteTurn(u, NOW);
+  assert.equal(evaluateGuestTaste(u, NOW).allowed, true, "under 18 general answers stays allowed");
   u = recordGuestTasteTurn(u, NOW);
   const ev = evaluateGuestTaste(u, NOW);
   assert.equal(ev.capped, true);
-  assert.equal(ev.period, "daily");
-  assert.equal(ev.limit, GUEST_TASTE_DAILY_TURNS);
-  assert.equal(ev.used, GUEST_TASTE_DAILY_TURNS);
-  assert.equal(ev.resetAt, nextDayReset(NOW).toISOString());
+  assert.equal(ev.period, "guest_join");
+  assert.equal(ev.resetAt, nextMonthReset(NOW).toISOString());
 });
 
-await test("daily count resets next Mountain day, monthly count carries", () => {
+await test("guest pool has no daily reset; monthly count carries to the next day", () => {
   let u = null;
-  for (let i = 0; i < GUEST_TASTE_DAILY_TURNS; i++) u = recordGuestTasteTurn(u, NOW);
+  for (let i = 0; i < 18; i++) u = recordGuestTasteTurn(u, NOW);
   const tomorrow = new Date("2026-12-25T18:00:00Z");
   assert.notEqual(guestDayKey(tomorrow), guestDayKey(NOW));
   const n = normalizeGuestUsage(u, tomorrow);
-  assert.equal(n.dayUsed, 0);
-  assert.equal(n.monthUsed, GUEST_TASTE_DAILY_TURNS);
-  assert.equal(evaluateGuestTaste(u, tomorrow).allowed, true);
+  assert.equal(n.monthUsed, 18);
+  assert.equal(evaluateGuestTaste(u, tomorrow).capped, true);
+  assert.equal(evaluateGuestTaste(u, tomorrow, { guestFlow: true }).allowed, true);
 });
 
 await test("guest is capped at the monthly limit with monthly reset", () => {
@@ -146,7 +145,7 @@ await test("cap payload carries structured metadata and Join the People CTA", ()
   assert.equal(res.guest_cap.ctaUrl, GUEST_CAP_CTA_URL);
   assert.ok(res.limit > 0 && res.used >= res.limit && res.resetAt);
   assert.ok(/Join the People/.test(res.reply));
-  assert.ok(/free to browse/.test(res.reply));
+  assert.ok(/guest answers/.test(res.reply));
   assert.ok(!/zip/i.test(res.reply));
 });
 
@@ -295,12 +294,19 @@ await test("client proves sign-in with a Firebase ID token (even on pages withou
 // ── 4. Frontend card ────────────────────────────────────────────────────────
 function fakeEl(tag) {
   const el = {
-    tagName: tag, className: "", children: [], attrs: {}, textContent: "", href: "", type: "", listeners: {}, parentNode: null,
+    tagName: tag, className: "", children: [], attrs: {}, textContent: "", href: "", type: "", listeners: {}, parentNode: null, style: {},
     setAttribute(k, v) { this.attrs[k] = String(v); },
     appendChild(c) { c.parentNode = this; this.children.push(c); return c; },
     removeChild(c) { this.children = this.children.filter((x) => x !== c); c.parentNode = null; return c; },
     addEventListener(ev, fn) { (this.listeners[ev] = this.listeners[ev] || []).push(fn); },
     click() { (this.listeners.click || []).forEach((f) => f()); },
+    querySelectorAll(sel) {
+      const attr = sel.replace(/[\[\]]/g, "");
+      const out = [];
+      const walk = (n) => { for (const c of n.children) { if (c.attrs[attr] !== undefined) out.push(c); walk(c); } };
+      walk(this);
+      return out;
+    },
     querySelector(sel) {
       const attr = sel.replace(/[\[\]]/g, "");
       const walk = (n) => {
@@ -353,19 +359,19 @@ await test("overlay renders the Join the People card with the CTA link", () => {
   assert.ok(card);
   assert.equal(log.children.length, 1);
   assert.ok(card.className.includes("pdx-co-guest-cap"));
-  const actions = card.children.find((c) => c.className === "pdx-co-guest-cap-actions");
-  const cta = actions.children[0];
-  assert.equal(cta.tagName, "a");
-  assert.equal(cta.href, "/me.html#pdx-me-membership");
-  assert.equal(cta.textContent, "Join the People");
+  const actions = card.children.find((c) => String(c.className).split(" ").includes("pdx-co-guest-cap-actions"));
+  const labels = actions.children.filter((c) => c.tagName === "a").map((c) => c.textContent);
+  assert.ok(labels.includes("Join the People — free (14 a week)"), labels.join(" | "));
+  assert.ok(labels.includes("Membership — $20/yr (35 a week)"), labels.join(" | "));
+  assert.ok(labels.some((t) => /^Grand Jury · Ultra — \$50\/yr \(700 credits a month\)/.test(t)), labels.join(" | "));
+  assert.ok(labels.includes("Credit packs"), labels.join(" | "));
   const body = card.children.find((c) => c.className === "pdx-co-guest-cap-body");
-  assert.ok(/free to browse/.test(body.textContent));
-  assert.ok(/daily and monthly Compass (allowance|replies)/.test(body.textContent));
+  assert.ok(/guest answers/.test(body.textContent), body.textContent);
   // A second cap response replaces the old card instead of stacking.
   api.renderGuestCapCard(res);
   assert.equal(log.children.length, 1);
   // Keep browsing dismisses the card.
-  const dismiss = log.children[0].children.find((c) => c.className === "pdx-co-guest-cap-actions").children[1];
+  const dismiss = log.children[0].children.find((c) => String(c.className).split(" ").includes("pdx-co-guest-cap-actions")).children.find((c) => c.className === "pdx-co-guest-cap-dismiss" || String(c.className).includes("pdx-co-guest-cap-dismiss"));
   dismiss.click();
   assert.equal(log.children.length, 0);
 });
@@ -373,8 +379,9 @@ await test("overlay renders the Join the People card with the CTA link", () => {
 await test("overlay rejects an off-site CTA url", () => {
   const { api } = loadOverlayFns();
   const card = api.renderGuestCapCard({ guest_capped: true, scope: "guest", guest_cap: { ctaUrl: "https://evil.example/x", ctaLabel: "Join the People" } });
-  const cta = card.children.find((c) => c.className === "pdx-co-guest-cap-actions").children[0];
-  assert.equal(cta.href, "/me.html#pdx-me-membership");
+  const links = card.children.find((c) => String(c.className).split(" ").includes("pdx-co-guest-cap-actions")).children.filter((c) => c.tagName === "a");
+  assert.ok(links.length >= 3);
+  for (const cta of links) assert.ok(/^\/(?!\/)/.test(cta.href) && !/evil/.test(cta.href), cta.href);
 });
 
 await test("overlay handleResult shows the guest cap card before the manual-fallback branch", () => {
@@ -405,41 +412,42 @@ function makeAccountGate(initial) {
 }
 const today = () => normalizeGuestUsage(null, NOW);
 
-await test("tier numbers: guest 10/day 30/month, free Join the People account 20/day 60/month", () => {
-  assert.equal(GUEST_TASTE_DAILY_TURNS, 10);
-  assert.equal(GUEST_TASTE_MONTHLY_TURNS, 30);
-  assert.equal(FREE_ACCOUNT_DAILY_TURNS, 20);
+await test("tier numbers: guest 20/month (18 general + 2 reserved), free account 14/week 60/month", () => {
+  assert.equal(GUEST_TASTE_MONTHLY_TURNS, 20);
+  assert.equal(FREE_ACCOUNT_WEEKLY_CREDITS, 14);
   assert.equal(FREE_ACCOUNT_MONTHLY_TURNS, 60);
-  assert.equal(COMPASS_USAGE_TIERS.guest.daily, 10);
+  assert.equal(COMPASS_USAGE_TIERS.guest.monthly, 20);
+  assert.equal(COMPASS_USAGE_TIERS.account.weekly, 14);
   assert.equal(COMPASS_USAGE_TIERS.account.monthly, 60);
-  assert.ok(FREE_ACCOUNT_DAILY_TURNS > GUEST_TASTE_DAILY_TURNS && FREE_ACCOUNT_MONTHLY_TURNS > GUEST_TASTE_MONTHLY_TURNS);
 });
 
-await test("free account: allowed at 19 today / 59 this month, capped at 20 today and 60 this month", () => {
+await test("free account: allowed at 13 this week / 59 this month, capped at 14 this week and 60 this month", () => {
   const n = normalizeGuestUsage(null, NOW);
   const caps = COMPASS_USAGE_TIERS.account;
-  const a = evaluateGuestTaste({ ...n, dayUsed: 19, monthUsed: 19 }, NOW, caps);
+  const wk = guestWeekKey(NOW);
+  const a = evaluateGuestTaste({ ...n, weekKey: wk, weekUsed: 13, monthUsed: 19 }, NOW, caps);
   assert.equal(a.allowed, true);
   assert.equal(a.scope, "account");
-  assert.equal(evaluateGuestTaste({ ...n, dayUsed: 0, monthUsed: 59 }, NOW, caps).allowed, true);
-  const d = evaluateGuestTaste({ ...n, dayUsed: 20, monthUsed: 20 }, NOW, caps);
+  assert.equal(evaluateGuestTaste({ ...n, weekKey: wk, weekUsed: 0, monthUsed: 59 }, NOW, caps).allowed, true);
+  const d = evaluateGuestTaste({ ...n, weekKey: wk, weekUsed: 14, monthUsed: 20 }, NOW, caps);
   assert.equal(d.capped, true);
-  assert.equal(d.period, "daily");
-  assert.equal(d.limit, 20);
-  assert.equal(d.daily.resetAt, nextDayReset(NOW).toISOString());
+  assert.equal(d.period, "weekly");
+  assert.equal(d.limit, 14);
   const m = evaluateGuestTaste({ ...n, dayUsed: 0, monthUsed: 60 }, NOW, caps);
   assert.equal(m.capped, true);
   assert.equal(m.period, "monthly");
   assert.equal(m.limit, 60);
   assert.equal(m.monthly.resetAt, nextMonthReset(NOW).toISOString());
-  // A guest at the same counts is already capped (10/30).
-  assert.equal(evaluateGuestTaste({ ...n, dayUsed: 10, monthUsed: 10 }, NOW).capped, true);
+  // A guest at 10 this month is still allowed (20/month, no daily cap); capped after 18 general.
+  assert.equal(evaluateGuestTaste({ ...n, dayUsed: 10, monthUsed: 10 }, NOW).allowed, true);
+  assert.equal(evaluateGuestTaste({ ...n, monthUsed: 18 }, NOW).capped, true);
 });
 
-await test("free account cap resets at midnight Mountain time", () => {
-  const before = new Date("2026-12-25T06:59:00Z");
-  const after = new Date("2026-12-25T07:00:00Z");
-  const stale = { dayKey: guestDayKey(before), dayUsed: 20, monthKey: "2026-12", monthUsed: 20 };
+await test("free account weekly bank resets Monday 00:00 Mountain time", () => {
+  // 2026-12-28 is a Monday.
+  const before = new Date("2026-12-28T06:59:00Z");
+  const after = new Date("2026-12-28T07:00:00Z");
+  const stale = { weekKey: "2026-12-21", weekUsed: 14, weekCarry: 0, monthKey: "2026-12", monthUsed: 14 };
   assert.equal(evaluateGuestTaste(stale, before, COMPASS_USAGE_TIERS.account).capped, true);
   assert.equal(evaluateGuestTaste(stale, after, COMPASS_USAGE_TIERS.account).allowed, true);
   const staleMonth = { dayKey: "2026-12-31", dayUsed: 3, monthKey: "2026-12", monthUsed: 60 };
@@ -465,7 +473,7 @@ await test("free account under the cap gets an AI reply, counted, with account t
   assert.ok(!res.account_capped && !res.guest_capped);
   assert.equal(gate.recorded(), 1);
   assert.equal(res.account_taste.scope, "account");
-  assert.equal(res.account_taste.daily.limit, 20);
+  assert.equal(res.account_taste.weekly.allowance, 14);
   assert.equal(res.account_taste.monthly.limit, 60);
   assert.ok(!res.guest_taste);
 });
@@ -483,9 +491,9 @@ await test("free account past the guest limits (10 today) still gets AI replies"
   assert.ok(!res.account_capped);
 });
 
-await test("free account at 20/day gets the Membership payload, no paid model call", async () => {
+await test("free account at 14/week gets the Membership payload, no paid model call", async () => {
   const n = today();
-  const gate = makeAccountGate({ dayKey: n.dayKey, dayUsed: 20, monthKey: n.monthKey, monthUsed: 20 });
+  const gate = makeAccountGate({ ...n, weekKey: guestWeekKey(NOW), weekUsed: 14, monthUsed: 14 });
   let called = false;
   const res = await handleAgentRequest({ mode: "turn", message: MSG }, {
     issueKeys: ISSUE_KEYS, guestGate: gate, viewerTier: "account",
@@ -496,8 +504,8 @@ await test("free account at 20/day gets the Membership payload, no paid model ca
   assert.equal(res.guest_capped, false);
   assert.equal(res.capped, true);
   assert.equal(res.scope, "account");
-  assert.equal(res.period, "daily");
-  assert.equal(res.limit, 20);
+  assert.equal(res.period, "weekly");
+  assert.equal(res.limit, 14);
   assert.equal(res.fallback_to_manual, false);
   assert.equal(res.ctaUrl, ACCOUNT_CAP_CTA_URL);
   assert.equal(res.ctaLabel, ACCOUNT_CAP_CTA_LABEL);
@@ -519,7 +527,7 @@ await test("free account at 60/month gets the monthly Membership payload", async
 
 await test("capped free account voice turn never spends a paid voice call", async () => {
   const n = today();
-  const gate = makeAccountGate({ dayKey: n.dayKey, dayUsed: 20, monthKey: n.monthKey, monthUsed: 20 });
+  const gate = makeAccountGate({ ...n, weekKey: guestWeekKey(NOW), weekUsed: 14, monthUsed: 14 });
   let voice = false;
   const res = await handleAgentRequest({ mode: "voice", audioBase64: "AAAA", mimeType: "audio/webm" }, {
     issueKeys: ISSUE_KEYS, guestGate: gate, viewerTier: "account",
@@ -557,12 +565,11 @@ await test("guests and free accounts are not locked by the shared per-IP member 
 });
 
 await test("4-tier Compass allowances + site-wide daily spend ceiling", () => {
-  assert.equal(COMPASS_USAGE_TIERS.guest.daily, 10);
-  assert.equal(COMPASS_USAGE_TIERS.guest.monthly, 30);
-  assert.equal(COMPASS_USAGE_TIERS.account.daily, 20);
+  assert.equal(COMPASS_USAGE_TIERS.guest.monthly, 20);
+  assert.equal(COMPASS_USAGE_TIERS.account.weekly, 14);
   assert.equal(COMPASS_USAGE_TIERS.account.monthly, 60);
-  assert.equal(COMPASS_USAGE_TIERS.member.daily, 25);
-  assert.equal(COMPASS_USAGE_TIERS.member.monthly, 100);
+  assert.equal(COMPASS_USAGE_TIERS.member.weekly, 35);
+  assert.equal(COMPASS_USAGE_TIERS.member.monthly, 150);
   assert.equal(COMPASS_USAGE_TIERS.ultra.daily, 100);
   assert.equal(COMPASS_USAGE_TIERS.ultra.monthly, 700);
   assert.equal(DEFAULT_SITE_DAILY_SPEND_CAP_USD, 25);
@@ -614,7 +621,7 @@ await test("membership flag: only an active, in-period voice_membership row coun
 await test("overlay renders the Membership card for a capped free account", () => {
   const { log, api } = loadOverlayFns();
   const n = normalizeGuestUsage(null, NOW);
-  const res = buildGuestCapResponse(evaluateGuestTaste({ ...n, dayUsed: 20, monthUsed: 20 }, NOW, COMPASS_USAGE_TIERS.account));
+  const res = buildGuestCapResponse(evaluateGuestTaste({ ...n, weekKey: guestWeekKey(NOW), weekUsed: 14, monthUsed: 14 }, NOW, COMPASS_USAGE_TIERS.account));
   assert.equal(api.isGuestCapResult(res), true);
   assert.equal(api.isGuestCapResult({ account_capped: true, scope: "account" }), true);
   const card = api.renderGuestCapCard(res);
@@ -622,14 +629,14 @@ await test("overlay renders the Membership card for a capped free account", () =
   const title = card.children.find((c) => c.className === "pdx-co-guest-cap-title");
   assert.ok(/Membership/.test(title.textContent));
   const body = card.children.find((c) => c.className === "pdx-co-guest-cap-body");
-  assert.ok(/free account allowance \(20 AI replies\)/.test(body.textContent), body.textContent);
+  assert.ok(/free account allowance \(14 credits/.test(body.textContent), body.textContent);
   assert.ok(/Membership \(\$20\/yr\)|Grand Jury/.test(body.textContent), body.textContent);
-  const cta = card.children.find((c) => c.className === "pdx-co-guest-cap-actions").children[0];
-  assert.equal(cta.href, "/me.html#pdx-me-membership");
-  assert.equal(cta.textContent, "See Membership & Credit Packs");
-  // Guest card is unchanged.
-  const g = api.renderGuestCapCard(buildGuestCapResponse(evaluateGuestTaste({ ...n, dayUsed: 5, monthUsed: 5 }, NOW)));
-  assert.equal(g.children.find((c) => c.className === "pdx-co-guest-cap-actions").children[0].textContent, "Join the People");
+  const acts = card.children.find((c) => String(c.className).split(" ").includes("pdx-co-guest-cap-actions"));
+  const labels = acts.children.filter((c) => c.tagName === "a").map((c) => c.textContent);
+  assert.ok(!labels.some((t) => /^Join the People/.test(t)), labels.join(" | "));
+  assert.ok(labels.includes("Membership — $20/yr (35 a week)"), labels.join(" | "));
+  assert.ok(labels.some((t) => /^Grand Jury · Ultra — \$50\/yr/.test(t)), labels.join(" | "));
+  assert.ok(labels.includes("Credit packs"), labels.join(" | "));
 });
 
 await test("client passes free-account caps through (no AI-outage fallback) on overlay and /compass.html", () => {

@@ -1536,6 +1536,13 @@
           history.replaceState(history.state, '', cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
           if (user()) { settled(); return; }
           open();
+          // Once they finish signing in, send them back to the page (and chosen tier) they came from.
+          try {
+            var aR = (typeof auth !== 'undefined' && auth) || (window.firebase && firebase.auth && firebase.auth());
+            if (aR && typeof aR.onAuthStateChanged === 'function') {
+              aR.onAuthStateChanged(function (u) { if (u && !u.isAnonymous) settled(); });
+            }
+          } catch (eRet) {}
         })();
       };
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);

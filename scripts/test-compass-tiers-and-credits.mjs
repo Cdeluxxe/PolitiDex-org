@@ -25,6 +25,18 @@ import {
   turnCreditCost,
   turnTierCost,
   normalizeGuestUsage,
+  guestWeekKey,
+  previousWeekKey,
+  nextWeekReset,
+  rollWeeklyUsage,
+  guestBuckets,
+  isGuestSignupFlow,
+  capOptionsForScope,
+  GUEST_MONTHLY_ANSWERS,
+  GUEST_GENERAL_ANSWERS,
+  GUEST_RESERVED_JOIN_ANSWERS,
+  FREE_ACCOUNT_BANK_MAX_CREDITS,
+  BASE_MEMBER_BANK_MAX_CREDITS,
   evaluateGuestTaste,
   recordGuestTasteTurn,
   buildGuestCapResponse,
@@ -93,12 +105,16 @@ await test("tier constants and naming match Colt's specification", () => {
   assert.equal(ULTRA_MEMBERSHIP_LABEL, "Grand Jury");
   assert.equal(ULTRA_MEMBERSHIP_DESCRIPTOR, "Grand Jury · Ultra membership");
   assert.equal(COMPASS_CREDIT_DISCLOSURE, "Voice replies use 2 credits, text replies use 1.");
-  assert.equal(COMPASS_USAGE_TIERS.guest.daily, 10);
-  assert.equal(COMPASS_USAGE_TIERS.guest.monthly, 30);
-  assert.equal(COMPASS_USAGE_TIERS.account.daily, 20);
+  assert.equal(GUEST_MONTHLY_ANSWERS, 20);
+  assert.equal(GUEST_GENERAL_ANSWERS, 18);
+  assert.equal(GUEST_RESERVED_JOIN_ANSWERS, 2);
+  assert.equal(COMPASS_USAGE_TIERS.guest.monthly, 20);
+  assert.equal(COMPASS_USAGE_TIERS.account.weekly, 14);
   assert.equal(COMPASS_USAGE_TIERS.account.monthly, 60);
-  assert.equal(COMPASS_USAGE_TIERS.member.daily, 25);
-  assert.equal(COMPASS_USAGE_TIERS.member.monthly, 100);
+  assert.equal(COMPASS_USAGE_TIERS.member.weekly, 35);
+  assert.equal(COMPASS_USAGE_TIERS.member.monthly, 150);
+  assert.equal(FREE_ACCOUNT_BANK_MAX_CREDITS, 28);
+  assert.equal(BASE_MEMBER_BANK_MAX_CREDITS, 70);
   assert.equal(COMPASS_USAGE_TIERS.ultra.daily, 100);
   assert.equal(COMPASS_USAGE_TIERS.ultra.monthly, 700);
   assert.equal(COMPASS_USAGE_TIERS.ultra.unit, "credits");
@@ -118,20 +134,23 @@ await test("credit math: text = 1 credit, voice = 2 credits (Ultra & pack turns)
   assert.equal(turnCreditCost("text"), 1);
   assert.equal(turnCreditCost("voice"), 2);
   assert.equal(turnTierCost("member", "turn"), 1);
-  assert.equal(turnTierCost("member", "voice"), 1);
+  assert.equal(turnTierCost("member", "voice"), 2);
+  assert.equal(turnTierCost("account", "voice"), 2);
+  assert.equal(turnTierCost("guest", "voice"), 1);
   assert.equal(turnTierCost("ultra", "turn"), 1);
   assert.equal(turnTierCost("ultra", "voice"), 2);
 });
 
-await test("base member: 25/day and 100/month, cap points to Grand Jury · Ultra & packs", () => {
+await test("base member: 35/week and 150/month backstop, cap points to Grand Jury · Ultra & packs", () => {
   const n = normalizeGuestUsage(null, NOW);
-  const ok24 = evaluateGuestTaste({ ...n, dayUsed: 24, monthUsed: 50 }, NOW, { ...COMPASS_USAGE_TIERS.member, mode: "turn" });
+  const wk = guestWeekKey(NOW);
+  const ok24 = evaluateGuestTaste({ ...n, weekKey: wk, weekUsed: 34, monthUsed: 50 }, NOW, { ...COMPASS_USAGE_TIERS.member, mode: "turn" });
   assert.equal(ok24.allowed, true);
   assert.equal(ok24.source, "tier");
 
-  const capDay = evaluateGuestTaste({ ...n, dayUsed: 25, monthUsed: 50 }, NOW, { ...COMPASS_USAGE_TIERS.member, mode: "turn" });
+  const capDay = evaluateGuestTaste({ ...n, weekKey: wk, weekUsed: 35, monthUsed: 50 }, NOW, { ...COMPASS_USAGE_TIERS.member, mode: "turn" });
   assert.equal(capDay.allowed, false);
-  assert.equal(capDay.period, "daily");
+  assert.equal(capDay.period, "weekly");
   const resp = buildGuestCapResponse(capDay);
   assert.equal(resp.member_capped, true);
   assert.equal(resp.scope, "member");
@@ -139,7 +158,7 @@ await test("base member: 25/day and 100/month, cap points to Grand Jury · Ultra
   assert.ok(resp.reply.includes("credit top-off pack"), resp.reply);
   assert.ok(resp.reply.includes(COMPASS_CREDIT_DISCLOSURE), resp.reply);
 
-  const capMo = evaluateGuestTaste({ ...n, dayUsed: 5, monthUsed: 100 }, NOW, { ...COMPASS_USAGE_TIERS.member, mode: "turn" });
+  const capMo = evaluateGuestTaste({ ...n, weekKey: wk, weekUsed: 5, monthUsed: 150 }, NOW, { ...COMPASS_USAGE_TIERS.member, mode: "turn" });
   assert.equal(capMo.allowed, false);
   assert.equal(capMo.period, "monthly");
 });
@@ -170,12 +189,13 @@ await test("pack spending order: untouched while tier allowance remains; spends 
   assert.equal(under.source, "tier");
 
   // Daily cap hit on Base Membership -> spills into pack (text = 1, voice = 2)
-  const overDayText = evaluateGuestTaste({ ...n, dayUsed: 25, monthUsed: 25 }, NOW, { ...COMPASS_USAGE_TIERS.member, mode: "turn", packCredits: 250 });
+  const wk = guestWeekKey(NOW);
+  const overDayText = evaluateGuestTaste({ ...n, weekKey: wk, weekUsed: 35, monthUsed: 35 }, NOW, { ...COMPASS_USAGE_TIERS.member, mode: "turn", packCredits: 250 });
   assert.equal(overDayText.allowed, true);
   assert.equal(overDayText.source, "pack");
   assert.equal(overDayText.creditCost, 1);
 
-  const overDayVoice = evaluateGuestTaste({ ...n, dayUsed: 25, monthUsed: 25 }, NOW, { ...COMPASS_USAGE_TIERS.member, mode: "voice", packCredits: 250 });
+  const overDayVoice = evaluateGuestTaste({ ...n, weekKey: wk, weekUsed: 35, monthUsed: 35 }, NOW, { ...COMPASS_USAGE_TIERS.member, mode: "voice", packCredits: 250 });
   assert.equal(overDayVoice.allowed, true);
   assert.equal(overDayVoice.source, "pack");
   assert.equal(overDayVoice.creditCost, 2);
@@ -186,32 +206,33 @@ await test("pack spending order: untouched while tier allowance remains; spends 
   assert.equal(overMo.source, "pack");
 
   // Pack balance too low for voice (1 credit left, voice costs 2)
-  const lowPackVoice = evaluateGuestTaste({ ...n, dayUsed: 25, monthUsed: 25 }, NOW, { ...COMPASS_USAGE_TIERS.member, mode: "voice", packCredits: 1 });
+  const lowPackVoice = evaluateGuestTaste({ ...n, weekKey: wk, weekUsed: 35, monthUsed: 35 }, NOW, { ...COMPASS_USAGE_TIERS.member, mode: "voice", packCredits: 1 });
   assert.equal(lowPackVoice.allowed, false);
 
   // Daily pack abuse ceiling (200 pack credits/day)
-  const atCeiling = evaluateGuestTaste({ ...n, dayUsed: 25, monthUsed: 25, packDayUsed: 200 }, NOW, { ...COMPASS_USAGE_TIERS.member, mode: "turn", packCredits: 1000 });
+  const atCeiling = evaluateGuestTaste({ ...n, weekKey: wk, weekUsed: 35, monthUsed: 35, packDayUsed: 200 }, NOW, { ...COMPASS_USAGE_TIERS.member, mode: "turn", packCredits: 1000 });
   assert.equal(atCeiling.allowed, false);
   assert.equal(atCeiling.period, "pack_daily_ceiling");
 
   // Next Mountain day resets packDayUsed, pack credits still available (never expire)
-  const nextDay = evaluateGuestTaste({ ...n, dayUsed: 25, monthUsed: 100, packDayUsed: 200 }, NEXT_DAY, { ...COMPASS_USAGE_TIERS.member, mode: "turn", packCredits: 1000 });
+  const nextDay = evaluateGuestTaste({ ...n, weekKey: wk, weekUsed: 35, monthUsed: 100, packDayUsed: 200 }, NEXT_DAY, { ...COMPASS_USAGE_TIERS.member, mode: "turn", packCredits: 1000 });
   assert.equal(nextDay.allowed, true);
   assert.equal(nextDay.source, "pack");
 
   // Next month resets both dayUsed and monthUsed -> back on tier allowance first
-  const nextMo = evaluateGuestTaste({ ...n, dayUsed: 25, monthUsed: 100, packDayUsed: 200 }, NEXT_MONTH, { ...COMPASS_USAGE_TIERS.member, mode: "turn", packCredits: 1000 });
+  // Next month: monthly backstop resets; weekly bank still spent until Monday, so use a Monday in February.
+  const nextMo = evaluateGuestTaste({ ...n, weekKey: guestWeekKey(new Date("2027-02-01T19:00:00Z")), weekUsed: 0, monthUsed: 150, packDayUsed: 0 }, new Date("2027-02-01T19:00:00Z"), { ...COMPASS_USAGE_TIERS.member, mode: "turn", packCredits: 1000 });
   assert.equal(nextMo.allowed, true);
   assert.equal(nextMo.source, "tier");
 
   // Guests cannot spend pack credits
-  const guestPack = evaluateGuestTaste({ ...n, dayUsed: 10, monthUsed: 10 }, NOW, { ...COMPASS_USAGE_TIERS.guest, mode: "turn", packCredits: 250 });
+  const guestPack = evaluateGuestTaste({ ...n, monthUsed: 20, guestGeneralUsed: 18, guestReservedUsed: 2 }, NOW, { ...COMPASS_USAGE_TIERS.guest, mode: "turn", packCredits: 250 });
   assert.equal(guestPack.allowed, false);
 });
 
 await test("handleAgentRequest spends pack credits ONLY after tier cap and records voice = 2 credits", async () => {
   let packBalance = 10;
-  let usage = { ...normalizeGuestUsage(null, NOW), dayUsed: 25, monthUsed: 25, packDayUsed: 0 };
+  let usage = { ...normalizeGuestUsage(null, NOW), weekKey: guestWeekKey(NOW), weekUsed: 35, monthUsed: 35, packDayUsed: 0 };
   const recorded = [];
 
   const res = await handleAgentRequest(
@@ -228,7 +249,7 @@ await test("handleAgentRequest spends pack credits ONLY after tier cap and recor
         recordTurn: async ({ source, cost }) => {
           recorded.push({ source, cost });
           if (source === "pack") packBalance -= cost;
-          usage = recordGuestTasteTurn(usage, NOW, { source, cost });
+          usage = recordGuestTasteTurn(usage, NOW, { source, cost, scope: "member" });
         },
       },
       callVoiceModel: async () => ({ transcript: "Let's debate border security and what both sides say." }),
@@ -239,7 +260,7 @@ await test("handleAgentRequest spends pack credits ONLY after tier cap and recor
   assert.deepEqual(recorded, [{ source: "pack", cost: 2 }]);
   assert.equal(packBalance, 8);
   assert.equal(usage.packDayUsed, 2);
-  assert.equal(usage.dayUsed, 25); // tier count untouched when spending pack
+  assert.equal(usage.weekUsed, 35); // tier count untouched when spending pack
   assert.equal(res.allowance.packCredits, 8);
   assert.equal(res.allowance.spentFrom, "pack");
 });
@@ -511,6 +532,188 @@ await test("no dead $4/yr dollar-budget code left in runtime files", () => {
     assert.ok(!src.includes("$4/yr"), f + " still mentions $4/yr");
     assert.ok(!src.includes("$0.33/mo"), f + " still mentions $0.33/mo");
   }
+});
+
+
+// ── Weekly bank (Colt, Jan 1 2027 10:27 PM MT) ───────────────────────────────
+const MON = new Date("2027-01-11T07:00:00Z"); // Monday 00:00 MT
+const SUN_BEFORE = new Date("2027-01-11T06:59:00Z"); // Sunday 23:59 MT
+const NEXT_MON = new Date("2027-01-18T07:00:00Z");
+const MON_AFTER = new Date("2027-01-25T07:00:00Z");
+
+await test("weeks run Monday 00:00 MT to Monday 00:00 MT", () => {
+  assert.equal(guestWeekKey(SUN_BEFORE), "2027-01-04");
+  assert.equal(guestWeekKey(MON), "2027-01-11");
+  assert.equal(guestWeekKey(NOW), "2027-01-11");
+  assert.equal(previousWeekKey("2027-01-11"), "2027-01-04");
+  assert.equal(nextWeekReset(NOW).toISOString(), NEXT_MON.toISOString());
+});
+
+await test("weekly reset: spending resets on Monday, no daily cap inside the week", () => {
+  const caps = { ...COMPASS_USAGE_TIERS.account, mode: "turn" };
+  let u = normalizeGuestUsage(null, MON);
+  for (let i = 0; i < 14; i++) u = recordGuestTasteTurn(u, new Date(MON.getTime() + i * 3600e3), { scope: "account", cost: 1 });
+  assert.equal(u.weekUsed, 14);
+  const spent = evaluateGuestTaste(u, new Date("2027-01-15T19:00:00Z"), caps);
+  assert.equal(spent.capped, true);
+  assert.equal(spent.period, "weekly");
+  // Same week, next day: still capped (weekly, not daily).
+  assert.equal(evaluateGuestTaste(u, new Date("2027-01-16T19:00:00Z"), caps).capped, true);
+  // Monday reset with nothing unused last week -> fresh 14.
+  const mon = evaluateGuestTaste(u, NEXT_MON, caps);
+  assert.equal(mon.allowed, true);
+  assert.equal(mon.weekly.carriedOver, 0);
+  assert.equal(mon.weekly.bank, 14);
+});
+
+await test("rollover: unused credits carry one week, capped at one week's allowance", () => {
+  const caps = { ...COMPASS_USAGE_TIERS.member, mode: "turn" };
+  // Member used 10 of 35 last week -> 25 unused -> carry min(25, 35) = 25; bank 60.
+  const last = { ...normalizeGuestUsage(null, MON), weekKey: "2027-01-04", weekUsed: 10, weekCarry: 0, monthKey: "2027-01", monthUsed: 10 };
+  const ev = evaluateGuestTaste(last, MON, caps);
+  assert.equal(ev.weekly.carriedOver, 25);
+  assert.equal(ev.weekly.bank, 60);
+  // Last week carried 30 and used 0 -> unused 65 -> carry capped at 35; bank max 70.
+  const big = { ...last, weekUsed: 0, weekCarry: 30 };
+  const ev2 = evaluateGuestTaste(big, MON, caps);
+  assert.equal(ev2.weekly.carriedOver, 35);
+  assert.equal(ev2.weekly.bank, 70);
+  assert.equal(ev2.weekly.bankMax, 70);
+  // Free account: 4 unused -> carry 4, bank 18; max bank 28.
+  const free = evaluateGuestTaste({ ...normalizeGuestUsage(null, MON), weekKey: "2027-01-04", weekUsed: 10, weekCarry: 0 }, MON, { ...COMPASS_USAGE_TIERS.account });
+  assert.equal(free.weekly.carriedOver, 4);
+  assert.equal(free.weekly.bank, 18);
+});
+
+await test("expiry: credits older than the previous week do not stack beyond one week's carry", () => {
+  const caps = { ...COMPASS_USAGE_TIERS.account, mode: "turn" };
+  // Stored two weeks back, unused. Last week had no record (unused), so carry = one allowance, not more.
+  const old = { ...normalizeGuestUsage(null, MON), weekKey: "2026-12-28", weekUsed: 0, weekCarry: 14 };
+  const ev = evaluateGuestTaste(old, MON, caps);
+  assert.equal(ev.weekly.carriedOver, 14);
+  assert.ok(ev.weekly.bank <= 28);
+  // Carry never survives a second rollover beyond one allowance: bank stays <= 2x.
+  let u = { ...normalizeGuestUsage(null, MON), weekKey: "2027-01-11", weekUsed: 0, weekCarry: 14 };
+  const later = evaluateGuestTaste(u, MON_AFTER, caps);
+  assert.equal(later.weekly.bank, 28);
+});
+
+await test("monthly backstop: 60 free / 150 member credits per Mountain-time month", () => {
+  const wk = guestWeekKey(NOW);
+  const free = evaluateGuestTaste({ ...normalizeGuestUsage(null, NOW), weekKey: wk, weekUsed: 0, monthUsed: 60 }, NOW, { ...COMPASS_USAGE_TIERS.account });
+  assert.equal(free.capped, true);
+  assert.equal(free.period, "monthly");
+  const mem = evaluateGuestTaste({ ...normalizeGuestUsage(null, NOW), weekKey: wk, weekUsed: 0, monthUsed: 149 }, NOW, { ...COMPASS_USAGE_TIERS.member, mode: "voice" });
+  assert.equal(mem.capped, true, "voice needs 2 credits, only 1 left this month");
+  const memOk = evaluateGuestTaste({ ...normalizeGuestUsage(null, NOW), weekKey: wk, weekUsed: 0, monthUsed: 148 }, NOW, { ...COMPASS_USAGE_TIERS.member, mode: "voice" });
+  assert.equal(memOk.allowed, true);
+});
+
+await test("voice costs 2 credits on free and Membership weekly banks", () => {
+  const wk = guestWeekKey(NOW);
+  const ev = evaluateGuestTaste({ ...normalizeGuestUsage(null, NOW), weekKey: wk, weekUsed: 13, monthUsed: 13 }, NOW, { ...COMPASS_USAGE_TIERS.account, mode: "voice" });
+  assert.equal(ev.capped, true);
+  const txt = evaluateGuestTaste({ ...normalizeGuestUsage(null, NOW), weekKey: wk, weekUsed: 13, monthUsed: 13 }, NOW, { ...COMPASS_USAGE_TIERS.account, mode: "turn" });
+  assert.equal(txt.allowed, true);
+  let u = recordGuestTasteTurn(normalizeGuestUsage(null, NOW), NOW, { scope: "member", cost: 2 });
+  assert.equal(u.weekUsed, 2);
+  assert.equal(u.monthUsed, 2);
+});
+
+await test("guests: 20 answers per Mountain month, no daily cap, 1 each for text or voice", () => {
+  const n = normalizeGuestUsage(null, NOW);
+  const many = evaluateGuestTaste({ ...n, dayUsed: 15, monthUsed: 15, guestGeneralUsed: 15 }, NOW, { scope: "guest", mode: "voice" });
+  assert.equal(many.allowed, true, "no daily cap for guests");
+  assert.equal(many.tierCost, 1);
+  const at18 = evaluateGuestTaste({ ...n, monthUsed: 18, guestGeneralUsed: 18 }, NOW, { scope: "guest" });
+  assert.equal(at18.capped, true);
+  assert.equal(at18.period, "guest_join");
+  const flow = evaluateGuestTaste({ ...n, monthUsed: 18, guestGeneralUsed: 18 }, NOW, { scope: "guest", guestFlow: true });
+  assert.equal(flow.allowed, true);
+  assert.equal(flow.guestBucket, "reserved");
+  const flow2 = evaluateGuestTaste({ ...n, monthUsed: 19, guestGeneralUsed: 18, guestReservedUsed: 1 }, NOW, { scope: "guest", guestFlow: true });
+  assert.equal(flow2.allowed, true);
+  const done = evaluateGuestTaste({ ...n, monthUsed: 20, guestGeneralUsed: 18, guestReservedUsed: 2 }, NOW, { scope: "guest", guestFlow: true });
+  assert.equal(done.capped, true);
+  assert.equal(done.period, "monthly");
+  // Reserved answers are not spent by general Q&A.
+  const general = evaluateGuestTaste({ ...n, monthUsed: 19, guestGeneralUsed: 18, guestReservedUsed: 1 }, NOW, { scope: "guest" });
+  assert.equal(general.capped, true);
+  // Next month resets.
+  const feb = evaluateGuestTaste({ ...n, monthKey: "2027-01", monthUsed: 20, guestGeneralUsed: 18, guestReservedUsed: 2 }, new Date("2027-02-01T07:00:00Z"), { scope: "guest" });
+  assert.equal(feb.allowed, true);
+});
+
+await test("guest recording splits general and reserved answers; signup flow detection", () => {
+  let u = normalizeGuestUsage(null, NOW);
+  for (let i = 0; i < 18; i++) u = recordGuestTasteTurn(u, NOW, { scope: "guest", cost: 1 });
+  assert.equal(u.guestGeneralUsed, 18);
+  u = recordGuestTasteTurn(u, NOW, { scope: "guest", cost: 1 });
+  assert.equal(u.guestReservedUsed, 1);
+  assert.equal(u.monthUsed, 19);
+  assert.equal(isGuestSignupFlow({ guestFlow: "stance" }), true);
+  assert.equal(isGuestSignupFlow({ message: "please save my stance" }), true);
+  assert.equal(isGuestSignupFlow({ message: "who supports public lands?" }), false);
+});
+
+await test("18th general guest answer attaches the join offer with three options", async () => {
+  let usage = { ...normalizeGuestUsage(null, NOW), monthUsed: 17, guestGeneralUsed: 17 };
+  const res = await handleAgentRequest({ mode: "turn", message: "Let's debate border security and what both sides say" }, {
+    issueKeys: ISSUE_KEYS,
+    viewerTier: "guest",
+    guestGate: {
+      scope: "guest",
+      get usage() { return usage; },
+      usageAfter() { return usage; },
+      now: () => NOW,
+      recordTurn: async ({ source, cost }) => { usage = recordGuestTasteTurn(usage, NOW, { source, cost, scope: "guest" }); },
+    },
+    callThinkingModel: async () => modelReply(),
+  });
+  assert.equal(res.mode, "frontier");
+  assert.equal(usage.guestGeneralUsed, 18);
+  assert.equal(res.guest_join_offer, true);
+  const labels = res.join_offer.options.primary.map((o) => o.label);
+  assert.deepEqual(labels, [
+    "Join the People — free (14 a week)",
+    "Membership — $20/yr (35 a week)",
+    "Grand Jury · Ultra — $50/yr (700 credits a month)",
+  ]);
+  assert.ok(res.join_offer.options.primary[1].url.includes("intent=member"));
+  assert.ok(res.join_offer.options.primary[2].url.includes("intent=ultra"));
+  assert.equal(res.join_offer.options.secondary.id, "packs");
+});
+
+await test("guest general question after 18 gets the join card; reserved flow still answers", async () => {
+  const usage = { ...normalizeGuestUsage(null, NOW), monthUsed: 18, guestGeneralUsed: 18 };
+  let called = false;
+  const capped = await handleAgentRequest({ mode: "turn", message: "Let's debate border security and what both sides say" }, {
+    issueKeys: ISSUE_KEYS, viewerTier: "guest",
+    guestGate: { scope: "guest", usage, now: () => NOW, recordTurn: async () => {} },
+    callThinkingModel: async () => { called = true; return modelReply(); },
+  });
+  assert.equal(called, false);
+  assert.equal(capped.guest_capped, true);
+  assert.equal(capped.period, "guest_join");
+  assert.equal(capped.guest_cap.options.primary.length, 3);
+  let called2 = false;
+  const ok = await handleAgentRequest({ mode: "turn", message: "help me save my stance", guestFlow: "stance" }, {
+    issueKeys: ISSUE_KEYS, viewerTier: "guest",
+    guestGate: { scope: "guest", usage, now: () => NOW, recordTurn: async () => {} },
+    callThinkingModel: async () => { called2 = true; return modelReply(); },
+  });
+  assert.equal(called2, true);
+  assert.equal(ok.mode, "frontier");
+});
+
+await test("free account and member cap cards carry their option sets", () => {
+  const a = capOptionsForScope("account");
+  assert.deepEqual(a.primary.map((o) => o.id), ["member", "ultra"]);
+  assert.equal(a.secondary.id, "packs");
+  const m = capOptionsForScope("member", { ultraCheckout: false });
+  assert.deepEqual(m.primary.map((o) => o.id), ["ultra"]);
+  assert.equal(m.primary[0].comingSoon, true);
+  assert.equal(m.secondary.id, "packs");
 });
 
 console.log("\nCompass tiers & credits: " + passed + " passed, " + failed + " failed");

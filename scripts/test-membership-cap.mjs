@@ -469,7 +469,7 @@ ok(block.length > 0, "/me carries the membership block");
 const text = (block.replace(/<!--[\s\S]*?-->/g, " ").replace(/<[^>]+>/g, " ") + " " + R("me-membership.js")).replace(/\s+/g, " ");
 ok(/reading stays free for everyone/i.test(text), "/me: reading is free");
 ok(/a verified resident gets 3 comments and 5 poll votes a day on that seat/i.test(text), "/me: 3 comments and 5 poll votes a day on that seat");
-ok(/3 comments and 5 poll votes a day/i.test(text) && /100 a month/i.test(text) && /700 a month/i.test(text), "/me: District Voice caps are daily, while Compass shows day and month");
+ok(/3 comments and 5 poll votes a day/i.test(text) && /14 credits\/week/i.test(text) && /700\/mo/i.test(text), "/me: District Voice caps are daily, while Compass shows weekly and monthly");
 ok(/\$20 a year removes the cap/i.test(text), "/me: $20 a year removes the cap");
 // Dec 17 Membership presentation (approved Dec 18, 2026): the two dense notes
 // became the Free vs Membership table and one footnote, which still says
@@ -481,7 +481,7 @@ for (const [row, free, mem, ultra] of [
   ["Read every record, bill, and score", "Yes", "Yes", "Yes"],
   ["District board comments &amp; poll votes", "3 comments, 5 polls/day", "No daily limit", "No daily limit"],
   ["AI help writing to your rep", "1 draft a day", "Up to 15/day, 150/30 days", "Up to 15/day, 150/30 days"],
-  ["Compass AI \\(real answers only\\)", "20/day · 60/mo<br><span class=\"pdxmm-cell-note\">10/day · 30/mo signed out</span>", "25/day · 100/mo", "100 credits/day · 700/mo<br><span class=\"pdxmm-cell-note\">Text = 1 · Voice = 2</span>"],
+  ["Compass AI \\(real answers only\\)", "14 credits/week<br><span class=\"pdxmm-cell-note\">Unused carry over one week, up to 28 · 60/mo max · signed out: 20 answers/mo, no daily cap</span>", "35 credits/week<br><span class=\"pdxmm-cell-note\">Unused carry over one week, up to 70 · 150/mo max</span>", "100 credits/day · 700/mo"],
   ["ID and address check \\(needed to post\\)", "\\$3 once, 3 tries", "Included", "Included"],
 ]) {
   ok(new RegExp('<th scope="row">' + row + '</th><td>' + free + '</td><td>' + mem + '</td><td>' + ultra + '</td>').test(block), '/me: table row "' + row + '"');

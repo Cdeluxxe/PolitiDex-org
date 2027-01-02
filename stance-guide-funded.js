@@ -381,7 +381,18 @@
       if (!manifest && getPageManifest) {
         try { manifest = getPageManifest(); } catch (e) { manifest = null; }
       }
-      var reqBody = Object.assign({}, payload, prefs ? { preferences: prefs } : {}, manifest ? { pageManifest: manifest } : {}, {
+      var guestFlow = null;
+      try {
+        var ssF = root.sessionStorage;
+        if (ssF) {
+          var joinAt = Number(ssF.getItem('pdx_compass_guest_join_flow_v1') || 0);
+          var path = String((root.location && root.location.pathname) || '');
+          if (joinAt && Date.now() - joinAt < 60 * 60 * 1000) guestFlow = 'signup';
+          else if (ssF.getItem('pdx_compass_draft_signup_v1') || ssF.getItem('pdx_compass_stance_draft_v1')) guestFlow = 'stance';
+          else if (/^\/my-stances\/?$/.test(path)) guestFlow = 'stance';
+        }
+      } catch (eFlow) { guestFlow = null; }
+      var reqBody = Object.assign({}, payload, prefs ? { preferences: prefs } : {}, manifest ? { pageManifest: manifest } : {}, guestFlow ? { guestFlow: guestFlow } : {}, {
         budget: {
           tier: state.budget.tier,
           monthKey: state.budget.monthKey,

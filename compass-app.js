@@ -155,7 +155,7 @@
           ? 'Upgrade to Grand Jury · Ultra membership or add a non-expiring credit pack. Voice replies use 2 credits, text replies use 1. '
           : scope === 'account'
             ? 'PolitiDex is free to browse, always. Membership, Grand Jury · Ultra membership, or credit packs unlock more Compass. Voice replies use 2 credits, text replies use 1. '
-            : 'PolitiDex is free to browse. Joining is free too and unlocks 20 AI replies a day and 60 a month. ';
+            : 'PolitiDex is free to browse. Joining is free too and unlocks 14 credits a week, and unused credits carry over one week (up to 28). Voice replies use 2 credits, text replies use 1. ';
       div.appendChild(doc.createTextNode(note));
       div.appendChild(a);
       chatLogEl.appendChild(div);
@@ -177,7 +177,7 @@
         var pctLeft = Math.min(100, Math.max(0, Math.round((left / Number(a.daily.limit)) * 100)));
         var unit = a.unit === 'credits' ? 'credits' : 'replies';
         var pack = Number(a.packCredits || 0);
-        budgetTextEl.textContent = (a.tierLabel ? a.tierLabel + ': ' : '') + left + ' ' + unit + ' left today' + (pack > 0 ? ' · ' + pack + ' pack credits' : '');
+        budgetTextEl.textContent = (a.tierLabel ? a.tierLabel + ': ' : '') + left + ' ' + unit + (a.weekly ? ' left this week' + (Number(a.weekly.carriedOver) > 0 ? ' (' + Number(a.weekly.carriedOver) + ' carried over)' : '') : ' left today') + (pack > 0 ? ' · ' + pack + ' pack credits' : '');
         budgetFillEl.style.width = pctLeft + '%';
         return;
       }

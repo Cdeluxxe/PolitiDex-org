@@ -148,8 +148,8 @@ async function callVoiceModel(opts: { audioBase64: string; mimeType: string; mod
 
 // ── 4-tier Compass usage caps, credit packs & site-wide daily spend ceiling ──
 // Tier 1  Guest (signed out):                  10 replies/day,   30/month → Join the People
-// Tier 2  Join the People (free account):      20 replies/day,   60/month → Membership or packs
-// Tier 3  Membership ($20/yr, base):           25 replies/day,  100/month → Grand Jury · Ultra or packs
+// Tier 2  Join the People (free account):      14 credits/week (+1-week rollover, bank max 28), 60/month backstop → Membership or packs
+// Tier 3  Membership ($20/yr, base):           35 credits/week (+1-week rollover, bank max 70), 150/month backstop → Grand Jury · Ultra or packs
 // Tier 4  Grand Jury · Ultra ($50/yr, ultra): 100 credits/day,  700/month → Credit top-off packs
 // Credit top-off packs (250/$3.30, 500/$5.50, 1,200/$11) never expire and are
 // spent only after the tier's daily or monthly allowance runs out (1 credit
@@ -328,14 +328,26 @@ async function buildUsageGate(ip: string, accountUid: string | null, scope: "gue
         packBal = await spendPackCredits(accountUid, cost);
       }
       const latest = normalizeGuestUsage(await loadGuestUsage(key), new Date());
+      // Weekly bank: take whichever copy is on the later Monday week; if both
+      // are on the same week, keep the higher spend and that week's carry.
+      const lw = latest.weekKey || "";
+      const cw = current.weekKey || "";
+      const weekSrc = lw > cw ? latest : cw > lw ? current : null;
       const base = {
         dayKey: current.dayKey,
         monthKey: current.monthKey,
         dayUsed: Math.max(latest.dayUsed, current.dayUsed),
         monthUsed: Math.max(latest.monthUsed, current.monthUsed),
         packDayUsed: Math.max(latest.packDayUsed || 0, current.packDayUsed || 0),
+        weekKey: weekSrc ? weekSrc.weekKey : (current.weekKey || latest.weekKey || null),
+        weekUsed: weekSrc ? weekSrc.weekUsed : Math.max(latest.weekUsed || 0, current.weekUsed || 0),
+        weekCarry: weekSrc ? weekSrc.weekCarry : Math.max(latest.weekCarry || 0, current.weekCarry || 0),
+        prevWeekKey: weekSrc ? weekSrc.prevWeekKey : (current.prevWeekKey || latest.prevWeekKey || null),
+        prevWeekLeft: weekSrc ? weekSrc.prevWeekLeft : Math.max(latest.prevWeekLeft || 0, current.prevWeekLeft || 0),
+        guestGeneralUsed: Math.max(latest.guestGeneralUsed || 0, current.guestGeneralUsed || 0),
+        guestReservedUsed: Math.max(latest.guestReservedUsed || 0, current.guestReservedUsed || 0),
       };
-      current = recordGuestTasteTurn(base, new Date(), { source, cost });
+      current = recordGuestTasteTurn(base, new Date(), { source, cost, scope });
       await saveGuestUsage(key, current);
     },
   };

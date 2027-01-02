@@ -52,7 +52,7 @@
     join: 'Become a member — $20 a year',
     rooms: 'See your district rooms',
     joining: 'Opening checkout…',
-    active: 'You are on ' + BASE_MEMBERSHIP_LABEL + ' ($20/year). The daily District Voice cap is off on every seat you are verified for, and Compass gives you 25 replies a day (100 a month).',
+    active: 'You are on ' + BASE_MEMBERSHIP_LABEL + ' ($20/year). The daily District Voice cap is off on every seat you are verified for, and Compass gives you 35 credits a week (unused credits carry over one week, up to 70; 150 a month max). ' + CREDIT_DISCLOSURE,
     activeUltra: 'You are on ' + ULTRA_MEMBERSHIP_FULL + ' ($50/year). The daily District Voice cap is off, and Compass gives you 100 credits a day (700 a month). ' + CREDIT_DISCLOSURE,
     ultraJoin: 'Join ' + ULTRA_MEMBERSHIP_FULL + ' — $50 a year',
     ultraUpgrade: 'Upgrade to ' + ULTRA_MEMBERSHIP_FULL + ' — $50 a year',
@@ -386,7 +386,60 @@
       if (t) join();
     });
     paint();
-    load();
+    var intent = '';
+    try { intent = String(new URLSearchParams(window.location.search).get('intent') || '').toLowerCase(); } catch (eI) {}
+    if (intent !== 'member' && intent !== 'ultra' && intent !== 'packs') intent = '';
+    if (!intent) {
+      try {
+        var savedIntent = String(sessionStorage.getItem('pdx_compass_checkout_intent_v1') || '').toLowerCase();
+        if (savedIntent === 'member' || savedIntent === 'ultra' || savedIntent === 'packs') intent = savedIntent;
+      } catch (eSI) {}
+    }
+    var intentDone = false;
+    function runIntent() {
+      if (!intent || intentDone || !_known) return;
+      if (!_state.signedIn) {
+        // Carry the chosen tier through sign-up; come back here and continue.
+        try { sessionStorage.setItem('pdx_compass_checkout_intent_v1', intent); } catch (eS) {}
+        _status = 'Sign in or create your free account to continue. Checkout starts right after.';
+        paint();
+        try {
+          if (typeof window.openAuthModal === 'function' && document.getElementById('auth-overlay')) {
+            window.openAuthModal();
+          } else {
+            // This page has no sign-in sheet: use the homepage one and come back here with the intent.
+            try { sessionStorage.setItem('pdx_comment_signin_return', window.location.pathname + window.location.search + window.location.hash); } catch (eR) {}
+            window.location.assign('/?comment_signin=1');
+          }
+        } catch (eA) {}
+        return;
+      }
+      intentDone = true;
+      try {
+        var u = new URL(window.location.href);
+        u.searchParams.delete('intent');
+        window.history.replaceState(null, '', u.pathname + u.search + u.hash);
+        sessionStorage.removeItem('pdx_compass_checkout_intent_v1');
+      } catch (eU) {}
+      if (intent === 'packs') {
+        var packsEl = document.getElementById('pdx-me-compass-packs');
+        if (packsEl && packsEl.scrollIntoView) packsEl.scrollIntoView({ block: 'start' });
+        return;
+      }
+      if (intent === 'ultra') {
+        if (_state.tier === 'ultra') return;
+        if (!_c.ultraCheckout) { _cstatus = ULTRA_MEMBERSHIP_FULL + ' is coming soon.'; paintCompassPacks(); return; }
+        startCompassCheckout({ kind: 'ultra', return: '/me' }, 'ultra');
+        return;
+      }
+      if (_state.member) return;
+      join();
+    }
+    load().then(function () { runIntent(); }, function () {});
+    try {
+      var aI = authObj();
+      if (aI && fn(aI.onAuthStateChanged)) aI.onAuthStateChanged(function () { setTimeout(runIntent, 0); });
+    } catch (eAI) {}
     if (_returned === 'returned') {
       [5000, 15000, 40000].forEach(function (ms) {
         setTimeout(function () { if (!_state.member) load(); }, ms);

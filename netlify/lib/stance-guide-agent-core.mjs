@@ -60,6 +60,9 @@ import {
   COMPASS_CREDIT_DISCLOSURE,
   COMPASS_CREDIT_PACKS,
   isCountableGuestQuestion,
+  isGuestSignupFlow,
+  guestJoinOfferText,
+  capOptionsForScope,
 } from "./compass-guest-cap.mjs";
 
 export {
@@ -1003,11 +1006,17 @@ async function handleAgentRequestCore(body, deps) {
     const raw = typeof guestGate.packCredits === "function" ? guestGate.packCredits() : guestGate.packCredits;
     return Math.max(0, Math.floor(Number(raw) || 0));
   };
+  // Text of the current turn for guest signup/stance detection (typed message
+  // or voice transcript once known).
+  let guestTurnText = "";
+  const guestFlowText = () => guestTurnText || String((body && body.message) || "");
   const evalGate = (usage, evalMode = mode) => evaluateGuestTaste(usage, gateNow(), {
     ...(gateCaps || {}),
     mode: evalMode,
     packCredits: currentPackCredits(),
     ...(guestGate && Number.isFinite(guestGate.packDailyCeiling) ? { packDailyCeiling: guestGate.packDailyCeiling } : {}),
+    guestFlow: gateScope === "guest" && isGuestSignupFlow({ ...(body || {}), message: guestFlowText() }),
+    ...(guestGate && typeof guestGate.ultraCheckout === "boolean" ? { ultraCheckout: guestGate.ultraCheckout } : {}),
   });
 
   if (mode === "interrupt") {
@@ -1117,6 +1126,7 @@ async function handleAgentRequestCore(body, deps) {
 
 
   let userText = String((mode !== "voice" ? effectiveTypedMessage : body?.message) || "").trim();
+  guestTurnText = userText;
   let transcript = null;
 
   if (mode === "voice") {
@@ -1147,6 +1157,7 @@ async function handleAgentRequestCore(body, deps) {
         return buildManualFallback("empty_transcript", null, budgetEval);
       }
       userText = transcript;
+  guestTurnText = userText;
     } catch (err) {
       return buildManualFallback(`voice_error:${err?.message || "failed"}`, null, budgetEval);
     }
@@ -1363,9 +1374,11 @@ async function handleAgentRequestCore(body, deps) {
     // Phase 4: count this paid AI reply against the guest taste (the endpoint
     // persists it) and tell the guest how much taste is left.
     let guestMeta = null;
+    let spentFromForOffer = null;
     if (guestGate && guestEval) {
       const countable = isCountableGuestQuestion(userText) && typeof validated.reply === "string" && validated.reply.trim().length > 0 && !validated.fallback_to_manual;
       const spentFrom = countable ? guestEval.source : null;
+      spentFromForOffer = spentFrom;
       if (countable && typeof guestGate.recordTurn === "function") {
         const turnCost = guestEval.source === "pack" ? guestEval.creditCost : guestEval.tierCost;
         try {
@@ -1377,10 +1390,24 @@ async function handleAgentRequestCore(body, deps) {
         { spentFrom }
       );
     }
+    // Guest join offer: shown and spoken (locally) right after the 18th general
+    // guest answer is used. Scripted, costs nothing extra.
+    let joinOffer = null;
+    if (guestMeta && guestMeta.scope === "guest" && spentFromForOffer === "tier" && guestMeta.guest &&
+        guestMeta.guest.generalUsed >= guestMeta.guest.general && guestEval && guestEval.guestBucket === "general") {
+      joinOffer = {
+        title: "You've used your guest answers",
+        reply: guestJoinOfferText(),
+        options: capOptionsForScope("guest", { ultraCheckout: guestGate && guestGate.ultraCheckout }),
+        spoken: true,
+        spokenText: "You've used your guest answers. Pick an option below if you want more.",
+      };
+    }
     return stripFalseCompassOpenedClaim({
       ...validated,
       ...(knowledgeMeta ? { site_knowledge: knowledgeMeta } : {}),
       ...(guestMeta ? { allowance: guestMeta } : {}),
+      ...(joinOffer ? { guest_join_offer: true, join_offer: joinOffer } : {}),
       ...(guestMeta ? (guestMeta.scope === "guest" ? { guest_taste: guestMeta } : { account_taste: guestMeta }) : {}),
       ...(execOrderContext && execOrderContext.resolved ? { exec_order_context: { slug: execOrderContext.resolved.slug, found: Boolean(execOrderContext.resolved.action) } } : {}),
       transcript,

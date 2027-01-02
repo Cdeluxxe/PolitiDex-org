@@ -1043,7 +1043,7 @@
             '<details class="pdx-co-profile-details"><summary>See details</summary>' +
             '<p class="pdx-co-profile-hint pdx-co-profile-quota-detail"></p>' +
             '<p class="pdx-co-profile-hint pdx-co-profile-quota-disclosure" hidden></p>' +
-            '<p class="pdx-co-profile-hint">If reached, manual browsing stays 100% open. Top-off packs never expire and can go past daily tier caps up to 200 credits a day.</p>' +
+            '<p class="pdx-co-profile-hint">If reached, manual browsing stays 100% open. Top-off packs never expire and are used only after your allowance runs out, up to 200 pack credits a day.</p>' +
             '</details>' +
           '</div>' +
           '<div class="pdx-co-profile-card">' +
@@ -2669,6 +2669,63 @@
   var GUEST_CAP_CTA_LABEL = 'Join the People';
 
   // 4-tier caps: guest, free account, Base Membership, and Grand Jury · Ultra.
+  // Tapping a join/upgrade option puts the guest in the signup flow, where the
+  // 2 reserved guest answers can be used.
+  function markGuestJoinFlow() {
+    try { if (ss()) ss().setItem('pdx_compass_guest_join_flow_v1', String(Date.now())); } catch (e) {}
+  }
+
+  // After the 18th general guest answer: card + local speech with the three options.
+  function showGuestJoinOffer(offer, spoken) {
+    if (!offer || !ui || !ui.log) return;
+    try {
+      renderGuestCapCard({
+        guest_capped: true,
+        scope: 'guest',
+        guest_cap: {
+          scope: 'guest',
+          period: 'guest_join',
+          options: offer.options || null,
+          resetAt: ''
+        },
+        reply: offer.reply || ''
+      });
+      var cards = ui.log.querySelectorAll('[data-guest-cap]');
+      var card = cards[cards.length - 1];
+      if (card) {
+        card.setAttribute('data-guest-join-offer', '1');
+        var t = card.querySelector('.pdx-co-guest-cap-title');
+        if (t && offer.title) t.textContent = offer.title;
+        var b = card.querySelector('.pdx-co-guest-cap-body');
+        if (b && offer.reply) b.textContent = offer.reply;
+      }
+      if (spoken) speakCapMessageLocally(offer.spokenText || "You've used your guest answers. Pick an option below if you want more.", true);
+    } catch (e) {}
+  }
+
+  // Grand Jury stays "Coming soon" while its Stripe price is not configured.
+  var ultraCheckoutKnown = null;
+  function refreshUltraCheckout(card) {
+    function apply() {
+      if (ultraCheckoutKnown !== false || !card) return;
+      var links = card.querySelectorAll('[data-cap-option="ultra"]');
+      Array.prototype.forEach.call(links, function (link) {
+        if (link.getAttribute('data-cap-coming-soon') === '1') return;
+        link.setAttribute('aria-disabled', 'true');
+        link.setAttribute('data-cap-coming-soon', '1');
+        link.textContent = link.textContent + ' — Coming soon';
+        link.addEventListener('click', function (ev) { ev.preventDefault(); });
+      });
+    }
+    if (ultraCheckoutKnown !== null) { apply(); return; }
+    try {
+      fetch('/api/membership', { headers: { Accept: 'application/json' }, cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (d) { ultraCheckoutKnown = !!(d && d.ultraCheckout); apply(); })
+        .catch(function () {});
+    } catch (e) {}
+  }
+
   function isGuestCapResult(res) {
     return !!(res && (res.guest_capped === true || res.account_capped === true ||
       res.member_capped === true || res.ultra_capped === true ||
@@ -2677,7 +2734,7 @@
 
   function safeGuestCapUrl(u) {
     u = String(u || '');
-    return /^\/[a-z0-9\-._~\/]*(#[a-z0-9\-_]+)?$/i.test(u) ? u : GUEST_CAP_CTA_URL;
+    return /^\/[a-z0-9\-._~\/]*(\?[a-z0-9\-._~=&%]*)?(#[a-z0-9\-_]+)?$/i.test(u) ? u : GUEST_CAP_CTA_URL;
   }
 
   function guestCapResetText(iso) {
@@ -2696,6 +2753,21 @@
     if (res && (res.scope === 'account' || res.account_capped === true)) return 'account';
     if (meta && meta.scope === 'account') return 'account';
     return 'guest';
+  }
+
+  function primaryOptionsPresent(opts) {
+    return !!(opts && typeof opts === 'object' && Array.isArray(opts.primary) && opts.primary.length);
+  }
+  // Same option sets the server sends, used if a cap reply arrives without them.
+  function defaultCapOptions(scope) {
+    var join = { id: 'free_account', label: 'Join the People — free (14 a week)', url: '/?comment_signin=1&intent=join' };
+    var member = { id: 'member', label: BASE_MEMBERSHIP_LABEL + ' — $20/yr (35 a week)', url: '/me?intent=member' };
+    var ultra = { id: 'ultra', label: ULTRA_MEMBERSHIP_LABEL + ' · Ultra — $50/yr (700 credits a month)', url: '/me?intent=ultra' };
+    var packs = { id: 'packs', label: 'Credit packs', url: scope === 'guest' ? '/me?intent=packs#pdx-me-compass-packs' : '/me.html#pdx-me-compass-packs' };
+    if (scope === 'guest') return { primary: [join, member, ultra], secondary: packs };
+    if (scope === 'account') return { primary: [member, ultra], secondary: packs };
+    if (scope === 'member') return { primary: [ultra], secondary: packs };
+    return null;
   }
 
   function renderGuestCapCard(res) {
@@ -2721,13 +2793,14 @@
           : 'Enjoying Compass? Join the People';
     var body = doc.createElement('p');
     body.className = 'pdx-co-guest-cap-body';
-    var period = meta.period === 'monthly' ? 'monthly' : (meta.period === 'pack_daily_ceiling' ? 'pack_daily_ceiling' : 'daily');
+    var weeklyScope = scope === 'account' || scope === 'member';
+    var period = meta.period === 'monthly' ? 'monthly' : (meta.period === 'pack_daily_ceiling' ? 'pack_daily_ceiling' : (weeklyScope || meta.period === 'weekly') ? 'weekly' : 'daily');
     var limit = Number(meta.limit);
     var unitWord = (meta.unit === 'credits' || scope === 'ultra') ? 'credits' : (limit === 1 ? 'AI reply' : 'AI replies');
     var usedLine = period === 'pack_daily_ceiling'
       ? 'You\'ve reached today\'s safety ceiling for top-off pack credits (' + (Number.isFinite(limit) && limit > 0 ? limit : 200) + ' credits/day). '
       : (Number.isFinite(limit) && limit > 0
-        ? 'You\'ve used ' + (period === 'monthly' ? 'this month\'s ' : 'today\'s ') +
+        ? 'You\'ve used ' + (period === 'monthly' ? 'this month\'s ' : period === 'weekly' ? 'this week\'s ' : 'today\'s ') +
           (scope === 'ultra' ? ULTRA_MEMBERSHIP_DESCRIPTOR + ' allowance ('
             : scope === 'member' ? BASE_MEMBERSHIP_LABEL + ' allowance ('
             : scope === 'account' ? 'free account allowance ('
@@ -2738,9 +2811,11 @@
     } else if (scope === 'member') {
       body.textContent = usedLine + 'PolitiDex stays free to browse. Upgrade to ' + ULTRA_MEMBERSHIP_DESCRIPTOR + ' ($50/yr: 700 credits/month, 100/day) or add non-expiring credit top-off packs. ' + COMPASS_CREDIT_DISCLOSURE;
     } else if (scope === 'account') {
-      body.textContent = usedLine + 'PolitiDex is free to browse, always. ' + BASE_MEMBERSHIP_LABEL + ' ($20/yr: 25/day, 100/mo), ' + ULTRA_MEMBERSHIP_DESCRIPTOR + ' ($50/yr: 700 credits/mo), or credit top-off packs unlock more Compass. ' + COMPASS_CREDIT_DISCLOSURE;
+      body.textContent = usedLine + 'PolitiDex is free to browse, always. ' + BASE_MEMBERSHIP_LABEL + ' ($20/yr: 35 credits a week, unused credits carry over one week, up to 70), ' + ULTRA_MEMBERSHIP_DESCRIPTOR + ' ($50/yr: 700 credits/mo), or credit top-off packs unlock more Compass. ' + COMPASS_CREDIT_DISCLOSURE;
+    } else if (meta.period === 'guest_join') {
+      body.textContent = "You've used your guest answers. If you want more, Join the People is the way: it's free and gives you 14 credits a week, and unused credits carry over one week. Pick an option below to sign up. Two guest answers are saved for signing up and saving your stance. " + COMPASS_CREDIT_DISCLOSURE;
     } else {
-      body.textContent = usedLine + 'You are using Compass as a guest. PolitiDex is free to browse, always. Sign in by joining the People (free) to unlock more daily and monthly Compass replies: 20 AI replies a day and 60 a month.';
+      body.textContent = "You've used all 20 of your guest answers this month. PolitiDex is free to browse, always. Join the People (free) to get 14 credits a week, and unused credits carry over one week (up to 28). " + COMPASS_CREDIT_DISCLOSURE;
     }
     card.appendChild(title);
     card.appendChild(body);
@@ -2757,15 +2832,52 @@
     }
     var row = doc.createElement('div');
     row.className = 'pdx-co-guest-cap-actions';
-    var a = doc.createElement('a');
-    a.className = 'pdx-co-btn pdx-co-btn-gold pdx-co-btn-sm pdx-co-guest-cap-cta';
-    a.href = safeGuestCapUrl(meta.ctaUrl || res.ctaUrl || (scope === 'ultra' ? '/me.html#pdx-me-compass-packs' : GUEST_CAP_CTA_URL));
-    var defaultCta = scope === 'ultra' ? 'Buy Credit Packs'
-      : scope === 'member' ? 'Upgrade to ' + ULTRA_MEMBERSHIP_LABEL + ' or Buy Credits'
-      : scope === 'account' ? 'See ' + BASE_MEMBERSHIP_LABEL + ' & Credit Packs'
-      : GUEST_CAP_CTA_LABEL;
-    a.textContent = String(meta.ctaLabel || res.ctaLabel || defaultCta);
-    row.appendChild(a);
+    var opts = (meta.options && typeof meta.options === 'object') ? meta.options
+      : (res && res.options && typeof res.options === 'object') ? res.options
+      : (res && res.join_offer && res.join_offer.options) || null;
+    if (!primaryOptionsPresent(opts) && scope !== 'ultra') opts = defaultCapOptions(scope);
+    var primary = opts && Array.isArray(opts.primary) ? opts.primary : [];
+    if (primary.length) {
+      row.className += ' pdx-co-cap-options';
+      primary.forEach(function (o, i) {
+        if (!o || !o.label) return;
+        var link = doc.createElement('a');
+        link.className = 'pdx-co-btn pdx-co-btn-sm pdx-co-guest-cap-cta' + (i === 0 ? ' pdx-co-btn-gold' : '');
+        link.setAttribute('data-cap-option', String(o.id || ''));
+        if (o.comingSoon) {
+          link.setAttribute('aria-disabled', 'true');
+          link.setAttribute('data-cap-coming-soon', '1');
+          link.textContent = String(o.label) + ' — Coming soon';
+          link.href = '#';
+          link.addEventListener('click', function (ev) { ev.preventDefault(); });
+        } else {
+          link.href = safeGuestCapUrl(o.url);
+          link.textContent = String(o.label);
+          link.addEventListener('click', function () { markGuestJoinFlow(); });
+        }
+        row.appendChild(link);
+      });
+      if (opts.secondary && opts.secondary.label) {
+        var sec = doc.createElement('a');
+        sec.className = 'pdx-co-cap-packs-link';
+        sec.setAttribute('data-cap-option', 'packs');
+        sec.href = safeGuestCapUrl(opts.secondary.url);
+        sec.textContent = String(opts.secondary.label);
+        sec.style.fontSize = '0.8em';
+        sec.addEventListener('click', function () { markGuestJoinFlow(); });
+        row.appendChild(sec);
+      }
+    } else {
+      var a = doc.createElement('a');
+      a.className = 'pdx-co-btn pdx-co-btn-gold pdx-co-btn-sm pdx-co-guest-cap-cta';
+      a.href = safeGuestCapUrl(meta.ctaUrl || res.ctaUrl || (scope === 'ultra' ? '/me.html#pdx-me-compass-packs' : GUEST_CAP_CTA_URL));
+      var defaultCta = scope === 'ultra' ? 'Buy Credit Packs'
+        : scope === 'member' ? 'Upgrade to ' + ULTRA_MEMBERSHIP_LABEL + ' or Buy Credits'
+        : scope === 'account' ? 'See ' + BASE_MEMBERSHIP_LABEL + ' & Credit Packs'
+        : GUEST_CAP_CTA_LABEL;
+      a.textContent = String(meta.ctaLabel || res.ctaLabel || defaultCta);
+      row.appendChild(a);
+    }
     var dismiss = doc.createElement('button');
     dismiss.type = 'button';
     dismiss.className = 'pdx-co-btn pdx-co-btn-sm pdx-co-btn-quiet pdx-co-guest-cap-dismiss';
@@ -2773,6 +2885,7 @@
     dismiss.addEventListener('click', function () { if (card.parentNode) card.parentNode.removeChild(card); });
     row.appendChild(dismiss);
     card.appendChild(row);
+    if (primary.length) refreshUltraCheckout(card);
     ui.log.appendChild(card);
     ui.log.scrollTop = ui.log.scrollHeight;
     return card;
@@ -2797,6 +2910,14 @@
           limit: Number(taste.daily.limit) || 0,
           monthUsed: taste.monthly ? Number(taste.monthly.used) || 0 : null,
           monthLimit: taste.monthly ? Number(taste.monthly.limit) || 0 : 0,
+          weekly: taste.weekly && typeof taste.weekly === 'object' ? {
+            allowance: Number(taste.weekly.allowance) || 0,
+            carriedOver: Number(taste.weekly.carriedOver) || 0,
+            bank: Number(taste.weekly.bank) || 0,
+            used: Number(taste.weekly.used) || 0,
+            left: Math.max(0, Number(taste.weekly.left) || 0),
+            resetAt: taste.weekly.resetAt || ''
+          } : null,
           packCredits: Number(taste.packCredits) || 0,
           packDailyUsed: Number(taste.packDailyUsed) || 0,
           packDailyCeiling: Number(taste.packDailyCeiling) || 200,
@@ -2890,15 +3011,19 @@
     }
     try { handleCompassStanceDraft(res); } catch (eDraft) {}
     try { addIssueOfferToReply(res); } catch (eOffer) {}
+    var joinOffer = res && res.guest_join_offer && res.join_offer ? res.join_offer : null;
     if (res.reply) {
       appendMessage('compass', res.reply);
       if (keepCompact) setGlimpse('Compass: ' + res.reply, 'reply');
       try { blinkEye(); } catch (e) {}
       if (!guidedPlan) {
-        speak(res.reply, spoken ? afterSpokenReply : null);
-        if (!spoken) afterSpokenReply();
+        speak(res.reply, spoken ? function () { afterSpokenReply(); showGuestJoinOffer(joinOffer, spoken); } : null);
+        if (!spoken) { afterSpokenReply(); showGuestJoinOffer(joinOffer, spoken); }
+      } else {
+        showGuestJoinOffer(joinOffer, spoken);
       }
     } else {
+      showGuestJoinOffer(joinOffer, spoken);
       setState('idle');
     }
     if (guidedPlan) {
@@ -6593,7 +6718,8 @@
     var tierScope = tasteMeter ? meterTaste.scope : viewerScope;
     var isUltra = tierScope === 'ultra';
     var packCredits = tasteMeter ? Math.max(0, Number(meterTaste.packCredits) || 0) : 0;
-    var unitLabel = isUltra ? 'credits' : 'AI replies';
+    var weeklyMeter = !!(tasteMeter && meterTaste.weekly && meterTaste.weekly.allowance > 0);
+    var unitLabel = (isUltra || weeklyMeter) ? 'credits' : 'AI replies';
     var monthUsedUp = !!(tasteMeter && ((meterTaste.monthLimit > 0 && meterTaste.monthUsed != null && meterTaste.monthUsed >= meterTaste.monthLimit) || (meterTaste.capped && meterTaste.period === 'monthly')));
     var dayRemaining = tasteMeter ? Math.max(0, meterTaste.limit - meterTaste.used) : null;
     var monthRemaining = (tasteMeter && meterTaste.monthLimit > 0 && meterTaste.monthUsed != null) ? Math.max(0, meterTaste.monthLimit - meterTaste.monthUsed) : null;
@@ -6608,15 +6734,18 @@
       left = 0;
     }
     var status = (left <= 0 && packCredits <= 0)
-      ? (monthUsedUp ? 'Used up for this month' : 'Used up for today')
+      ? (monthUsedUp ? 'Used up for this month' : weeklyMeter ? 'Used up for this week' : 'Used up for today')
       : (effectiveLeft === 0 && packCredits > 0)
         ? 'Using top-off pack credits (' + packCredits + ' left)'
         : left <= 25 ? 'Getting close' : 'Plenty left';
     if (tierScope === 'ultra') status += ' · ' + ULTRA_MEMBERSHIP_DESCRIPTOR + ': 100 credits/day, 700/month';
-    else if (tierScope === 'member') status += ' · ' + BASE_MEMBERSHIP_LABEL + ': 25 replies a day, 100 a month';
-    else if (tierScope === 'account') status += ' · Free account: 20 AI replies a day, 60 a month';
-    else if (tierScope === 'guest') status += ' · Guest: 10 AI replies a day, 30 a month';
-    if (ui.profileQuotaTxt) {
+    else if (tierScope === 'member') status += ' · ' + BASE_MEMBERSHIP_LABEL + ': 35 credits a week, unused carry over one week (up to 70)';
+    else if (tierScope === 'account') status += ' · Free account: 14 credits a week, unused carry over one week (up to 28)';
+    else if (tierScope === 'guest') status += ' · Guest: 20 AI answers a month, no daily cap';
+    if (ui.profileQuotaTxt && weeklyMeter) {
+      var wk = meterTaste.weekly;
+      ui.profileQuotaTxt.textContent = wk.left + ' of ' + wk.allowance + ' this week, ' + wk.carriedOver + ' carried over';
+    } else if (ui.profileQuotaTxt) {
       if (isUltra && effectiveLeft != null) {
         ui.profileQuotaTxt.textContent = (effectiveLeft + packCredits) + ' credits left';
       } else if (packCredits > 0 && effectiveLeft != null) {
@@ -6631,14 +6760,16 @@
     if (statusEl) statusEl.textContent = status;
     var discEl = ui.profile.querySelector('.pdx-co-profile-quota-disclosure');
     if (discEl) {
-      var showDisc = isUltra || packCredits > 0;
+      var showDisc = isUltra || weeklyMeter || tierScope === 'account' || tierScope === 'member' || packCredits > 0;
       discEl.hidden = !showDisc;
       discEl.textContent = showDisc ? COMPASS_CREDIT_DISCLOSURE : '';
     }
     var detailEl = ui.profile.querySelector('.pdx-co-profile-quota-detail');
     if (detailEl) {
       if (tasteMeter) {
-        var dTxt = meterTaste.used + ' of ' + meterTaste.limit + ' ' + unitLabel + ' used today.';
+        var dTxt = weeklyMeter
+          ? meterTaste.weekly.used + ' of ' + meterTaste.weekly.bank + ' credits used this week (' + meterTaste.weekly.allowance + ' this week + ' + meterTaste.weekly.carriedOver + ' carried over from last week). Resets Monday 12:00 AM MT.'
+          : meterTaste.used + ' of ' + meterTaste.limit + ' ' + unitLabel + (tierScope === 'guest' ? ' used this month.' : ' used today.');
         if (meterTaste.monthLimit > 0 && meterTaste.monthUsed != null) {
           dTxt += ' ' + meterTaste.monthUsed + ' of ' + meterTaste.monthLimit + ' used this month.';
         }
@@ -6646,7 +6777,7 @@
           dTxt += ' ' + packCredits + ' non-expiring pack credits available (up to ' + (meterTaste.packDailyCeiling || 200) + '/day).';
         }
         dTxt += ' Only real answers to your questions count.';
-        if (isUltra || packCredits > 0) dTxt += ' ' + COMPASS_CREDIT_DISCLOSURE;
+        if (isUltra || weeklyMeter || packCredits > 0) dTxt += ' ' + COMPASS_CREDIT_DISCLOSURE;
         detailEl.textContent = dTxt;
       } else {
         detailEl.textContent = 'Ask Compass a question to load your current allowance. Only real answers to your questions count.';
@@ -11357,18 +11488,21 @@
     var scope = capScopeOf(res, meta);
     var monthly = meta.period === 'monthly';
     if (meta.period === 'pack_daily_ceiling') {
-      return "You've reached today's safety ceiling for top-off pack credits. Your remaining credits never expire and open up again tomorrow, and everything on PolitiDex stays free to browse.";
+      return "You've reached today's pack credit limit. Your credits open up again tomorrow.";
     }
     if (scope === 'ultra') {
-      return "You've used " + (monthly ? "this month's" : "today's") + " Grand Jury Ultra allowance. You can add a non-expiring credit top-off pack to keep talking right away. " + COMPASS_CREDIT_DISCLOSURE + " Everything on PolitiDex stays free to browse.";
+      return "You've used " + (monthly ? "this month's" : "today's") + " Grand Jury credits. You can add a credit pack to keep going.";
     }
     if (scope === 'member') {
-      return "You've used " + (monthly ? "this month's" : "today's") + " " + BASE_MEMBERSHIP_LABEL + " questions. You can upgrade to Grand Jury Ultra membership for 700 credits a month or add a non-expiring credit pack. " + COMPASS_CREDIT_DISCLOSURE + " Everything on PolitiDex stays free to browse.";
+      return "You've used " + (monthly ? "this month's" : "this week's") + " " + BASE_MEMBERSHIP_LABEL + " credits. You can upgrade to Grand Jury or add a credit pack.";
     }
     if (scope === 'account') {
-      return "You've used " + (monthly ? "this month's" : "today's") + " free account questions. " + BASE_MEMBERSHIP_LABEL + ", Grand Jury Ultra membership, or non-expiring credit packs unlock more Compass replies. " + COMPASS_CREDIT_DISCLOSURE + " Everything on PolitiDex stays free to browse.";
+      return "You've used " + (monthly ? "this month's" : "this week's") + " free credits. You can get " + BASE_MEMBERSHIP_LABEL + ", Grand Jury, or a credit pack for more.";
     }
-    return "You've used " + (monthly ? "this month's" : "today's") + " free guest questions. You're browsing as a guest. Sign in by joining the People, it's free, and that unlocks 20 AI replies a day and 60 a month so you can keep talking with me.";
+    if (meta.period === 'guest_join') {
+      return "You've used your guest answers. Join the People, it's free, to get more.";
+    }
+    return "You've used all your guest answers this month. Join the People, it's free, to keep talking with me.";
   }
 
   /* Play a scripted clip. cb: { onStart, onEnd(reason), onBlocked, onProgress(frac) } */

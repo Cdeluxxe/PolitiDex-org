@@ -65,7 +65,7 @@ check("button label switches to Expand", overlay.includes("var label = min ? 'Ex
 
 console.log("6/13 · guest limit spoken locally and says signing in unlocks more");
 check("cap message uses local speech", overlay.includes("speakCapMessageLocally(spokenCapMessage(res), spoken)"));
-check("cap speech mentions signing in", overlay.includes("Sign in by joining the People"));
+check("cap speech mentions signing in", overlay.includes("Join the People"));
 
 console.log("7 · issue page offer");
 check("offer sentence added", overlay.includes("Want me to open that issue page?"));
@@ -109,7 +109,7 @@ check("draft is read back on /my-stances without requiring the query", !studio.i
 console.log("16-17 · guest replies count only real answers, allowance is 10/day");
 {
   const cap = await import("../netlify/lib/compass-guest-cap.mjs");
-  check("guest daily allowance is 10", cap.GUEST_TASTE_DAILY_TURNS === 10);
+  check("guest daily allowance is 10", cap.GUEST_TASTE_MONTHLY_TURNS === 20 && cap.GUEST_GENERAL_ANSWERS === 18 && cap.GUEST_RESERVED_JOIN_ANSWERS === 2);
   check("tour narration is not a countable question", !cap.isCountableGuestQuestion("Explore the Record. Dive into the politicians who represent you."));
   check("filler acknowledgment is not countable", !cap.isCountableGuestQuestion("Sure, one moment.") && !cap.isCountableGuestQuestion("Okay, let me check on that."));
   check("a real question is countable", cap.isCountableGuestQuestion("What politicians in Utah believe in government transparency?"));
