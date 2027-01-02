@@ -320,14 +320,14 @@ m.writeOnly === null && !m.muteVoiceAnywhere, JSON.stringify(m));
       const d = document.getElementById("pdx-compass-dockctl");
       const chat = document.querySelector("#pdx-compass-overlay .pdx-co-chat");
       const r = d ? d.getBoundingClientRect() : null;
-      return { path: location.pathname, dockVisible: !!(d && !d.hidden && r.width > 0 && getComputedStyle(d).display !== "none"), btns: d ? Array.from(d.querySelectorAll("button")).map((b) => b.getAttribute("data-dock")) : [], chatOpen: !!(chat && !chat.hidden) };
+      return { path: location.pathname, dockVisible: !!(d && !d.hidden && r.width > 0 && getComputedStyle(d).display !== "none"), btns: d ? Array.from(d.querySelectorAll("button")).map((b) => b.getAttribute("data-dock")) : [], chatOpen: !!(chat && !chat.hidden), minimized: !!(chat && chat.classList.contains("pdx-co-sheet-minimized")), height: chat ? Math.round(chat.getBoundingClientRect().height) : 0, expand: !!(chat && Array.from(chat.querySelectorAll(".pdx-co-minimize")).some((b) => b.getAttribute("aria-label") === "Expand Compass" && b.getBoundingClientRect().width > 0)) };
     });
     const homeMin = await dockState();
     await p.goto(base + "/p/jon-ossoff", { waitUntil: "domcontentloaded" });
     await p.waitForTimeout(3200);
     const profMin = await dockState();
-    check("Fix #7 modal: minimized Compass shows the 4-button dock (mic, end session, playback pause/resume, tuck) on the homepage after Minimize",
-      homeMin.dockVisible && !homeMin.chatOpen && JSON.stringify(homeMin.btns) === JSON.stringify(["mic", "pause", "playback", "tuck"]), JSON.stringify(homeMin));
+    check("Fix #7 modal: minimized Compass shows the compact bottom panel with an Expand button on the homepage after Minimize",
+      homeMin.chatOpen && homeMin.minimized && homeMin.height > 0 && homeMin.height <= 240 && homeMin.expand, JSON.stringify(homeMin));
     check("Fix #7 modal: minimized dock persists after navigating to a politician profile (chat stays minimized)",
       profMin.dockVisible && !profMin.chatOpen && JSON.stringify(profMin.btns) === JSON.stringify(["mic", "pause", "playback", "tuck"]), JSON.stringify(profMin));
     await ctx.close();

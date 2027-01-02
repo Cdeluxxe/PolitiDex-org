@@ -66,8 +66,8 @@ const core = R("netlify/lib/stance-guide-agent-core.mjs");
 const historyHandOffs = [
   'directAnswerTurn(effectiveTypedMessage, null, budgetEval, deps, body?.history)',
   'resolveEntityJumpTurn(effectiveTypedMessage, null, budgetEval, deps, body?.history)',
-  'directAnswerTurn(userText, transcript, budgetEval, deps, body?.history)',
-  'resolveEntityJumpTurn(userText, transcript, budgetEval, deps, body?.history)',
+  'directAnswerTurn(effectiveVoiceMessage, transcript, budgetEval, deps, body?.history)',
+  'resolveEntityJumpTurn(effectiveVoiceMessage, transcript, budgetEval, deps, body?.history)',
 ];
 check("agent core checks bill-choice follow-ups with chat history", core.includes("resolveCompassBillChoiceFollowup(text, history")
   && (core.match(/deps, body\?\.history\)/g) || []).length === 4

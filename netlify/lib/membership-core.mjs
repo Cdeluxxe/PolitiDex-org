@@ -54,6 +54,22 @@
 // handlers with no database and no network.
 
 import crypto from "node:crypto";
+import {
+  BASE_MEMBERSHIP_LABEL,
+  ULTRA_MEMBERSHIP_LABEL,
+  ULTRA_MEMBERSHIP_DESCRIPTOR,
+  COMPASS_CREDIT_PACKS,
+  COMPASS_CREDIT_DISCLOSURE,
+} from "./compass-guest-cap.mjs";
+
+export {
+  BASE_MEMBERSHIP_LABEL,
+  ULTRA_MEMBERSHIP_LABEL,
+  ULTRA_MEMBERSHIP_DESCRIPTOR,
+  COMPASS_CREDIT_PACKS,
+  COMPASS_CREDIT_DISCLOSURE,
+};
+export const ULTRA_PRICE_LABEL = "$50 a year";
 
 export const PRICE_LABEL = "$20 a year";
 export const DAILY_COMMENTS = 3;
@@ -113,6 +129,35 @@ export async function memberFor(deps, user) {
     return isMember(row, deps.now ? deps.now() : new Date());
   } catch {
     return false;
+  }
+}
+
+// Which Compass/Membership tier an active row grants: 'ultra' ($50/yr Grand Jury),
+// 'member' ($20/yr Base Membership), or 'account' (free signed-in account).
+export function membershipTier(row, now = new Date()) {
+  if (!isMember(row, now)) return "account";
+  return row && row.tier === "ultra" ? "ultra" : "member";
+}
+
+export async function tierFor(deps, user) {
+  if (!deps || typeof deps.findMembership !== "function") return "account";
+  if (!user || user.isAnonymous || !user.uid) return "account";
+  try {
+    const row = await deps.findMembership(accountHash(user.uid));
+    return membershipTier(row, deps.now ? deps.now() : new Date());
+  } catch {
+    return "account";
+  }
+}
+
+export async function compassCreditsFor(deps, user) {
+  if (!deps || typeof deps.findCompassCredits !== "function") return 0;
+  if (!user || user.isAnonymous || !user.uid) return 0;
+  try {
+    const n = Number(await deps.findCompassCredits(accountHash(user.uid)));
+    return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+  } catch {
+    return 0;
   }
 }
 
@@ -207,14 +252,24 @@ export async function handleMembership(req, deps) {
   const signedIn = !!(user && !user.isAnonymous && user.uid);
 
   if (method === "GET") {
-    const member = signedIn ? await memberFor(deps, user) : false;
-    if (!signedIn) return json({ signedIn, member });
-    // THE ONE-TIME CHECK, for /me's second control: the caller's own starts
-    // left, whether its check is already done, and whether checkout is on.
+    const tier = signedIn ? await tierFor(deps, user) : "guest";
+    const member = tier === "member" || tier === "ultra";
+    if (!signedIn) {
+      // Signed-out readers still learn whether Grand Jury checkout is live, so
+      // Compass cap cards can show "Coming soon" instead of a dead upgrade.
+      const pub = (await deps.config()) || {};
+      return json({ signedIn, member, ultraCheckout: ultraConfigured(pub) });
+    }
+    // Caller's own membership tier, Compass credit pack balance, checkout availability,
+    // and one-time verification check state for /me.
     const cfg = (await deps.config()) || {};
     return json({
       signedIn,
       member,
+      tier,
+      compassCredits: await compassCreditsFor(deps, user),
+      ultraCheckout: ultraConfigured(cfg),
+      packCheckout: packCheckoutStatus(cfg),
       verified: await verifiedFor(deps, user),
       verifyTries: await verifyTriesFor(deps, user),
       verifyCheckout: verifyConfigured(cfg),
@@ -222,10 +277,13 @@ export async function handleMembership(req, deps) {
   }
   if (method !== "POST") return json({ error: "Method not allowed" }, 405);
 
-  // { kind: "verify" } asks for the one-time check; anything else is the year.
+  // { kind: "verify" } -> $3 one-time ID check; { kind: "ultra" } -> $50/yr Grand Jury · Ultra;
+  // { kind: "credit_pack", pack } -> one-time Compass credit pack; default -> $20/yr Base Membership.
   let body = {};
   try { body = (await req.json()) || {}; } catch { body = {}; }
   if (body && body.kind === "verify") return verifyCheckout(req, deps, user, signedIn, body);
+  if (body && body.kind === "ultra") return ultraSubscriptionCheckout(req, deps, user, signedIn);
+  if (body && body.kind === "credit_pack") return creditPackCheckout(req, deps, user, signedIn, body);
 
   if (!signedIn) return json({ error: ME_COPY.signedOut, code: "signed_out" }, 403);
   if (deps.limit) {
@@ -289,7 +347,7 @@ function periodEnd(sub) {
 }
 
 // What an event would write, or { write: false, reason }. Pure.
-export function decide(event, priceId) {
+export function decide(event, priceId, ultraPriceId = "") {
   if (!event || typeof event !== "object" || !SUBSCRIPTION_EVENTS.includes(event.type)) {
     return { write: false, reason: "ignored_event" };
   }
@@ -297,7 +355,10 @@ export function decide(event, priceId) {
   if (!sub || typeof sub !== "object" || typeof sub.id !== "string" || !sub.id) {
     return { write: false, reason: "malformed" };
   }
-  if (!priceMatches(sub, priceId)) return { write: false, reason: "wrong_price" };
+  let tier = "";
+  if (ultraPriceId && ultraPriceId !== priceId && priceMatches(sub, ultraPriceId)) tier = "ultra";
+  else if (priceId && priceMatches(sub, priceId)) tier = "member";
+  else return { write: false, reason: "wrong_price" };
   const hash = sub.metadata && sub.metadata.account;
   if (!isAccountHash(hash)) return { write: false, reason: "no_account" };
   let status = "";
@@ -310,6 +371,7 @@ export function decide(event, priceId) {
     row: {
       accountHash: hash,
       status,
+      tier,
       subscriptionId: sub.id,
       currentPeriodEnd: periodEnd(sub),
       lastEventAt: new Date((Number.isFinite(at) && at > 0 ? at : 0) * 1000),
@@ -329,7 +391,10 @@ export async function handleWebhook(req, deps) {
   const now = deps.now ? deps.now() : new Date();
 
   // Unsigned, badly signed, stale, or no secret configured: refuse before parsing.
-  if (!cfg.webhookSecret || (!cfg.priceId && !cfg.verifyPriceId)) return json({ error: "unauthorized" }, 401);
+  const anyPackPrice = !!(cfg.creditPriceIds && Object.values(cfg.creditPriceIds).some(Boolean));
+  if (!cfg.webhookSecret || (!cfg.priceId && !cfg.ultraPriceId && !cfg.verifyPriceId && !anyPackPrice)) {
+    return json({ error: "unauthorized" }, 401);
+  }
   if (!stripeSignatureOk(cfg.webhookSecret, raw, req.headers.get("stripe-signature"), Math.floor(now.getTime() / 1000))) {
     return json({ error: "unauthorized" }, 400);
   }
@@ -337,13 +402,15 @@ export async function handleWebhook(req, deps) {
   let event;
   try { event = JSON.parse(raw); } catch { return json({ received: true, written: false, reason: "malformed" }); }
 
-  // A paid one-time check grants starts and NOTHING else: it never moves the
-  // membership flag and never writes residency.
+  // One-time Checkout completions: either a Compass credit top-off pack OR the
+  // $3 ID-and-address check. Neither ever moves the membership flag or residency.
   if (event && typeof event === "object" && VERIFY_EVENTS.includes(event.type)) {
+    const purpose = event.data && event.data.object && event.data.object.metadata && event.data.object.metadata.purpose;
+    if (purpose === "compass_credits") return creditPackWebhook(event, cfg, deps);
     return verifyWebhook(event, cfg, deps);
   }
 
-  const d = decide(event, cfg.priceId);
+  const d = decide(event, cfg.priceId, cfg.ultraPriceId || "");
   if (!d.write) return json({ received: true, written: false, reason: d.reason });
 
   const existing = await deps.findMembership(d.row.accountHash);
@@ -514,4 +581,196 @@ async function verifyWebhook(event, cfg, deps) {
   const fresh = await deps.grantVerifyCredit(d.row);
   if (!fresh) return json({ received: true, written: false, reason: "duplicate" });
   return json({ received: true, written: true, starts: d.row.starts });
+}
+
+
+// ─────────────────────────────────────────────────────────────────────────────
+// GRAND JURY · ULTRA MEMBERSHIP ($50/yr) & COMPASS CREDIT TOP-OFF PACKS
+// ─────────────────────────────────────────────────────────────────────────────
+export const ULTRA_COPY = {
+  signedOut: "Sign in to join " + ULTRA_MEMBERSHIP_DESCRIPTOR + ".",
+  active: "You are already on " + ULTRA_MEMBERSHIP_DESCRIPTOR + ".",
+  unavailable: ULTRA_MEMBERSHIP_DESCRIPTOR + " checkout is coming soon.",
+};
+
+export const PACK_COPY = {
+  signedOut: "Sign in to buy Compass credit packs.",
+  invalidPack: "Please choose a valid Compass credit pack (250, 500, or 1,200 credits).",
+  unavailable: "Compass credit pack checkout is coming soon.",
+};
+
+export function ultraConfigured(cfg) {
+  return !!(
+    cfg &&
+    cfg.secretKey &&
+    cfg.ultraPriceId &&
+    cfg.ultraPriceId !== cfg.priceId &&
+    cfg.ultraPriceId !== cfg.verifyPriceId
+  );
+}
+
+export function packPriceIdFor(cfg, packId) {
+  if (!cfg || !cfg.secretKey || !cfg.creditPriceIds || !COMPASS_CREDIT_PACKS[packId]) return "";
+  const pid = String(cfg.creditPriceIds[packId] || "").trim();
+  if (!pid) return "";
+  if (pid === cfg.priceId || pid === cfg.ultraPriceId || pid === cfg.verifyPriceId) return "";
+  // Ensure distinct Stripe price IDs across packs so a webhook always maps unambiguously.
+  for (const [k, v] of Object.entries(cfg.creditPriceIds)) {
+    if (k !== packId && String(v || "").trim() === pid) return "";
+  }
+  return pid;
+}
+
+export function packCheckoutStatus(cfg) {
+  return {
+    pack_250: Boolean(packPriceIdFor(cfg, "pack_250")),
+    pack_500: Boolean(packPriceIdFor(cfg, "pack_500")),
+    pack_1200: Boolean(packPriceIdFor(cfg, "pack_1200")),
+  };
+}
+
+async function ultraSubscriptionCheckout(req, deps, user, signedIn) {
+  if (!signedIn) return json({ error: ULTRA_COPY.signedOut, code: "signed_out" }, 403);
+  if (deps.limit) {
+    const limited = await deps.limit(req, user);
+    if (limited) return limited;
+  }
+  const currentTier = await tierFor(deps, user);
+  if (currentTier === "ultra") {
+    return json({ member: true, tier: "ultra", message: ULTRA_COPY.active }, 200);
+  }
+  const cfg = (await deps.config()) || {};
+  if (!ultraConfigured(cfg)) {
+    return json({ error: ULTRA_COPY.unavailable, code: "ultra_checkout_unavailable" }, 503);
+  }
+  const hash = accountHash(user.uid);
+  const origin = String(deps.origin(req) || "").replace(/\/+$/, "");
+  const params = {
+    mode: "subscription",
+    allow_promotion_codes: "true",
+    payment_method_collection: "if_required",
+    "line_items[0][price]": cfg.ultraPriceId,
+    "line_items[0][quantity]": "1",
+    success_url: `${origin}/me?membership=returned&plan=ultra`,
+    cancel_url: `${origin}/me?membership=cancelled`,
+    client_reference_id: hash,
+    "metadata[account]": hash,
+    "metadata[tier]": "ultra",
+    "subscription_data[metadata][account]": hash,
+    "subscription_data[metadata][tier]": "ultra",
+  };
+  let res;
+  try { res = await deps.createCheckout(params, cfg.secretKey); } catch { res = null; }
+  const url = res && res.ok && res.data && res.data.url;
+  if (typeof url !== "string" || !/^https:\/\//.test(url)) {
+    return json({ error: ULTRA_COPY.unavailable, code: "ultra_checkout_unavailable" }, 502);
+  }
+  return json({ url }, 200);
+}
+
+async function creditPackCheckout(req, deps, user, signedIn, body) {
+  if (!signedIn) return json({ error: PACK_COPY.signedOut, code: "signed_out" }, 403);
+  if (deps.limit) {
+    const limited = await deps.limit(req, user);
+    if (limited) return limited;
+  }
+  const packId = String((body && body.pack) || "").trim();
+  const pack = COMPASS_CREDIT_PACKS[packId];
+  if (!pack) {
+    return json({ error: PACK_COPY.invalidPack, code: "invalid_pack" }, 400);
+  }
+  const cfg = (await deps.config()) || {};
+  const priceId = packPriceIdFor(cfg, packId);
+  if (!priceId) {
+    return json({ error: PACK_COPY.unavailable, code: "pack_checkout_unavailable" }, 503);
+  }
+  const hash = accountHash(user.uid);
+  const origin = String(deps.origin(req) || "").replace(/\/+$/, "");
+  const params = {
+    mode: "payment",
+    "line_items[0][price]": priceId,
+    "line_items[0][quantity]": "1",
+    success_url: `${origin}/me?credits=paid`,
+    cancel_url: `${origin}/me?credits=cancelled`,
+    client_reference_id: hash,
+    "metadata[account]": hash,
+    "metadata[purpose]": "compass_credits",
+    "metadata[pack]": packId,
+  };
+  let res;
+  try { res = await deps.createCheckout(params, cfg.secretKey); } catch { res = null; }
+  const url = res && res.ok && res.data && res.data.url;
+  if (typeof url !== "string" || !/^https:\/\//.test(url)) {
+    return json({ error: PACK_COPY.unavailable, code: "pack_checkout_unavailable" }, 502);
+  }
+  return json({ url }, 200);
+}
+
+// Pure decision for a Compass credit pack webhook event. The credit count is
+// ALWAYS derived from Stripe's own line-item price ID, never from metadata.
+export function decideCreditPack(event, items, cfg) {
+  if (!event || typeof event !== "object" || !VERIFY_EVENTS.includes(event.type)) {
+    return { write: false, reason: "ignored_event" };
+  }
+  const s = event.data && event.data.object;
+  if (!s || typeof s !== "object" || typeof s.id !== "string" || !s.id) {
+    return { write: false, reason: "malformed" };
+  }
+  if (s.mode !== "payment" || s.payment_status !== "paid") {
+    return { write: false, reason: "unpaid" };
+  }
+  const meta = s.metadata || {};
+  if (meta.purpose !== "compass_credits") return { write: false, reason: "wrong_purpose" };
+  const hash = meta.account;
+  if (!isAccountHash(hash)) return { write: false, reason: "no_account" };
+
+  const list = Array.isArray(items) ? items : [];
+  if (list.length !== 1 || !list[0] || !list[0].price || !list[0].price.id || Number(list[0].quantity) !== 1) {
+    return { write: false, reason: "wrong_price" };
+  }
+  const linePriceId = String(list[0].price.id);
+  let matchedPack = null;
+  for (const pack of Object.values(COMPASS_CREDIT_PACKS)) {
+    if (packPriceIdFor(cfg, pack.id) === linePriceId) {
+      matchedPack = pack;
+      break;
+    }
+  }
+  if (!matchedPack) return { write: false, reason: "wrong_price" };
+  return {
+    write: true,
+    row: {
+      accountHash: hash,
+      checkoutId: s.id,
+      eventId: typeof event.id === "string" && event.id ? event.id : null,
+      packId: matchedPack.id,
+      credits: matchedPack.credits,
+    },
+  };
+}
+
+async function creditPackWebhook(event, cfg, deps) {
+  const s = event && event.data && event.data.object;
+  if (!s || typeof s.id !== "string" || !s.id) {
+    return json({ received: true, written: false, reason: "malformed" });
+  }
+  if (s.mode !== "payment" || s.payment_status !== "paid") {
+    return json({ received: true, written: false, reason: "unpaid" });
+  }
+  if (!isAccountHash(s.metadata && s.metadata.account)) {
+    return json({ received: true, written: false, reason: "no_account" });
+  }
+  if (!cfg.secretKey || typeof deps.listLineItems !== "function" || typeof deps.grantCompassCredits !== "function") {
+    return json({ received: false, error: "line items unavailable" }, 500);
+  }
+  let res;
+  try { res = await deps.listLineItems(s.id, cfg.secretKey); } catch { res = null; }
+  if (!res || !res.ok || !res.data || !Array.isArray(res.data.data)) {
+    return json({ received: false, error: "line items unavailable" }, 500);
+  }
+  const d = decideCreditPack(event, res.data.data, cfg);
+  if (!d.write) return json({ received: true, written: false, reason: d.reason });
+  const fresh = await deps.grantCompassCredits(d.row);
+  if (!fresh) return json({ received: true, written: false, reason: "duplicate" });
+  return json({ received: true, written: true, pack: d.row.packId, credits: d.row.credits });
 }

@@ -126,9 +126,12 @@ for (const [q, kind, suggest] of [
 }
 
 console.log("Normal policy Q&A stays with the AI backend");
+{
+  const a = await ask("Take me to where I can set my stances");
+  check('"Take me to where I can set my stances" opens Your Stances without the AI backend', !a.ai && a.route === "/my-stances", JSON.stringify({ ai: a.ai, route: a.route, reply: a.r?.reply }));
+}
 for (const q of [
   "What did Ro Khanna vote on H.R. 8035?",
-  "Take me to where I can set my stances",
   "Tell me about the Laken Riley Act",
   "take me to my profile",
   "show me the bills page",

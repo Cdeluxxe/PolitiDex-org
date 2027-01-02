@@ -405,8 +405,8 @@ const mReq = (method, token) => new Request("https://politidex.fyi/api/membershi
   const g = await (await handleMembership(mReq("GET", UID), already.deps)).json();
   // The caller's own flag, plus its own one-time check state for /me — never an
   // account id, a seat, an email or an amount.
-  eq(JSON.stringify(Object.keys(g).sort()), JSON.stringify(["member", "signedIn", "verified", "verifyCheckout", "verifyTries"]),
-     "GET /api/membership: the caller's own flag and its own check state, nothing else");
+  eq(JSON.stringify(Object.keys(g).sort()), JSON.stringify(["compassCredits", "member", "packCheckout", "signedIn", "tier", "ultraCheckout", "verified", "verifyCheckout", "verifyTries"]),
+     "GET /api/membership: the caller's own tier, credit balance, checkout flags and check state, nothing else");
 }
 {
   const fn = R("netlify/functions/membership.mts") + R("netlify/functions/membership-webhook.mts");
@@ -469,7 +469,7 @@ ok(block.length > 0, "/me carries the membership block");
 const text = (block.replace(/<!--[\s\S]*?-->/g, " ").replace(/<[^>]+>/g, " ") + " " + R("me-membership.js")).replace(/\s+/g, " ");
 ok(/reading stays free for everyone/i.test(text), "/me: reading is free");
 ok(/a verified resident gets 3 comments and 5 poll votes a day on that seat/i.test(text), "/me: 3 comments and 5 poll votes a day on that seat");
-ok(!/\ba month\b|\bmonthly\b/i.test(text), "/me: the block says day, not month");
+ok(/3 comments and 5 poll votes a day/i.test(text) && /14 credits\/week/i.test(text) && /700\/mo/i.test(text), "/me: District Voice caps are daily, while Compass shows weekly and monthly");
 ok(/\$20 a year removes the cap/i.test(text), "/me: $20 a year removes the cap");
 // Dec 17 Membership presentation (approved Dec 18, 2026): the two dense notes
 // became the Free vs Membership table and one footnote, which still says
@@ -477,16 +477,16 @@ ok(/\$20 a year removes the cap/i.test(text), "/me: $20 a year removes the cap")
 ok(/Membership doesn't buy a voice: posting and voting still need the ID and address check for your seat/i.test(text), "/me: membership buys no voice and posting still needs the ID and address check");
 ok(/Everything on PolitiDex is free\. Membership removes the daily limits\./.test(text), "/me: the approved headline");
 ok(/Reading records, comparing reps, bills, scores, Word vs Action, and the Education hub are free for everyone, always\./.test(text), "/me: the approved intro");
-for (const [row, free, mem] of [
-  ["Read every record, bill, and score", "Yes", "Yes"],
-  ["Comments on your district board", "3 a day per seat", "No daily limit"],
-  ["Poll votes", "5 a day per seat", "No daily limit"],
-  ["AI help writing to your rep", "1 draft a day", "Up to 15 a day, 150 per 30 days"],
-  ["ID and address check \\(needed to post\\)", "\\$3 once, 3 tries", "Included"],
+for (const [row, free, mem, ultra] of [
+  ["Read every record, bill, and score", "Yes", "Yes", "Yes"],
+  ["District board comments &amp; poll votes", "3 comments, 5 polls/day", "No daily limit", "No daily limit"],
+  ["AI help writing to your rep", "1 draft a day", "Up to 15/day, 150/30 days", "Up to 15/day, 150/30 days"],
+  ["Compass AI \\(real answers only\\)", "14 credits/week<br><span class=\"pdxmm-cell-note\">Unused carry over one week, up to 28 · 60/mo max · signed out: 20 answers/mo, no daily cap</span>", "35 credits/week<br><span class=\"pdxmm-cell-note\">Unused carry over one week, up to 70 · 150/mo max</span>", "100 credits/day · 700/mo"],
+  ["ID and address check \\(needed to post\\)", "\\$3 once, 3 tries", "Included", "Included"],
 ]) {
-  ok(new RegExp('<th scope="row">' + row + '</th><td>' + free + '</td><td>' + mem + '</td>').test(block), '/me: table row "' + row + '"');
+  ok(new RegExp('<th scope="row">' + row + '</th><td>' + free + '</td><td>' + mem + '</td><td>' + ultra + '</td>').test(block), '/me: table row "' + row + '"');
 }
-ok(/<th scope="col">Free<\/th><th scope="col">Membership \(\$20\/year\)<\/th>/.test(block), "/me: table columns Free | Membership ($20/year)");
+ok(/<th scope="col">Free<\/th>\s*<th scope="col">Membership <span class="pdxmm-col-sub">\$20\/year<\/span><\/th>\s*<th scope="col">Grand Jury <span class="pdxmm-col-sub">Ultra · \$50\/year<\/span><\/th>/.test(block), "/me: table columns Free | Membership ($20/year) | Grand Jury · Ultra ($50/year)");
 ok(/Just need to verify where you live\?/.test(block) && block.indexOf('id="pdx-me-verify-act"') > block.indexOf("Just need to verify where you live?"), "/me: the $3 check sits under its own subsection");
 ok(/Payment goes through Stripe\./.test(block), "/me: the footnote names Stripe");
 ok(!/premium/i.test(text + R("about.html") + R("voice.html")), "no \"premium\" on /me, About or /voice");

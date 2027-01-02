@@ -31,6 +31,15 @@
   'use strict';
   var API = '/api/membership';
   var ROOMS_HREF = '/voice';
+  var BASE_MEMBERSHIP_LABEL = 'Membership';
+  var ULTRA_MEMBERSHIP_LABEL = 'Grand Jury';
+  var ULTRA_MEMBERSHIP_FULL = 'Grand Jury \u00b7 Ultra membership';
+  var CREDIT_DISCLOSURE = 'Voice replies use 2 credits, text replies use 1.';
+  var CREDIT_PACKS = [
+    { id: 'pack_250', credits: 250, price: '$3.30', label: '250 credits' },
+    { id: 'pack_500', credits: 500, price: '$5.50', label: '500 credits' },
+    { id: 'pack_1200', credits: 1200, price: '$11', label: '1,200 credits' }
+  ];
   var COPY = {
     checking: 'Checking membership…',
     signedOut: 'Reading stays free for everyone. Sign in to become a member or to check that you live in your district.',
@@ -43,7 +52,16 @@
     join: 'Become a member — $20 a year',
     rooms: 'See your district rooms',
     joining: 'Opening checkout…',
-    active: 'You are a member. The daily cap is off on every seat you are verified for.',
+    active: 'You are on ' + BASE_MEMBERSHIP_LABEL + ' ($20/year). The daily District Voice cap is off on every seat you are verified for, and Compass gives you 35 credits a week (unused credits carry over one week, up to 70; 150 a month max). ' + CREDIT_DISCLOSURE,
+    activeUltra: 'You are on ' + ULTRA_MEMBERSHIP_FULL + ' ($50/year). The daily District Voice cap is off, and Compass gives you 100 credits a day (700 a month). ' + CREDIT_DISCLOSURE,
+    ultraJoin: 'Join ' + ULTRA_MEMBERSHIP_FULL + ' — $50 a year',
+    ultraUpgrade: 'Upgrade to ' + ULTRA_MEMBERSHIP_FULL + ' — $50 a year',
+    ultraComingSoon: ULTRA_MEMBERSHIP_FULL + ' ($50/yr) — Coming soon',
+    packComingSoon: 'Coming soon',
+    creditsPaid: 'Thanks for your top-off. Your credit pack turns on as soon as Stripe confirms the payment.',
+    creditsCancelled: 'Credit pack checkout was cancelled. Nothing was charged.',
+    creditsUnavailable: 'Credit pack checkout is not available right now.',
+    creditsSignedOut: 'Sign in to join ' + ULTRA_MEMBERSHIP_FULL + ' or add non-expiring Compass credit packs.',
     returned: 'Thanks. Your membership turns on as soon as Stripe confirms the payment.',
     cancelled: 'Checkout was cancelled. Nothing was charged.',
     unavailable: 'Membership checkout is not available right now.',
@@ -110,11 +128,16 @@
 
   var _host = null;
   var _vhost = null;
+  var _chost = null;
   var _v = { verified: false, tries: 0, checkout: false };
   var _vbusy = false;
   var _vstatus = '';
   var _vback = '';   // 'paid' | 'cancelled' — Stripe's return, copy only
-  var _state = { signedIn: false, member: false };
+  var _c = { credits: 0, ultraCheckout: false, packCheckout: { pack_250: false, pack_500: false, pack_1200: false } };
+  var _cbusy = '';
+  var _cstatus = '';
+  var _cback = '';   // 'paid' | 'cancelled' — Stripe's return, copy only
+  var _state = { signedIn: false, member: false, tier: 'free' };
   var _known = false;
   var _busy = false;
   var _status = '';
@@ -128,7 +151,7 @@
     if (!_known) {
       html += '<p class="pdxmm-note" role="status">' + esc(COPY.checking) + '</p>';
     } else if (_state.member) {
-      html += '<p class="pdxmm-active">' + esc(COPY.active) + '</p>';
+      html += '<p class="pdxmm-active">' + esc(_state.tier === 'ultra' ? COPY.activeUltra : COPY.active) + '</p>';
       html += '<p class="pdxmm-note">' + esc(_v.verified ? COPY.verifyDone : COPY.memberUnverified) + '</p>';
     } else if (!_state.signedIn) {
       html += '<p class="pdxmm-line">' + esc(COPY.signedOut) + '</p>';
@@ -143,7 +166,80 @@
     }
     if (_status) html += '<p class="pdxmm-status" role="status">' + esc(_status) + '</p>';
     _host.innerHTML = html;
+    paintCompassPacks();
     paintVerify();
+  }
+
+  function paintCompassPacks() {
+    if (!_chost) return;
+    var html = '';
+    if (_cback === 'paid') html += '<p class="pdxmm-status" role="status">' + esc(COPY.creditsPaid) + '</p>';
+    if (_cback === 'cancelled') html += '<p class="pdxmm-status" role="status">' + esc(COPY.creditsCancelled) + '</p>';
+    if (!_known) {
+      html += '<p class="pdxmm-note" role="status">' + esc(COPY.checking) + '</p>';
+    } else if (!_state.signedIn) {
+      html += '<p class="pdxmm-line">' + esc(COPY.creditsSignedOut) + '</p>';
+    } else {
+      html += '<p class="pdxmm-credit-bal" data-pdxmm-credit-bal="1"><strong>Account credit balance:</strong> ' +
+        esc(String(_c.credits)) + ' ' + (_c.credits === 1 ? 'credit' : 'credits') +
+        ' <span class="pdxmm-cell-note">(' + esc(CREDIT_DISCLOSURE) + ')</span></p>';
+      if (_state.tier !== 'ultra') {
+        if (_c.ultraCheckout) {
+          var uLabel = _state.member ? COPY.ultraUpgrade : COPY.ultraJoin;
+          html += '<button type="button" class="pdxmm-join pdxmm-join--ultra" data-pdxmm-ultra="1"' + (_cbusy === 'ultra' ? ' disabled' : '') + '>' +
+            esc(_cbusy === 'ultra' ? COPY.joining : uLabel) + '</button>';
+        } else {
+          html += '<button type="button" class="pdxmm-join pdxmm-join--soon" data-pdxmm-ultra-soon="1" disabled aria-disabled="true">' +
+            esc(COPY.ultraComingSoon) + '</button>';
+        }
+      }
+      html += '<div class="pdxmm-pack-grid">';
+      for (var i = 0; i < CREDIT_PACKS.length; i++) {
+        var pk = CREDIT_PACKS[i];
+        var ready = !!(_c.packCheckout && _c.packCheckout[pk.id]);
+        html += '<div class="pdxmm-pack-card" data-pdxmm-pack-card="' + esc(pk.id) + '">' +
+          '<div class="pdxmm-pack-title">' + esc(pk.label) + '</div>' +
+          '<div class="pdxmm-pack-price">' + esc(pk.price) + ' · never expires</div>';
+        if (ready) {
+          html += '<button type="button" class="pdxmm-join pdxmm-pack-btn" data-pdxmm-pack="' + esc(pk.id) + '"' + (_cbusy === pk.id ? ' disabled' : '') + '>' +
+            esc(_cbusy === pk.id ? COPY.joining : ('Buy ' + pk.label + ' — ' + pk.price)) + '</button>';
+        } else {
+          html += '<button type="button" class="pdxmm-join pdxmm-join--soon pdxmm-pack-btn" data-pdxmm-pack-soon="' + esc(pk.id) + '" disabled aria-disabled="true">' +
+            esc(COPY.packComingSoon) + '</button>';
+        }
+        html += '</div>';
+      }
+      html += '</div>';
+    }
+    if (_cstatus) html += '<p class="pdxmm-status" role="status">' + esc(_cstatus) + '</p>';
+    _chost.innerHTML = html;
+  }
+
+  function startCompassCheckout(payload, busyKey) {
+    if (_cbusy) return;
+    _cbusy = busyKey; _cstatus = ''; paintCompassPacks();
+    bearer().then(function (t) {
+      if (!t) return { ok: false, status: 403, data: {} };
+      return fetch(API, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },
+        cache: 'no-store',
+        body: JSON.stringify(payload)
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (d) { return { ok: res.ok, status: res.status, data: d || {} }; });
+      });
+    }).catch(function () { return { ok: false, status: 0, data: {} }; }).then(function (res) {
+      _cbusy = '';
+      var url = res.ok && res.data && typeof res.data.url === 'string' ? res.data.url : '';
+      if (/^https:\/\/checkout\.stripe\.com\//.test(url)) {
+        if (window.__pdxNative && window.__pdxNative.isNative()) { window.__pdxNative.openWebsiteMembership(url); return; }
+        window.location.assign(url);
+        return;
+      }
+      if (res.ok && res.data && res.data.member) { _state.member = true; if (res.data.tier) _state.tier = res.data.tier; paint(); return; }
+      _cstatus = (res.data && res.data.error) || COPY.creditsUnavailable;
+      paintCompassPacks();
+    });
   }
 
   // THE ONE-TIME CHECK'S CONTROL, under the year's.
@@ -200,7 +296,15 @@
   // and address check done. It asks state() and repaints on this event; it
   // never calls the API itself.
   function state() {
-    return { known: _known, signedIn: !!_state.signedIn, member: !!_state.member, verified: !!_v.verified, tries: _v.tries };
+    return {
+      known: _known,
+      signedIn: !!_state.signedIn,
+      member: !!_state.member,
+      tier: _state.tier || (_state.member ? 'member' : 'free'),
+      compassCredits: _c.credits || 0,
+      verified: !!_v.verified,
+      tries: _v.tries
+    };
   }
   function announce() {
     try { window.dispatchEvent(new CustomEvent('pdx-membership-change')); } catch (e) {}
@@ -211,11 +315,22 @@
     return call('GET').then(function (res) {
       var d = res.data || {};
       _known = true;
-      _state = { signedIn: !!(res.ok && d.signedIn), member: !!(res.ok && d.member) };
+      var tier = (res.ok && typeof d.tier === 'string') ? d.tier : ((res.ok && d.member) ? 'member' : 'free');
+      _state = { signedIn: !!(res.ok && d.signedIn), member: !!(res.ok && d.member), tier: tier };
       _v = {
         verified: !!(res.ok && d.verified),
         tries: res.ok && Number(d.verifyTries) > 0 ? Math.floor(Number(d.verifyTries)) : 0,
         checkout: !!(res.ok && d.verifyCheckout)
+      };
+      var pkStatus = (res.ok && d.packCheckout && typeof d.packCheckout === 'object') ? d.packCheckout : {};
+      _c = {
+        credits: res.ok && Number(d.compassCredits) > 0 ? Math.floor(Number(d.compassCredits)) : 0,
+        ultraCheckout: !!(res.ok && d.ultraCheckout),
+        packCheckout: {
+          pack_250: !!pkStatus.pack_250,
+          pack_500: !!pkStatus.pack_500,
+          pack_1200: !!pkStatus.pack_1200
+        }
       };
       paint();
       announce();
@@ -240,12 +355,26 @@
     _host = document.getElementById('pdx-me-membership-act');
     if (!_host) return;
     _vhost = document.getElementById('pdx-me-verify-act');
+    _chost = document.getElementById('pdx-me-compass-packs-act');
     try {
       var q = new URLSearchParams(window.location.search).get('membership');
       if (q === 'returned' || q === 'cancelled') _returned = q;
       var vq = new URLSearchParams(window.location.search).get('verify');
       if (vq === 'paid' || vq === 'cancelled') _vback = vq;
+      var cq = new URLSearchParams(window.location.search).get('credits');
+      if (cq === 'paid' || cq === 'cancelled') _cback = cq;
     } catch (e) {}
+    if (_chost) {
+      _chost.addEventListener('click', function (e) {
+        var uBtn = e.target && e.target.closest ? e.target.closest('[data-pdxmm-ultra]') : null;
+        if (uBtn) { startCompassCheckout({ kind: 'ultra', return: '/me' }, 'ultra'); return; }
+        var pBtn = e.target && e.target.closest ? e.target.closest('[data-pdxmm-pack]') : null;
+        if (pBtn) {
+          var packId = pBtn.getAttribute('data-pdxmm-pack');
+          if (packId) startCompassCheckout({ kind: 'credit_pack', pack: packId, return: '/me' }, packId);
+        }
+      });
+    }
     if (_vhost) {
       _vhost.addEventListener('click', function (e) {
         var t = e.target && e.target.closest ? e.target.closest('[data-pdxmm-verify]') : null;
@@ -257,7 +386,60 @@
       if (t) join();
     });
     paint();
-    load();
+    var intent = '';
+    try { intent = String(new URLSearchParams(window.location.search).get('intent') || '').toLowerCase(); } catch (eI) {}
+    if (intent !== 'member' && intent !== 'ultra' && intent !== 'packs') intent = '';
+    if (!intent) {
+      try {
+        var savedIntent = String(sessionStorage.getItem('pdx_compass_checkout_intent_v1') || '').toLowerCase();
+        if (savedIntent === 'member' || savedIntent === 'ultra' || savedIntent === 'packs') intent = savedIntent;
+      } catch (eSI) {}
+    }
+    var intentDone = false;
+    function runIntent() {
+      if (!intent || intentDone || !_known) return;
+      if (!_state.signedIn) {
+        // Carry the chosen tier through sign-up; come back here and continue.
+        try { sessionStorage.setItem('pdx_compass_checkout_intent_v1', intent); } catch (eS) {}
+        _status = 'Sign in or create your free account to continue. Checkout starts right after.';
+        paint();
+        try {
+          if (typeof window.openAuthModal === 'function' && document.getElementById('auth-overlay')) {
+            window.openAuthModal();
+          } else {
+            // This page has no sign-in sheet: use the homepage one and come back here with the intent.
+            try { sessionStorage.setItem('pdx_comment_signin_return', window.location.pathname + window.location.search + window.location.hash); } catch (eR) {}
+            window.location.assign('/?comment_signin=1');
+          }
+        } catch (eA) {}
+        return;
+      }
+      intentDone = true;
+      try {
+        var u = new URL(window.location.href);
+        u.searchParams.delete('intent');
+        window.history.replaceState(null, '', u.pathname + u.search + u.hash);
+        sessionStorage.removeItem('pdx_compass_checkout_intent_v1');
+      } catch (eU) {}
+      if (intent === 'packs') {
+        var packsEl = document.getElementById('pdx-me-compass-packs');
+        if (packsEl && packsEl.scrollIntoView) packsEl.scrollIntoView({ block: 'start' });
+        return;
+      }
+      if (intent === 'ultra') {
+        if (_state.tier === 'ultra') return;
+        if (!_c.ultraCheckout) { _cstatus = ULTRA_MEMBERSHIP_FULL + ' is coming soon.'; paintCompassPacks(); return; }
+        startCompassCheckout({ kind: 'ultra', return: '/me' }, 'ultra');
+        return;
+      }
+      if (_state.member) return;
+      join();
+    }
+    load().then(function () { runIntent(); }, function () {});
+    try {
+      var aI = authObj();
+      if (aI && fn(aI.onAuthStateChanged)) aI.onAuthStateChanged(function () { setTimeout(runIntent, 0); });
+    } catch (eAI) {}
     if (_returned === 'returned') {
       [5000, 15000, 40000].forEach(function (ms) {
         setTimeout(function () { if (!_state.member) load(); }, ms);
@@ -268,13 +450,18 @@
         setTimeout(function () { if (!_v.tries && !_v.verified) load(); }, ms);
       });
     }
+    if (_cback === 'paid') {
+      [4000, 12000, 30000].forEach(function (ms) {
+        setTimeout(function () { load(); }, ms);
+      });
+    }
     try {
       var a = authObj();
       if (a && fn(a.onAuthStateChanged)) a.onAuthStateChanged(function () { load(); });
     } catch (e) {}
   }
 
-  window.PDXMembership = { COPY: COPY, load: load, state: state };
+  window.PDXMembership = { COPY: COPY, BASE_MEMBERSHIP_LABEL: BASE_MEMBERSHIP_LABEL, ULTRA_MEMBERSHIP_LABEL: ULTRA_MEMBERSHIP_LABEL, ULTRA_MEMBERSHIP_FULL: ULTRA_MEMBERSHIP_FULL, CREDIT_PACKS: CREDIT_PACKS, load: load, state: state };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();

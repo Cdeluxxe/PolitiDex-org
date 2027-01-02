@@ -1323,3 +1323,23 @@ dl.me-dists.me-dchips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6
   .me-sec--ballot .me-seat { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.5rem 0.7rem; }
   .me-sec--ballot .me-seat > .me-work { grid-column: 1 / -1; margin: 0; width: 100%; box-sizing: border-box; justify-content: center; text-align: center; }
 }
+
+
+/* Grand Jury · Ultra membership & Compass credit top-off packs (390px-safe) */
+.pdxmm-col-sub { display: block; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.03em; text-transform: none; color: #cbd5e1; margin-top: 0.1rem; }
+.pdxmm-cell-note { font-size: 0.78rem; color: #94a3b8; }
+.pdxmm-compass-packs { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid rgba(245, 200, 66, 0.22); }
+.pdxmm-credit-bal { margin: 0.55rem 0 0.7rem; font-size: 0.92rem; color: #f8fafc; }
+.pdxmm-join--ultra { border-color: rgba(125, 211, 252, 0.65); background: rgba(56, 189, 248, 0.14); color: #e0f2fe; margin-bottom: 0.75rem; }
+.pdxmm-join--ultra:hover, .pdxmm-join--ultra:focus-visible { border-color: #7dd3fc; background: rgba(56, 189, 248, 0.24); }
+.pdxmm-join--soon { opacity: 0.65; cursor: not-allowed; border-style: dashed; border-color: rgba(148, 163, 184, 0.45); background: rgba(15, 23, 42, 0.45); color: #cbd5e1; margin-bottom: 0.65rem; }
+.pdxmm-pack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.65rem; margin-top: 0.55rem; }
+.pdxmm-pack-card { padding: 0.7rem 0.75rem; border-radius: 10px; border: 1px solid rgba(245, 200, 66, 0.24); background: rgba(15, 23, 42, 0.55); display: flex; flex-direction: column; gap: 0.35rem; }
+.pdxmm-pack-title { font-weight: 700; font-size: 0.95rem; color: #fff3c4; }
+.pdxmm-pack-price { font-size: 0.82rem; color: #cbd5e1; }
+.pdxmm-pack-btn { margin-top: 0.25rem; width: 100%; justify-content: center; text-align: center; font-size: 0.84rem; padding: 0.5rem 0.65rem; }
+@media (max-width: 30rem) {
+  .pdxmm-table--3col { font-size: 0.76rem; }
+  .pdxmm-table--3col th, .pdxmm-table--3col td { padding: 0.38rem 0.35rem; }
+  .pdxmm-pack-grid { grid-template-columns: 1fr; }
+}

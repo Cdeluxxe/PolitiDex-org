@@ -8,8 +8,8 @@
         show_evidence, open_confirm_card, park_topic, clear_highlight, revert_screen)
      3. Parked adjacent topics queue from debate/Q&A multi-topic weaving
      4. Pre-turn checkpoint stack + instant Stop-and-Revert interrupt
-     5. 25% monthly refill budget tracking ($4/yr = ~$0.33/mo) + automatic
-        default-to-manual fallback on cap hit, network/gateway error, or toggle
+     5. Server-driven 4-tier allowance / credit-pack tracking + automatic
+        default-to-manual fallback on site spend cap, network/gateway error, or toggle
    HARD SUNLIGHT RULE: this controller NEVER saves a stance to storage.
    ════════════════════════════════════════════════════════════════════════════ */
 (function (root) {
@@ -34,17 +34,10 @@
   }
 
   function defaultBudget(tier) {
-    var t = tier || 'premium';
-    var isFree = t === 'free';
     return {
-      tier: t,
-      tierLabel: isFree ? 'Free' : (t === 'basic' ? 'Basic Membership' : 'Premium Compass'),
+      scope: tier || 'guest',
       monthKey: currentMonthKey(),
-      spentUsd: 0,
-      budgetUsd: isFree ? 0.08 : 0.3333,
-      remainingUsd: isFree ? 0.08 : 0.3333,
       turnsUsed: 0,
-      turnCap: isFree ? 20 : 120,
       percentUsed: 0
     };
   }
@@ -388,7 +381,18 @@
       if (!manifest && getPageManifest) {
         try { manifest = getPageManifest(); } catch (e) { manifest = null; }
       }
-      var reqBody = Object.assign({}, payload, prefs ? { preferences: prefs } : {}, manifest ? { pageManifest: manifest } : {}, {
+      var guestFlow = null;
+      try {
+        var ssF = root.sessionStorage;
+        if (ssF) {
+          var joinAt = Number(ssF.getItem('pdx_compass_guest_join_flow_v1') || 0);
+          var path = String((root.location && root.location.pathname) || '');
+          if (joinAt && Date.now() - joinAt < 60 * 60 * 1000) guestFlow = 'signup';
+          else if (ssF.getItem('pdx_compass_draft_signup_v1') || ssF.getItem('pdx_compass_stance_draft_v1')) guestFlow = 'stance';
+          else if (/^\/my-stances\/?$/.test(path)) guestFlow = 'stance';
+        }
+      } catch (eFlow) { guestFlow = null; }
+      var reqBody = Object.assign({}, payload, prefs ? { preferences: prefs } : {}, manifest ? { pageManifest: manifest } : {}, guestFlow ? { guestFlow: guestFlow } : {}, {
         budget: {
           tier: state.budget.tier,
           monthKey: state.budget.monthKey,
@@ -436,7 +440,10 @@
         // Phase 4: a guest-taste cap is not an AI outage. Hand it back as-is so
         // the overlay can show the Join the People card, and keep AI mode on so
         // the next turn (after reset or sign-in) reaches the server again.
-        if (data && (data.guest_capped || data.account_capped || (data.capped && (data.scope === 'guest' || data.scope === 'account')))) {
+        if (data && data.allowance) {
+          state.allowance = data.allowance;
+        }
+        if (data && (data.guest_capped || data.account_capped || data.member_capped || data.ultra_capped || data.capped === true)) {
           state.status = 'idle';
           notify();
           return data;

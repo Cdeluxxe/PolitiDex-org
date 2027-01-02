@@ -10,13 +10,11 @@ import { fileURLToPath } from "node:url";
 
 import {
   ALLOWED_ACTION_TYPES,
-  COMPASS_AI_BUDGET_SHARE,
-  COMPASS_ANNUAL_AI_BUDGET_USD,
   COMPASS_MEMBERSHIP_ANNUAL_USD,
-  COMPASS_MONTHLY_AI_BUDGET_USD,
+  DEFAULT_SITE_DAILY_SPEND_CAP_USD,
   buildThinkingSystemPrompt,
   detectInterruptCommand,
-  evaluateMonthlyBudget,
+  evaluateSiteDailySpend,
   handleAgentRequest,
   parseModelTurnOutput,
   validateScreenActions,
@@ -146,37 +144,37 @@ check("parses valid fenced JSON and rejects malformed JSON", () => {
   assert.equal(parseModelTurnOutput("not json at all", "hi", valid), null);
 });
 
-// 7. 25% Monthly AI Budget Baseline constants & graceful downgrade (zero lockout)
-await checkAsync("enforces locked 25% ($5/yr = ~$0.42/mo) monthly budget cap with graceful manual downgrade", async () => {
+// 7. Site-wide daily spend ceiling & graceful downgrade (zero lockout)
+await checkAsync("enforces site-wide daily spend ceiling with graceful manual downgrade", async () => {
   assert.equal(COMPASS_MEMBERSHIP_ANNUAL_USD, 20);
-  assert.equal(COMPASS_AI_BUDGET_SHARE, 0.2);
-  assert.equal(COMPASS_ANNUAL_AI_BUDGET_USD, 4);
-  assert.ok(Math.abs(COMPASS_MONTHLY_AI_BUDGET_USD - 0.3333) < 0.0005);
+  assert.equal(DEFAULT_SITE_DAILY_SPEND_CAP_USD, 25);
 
-  const okBudget = evaluateMonthlyBudget({ monthKey: "2026-12", spentUsd: 0.1, turnsUsed: 12, tier: "premium" }, { monthKey: "2026-12", mode: "turn" });
-  assert.equal(okBudget.allowed, true);
-  assert.equal(okBudget.downgradedToManual, false);
+  const okSpend = evaluateSiteDailySpend({ dayKey: "2027-01-01", spentUsd: 5.0 }, { now: new Date("2027-01-01T18:00:00Z"), capUsd: 25 });
+  assert.equal(okSpend.allowed, true);
 
   let paidCalled = false;
   const cappedRes = await handleAgentRequest(
     {
       mode: "turn",
       message: "Let's debate border security and what both sides say",
-      budget: { monthKey: "2026-12", spentUsd: 0.416, turnsUsed: 118, tier: "premium" },
     },
     {
       issueKeys: ISSUE_KEYS,
-      monthKey: "2026-12",
+      siteSpendGate: {
+        spend: { dayKey: "2027-01-01", spentUsd: 25.05 },
+        capUsd: 25,
+        now: () => new Date("2027-01-01T18:00:00Z"),
+      },
       callThinkingModel: async () => {
         paidCalled = true;
         return "{}";
       },
     }
   );
-  assert.equal(paidCalled, false, "Must NOT call paid model once 25% monthly budget cap is hit");
+  assert.equal(paidCalled, false, "Must NOT call paid model once site-wide daily spend ceiling is hit");
   assert.equal(cappedRes.mode, "manual");
   assert.equal(cappedRes.fallback_to_manual, true);
-  assert.equal(cappedRes.fallback_reason, "monthly_budget_cap_reached");
+  assert.equal(cappedRes.fallback_reason, "site_daily_spend_cap_reached");
   assert.equal(cappedRes.saved, false);
   assert.ok(cappedRes.reply.includes("manual mode"));
 });
@@ -218,8 +216,6 @@ await checkAsync("handles frontier voice listening + thinking turn + spoken inte
   assert.equal(res.actions.length, 3);
   assert.equal(res.suggested_topics.length, 1);
   assert.equal(res.suggested_topics[0].topic_key, "national_debt");
-  assert.equal(res.budget.turnsUsed, 1);
-  assert.ok(res.budget.spentUsd > 0);
 
   // Spoken "revert" must interrupt BEFORE thinking model is called
   let calledAfterInterrupt = false;
@@ -242,7 +238,7 @@ await checkAsync("handles frontier voice listening + thinking turn + spoken inte
 // 9. Gateway failure falls back cleanly to manual mode
 await checkAsync("falls back to manual mode when gateway throws or returns invalid JSON", async () => {
   const errRes = await handleAgentRequest(
-    { mode: "turn", message: "Tell me about border security" },
+    { mode: "turn", message: "Let's debate border security and what both sides say" },
     {
       issueKeys: ISSUE_KEYS,
       callThinkingModel: async () => {

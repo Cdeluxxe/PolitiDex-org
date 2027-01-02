@@ -569,6 +569,36 @@
   function readRows(people) {
     return (people || []).filter(reads);
   }
+  // ?state=UT (Compass issue + state questions, Colt Jan 1 2027): show only that
+  // state's politicians, with the ones who support the issue first.
+  var STATE_NAMES = { AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware', DC: 'District of Columbia', FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', IA: 'Iowa', KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine', MD: 'Maryland', MA: 'Massachusetts', MI: 'Michigan', MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri', MT: 'Montana', NE: 'Nebraska', NV: 'Nevada', NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico', NY: 'New York', NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio', OK: 'Oklahoma', OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina', SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VT: 'Vermont', VA: 'Virginia', WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming' };
+  function requestedState() {
+    var raw = '';
+    try { raw = new URLSearchParams(location.search || '').get('state') || ''; } catch (e) { raw = ''; }
+    raw = String(raw).trim();
+    if (!raw) return null;
+    var up = raw.toUpperCase();
+    if (STATE_NAMES[up]) return { code: up, name: STATE_NAMES[up] };
+    var low = raw.toLowerCase();
+    for (var code in STATE_NAMES) if (STATE_NAMES[code].toLowerCase() === low) return { code: code, name: STATE_NAMES[code] };
+    return null;
+  }
+  function personState(pid) {
+    var d = polRec(pid);
+    var st = d && (d.state || d.stateName || d.st);
+    if (!st) {
+      try {
+        var P = G('PROFILES');
+        if (P && P[pid]) st = P[pid].state;
+      } catch (e) {}
+    }
+    st = String(st || '').trim();
+    if (!st) return '';
+    if (STATE_NAMES[st.toUpperCase()]) return st.toUpperCase();
+    for (var code in STATE_NAMES) if (STATE_NAMES[code].toLowerCase() === st.toLowerCase()) return code;
+    return st.toUpperCase();
+  }
+
   function peopleRows(key) {
     if (!key) return [];
     var out = [];
@@ -580,6 +610,8 @@
         if (cards[i] && String(cards[i].issueKey || '') === String(key)) { card = cards[i]; break; }
       }
       if (!card) return;
+      var want = requestedState();
+      if (want && personState(pid) !== want.code) return;
       var bucket = dirOf(card);
       var b = null;
       for (var j = 0; j < BUCKETS.length; j++) { if (BUCKETS[j].key === bucket) b = BUCKETS[j]; }
@@ -688,13 +720,19 @@
       : (people.length ? 'None read yet' : 'Nothing published yet');
     // FOLDED, AND BELOW THE LIST. The measures are the point of the page; the
     // members are the second question, so they open on a tap rather than pushing
-    // the list off the first screen.
-    return '<details class="pdxip-fold" data-pdxip-people="1">' +
+    // the list off the first screen. A state-filtered arrival (?state=UT) asked
+    // to see those politicians, so the list opens and says which state it shows.
+    var st = requestedState();
+    var title = st ? PEOPLE_TITLE + ' in ' + st.name : PEOPLE_TITLE;
+    var stateNote = st
+      ? '<p class="pdxip-note pdxip-state-note" data-pdxip-state="' + escAttr(st.code) + '">Showing ' + esc(st.name) + ' politicians only. <a href="' + escAttr(location.pathname) + '">Show every state</a></p>'
+      : '';
+    return '<details class="pdxip-fold" data-pdxip-people="1"' + (st ? ' open data-pdxip-state-filter="' + escAttr(st.code) + '"' : '') + '>' +
       '<summary class="pdxip-fold-s">' +
-        '<span class="pdxip-fold-t">' + esc(PEOPLE_TITLE) + '</span>' +
+        '<span class="pdxip-fold-t">' + esc(title) + '</span>' +
         '<span class="pdxip-fold-g">' + esc(gist) + '</span>' +
       '</summary>' +
-      '<div class="pdxip-fold-b">' + body + '</div>' +
+      '<div class="pdxip-fold-b">' + stateNote + body + '</div>' +
     '</details>';
   }
 

@@ -355,33 +355,20 @@
   }
 
   /* ═══════════════ Settings panel (/compass.html#settings) ═══════════════ */
-  function budgetStats() {
-    var spent = 0, turns = 0, cap = 0.33;
-    try {
-      var raw = ls() && ls().getItem(BUDGET_KEY);
-      if (raw) {
-        var b = JSON.parse(raw);
-        if (b && typeof b === 'object') {
-          spent = Number(b.spentUsd || 0);
-          turns = Number(b.turnsUsed || 0);
-          if (Number(b.budgetUsd) > 0) cap = Number(b.budgetUsd);
-        }
-      }
-    } catch (e) {}
-    var pct = Math.max(0, Math.min(100, Math.round((spent / (cap || 0.33)) * 100)));
-    return { spent: spent, turns: turns, cap: cap, pct: pct };
-  }
+  var BASE_MEMBERSHIP_LABEL = 'Membership';
+  var ULTRA_MEMBERSHIP_LABEL = 'Grand Jury';
+  var ULTRA_MEMBERSHIP_DESCRIPTOR = 'Grand Jury · Ultra membership';
+  var COMPASS_CREDIT_DISCLOSURE = 'Voice replies use 2 credits, text replies use 1.';
 
   function budgetSummary() {
-    try {
-      var raw = ls() && ls().getItem(BUDGET_KEY);
-      var b = raw ? JSON.parse(raw) : null;
-      var d = new Date();
-      var mk = d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0');
-      if (!b || b.monthKey !== mk) return 'Monthly AI allowance: $0.00 of $0.33 used this month (0 turns).';
-      return 'Monthly AI allowance: $' + Number(b.spentUsd || 0).toFixed(2) + ' of $' + Number(b.budgetUsd || 0.3333).toFixed(2) +
-        ' used this month (' + (b.turnsUsed || 0) + ' turns).';
-    } catch (e) { return 'Monthly AI allowance: unavailable on this device.'; }
+    if (knownTaste && knownTaste.limit > 0) {
+      var unit = knownTaste.unit === 'credits' ? 'credits' : 'AI replies';
+      var line = 'Compass allowance: ' + knownTaste.used + ' of ' + knownTaste.limit + ' ' + unit + ' used today.';
+      if (knownTaste.packCredits > 0) line += ' ' + knownTaste.packCredits + ' pack credits available.';
+      if (knownTaste.scope === 'ultra' || knownTaste.packCredits > 0) line += ' ' + COMPASS_CREDIT_DISCLOSURE;
+      return line;
+    }
+    return 'Compass allowance: only real answers to your questions count. Manual browsing stays 100% open.';
   }
 
   function mountSettingsPanel() {
@@ -717,9 +704,10 @@
   function syncCompassMinimizedActivity() {
     if (!ui || !ui.root) return;
     try { ensureCompassAlertBits(); } catch (e) {}
-    var closed = compassDrawerClosed();
+    var closed = compassDrawerClosed() || (typeof compassSheetIsMinimized === 'function' && compassSheetIsMinimized() && !(ui.chat && ui.chat.hidden));
     var working = !!(compassTurnPending && closed && state === 'thinking');
     var unread = !!(compassUnreadReply && closed && !working);
+    try { syncMinimizedBarBadge(unread); } catch (eBadge) {}
     ui.root.setAttribute('data-compass-working', working ? 'true' : 'false');
     ui.root.setAttribute('data-compass-unread', unread ? 'true' : 'false');
     if (ui.orb) {
@@ -749,6 +737,21 @@
     } catch (e) {}
   }
 
+  function syncMinimizedBarBadge(unread) {
+    if (!ui || !ui.chat) return;
+    var badge = ui.chat.querySelector('.pdx-co-sheet-badge');
+    if (!badge) {
+      badge = doc.createElement('span');
+      badge.className = 'pdx-co-sheet-badge';
+      badge.setAttribute('aria-hidden', 'true');
+      badge.textContent = '!';
+      badge.hidden = true;
+      ui.chat.appendChild(badge);
+    }
+    badge.hidden = !(unread && compassSheetIsMinimized());
+    ui.chat.classList.toggle('pdx-co-sheet-unread', !badge.hidden);
+  }
+
   function markCompassTurnStarted() {
     compassTurnPending = true;
     compassUnreadReply = false;
@@ -758,7 +761,7 @@
   function markCompassTurnFinished(hasReply) {
     var wasPending = compassTurnPending;
     compassTurnPending = false;
-    if (wasPending && hasReply && compassDrawerClosed()) compassUnreadReply = true;
+    if (wasPending && hasReply && (compassDrawerClosed() || compassSheetIsMinimized())) compassUnreadReply = true;
     syncCompassMinimizedActivity();
   }
 
@@ -769,7 +772,21 @@
     try {
       if (!reply) return;
       compassTurnPending = false;
-      if (compassDrawerClosed()) compassUnreadReply = true;
+      if (compassDrawerClosed() || compassSheetIsMinimized()) compassUnreadReply = true;
+      syncCompassMinimizedActivity();
+    } catch (e) {}
+  }
+
+  // Colt, Jan 1 2027 second video: a reply or system message (like the guest
+  // limit) that arrives while the panel is minimized shows a red badge on the
+  // minimized bar / Compass button.
+  function noteMinimizedArrival(text) {
+    try {
+      if (!text) return;
+      var minimized = compassDrawerClosed() || (typeof compassSheetIsMinimized === 'function' && compassSheetIsMinimized());
+      if (!minimized) return;
+      compassTurnPending = false;
+      compassUnreadReply = true;
       syncCompassMinimizedActivity();
     } catch (e) {}
   }
@@ -943,13 +960,15 @@
       '</section>' +
       '<section class="pdx-co-card pdx-co-chat" role="dialog" aria-modal="false" aria-label="Talk with Compass" data-view="chat" hidden>' +
         '<span class="pdx-co-head-watermark" aria-hidden="true">' + compassWatermarkSvg() + '</span>' +
+        '<button type="button" class="pdx-co-sheet-handle" data-co="sheet-handle" aria-label="Minimize Compass to the bottom panel" aria-expanded="true"><span aria-hidden="true"></span></button>' +
         '<div class="pdx-co-card-head">' +
           '<span class="pdx-co-head-emblem" aria-hidden="true"><picture><source srcset="/assets/compass-truth-north.webp" type="image/webp" /><img src="/assets/compass-truth-north.png" alt="" width="28" height="28" decoding="async" draggable="false" /></picture></span>' +
           '<span class="pdx-co-badge pdx-co-wordmark">Compass</span>' +
           '<span id="pdx-co-jarvis-wave" class="pdx-co-jarvis-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>' +
           '<div class="pdx-co-head-actions">' +
-            '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-wt-toggle" data-co="walkthroughs" aria-expanded="false" title="Tutorial: guided walkthroughs of PolitiDex" aria-label="Tutorial">Tutorial</button>' +
-            '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-profile-toggle" data-co="profile" aria-pressed="false" title="Open Compass Profile">Profile</button>' +
+            '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-wt-toggle" data-co="walkthroughs" role="tab" aria-selected="false" aria-expanded="false" title="Tutorial: guided walkthroughs of PolitiDex" aria-label="Tutorial">Tutorial</button>' +
+            '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-chat-tab" data-co="chat-view" role="tab" aria-selected="true" title="Chat with Compass">Chat</button>' +
+            '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-profile-toggle" data-co="profile" role="tab" aria-selected="false" title="Open Compass Profile">Profile</button>' +
             '<button type="button" class="pdx-co-x" data-co="quiet" aria-label="Close conversation">&times;</button>' +
           '</div>' +
         '</div>' +
@@ -998,7 +1017,7 @@
           '<div class="pdx-co-livebar">' +
             '<span class="pdx-co-status" aria-live="polite">Ready</span>' +
             '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-voice-stop" data-co="voice-stop" hidden>&#9632; Stop voice</button>' +
-            '<button type="button" class="pdx-co-btn pdx-co-minimize" data-co="dock-side" title="Minimize Compass: park it on the side edge until you tap it" aria-label="Minimize Compass"><span class="pdx-co-minimize-ico" aria-hidden="true">&#x2015;</span><span>Minimize</span></button>' +
+            '<button type="button" class="pdx-co-btn pdx-co-minimize" data-co="dock-side" title="Minimize Compass to the bottom panel" aria-label="Minimize Compass" aria-expanded="true"><span class="pdx-co-minimize-ico" aria-hidden="true">&#x2015;</span><span class="pdx-co-minimize-label">Minimize</span></button>' +
             '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-playback" data-co="playback-pause" aria-pressed="false" aria-label="Pause Compass speaking" title="Pause: pause what Compass is saying (tap again to resume)"><span class="pdx-co-playback-ico" aria-hidden="true"></span><span class="pdx-co-playback-label">Pause</span></button>' +
             '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-chat-pause" data-co="pause" aria-pressed="false" aria-label="End Compass session" title="End session: stop Compass speaking and listening until you start it again"><span class="pdx-co-conn-ico" aria-hidden="true"></span><span class="pdx-co-conn-label">End session</span></button>' +
             '<button type="button" class="pdx-co-settings-link pdx-co-settings-btn" data-co="profile">Compass Profile</button>' +
@@ -1018,9 +1037,14 @@
             '</div>' +
           '</div>' +
           '<div class="pdx-co-profile-card">' +
-            '<div class="pdx-co-profile-row-head"><span>Monthly AI Allowance</span><span class="pdx-co-profile-quota-txt"></span></div>' +
+            '<div class="pdx-co-profile-row-head"><span>Compass allowance</span><span class="pdx-co-profile-quota-txt"></span></div>' +
             '<div class="pdx-co-quota-track" aria-hidden="true"><div class="pdx-co-quota-fill pdx-co-profile-quota-fill"></div></div>' +
-            '<p class="pdx-co-profile-hint">Member allowance: $4/yr (~$0.33/mo). If reached, manual browsing stays 100% open.</p>' +
+            '<p class="pdx-co-profile-status pdx-co-profile-quota-status" role="status"></p>' +
+            '<details class="pdx-co-profile-details"><summary>See details</summary>' +
+            '<p class="pdx-co-profile-hint pdx-co-profile-quota-detail"></p>' +
+            '<p class="pdx-co-profile-hint pdx-co-profile-quota-disclosure" hidden></p>' +
+            '<p class="pdx-co-profile-hint">If reached, manual browsing stays 100% open. Top-off packs never expire and are used only after your allowance runs out, up to 200 pack credits a day.</p>' +
+            '</details>' +
           '</div>' +
           '<div class="pdx-co-profile-card">' +
             '<span class="pdx-co-profile-label">Movement &amp; Presence</span>' +
@@ -1553,6 +1577,7 @@
     }
     markChatSessionOpen(true);
     markCompassMinimized(false);
+    if (compassSheetMinimized) setCompassSheetMinimized(false);
     ensureController();
     if (opts.focus && !isMobileLayout()) { try { ui.input.focus({ preventScroll: true }); } catch (e) { try { ui.input.focus(); } catch (e2) {} } }
     if (opts.mic) toggleMic();
@@ -1725,13 +1750,10 @@
     try { if (typeof pauseRecognitionForSpeech === 'function') pauseRecognitionForSpeech(); } catch (e) {}
   }
 
+  // Colt, Jan 1 2027: minimizing Compass (bottom panel / side dock) must not
+  // silence it. Speech stops only on Stop voice, a new prompt, or closing
+  // Compass, so the minimized panel is not treated as a muted state.
   function isCompassMinimizedState() {
-    try {
-      if (compassMinimized()) return true;
-      var s = readSettings();
-      if (s && s.roamingMode === 'dock') return true;
-      if (ui && ui.root && ui.root.getAttribute('data-roam-mode') === 'dock') return true;
-    } catch (e) {}
     return false;
   }
 
@@ -2297,6 +2319,18 @@
     try { var sy = root.speechSynthesis; if (sy && sy.cancel && (sy.speaking || sy.pending)) sy.cancel(); } catch (e) {}
   }
 
+  function stopCompassSpeechForUser() {
+    queuedSpeechGeneration++;
+    try { stopTurnAck(); } catch (e) {}
+    stopSpeaking();
+    // Local speech for fixed system messages may still be active.
+    try { var sy = root.speechSynthesis; if (sy && sy.cancel && (sy.speaking || sy.pending)) sy.cancel(); } catch (e2) {}
+  }
+
+  function isStopVoiceCommand(text) {
+    return /^stop (the )?voice[.!?]*$/i.test(String(text || '').trim());
+  }
+
   function speakAndrewOnly(text, onDone) {
     if (compassDisconnected || isCompassMinimizedState()) {
       if (text && typeof setTopStripLine === 'function') setTopStripLine(text);
@@ -2618,9 +2652,12 @@
       ui.budget.innerHTML = 'Compass AI is resting — the full guide and manual topic browser are always open on <a class="pdx-co-settings-link" href="/compass.html">the Compass page</a>.';
       return;
     }
-    if (!b) return;
+    var al = st.allowance || knownTaste;
+    if (!al || !al.daily) return;
     ui.budget.hidden = false;
-    ui.budget.textContent = 'Monthly AI Refill: $' + Number(b.spentUsd || 0).toFixed(2) + ' / $' + Number(b.budgetUsd || 0.3333).toFixed(2);
+    var leftToday = Math.max(0, Number(al.daily.limit || 0) - Number(al.daily.used || 0));
+    var unitLabel = al.unit === 'credits' ? 'credits' : 'replies';
+    ui.budget.textContent = leftToday + ' ' + unitLabel + ' left today' + (al.packCredits > 0 ? ' · ' + al.packCredits + ' pack credits' : '');
   }
 
   /* ══ Phase 4: guest taste → Join the People cap card ═══════════════════════
@@ -2631,16 +2668,73 @@
   var GUEST_CAP_CTA_URL = '/me.html#pdx-me-membership';
   var GUEST_CAP_CTA_LABEL = 'Join the People';
 
-  // 3-tier caps: also recognizes a free Join the People account that used up
-  // its 8/day, 30/month allowance (account_capped, scope 'account').
+  // 4-tier caps: guest, free account, Base Membership, and Grand Jury · Ultra.
+  // Tapping a join/upgrade option puts the guest in the signup flow, where the
+  // 2 reserved guest answers can be used.
+  function markGuestJoinFlow() {
+    try { if (ss()) ss().setItem('pdx_compass_guest_join_flow_v1', String(Date.now())); } catch (e) {}
+  }
+
+  // After the 18th general guest answer: card + local speech with the three options.
+  function showGuestJoinOffer(offer, spoken) {
+    if (!offer || !ui || !ui.log) return;
+    try {
+      renderGuestCapCard({
+        guest_capped: true,
+        scope: 'guest',
+        guest_cap: {
+          scope: 'guest',
+          period: 'guest_join',
+          options: offer.options || null,
+          resetAt: ''
+        },
+        reply: offer.reply || ''
+      });
+      var cards = ui.log.querySelectorAll('[data-guest-cap]');
+      var card = cards[cards.length - 1];
+      if (card) {
+        card.setAttribute('data-guest-join-offer', '1');
+        var t = card.querySelector('.pdx-co-guest-cap-title');
+        if (t && offer.title) t.textContent = offer.title;
+        var b = card.querySelector('.pdx-co-guest-cap-body');
+        if (b && offer.reply) b.textContent = offer.reply;
+      }
+      if (spoken) speakCapMessageLocally(offer.spokenText || "You've used your guest answers. Pick an option below if you want more.", true);
+    } catch (e) {}
+  }
+
+  // Grand Jury stays "Coming soon" while its Stripe price is not configured.
+  var ultraCheckoutKnown = null;
+  function refreshUltraCheckout(card) {
+    function apply() {
+      if (ultraCheckoutKnown !== false || !card) return;
+      var links = card.querySelectorAll('[data-cap-option="ultra"]');
+      Array.prototype.forEach.call(links, function (link) {
+        if (link.getAttribute('data-cap-coming-soon') === '1') return;
+        link.setAttribute('aria-disabled', 'true');
+        link.setAttribute('data-cap-coming-soon', '1');
+        link.textContent = link.textContent + ' — Coming soon';
+        link.addEventListener('click', function (ev) { ev.preventDefault(); });
+      });
+    }
+    if (ultraCheckoutKnown !== null) { apply(); return; }
+    try {
+      fetch('/api/membership', { headers: { Accept: 'application/json' }, cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (d) { ultraCheckoutKnown = !!(d && d.ultraCheckout); apply(); })
+        .catch(function () {});
+    } catch (e) {}
+  }
+
   function isGuestCapResult(res) {
     return !!(res && (res.guest_capped === true || res.account_capped === true ||
-      (res.capped === true && (res.scope === 'guest' || res.scope === 'account'))));
+      res.member_capped === true || res.ultra_capped === true ||
+      (res.capped === true && (res.scope === 'guest' || res.scope === 'account' || res.scope === 'member' || res.scope === 'ultra'))));
   }
 
   function safeGuestCapUrl(u) {
     u = String(u || '');
-    return /^\/[a-z0-9\-._~\/]*(#[a-z0-9\-_]+)?$/i.test(u) ? u : GUEST_CAP_CTA_URL;
+    return /^\/[a-z0-9\-._~\/]*(\?[a-z0-9\-._~=&%]*)?(#[a-z0-9\-_]+)?$/i.test(u) ? u : GUEST_CAP_CTA_URL;
   }
 
   function guestCapResetText(iso) {
@@ -2651,46 +2745,139 @@
     } catch (e) { return ''; }
   }
 
+  function capScopeOf(res, meta) {
+    if (res && (res.scope === 'ultra' || res.ultra_capped === true)) return 'ultra';
+    if (meta && meta.scope === 'ultra') return 'ultra';
+    if (res && (res.scope === 'member' || res.member_capped === true)) return 'member';
+    if (meta && meta.scope === 'member') return 'member';
+    if (res && (res.scope === 'account' || res.account_capped === true)) return 'account';
+    if (meta && meta.scope === 'account') return 'account';
+    return 'guest';
+  }
+
+  function primaryOptionsPresent(opts) {
+    return !!(opts && typeof opts === 'object' && Array.isArray(opts.primary) && opts.primary.length);
+  }
+  // Same option sets the server sends, used if a cap reply arrives without them.
+  function defaultCapOptions(scope) {
+    var join = { id: 'free_account', label: 'Join the People — free (14 a week)', url: '/?comment_signin=1&intent=join' };
+    var member = { id: 'member', label: BASE_MEMBERSHIP_LABEL + ' — $20/yr (35 a week)', url: '/me?intent=member' };
+    var ultra = { id: 'ultra', label: ULTRA_MEMBERSHIP_LABEL + ' · Ultra — $50/yr (700 credits a month)', url: '/me?intent=ultra' };
+    var packs = { id: 'packs', label: 'Credit packs', url: scope === 'guest' ? '/me?intent=packs#pdx-me-compass-packs' : '/me.html#pdx-me-compass-packs' };
+    if (scope === 'guest') return { primary: [join, member, ultra], secondary: packs };
+    if (scope === 'account') return { primary: [member, ultra], secondary: packs };
+    if (scope === 'member') return { primary: [ultra], secondary: packs };
+    return null;
+  }
+
   function renderGuestCapCard(res) {
     if (!ui || !ui.log) return null;
     var meta = (res && res.guest_cap && typeof res.guest_cap === 'object') ? res.guest_cap
       : (res && res.account_cap && typeof res.account_cap === 'object') ? res.account_cap : (res || {});
-    var isAccount = !!res && (res.scope === 'account' || res.account_capped === true || meta.scope === 'account');
+    var scope = capScopeOf(res, meta);
     var old = ui.log.querySelector('[data-guest-cap]');
     if (old && old.parentNode) old.parentNode.removeChild(old);
     var card = doc.createElement('div');
     card.className = 'pdx-co-msg pdx-co-guest-cap';
     card.setAttribute('data-guest-cap', '1');
+    card.setAttribute('data-cap-scope', scope);
     card.setAttribute('role', 'note');
     var title = doc.createElement('p');
     title.className = 'pdx-co-guest-cap-title';
-    title.textContent = isAccount ? 'Want more Compass? See Membership' : 'Enjoying Compass? Join the People';
+    title.textContent = scope === 'ultra'
+      ? 'Need more credits? Add a Compass Credit Pack'
+      : scope === 'member'
+        ? 'Need more Compass? Upgrade to ' + ULTRA_MEMBERSHIP_LABEL + ' or add Credit Packs'
+        : scope === 'account'
+          ? 'Want more Compass? See ' + BASE_MEMBERSHIP_LABEL + ' or Credit Packs'
+          : 'Enjoying Compass? Join the People';
     var body = doc.createElement('p');
     body.className = 'pdx-co-guest-cap-body';
-    var period = meta.period === 'monthly' ? 'monthly' : 'daily';
+    var weeklyScope = scope === 'account' || scope === 'member';
+    var period = meta.period === 'monthly' ? 'monthly' : (meta.period === 'pack_daily_ceiling' ? 'pack_daily_ceiling' : (weeklyScope || meta.period === 'weekly') ? 'weekly' : 'daily');
     var limit = Number(meta.limit);
-    var usedLine = Number.isFinite(limit) && limit > 0
-      ? 'You\'ve used ' + (period === 'monthly' ? 'this month\'s' : 'today\'s') + (isAccount ? ' free account allowance (' : ' guest taste (') + limit + ' AI ' + (limit === 1 ? 'reply' : 'replies') + '). '
-      : '';
-    body.textContent = isAccount
-      ? usedLine + 'PolitiDex is free to browse, always. Membership gives you the full Compass AI allowance.'
-      : usedLine + 'PolitiDex is free to browse, always. Joining the People is free too, and it unlocks a bigger daily and monthly Compass allowance.';
+    var unitWord = (meta.unit === 'credits' || scope === 'ultra') ? 'credits' : (limit === 1 ? 'AI reply' : 'AI replies');
+    var usedLine = period === 'pack_daily_ceiling'
+      ? 'You\'ve reached today\'s safety ceiling for top-off pack credits (' + (Number.isFinite(limit) && limit > 0 ? limit : 200) + ' credits/day). '
+      : (Number.isFinite(limit) && limit > 0
+        ? 'You\'ve used ' + (period === 'monthly' ? 'this month\'s ' : period === 'weekly' ? 'this week\'s ' : 'today\'s ') +
+          (scope === 'ultra' ? ULTRA_MEMBERSHIP_DESCRIPTOR + ' allowance ('
+            : scope === 'member' ? BASE_MEMBERSHIP_LABEL + ' allowance ('
+            : scope === 'account' ? 'free account allowance ('
+            : 'guest taste (') + limit + ' ' + unitWord + '). '
+        : '');
+    if (scope === 'ultra') {
+      body.textContent = usedLine + 'PolitiDex stays free to browse. Add a non-expiring credit top-off pack (250/$3.30, 500/$5.50, or 1,200/$11) to keep talking right away. ' + COMPASS_CREDIT_DISCLOSURE;
+    } else if (scope === 'member') {
+      body.textContent = usedLine + 'PolitiDex stays free to browse. Upgrade to ' + ULTRA_MEMBERSHIP_DESCRIPTOR + ' ($50/yr: 700 credits/month, 100/day) or add non-expiring credit top-off packs. ' + COMPASS_CREDIT_DISCLOSURE;
+    } else if (scope === 'account') {
+      body.textContent = usedLine + 'PolitiDex is free to browse, always. ' + BASE_MEMBERSHIP_LABEL + ' ($20/yr: 35 credits a week, unused credits carry over one week, up to 70), ' + ULTRA_MEMBERSHIP_DESCRIPTOR + ' ($50/yr: 700 credits/mo), or credit top-off packs unlock more Compass. ' + COMPASS_CREDIT_DISCLOSURE;
+    } else if (meta.period === 'guest_join') {
+      body.textContent = "You've used your guest answers. If you want more, Join the People is the way: it's free and gives you 14 credits a week, and unused credits carry over one week. Pick an option below to sign up. Two guest answers are saved for signing up and saving your stance. " + COMPASS_CREDIT_DISCLOSURE;
+    } else {
+      body.textContent = "You've used all 20 of your guest answers this month. PolitiDex is free to browse, always. Join the People (free) to get 14 credits a week, and unused credits carry over one week (up to 28). " + COMPASS_CREDIT_DISCLOSURE;
+    }
     card.appendChild(title);
     card.appendChild(body);
     var reset = guestCapResetText(meta.resetAt);
     if (reset) {
       var r = doc.createElement('p');
       r.className = 'pdx-co-guest-cap-reset';
-      r.textContent = (isAccount ? 'Your free allowance opens up again ' : 'Your guest taste opens up again ') + reset + '.';
+      var resetLead = scope === 'guest' ? 'Your guest taste opens up again '
+        : scope === 'account' ? 'Your free allowance opens up again '
+        : scope === 'member' ? 'Your ' + BASE_MEMBERSHIP_LABEL + ' allowance opens up again '
+        : 'Your ' + ULTRA_MEMBERSHIP_LABEL + ' allowance opens up again ';
+      r.textContent = resetLead + reset + '.';
       card.appendChild(r);
     }
     var row = doc.createElement('div');
     row.className = 'pdx-co-guest-cap-actions';
-    var a = doc.createElement('a');
-    a.className = 'pdx-co-btn pdx-co-btn-gold pdx-co-btn-sm pdx-co-guest-cap-cta';
-    a.href = safeGuestCapUrl(meta.ctaUrl || res.ctaUrl);
-    a.textContent = String(meta.ctaLabel || res.ctaLabel || (isAccount ? 'See Membership' : GUEST_CAP_CTA_LABEL));
-    row.appendChild(a);
+    var opts = (meta.options && typeof meta.options === 'object') ? meta.options
+      : (res && res.options && typeof res.options === 'object') ? res.options
+      : (res && res.join_offer && res.join_offer.options) || null;
+    if (!primaryOptionsPresent(opts) && scope !== 'ultra') opts = defaultCapOptions(scope);
+    var primary = opts && Array.isArray(opts.primary) ? opts.primary : [];
+    if (primary.length) {
+      row.className += ' pdx-co-cap-options';
+      primary.forEach(function (o, i) {
+        if (!o || !o.label) return;
+        var link = doc.createElement('a');
+        link.className = 'pdx-co-btn pdx-co-btn-sm pdx-co-guest-cap-cta' + (i === 0 ? ' pdx-co-btn-gold' : '');
+        link.setAttribute('data-cap-option', String(o.id || ''));
+        if (o.comingSoon) {
+          link.setAttribute('aria-disabled', 'true');
+          link.setAttribute('data-cap-coming-soon', '1');
+          link.textContent = String(o.label) + ' — Coming soon';
+          link.href = '#';
+          link.addEventListener('click', function (ev) { ev.preventDefault(); });
+        } else {
+          link.href = safeGuestCapUrl(o.url);
+          link.textContent = String(o.label);
+          link.addEventListener('click', function () { markGuestJoinFlow(); });
+        }
+        row.appendChild(link);
+      });
+      if (opts.secondary && opts.secondary.label) {
+        var sec = doc.createElement('a');
+        sec.className = 'pdx-co-cap-packs-link';
+        sec.setAttribute('data-cap-option', 'packs');
+        sec.href = safeGuestCapUrl(opts.secondary.url);
+        sec.textContent = String(opts.secondary.label);
+        sec.style.fontSize = '0.8em';
+        sec.addEventListener('click', function () { markGuestJoinFlow(); });
+        row.appendChild(sec);
+      }
+    } else {
+      var a = doc.createElement('a');
+      a.className = 'pdx-co-btn pdx-co-btn-gold pdx-co-btn-sm pdx-co-guest-cap-cta';
+      a.href = safeGuestCapUrl(meta.ctaUrl || res.ctaUrl || (scope === 'ultra' ? '/me.html#pdx-me-compass-packs' : GUEST_CAP_CTA_URL));
+      var defaultCta = scope === 'ultra' ? 'Buy Credit Packs'
+        : scope === 'member' ? 'Upgrade to ' + ULTRA_MEMBERSHIP_LABEL + ' or Buy Credits'
+        : scope === 'account' ? 'See ' + BASE_MEMBERSHIP_LABEL + ' & Credit Packs'
+        : GUEST_CAP_CTA_LABEL;
+      a.textContent = String(meta.ctaLabel || res.ctaLabel || defaultCta);
+      row.appendChild(a);
+    }
     var dismiss = doc.createElement('button');
     dismiss.type = 'button';
     dismiss.className = 'pdx-co-btn pdx-co-btn-sm pdx-co-btn-quiet pdx-co-guest-cap-dismiss';
@@ -2698,6 +2885,7 @@
     dismiss.addEventListener('click', function () { if (card.parentNode) card.parentNode.removeChild(card); });
     row.appendChild(dismiss);
     card.appendChild(row);
+    if (primary.length) refreshUltraCheckout(card);
     ui.log.appendChild(card);
     ui.log.scrollTop = ui.log.scrollHeight;
     return card;
@@ -2708,9 +2896,61 @@
   }
 
   function handleResult(res, spoken) {
+    // Guest and free-account allowance display: only the server's count of
+    // real answers is shown. Tour lines, fillers and system messages never move it.
+    try {
+      var taste = res && (res.allowance || res.guest_taste || res.account_taste);
+      if (!taste && res && isGuestCapResult(res)) taste = res.account_cap || res.guest_cap || null;
+      if (taste && taste.daily) {
+        knownTaste = {
+          scope: taste.scope || (res && res.viewer && res.viewer.scope) || 'guest',
+          tierLabel: taste.tierLabel || '',
+          unit: taste.unit || (taste.scope === 'ultra' ? 'credits' : 'replies'),
+          used: Number(taste.daily.used) || 0,
+          limit: Number(taste.daily.limit) || 0,
+          monthUsed: taste.monthly ? Number(taste.monthly.used) || 0 : null,
+          monthLimit: taste.monthly ? Number(taste.monthly.limit) || 0 : 0,
+          weekly: taste.weekly && typeof taste.weekly === 'object' ? {
+            allowance: Number(taste.weekly.allowance) || 0,
+            carriedOver: Number(taste.weekly.carriedOver) || 0,
+            bank: Number(taste.weekly.bank) || 0,
+            used: Number(taste.weekly.used) || 0,
+            left: Math.max(0, Number(taste.weekly.left) || 0),
+            resetAt: taste.weekly.resetAt || ''
+          } : null,
+          packCredits: Number(taste.packCredits) || 0,
+          packDailyUsed: Number(taste.packDailyUsed) || 0,
+          packDailyCeiling: Number(taste.packDailyCeiling) || 200,
+          resetAt: taste.daily.resetAt || '',
+          capped: !!taste.capped,
+          period: taste.period || ''
+        };
+        knownViewerScope = knownTaste.scope;
+      } else if (res && res.viewer && res.viewer.scope) {
+        knownViewerScope = res.viewer.scope;
+      }
+      if (taste || (res && res.viewer)) {
+        try { if (ss()) ss().setItem('pdx_compass_allowance_v1', JSON.stringify({ taste: knownTaste, scope: knownViewerScope })); } catch (eSaveT) {}
+        try { paintProfileView(); } catch (eT) {}
+      }
+    } catch (eTaste) {}
+    // Recorded-mic turns (Android) come back with the transcript: a yes/no to
+    // the issue-page offer is handled here without using the AI reply.
+    if (res && spoken && res.transcript && pendingIssueOffer && !res.interrupted && handleIssueOfferAnswer(res.transcript, true)) {
+      stopTurnAck();
+      finishCompassTurnForResult(res);
+      return;
+    }
     if (res && res.transcript && !res.interrupted && isWelcomeTourRequest(res.transcript)) {
       stopTurnAck();
       requestWelcomeTour(res.transcript);
+      finishCompassTurnForResult(res);
+      return;
+    }
+    // Recorded voice (Android) reaches the server before the client sees its text.
+    if (res && res.transcript && isStopVoiceCommand(res.transcript)) {
+      stopCompassSpeechForUser();
+      setState('idle');
       finishCompassTurnForResult(res);
       return;
     }
@@ -2735,12 +2975,13 @@
       // Item 1: cut off any acknowledgement and speak the cap message itself,
       // then go back to listening so the conversation never hangs.
       stopTurnAck();
-      knownCappedScope = (res.scope === 'account' || res.account_capped === true) ? 'account' : 'guest';
+      knownCappedScope = capScopeOf(res, res.account_cap || res.guest_cap);
       if (res.reply) appendMessage('compass', res.reply);
       renderGuestCapCard(res);
       setState('idle');
       if (voiceLoop && !micMuted()) { try { syncDockControls(); } catch (e) {} }
-      speakTurnMessage(spokenCapMessage(res), spoken);
+      speakCapMessageLocally(spokenCapMessage(res), spoken);
+      noteMinimizedArrival(res.reply || spokenCapMessage(res));
       finishCompassTurnForResult(res);
       return;
     }
@@ -2768,15 +3009,21 @@
       pendingGuidedAnswer = null;
       if (pendingGuidedAnswerTimer) { clearTimeout(pendingGuidedAnswerTimer); pendingGuidedAnswerTimer = null; }
     }
+    try { handleCompassStanceDraft(res); } catch (eDraft) {}
+    try { addIssueOfferToReply(res); } catch (eOffer) {}
+    var joinOffer = res && res.guest_join_offer && res.join_offer ? res.join_offer : null;
     if (res.reply) {
       appendMessage('compass', res.reply);
       if (keepCompact) setGlimpse('Compass: ' + res.reply, 'reply');
       try { blinkEye(); } catch (e) {}
       if (!guidedPlan) {
-        speak(res.reply, spoken ? afterSpokenReply : null);
-        if (!spoken) afterSpokenReply();
+        speak(res.reply, spoken ? function () { afterSpokenReply(); showGuestJoinOffer(joinOffer, spoken); } : null);
+        if (!spoken) { afterSpokenReply(); showGuestJoinOffer(joinOffer, spoken); }
+      } else {
+        showGuestJoinOffer(joinOffer, spoken);
       }
     } else {
+      showGuestJoinOffer(joinOffer, spoken);
       setState('idle');
     }
     if (guidedPlan) {
@@ -3635,6 +3882,13 @@
   function sendText(text) {
     text = String(text || '').trim();
     if (!text) return;
+    stopCompassSpeechForUser();
+    if (isStopVoiceCommand(text)) {
+      if (ui && ui.input) { ui.input.value = ''; autoGrowInput(); }
+      setState('idle');
+      return;
+    }
+    if (handleIssueOfferAnswer(text, false)) { if (ui && ui.input) { ui.input.value = ''; autoGrowInput(); } return; }
     claimTurnSeq++;
     if (isWelcomeTourRequest(text)) { requestWelcomeTour(text); return; }
     if (tryHandsFreeCursorCommand(text, false)) {
@@ -3743,7 +3997,8 @@
      Tap Talk → Compass listens (browser SpeechRecognition when available, so the
      words go to the AI as text — the same reliable path as typing). After the
      reply is spoken, listening restarts automatically until Stop / close / typing. */
-  var VOICE_SILENCE_DEBOUNCE_MS = 2000;
+  // Raised from 2s to 2.8s (Colt, Jan 1 2027): natural pauses mid-answer must not end the turn.
+  var VOICE_SILENCE_DEBOUNCE_MS = 2800;
   // Fix 7 echo/7s: when the mic is open and Compass is not guiding a tour or
   // direction, give the visitor 7 seconds of silence to think and speak.
   var VOICE_LISTEN_WINDOW_MS = 7000;
@@ -3810,7 +4065,8 @@
       // speaking. Once they have spoken, keep the established ~2s end-of-
       // utterance silence so a finished sentence is not held for 7s.
       var wait = debounceMs > VOICE_SILENCE_DEBOUNCE_MS ? VOICE_SILENCE_DEBOUNCE_MS : debounceMs;
-      timer = setTimeout(function () { flush(); }, wait);
+      timer = setTimeout(function () { hideAutoSendCountdown(); flush(); }, wait);
+      try { showAutoSendCountdown(wait); } catch (e) {}
     }
     return {
       push: function (finalSeg, interimSeg) {
@@ -3912,9 +4168,19 @@
     }, 350);
   }
 
+  function isCompassOwnScriptedLine(text) {
+    var t = String(text || '').toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ').trim();
+    return /^(explore the record\b|ballot and location\b|sure,? one moment\b|okay,? let me check on that\b|got it,? give me a second\b|alright,? looking into that\b)/.test(t);
+  }
+
   function sendVoiceTranscript(text) {
     text = String(text || '').trim();
     if (!text || isNoiseFragment(text)) { afterSpokenReply(); return; }
+    // Echo of Compass's own tour narration or filler is not a question.
+    if (isCompassOwnScriptedLine(text)) { afterSpokenReply(); return; }
+    if (isStopVoiceCommand(text)) { stopCompassSpeechForUser(); setState('idle'); afterSpokenReply(); return; }
+    stopCompassSpeechForUser();
+    if (handleIssueOfferAnswer(text, true)) return;
     claimTurnSeq++;
     if (isWelcomeTourRequest(text)) { requestWelcomeTour(text); return; }
     if (tryHandsFreeCursorCommand(text, true)) {
@@ -4414,6 +4680,48 @@
     try { ensureDockControls(); placeDockControls(); } catch (e) {}
   }
 
+  // Colt, Jan 1 2027 Compass test: the mic cut him off mid-sentence after about
+  // 15 seconds. A recorded turn now ends only after a real pause of about
+  // 2.8 seconds of silence once speech was heard, or when the visitor taps.
+  // The length cap is a safety net well past a minute, not a sentence limit.
+  var RECORDED_SILENCE_STOP_MS = 2800;
+  var RECORDED_MAX_TURN_MS = 180000;
+  var RECORDED_NO_SPEECH_MS = 12000;
+  // Visible countdown before a voice turn auto-sends (Colt, Jan 1 2027, item 20).
+  var autoSendCountdownTimer = null;
+  function showAutoSendCountdown(totalMs) {
+    hideAutoSendCountdown();
+    if (!ui || !ui.root) return;
+    var el = ui.root.querySelector('.pdx-co-autosend');
+    if (!el) {
+      el = doc.createElement('div');
+      el.className = 'pdx-co-autosend';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      (ui.chat || ui.root).appendChild(el);
+    }
+    var ends = Date.now() + totalMs;
+    el.hidden = false;
+    var tick = function () {
+      var left = Math.max(0, ends - Date.now());
+      el.textContent = 'Sending in ' + (Math.ceil(left / 1000) || 1) + '… keep talking or tap the mic to send now';
+      if (left <= 0) hideAutoSendCountdown();
+    };
+    tick();
+    autoSendCountdownTimer = setInterval(tick, 250);
+  }
+  function hideAutoSendCountdown() {
+    if (autoSendCountdownTimer) { clearInterval(autoSendCountdownTimer); autoSendCountdownTimer = null; }
+    try { var el = ui && ui.root && ui.root.querySelector('.pdx-co-autosend'); if (el) el.hidden = true; } catch (e) {}
+  }
+
+  function recordedTurnShouldStop(heard, silentForMs, elapsedMs) {
+    if (elapsedMs >= RECORDED_MAX_TURN_MS) return 'max';
+    if (heard && silentForMs >= RECORDED_SILENCE_STOP_MS) return 'silence';
+    if (!heard && elapsedMs >= RECORDED_NO_SPEECH_MS) return 'no-speech';
+    return '';
+  }
+
   function monitorRecordedSpeech(stream, rec) {
     var started = Date.now(), heard = false, loudSamples = 0, lastSound = started;
     var AC = root.AudioContext || root.webkitAudioContext;
@@ -4432,6 +4740,7 @@
         }
       }
     } catch (e) { analyser = null; }
+    var countdownShownFor = 0;
     var timer = setInterval(function () {
       if (recorder !== rec || rec.state !== 'recording') { cleanupRecorderMonitor(); return; }
       var now = Date.now();
@@ -4451,12 +4760,22 @@
           } else loudSamples = 0;
         } catch (e) {}
       }
-      if ((heard && now - lastSound >= 2000) || now - started >= 15000) {
+      var silentFor = now - lastSound;
+      if (heard && silentFor >= 700 && silentFor < RECORDED_SILENCE_STOP_MS) {
+        if (!countdownShownFor || countdownShownFor !== lastSound) {
+          countdownShownFor = lastSound;
+          try { showAutoSendCountdown(RECORDED_SILENCE_STOP_MS - silentFor); } catch (eC) {}
+        }
+      } else if (!heard || silentFor < 700) {
+        if (countdownShownFor) { countdownShownFor = 0; hideAutoSendCountdown(); }
+      }
+      var stopReason = recordedTurnShouldStop(heard, now - lastSound, now - started);
+      if (stopReason === 'silence' || stopReason === 'max') {
         stopMic(analyzing && !heard);
         setMicMuted(true);
         if (state === 'idle' && ui && ui.chat.hidden) setGlimpse('Mic muted — tap the mic to talk again.', 'muted', 3000);
         syncDockControls();
-      } else if (analyzing && !heard && now - started >= 10000) {
+      } else if (analyzing && stopReason === 'no-speech') {
         stopMic(true);
         setMicMuted(true);
         if (ui && ui.chat.hidden) setGlimpse('No speech heard — tap the mic to talk again.', 'muted', 3500);
@@ -4642,6 +4961,59 @@
     });
     ui.log.appendChild(box);
     scrollLogToBottom();
+  }
+
+  // ── Offer the issue page when Compass suggests issue chips ──────────────
+  // Colt, Jan 1 2027: when Compass shows suggested issue chips, it also asks
+  // out loud whether to open that issue page, and a yes opens it.
+  var pendingIssueOffer = null;
+  var lastIssueOfferKey = '';
+  function issueOfferForResult(res) {
+    if (!res || typeof res !== 'object') return null;
+    if (resultHasNavigation(res)) return null;
+    if (compassDraftFromResult(res)) return null;
+    var list = Array.isArray(res.suggested_topics) ? res.suggested_topics : [];
+    var key = res.active_topic_key || '';
+    if (!key) {
+      for (var i = 0; i < list.length; i++) if (list[i] && list[i].topic_key) { key = list[i].topic_key; break; }
+    }
+    if (!key && !list.length) return null;
+    if (!key) return null;
+    if (!/^[a-z0-9_]{1,80}$/.test(String(key))) return null;
+    if (key === lastIssueOfferKey) return null;
+    return String(key);
+  }
+  function addIssueOfferToReply(res) {
+    var key = issueOfferForResult(res);
+    if (!key || typeof res.reply !== 'string') return;
+    var label = String(topicLabel(key) || key).replace(/^[^\p{L}\p{N}]+/u, '').trim();
+    var ask = "Sounds like you're interested in " + label + ". Want me to open that issue page?";
+    if (res.reply.indexOf('Want me to open that issue page?') === -1) res.reply = (res.reply.trim() + ' ' + ask).trim();
+    pendingIssueOffer = { key: key, label: label };
+    lastIssueOfferKey = key;
+  }
+  var ISSUE_OFFER_YES_RE = /^(?:yes|yeah|yep|yup|sure|ok|okay|please|yes please|go ahead|do it|open it|let's go|lets go|sounds good)\b/i;
+  var ISSUE_OFFER_NO_RE = /^(?:no|nope|nah|not now|no thanks|don't|do not)\b/i;
+  function handleIssueOfferAnswer(text, spoken) {
+    if (!pendingIssueOffer) return false;
+    var t = String(text || '').trim();
+    if (!t || t.length > 40) { pendingIssueOffer = null; return false; }
+    if (ISSUE_OFFER_NO_RE.test(t)) {
+      pendingIssueOffer = null;
+      appendMessage('user', t);
+      appendMessage('compass', "Okay, we can stay here.");
+      return true;
+    }
+    if (!ISSUE_OFFER_YES_RE.test(t)) { pendingIssueOffer = null; return false; }
+    var offer = pendingIssueOffer;
+    pendingIssueOffer = null;
+    appendMessage('user', t);
+    var line = 'Opening the ' + offer.label + ' issue page.';
+    appendMessage('compass', line);
+    try { speak(line, null); } catch (e) {}
+    collapseCompassPanelForPageNav();
+    scheduleCompassPageNavigation('/i/' + encodeURIComponent(offer.key), { spoken: !!spoken });
+    return true;
   }
 
   function renderParked(list) {
@@ -4908,6 +5280,9 @@
     tip.setAttribute('data-placement', placement);
     tip.style.left = Math.round(left) + 'px';
     tip.style.top = Math.round(top) + 'px';
+    // Grow out of the element being pointed at.
+    var ox = Math.max(0, Math.min(tw, (r.left + r.width / 2) - left));
+    tip.style.transformOrigin = Math.round(ox) + 'px ' + (placement === 'above' ? '100%' : '0%');
   }
 
   function clearPointAndTeach() {
@@ -5330,6 +5705,92 @@
     return null;
   }
 
+  // Colt, Jan 1 2027 second video: the walkthrough step bar covered the
+  // highlighted section's "See what's missing" button and could not be moved.
+  // It now sits where it does not cover the highlighted target or the buttons
+  // inside it, and press-and-drag moves it anywhere.
+  function walkthroughAvoidRects(targetEl) {
+    var rects = [];
+    if (!targetEl) return rects;
+    try { rects.push(targetEl.getBoundingClientRect()); } catch (e) {}
+    try {
+      var btns = targetEl.querySelectorAll('a, button, summary, [role="button"]');
+      for (var i = 0; i < btns.length && i < 40; i++) {
+        var r = btns[i].getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) rects.push(r);
+      }
+    } catch (e2) {}
+    return rects;
+  }
+  function placeWalkthroughBar(bar, targetEl) {
+    if (!bar) return;
+    var vw = root.innerWidth || 390, vh = root.innerHeight || 800;
+    var bw = bar.offsetWidth || 300, bh = bar.offsetHeight || 90;
+    var avoid = walkthroughAvoidRects(targetEl);
+    var margin = 8;
+    var cands = [
+      { left: (vw - bw) / 2, top: vh - bh - 12 },
+      { left: (vw - bw) / 2, top: margin + 56 },
+      { left: (vw - bw) / 2, top: (vh - bh) / 2 }
+    ];
+    if (targetEl) {
+      var t = avoid[0];
+      cands.unshift({ left: (vw - bw) / 2, top: t.top - bh - 10 });
+      cands.unshift({ left: (vw - bw) / 2, top: t.bottom + 10 });
+    }
+    var best = null, bestScore = Infinity;
+    for (var i = 0; i < cands.length; i++) {
+      var c = {
+        left: Math.max(margin, Math.min(vw - bw - margin, cands[i].left)),
+        top: Math.max(margin, Math.min(vh - bh - margin, cands[i].top))
+      };
+      var score = i;
+      for (var j = 0; j < avoid.length; j++) {
+        var a = avoid[j];
+        var ox = Math.max(0, Math.min(c.left + bw, a.right) - Math.max(c.left, a.left));
+        var oy = Math.max(0, Math.min(c.top + bh, a.bottom) - Math.max(c.top, a.top));
+        score += ox * oy * (j === 0 ? 2 : 20);
+      }
+      if (score < bestScore) { bestScore = score; best = c; }
+    }
+    if (!best) return;
+    bar.style.left = Math.round(best.left) + 'px';
+    bar.style.top = Math.round(best.top) + 'px';
+    bar.style.bottom = 'auto';
+    bar.style.transform = 'none';
+  }
+  function makeWalkthroughBarDraggable(bar) {
+    if (!bar || bar.getAttribute('data-drag') === '1') return;
+    bar.setAttribute('data-drag', '1');
+    bar.style.touchAction = 'none';
+    var sx = 0, sy = 0, ox = 0, oy = 0, active = false, moved = false;
+    bar.addEventListener('pointerdown', function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest('button, a')) return;
+      active = true; moved = false;
+      sx = ev.clientX; sy = ev.clientY;
+      var r = bar.getBoundingClientRect();
+      ox = r.left; oy = r.top;
+      try { bar.setPointerCapture(ev.pointerId); } catch (e) {}
+    });
+    bar.addEventListener('pointermove', function (ev) {
+      if (!active) return;
+      var dx = ev.clientX - sx, dy = ev.clientY - sy;
+      if (!moved && Math.abs(dx) + Math.abs(dy) < 5) return;
+      moved = true;
+      bar.setAttribute('data-user-moved', '1');
+      var vw = root.innerWidth || 390, vh = root.innerHeight || 800;
+      var left = Math.max(4, Math.min(vw - bar.offsetWidth - 4, ox + dx));
+      var top = Math.max(4, Math.min(vh - bar.offsetHeight - 4, oy + dy));
+      bar.style.left = Math.round(left) + 'px';
+      bar.style.top = Math.round(top) + 'px';
+      bar.style.bottom = 'auto';
+      bar.style.transform = 'none';
+    });
+    function end() { active = false; }
+    bar.addEventListener('pointerup', end);
+    bar.addEventListener('pointercancel', end);
+  }
+
   function mountWalkthroughBar(wt, stepIndex, step, targetEl) {
     removeWalkthroughBar();
     var bar = doc.createElement('div');
@@ -5406,6 +5867,9 @@
 
     bar.appendChild(actions);
     doc.body.appendChild(bar);
+    placeWalkthroughBar(bar, targetEl);
+    makeWalkthroughBarDraggable(bar);
+    setTimeout(function () { if (bar.isConnected && !bar.getAttribute('data-user-moved')) placeWalkthroughBar(bar, targetEl); }, 350);
 
     var onTargetClick = null;
     if (targetEl) {
@@ -6178,7 +6642,6 @@
     var nextMode = mode === 'dock' ? 'dock' : 'roam';
     writeSettings({ roamingMode: nextMode });
     if (nextMode === 'dock') {
-      stopSpeaking();
       cancelIntro(true);
       cancelWalkthrough();
       clearFocusEasing();
@@ -6208,27 +6671,119 @@
     }
   }
 
+  function syncCompassTabs() {
+    if (!ui || !ui.chat) return;
+    var isProfile = ui.chat.getAttribute('data-view') === 'profile';
+    var tutorialOpen = !!(ui.wtPicker && !ui.wtPicker.hidden);
+    var chatTab = ui.root.querySelector('.pdx-co-chat-tab');
+    var set = function (btn, on) {
+      if (!btn) return;
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      btn.classList.toggle('is-active-tab', !!on);
+    };
+    set(chatTab, !isProfile && !tutorialOpen);
+    set(ui.profileToggle, isProfile && !tutorialOpen);
+    set(ui.wtToggle, tutorialOpen);
+    if (ui.profileToggle) {
+      ui.profileToggle.textContent = 'Profile';
+      ui.profileToggle.setAttribute('aria-pressed', isProfile ? 'true' : 'false');
+    }
+  }
+
   function setDrawerView(view) {
     if (!ui || !ui.chat) return;
     var isProfile = view === 'profile';
     ui.chat.setAttribute('data-view', isProfile ? 'profile' : 'chat');
     if (ui.chatBody) ui.chatBody.hidden = isProfile;
     if (ui.profile) ui.profile.hidden = !isProfile;
-    if (ui.profileToggle) {
-      ui.profileToggle.setAttribute('aria-pressed', isProfile ? 'true' : 'false');
-      ui.profileToggle.textContent = isProfile ? 'Chat' : 'Profile';
-    }
+    // Stable tab row (Colt, Jan 1 2027): labels never swap; the active tab is highlighted.
+    syncCompassTabs();
     if (isProfile) paintProfileView();
   }
 
   function paintProfileView() {
     if (!ui || !ui.profile) return;
     var s = readSettings();
-    var b = budgetStats();
-    if (ui.profileQuotaTxt) {
-      ui.profileQuotaTxt.textContent = '$' + b.spent.toFixed(2) + ' / $' + b.cap.toFixed(2) + ' (' + b.turns + ' turns)';
+    var left = 100;
+    var capped = !!knownCappedScope;
+    var authKnown = !!(root.PDXAuth && root.PDXAuth.known);
+    var signedInProfile = typeof compassSignedIn === 'function' && compassSignedIn();
+    // After signing in or out, don't show the previous tier's allowance.
+    var isSignedInScope = function (sc) { return sc === 'account' || sc === 'member' || sc === 'ultra'; };
+    var scopeMatches = function (scope) { return !authKnown || (isSignedInScope(scope) === signedInProfile); };
+    var meterTaste = knownTaste && scopeMatches(knownTaste.scope) ? knownTaste : null;
+    var viewerScope = knownViewerScope && scopeMatches(knownViewerScope) ? knownViewerScope : (authKnown ? (signedInProfile ? '' : 'guest') : '');
+    var tasteMeter = !!(meterTaste && meterTaste.limit > 0);
+    if (!meterTaste && knownTaste) capped = false;
+    var tierScope = tasteMeter ? meterTaste.scope : viewerScope;
+    var isUltra = tierScope === 'ultra';
+    var packCredits = tasteMeter ? Math.max(0, Number(meterTaste.packCredits) || 0) : 0;
+    var weeklyMeter = !!(tasteMeter && meterTaste.weekly && meterTaste.weekly.allowance > 0);
+    var unitLabel = (isUltra || weeklyMeter) ? 'credits' : 'AI replies';
+    var monthUsedUp = !!(tasteMeter && ((meterTaste.monthLimit > 0 && meterTaste.monthUsed != null && meterTaste.monthUsed >= meterTaste.monthLimit) || (meterTaste.capped && meterTaste.period === 'monthly')));
+    var dayRemaining = tasteMeter ? Math.max(0, meterTaste.limit - meterTaste.used) : null;
+    var monthRemaining = (tasteMeter && meterTaste.monthLimit > 0 && meterTaste.monthUsed != null) ? Math.max(0, meterTaste.monthLimit - meterTaste.monthUsed) : null;
+    var effectiveLeft = dayRemaining != null && monthRemaining != null ? Math.min(dayRemaining, monthRemaining) : dayRemaining;
+    if (tasteMeter) {
+      left = (capped || meterTaste.capped) ? 0 : Math.max(0, Math.round(((meterTaste.limit - meterTaste.used) / meterTaste.limit) * 100));
+      if (meterTaste.monthLimit > 0 && meterTaste.monthUsed != null) {
+        left = Math.min(left, Math.max(0, Math.round(((meterTaste.monthLimit - meterTaste.monthUsed) / meterTaste.monthLimit) * 100)));
+      }
+      if (left <= 0 && packCredits > 0 && !meterTaste.capped) left = 15;
+    } else if (capped) {
+      left = 0;
     }
-    if (ui.profileQuotaFill) ui.profileQuotaFill.style.width = b.pct + '%';
+    var status = (left <= 0 && packCredits <= 0)
+      ? (monthUsedUp ? 'Used up for this month' : weeklyMeter ? 'Used up for this week' : 'Used up for today')
+      : (effectiveLeft === 0 && packCredits > 0)
+        ? 'Using top-off pack credits (' + packCredits + ' left)'
+        : left <= 25 ? 'Getting close' : 'Plenty left';
+    if (tierScope === 'ultra') status += ' · ' + ULTRA_MEMBERSHIP_DESCRIPTOR + ': 100 credits/day, 700/month';
+    else if (tierScope === 'member') status += ' · ' + BASE_MEMBERSHIP_LABEL + ': 35 credits a week, unused carry over one week (up to 70)';
+    else if (tierScope === 'account') status += ' · Free account: 14 credits a week, unused carry over one week (up to 28)';
+    else if (tierScope === 'guest') status += ' · Guest: 20 AI answers a month, no daily cap';
+    if (ui.profileQuotaTxt && weeklyMeter) {
+      var wk = meterTaste.weekly;
+      ui.profileQuotaTxt.textContent = wk.left + ' of ' + wk.allowance + ' this week, ' + wk.carriedOver + ' carried over';
+    } else if (ui.profileQuotaTxt) {
+      if (isUltra && effectiveLeft != null) {
+        ui.profileQuotaTxt.textContent = (effectiveLeft + packCredits) + ' credits left';
+      } else if (packCredits > 0 && effectiveLeft != null) {
+        ui.profileQuotaTxt.textContent = effectiveLeft + ' replies + ' + packCredits + ' pack credits left';
+      } else if (packCredits > 0) {
+        ui.profileQuotaTxt.textContent = packCredits + ' pack credits left';
+      } else {
+        ui.profileQuotaTxt.textContent = left + '% left';
+      }
+    }
+    var statusEl = ui.profile.querySelector('.pdx-co-profile-quota-status');
+    if (statusEl) statusEl.textContent = status;
+    var discEl = ui.profile.querySelector('.pdx-co-profile-quota-disclosure');
+    if (discEl) {
+      var showDisc = isUltra || weeklyMeter || tierScope === 'account' || tierScope === 'member' || packCredits > 0;
+      discEl.hidden = !showDisc;
+      discEl.textContent = showDisc ? COMPASS_CREDIT_DISCLOSURE : '';
+    }
+    var detailEl = ui.profile.querySelector('.pdx-co-profile-quota-detail');
+    if (detailEl) {
+      if (tasteMeter) {
+        var dTxt = weeklyMeter
+          ? meterTaste.weekly.used + ' of ' + meterTaste.weekly.bank + ' credits used this week (' + meterTaste.weekly.allowance + ' this week + ' + meterTaste.weekly.carriedOver + ' carried over from last week). Resets Monday 12:00 AM MT.'
+          : meterTaste.used + ' of ' + meterTaste.limit + ' ' + unitLabel + (tierScope === 'guest' ? ' used this month.' : ' used today.');
+        if (meterTaste.monthLimit > 0 && meterTaste.monthUsed != null) {
+          dTxt += ' ' + meterTaste.monthUsed + ' of ' + meterTaste.monthLimit + ' used this month.';
+        }
+        if (packCredits > 0) {
+          dTxt += ' ' + packCredits + ' non-expiring pack credits available (up to ' + (meterTaste.packDailyCeiling || 200) + '/day).';
+        }
+        dTxt += ' Only real answers to your questions count.';
+        if (isUltra || weeklyMeter || packCredits > 0) dTxt += ' ' + COMPASS_CREDIT_DISCLOSURE;
+        detailEl.textContent = dTxt;
+      } else {
+        detailEl.textContent = 'Ask Compass a question to load your current allowance. Only real answers to your questions count.';
+      }
+    }
+    if (ui.profileQuotaFill) ui.profileQuotaFill.style.width = left + '%';
     Array.prototype.forEach.call(ui.profile.querySelectorAll('[data-co-roam]'), function (btn) {
       var active = btn.getAttribute('data-co-roam') === (s.roamingMode === 'dock' ? 'dock' : 'roam');
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
@@ -7598,6 +8153,138 @@
     if (!sd || typeof sd !== 'object') return false;
     return !!(sd.navigate || sd.open_tab || (sd.page_nav && sd.page_nav.chip));
   }
+  // ── Compass stance drafts land on Your Stances (Colt, Jan 1 2027 test) ────
+  // Compass twice said "I've put a draft on screen for you to check" while no
+  // draft was anywhere on screen. A draft now really opens the Stance page
+  // (/my-stances), where the stance studio shows it for confirmation, for
+  // guests and signed-in visitors alike. A reply may only claim a draft is on
+  // screen when that handoff is actually happening.
+  var COMPASS_DRAFT_KEY = 'pdx_compass_stance_draft_v1';
+  var DRAFT_CLAIM_RE = /\b(draft|confirm(ation)? card)\b/i;
+  var DRAFT_SCREEN_RE = /\b(on (the |your )?screen|on screen|below|above|here for you|for you to (check|review|confirm))\b/i;
+
+  function compassSignedIn() {
+    try {
+      var A = root.PDXAuth;
+      if (A && A.known) return A.state === 'in' && !!A.user && !A.user.isAnonymous;
+      var a = root.firebase && root.firebase.auth ? root.firebase.auth() : null;
+      var u = a && a.currentUser;
+      return !!(u && !u.isAnonymous);
+    } catch (e) { return false; }
+  }
+  // After a guest leaves the Stance page to create an account (?join=1 on the
+  // homepage), bring them back to the draft once they are signed in. Session
+  // only: the draft and this marker live in sessionStorage, never by IP.
+  function returnToDraftAfterSignup() {
+    try {
+      var st = root.sessionStorage;
+      if (!st) return;
+      var raw = st.getItem('pdx_compass_draft_signup_v1');
+      if (!raw || !compassSignedIn()) return;
+      var m = JSON.parse(raw);
+      if (!m || !m.topic_key || Date.now() - (m.at || 0) > 60 * 60 * 1000) { st.removeItem('pdx_compass_draft_signup_v1'); return; }
+      if (!st.getItem(COMPASS_DRAFT_KEY)) { st.removeItem('pdx_compass_draft_signup_v1'); return; }
+      st.removeItem('pdx_compass_draft_signup_v1');
+      var href = '/my-stances?issue=' + encodeURIComponent(m.topic_key) + '&draft=compass';
+      if (/^\/my-stances\/?$/.test(currentPath())) return;
+      root.location.assign(href);
+    } catch (e) {}
+  }
+  try {
+    root.addEventListener('pdx-auth-changed', returnToDraftAfterSignup);
+    // Signing in on the homepage can happen in a sheet without a reload, so
+    // check for a little while, only while a signup marker is waiting.
+    var draftReturnTries = 0;
+    var draftReturnTimer = setInterval(function () {
+      draftReturnTries++;
+      var waiting = false;
+      try { waiting = !!root.sessionStorage.getItem('pdx_compass_draft_signup_v1'); } catch (e) {}
+      if (waiting) returnToDraftAfterSignup();
+      if (draftReturnTries > 240) clearInterval(draftReturnTimer);
+    }, 1000);
+  } catch (eRet) {}
+
+  function compassDraftFromResult(res) {
+    if (!res || typeof res !== 'object') return null;
+    var ps = res.proposed_stance;
+    if ((!ps || typeof ps !== 'object') && Array.isArray(res.actions)) {
+      for (var i = 0; i < res.actions.length; i++) {
+        var a = res.actions[i];
+        if (a && a.type === 'open_confirm_card' && a.topic_key) { ps = a; break; }
+      }
+    }
+    if (!ps || typeof ps !== 'object') return null;
+    var key = String(ps.topic_key || '').trim();
+    if (!/^[a-z0-9_]{1,80}$/.test(key)) return null;
+    var dir = String(ps.direction || 'unclear').trim().toLowerCase();
+    if (['support', 'oppose', 'mixed', 'unclear'].indexOf(dir) === -1) dir = 'unclear';
+    return { topic_key: key, direction: dir, exact_user_words: String(ps.exact_user_words || '').slice(0, 600), at: Date.now() };
+  }
+
+  function storeCompassDraft(draft) {
+    try {
+      if (!root.sessionStorage) return false;
+      root.sessionStorage.setItem(COMPASS_DRAFT_KEY, JSON.stringify(draft));
+      return root.sessionStorage.getItem(COMPASS_DRAFT_KEY) !== null;
+    } catch (e) { return false; }
+  }
+
+  function rewriteLastCompassReply(from, to) {
+    try {
+      if (!ui || !ui.log || from === to) return;
+      var msgs = ui.log.querySelectorAll('.pdx-co-msg-compass');
+      var last = msgs[msgs.length - 1];
+      if (last && last.textContent === from) { last.textContent = ''; appendLinkedText(last, to); }
+    } catch (e) {}
+  }
+
+  // Returns the reply text that should be spoken (possibly rewritten).
+  function handleCompassStanceDraft(res) {
+    if (!res || typeof res !== 'object') return null;
+    var reply = typeof res.reply === 'string' ? res.reply : '';
+    var draft = compassDraftFromResult(res);
+    var claims = DRAFT_CLAIM_RE.test(reply) && DRAFT_SCREEN_RE.test(reply);
+    if (!draft) {
+      if (!claims) return null;
+      var honest = reply
+        .replace(/[^.!?]*\b(draft|confirm(ation)? card)\b[^.!?]*\b(on (the |your )?screen|on screen|below|above|here for you|for you to (check|review|confirm))[^.!?]*[.!?]*\s*/gi, '')
+        .replace(/\s+/g, ' ').trim();
+      if (!honest) honest = "I don't have a draft ready to show yet. Tell me a little more about where you stand and I'll draft it for you to confirm.";
+      rewriteLastCompassReply(reply, honest);
+      res.reply = honest;
+      return honest;
+    }
+    var stored = storeCompassDraft(draft);
+    var href = '/my-stances?issue=' + encodeURIComponent(draft.topic_key) + '&draft=compass';
+    var onStancePage = /^\/my-stances\/?$/.test(currentPath());
+    var label = String(topicLabel(draft.topic_key) || draft.topic_key.replace(/_/g, ' ')).replace(/^[^\p{L}\p{N}]+/u, '').trim();
+    var guest = !compassSignedIn();
+    var pitch = guest ? " Sounds like you've got a stance on " + label + ". Create a free account and I'll save it to your profile so politicians get matched to your views." : '';
+    var lead;
+    if (!stored) {
+      lead = "I drafted a stance on " + label + ", but couldn't open it for you to confirm. Open Your Stances to set it yourself.";
+    } else if (onStancePage) {
+      lead = "I've put a draft stance on " + label + " on this page for you to check. Nothing is saved unless you confirm it." + pitch;
+    } else {
+      lead = "I've drafted a stance on " + label + " from what you said. I'm taking you to Your Stances, where the draft is filled in for you to confirm. Nothing is saved unless you confirm it." + pitch;
+    }
+    var rest = reply
+      .replace(/[^.!?]*\b(draft|confirm(ation)? card)\b[^.!?]*[.!?]*\s*/gi, '')
+      .replace(/\s+/g, ' ').trim();
+    var next = (lead + (rest ? ' ' + rest : '')).trim();
+    rewriteLastCompassReply(reply, next);
+    res.reply = next;
+    if (stored) {
+      if (onStancePage) {
+        try { root.location.assign(href); } catch (e) {}
+      } else {
+        try { collapseCompassPanelForPageNav(); } catch (e2) {}
+        scheduleCompassPageNavigation(href, { spoken: !!lastInputWasVoice });
+      }
+    }
+    return next;
+  }
+
   function stripFalseOpenedClaimInLog(res) {
     try {
       if (!res || typeof res.reply !== 'string' || resultHasNavigation(res)) return;
@@ -9313,7 +10000,8 @@
   var pageScrollLockY = 0;
   function syncPageScrollLock() {
     var lock = false;
-    try { lock = !!(ui && ui.chat && !ui.chat.hidden && isMobileLayout()); } catch (e) { lock = false; }
+    // A minimized bottom sheet leaves the page usable, so it does not lock scrolling.
+    try { lock = !!(ui && ui.chat && !ui.chat.hidden && isMobileLayout() && !compassSheetMinimized); } catch (e) { lock = false; }
     if (lock === pageScrollLocked) return;
     pageScrollLocked = lock;
     try {
@@ -9349,6 +10037,7 @@
   function syncDrawerToViewport() {
     if (!ui) return;
     watchChatVisibilityForScrollLock();
+    try { bindCompassSheetHandle(); } catch (eBind) {}
     var open = !ui.chat.hidden || !ui.welcome.hidden;
     ui.root.classList.toggle('pdx-co-drawer-open', !ui.chat.hidden);
     syncPageScrollLock();
@@ -9473,7 +10162,7 @@
       else if (act === 'talk') showChat({ mic: true });
       else if (act === 'type') showChat({ focus: true });
       else if (act === 'browse' && handoffPending && ui.root.getAttribute('data-mode') === 'welcome') openWelcome();
-      else if (act === 'browse' || act === 'quiet') { markChatSessionOpen(false); sitBack(); }
+      else if (act === 'browse' || act === 'quiet') { stopCompassSpeechForUser(); markChatSessionOpen(false); sitBack(); }
       else if (act === 'stop-compass') stopCompassGuide();
       else if (act === 'pause') toggleCompassPauseOnly();
       else if (act === 'playback-pause') toggleCompassPlaybackPause();
@@ -9501,6 +10190,7 @@
           var nextHidden = !ui.wtPicker.hidden;
           ui.wtPicker.hidden = nextHidden;
           if (ui.wtToggle) ui.wtToggle.setAttribute('aria-expanded', nextHidden ? 'false' : 'true');
+          syncCompassTabs();
         }
       }
       else if (act === 'education-hub') {
@@ -9515,7 +10205,8 @@
       else if (act === 'chat-view') setDrawerView('chat');
       else if (act === 'gap-open') toggleGapSubmit(ui.gapBox ? ui.gapBox.hidden : true);
       else if (act === 'gap-cancel') toggleGapSubmit(false);
-      else if (act === 'dock-side') { markCompassMinimized(true); setRoamingMode('dock', { closeDrawer: true }); }
+      else if (act === 'dock-side') { toggleCompassSheet(); }
+      else if (act === 'sheet-handle') { /* handled by the handle's own pointer/keyboard handlers */ }
       else if (act === 'preview-voice') {
         unlockSpeech();
         speak("Hello, I'm Compass. I'm here to help you find true north on PolitiDex.");
@@ -9610,6 +10301,7 @@
       if (introActive) { cancelIntro(true); return; }
       if (ui && (!ui.chat.hidden || !ui.welcome.hidden)) {
         if (controller && state !== 'idle') { try { controller.stopAndRevert(); } catch (e) {} }
+        stopCompassSpeechForUser();
         sitBack();
       }
     });
@@ -9758,8 +10450,83 @@
   // Compass fix #7 modal: remember that the visitor minimized Compass, so the
   // next page keeps the minimized dock instead of reopening the full chat.
   var MINIMIZED_KEY = 'pdx_compass_minimized_v1';
+  // ── Bottom-sheet minimize (Colt, Jan 1 2027 videos) ─────────────────────
+  // Minimize keeps the chat as a small bottom panel instead of closing it, so
+  // the handle and the Expand button stay reachable, and speech keeps playing.
+  var compassSheetMinimized = false;
+  function compassSheetIsMinimized() { return compassSheetMinimized; }
+  function setCompassSheetMinimized(v) {
+    if (!ui || !ui.chat) return;
+    v = !!v;
+    if (v && ui.chat.hidden) return;
+    compassSheetMinimized = v;
+    ui.root.setAttribute('data-sheet', v ? 'minimized' : 'expanded');
+    ui.chat.classList.toggle('pdx-co-sheet-minimized', v);
+    markCompassMinimized(v);
+    if (!v) { try { clearCompassUnreadReply(); } catch (e) {} }
+    syncSheetControls();
+    try { syncPageScrollLock(); } catch (e2) {}
+    try { syncCompassMinimizedActivity(); } catch (e3) {}
+  }
+  function toggleCompassSheet() {
+    if (!ui || !ui.chat || ui.chat.hidden) return;
+    setCompassSheetMinimized(!compassSheetMinimized);
+  }
+  function syncSheetControls() {
+    if (!ui || !ui.root) return;
+    var min = compassSheetMinimized;
+    var label = min ? 'Expand' : 'Minimize';
+    var title = min ? 'Expand Compass to full-screen chat' : 'Minimize Compass to the bottom panel';
+    Array.prototype.forEach.call(ui.root.querySelectorAll('.pdx-co-minimize'), function (b) {
+      var lab = b.querySelector('.pdx-co-minimize-label');
+      if (lab) lab.textContent = label;
+      b.setAttribute('aria-label', label + ' Compass');
+      b.setAttribute('title', title);
+      b.setAttribute('aria-expanded', min ? 'false' : 'true');
+      b.classList.toggle('is-expand', min);
+    });
+    Array.prototype.forEach.call(ui.root.querySelectorAll('.pdx-co-sheet-handle'), function (h) {
+      h.setAttribute('aria-label', title);
+      h.setAttribute('aria-expanded', min ? 'false' : 'true');
+    });
+  }
+  function bindCompassSheetHandle() {
+    if (!ui || !ui.chat) return;
+    var handle = ui.chat.querySelector('.pdx-co-sheet-handle');
+    if (!handle || handle.getAttribute('data-bound') === '1') return;
+    handle.setAttribute('data-bound', '1');
+    var startY = 0, dy = 0, dragging = false, moved = false, pid = null;
+    handle.addEventListener('pointerdown', function (ev) {
+      dragging = true; moved = false; dy = 0;
+      startY = ev.clientY; pid = ev.pointerId;
+      try { handle.setPointerCapture(pid); } catch (e) {}
+      ui.chat.classList.add('pdx-co-sheet-dragging');
+    });
+    handle.addEventListener('pointermove', function (ev) {
+      if (!dragging) return;
+      dy = ev.clientY - startY;
+      if (Math.abs(dy) > 6) moved = true;
+      var shift = compassSheetMinimized ? Math.min(0, dy) : Math.max(0, dy);
+      ui.chat.style.transform = 'translateY(' + Math.round(shift) + 'px)';
+    });
+    function end(ev) {
+      if (!dragging) return;
+      dragging = false;
+      ui.chat.classList.remove('pdx-co-sheet-dragging');
+      ui.chat.style.transform = '';
+      if (!moved) { toggleCompassSheet(); return; }
+      if (!compassSheetMinimized && dy > 48) setCompassSheetMinimized(true);
+      else if (compassSheetMinimized && dy < -48) setCompassSheetMinimized(false);
+    }
+    handle.addEventListener('pointerup', end);
+    handle.addEventListener('pointercancel', end);
+    handle.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggleCompassSheet(); }
+    });
+  }
+
   function markCompassMinimized(v) {
-    if (v) { try { stopSpeaking(); cancelIntro(true); } catch (e) {} }
+    if (v) { try { cancelIntro(true); } catch (e) {} }
     try { var st = ss(); if (!st) return; if (v) st.setItem(MINIMIZED_KEY, '1'); else st.removeItem(MINIMIZED_KEY); } catch (e) {}
   }
   function compassMinimized() { try { return !!(ss() && ss().getItem(MINIMIZED_KEY) === '1'); } catch (e) { return false; } }
@@ -9773,6 +10540,7 @@
     if (b) b.hidden = !(readGuided() || chatSessionOpen());
   }
   function stopCompassGuide() {
+    stopCompassSpeechForUser();
     clearGuided();
     markChatSessionOpen(false);
     hideGuidePrompt();
@@ -10498,6 +11266,15 @@
   var turnAckRecent = [];
   var turnAckRotate = 0;
   var knownCappedScope = '';
+  var knownTaste = null;
+  var knownViewerScope = '';
+  try {
+    var savedAllowance = ss() && JSON.parse(ss().getItem('pdx_compass_allowance_v1') || 'null');
+    if (savedAllowance) {
+      knownViewerScope = savedAllowance.scope || '';
+      if (savedAllowance.taste && savedAllowance.taste.resetAt && Date.parse(savedAllowance.taste.resetAt) > Date.now()) knownTaste = savedAllowance.taste;
+    }
+  } catch (eLoadT) {}
 
   // Pre-generated in the Compass voice (en-US-AndrewNeural, the same voice as
   // the answers and the intro / tour clips): assets/compass-audio/acks/<key>.mp3.
@@ -10675,15 +11452,57 @@
     st.waiters.push(function () { if (turnAckState === st) turnAckState = null; fn(); });
   }
 
+  // The guest / account limit line is fixed text, so it is spoken with the
+  // browser's own speech (no model call, no AI turn, no TTS request). It is
+  // spoken whenever voice is on, including typed prompts and while minimized.
+  function speakCapMessageLocally(line, spoken) {
+    var resume = function () {
+      if (state === 'speaking') setState('idle');
+      if (voiceLoop) { try { afterSpokenReply(); } catch (e) {} }
+    };
+    try {
+      var s = readSettings();
+      if (!line || compassDisconnected || voiceMuted() || !s.voiceAutoSpeak || s.voicePreset === 'text_only') { resume(); return; }
+      if (!root.speechSynthesis || typeof root.SpeechSynthesisUtterance !== 'function') {
+        // No local speech engine: fall back to the normal voice path.
+        speakTurnMessage(line, spoken);
+        return;
+      }
+      stopSpeaking();
+      var u = new root.SpeechSynthesisUtterance(formatForSpeech(line));
+      var v = null;
+      try { v = pickLockedMaleVoice(listVoices() || []) || pickVoice(s.voicePreset); } catch (eV) { v = null; }
+      if (v) { u.voice = v; if (v.lang) u.lang = v.lang; } else u.lang = 'en-US';
+      u.rate = SPEED_RATES[s.voiceSpeed] || 1;
+      logSpokenText(u.text);
+      u.onstart = function () { setState('speaking'); };
+      u.onend = function () { resume(); };
+      u.onerror = function () { resume(); };
+      root.speechSynthesis.speak(u);
+    } catch (e) { resume(); }
+  }
+
   function spokenCapMessage(res) {
     var meta = (res && res.guest_cap && typeof res.guest_cap === 'object') ? res.guest_cap
       : (res && res.account_cap && typeof res.account_cap === 'object') ? res.account_cap : (res || {});
-    var isAccount = !!res && (res.scope === 'account' || res.account_capped === true || meta.scope === 'account');
+    var scope = capScopeOf(res, meta);
     var monthly = meta.period === 'monthly';
-    if (isAccount) {
-      return "You've used " + (monthly ? "this month's" : "today's") + " free account questions. Membership unlocks the full Compass allowance, and everything on PolitiDex stays free to browse.";
+    if (meta.period === 'pack_daily_ceiling') {
+      return "You've reached today's pack credit limit. Your credits open up again tomorrow.";
     }
-    return "You've used " + (monthly ? "this month's" : "today's") + " free guest questions. Join the People, it's free, and you can keep talking with me.";
+    if (scope === 'ultra') {
+      return "You've used " + (monthly ? "this month's" : "today's") + " Grand Jury credits. You can add a credit pack to keep going.";
+    }
+    if (scope === 'member') {
+      return "You've used " + (monthly ? "this month's" : "this week's") + " " + BASE_MEMBERSHIP_LABEL + " credits. You can upgrade to Grand Jury or add a credit pack.";
+    }
+    if (scope === 'account') {
+      return "You've used " + (monthly ? "this month's" : "this week's") + " free credits. You can get " + BASE_MEMBERSHIP_LABEL + ", Grand Jury, or a credit pack for more.";
+    }
+    if (meta.period === 'guest_join') {
+      return "You've used your guest answers. Join the People, it's free, to get more.";
+    }
+    return "You've used all your guest answers this month. Join the People, it's free, to keep talking with me.";
   }
 
   /* Play a scripted clip. cb: { onStart, onEnd(reason), onBlocked, onProgress(frac) } */
@@ -11289,6 +12108,9 @@
   // Full-overlay "Stop voice": same one-tap behavior as the mic button.
   // Submit any buffered speech first, then mute the visitor mic and stop listening.
   function stopVoiceAndMute() {
+    // Stop what Compass is saying before submitting any buffered visitor speech.
+    stopCompassSpeechForUser();
+    if (state === 'speaking') setState('idle');
     if (!micMuted() && voiceTurnBuf && voiceTurnBuf.hasPending()) {
       try { voiceTurnBuf.flushNow(); } catch (e) {}
     }
@@ -12722,6 +13544,9 @@
     launchGuidedTour: launchGuidedTour,
     computeTourCalloutPosition: computeTourCalloutPosition,
     VOICE_SILENCE_DEBOUNCE_MS: VOICE_SILENCE_DEBOUNCE_MS,
+    RECORDED_SILENCE_STOP_MS: RECORDED_SILENCE_STOP_MS,
+    RECORDED_MAX_TURN_MS: RECORDED_MAX_TURN_MS,
+    recordedTurnShouldStop: recordedTurnShouldStop,
     VOICE_LISTEN_WINDOW_MS: VOICE_LISTEN_WINDOW_MS,
     ECHO_COOLDOWN_MS: ECHO_COOLDOWN_MS,
     voiceSilenceDebounceMs: voiceSilenceDebounceMs,

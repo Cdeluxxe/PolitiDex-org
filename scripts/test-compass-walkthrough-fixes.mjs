@@ -158,8 +158,8 @@ check("compass-overlay.css has no hardcoded page-local topic hex colors",
 // 5. Continuous hands-free voice turn buffer (silence debounce + accumulation + noise guard)
 {
   const { api } = createSandbox();
-  check("VOICE_SILENCE_DEBOUNCE_MS is in 1500-1800ms natural pause range",
-    api.VOICE_SILENCE_DEBOUNCE_MS >= 1500 && api.VOICE_SILENCE_DEBOUNCE_MS <= 1800,
+  check("VOICE_SILENCE_DEBOUNCE_MS is in 2500-3000ms natural pause range",
+    api.VOICE_SILENCE_DEBOUNCE_MS >= 2500 && api.VOICE_SILENCE_DEBOUNCE_MS <= 3000,
     String(api.VOICE_SILENCE_DEBOUNCE_MS));
   check("isNoiseFragment filters filler noise but keeps ZIP codes and real words",
     api.isNoiseFragment("uh") && api.isNoiseFragment("a") && !api.isNoiseFragment("84041") && !api.isNoiseFragment("public lands"));

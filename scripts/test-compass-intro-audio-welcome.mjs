@@ -61,7 +61,7 @@ check("first-tap unlock listens on activation-carrying events (click / touchend 
   /doc\.addEventListener\('click', handler, true\)/.test(js) && /doc\.addEventListener\('touchend', handler, true\)/.test(js));
 check("a blocked or failed intro start stays retryable (not marked done)",
   js.includes("keep the") && js.includes("intro retryable on the next tap"));
-check("silent unlock utterance is not queued over the intro", js.includes("heroSpeechState === 'starting' || heroSpeechState === 'speaking' || heroSpeechState === 'waiting') { speechPrimed = true; return; }"));
+check("silent unlock utterance is not queued over the intro", /if \(heroSpeechState === 'starting' \|\| heroSpeechState === 'speaking' \|\| heroSpeechState === 'waiting'\) return;\s*try \{ if \(root\.speechSynthesis\.paused[\s\S]{0,200}?var u = new root\.SpeechSynthesisUtterance\(' '\);/.test(js));
 check("no paywall / daily-cap logic added to the Compass intro", !/paywall|daily cap|dailyCap/i.test(js.slice(js.indexOf("Compass first-visit intro: big hello"))));
 
 // ── Browser checks ───────────────────────────────────────────────────────────

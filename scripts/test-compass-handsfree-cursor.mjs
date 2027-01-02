@@ -197,8 +197,8 @@ test("cross-page handoff is stored in sessionStorage and resumed on page load", 
 test("voice and text entry points route hands-free commands first", () => {
   const st = overlay.indexOf("function sendText(text)");
   const sv = overlay.indexOf("function sendVoiceTranscript(text)");
-  assert.ok(overlay.slice(st, st + 400).includes("tryHandsFreeCursorCommand(text, false)"));
-  assert.ok(overlay.slice(sv, sv + 500).includes("tryHandsFreeCursorCommand(text, true)"));
+  assert.ok(overlay.slice(st, st + 700).includes("tryHandsFreeCursorCommand(text, false)"));
+  assert.ok(overlay.slice(sv, sv + 800).includes("tryHandsFreeCursorCommand(text, true)"));
   assert.ok(overlay.includes("if (dirs.cursor_action && executeCursorAction(dirs.cursor_action)) return true;"));
 });
 

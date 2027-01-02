@@ -114,10 +114,11 @@ check("typed + spoken client fallback for my reps / Sunlight", (js.match(/detect
 check("find.html loads compass-overlay.js", /<script defer src="\/compass-overlay\.js"><\/script>/.test(read("find.html")));
 check("pronunciation untouched (Po-lit-e-Dex mapping still present)", /Po-lit-e-Dex/.test(js));
 // Compass fix #6: 2.0s silence debounce, live Andrew karaoke in the top strip, markdown-free captions.
-check("fix6: VOICE_SILENCE_DEBOUNCE_MS === 2000", /var VOICE_SILENCE_DEBOUNCE_MS = 2000;/.test(js) && !/VOICE_SILENCE_DEBOUNCE_MS = 1300/.test(js));
-check("fix6: playAndrew drives top-strip karaoke highlight", /andrewKaraokeStart\(seq, spokenText\)/.test(body("playAndrew")) && /a\.ontimeupdate = function \(\) \{ if \(seq === andrewSeq\) andrewKaraokeFromAudio\(\)/.test(body("playAndrew"))
-  && /pdx-compass-topstrip-text/.test(body("karaokeShowText")) && /setAttribute\('data-karaoke', 'live'\)/.test(body("karaokeShowText"))
-  && /data-karaoke'\) === 'live'/.test(body("karaokePaint")) && /andrewKaraokeStop\(\)/.test(body("stopAndrew")));
+check("fix6: VOICE_SILENCE_DEBOUNCE_MS === 2800", /var VOICE_SILENCE_DEBOUNCE_MS = 2800;/.test(js) && !/VOICE_SILENCE_DEBOUNCE_MS = 1300/.test(js));
+check("fix6: playAndrew drives Compass karaoke highlight", /andrewKaraokeStart\(seq, spokenText\)/.test(body("playAndrew")) && /a\.ontimeupdate = function \(\) \{\s*if \(seq !== andrewSeq[^\n]*\n\s*andrewKaraokeFromAudio\(\)/.test(body("playAndrew"))
+  && /ensureKaraoke\(\)/.test(body("karaokeShowText")) && /pdx-co-kw/.test(body("karaokeShowText"))
+  && /andrewKaraokeStop\(\)/.test(body("stopAndrew"))
+  && /karaokeEl\.hidden = true/.test(body("andrewKaraokeStop")));
 check("fix6: top caption strip strips raw [label](/path) markdown", /stripCompassMarkdownLinks\(text\)/.test(body("setTopStripLine")));
 check("fix6: offline client fallback routes stances how-to → /my-stances and band stock trading → /i/stock_trading_ban", /detectClientStancesHowToNav/.test(js) && /detectClientIssueFileNav/.test(js));
 

@@ -39,7 +39,7 @@ const showChatBody = (js.match(/function showChat\(opts\) \{[\s\S]*?\n  \}/) || 
 check("1: showChat restores saved chat before appending the default greeting",
   showChatBody.indexOf("restoreChat();") > -1 && showChatBody.indexOf("restoreChat();") < showChatBody.indexOf("HELLO + ' ' + QUESTION"));
 check("1: guided flow persisted in sessionStorage pdx_compass_guided_flow_v1", js.includes("'pdx_compass_guided_flow_v1'"));
-check("1: Stop Compass control exists and clears the guided flow", js.includes('data-co="stop-compass"') && /function stopCompassGuide\(\) \{\s*clearGuided\(\);/.test(js));
+check("1: Stop Compass control exists and clears the guided flow", js.includes('data-co="stop-compass"') && /function stopCompassGuide\(\) \{\s*(?:stopCompassSpeechForUser\(\);\s*)?clearGuided\(\);/.test(js));
 check("1: /find guidance line", js.includes("Let's confirm your location — tap Detect or type your ZIP code"));
 check("1: /reps resume line", js.includes("Your districts are set — here are your reps. Let's pick up right where we left off."));
 check("1: find.html and reps.html load compass-overlay via shell-account-chip.js",
@@ -297,8 +297,21 @@ async function browserChecks() {
       await p.waitForTimeout(800);
       await p.evaluate(() => { const c = document.querySelector('.pdx-co-chat'); if (c && c.hidden) { const o = document.querySelector('#pdx-compass-overlay .pdx-co-orb'); if (o) o.click(); } });
       await p.waitForTimeout(600);
-      const headGap = await p.evaluate(() => { const c = document.querySelector(".pdx-co-chat"); const h = c.querySelector(".pdx-co-card-head"); return Math.round(h.getBoundingClientRect().top - c.getBoundingClientRect().top); });
+      const headGap = await p.evaluate(() => { const c = document.querySelector(".pdx-co-chat"); const h = c.querySelector(".pdx-co-sheet-handle") || c.querySelector(".pdx-co-card-head"); return Math.round(h.getBoundingClientRect().top - c.getBoundingClientRect().top); });
       check("1 mobile: no wasted blank band above the Compass chat header (gap <= 16px)", headGap <= 16, "gap=" + headGap);
+      const tabs = await p.evaluate(() => {
+        const c = document.querySelector(".pdx-co-chat");
+        const cr = c.getBoundingClientRect();
+        const h = c.querySelector(".pdx-co-card-head");
+        const handle = c.querySelector(".pdx-co-sheet-handle");
+        const bs = [...h.querySelectorAll("button")].filter((b) => !b.hidden && b.getBoundingClientRect().width > 0);
+        const rs = bs.map((b) => b.getBoundingClientRect());
+        const overlap = rs.some((a, i) => rs.some((b, j) => j > i && Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1));
+        const clipped = bs.some((b) => b.scrollWidth > b.clientWidth + 1);
+        const outside = rs.some((r) => r.left < cr.left - 1 || r.right > cr.right + 1);
+        return { overlap, clipped, outside, handle: handle ? Math.round(handle.getBoundingClientRect().height) : 0, top: Math.round(h.getBoundingClientRect().top - cr.top), buttons: bs.map((b) => b.textContent.trim()) };
+      });
+      check("1 mobile: compact drag handle and readable, non-overlapping header tabs", tabs.handle <= 24 && tabs.top <= 32 && !tabs.overlap && !tabs.clipped && !tabs.outside && ["Tutorial", "Chat", "Profile"].every((t) => tabs.buttons.includes(t)), JSON.stringify(tabs));
       await p.screenshot({ path: "/tmp/compass-polish-chat-mobile.png" });
 
       // Start guided flow by clicking a /find link while in chat

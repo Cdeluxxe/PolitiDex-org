@@ -3457,3 +3457,221 @@ body:has(#pdx-compass-glimpse:not([hidden])) #pdx-compass-karaoke { display: non
     pointer-events: none;
   }
 }
+
+/* ── Bottom-sheet handle + minimized bottom panel (Colt, Jan 1 2027 videos) ── */
+#pdx-compass-overlay .pdx-co-sheet-handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 22px;
+  margin: -0.3rem 0 0.1rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+  position: relative;
+  z-index: 3;
+}
+#pdx-compass-overlay .pdx-co-sheet-handle span {
+  display: block;
+  width: 48px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(203, 213, 225, 0.55);
+}
+#pdx-compass-overlay .pdx-co-sheet-handle:focus-visible { outline: 2px solid #f5c542; outline-offset: -2px; }
+#pdx-compass-overlay .pdx-co-chat {
+  transition: height 320ms cubic-bezier(.2, .8, .2, 1), max-height 320ms cubic-bezier(.2, .8, .2, 1), transform 320ms cubic-bezier(.2, .8, .2, 1), top 320ms cubic-bezier(.2, .8, .2, 1);
+}
+#pdx-compass-overlay .pdx-co-chat.pdx-co-sheet-dragging { transition: none; }
+#pdx-compass-overlay .pdx-co-chat.pdx-co-sheet-minimized {
+  position: fixed !important;
+  left: 8px !important;
+  right: 8px !important;
+  bottom: 76px !important;
+  top: auto !important;
+  width: auto !important;
+  height: auto !important;
+  max-height: 168px !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+  box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.5);
+}
+#pdx-compass-overlay .pdx-co-chat.pdx-co-sheet-minimized .pdx-co-chat-body {
+  max-height: 64px;
+  overflow: hidden;
+}
+#pdx-compass-overlay .pdx-co-chat.pdx-co-sheet-minimized .pdx-co-chips,
+#pdx-compass-overlay .pdx-co-chat.pdx-co-sheet-minimized .pdx-co-form,
+#pdx-compass-overlay .pdx-co-chat.pdx-co-sheet-minimized .pdx-co-profile,
+#pdx-compass-overlay .pdx-co-chat.pdx-co-sheet-minimized .pdx-co-wt-picker {
+  display: none !important;
+}
+#pdx-compass-overlay .pdx-co-minimize.is-expand { border-color: #7dd3fc; }
+@media (prefers-reduced-motion: reduce) {
+  #pdx-compass-overlay .pdx-co-chat { transition: none; }
+}
+#pdx-compass-overlay.pdx-co-reduced-motion .pdx-co-chat { transition: none; }
+#pdx-compass-overlay .pdx-co-sheet-badge {
+  position: absolute;
+  top: 4px;
+  right: 10px;
+  z-index: 5;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #fff;
+  font: 800 0.85rem/22px system-ui, sans-serif;
+  text-align: center;
+  box-shadow: 0 0 0 2px rgba(11, 22, 40, 0.9), 0 0 10px rgba(239, 68, 68, 0.8);
+}
+#pdx-compass-overlay .pdx-co-sheet-badge[hidden] { display: none !important; }
+
+/* Tooltips and tour steps grow out of the element they point to (Colt, Jan 1 2027). */
+@keyframes pdx-co-grow-in {
+  from { opacity: 0; transform: scale(0.35); }
+  to { opacity: 1; transform: scale(1); }
+}
+.pdx-co-teach-tip { animation: pdx-co-grow-in 280ms cubic-bezier(.2, .9, .3, 1.15) both; }
+.pdx-co-karaoke { animation: pdx-co-grow-in 280ms cubic-bezier(.2, .9, .3, 1.15) both; transform-origin: 50% 100%; }
+.pdx-co-wt-bar { animation: pdx-co-grow-in 280ms cubic-bezier(.2, .9, .3, 1.15) both; }
+@media (prefers-reduced-motion: reduce) {
+  .pdx-co-teach-tip, .pdx-co-karaoke, .pdx-co-wt-bar { animation: none; }
+}
+#pdx-compass-overlay.pdx-co-reduced-motion ~ .pdx-co-teach-tip,
+.pdx-co-reduced-motion .pdx-co-karaoke { animation: none; }
+
+.pdx-co-head-actions .is-active-tab {
+  background: rgba(245, 197, 66, 0.28) !important;
+  border-color: #f5c542 !important;
+  color: #fff3c4 !important;
+}
+/* Smaller walkthrough step bar on phones; press and drag to move it. */
+.pdx-co-wt-bar[data-drag="1"] { cursor: grab; }
+@media (max-width: 560px) {
+  .pdx-co-wt-bar {
+    max-width: min(20rem, calc(100vw - 24px));
+    padding: 0.35rem 0.5rem;
+    gap: 0.25rem 0.4rem;
+    font-size: 0.72rem;
+    border-radius: 12px;
+  }
+  .pdx-co-wt-step-tip { font-size: 0.72rem; line-height: 1.25; flex-basis: 100%; }
+  .pdx-co-wt-btn { font-size: 0.68rem; padding: 0.2rem 0.5rem; }
+  .pdx-co-wt-badge { font-size: 0.62rem; }
+}
+
+.pdx-co-autosend { margin: 0.35rem 0.6rem; padding: 0.3rem 0.6rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; color: #0b1628; background: #f5c542; text-align: center; }
+.pdx-co-autosend[hidden] { display: none; }
+
+/* The site's global button rule forces a 48px minimum; keep the drag handle slim. */
+#pdx-compass-overlay .pdx-co-chat > .pdx-co-sheet-handle {
+  flex: 0 0 18px;
+  height: 18px;
+  min-height: 0 !important;
+  margin: -6px 0 0;
+  padding: 0;
+  border: 0;
+}
+/* Phones: give the three stable tabs their own readable row. */
+@media (max-width: 620px) {
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-card-head {
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-card-head .pdx-co-head-actions {
+    display: contents;
+  }
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-card-head::after {
+    content: "";
+    order: 3;
+    flex: 0 0 100%;
+    height: 0;
+  }
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-card-head .pdx-co-head-actions > [data-pdx-compass-clear-history] {
+    order: 1;
+    margin-left: auto;
+  }
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-card-head .pdx-co-head-actions > .pdx-co-x {
+    order: 2;
+    flex: 0 0 32px;
+    width: 32px;
+  }
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-card-head .pdx-co-head-actions > :not([data-pdx-compass-clear-history]):not(.pdx-co-x) {
+    order: 4;
+    flex: 1 1 0;
+    min-width: 0;
+    justify-content: center;
+    text-align: center;
+    white-space: nowrap;
+    padding-left: 0.3rem;
+    padding-right: 0.3rem;
+  }
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-card-head .pdx-co-head-actions > button {
+    min-height: 32px !important;
+    height: 32px;
+    align-self: center;
+  }
+}
+
+/* Mobile full-screen chat must still shrink to the bottom panel when minimized. */
+@media (max-width: 900px), (max-height: 500px) and (pointer: coarse) {
+  html body #pdx-compass-overlay[data-mode="chat"]:not([hidden]):has(> section.pdx-co-chat.pdx-co-sheet-minimized) {
+    pointer-events: none !important;
+  }
+  html body #pdx-compass-overlay[data-mode="chat"] section.pdx-co-card.pdx-co-chat.pdx-co-sheet-minimized:not([hidden]) {
+    position: fixed !important;
+    inset: auto 8px calc(16px + env(safe-area-inset-bottom, 0px)) 8px !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: 240px !important;
+    margin: 0 !important;
+    padding: 0.35rem 0.7rem 0.5rem !important;
+    gap: 0.2rem !important;
+    border: 1px solid rgba(212, 175, 55, 0.55) !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    background: #0B1628;
+    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.5) !important;
+  }
+  html body #pdx-compass-overlay[data-mode="chat"] section.pdx-co-card.pdx-co-chat.pdx-co-sheet-minimized:not([hidden]) > .pdx-co-sheet-handle {
+    flex: 0 0 18px !important;
+  }
+  html body #pdx-compass-overlay[data-mode="chat"] section.pdx-co-card.pdx-co-chat.pdx-co-sheet-minimized:not([hidden]) .pdx-co-card-head {
+    margin: 0 !important;
+    padding: 0 0 0.2rem !important;
+    flex-wrap: nowrap !important;
+  }
+  html body #pdx-compass-overlay[data-mode="chat"] section.pdx-co-card.pdx-co-chat.pdx-co-sheet-minimized:not([hidden]) .pdx-co-card-head::after,
+  html body #pdx-compass-overlay[data-mode="chat"] section.pdx-co-card.pdx-co-chat.pdx-co-sheet-minimized:not([hidden]) .pdx-co-card-head [role="tab"],
+  html body #pdx-compass-overlay[data-mode="chat"] section.pdx-co-card.pdx-co-chat.pdx-co-sheet-minimized:not([hidden]) .pdx-co-card-head [data-pdx-compass-clear-history] {
+    display: none !important;
+  }
+  html body #pdx-compass-overlay[data-mode="chat"] section.pdx-co-card.pdx-co-chat.pdx-co-sheet-minimized:not([hidden]) .pdx-co-card-head .pdx-co-x {
+    margin-left: auto !important;
+  }
+  html body #pdx-compass-overlay[data-mode="chat"] section.pdx-co-card.pdx-co-chat.pdx-co-sheet-minimized:not([hidden]) .pdx-co-chat-body {
+    flex: 0 1 auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    gap: 0.3rem !important;
+  }
+  html body #pdx-compass-overlay[data-mode="chat"] section.pdx-co-card.pdx-co-chat.pdx-co-sheet-minimized:not([hidden]) .pdx-co-log {
+    flex: 0 1 52px !important;
+    height: 52px !important;
+    min-height: 0 !important;
+    max-height: 52px !important;
+    padding: 0.25rem 0.5rem !important;
+  }
+  html body #pdx-compass-overlay[data-mode="chat"] section.pdx-co-card.pdx-co-chat.pdx-co-sheet-minimized:not([hidden]) .pdx-co-livebar {
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}

@@ -21,7 +21,7 @@
 import type { Config } from "@netlify/functions";
 import { eq, sql } from "drizzle-orm";
 import { db } from "../../db/index.js";
-import { voiceMembership, voiceVerifyCredit } from "../../db/schema.js";
+import { compassCreditPack, voiceMembership, voiceVerifyCredit } from "../../db/schema.js";
 import { STRIPE_API, handleWebhook } from "../lib/membership-core.mjs";
 
 const deps = {
@@ -29,7 +29,13 @@ const deps = {
     return {
       webhookSecret: process.env.STRIPE_WEBHOOK_SECRET || "",
       priceId: process.env.STRIPE_PRICE_ID || "",
+      ultraPriceId: process.env.STRIPE_PRICE_ULTRA_ANNUAL || "",
       verifyPriceId: process.env.STRIPE_VERIFY_PRICE_ID || "",
+      creditPriceIds: {
+        pack_250: process.env.STRIPE_PRICE_CREDITS_250 || "",
+        pack_500: process.env.STRIPE_PRICE_CREDITS_500 || "",
+        pack_1200: process.env.STRIPE_PRICE_CREDITS_1200 || "",
+      },
       secretKey: process.env.STRIPE_SECRET_KEY || "",
     };
   },
@@ -42,6 +48,23 @@ const deps = {
     });
     const data = await res.json().catch(() => ({}));
     return { ok: res.ok, data };
+  },
+
+  // One row per paid checkout session; a repeat delivery inserts nothing.
+  async grantCompassCredits(row: { accountHash: string; checkoutId: string; eventId: string | null; packId: string; credits: number }) {
+    const out = await db
+      .insert(compassCreditPack)
+      .values({
+        accountHash: row.accountHash,
+        checkoutId: row.checkoutId,
+        eventId: row.eventId,
+        packId: row.packId,
+        creditsGranted: row.credits,
+        creditsRemaining: row.credits,
+      })
+      .onConflictDoNothing({ target: compassCreditPack.checkoutId })
+      .returning({ id: compassCreditPack.id });
+    return out.length > 0;
   },
 
   // One row per paid checkout session; a repeat delivery inserts nothing.
@@ -69,17 +92,20 @@ const deps = {
   async writeMembership(row: {
     accountHash: string;
     status: string;
+    tier?: string;
     subscriptionId: string;
     currentPeriodEnd: Date | null;
     lastEventAt: Date;
   }) {
+    const tier = row.tier === "ultra" ? "ultra" : "member";
     await db
       .insert(voiceMembership)
-      .values(row)
+      .values({ ...row, tier })
       .onConflictDoUpdate({
         target: voiceMembership.accountHash,
         set: {
           status: row.status,
+          tier,
           subscriptionId: row.subscriptionId,
           currentPeriodEnd: row.currentPeriodEnd,
           lastEventAt: row.lastEventAt,
