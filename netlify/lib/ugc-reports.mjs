@@ -6,6 +6,15 @@ import {
   pdxForumThreads, pdxForumReplies, ddPosts, voiceTakes, pdxProposals, ceePromoted, pdxLegacyComments,
 } from "../../db/schema.js";
 import { parseTarget } from "./sunlight-voice-core.mjs";
+import { getAccessToken, parseServiceAccount } from "./roster-snapshot-core.mjs";
+
+let reportAdminToken = null;
+async function firestoreReportToken(sa) {
+  if (reportAdminToken && reportAdminToken.email === sa.client_email && reportAdminToken.until > Date.now()) return reportAdminToken.token;
+  const token = await getAccessToken(fetch, sa);
+  reportAdminToken = { email: sa.client_email, token, until: Date.now() + 45 * 60 * 1000 };
+  return token;
+}
 
 export const REPORT_REASONS = new Set([
   "spam", "misinformation", "bad_faith", "off_topic",
@@ -52,9 +61,15 @@ export async function loadContent(kind, id, authorization) {
       const [r] = await db.select().from(pdxLegacyComments).where(eq(pdxLegacyComments.id, key));
       return r ? { title: "Evidence room chat or politician comment", body: r.text, authorName: r.name, sourceUrl: null } : null;
     }
+    // Members cannot read comments_v2 under the live rules, so the server reads
+    // the reported message with its own credentials when they are configured.
+    const raw = process.env.FIREBASE_SERVICE_ACCOUNT || "";
+    const sa = parseServiceAccount(raw);
+    if (raw && !sa) throw new Error("Firebase service account is not readable.");
+    const token = sa ? "Bearer " + await firestoreReportToken(sa) : authorization;
     const res = await fetch(
       "https://firestore.googleapis.com/v1/projects/politidex-979bd/databases/(default)/documents/comments_v2/" + encodeURIComponent(key),
-      { headers: authorization ? { Authorization: authorization } : {} }
+      { headers: token ? { Authorization: token } : {} }
     );
     if (res.status === 404) return null;
     if (!res.ok) throw new Error("Chat message could not be read: " + res.status);

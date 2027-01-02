@@ -2609,3 +2609,41 @@ export const pdxLegacyComments = pgTable(
     index("pdx_legacy_comments_pid_idx").on(t.pid, t.createdAt),
   ]
 );
+
+// Preview-only fallback stores for shared Firestore tallies and community claims.
+// Production reads and writes the Firestore "votes" and "claims" collections
+// through the server; deploy previews lack the service account and use these.
+export const pdxSharedVotes = pgTable("pdx_shared_votes", {
+  pid: text().primaryKey(),
+  likes: integer().notNull().default(0),
+  dislikes: integer().notNull().default(0),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const pdxClaims = pgTable(
+  "pdx_claims",
+  {
+    id: text().primaryKey(),
+    uid: text().notNull(),
+    politician: text().notNull(),
+    verdict: text().notNull(),
+    claim: text().notNull(),
+    evidenceUrl: text("evidence_url").notNull(),
+    displayName: text("display_name").notNull().default(""),
+    likes: integer().notNull().default(0),
+    dislikes: integer().notNull().default(0),
+    status: text().notNull().default("pending"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [index("pdx_claims_created_idx").on(t.createdAt)]
+);
+// Compass chat history tied to a signed-in account. See migration
+// 20270101001215_pdx_compass_chat_history.sql.
+export const pdxCompassChatHistory = pgTable("pdx_compass_chat_history", {
+  uid: text().primaryKey(),
+  messages: jsonb().$type<unknown[]>().notNull().default([]),
+  clearedAt: timestamp("cleared_at", { withTimezone: true }),
+  writeWindowStart: timestamp("write_window_start", { withTimezone: true }),
+  writeCount: integer("write_count").notNull().default(0),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+});

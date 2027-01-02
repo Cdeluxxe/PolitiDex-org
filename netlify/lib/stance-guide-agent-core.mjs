@@ -69,7 +69,7 @@ export const ALLOWED_ACTION_TYPES = new Set([
 ]);
 
 export const DEFAULT_THINK_MODEL = "claude-sonnet-5-5";
-export const DEFAULT_VOICE_MODEL = "gemini-2.5-pro";
+export const DEFAULT_VOICE_MODEL = "gemini-3.5-flash";
 export const MAX_MESSAGE_CHARS = 2000;
 export const MAX_HISTORY_TURNS = 24;
 export const MAX_AUDIO_BASE64_BYTES = 4 * 1024 * 1024; // ~3 MB raw audio

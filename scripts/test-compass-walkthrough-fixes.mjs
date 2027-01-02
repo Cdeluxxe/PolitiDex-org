@@ -426,22 +426,19 @@ if (playwright) {
     await p7.goto(base + "/", { waitUntil: "domcontentloaded" });
     await p7.waitForTimeout(1600);
     const load7 = await snapV2(p7);
-    check("Fix 7: mic starts MUTED by default and locked on the first welcome (locked visual + 'Mic unlocks after welcome')",
-      load7.mm === true && load7.micLocked === true && /is-locked/.test(load7.micCls) && /unlocks after welcome/i.test(load7.micTitle), JSON.stringify(load7));
+    check("Fix 7: mic starts MUTED by default and is available to unmute during the first welcome",
+      load7.mm === true && !/is-locked/.test(load7.micCls) && /Unmute mic/i.test(load7.micTitle), JSON.stringify(load7));
     await p7.evaluate(() => document.querySelector('[data-hero="start"]').click());
     await p7.waitForTimeout(2500);
     const mid = await snapV2(p7);
     const bargeDuring = await p7.evaluate(() => window.PDXCompassOverlay.bargeInSpeech());
     await p7.evaluate(() => { const r = window.__recog[window.__recog.length - 1]; if (r) r.say("hey what is this background noise"); });
-    await p7.evaluate(() => {
-      document.querySelector('#pdx-compass-dockctl [data-dock="mic"]').click();
-    });
     await p7.waitForTimeout(300);
     const midAfter = await snapV2(p7);
     check("Fix 7: barge-in does NOT interrupt the initial welcome intro (locked, bargeInSpeech returns false, no listening yet)",
       mid.locked === true && bargeDuring === false && midAfter.locked === true && mid.loop === false && mid.recog === 0,
       JSON.stringify({ mid, bargeDuring, midAfter }));
-    check("Fix 7: clicking Mic / Talk during the welcome intro does NOT unmute, start listening, or interrupt",
+    check("Fix 7: without a mic tap, background noise does NOT unmute, start listening, or interrupt the welcome",
       midAfter.mm === true && midAfter.micLocked === true && midAfter.loop === false && midAfter.recog === 0 && midAfter.heroCenter !== null,
       JSON.stringify(midAfter));
     let unlocked = null;

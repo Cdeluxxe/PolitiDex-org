@@ -11339,7 +11339,7 @@
   to = "/district-ma-gov.html"
   status = 200
 
-# Governor - Gretchen Whitmer — gretchen_whitmer
+# Governor - Jocelyn Benson — jocelyn_benson
 [[redirects]]
   from = "/district/mi-gov"
   to = "/district-mi-gov.html"
@@ -11437,7 +11437,7 @@
   to = "/district-nh-gov.html"
   status = 200
 
-# Governor - Michelle Lujan Grisham — michelle_lujan_grisham
+# Governor - Deb Haaland — deb_haaland
 [[redirects]]
   from = "/district/nm-gov"
   to = "/district-nm-gov.html"
@@ -37634,6 +37634,10 @@
 # Compass computes Word vs Action at request time with the same engine the profile loads.
 [functions."stance-guide-agent"]
   included_files = ["official-date.js", "cmp-data.js", "issue-map.js", "formal-index.js", "politician-stances-core.js", "politician-stances-ext.js", "state-senate-stances*.js", "stance-helpers.js", "alignment-tool.js", "acct-spotlight-data.js", "say-vs-do.js", "exec-action-data.js", "exec-record.js", "exec-record-ui.js", "stance-timeline.js", "consistency.js", "voting-record.js", "word-action.js", "wva-branch-fair.js", "publication-floor.js"]
+
+# The admin attention report computes the same alerts as /admin.
+[functions."attention-report-admin"]
+  included_files = ["admin-alerts.js", "admin-engines.js"]
 
 [functions."raw-ingest-cron"]
   included_files = ["politician-stances-core.js", "politician-stances-ext.js", "state-senate-stances*.js"]

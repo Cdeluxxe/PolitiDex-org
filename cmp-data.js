@@ -29,12 +29,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   ]
  },
 // National — Lieutenant Governors (Lt. Gov wave 1, July 2026)
+ // == Jan. 1, 2027 statewide executive changeover (incoming Secretary of State, Michigan) ==
+ // Garlin Gilchrist II, Lieutenant Governor 2019-2026, was sworn in as Michigan's 44th Secretary of State on Jan. 1, 2027
+ // (michigan.gov/sos, Jan. 1, 2027). Term began at noon that day (Mich. Const. art. XI § 2). One pid. His
+ // CMP_CANDIDACIES row is marked "won".
  "garlin_gilchrist": {
   "name": "Garlin Gilchrist",
   "photo": "https://www.michigan.gov/whitmer/-/media/Project/Websites/Whitmer/Images/About/Lt-Governor-Bio/LtGovGilchrist2x.jpg?rev=6d920cba19434e53937e52e84f8f7389",
-  "office": "Lieutenant Governor",
+  "office": "Secretary of State",
   "state": "Michigan",
   "party": "D",
+  "termStart": "2027-01-01",
   "score": 53,
   "kept": 0,
   "broken": 0,
@@ -371,12 +376,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   ]
  },
 // National — state Secretaries of State (SoS wave 1, July 2026)
+ // == Jan. 1, 2027 statewide executive changeover (incoming Governor, Michigan) ==
+ // Jocelyn Benson, Secretary of State 2019-2026, was sworn in as Michigan's 50th Governor on Jan. 1, 2027
+ // (michigan.gov/benson). Term began at noon that day (Mich. Const. art. XI § 2). One pid; her Secretary of State
+ // record stays on this row. Her CMP_CANDIDACIES row is marked "won" so the file no longer says "Running for Governor".
  "jocelyn_benson": {
   "name": "Jocelyn Benson",
   "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/SOS_Jocelyn_Benson_web.jpg?width=500",
-  "office": "Secretary of State",
+  "office": "Governor",
   "state": "Michigan",
   "party": "D",
+  "termStart": "2027-01-01",
   "score": 53,
   "kept": 0,
   "broken": 0,
@@ -516,12 +526,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   ]
  },
 // National — state Attorneys General (AG wave 4, July 2026)
+ // == Jan. 1, 2027 statewide executive changeover (outgoing Attorney General, Texas) ==
+ // Ken Paxton's term ended Jan. 1, 2027 (Tex. Gov't Code § 601.003: the regular term begins January 1 of the year
+ // following the election). texasattorneygeneral.gov now names Nathan Johnson, "sworn in on January 1, 2027".
+ // Identity fields only.
  "ken_paxton": {
   "name": "Ken Paxton",
   "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/K_Paxton.jpg/500px-K_Paxton.jpg",
-  "office": "State Attorney General",
+  "office": "Former State Attorney General",
   "state": "Texas",
   "party": "R",
+  "termEnd": "2027-01-01",
   "score": 53,
   "kept": 0,
   "broken": 0,
@@ -5184,13 +5199,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  },
  // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
  // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
+ // == Jan. 1, 2027 statewide executive changeover (incoming Lieutenant Governor, Michigan) ==
+ // Winnie Brinks was sworn in on Jan. 1, 2027 as Michigan's Lieutenant Governor (michigan.gov/benson),
+ // succeeding Garlin Gilchrist II, now Secretary of State (Mich. Const. art. XI § 2: noon on Jan. 1).
+ // One pid; her Michigan Senate SD 29 record (Former State Senate Majority Leader through 2026-12-31),
+ // score, stances and votes are kept. Abbie Groff-Blaszak holds SD 29 from Jan. 1, 2027.
  "winnie_brinks": {
   "name": "Winnie Brinks",
   "photo": "https://www.senate.michigan.gov/media/5jqbbfz3/brinks.png?v=1dbd6c3cf22e920",
-  "office": "Former State Senate Majority Leader",
+  "office": "Lieutenant Governor",
   "state": "Michigan",
-  "district": "SD 29",
+  "heldOffice": "Former State Senate Majority Leader",
+  "heldDistrict": "SD 29",
   "party": "D",
+  "termStart": "2027-01-01",
   "score": 54,
   "kept": 0,
   "broken": 0,
@@ -5201,8 +5223,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Gun Safety",
    "Labor",
    "Clean Energy"
-  ],
-  "termEnd": "2026-12-31"
+  ]
  },
  "don_harmon": {
   "name": "Don Harmon",
@@ -5359,12 +5380,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Election Integrity"
   ]
  },
+ // == Jan. 1, 2027 statewide executive changeover (outgoing Attorney General, Michigan) ==
+ // Dana Nessel's term ended at noon Jan. 1, 2027 (Mich. Const. art. XI § 2), when Eli Savit was sworn in
+ // (michigan.gov/ag, "Eli Savit Sworn In as Michigan's 55th Attorney General", Jan. 1, 2027). Identity fields only.
  "dana_nessel": {
   "name": "Dana Nessel",
   "photo": "https://upload.wikimedia.org/wikipedia/commons/5/52/Dana_Nessel_Michigan_Is_Preparing_for_%27Every_Scenario%27_on_Election_Day_THE_CIRCUS_SHOWTIME_0-25_screenshot_%28cropped%29.jpg",
-  "office": "Attorney General",
+  "office": "Former Attorney General",
   "state": "Michigan",
   "party": "D",
+  "termStart": "2019-01-01",
+  "termEnd": "2027-01-01",
   "score": 54,
   "kept": 0,
   "broken": 0,
@@ -6612,12 +6638,18 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Climate"
   ]
  },
+ // == Jan. 1, 2027 statewide executive changeover (outgoing Governor, New Mexico) ==
+ // Michelle Lujan Grisham's term ended Jan. 1, 2027 (N.M. Const. art. V § 1: terms begin "on the first day of January
+ // next after their election"); governor.state.nm.us is now headed "Governor Deb Haaland". She was sworn in Jan. 1, 2019
+ // (governor.state.nm.us, "Governor Lujan Grisham Sworn In"). Identity fields only.
  "michelle_lujan_grisham": {
   "name": "Michelle Lujan Grisham",
   "photo": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Michelle_Lujan_Grisham_2026.jpg",
-  "office": "Governor",
+  "office": "Former Governor",
   "state": "New Mexico",
   "party": "D",
+  "termStart": "2019-01-01",
+  "termEnd": "2027-01-01",
   "score": 55,
   "kept": 0,
   "broken": 0,
@@ -6982,12 +7014,17 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Clean Cars"
   ]
  },
+ // == Jan. 1, 2027 statewide executive changeover (outgoing Governor, Michigan) ==
+ // Gretchen Whitmer's term ended at noon Jan. 1, 2027 (Mich. Const. art. XI § 2), when Jocelyn Benson was sworn in
+ // (michigan.gov/benson, Jan. 1, 2027). Identity fields only; score, stances and votes untouched.
  "gretchen_whitmer": {
   "name": "Gretchen Whitmer",
   "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/2025_Gretchen_Whitmer_%28cropped%29.jpg/500px-2025_Gretchen_Whitmer_%28cropped%29.jpg",
-  "office": "Governor",
+  "office": "Former Governor",
   "state": "Michigan",
   "party": "D",
+  "termStart": "2019-01-01",
+  "termEnd": "2027-01-01",
   "score": 56,
   "kept": 0,
   "broken": 0,
@@ -68850,10 +68887,13 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // Attorney General · Democratic Party
+ // == Jan. 1, 2027 statewide executive changeover (incoming Attorney General, Michigan) ==
+ // Eli Savit was sworn in as Michigan's 55th Attorney General on Jan. 1, 2027 (michigan.gov/ag). No longer a candidate row.
  "eli_savit": {
-  "name": "Eli Savit", "office": "Attorney General Candidate",
+  "name": "Eli Savit", "office": "Attorney General",
   "state": "Michigan",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "party": "D", "partyFiled": "Democratic Party",
+  "termStart": "2027-01-01",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -70199,10 +70239,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // Governor · DEM
+ // == Jan. 1, 2027 statewide executive changeover (incoming Governor, New Mexico) ==
+ // Deb Haaland took office as New Mexico's 33rd Governor on Jan. 1, 2027 (governor.state.nm.us; N.M. Const. art. V § 1).
+ // No longer a candidate row.
  "deb_haaland": {
-  "name": "Deb Haaland", "office": "Governor Candidate",
+  "name": "Deb Haaland", "office": "Governor",
   "state": "New Mexico",
-  "party": "D", "partyFiled": "DEM", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "party": "D", "partyFiled": "DEM",
+  "termStart": "2027-01-01",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -71887,10 +71931,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // Attorney General · Democratic
+ // == Jan. 1, 2027 statewide executive changeover (incoming Attorney General, Texas) ==
+ // Nathan Johnson is Texas's 52nd Attorney General, "sworn in on January 1, 2027" (texasattorneygeneral.gov); term began
+ // Jan. 1 (Tex. Gov't Code § 601.003). No longer a candidate row.
  "nathan_johnson": {
-  "name": "Nathan Johnson", "office": "Attorney General Candidate",
+  "name": "Nathan Johnson", "office": "State Attorney General",
   "state": "Texas",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
+  "party": "D", "partyFiled": "Democratic",
+  "termStart": "2027-01-01",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
@@ -80017,13 +80065,13 @@ window.CMP_CANDIDACIES = {
  // LA U.S. Senate · Republican
  "julia_letlow": { "office": "U.S. Senate Candidate", "state": "Louisiana", "partyFiled": "Republican", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // MI Lieutenant Governor · Democratic Party
- "winnie_brinks": { "office": "Lieutenant Governor Candidate", "state": "Michigan", "partyFiled": "Democratic Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
+ "winnie_brinks": { "office": "Lieutenant Governor Candidate", "state": "Michigan", "partyFiled": "Democratic Party", "candidacyStatus": "won", "nextElection": "2026-11-03" }, // seated Jan. 1, 2027
  // MI Lieutenant Governor · Republican Party
  "jay_deboyer": { "office": "Lieutenant Governor Candidate", "state": "Michigan", "partyFiled": "Republican Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // MI Secretary of State · Democratic Party
- "garlin_gilchrist": { "office": "Secretary of State Candidate", "state": "Michigan", "partyFiled": "Democratic Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
+ "garlin_gilchrist": { "office": "Secretary of State Candidate", "state": "Michigan", "partyFiled": "Democratic Party", "candidacyStatus": "won", "nextElection": "2026-11-03" }, // seated Jan. 1, 2027
  // MI Governor · Democratic Party
- "jocelyn_benson": { "office": "Governor Candidate", "state": "Michigan", "partyFiled": "Democratic Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
+ "jocelyn_benson": { "office": "Governor Candidate", "state": "Michigan", "partyFiled": "Democratic Party", "candidacyStatus": "won", "nextElection": "2026-11-03" }, // seated Jan. 1, 2027
  // MI-11 · Democratic Party
  "jeremy_moss": { "office": "U.S. House Candidate (MI-11)", "state": "Michigan", "district": "11", "partyFiled": "Democratic Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // MI Governor · Republican Party

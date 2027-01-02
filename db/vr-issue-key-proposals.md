@@ -587,4 +587,4 @@ Added Jan 1, 2027 at the owner's request. Canonical definitions for reuse by lat
 - **corporate_bailouts (No Taxpayer Bailouts):** taxpayer rescues of corporations, including bank, auto and later industry bailouts. 'support' = oppose taxpayer bailouts. 'oppose' = support providing those bailouts. Family: Economy, Cost of Living & Infrastructure. Ordinary spending cuts stay on cut_spending; antitrust stays on econ_corp_account.
 - **education_dept (Keep the Department of Education):** whether the U.S. Department of Education should continue as a federal department. 'support' = keep the Department of Education. 'oppose' = close it and return education to the states. Family: Education & Parental Rights. School funding stays on public_schools.
 - **Bills:** none mapped in this change. Mapping bailout votes is a separate follow-up recorded with the owner's decision.
-- **Database:** both keys go into dd_issue_keys and issue_nodes in migration 20270101001187.
+- **Database:** both keys go into dd_issue_keys and issue_nodes in migration 20270101001217.

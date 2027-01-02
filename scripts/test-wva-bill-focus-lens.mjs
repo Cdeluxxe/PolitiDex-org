@@ -416,9 +416,15 @@ console.log("\n── 3 · compact-wva-v3.js DOM toggle, zero-vote disable & car
     const ifo = h.indexOf('lb">Focused<');
     const ib = h.indexOf('lb">Omnibus Bills<');
     ok(ia >= 0 && ifo > ia && ib > ifo, "pill order is All Votes | Focused | Omnibus Bills (Focused centered)");
-    ok(h.includes('lb">Focused</span><span class="sb">non-omnibus</span>') && h.includes('lb">Omnibus Bills</span><span class="sb">4+ topics</span>') && h.includes('lb">All Votes</span><span class="sb">combined</span>'),
-      "pill subtitles: All Votes 'combined', Focused 'non-omnibus', Omnibus Bills '4+ topics'");
-    ok(!h.includes("Focused (1–2)") && !h.includes("Bundled"), "old pill names 'Focused (1–2)' / 'Bundled' are gone from the toggle");
+    const filterCards = h.match(/<button[^>]*data-pdxv3-deck-card="1"[^>]*>[\s\S]*?<\/button>/g) || [];
+    ok(filterCards.length === 3 && filterCards.every(card =>
+        /<span class="lb">[^<]*<\/span><span class="pdxv3-deck-pct">[^<]*<\/span><\/button>$/.test(card)),
+      "each filter shows only its centered label and percentage");
+    const detailStart = h.indexOf('<div class="pdxv3-deck-details">');
+    ok(detailStart > h.indexOf('class="pdxv3-lens-bar pdxv3-deck"') &&
+      ['combined', 'non-omnibus', '4+ topics'].every(text => h.indexOf('<span class="sb">' + text + '</span>', detailStart) > detailStart),
+      "below-filter subtitles: All Votes 'combined', Focused 'non-omnibus', Omnibus Bills '4+ topics'");
+    ok(filterCards.every(card => !card.includes('pdxv3-early-note')), "early-record note is outside the filter cards");
   }
   ok(hm.innerHTML.includes('class="pdxv3-lens-k">Filter by bill type<') && hm.innerHTML.includes("What&#39;s the difference?"),
     "FILTER BY BILL TYPE header and ⓘ What's the difference? kept with All Votes default");
