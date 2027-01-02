@@ -124,34 +124,46 @@ export type Deps = {
   sourceTimeoutMs?: number;
 };
 
+// The attention report reads the same inputs without recording a snapshot.
+// Each input has its own timeout, so one slow query does not hide the others.
+export async function readOnlySystemSummary(timeoutMs = 5000, deps: Deps = {}): Promise<any> {
+  const res = await buildResponse(deps, timeoutMs);
+  return res.json();
+}
+
 export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
   const who = await requireAdmin(req, deps.auth);
   if (!who.ok) return json(who.status, { error: who.status === 401 ? "sign in required" : "not the curator account" });
+  return buildResponse(deps);
+}
+
+async function buildResponse(deps: Deps, readOnlyTimeoutMs?: number): Promise<Response> {
+  const readOnly = readOnlyTimeoutMs !== undefined;
   const now = (deps.now ?? (() => new Date()))();
   const notes: string[] = [];
   const started = Date.now();
   let closed = false;
   const failed = new Set<string>();
   const note = (l: string) => { if (!closed) notes.push(l); };
-  const remaining = () => Math.max(1, (deps.sourceTimeoutMs ?? 12_000) - (Date.now() - started));
+  const remaining = () => Math.max(1, (readOnlyTimeoutMs ?? deps.sourceTimeoutMs ?? 12_000) - (Date.now() - started));
   const safe = async <T>(label: string, fn: () => Promise<T>): Promise<T | null> => {
     try { return await withDeadline(fn, remaining(), label); }
     catch (e: any) {
       failed.add(label);
-      note(label + " unavailable — " + (e?.message || e));
+      note(label + " unavailable — " + (readOnly && e?.message === label + " timed out" ? "timed out after " + readOnlyTimeoutMs + " ms" : (e?.message || e)));
       return null;
     }
   };
   const rotation = () => deps.rotationStore ?? getStore(ROTATION_STORE_NAME);
-  const counts = <T,>(name: string, fn: () => Promise<T>) => (): Promise<T> => deps.cache ? deps.cache.read("summary", name, fn, { timeoutMs: remaining() }) : fn();
+  const counts = <T,>(name: string, override: (() => Promise<T>) | undefined, fn: () => Promise<T>) => (): Promise<T> => { const load = override ?? fn; return deps.cache && (readOnly || !override) ? deps.cache.read("summary", name, load, { timeoutMs: remaining() }) : load(); };
   const enginePromise = safe("engine run status", async () => {
     if (deps.engineJobs) return deps.engineJobs();
-    const hb = (job: string) => readJson(rotation(), heartbeatKey(job)).catch(() => null);
+    const hb = (job: string) => readOnly ? safe(`engine ${job} heartbeat`, () => readJson(rotation(), heartbeatKey(job))) : readJson(rotation(), heartbeatKey(job)).catch(() => null);
     const part = async <T>(label: string, fn: () => Promise<T>) => safe(label, fn);
     const [fec, ptrDb, ldaDb, ptrHb, ldaHb, billHb, billState, stateVotesHb, aipacHb] = await Promise.all([
       part("FEC runs", dbFecRuns), part("stock trades", () => dbPersonStats("pdx_ptr_trades")), part("lobbying", () => dbPersonStats("pdx_lda_lobbying")),
       hb("ptr-trades"), hb("lda-lobbying"), hb("bill-provisions"),
-      part("bill provisions", () => readJson(getStore(PROVISIONS_STORE_NAME), PROVISIONS_STATE_KEY)),
+      part(readOnly ? "bill provisions state" : "bill provisions", () => readJson(getStore(PROVISIONS_STORE_NAME), PROVISIONS_STATE_KEY)),
       hb("state-votes"), hb("aipac-fec"),
     ]);
     return {
@@ -170,9 +182,9 @@ export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
     safe("campaign-pages ledger", () => readJson(rotation(), CAMPAIGN_PAGES_LEDGER_KEY)),
     safe("raw-ingest run summaries", () => readJson(deps.suggestionsStore ?? getStore(SUGGESTIONS_STORE_NAME), SUGGESTIONS_KEY)),
     safe("floor-remarks scoring state", () => readJson(deps.crecStore ?? getStore(SCORE_STATE_STORE), SCORE_STATE_KEY)),
-    safe("stated positions", deps.stances ?? counts("stated positions", dbStances)),
-    safe("formal voting record", deps.formalPids ?? counts("formal voting record", dbFormalPids)),
-    safe("floor-remarks totals", deps.floorTotals ?? counts("floor-remarks totals", dbFloorTotals)),
+    safe("stated positions", counts("stated positions", deps.stances, dbStances)),
+    safe("formal voting record", counts("formal voting record", deps.formalPids, dbFormalPids)),
+    safe("floor-remarks totals", counts("floor-remarks totals", deps.floorTotals, dbFloorTotals)),
     safe("discovery search budget", () => deps.discoveryBudget
       ? deps.discoveryBudget()
       : readBudget(deps.budgetStore ?? getStore(DISCOVERY_BUDGET_STORE), { month: monthOf(now), limit: monthlyLimit(env) })),
@@ -200,7 +212,7 @@ export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
     stance_politicians: body.stances ? body.stances.politicians : null,
   }, { now });
   // A failed read must not replace the saved coverage history.
-  if (snap.changed && !failed.has("system-summary snapshots")) {
+  if (snap.changed && !readOnly && !failed.has("system-summary snapshots")) {
     await safe("system-summary snapshot write", async () => {
       if (deps.writeSnapshots) return deps.writeSnapshots({ samples: snap.samples });
       const store = rotation();
@@ -209,10 +221,10 @@ export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
     });
   }
   if (deps.cache) {
-    await deps.cache.flush();
+    if (!readOnly) await deps.cache.flush();
     const cacheNotes = deps.cache.notes || [];
     if (cacheNotes.length) body.notes = [...notes, ...cacheNotes];
-    console.log("system-summary: " + (Date.now() - started) + " ms; unavailable=" + failed.size);
+    if (!readOnly) console.log("system-summary: " + (Date.now() - started) + " ms; unavailable=" + failed.size);
   }
   const response = json(200, body);
   closed = true;

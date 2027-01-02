@@ -109,13 +109,13 @@ export async function finishDashboardRefresh(store, scope, group, ticket) {
   if (d?.ticket === ticket) await store.setJSON(key, { ticket: null, until: 0 });
 }
 
-export function dashboardCache(req, context, notes = []) {
+export function dashboardCache(req, context, notes = [], { readOnly = false } = {}) {
   let store = null;
   try { store = openDashboardCache(); } catch { /* live reads remain available */ }
-  return makeDashboardCache({ req, scope: dashboardScope(req, context), store, context, notes });
+  return makeDashboardCache({ req, scope: dashboardScope(req, context), store, context, notes, readOnly });
 }
 
-export function makeDashboardCache({ req, scope, store, context, notes = [], refresh = requestDashboardRefresh, now = Date.now }) {
+export function makeDashboardCache({ req, scope, store, context, notes = [], refresh = requestDashboardRefresh, now = Date.now, readOnly = false }) {
   const requested = {};
   const canDefer = Boolean(context && typeof context.waitUntil === "function");
   const request = (group) => {
@@ -133,10 +133,17 @@ export function makeDashboardCache({ req, scope, store, context, notes = [], ref
       const cached = await readDashboardCache(store, scope, name);
       if (cached) {
         const age = Math.max(0, now() - cached.at);
+        if (readOnly) {
+          if (age >= ADMIN_CACHE_WARN_MS) notes.push(name + ": showing saved counts from " + Math.round(age / 60000) + " minutes ago");
+          return cached.value;
+        }
         if (age >= ADMIN_CACHE_FRESH_MS) request(group);
         if (age >= ADMIN_CACHE_WARN_MS) notes.push(`${name}: showing saved counts from ${Math.round(age / 60000)} minutes ago while they refresh`);
         return cached.value;
       }
+      // A read-only report falls back to live counts without saving them or
+      // starting a background refresh.
+      if (readOnly) return await load();
       const started = Date.now();
       const work = Promise.resolve().then(load).then(async (value) => {
         console.log(`admin-dashboard-cache: ${name} computed in ${Date.now() - started} ms`);
