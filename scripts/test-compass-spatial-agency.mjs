@@ -474,8 +474,20 @@ async function runBrowserChecks() {
     await page.waitForTimeout(800);
     check("overlay sends live pageManifest with /api/stance-guide-agent requests", postedManifestCount >= 8, "count=" + postedManifestCount);
 
-    // Switch to Fixed Side-Dock via "Dock to side" button and verify persistence across reload
+    // Minimize keeps the current chat as a compact bottom panel. Fixed Side-Dock
+    // is still available from Compass Profile; verify that setting persists.
     await page.click('[data-co="dock-side"]');
+    await page.waitForTimeout(400);
+    const minimizedSheet = await page.evaluate(() => {
+      const c = document.querySelector(".pdx-co-chat");
+      return !!c && !c.hidden && c.classList.contains("pdx-co-sheet-minimized");
+    });
+    check("Minimize turns the chat into a compact bottom panel", minimizedSheet);
+    await page.click('[data-co="dock-side"]');
+    await page.waitForTimeout(400);
+    await page.click('.pdx-co-profile-toggle');
+    await page.click('[data-co-roam="dock"]');
+    await page.click('#pdx-compass-overlay .pdx-co-chat [data-co="quiet"]');
     await page.waitForTimeout(250);
     const dockState = await page.evaluate(() => ({
       roamMode: document.getElementById("pdx-compass-overlay")?.getAttribute("data-roam-mode"),

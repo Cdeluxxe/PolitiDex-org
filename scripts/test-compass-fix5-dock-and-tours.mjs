@@ -147,11 +147,11 @@ try {
     r2.emitInterimAndEnd("to set my stances");
     await new Promise((r) => setTimeout(r, 1100));
     const midLog = document.querySelector(".pdx-co-log")?.textContent || "";
-    await new Promise((r) => setTimeout(r, 1500));
+    await new Promise((r) => setTimeout(r, 3200));
     const logText = document.querySelector(".pdx-co-log")?.textContent || "";
     return { earlyLog, midLog, logText, micMuted: api.micMuted() };
   });
-  check("Mid-sentence onend waits for 1.3s silence debounce, combines full sentence, and keeps mic unmuted", !/Where do I go/i.test(interimSubmitted.earlyLog) && !/Where do I go to set my stances/i.test(interimSubmitted.midLog) && /Where do I go to set my stances/i.test(interimSubmitted.logText) && !interimSubmitted.micMuted, JSON.stringify(interimSubmitted));
+  check("Mid-sentence onend waits for 2.8s silence debounce, combines full sentence, and keeps mic unmuted", !/Where do I go/i.test(interimSubmitted.earlyLog) && !/Where do I go to set my stances/i.test(interimSubmitted.midLog) && /Where do I go to set my stances/i.test(interimSubmitted.logText) && !interimSubmitted.micMuted, JSON.stringify(interimSubmitted));
   await ctx2.close();
 
   // 3. Fix 4: Arrival mini page-tours on /sunlight & /find highlight target, call Andrew TTS, and stop on Pause/Tuck
