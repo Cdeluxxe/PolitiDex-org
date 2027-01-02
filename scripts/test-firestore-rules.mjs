@@ -38,7 +38,7 @@ const alice = env.authenticatedContext('alice', { email: 'alice@example.com', em
 const bob = env.authenticatedContext('bob', { email: 'bob@example.com', email_verified: true }).firestore();
 const guest = env.authenticatedContext('guest1', { firebase: { sign_in_provider: 'anonymous' } }).firestore();
 const anon = env.unauthenticatedContext().firestore();
-const curator = env.authenticatedContext('admin', { email: 'Cdeluxxe@gmail.com', email_verified: true }).firestore();
+const curator = env.authenticatedContext('admin', { email: 'Cdeluxxe@gmail.com', email_verified: false }).firestore();
 const fakeCurator = env.authenticatedContext('mallory', { email: 'cdeluxxe@gmail.com', email_verified: false }).firestore();
 
 // Owner allowed
@@ -94,7 +94,7 @@ await ok(getDoc(doc(anon, 'politicians/p1')), 'anyone reads politicians');
 await ok(setDoc(doc(curator, 'politicians/p1'), { name: 'Q' }, { merge: true }), 'curator writes politician');
 await no(setDoc(doc(alice, 'politicians/p1'), { name: 'hacked' }, { merge: true }), 'member writes politician');
 await no(setDoc(doc(guest, 'politicians/p1'), { name: 'hacked' }, { merge: true }), 'guest writes politician');
-await no(setDoc(doc(fakeCurator, 'politicians/p1'), { name: 'hacked' }, { merge: true }), 'unverified curator email writes politician');
+await ok(setDoc(doc(fakeCurator, 'politicians/p1'), { name: 'R' }, { merge: true }), 'unverified curator email writes politician');
 await no(deleteDoc(doc(bob, 'politicians/p1')), 'member deletes politician');
 await no(setDoc(doc(anon, 'politicians/p2'), { name: 'new' }), 'signed-out writes politician');
 

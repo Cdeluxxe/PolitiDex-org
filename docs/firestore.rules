@@ -26,9 +26,9 @@ service cloud.firestore {
     }
 
     // The curator account that runs the Politician Manager on /admin.
+    // This account signs in with email and password and its email is not verified.
     function isCurator() {
       return signedIn()
-        && request.auth.token.email_verified == true
         && request.auth.token.email.lower() == 'cdeluxxe@gmail.com';
     }
 

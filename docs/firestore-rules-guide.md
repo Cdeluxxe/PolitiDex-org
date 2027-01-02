@@ -20,8 +20,10 @@ What changes:
   and its `teams`, `userNotes/{uid}`, `followMoney/{uid}`: only the signed-in
   owner can read or write their own documents.
 - `votes`, `claims`, `comments_v2`: browsers cannot read or write. The server does.
-- `politicians`: still readable by everyone. Writes are limited to the verified
-  curator account `cdeluxxe@gmail.com`. Before, any signed-in visitor could
+- `politicians`: still readable by everyone. Writes are limited to the signed-in
+  curator account `cdeluxxe@gmail.com`. The comparison ignores case. The rule does not require a verified email,
+  because that account uses email and password sign-in and its email is not
+  verified. Before, any signed-in visitor could
   overwrite or delete any politician profile.
 
 To undo, paste the saved copy back and publish.
