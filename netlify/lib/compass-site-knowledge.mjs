@@ -624,7 +624,7 @@ export function siteKnowledgePromptBlock(k) {
     const resultChecks = (k.wvaSummary.topics || [])
       .filter((t) => t && typeof t.issueKey === "string" && t.issueKey.startsWith("result_"))
       .map((t) => {
-        const label = t.issueKey === "result_gas_prices" ? "Gas prices promise" : t.issueKey === "result_grocery_prices" ? "Grocery prices promise" : t.issueKey === "result_end_ukraine_war" ? "Promise to end the Ukraine war" : (t.issueLabel || t.issueKey.slice(7).replace(/_/g, " "));
+        const label = t.issueKey === "result_gas_prices" ? "Gas prices promise" : t.issueKey === "result_grocery_prices" ? "Grocery prices promise" : t.issueKey === "result_end_ukraine_war" ? "Promise to end the Ukraine war" : t.issueKey === "result_manufacturing_jobs" ? "Manufacturing jobs promise" : t.issueKey === "result_factory_construction" ? "Factory construction promise" : (t.issueLabel || t.issueKey.slice(7).replace(/_/g, " "));
         return `${label}: ${t.score}% (${t.verdictLabel})`;
       });
     if (resultChecks.length) {

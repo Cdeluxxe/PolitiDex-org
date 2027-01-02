@@ -308,6 +308,7 @@
 
     // ── Auth Dynamic Nav populate ──
     function openAuthModal() {
+      _leavePasswordReset();
       document.getElementById('auth-email').value = '';
       document.getElementById('auth-password').value = '';
       const nameInput = document.getElementById('auth-name');
@@ -437,6 +438,8 @@
         toggleMsg.textContent = "Don't have an account?";
         toggleBtn.textContent = 'Create an Account';
       }
+      var forgot = document.getElementById('auth-forgot-wrap');
+      if (forgot) forgot.classList.toggle('hidden', _authMode !== 'signin');
     }
 
     function submitAuthForm() {
@@ -491,6 +494,100 @@
           submitLabel.textContent = 'Sign In';
         });
       }
+    }
+
+    // ── FORGOT PASSWORD ──────────────────────────────────────────────────────
+    // The answer is the same whether or not the email belongs to an account.
+    var _resetPending = false;
+    var _resetView = 0;
+    var RESET_SENT = 'If an account exists for that email, we sent a reset link. Check your spam folder too.';
+
+    function _resetStatus(msg, isError) {
+      var status = document.getElementById('auth-reset-status');
+      status.textContent = msg;
+      status.style.color = isError ? '#fca5a5' : '#e5e9f0';
+    }
+
+    function _leavePasswordReset() {
+      var form = document.getElementById('auth-reset-form');
+      if (!form) return;
+      _resetView++;
+      form.classList.add('hidden');
+      document.getElementById('auth-form-wrap').classList.remove('hidden');
+      document.getElementById('auth-modal-subtitle').textContent = 'Keep track of your saved lists';
+      _resetStatus('', false);
+    }
+
+    function openPasswordReset() {
+      clearAuthError();
+      _resetView++;
+      var input = document.getElementById('auth-reset-email');
+      input.value = document.getElementById('auth-email').value.trim();
+      input.removeAttribute('aria-invalid');
+      _resetStatus('', false);
+      document.getElementById('auth-form-wrap').classList.add('hidden');
+      document.getElementById('auth-reset-form').classList.remove('hidden');
+      document.getElementById('auth-modal-title').textContent = 'Reset your password';
+      document.getElementById('auth-modal-subtitle').textContent = 'Get a reset link by email';
+      input.focus();
+    }
+
+    function backToSignInFromReset() {
+      document.getElementById('auth-email').value = document.getElementById('auth-reset-email').value.trim();
+      _leavePasswordReset();
+      clearAuthError();
+      document.getElementById('auth-modal-title').textContent = 'Sign In to PolitiDex';
+      document.getElementById('auth-forgot-link').focus();
+    }
+
+    function submitPasswordReset() {
+      if (_resetPending) return;
+      var input = document.getElementById('auth-reset-email');
+      var email = input.value.trim();
+      input.removeAttribute('aria-invalid');
+      if (!email || input.validity.typeMismatch || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        input.setAttribute('aria-invalid', 'true');
+        _resetStatus(email ? "That email address doesn't look right. Check it and try again." : 'Enter your email address.', true);
+        input.focus();
+        return;
+      }
+
+      var button = document.getElementById('auth-reset-submit');
+      var view = _resetView;
+      _resetPending = true;
+      button.disabled = true;
+      button.setAttribute('aria-busy', 'true');
+      button.style.opacity = '0.7';
+      button.textContent = 'Sending...';
+      _resetStatus('', false);
+
+      Promise.resolve().then(function () {
+        return auth.sendPasswordResetEmail(email, { url: 'https://politidex.fyi', handleCodeInApp: false });
+      }).then(function () {
+        if (view === _resetView) _resetStatus(RESET_SENT, false);
+      }).catch(function (error) {
+        if (view !== _resetView) return;
+        var code = (error && error.code) || '';
+        if (code === 'auth/user-not-found' || code === 'auth/user-disabled') {
+          _resetStatus(RESET_SENT, false);
+        } else if (code === 'auth/invalid-email' || code === 'auth/missing-email') {
+          input.setAttribute('aria-invalid', 'true');
+          _resetStatus("That email address doesn't look right. Check it and try again.", true);
+          input.focus();
+        } else if (code === 'auth/too-many-requests') {
+          _resetStatus('Too many attempts. Wait a few minutes, then try again.', true);
+        } else if (code === 'auth/network-request-failed') {
+          _resetStatus("We couldn't reach the sign-in service. Check your connection and try again.", true);
+        } else {
+          _resetStatus("We couldn't send a reset link right now. Try again in a moment.", true);
+        }
+      }).finally(function () {
+        _resetPending = false;
+        button.disabled = false;
+        button.setAttribute('aria-busy', 'false');
+        button.style.opacity = '';
+        button.textContent = 'Send Reset Link';
+      });
     }
 
     // ── ONE IN-FLIGHT GOOGLE SIGN-IN, AND WHY THERE WAS EVER TWO ─────────────
@@ -1337,6 +1434,9 @@
     window.closeAuthModal = closeAuthModal;
     window.toggleAuthMode = toggleAuthMode;
     window.submitAuthForm = submitAuthForm;
+    window.openPasswordReset = openPasswordReset;
+    window.backToSignInFromReset = backToSignInFromReset;
+    window.submitPasswordReset = submitPasswordReset;
     window.loginWithGoogle = loginWithGoogle;
     window.updateNavAuth = updateNavAuth;
 

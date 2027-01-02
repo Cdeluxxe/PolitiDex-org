@@ -43,6 +43,56 @@
   var _chatReplyToId = null;
   var _chatVotes = JSON.parse(localStorage.getItem('pdx_chat_votes') || '{}');
   var _chatMessagesList = [];
+  var _chatDbList = [];
+  // New messages go only to the server, which applies the shared content filter.
+  function _chatServerPost(payload) {
+    var u = null;
+    try { u = window.firebase && firebase.auth && firebase.auth().currentUser; } catch (e) {}
+    var authReady = u ? u.getIdToken() : Promise.resolve(null);
+    return authReady.then(function (t) {
+      var headers = { 'content-type': 'application/json' };
+      if (t) headers.Authorization = 'Bearer ' + t;
+      return fetch('/api/legacy-comments', { method: 'POST', headers: headers, body: JSON.stringify(payload) });
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        if (!res.ok || !data.comment) throw new Error(data.error || 'Could not post this. Please try again.');
+        return data.comment;
+      });
+    });
+  }
+  function _chatLoad(pid) {
+    if (!pid) return Promise.resolve([]);
+    return fetch('/api/legacy-comments?pid=' + encodeURIComponent(pid))
+      .then(function (res) { if (!res.ok) throw new Error('Could not load comments'); return res.json(); })
+      .then(function (data) { _chatDbPoll = data.poll === true; return Array.isArray(data.comments) ? data.comments : []; });
+  }
+  function _chatVote(id, likes, dislikes) {
+    return fetch('/api/legacy-comments/vote', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ id: id, likes: likes, dislikes: dislikes })
+    }).catch(function () {});
+  }
+  function _chatMerge(a, b) {
+    var out = a.slice(), ids = {};
+    a.forEach(function (m) { ids[m.id] = true; });
+    b.forEach(function (m) { if (!ids[m.id]) { ids[m.id] = true; out.push(m); } });
+    return out;
+  }
+
+  var _chatDbTimer = null;
+  var _chatDbPoll = false;
+  function _loadChatDb() {
+    var pid = _currentChatPid;
+    return _chatLoad(pid).then(function (list) {
+      if (pid !== _currentChatPid) return;
+      var before = _chatDbList.map(function (m) { return m.id + ':' + m.likes + ':' + m.dislikes; }).join('|');
+      var after = list.map(function (m) { return m.id + ':' + m.likes + ':' + m.dislikes; }).join('|');
+      _chatMessagesList = _chatMerge(_chatMessagesList.filter(function (m) { return String(m.id).indexOf('db_') !== 0; }), list);
+      _chatDbList = list;
+      if (before !== after) renderChatMessages();
+    }).catch(function (err) { console.warn("Chat database read failed:", err); });
+  }
 
   function initChatSystem() {
     var nameInput = document.getElementById('chat-name-input');
@@ -87,6 +137,8 @@
   }
 
   function startChatRealtimeListener() {
+    _chatMessagesList = [];
+    _chatDbList = [];
     if (_chatUnsubscribe) {
       _chatUnsubscribe();
       _chatUnsubscribe = null;
@@ -107,7 +159,7 @@
             data.id = doc.id;
             list.push(data);
           });
-          _chatMessagesList = list;
+          _chatMessagesList = _chatMerge(list, _chatDbList);
           renderChatMessages();
         }, function(err) {
           console.warn("Firestore chat subscription failed:", err);
@@ -116,6 +168,12 @@
     } catch (e) {
       console.warn("Firestore chat subscription error:", e);
       renderChatMessages();
+    }
+    _loadChatDb();
+    if (!_chatDbTimer) {
+      _chatDbTimer = setInterval(function () {
+        if (_chatDbPoll && !document.hidden) _loadChatDb();
+      }, 30000);
     }
   }
 
@@ -263,6 +321,8 @@
       startChatReply(parentId, m.name);
     };
     actions.appendChild(replyBtn);
+    item.setAttribute('data-ugc-report', 'chat_message');
+    item.setAttribute('data-ugc-report-id', String(m.id));
 
     contentCol.appendChild(actions);
     flexRow.appendChild(contentCol);
@@ -325,6 +385,14 @@
     }
     renderChatMessages();
 
+    if (String(msgId).indexOf('db_') === 0) {
+      _chatDbList.forEach(function (m, i) {
+        _chatMessagesList.forEach(function (current) { if (current.id === msgId && m.id === msgId) _chatDbList[i] = current; });
+      });
+      _chatVote(msgId, likeChange, dislikeChange);
+      return;
+    }
+
     // Sync to Firestore
     db.collection('comments_v2').doc(msgId).get().then(function(doc) {
       if (doc.exists) {
@@ -341,59 +409,46 @@
     });
   }
 
+  var _chatSubmitting = false;
   function submitChatMessage() {
     var nameInput = document.getElementById('chat-name-input');
     var msgInput = document.getElementById('chat-message-input');
     var errAlert = document.getElementById('chat-error-alert');
     var errText = document.getElementById('chat-error-text');
 
-    if (!nameInput || !msgInput) return;
+    if (!nameInput || !msgInput || _chatSubmitting) return;
 
     var name = nameInput.value.trim();
     var text = msgInput.value.trim();
 
-    if (!name) {
-      errText.textContent = 'Please enter your display name.';
+    function fail(message) {
+      errText.textContent = message;
       errAlert?.classList.remove('hidden');
-      return;
     }
-    if (!text || text.length < 2) {
-      errText.textContent = 'Please enter a message (at least 2 characters).';
-      errAlert?.classList.remove('hidden');
-      return;
-    }
+    if (!name) { fail('Please enter your display name.'); return; }
+    if (!text || text.length < 2) { fail('Please enter a message (at least 2 characters).'); return; }
 
     errAlert?.classList.add('hidden');
-
-    localStorage.setItem('pdx_chat_name', name);
-    localStorage.setItem('pdx_comment_name', name); // sync with comments
-
-    var msgId = 'chat_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now();
-    var newMsg = {
-      id: msgId,
-      pid: _currentChatPid,
-      name: name,
-      text: text,
-      parent_id: _chatReplyToId || null,
-      created_at: Date.now(),
-      likes: 0,
-      dislikes: 0
-    };
-
-    // Reset message input and reply state
-    msgInput.value = '';
-    cancelChatReply();
-
-    // Optimistically add to local messages and render
-    _chatMessagesList.push(newMsg);
-    renderChatMessages();
-
-    // Write to Firestore
-    db.collection('comments_v2').doc(msgId).set(newMsg).then(function() {
-      console.log("Firestore chat message sent successfully.");
-    }).catch(function(err) {
-      console.warn("Firestore chat message write failed:", err);
-    });
+    _chatSubmitting = true;
+    var pid = _currentChatPid;
+    return _chatServerPost({ kind: 'chat', pid: pid, name: name, text: text, parent_id: _chatReplyToId || null })
+      .then(function (newMsg) {
+        localStorage.setItem('pdx_chat_name', newMsg.name);
+        localStorage.setItem('pdx_comment_name', newMsg.name);
+        if (msgInput.value.trim() === text) {
+          msgInput.value = '';
+          cancelChatReply();
+        }
+        if (pid === _currentChatPid) {
+          if (String(newMsg.id).indexOf('db_') === 0) _chatDbList = _chatMerge(_chatDbList, [newMsg]);
+          _chatMessagesList = _chatMerge(_chatMessagesList, [newMsg]);
+          renderChatMessages();
+        }
+      })
+      .catch(function (err) {
+        fail((err && err.message) || 'Could not post this. Please try again.');
+      })
+      .finally(function () { _chatSubmitting = false; });
   }
 
   if (document.readyState === 'loading') {

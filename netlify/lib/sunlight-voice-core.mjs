@@ -49,6 +49,7 @@
 // the real handler against an in-memory store.
 
 import { COMPOSER_SEATS, LOCKED_LINE, COPY as BOARD_COPY, composerSeat, gate, seatHash } from "./district-board-voice-core.mjs";
+import { filterFields, REJECT_MESSAGE } from "./content-filter.mjs";
 import { CAP_COPY, DAILY_COMMENTS, dayStart, memberFor } from "./membership-core.mjs";
 import { holderFor } from "./general-room-core.mjs";
 // The entry file is a plain browser script that also publishes itself on
@@ -342,6 +343,8 @@ export async function handle(req, deps) {
     const body = normalizeBody(payload.body);
     if (!body) return json({ error: COPY.empty, code: "empty" }, 400);
     if ([...body].length > POST_MAX) return json({ error: COPY.tooLong, code: "too_long" }, 400);
+    const clean = filterFields({ body });
+    if (!clean.ok) return json({ error: REJECT_MESSAGE, code: "content_filter" }, 400);
     const target = commentTarget(seatKey);
     if (!(await memberFor(deps, user))) {
       // The board's daily cap. FAILS CLOSED: no counter means no comment.
@@ -351,7 +354,7 @@ export async function handle(req, deps) {
         : Infinity;
       if (!(used < DAILY_COMMENTS)) return json({ error: CAP_COPY.comment, code: "daily_cap" }, 429);
     }
-    const saved = await deps.insertComment({ targetId: target, authorUid: hash, authorName: AUTHOR_NAME, body });
+    const saved = await deps.insertComment({ targetId: target, authorUid: hash, authorName: AUTHOR_NAME, body: clean.fields.body });
     return json({ comment: publicComment({ ...saved, authorUid: hash }, hash) }, 201);
   }
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Builds db/result-checks.json from db/result-checks-seed.json and official
-// BLS and EIA price data, then copies the result into the generated block of
+// BLS, EIA, Census and Treasury data, then copies the result into the generated block of
 // stance-timeline.js so every page and job that loads the scoring engine sees it.
 //   node scripts/gen-result-checks.mjs            fetch fresh data and rebuild
 //   node scripts/gen-result-checks.mjs --offline  rebuild from the data already stored
@@ -8,6 +8,72 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import zlib from "node:zlib";
+
+// Minimal ZIP reader (stored or deflate entries) for Census .xlsx files.
+export function unzipEntries(buf) {
+  const b = Buffer.from(buf);
+  let eocd = -1;
+  for (let i = b.length - 22; i >= 0; i--) if (b.readUInt32LE(i) === 0x06054b50) { eocd = i; break; }
+  if (eocd < 0) throw new Error("not a zip");
+  const n = b.readUInt16LE(eocd + 10);
+  let p = b.readUInt32LE(eocd + 16);
+  const out = {};
+  for (let k = 0; k < n; k++) {
+    if (b.readUInt32LE(p) !== 0x02014b50) throw new Error("bad central directory");
+    const method = b.readUInt16LE(p + 10), csize = b.readUInt32LE(p + 20);
+    const nameLen = b.readUInt16LE(p + 28), extraLen = b.readUInt16LE(p + 30), comLen = b.readUInt16LE(p + 32);
+    const lho = b.readUInt32LE(p + 42);
+    const name = b.slice(p + 46, p + 46 + nameLen).toString("utf8");
+    const lNameLen = b.readUInt16LE(lho + 26), lExtraLen = b.readUInt16LE(lho + 28);
+    const start = lho + 30 + lNameLen + lExtraLen;
+    const raw = b.slice(start, start + csize);
+    out[name] = method === 8 ? zlib.inflateRawSync(raw) : raw;
+    p += 46 + nameLen + extraLen + comLen;
+  }
+  return out;
+}
+
+const MON = { Jan: "01", Feb: "02", Mar: "03", Apr: "04", May: "05", Jun: "06", Jul: "07", Aug: "08", Sep: "09", Oct: "10", Nov: "11", Dec: "12" };
+const unesc = (s) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n)).replace(/&amp;/g, "&");
+export function parseCensusC30(buf, column, fromYear) {
+  const z = unzipEntries(buf);
+  const dec = new TextDecoder();
+  const ss = [];
+  if (z["xl/sharedStrings.xml"]) for (const si of dec.decode(z["xl/sharedStrings.xml"]).matchAll(/<si>([\s\S]*?)<\/si>/g)) {
+    ss.push(unesc([...si[1].matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map((m) => m[1]).join("")));
+  }
+  const sheet = dec.decode(z["xl/worksheets/sheet1.xml"]);
+  const rows = [];
+  for (const rm of sheet.matchAll(/<row [^>]*>([\s\S]*?)<\/row>/g)) {
+    const cells = {};
+    for (const cm of rm[1].matchAll(/<c r="([A-Z]+)\d+"([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
+      const inner = cm[3] || "";
+      const v = /<v>([\s\S]*?)<\/v>/.exec(inner);
+      let val = v ? v[1] : "";
+      if (/t="s"/.test(cm[2]) && val !== "") val = ss[+val];
+      else if (/t="inlineStr"/.test(cm[2])) val = unesc([...inner.matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map((m) => m[1]).join(""));
+      cells[cm[1]] = val;
+    }
+    rows.push(cells);
+  }
+  const head = rows.find((c) => c.A === "Date");
+  if (!head) throw new Error("Census C30: no Date header");
+  const col = Object.keys(head).find((k) => String(head[k]).replace(/_x000D_/g, " ").replace(/\s+/g, " ").trim() === column);
+  if (!col) throw new Error("Census C30: column not found: " + column);
+  const out = [];
+  for (const c of rows) {
+    const m = /^([A-Z][a-z]{2})-(\d\d)[pr]?$/.exec(String(c.A || "").trim());
+    if (!m || !MON[m[1]]) continue;
+    const year = (+m[2] >= 90 ? 1900 : 2000) + +m[2];
+    if (year < fromYear) continue;
+    const v = parseFloat(c[col]);
+    out.push({ period: year + "-" + MON[m[1]], value: Number.isFinite(v) ? v : null });
+  }
+  if (!out.length) throw new Error("Census C30: no rows");
+  return out.sort((a, b) => a.period.localeCompare(b.period));
+}
+
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SEED = "db/result-checks-seed.json", OUT = "db/result-checks.json", EMBED = "stance-timeline.js";
@@ -42,7 +108,45 @@ export function parseEia(html) {
   if (!out.length) throw new Error("EIA table had no rows");
   return out.sort((a, b) => a.period.localeCompare(b.period));
 }
+
+const MONTHS = { January: "01", February: "02", March: "03", April: "04", May: "05", June: "06", July: "07", August: "08", September: "09", October: "10", November: "11", December: "12" };
+// Census "Trade in Goods with World, Seasonally Adjusted" (FT-900 basis), balance column, millions of dollars.
+export function parseCensusGoods(html) {
+  const out = [];
+  for (const row of html.split(/<tr/i)) {
+    const m = /id='row\d+'>\s*([A-Z][a-z]+)\s+(\d{4})\s*<\/td>/.exec(row);
+    if (!m || !MONTHS[m[1]]) continue;
+    const b = /col4'\s*align='right'>\s*(-?[\d,]+\.?\d*)\s*</.exec(row);
+    if (!b) continue;
+    out.push({ period: m[2] + "-" + MONTHS[m[1]], value: parseFloat(b[1].replace(/,/g, "")) });
+  }
+  if (!out.length) throw new Error("Census goods trade table had no rows");
+  return out.sort((a, b) => a.period.localeCompare(b.period));
+}
+// Treasury Monthly Treasury Statement, Table 4, Customs Duties line: monthly gross receipts and refunds, dollars.
+export function parseTreasuryMts(json) {
+  const rows = (json && json.data) || [];
+  const out = rows.filter((x) => x.classification_desc === "Customs Duties").map((x) => ({
+    period: x.record_date.slice(0, 7), gross: Math.round(+x.current_month_gross_rcpt_amt), refunds: Math.round(+x.current_month_refund_amt), net: Math.round(+x.current_month_net_rcpt_amt) }));
+  if (!out.length) throw new Error("Treasury MTS had no Customs Duties rows");
+  return out.sort((a, b) => a.period.localeCompare(b.period));
+}
 async function fetchSeries(s, fromYear, toYear) {
+  if (s.agency === "census") {
+    const res = await fetch(s.url);
+    if (!res.ok) throw new Error("Census HTTP " + res.status);
+    return parseCensusC30(await res.arrayBuffer(), s.column, fromYear);
+  }
+  if (s.agency === "census_goods") {
+    const res = await fetch(s.url);
+    if (!res.ok) throw new Error("Census HTTP " + res.status);
+    return parseCensusGoods(await res.text()).filter((o) => o.period >= fromYear + "-01");
+  }
+  if (s.agency === "treasury") {
+    const res = await fetch(s.url + "&page[size]=5000");
+    if (!res.ok) throw new Error("Treasury HTTP " + res.status);
+    return parseTreasuryMts(await res.json()).filter((o) => o.period >= fromYear + "-01");
+  }
   if (s.agency === "eia") {
     const res = await fetch(s.url);
     if (!res.ok) throw new Error("EIA HTTP " + res.status);
@@ -88,6 +192,10 @@ export function evaluate(t, series, obs, asOf) {
   const base = baselineFor(s, obs, t.termStart);
   out.seriesInfo = { label: s.label, url: s.url, unit: s.unit, cadence: s.cadence, id: s.id };
   out.baseline = { period: base.period, value: base.value };
+  if (t.showLatest) {
+    const pub = obs.filter((o) => o.value != null), last = pub[pub.length - 1];
+    if (last) out.latest = { period: last.period, value: last.value, changePct: Math.round(1000 * (last.value - base.value) / base.value) / 10 };
+  }
   out.checkpoints = [];
   const last = obs.length ? pointOf(obs[obs.length - 1].period) : "";
   for (let y = 0; y < t.termYears; y++) {
@@ -110,14 +218,51 @@ export function evaluate(t, series, obs, asOf) {
   }
   return out;
 }
+const pctChange = (a, b) => Math.round(1000 * (b - a) / a) / 10;
+const at = (obs, period) => {
+  const o = (obs || []).find((x) => x.period === period);
+  if (!o) throw new Error("context: no reading for " + period);
+  return o;
+};
+const lastPub = (obs) => (obs || []).filter((o) => o.value != null || o.gross != null).slice(-1)[0];
+// Unscored "what it cost and who paid" context. Every figure is computed from
+// the stored official readings; nothing here enters any score.
+export function buildContext(seed, data) {
+  return (seed.context || []).map((c) => {
+    const items = c.items.map((it) => {
+      const o = { ...it };
+      if (it.series && seed.series[it.series]) { const si = seed.series[it.series]; o.seriesInfo = { label: si.label, url: si.pageUrl || si.url, unit: si.unit }; }
+      if (it.kind === "change") {
+        const obs = data[it.series];
+        const from = it.from ? at(obs, it.from) : obs.find((x) => x.period === c.baselineMonth);
+        const to = it.to ? at(obs, it.to) : lastPub(obs);
+        Object.assign(o, { from: { period: from.period, value: from.value }, to: { period: to.period, value: to.value },
+          change: Math.round((to.value - from.value) * 1000) / 1000, changePct: pctChange(from.value, to.value) });
+      } else if (it.kind === "sum") {
+        const rows = (data[it.series] || []).filter((x) => x.period >= it.from && (!it.to || x.period <= it.to));
+        if (!rows.length) throw new Error("context: no rows for " + it.series);
+        Object.assign(o, { from: rows[0].period, to: rows[rows.length - 1].period, months: rows.length,
+          gross: rows.reduce((a, x) => a + x.gross, 0), refunds: rows.reduce((a, x) => a + x.refunds, 0), net: rows.reduce((a, x) => a + x.net, 0) });
+      }
+      return o;
+    });
+    return { ...c, items };
+  });
+}
 export function build(seed, data, asOf) {
-  return { _generatedBy: "scripts/gen-result-checks.mjs. Do not hand-edit.", asOf,
-    topics: seed.topics.map((t) => evaluate(t, seed.series, data[t.series] || [], asOf)), data };
+  const quotes = seed.quotes || {};
+  const topics = seed.topics.map((t) => {
+    if (t.quoteId && !quotes[t.quoteId]) throw new Error(t.key + ": unknown quoteId " + t.quoteId);
+    return evaluate(t, seed.series, data[t.series] || [], asOf);
+  });
+  const context = buildContext(seed, data);
+  return { _generatedBy: "scripts/gen-result-checks.mjs. Do not hand-edit.", asOf, ...(seed.quotes ? { quotes } : {}),
+    topics, ...(context.length ? { context } : {}), data };
 }
 export function embed(src, doc) {
   const a = src.indexOf(BEGIN), b = src.indexOf(END);
   if (a < 0 || b < a) throw new Error("embed markers missing in " + EMBED);
-  return src.slice(0, a + BEGIN.length) + "\n  var RESULT_DATA = " + JSON.stringify({ asOf: doc.asOf, topics: doc.topics }) + ";\n  " + src.slice(b);
+  return src.slice(0, a + BEGIN.length) + "\n  var RESULT_DATA = " + JSON.stringify({ asOf: doc.asOf, ...(doc.quotes ? { quotes: doc.quotes } : {}), topics: doc.topics, ...(doc.context ? { context: doc.context } : {}) }) + ";\n  " + src.slice(b);
 }
 async function main() {
   const R = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
