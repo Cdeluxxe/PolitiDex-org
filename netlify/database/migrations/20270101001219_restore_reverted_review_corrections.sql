@@ -1,5 +1,5 @@
 -- Restore previously approved quotes whose cards were later recomputed in the wrong direction or withdrawn.
--- Guarded to the same quotes and existing cards recorded in migration 1215.
+-- Guarded to the same quotes and existing cards recorded in migration 1218.
 -- January 1 evening review triage: approve clear positions, reject quotes with no position,
 -- and correct misdirected pipeline cards. Earlier decisions in PR #2062 and new judgment calls are untouched.
 -- The queue was reconstructed from saved intake records. If an item's current state differs from
