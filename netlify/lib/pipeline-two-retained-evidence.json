@@ -1,0 +1,119 @@
+[
+ {
+  "pid": "j_correa",
+  "key": "deportations",
+  "stance": "oppose",
+  "replacementUrl": "https://www.govinfo.gov/content/pkg/CHRG-119hhrg66309/html/CHRG-119hhrg66309.htm",
+  "source": {
+   "type": "Source: official House page",
+   "label": "Source: official House page",
+   "url": "https://correa.house.gov/news/press-releases/correa-votes-against-gop-bill-that-sideswipes-victims-of-domestic-violence",
+   "link": "https://correa.house.gov/news/press-releases/correa-votes-against-gop-bill-that-sideswipes-victims-of-domestic-violence",
+   "excerpt": "But this bill won’t do that—instead, it would harm domestic violence victims and survivors by criminalizing acts of self-defense and making those individuals subject to deportation."
+  }
+ },
+ {
+  "pid": "maggie_hassan",
+  "key": "gov_services",
+  "stance": "support",
+  "replacementUrl": "https://www.govinfo.gov/content/pkg/CHRG-119shrg61441/html/CHRG-119shrg61441.htm",
+  "source": {
+   "type": "Source: official Senate page",
+   "label": "Source: official Senate page",
+   "url": "https://www.hassan.senate.gov/news/press-releases/senator-hassan-colleagues-introduce-bill-to-ensure-pregnant-mothers-can-access-affordable-health-care-during-and-after-pregnancy",
+   "link": "https://www.hassan.senate.gov/news/press-releases/senator-hassan-colleagues-introduce-bill-to-ensure-pregnant-mothers-can-access-affordable-health-care-during-and-after-pregnancy",
+   "excerpt": "The bill would also guarantee 12 months of continuous Medicaid eligibility for postpartum women, thus removing key barriers that often prevent mothers from getting the care they need after birth."
+  }
+ },
+ {
+  "pid": "sara_jacobs",
+  "key": "usaid_foreign_aid",
+  "stance": "oppose",
+  "replacementUrl": "https://www.govinfo.gov/content/pkg/CHRG-119hhrg64559/html/CHRG-119hhrg64559.htm",
+  "source": {
+   "type": "Source: official House page",
+   "label": "Source: official House page",
+   "url": "https://sarajacobs.house.gov/news/press-releases/meeks-jacobs-condemn-trump-administrations-attempt-to-undermine-usaid-and-us-foreign-assistance",
+   "link": "https://sarajacobs.house.gov/news/press-releases/meeks-jacobs-condemn-trump-administrations-attempt-to-undermine-usaid-and-us-foreign-assistance",
+   "excerpt": "Instead, it is gutting USAID, suspending or terminating thousands of staff, and initiating a hasty, after-the-fact consultation with Congress to paper over the Administration’s abuse of power."
+  }
+ },
+ {
+  "pid": "mariannette_miller_meeks",
+  "key": "medicare",
+  "stance": "support",
+  "replacementUrl": "https://www.govinfo.gov/content/pkg/CHRG-119hhrg63596/html/CHRG-119hhrg63596.htm",
+  "source": {
+   "type": "Source: official House page",
+   "label": "Source: official House page",
+   "url": "https://millermeeks.house.gov/issues/health",
+   "link": "https://millermeeks.house.gov/issues/health",
+   "excerpt": "I cosponsored H.R. 879, the Medicare Patient Access and Practice Stabilization Act , a bill that prevents further cuts to Medicare, protecting seniors’ access to quality care and ensuring Medicare remains viable for both patients and doctors."
+  }
+ },
+ {
+  "pid": "schmitt",
+  "key": "free_speech",
+  "stance": "support",
+  "replacementUrl": "https://www.govinfo.gov/content/pkg/CHRG-119shrg64395/html/CHRG-119shrg64395.htm",
+  "source": {
+   "type": "Source: official Senate page",
+   "label": "Source: official Senate page",
+   "url": "https://www.schmitt.senate.gov/media/press-releases/senate-democrats-block-passage-of-schmitts-collude-act-to-protect-americans-first-amendment-rights/",
+   "link": "https://www.schmitt.senate.gov/media/press-releases/senate-democrats-block-passage-of-schmitts-collude-act-to-protect-americans-first-amendment-rights/",
+   "excerpt": "Today, I ask for unanimous consent to protect free speech."
+  }
+ },
+ {
+  "pid": "lujan",
+  "key": "tariffs_growth",
+  "stance": "oppose",
+  "replacementUrl": "https://www.govinfo.gov/content/pkg/CHRG-119shrg63764/html/CHRG-119shrg63764.htm",
+  "source": {
+   "type": "Source: official Senate page",
+   "label": "Source: official Senate page",
+   "url": "https://www.lujan.senate.gov/newsroom/press-releases/lujan-schumer-wyden-and-senate-democrats-demand-trump-return-money-stolen-from-consumers-through-tariff-tax/",
+   "link": "https://www.lujan.senate.gov/newsroom/press-releases/lujan-schumer-wyden-and-senate-democrats-demand-trump-return-money-stolen-from-consumers-through-tariff-tax/",
+   "excerpt": "Direct U.S. Customs and Border Protection to begin processing automatic refunds for all tariffs and customs duties unlawfully collected under IEEPA since January 20, 2025;"
+  }
+ },
+ {
+  "pid": "blunt_rochester",
+  "key": "cut_spending",
+  "stance": "oppose",
+  "replacementUrl": "https://www.govinfo.gov/content/pkg/CHRG-119shrg64450/html/CHRG-119shrg64450.htm",
+  "source": {
+   "type": "Source: official Senate page",
+   "label": "Source: official Senate page",
+   "url": "https://www.bluntrochester.senate.gov/newsroom/newsletters/let-me-be-blunt-hes-out-of-pocket/",
+   "link": "https://www.bluntrochester.senate.gov/newsroom/newsletters/let-me-be-blunt-hes-out-of-pocket/",
+   "excerpt": "He claims he’s “eliminating wasteful spending,” but he’s actually disregarding our priorities and limiting programs that make a difference."
+  }
+ },
+ {
+  "pid": "coons",
+  "key": "cut_spending",
+  "stance": "oppose",
+  "replacementUrl": "https://www.govinfo.gov/content/pkg/CHRG-119shrg60258/html/CHRG-119shrg60258.htm",
+  "source": {
+   "type": "Source: official Senate page",
+   "label": "Source: official Senate page",
+   "url": "https://www.coons.senate.gov/news/press-releases/senator-coons-statement-on-funding-bill-vote/",
+   "link": "https://www.coons.senate.gov/news/press-releases/senator-coons-statement-on-funding-bill-vote/",
+   "excerpt": "Today, we went to the Senate floor needing to choose between two awful options. We could move forward on a disastrous funding bill that enables Elon Musk’s and President Trump’s ongoing teardown of the government and cuts billions of dollars from defense spending, or we could shut down the government, furloughing hundreds of thousands of federal employees who are already concerned about their job security, and potentially even the courts that are currently the sole check on their power."
+  }
+ },
+ {
+  "pid": "robert_latta",
+  "key": "energy_production",
+  "stance": "support",
+  "replacementUrl": "https://www.govinfo.gov/content/pkg/CHRG-119hhrg61790/html/CHRG-119hhrg61790.htm",
+  "source": {
+   "type": "Source: official government page",
+   "label": "Source: official government page",
+   "url": "https://www.govinfo.gov/content/pkg/CHRG-119hhrg64303/html/CHRG-119hhrg64303.htm",
+   "link": "https://www.govinfo.gov/content/pkg/CHRG-119hhrg64303/html/CHRG-119hhrg64303.htm",
+   "excerpt": "Because limited gas pipeline capacity in New England regions restrict supply and raise prices, power plants had to opt for more expensive and less efficient fuel oil."
+  }
+ }
+]

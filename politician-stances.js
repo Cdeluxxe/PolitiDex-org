@@ -10973,7 +10973,7 @@
       { topic:'Prescription Drug Prices', icon:'💊', pos:'support', issueKey:'health_drug_prices', issueStance:'support',
         text:'As chair, then ranking member, of the Senate HELP Committee, has made lowering prescription-drug prices a signature fight, publicly confronting pharmaceutical CEOs over U.S. prices far above those charged in other countries.',
         source:{label:'Congress.gov', url:'https://www.congress.gov'} },
-      { topic:'Opposition to H.R.1', icon:'🏛', pos:'oppose', issueKey:'healthcare', issueStance:'oppose',
+      { topic:'Opposition to H.R.1', icon:'🏛', pos:'support', issueKey:'healthcare', issueStance:'support',
         text:'Voted against the One Big Beautiful Bill Act, calling its Medicaid and SNAP reductions a transfer from working families to the wealthy; it passed the Senate 51–50, with the Vice President breaking the 50–50 tie.',
         evidence:'Recorded a Nay vote on H.R. 1, Senate Roll Call Vote 372, July 1, 2025.',
         source:{label:'U.S. Senate', url:'https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00372.htm'} },
