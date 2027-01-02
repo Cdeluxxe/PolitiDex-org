@@ -348,12 +348,8 @@ section("4 · phase 2 — the atlas mounts on the profile face");
   const BODY = PF_RAW.slice(BODY_AT);
   must(BODY.length > 5000, "the isolated profile body is implausibly short");
 
-  has(BODY, "pdxfpi-face", "the atlas does not mount on the profile body at all");
-  has(BODY, "mount: 'face'", "the face mount does not pass its own mount key");
-  ok(/FACE_MIN\s*=\s*(\d+)/.test(BODY), "the face mount has no depth gate");
-  const gate = Number((BODY.match(/FACE_MIN\s*=\s*(\d+)/) || [])[1]);
-  ok(gate >= 2, `the face depth gate is implausibly low (${gate})`);
-  ok(/n\s*<\s*FACE_MIN/.test(BODY), "the depth gate is declared but never enforced");
+  lacks(BODY, "pdxfpi-face", "the flat formal list still mounts on the profile body - the topic tree is the one place topics show");
+  lacks(BODY, "View the flat formal list", "the flat formal list control is still on the profile");
   // PHASE 3 REORDERED THE READ ON PURPOSE, AND THE IA MERGE REORDERED IT AGAIN.
   // The atlas used to sit BELOW the word-versus-action section, as a discovery
   // surface hanging off the score. The record-first pass inverted that. This pass
@@ -384,28 +380,14 @@ section("4 · phase 2 — the atlas mounts on the profile face");
   const iTree = rank("PDXStanceTree.sectionHtml(id)");
   ok(iStrip !== null, "the standout strip does not mount on the profile body at all");
   ok(iTree !== null, "the topic tree does not mount on the profile body at all");
-  ok(iFace !== null, "the atlas does not mount on the profile body at all");
-  ok(iWA !== null,
-    "the Direction Match section stopped mounting on the profile body — demoted is not deleted");
-  ok(iStrip < iTree,
-    "the standout strip reads below the topic tree — the two-chip summary is the door into the browse, not a footnote to it");
-  ok(iTree < iFace,
-    "the flat formal list still reads above the topic tree — that is the parallel wall, and the tree is the gateway");
-  // v598: Word vs Action and the stated positions read directly under the record
-  // summary, ahead of the tree and the flat list under it.
-  ok(iWA < iTree && iWA < iFace,
+  ok(iWA < iTree,
     "Word vs Action no longer reads between the record summary and the topic tree (v598 order)");
-  // Collapsed, and honest about it. A <details> that ships open is the wall again
-  // with a hinge drawn on it.
-  const flat = BODY.slice(BODY.indexOf("<details id=\"pdxsec-formalatlas\""));
-  has(BODY, "<details id=\"pdxsec-formalatlas\"",
-    "the flat formal list is not a disclosure — the default profile prints every issue on the record above the fold");
-  ok(!/^<details id="pdxsec-formalatlas"[^>]*\sopen[\s>]/.test(flat),
-    "the flat formal list ships open, which is the flat wall with extra markup");
-  has(flat.slice(0, 700), "View the flat formal list",
-    "the control does not say what opening it shows");
-  has(flat.slice(0, 700), "Every issue on the formal record",
-    "the control dropped the label the old wall carried, so the rows it holds are now unfindable by name");
+  // Jan 2027: the flat formal list is removed from the profile. Only its anchor
+  // stays, so older links to #pdxsec-formalatlas still land on the tree.
+  has(BODY, '<span id="pdxsec-formalatlas"',
+    "the #pdxsec-formalatlas anchor is gone, so older links to the flat list land nowhere");
+  lacks(BODY, '<details id="pdxsec-formalatlas"',
+    "the flat formal list disclosure is back on the profile");
   // AND THE THING IT NOW SITS UNDER IS ALSO SHUT. Folding the flat wall into a
   // <details> only buys a short first screen if the gateway above it is short
   // too: a tree that auto-expands a branch puts one topic's issue rows between
@@ -469,8 +451,6 @@ section("4 · phase 2 — the atlas mounts on the profile face");
 
   // The gate does its job: a member with a shallow inventory gets no third short
   // list on their face.
-  ok(COLD.PDXConsistency.formalPatternIndex.count(DEEP) < gate,
-    "the COLD fixture clears the face depth gate — the gate cannot be shown to bite");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════

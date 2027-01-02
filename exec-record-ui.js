@@ -695,16 +695,23 @@
   // There is one record section now, and this is its document ledger: same content,
   // no section chrome, no second question, no second title claiming to be a record of
   // its own. The anchor id rides along so existing deep links still land.
+  // ── the document ledger is no longer embedded in the Official Record ────────
+  // "The executive actions behind this record" repeated, as one long list, what the
+  // Full Executive Record drawer already holds (owner's call, Jan 2027). What stays
+  // is the #pdxsec-exec-record anchor, so older links still land, plus one short
+  // link that opens that drawer.
   function embedHtml(pid) {
     try {
-      var p = bodyParts(pid);
-      if (!p) return '';
       var ex = EX();
-      return '<div class="pdxer pdxer-embed" id="pdxsec-exec-record" data-pdxer-pid="' + esc(pid) + '"' +
-          ' aria-label="Executive actions behind this record">' +
-        '<div class="pdxer-embed-h"><span aria-hidden="true">' + esc(ex.SCOPE.icon) + '</span> ' +
-          'The ' + LT('execrecord', 'executive actions') + ' behind this record</div>' +
-        p.html +
+      if (!ex || !pid || typeof ex.eligible !== 'function' || !ex.eligible(pid)) return '';
+      var sum = ex.summary(pid, { allTerms: true });
+      if (!sum) return '';
+      var docs = sum.actions.total + (sum.unstatedStanding || 0);
+      if (!docs) return '';
+      return '<div class="pdxer pdxer-embed pdxer-embed-link" id="pdxsec-exec-record" data-pdxer-pid="' + esc(pid) + '">' +
+        '<button type="button" class="pdxer-full-link" onclick="window._pdxOpenFullRecord&&window._pdxOpenFullRecord()">' +
+          '✒️ See all ' + docs + ' ' + LT('execrecord', 'executive actions') + ' in the Full Executive Record <span aria-hidden="true">↓</span>' +
+        '</button>' +
       '</div>';
     } catch (e) { return ''; }
   }

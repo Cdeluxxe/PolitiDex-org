@@ -1244,11 +1244,9 @@ const CODE = SRC.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "
      "explore: the topic tree is what the explore stage carries — the gateway is the stage, not a chip on one");
   ok(/id="pdxsec-formalatlas"/.test(exploreBlock),
      "explore: the flat formal list travels with the tree into the gateway stage rather than keeping a stage of its own");
-  ok(/<details id="pdxsec-formalatlas"/.test(exploreBlock) &&
-     !/<details id="pdxsec-formalatlas"[^>]*\sopen/.test(exploreBlock),
-     "explore: and it ships CLOSED — a <details> with no open attribute, so the default view is the tree");
-  ok(/View the flat formal list/.test(exploreBlock),
-     "explore: the control says what opening it shows, so the collapsed list is a choice rather than a hidden surface");
+  // Jan 2027: the flat formal list itself is removed; the anchor stays for old links.
+  ok(!/<details id="pdxsec-formalatlas"/.test(exploreBlock) && !/View the flat formal list/.test(exploreBlock),
+     "explore: the flat formal list is back under the tree — the tree is the one place topics show");
   const atlasAt = PFL.indexOf('id="pdxsec-formalatlas"');
   ok(atlasAt > exploreAt,
      "explore: there is no second formal-atlas mount left in an earlier stage — the wall moved, it was not copied");

@@ -1096,7 +1096,9 @@
         var promoRest = {};
         try { var sl = decorateStanceLanes(h, id); h = sl.html; promoRest = sl.rest; } catch (er) { promoRest = {}; }
         var extra = '';
-        try { extra = evdWeakHtml(id, [], promoRest) || ''; } catch (er) { extra = ''; }
+        // The "From the Evidence Locker: weaker signals" block is no longer printed on
+        // the profile (owner's call, Jan 2027): evidence is browsed in the Evidence
+        // Locker, which the profile links to with /evidence?pol=<id>.
         try { extra += evdSaidRestHtml(promoRest) || ''; } catch (er) {}
         return extra ? (h || '') + extra : h;
       };

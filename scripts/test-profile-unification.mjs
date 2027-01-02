@@ -205,11 +205,11 @@ section("2 · one Official Record lane");
 // ═════════════════════════════════════════════════════════════════════════════
 
 const embed = EUI.embedHtml(PRES);
-must(embed && embed.length > 500, "the executive lane renders nothing for the president");
+must(embed && embed.length > 80, "the executive lane renders nothing for the president");
 const presSec = CS.officialRecordSectionHtml(PRES, PP);
 must(presSec && presSec.length > 500, "the president's Official Record renders nothing");
 
-has(presSec, 'class="pdxer pdxer-embed"',
+has(presSec, 'pdxer-embed',
   "the executive ledger is not inside the Official Record — a president with two record\n" +
   "    sections has to be told which one is the record");
 has(presSec, 'id="pdxsec-exec-record"',
@@ -223,8 +223,12 @@ ok(presSec.indexOf('data-pdxc-official-pid') < presSec.indexOf("pdxer-embed"),
 // of its own. It is a ledger under a heading, not a second product.
 lacks(text(embed), "Executive Enactment Record",
   "the embedded ledger still titles itself a Record — that is the rival product's name");
-has(text(embed), "behind this record",
-  "the embedded ledger does not present itself as the evidence for the record above it");
+// Jan 2027: the long "executive actions behind this record" list is gone; the
+// Official Record keeps the anchor and one short link into the Full Executive Record.
+has(text(embed), "Full Executive Record",
+  "the Official Record no longer links to the Full Executive Record");
+lacks(embed, "pdxer-card",
+  "the long executive-actions list is back under the Official Record");
 
 // The other half of the merge: a president has no roll call, so the congressional
 // voting section must not mount at all — an empty vote table on a president is vote
@@ -625,21 +629,16 @@ section("9 · and it is measurably shorter");
   // The executive ledger folds. Every document is still there and still in date order;
   // the term is not printed inline.
   const embed = EUI.embedHtml ? EUI.embedHtml(PRES) : "";
-  must(embed.length > 500, "the executive ledger no longer embeds in the Official Record");
-  ok(/pdxer-fold/.test(embed),
-    "the executive ledger prints the whole term inline again — a full presidential term of actions\n" +
-    "    under one heading is where the record section stopped being readable");
-  const shownCards = (firstPaint(embed).match(/<article class="pdxer-card"/g) || []).length;
-  const allCards = (embed.match(/<article class="pdxer-card"/g) || []).length;
-  ok(shownCards <= 3 && shownCards >= 1,
-    `${shownCards} executive action cards render on first paint — the newest few are the preview`);
-  ok(allCards > shownCards,
-    "the fold hides nothing, so either the data shrank or the ledger is not actually folded");
+  must(embed.length > 80, "the Official Record lost its link to the Full Executive Record");
+  ok(/_pdxOpenFullRecord/.test(embed),
+    "the short link under the Official Record does not open the Full Executive Record");
+  ok(!/pdxer-card/.test(embed),
+    "the long executive-actions list is back under the Official Record");
 
   // And nothing was quietly deleted to achieve any of this. All terms, because the
   // embedded ledger now covers the same span as the integrity score above it.
   const kept = win.PDXExecRecord.actionsFor(PRES, { allTerms: true }).kept.length;
-  eq(allCards, kept, "the folded ledger does not carry every action on file — folding is not dropping");
+  ok(kept > 0, "the president has no executive actions on file to list in the Full Executive Record");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════

@@ -613,3 +613,23 @@
     padding: 1px 4px;
   }
 }
+
+/* Arrows from the WORD and ACTION boxes down into the score summary (phones). */
+.pdxv3-flow { display: none; }
+@media (max-width: 759px) {
+  .pdxv3-hm .pdxv3-bottom,
+  .pdxv3-bottom.pdxv3-bottom {
+    grid-template-areas:
+      "word action"
+      "flow flow"
+      "summary summary";
+    row-gap: 0;
+  }
+  .pdxv3-bottom > .pdxv3-flow {
+    display: block; grid-area: flow; width: 100%; height: 24px; margin: 0;
+  }
+  .pdxv3-flow path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.2; }
+  .pdxv3-flow .w { stroke: #a78bfa; }
+  .pdxv3-flow .a { stroke: #60a5fa; }
+  .pdxv3-flow .mid { stroke: rgba(226, 196, 119, .85); }
+}

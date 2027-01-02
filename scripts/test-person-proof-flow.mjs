@@ -92,8 +92,10 @@ const WA = win.PDXWordAction, CS = win.PDXConsistency, SPINE = win.PDXProfileSpi
     standout: BODY.indexOf("window.PDXConsistency && window.PDXConsistency.recordStandout"),
     wva: BODY.indexOf("window.PDXWordAction.sectionHtml(id, p)"),
     tree: BODY.indexOf("window.PDXStanceTree.sectionHtml(id)"),
-    evidence: BODY.indexOf("window._renderEvidenceConnections(id, p) : ''}"),
-    locker: BODY.indexOf("window._renderEvidenceSummary(id, p) : ''}"),
+    // Jan 2027: Connected Evidence is off the profile; the Evidence Locker banner
+    // (which opens /evidence?pol=<id>) is the evidence stage's entry point.
+    evidence: BODY.indexOf('<span id="pdxsec-evidence"'),
+    locker: BODY.indexOf("window._pdxEvidenceBanner(id, { archive: true })"),
     highlights: BODY.indexOf("const _vrHighlightsSection"),
     gaps: BODY.indexOf("window.PDXGaps.sectionHtml(id, p)"),
   };

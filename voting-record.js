@@ -145,8 +145,6 @@
       '.vr-legend b{color:#eef4ff;font-weight:700;}',
       '.vr-dot{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;margin-right:.3rem;vertical-align:middle;}',
       /* filters */
-      '.vr-quickjump{position:sticky;top:0;z-index:20;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;align-items:center;gap:.34rem;margin:0 -.25rem .75rem;padding:.38rem .55rem;background:#0a0f1e;border:1px solid rgba(147,197,253,.24);border-radius:.65rem;box-shadow:0 4px 16px rgba(0,0,0,.45);}',
-      '.vr-quickjump::-webkit-scrollbar{display:none;}',
       'details.vr-card{padding:0;overflow:hidden;}',
       'details.vr-card>summary.vr-card-sum{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:.24rem;padding:.5rem .65rem;user-select:none;}',
       'details.vr-card>summary.vr-card-sum::-webkit-details-marker{display:none;}',
@@ -158,9 +156,6 @@
       '.vr-card-chev{font-size:.72rem;color:#7596c0;transition:transform .15s;display:inline-block;}',
       'details.vr-card[open]>summary.vr-card-sum .vr-card-chev{transform:rotate(180deg);color:#93c5fd;}',
       '.vr-card-body{padding:0 .65rem .55rem;border-top:1px solid rgba(255,255,255,.06);padding-top:.45rem;}',
-      '.vr-qj-lbl{font-family:"Barlow Condensed",sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#7596c0;margin-right:.15rem;}',
-      '.vr-qj-btn{display:inline-flex;align-items:center;gap:.26rem;cursor:pointer;background:rgba(96,165,250,.11);border:1px solid rgba(147,197,253,.28);color:#dbeafe;border-radius:999px;padding:.24rem .62rem;font-size:.73rem;font-weight:600;line-height:1.2;transition:background .15s,border-color .15s;}',
-      '.vr-qj-btn:hover,.vr-qj-btn:focus-visible{background:rgba(96,165,250,.22);border-color:rgba(147,197,253,.55);color:#fff;outline:none;}',
       '.vr-filters{position:static;margin-bottom:.8rem;}',
       '.vr-filter-bar{display:flex;align-items:center;gap:.45rem;margin-top:.45rem;flex-wrap:wrap;}',
       '.vr-filter-toggle{display:inline-flex;align-items:center;gap:.35rem;cursor:pointer;background:rgba(10,15,30,.6);border:1px solid rgba(255,255,255,.14);color:#cbd9ec;border-radius:999px;padding:.28rem .68rem;font-size:.74rem;font-weight:600;transition:border-color .15s,background .15s;}',
@@ -196,6 +191,16 @@
       '.vr-group-head{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem;flex-wrap:wrap;}',
       '.vr-scope{display:flex;flex-direction:column;gap:.45rem;margin:.6rem 0 .4rem;padding:.6rem;border:1px solid rgba(148,163,184,.25);border-radius:.75rem;background:rgba(11,17,32,.45);}',
       '.vr-scope-row{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;}',
+      '.vr-scope-searchrow .vr-search{flex:1 1 100%;width:100%;min-height:2.4rem;}',
+      '.vr-scope-sortrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;}',
+      '.vr-scope-sortrow .vr-scope-chip{width:100%;justify-content:center;text-align:center;white-space:nowrap;padding:.34rem .3rem;min-height:2.2rem;}',
+      'details.vr-group-fold{border:1px solid rgba(148,163,184,.22);border-radius:.7rem;margin:0 0 .4rem;background:rgba(11,17,32,.35);}',
+      'details.vr-group-fold>summary.vr-group-sum{cursor:pointer;list-style:none;display:flex;align-items:center;gap:.4rem;padding:.5rem .6rem;}',
+      'details.vr-group-fold>summary.vr-group-sum::-webkit-details-marker{display:none;}',
+      'details.vr-group-fold>summary .vr-group-head{margin-bottom:0;flex:1 1 auto;min-width:0;}',
+      '.vr-group-caret{flex:none;color:#8fb4e8;font-size:.8rem;transition:transform .15s;}',
+      'details.vr-group-fold[open]>summary .vr-group-caret{transform:rotate(180deg);}',
+      'details.vr-group-fold>.vr-group-body{padding:.1rem .5rem .3rem;}',
       '.vr-scope-chip{font:inherit;font-size:.74rem;font-weight:700;padding:.28rem .6rem;border-radius:999px;border:1px solid rgba(148,163,184,.4);background:rgba(255,255,255,.04);color:#d6e2f5;cursor:pointer;}',
       '.vr-scope-chip.is-active{background:#f5c842;border-color:#f5c842;color:#0d1526;}',
       '.vr-search{flex:1 1 10rem;min-width:0;font:inherit;font-size:.78rem;padding:.32rem .6rem;border-radius:.55rem;border:1px solid rgba(148,163,184,.35);background:rgba(11,17,32,.6);color:#e6eefb;}',
@@ -2615,11 +2620,14 @@
       // "Other records" — the procedural list with no mapped issue — waits
       // behind a closed disclosure; opening it shows the same cards. The open
       // state is the browser's own and is not stored.
-      if (key === '_none') {
-        return '<details class="vr-group vr-group-other" data-vr-collapsed="other">' +
-          '<summary class="vr-group-sum">' + head + '</summary>' + cards + '</details>';
-      }
-      return '<div class="vr-group">' + head + cards + '</div>';
+      // Every issue group is a closed disclosure: the header (issue, count, verdict)
+      // is the glanceable list, and a tap opens that issue's actions. A group the
+      // reader opened stays open across repaints (filters, search, sort).
+      var gOpen = !!(_state && _state.groupOpen && _state.groupOpen[key]);
+      return '<details class="vr-group vr-group-fold' + (key === '_none' ? ' vr-group-other' : '') + '" data-vr-group="' + escAttr(key) + '"' +
+        (key === '_none' ? ' data-vr-collapsed="other"' : '') + (gOpen ? ' open' : '') + '>' +
+        '<summary class="vr-group-sum">' + head + '<span class="vr-group-caret" aria-hidden="true">▾</span></summary>' +
+        '<div class="vr-group-body">' + cards + '</div></details>';
     }).join('');
   }
 
@@ -2642,7 +2650,7 @@
     // what someone said against what they did, and printing it here would make it
     // the first number a reader meets on the Official Record. It is internal.
     var strip = '<div class="vr-summary">' +
-      stat(s.totalRecords || 0, 'Records') +
+      stat(s.totalRecords || 0, 'Actions on file') +
       statT(s.votes || 0, 'rollcall', 'Roll-call Votes') +
       (s.positions ? stat(s.positions, 'Other Actions') : '') +
       '</div>';
@@ -2670,9 +2678,9 @@
           (mixed ? '<div class="vr-bar-seg vr-bar-mixed" style="width:' + pct(mixed) + '"></div>' : '') +
         '</div>' +
         '<div class="vr-legend">' +
-          '<span><span class="vr-dot vr-bar-consistent"></span><b>' + consistent + '</b> back it up</span>' +
-          '<span><span class="vr-dot vr-bar-contradicts"></span><b>' + contradicts + '</b> contradict</span>' +
-          (mixed ? '<span><span class="vr-dot vr-bar-mixed"></span><b>' + mixed + '</b> mixed</span>' : '') +
+          '<span><span class="vr-dot vr-bar-consistent"></span><b>' + consistent + '</b> ' + (consistent === 1 ? 'issue backs' : 'issues back') + ' it up</span>' +
+          '<span><span class="vr-dot vr-bar-contradicts"></span><b>' + contradicts + '</b> ' + (contradicts === 1 ? 'issue contradicts' : 'issues contradict') + '</span>' +
+          (mixed ? '<span><span class="vr-dot vr-bar-mixed"></span><b>' + mixed + '</b> ' + (mixed === 1 ? 'issue' : 'issues') + ' mixed</span>' : '') +
         '</div></div>';
     }
     return strip + meter;
@@ -2827,15 +2835,17 @@
         chip('data-vr-dir', 'contradicts', 'Contradicts', dir === 'contradicts') +
         chip('data-vr-dir', 'mixed', 'Mixed', dir === 'mixed') +
       '</div>' +
-      '<div class="vr-scope-row">' +
+      '<div class="vr-scope-row vr-scope-searchrow">' +
         '<input type="search" class="vr-search" data-vr-search="1" placeholder="Search this record…" aria-label="Search this record" value="' + escAttr(_state.filters.q || '') + '">' +
+      '</div>' +
+      '<div class="vr-scope-row vr-scope-sortrow" role="group" aria-label="Sort">' +
         '<button type="button" class="vr-scope-chip' + (_state.filters.sort === 'date' ? ' is-active' : '') + '" data-vr-datesort="date" aria-pressed="' + (_state.filters.sort === 'date' ? 'true' : 'false') + '">Newest first</button>' +
         '<button type="button" class="vr-scope-chip' + (_state.filters.sort === 'date_asc' ? ' is-active' : '') + '" data-vr-datesort="date_asc" aria-pressed="' + (_state.filters.sort === 'date_asc' ? 'true' : 'false') + '">Oldest first</button>' +
         '<button type="button" class="vr-scope-chip' + (!_state.filters.sort ? ' is-active' : '') + '" data-vr-datesort="" aria-pressed="' + (!_state.filters.sort ? 'true' : 'false') + '">Group by issue</button>' +
       '</div>' +
       '<p class="vr-scope-note">' + (scope === 'scored'
-        ? 'Showing the <b>' + n + '</b> ' + (n === 1 ? 'action' : 'actions') + ' counted in <b>' + esc(label) + '</b>, the same count as the Word vs Action lens above.'
-        : 'Showing every record on file. Actions counted in <b>' + esc(label) + '</b> (' + n + ') are listed first.') + '</p>' +
+        ? '<b>' + n + '</b> ' + (n === 1 ? 'action' : 'actions') + ' scored in this lens (' + esc(label) + '), out of <b>' + allN + '</b> ' + (allN === 1 ? 'action' : 'actions') + ' on file. This is the same ' + n + ' as the Action count at the top.'
+        : 'Showing all <b>' + allN + '</b> actions on file. The <b>' + n + '</b> scored in this lens (' + esc(label) + ') are listed first.') + '</p>' +
     '</div>';
   }
 
@@ -2920,16 +2930,9 @@
       ? '<div class="vr-offline">📡 Showing a saved copy — reconnect for the latest and to filter the full record.</div>'
       : '';
 
-    var quickJump = '<nav class="vr-quickjump" aria-label="Jump within profile">' +
-      '<span class="vr-qj-lbl">Jump to</span>' +
-      '<button type="button" class="vr-qj-btn" data-vr-jump="pdx-top">↑ Top</button>' +
-      '<button type="button" class="vr-qj-btn" data-vr-jump="pdxsec-wordaction">⚖️ Word vs Action</button>' +
-      '<button type="button" class="vr-qj-btn" data-vr-jump="pdxsec-stancetree">🌳 The Tree</button>' +
-      '<button type="button" class="vr-qj-btn" data-vr-jump="pdxsec-voting">🗳️ Voting Record</button>' +
-      '</nav>';
+
     root.innerHTML =
       offlineNote +
-      quickJump +
       renderSummary({ summary: data.summary, items: _state.items }, pm) +
       lensScopeBarHtml() +
       renderFilters() +
@@ -3190,6 +3193,16 @@
     if (section.__vrBound) return;
     section.__vrBound = true;
 
+    // Remember which issue groups the reader opened, so a repaint keeps them open.
+    section.addEventListener('toggle', function (e) {
+      var d = e.target;
+      if (!d || !d.matches || !d.matches('details.vr-group-fold[data-vr-group]')) return;
+      if (!_state) return;
+      var open = _state.groupOpen || (_state.groupOpen = {});
+      var k = d.getAttribute('data-vr-group');
+      if (d.open) open[k] = 1; else delete open[k];
+    }, true);
+
     section.addEventListener('click', function (e) {
       if (e.target.closest('[data-vr-clear]')) { clearFilters(); return; }
       var fTog = e.target.closest('[data-vr-filters-toggle]');
@@ -3201,27 +3214,7 @@
         fTog.textContent = fTog.textContent.replace(/[▾▴]\s*$/, _state.filtersOpen ? '▴' : '▾');
         return;
       }
-      var qj = e.target.closest('[data-vr-jump]');
-      if (qj) {
-        var tgt = qj.getAttribute('data-vr-jump') || '';
-        if (tgt === 'pdx-top') {
-          var mb = document.getElementById('modal-body');
-          if (mb && typeof mb.scrollTo === 'function') mb.scrollTo({ top: 0, behavior: 'smooth' });
-          else if (mb) mb.scrollTop = 0;
-          else if (typeof window.scrollTo === 'function') window.scrollTo({ top: 0, behavior: 'smooth' });
-          return;
-        }
-        if (tgt === 'pdxsec-stancetree' && !document.getElementById('pdxsec-stancetree') && document.getElementById('pdxsec-stances')) {
-          tgt = 'pdxsec-stances';
-        }
-        if (typeof window._pdxNavJump === 'function') {
-          window._pdxNavJump(tgt, qj);
-        } else {
-          var elT = document.getElementById(tgt);
-          if (elT && elT.scrollIntoView) elT.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-        return;
-      }
+
       if (e.target.closest('[data-vr-retry]')) { applyFilters(); return; }
       // Dismiss the omnibus explainer for good — remove it in place (no re-render,
       // so the reader keeps their scroll position) and remember the choice.

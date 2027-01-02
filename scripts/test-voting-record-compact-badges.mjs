@@ -55,15 +55,11 @@ check('1b: issue-file.js uses "Affects this topic 1 way" / "Affects this topic N
 });
 
 // ── 2. Voting Record collapsed cards, sticky Jump To, scroll restore ─────────
-check('2a: voting-record.js sets .vr-filters position:static, collapses .vr-controls, and makes .vr-quickjump sticky with 4 jumps', () => {
+check('2a: voting-record.js sets .vr-filters position:static, collapses .vr-controls, and the secondary Jump To nav is removed', () => {
   assert.ok(vrSrc.includes('.vr-filters{position:static;'));
   assert.ok(vrSrc.includes('data-vr-filters-toggle="1"'));
   assert.ok(vrSrc.includes("'<div class=\"vr-controls\"' + (ctlOpen ? '' : ' hidden')"));
-  assert.ok(vrSrc.includes('.vr-quickjump{position:sticky;top:0;'));
-  assert.ok(vrSrc.includes('data-vr-jump="pdxsec-wordaction"'));
-  assert.ok(vrSrc.includes('data-vr-jump="pdxsec-stancetree"'));
-  assert.ok(vrSrc.includes('data-vr-jump="pdxsec-voting"'));
-  assert.ok(vrSrc.includes('data-vr-jump="pdx-top"'));
+  assert.ok(!vrSrc.includes('vr-quickjump'), 'the secondary Jump To nav is back');
 });
 
 check('2b: person-file.js mounts slim sticky #pdx-sticky-jump bar and restores scroll across /i/, /library, /b/ navigation', () => {

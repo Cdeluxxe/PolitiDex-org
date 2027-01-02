@@ -363,7 +363,17 @@
   function start() {
     decorate(document);
     if (typeof MutationObserver === 'function') {
-      new MutationObserver(schedule).observe(document.body || document.documentElement, { childList: true, subtree: true });
+      // Search results repaint inside #pdx-eye on every keystroke and never hold
+      // executive-action rows, so those mutations do not re-decorate the document.
+      new MutationObserver(function (list) {
+        for (var i = 0; i < list.length; i++) {
+          var t = list[i].target;
+          if (t && t.nodeType !== 1) t = t.parentElement;
+          if (t && t.closest && t.closest('#pdx-eye')) continue;
+          schedule();
+          return;
+        }
+      }).observe(document.body || document.documentElement, { childList: true, subtree: true });
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);

@@ -2284,7 +2284,10 @@
     var _p = (window.PROFILES && window.PROFILES[pid]) ? window.PROFILES[pid] : _d;
     var first = (_p && _p.name) ? String(_p.name).split(' ')[0] : 'this official';
     var fullName = (_p && _p.name) ? _p.name : first;
-    var openLocker = "window._pdxOpenEvidenceLocker&&window._pdxOpenEvidenceLocker({pol:'" + jsId + "'});";
+    // Evidence lives in the Evidence Locker: every evidence control on the profile
+    // opens /evidence?pol=<id>, where the reader can sort through it.
+    var lockerHref = '/evidence?pol=' + encodeURIComponent(String(pid == null ? '' : pid));
+    var openLocker = "location.assign('" + lockerHref.replace(/'/g, '%27') + "');";
     var counts = [];
     if (t.videos) counts.push('<span class="pdx-evb-chip is-video">' + window._pdxEyeGlyph('pdx-evb-chip-eye') + '<strong>' + t.videos + '</strong> video' + (t.videos === 1 ? '' : 's') + '</span>');
     if (t.posts) counts.push('<span class="pdx-evb-chip">𝕏 ' + t.posts + ' post' + (t.posts === 1 ? '' : 's') + '</span>');
@@ -5883,7 +5886,7 @@
     // the caller asked for AND the canonical id the rows are filed under, and
     // they differ for every aliased pid — the members whose record was hardest to
     // find. A strict detail.pid test dropped the repaint on exactly those. Same
-    // two-sided match _bindAtlasLate makes, for the same reason.
+    // two-sided match the late hosts make, for the same reason.
     //
     // The listener removes itself once the host is gone — but only after the host
     // has been seen, because this arms from a setTimeout beside markup the caller
@@ -5923,64 +5926,6 @@
       } catch (e) {}
       try { setTimeout(function () { _bindRecChips(uid); }, 0); } catch (e) {}
       return '<span class="profile-rec-chips" data-pdx-recchips="' + uid + '">' + html + '</span>';
-    };
-
-    // ── 🏛 THE FLAT FORMAL LIST'S LATE HOST ───────────────────────────────────
-    // Its gate (FPI.count(id) >= 8) is a question about a read that has usually
-    // not happened at first paint. `_atlasLateHost` is what the gate returns
-    // INSTEAD of '' when the file demonstrably has a record — memberRecords rows
-    // in memory, or acts on the shipped static index — so the block has somewhere
-    // to appear once the read lands. Neither test is a stance ledger: the
-    // identity-only members this pass is about carry no stated positions at all,
-    // and coverage.scorable is asked nowhere here.
-    const _atlasExpected = function () {
-      try {
-        var VR = window.PDXVotingRecord;
-        var rows = (VR && typeof VR.memberRecords === 'function') ? VR.memberRecords(id) : null;
-        if (rows && rows.length) return true;
-      } catch (e) {}
-      try {
-        var FX = window.PDXFormalIndex;
-        if (FX && typeof FX.has === 'function' && FX.has(id)) return true;
-      } catch (e) {}
-      return false;
-    };
-    // Re-render THE SAME BLOCK, gate included, into the host. The renderer is
-    // passed in by the block itself so there is one copy of that markup and one
-    // copy of that gate; a second implementation here is how two surfaces come to
-    // disagree about how many rows are on file.
-    const _bindAtlasLate = function (uid, render) {
-      if (!window.addEventListener) return;
-      var evs = ['pdx-consistency-warm', 'pdx-voting-warm', 'pdx-record-noted'];
-      var seen = false;
-      var h = function (ev) {
-        var host = document.querySelector('[data-pdx-atlas-late="' + uid + '"]');
-        // Not in the document yet is not the same as gone: this arms from a
-        // setTimeout beside markup the caller is still assembling.
-        if (!host) { if (seen) evs.forEach(function (n) { window.removeEventListener(n, h); }); return; }
-        seen = true;
-        if (ev && ev.detail && ev.detail.pid && ev.detail.canon &&
-            String(ev.detail.pid) !== String(id) && String(ev.detail.canon) !== String(id)) return;
-        if (ev && ev.detail && ev.detail.pid && !ev.detail.canon &&
-            String(ev.detail.pid) !== String(id)) return;
-        var html = '';
-        try { html = render(false) || ''; } catch (e) { html = ''; }
-        // Only ever fill; never blank a block that is already on screen, and stop
-        // listening once it is, because the gate cannot un-pass.
-        if (html) {
-          try { host.outerHTML = html; } catch (e) { return; }
-          evs.forEach(function (n) { window.removeEventListener(n, h); });
-        }
-      };
-      evs.forEach(function (n) { window.addEventListener(n, h); });
-      try { setTimeout(function () { h(null); }, 0); } catch (e) {}
-    };
-    let _atlasRender = function (/* mayHost */) { return ''; };
-    const _atlasLateHost = function (countedNow) {
-      if (countedNow > 0 || !_atlasExpected()) return '';
-      var uid = ('atlaslate-' + String(id) + '-' + Date.now()).replace(/[^A-Za-z0-9_-]/g, '');
-      try { setTimeout(function () { _bindAtlasLate(uid, _atlasRender); }, 0); } catch (e) {}
-      return '<div data-pdx-atlas-late="' + uid + '" hidden></div>';
     };
 
     // Assemble full modal content.
@@ -6551,98 +6496,11 @@
            so the post-paint record lane can fill it. -->
       <!-- The two-axis elections card (ballot-axes.js profileHtml) is no longer mounted on the profile page (owner's call, Dec 2026). The module and its data are unchanged. -->
 
-      <!-- 🏛 THE FLAT FORMAL LIST — every issue on the formal record, one row each,
-           BEHIND ONE CLOSED CONTROL AND BELOW THE TREE.
-
-           WHAT IT IS. PDXConsistency.formalPatternIndex: one row per issue this
-           person's formal record actually touched, each carrying the same 🏛 Record
-           pattern chip the row faces carry, the same counts, and the same door into
-           the same issue dossier. Nothing here is new information and nothing here
-           is new arithmetic — it is the shared row model, filtered to the formal
-           lane, sorted by how much the record said.
-
-           WHY IT IS COLLAPSED, AND WHY IT IS HERE. It shipped open, directly under
-           the standout strip, ahead of everything else on the page. That was right
-           when it was the only complete index of the formal record and the tree
-           still waited on stated positions. It is not right now: 🌳 All Issues by
-           Topic above carries a RECORD pattern chip on every leaf and opens the same
-           dossier, so the flat list had become a SECOND full inventory of the same
-           issues, printed first — fifty-odd rows a phone reader scrolled past before
-           reaching the surface built to be scrolled. Two complete catalogues of one
-           person's record is not twice the depth; it is one catalogue and one wall.
-
-           So the tree is the index and this is its alternate view: same stage,
-           directly beneath it, closed on arrival, one line of chrome that says how
-           many rows are inside. Nothing was deleted and nothing moved behind a
-           different product — #pdxsec-formalatlas still resolves, every deep link
-           into it still lands, the overlay still holds the expanded copy, and
-           _pdxNavJump opens the control before it scrolls.
-
-           IT DOES NOT COMPETE WITH THE SCORE. No percentage — the engine publishes
-           tiers and counts and refuses to return a ratio (see _recordDirectionIndex
-           in stance-helpers.js), so there is no second formal number on this page and
-           scripts/test-no-second-score.mjs still holds. A pattern read here is never
-           a stated position and never enters Direction Match; the list prints that
-           wall at its own foot. -->
-      ${(_atlasRender = function (mayHost) {
-        try {
-          var FPI = window.PDXConsistency && window.PDXConsistency.formalPatternIndex;
-          if (!FPI || typeof FPI.html !== 'function') return '';
-          // A SIMPLE DEPTH GATE, AND IT COUNTS ISSUES RATHER THAN ITEMS. The point
-          // of this surface is breadth — that the formal record reaches further
-          // than the written-up positions do — and a member with a handful of
-          // issues on file has no breadth to show that the tree above is not
-          // already showing.
-          var FACE_MIN = 8;
-          var n = (typeof FPI.count === 'function') ? (FPI.count(id) || 0) : 0;
-          // …AND THE GATE IS READ ONCE, WHILE THE RECORD IS STILL ARRIVING.
-          // count() reads the roll-call index, which on a cold /p/<pid> holds
-          // nothing yet — so a member with ninety acts on file counts ZERO here,
-          // fails the depth gate, and the block returns '' into a template string
-          // that is rendered exactly once. The record lands a second later with
-          // nothing to land into. That is the mount bug, not a thin file.
-          //
-          // So a failed gate leaves a HOST behind whenever the file has a record
-          // that this surface has simply not read yet: rows already in memory, or
-          // acts counted by the shipped static index. The host fills itself on the
-          // same repaint set the letterhead and the chips use, re-running this
-          // exact gate against the read that has since arrived — so nothing prints
-          // below FACE_MIN, and a deep file stops depending on the order two
-          // asynchronous things happened in.
-          if (n < FACE_MIN) return mayHost ? _atlasLateHost(n) : '';
-          // `mount` names this instance. The overlay renders the same index for the
-          // same person, and both can be in the DOM at once — the key is what keeps
-          // their row ids distinct and stops a filter tap in one from re-filtering
-          // the other. Strongest-first here always: the face has no Sort control of
-          // its own, and the overlay owns that state.
-          var html = FPI.html(id, { sort: 'strength', mount: 'face', rollup: false }) || '';
-          if (!html) return '';
-          // 🚂 THE PROFILE ROLL-UP RIDES ABOVE THE FOLD, NOT INSIDE IT. The index
-          // below is closed by default, and a note about how much of this record
-          // travelled inside larger packages is worth exactly nothing to a reader
-          // who never opens it. So it is lifted out here and the index is told not
-          // to print its own copy (`rollup: false`), which keeps one sentence in
-          // one place in this block.
-          //   IT IS ALLOWED TO BE ABSENT AND USUALLY IS. vehicleRollupHtml()
-          // returns '' unless the file is deep enough to divide into and more than
-          // one issue is actually marked — see the three silences over
-          // vehicleRollup(). Nothing here forces a line where there is none.
-          // The package roll-up line that rode above this fold is no longer printed
-          // (owner's call, Dec 2026). The read stays in PDXConsistency.vehicle.rollup.
-          // THE SUMMARY LINE IS THE WHOLE COST OF THIS BLOCK WHEN CLOSED. It states
-          // what is inside and how much of it there is, in the same breath, so a
-          // reader deciding whether to open it never has to open it to find out.
-          // <details> because it is a native, keyboard-operable disclosure that a
-          // screen reader announces as one — no JS, no state, nothing to re-arm.
-          return '<details id="pdxsec-formalatlas" class="modal-section pdxfpi-flat">' +
-              '<summary class="pdxfpi-flat-s">' +
-                '<span class="pdxfpi-flat-t"><span aria-hidden="true">🏛</span> View the flat formal list</span>' +
-                '<span class="pdxfpi-flat-n">Every issue on the formal record · ' + n + '</span>' +
-              '</summary>' +
-              '<div class="pdxfpi-flat-b pdxfpi-face">' + html + '</div>' +
-            '</details>';
-        } catch (e) { return ''; }
-      }, _atlasRender(true))}
+      <!-- 🏛 The flat formal list that sat here, behind one closed control,
+           is removed (owner's call, Jan 2027): 🌳 All Issues by Topic is the one place
+           topics show on a profile, and the flat list repeated the same issues. The
+           anchor stays so older links to #pdxsec-formalatlas still land, on the tree. -->
+      <span id="pdxsec-formalatlas" class="pdx-nav-anchor" aria-hidden="true"></span>
 
       <!-- The Word vs Action section's Evidence Locker lines, now under the tree. -->
       ${_waLockerHold}
@@ -6776,9 +6634,9 @@
            core profile (not only inside the Compare tool). Same window._pdxFunding
            lookup and 🌱/⚖️/🏦 language as Compare, with a calm "Not on file"
            state and one-tap paths to the filings and into a side-by-side. -->
-      <!--PDXSP:moneyglance-->
-      <!-- Money at a glance rides right after the verdict (its own stage); the full
-           Money & Funding section below keeps its Full breakdown. One node, one id. -->
+      <!--PDXSP:money-->
+      <!-- Money at a glance opens the Money stage (section 6), ahead of Money &
+           Funding, which keeps its Full breakdown. One node, one id. -->
       ${(window.PDXMoneyGlance && typeof window.PDXMoneyGlance.blockMount === 'function')
         ? (function(){ try { return window.PDXMoneyGlance.blockMount(id, p) || ''; } catch(e){ return ''; } })()
         : ''}
@@ -7000,8 +6858,6 @@
            a "See proof → Evidence" jump lands on the matching group. The full
            Evidence Locker card — the complete set — sits under it, at the foot of
            the evidence (it used to open the stage). -->
-      ${(typeof window._renderEvidenceConnections === 'function') ? window._renderEvidenceConnections(id, p) : ''}
-      ${(typeof window._renderEvidenceSummary === 'function') ? window._renderEvidenceSummary(id, p) : ''}
 
       <!--PDXSP:record-->
       <!-- ONE record lane. Two things used to sit here and both have been folded in.
@@ -7597,7 +7453,8 @@
         } catch (e) {}
         // One plain line; the longer explainer and its repeat are retired.
         var _slFirst = (p && p.name) ? String(p.name).trim().split(/\s+/).pop() : 'this official';
-        var slTitle = '<div class="modal-section-title">\u{1F526} In the Spotlight · Accountability</div>' +
+        // The duplicate "In the Spotlight" heading is removed (Jan 2027).
+        var slTitle = '' +
           '<p class="modal-section-sub pdx-sl-what"><b>What this is:</b> the moments when ' + _slFirst +
           '’s public statements or conduct drew the most attention, each with its source. Kept apart from the ' +
           (_slExecLane
@@ -8523,6 +8380,23 @@
     return reopened;
   };
 
+  // Opens the "Full executive record" / voting record drawer and scrolls to it.
+  // Used by the short link that replaced the executive-actions list under the
+  // Official Record.
+  window._pdxOpenFullRecord = function () {
+    var id = 'pdxsp-dw-votes';
+    var body = document.getElementById(id);
+    if (!body) {
+      if (typeof window._pdxNavJump === 'function') window._pdxNavJump('pdxsec-voting');
+      return;
+    }
+    if (!body.classList.contains('dd-open')) toggleDD(id);
+    var btn = document.getElementById('btn-' + id) || body;
+    setTimeout(function () {
+      try { btn.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { btn.scrollIntoView(); }
+    }, 60);
+  };
+
   function toggleDD(id) {
     const body = document.getElementById(id);
     const btn  = document.getElementById('btn-' + id);
@@ -8897,7 +8771,21 @@
   window._pdxClearCompassStrip = clear;
   function boot() {
     schedule();
-    try { new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'style', 'class'] }); } catch (e) {}
+    // Typing in the site search repaints its results on every keystroke. Those
+    // mutations are inside the search box (#pdx-eye) and can never move the
+    // Compass strip or the profile, so they do not trigger a re-measure — the
+    // re-measure reads layout (getBoundingClientRect) and was holding up typing.
+    try {
+      new MutationObserver(function (list) {
+        for (var i = 0; i < list.length; i++) {
+          var t = list[i].target;
+          if (t && t.nodeType !== 1) t = t.parentElement;
+          if (t && t.closest && t.closest('#pdx-eye')) continue;
+          schedule();
+          return;
+        }
+      }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'style', 'class'] });
+    } catch (e) {}
     window.addEventListener('resize', schedule);
     window.addEventListener('orientationchange', schedule);
     window.addEventListener('load', schedule);

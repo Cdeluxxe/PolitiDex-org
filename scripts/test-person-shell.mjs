@@ -1140,7 +1140,8 @@ ok(!bare.includes('id="pdx-topnav"'), "dom: index.html's two-row nav is not here
       "strength: ≥0.8 strong, 0.3–0.79 weak, <0.3 or no clear position → mention, nothing to show → dropped");
 
     // A 0.4 item: weak badge in all three places.
-    for (const [k, name] of [["conn", "the Evidence tab"], ["tree", "All Issues by Topic"], ["wa", "Word vs Action"]]) {
+    // Jan 2027: the "weaker signals" block is no longer added to the profile's Evidence view.
+    for (const [k, name] of [["tree", "All Issues by Topic"], ["wa", "Word vs Action"]]) {
       const el = elOf(mixed[k], 'data-pdx-locker-strength="weak"', "Weak excerpt on public_schools");
       ok(el && /Weak signal/.test(el), `strength: a 0.4 item shows with the Weak signal badge in ${name}`);
     }
@@ -1153,7 +1154,7 @@ ok(!bare.includes('id="pdx-topnav"'), "dom: index.html's two-row nav is not here
 
     // Mentions: "no clear position" and below-0.3 items.
     for (const [needle, what] of [["Mention excerpt on healthcare_costs", "a no-clear-position item"], ["Low excerpt on public_schools", "a 0.2 item"]]) {
-      for (const [k, name] of [["conn", "the Evidence tab"], ["tree", "All Issues by Topic"], ["wa", "Word vs Action"]]) {
+      for (const [k, name] of [["tree", "All Issues by Topic"], ["wa", "Word vs Action"]]) {
         const el = elOf(mixed[k], 'data-pdx-locker-mention="1"', needle);
         ok(el && /Mentions this topic/.test(el) && /not a stance/.test(el),
           `strength: ${what} shows a "Mentions this topic" line in ${name}`);
@@ -1176,8 +1177,8 @@ ok(!bare.includes('id="pdx-topnav"'), "dom: index.html's two-row nav is not here
       const num = (h) => (h.match(/class="pdxwa-num-v">([^<]*)</) || [])[1];
       ok(num(mixed.wa) === num(strongOnly.wa), "strength: weak and mention items never move Word vs Action's figure");
     }
-    ok(/data-evd-locker-weakblock="1"/.test(weakOnly.conn) && /Weak signal/.test(weakOnly.conn),
-      "strength: a profile with only weaker items still shows them in the Evidence tab");
+    ok(!/data-evd-locker-weakblock="1"/.test(weakOnly.conn),
+      "strength: the weaker-signals block is no longer printed on the profile (Jan 2027)");
     ok(weakOnly.stances === empty.stances && weakOnly.sum === empty.sum,
       "strength: a profile with only weaker items keeps Key Issue Stances and the banner as before");
   }

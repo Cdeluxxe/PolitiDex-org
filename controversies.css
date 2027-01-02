@@ -28,12 +28,13 @@
 
 .pdx-ctv-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 0.6rem;
   flex-wrap: wrap;
 }
-.pdx-ctv-title { margin-bottom: 0.35rem; }
+.pdx-ctv-title { margin-bottom: 0; }
+.pdx-ctv-title::before { align-self: center; }
 .pdx-ctv-count {
   font-family: 'Barlow Condensed', sans-serif;
   font-size: 0.62rem;

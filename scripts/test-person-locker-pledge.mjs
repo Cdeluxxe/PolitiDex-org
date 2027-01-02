@@ -127,7 +127,11 @@ if (before && empty && after) {
 
   // Additive only: no Locker item is hidden.
   for (const needle of ["Locker excerpt on public_schools", "Weak excerpt on healthcare"]) {
-    for (const k of ["conn", "tree", "wa"]) ok(after[k].includes(needle), `additive: ${needle} still shows in the ${k} view`);
+    for (const k of ["conn", "tree", "wa"]) {
+      // Jan 2027: weaker signals are no longer appended to the Connected Evidence view.
+      if (k === "conn" && needle === "Weak excerpt on healthcare") continue;
+      ok(after[k].includes(needle), `additive: ${needle} still shows in the ${k} view`);
+    }
   }
 }
 

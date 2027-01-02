@@ -1030,6 +1030,13 @@
           '<span class="sm">across ' + actionTotal + topicWordA + '</span>' +
           '<span class="btn">🏛 All Votes</span>' +
         '</button>') +
+      // On a phone the WORD and ACTION boxes sit side by side with the score
+      // summary under them; these two arrows carry the eye down from each box
+      // into that score. Hidden on wider screens, where the score sits between them.
+      '<svg class="pdxv3-flow" viewBox="0 0 350 26" aria-hidden="true" focusable="false">' +
+        '<path class="w" d="M88 1 V19"/><path class="w" d="M82 13 L88 21 L94 13"/>' +
+        '<path class="a" d="M262 1 V19"/><path class="a" d="M256 13 L262 21 L268 13"/>' +
+      '</svg>' +
       '</div>' +
       '<p class="pdxv3-math"><b>Math:</b> ' + esc(math) + '</p>' +
       // The Omnibus / Multi-Topic callout sits BELOW the scoreboard so switching
