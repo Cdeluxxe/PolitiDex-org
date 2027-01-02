@@ -3,6 +3,7 @@
 // sources. Every read rechecks the current direction.
 import { sql } from "drizzle-orm";
 import shareIndex from "../../db/share-index.json" with { type: "json" };
+import retainedEvidence from "./pipeline-two-retained-evidence.json" with { type: "json" };
 import curatedPairs from "./pipeline-two-curated-pairs.json" with { type: "json" };
 import curatedDirectionFile from "./pipeline-two-curated-directions.json" with { type: "json" };
 import { LOCKED_GROUND_TRUTH_INDEX, lockedLabelFor } from "./locked-ground-truth.mjs";
@@ -93,7 +94,27 @@ export function appendSupportingSource(card, entry) {
   return { ...card, sources };
 }
 
+// Previous verbatim evidence remains available after a corrected pipeline card
+// is republished with a newer verified quote. Only apply to that replacement.
+function retainCorrectedEvidence(body) {
+  if (!body?.cards) return body;
+  let cards = body.cards;
+  for (const r of retainedEvidence) {
+    const arr = cards[r.pid];
+    if (!Array.isArray(arr)) continue;
+    const i = arr.findIndex((c) => c.issueKey === r.key && (c.issueStance || c.pos) === r.stance &&
+      c.pipelineLabel === "pipeline_two" && c.source?.url === r.replacementUrl);
+    if (i < 0) continue;
+    if (cards === body.cards) cards = { ...cards };
+    const next = arr.slice();
+    next[i] = appendSupportingSource(arr[i], r.source);
+    cards[r.pid] = next;
+  }
+  return cards === body.cards ? body : { ...body, cards };
+}
+
 export function applySupportingEvidence(body, selected) {
+  body = retainCorrectedEvidence(body);
   if (!body || !body.cards || !selected?.length) return body;
   const cards = { ...body.cards };
   const supportingEvidence = {};
