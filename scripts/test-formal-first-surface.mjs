@@ -27,6 +27,7 @@
 // Real shipped modules in a node:vm sandbox, real profile data, votes seeded the
 // way a completed /api/voting-record fetch leaves the cache.
 
+import { checkRetiredProfile } from "./lib-profile-retired-sections.mjs";
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -161,7 +162,6 @@ must(ROWS.length >= 20, `the seeded fixture produced only ${ROWS.length} atlas r
 must(ROWS.some((x) => x.said) && ROWS.some((x) => !x.said),
   "the seeded fixture no longer produces both stated and pattern-only rows");
 
-const countRows = (html) => (html.match(/class="pdxfpi-row/g) || []).length;
 const text = (h) => String(h || "")
   .replace(/<style[\s\S]*?<\/style>/g, " ")
   .replace(/<[^>]+>/g, " ")
@@ -375,7 +375,6 @@ section("4 · phase 2 — the atlas mounts on the profile face");
     return si === -1 ? null : si * 1e9 + at;
   };
   const iWA = rank("PDXWordAction.sectionHtml");
-  const iFace = rank("pdxfpi-face");
   const iStrip = rank("pdxso-face");
   const iTree = rank("PDXStanceTree.sectionHtml(id)");
   ok(iStrip !== null, "the standout strip does not mount on the profile body at all");
@@ -403,54 +402,11 @@ section("4 · phase 2 — the atlas mounts on the profile face");
   has(TREE_SRC, 'data-pdxtree-open="' + "' + (open ? '1' : '0') + '",
     "a branch's open state stopped being the flag the caller passed it");
 
-  // The rendered face index itself.
-  const face = FPI.html(DEEP, { sort: "strength", mount: "face" });
-  const overlay = FPI.html(DEEP, { sort: "strength" });
-  must(face && overlay, "one of the two mounts renders nothing");
-  eq(countRows(face), ROWS.length, "the face index does not show the whole atlas");
-  has(face, 'data-pdxfpi-mount="face"', "the face host does not carry its mount key");
-  has(overlay, 'data-pdxfpi-mount="default"', "the overlay host lost its mount key");
-  has(face, FPI.WALL, "the face index drops the formal/public lane wall");
-  hasI(face, "Pattern only", "the face index loses the pattern-only view");
+  // The flat formal list and its renderer are gone; the topic tree is the index.
+  eq(typeof FPI.html, "undefined", "the retired flat formal list renderer remains");
+  ok(ROWS.length > 0, "the formal record data behind the topic tree is missing");
+  checkRetiredProfile(probe, DEEP, ok);
 
-  // Two mounts, two sets of element ids. _fpiRowId feeds data-pdxst-origin, so an
-  // unkeyed id does not merely duplicate an id — it sends every tap inside the
-  // overlay back to the copy of that row on the face underneath it.
-  const faceIds = (face.match(/id="pdxfpi-row-[^"]*"/g) || []);
-  const overlayIds = (overlay.match(/id="pdxfpi-row-[^"]*"/g) || []);
-  must(faceIds.length && overlayIds.length, "the atlas rows no longer carry ids");
-  eq(faceIds.filter((x) => overlayIds.indexOf(x) >= 0).length, 0,
-    "the face and the overlay emit colliding row ids");
-  ok(faceIds.every((x) => x.indexOf('id="pdxfpi-row-face-') === 0),
-    "the face's row ids are not namespaced by mount");
-  ok(overlayIds.every((x) => x.indexOf('id="pdxfpi-row-face-') !== 0),
-    "the overlay's row ids picked up the face's namespace");
-  const faceOrigins = (face.match(/data-pdxst-origin="[^"]*"/g) || []);
-  ok(faceOrigins.length > 0 &&
-     faceOrigins.every((x) => x.indexOf('data-pdxst-origin="pdxfpi-row-face-') === 0),
-    "the face's dossier return targets point at the other mount's rows");
-
-  // Two mounts, two filters. A reader who narrows the face to "Pattern only" has
-  // not narrowed the overlay, and vice versa.
-  const statedN = ROWS.filter((x) => x.said).length;
-  const patternN = ROWS.length - statedN;
-  must(statedN > 0 && patternN > 0 && statedN !== ROWS.length,
-    "the fixture cannot distinguish the two views");
-  FPI.html(DEEP, { mount: "face", view: "pattern" });
-  eq(countRows(FPI.html(DEEP, { mount: "face" })), patternN,
-    "the face forgot the view it was set to");
-  eq(countRows(FPI.html(DEEP, {})), ROWS.length,
-    "setting a view on the face narrowed the overlay too — the mounts share one filter");
-  FPI.html(DEEP, { view: "stated" });
-  eq(countRows(FPI.html(DEEP, {})), statedN, "the overlay forgot the view it was set to");
-  eq(countRows(FPI.html(DEEP, { mount: "face" })), patternN,
-    "setting a view on the overlay overwrote the face's — the mounts share one filter");
-  // Back to a clean slate for anything below.
-  FPI.html(DEEP, { view: "all" });
-  FPI.html(DEEP, { mount: "face", view: "all" });
-
-  // The gate does its job: a member with a shallow inventory gets no third short
-  // list on their face.
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -460,9 +416,8 @@ section("5 · none of it is a second score");
 // a chip, an atlas and four renames, and not one of them is allowed to publish a
 // competing figure or to move the sanctioned one by a single point.
 {
-  const face = FPI.html(DEEP, { sort: "strength", mount: "face" });
   const chip = WA.searchBadgeHTML(QUIET);
-  for (const [name, html] of [["the face atlas", face], ["the record chip", chip]]) {
+  for (const [name, html] of [["the record chip", chip]]) {
     ok(!/\d\s*%/.test(html), `${name} prints a percentage`);
     ok(!/advanceScore|advance\s*\/\s*\(/.test(html), `${name} publishes an advance ratio`);
     lacksI(html, "out of 100", `${name} publishes a hundred-point figure`);
@@ -474,7 +429,8 @@ section("5 · none of it is a second score");
   B.PDXVotingRecord.noteMember(DEEP, seedFor(DEEP_KEYS));
   const before = JSON.stringify(B.PDXWordAction.read(DEEP));
   // …now render every new surface at it.
-  B.PDXConsistency.formalPatternIndex.html(DEEP, { mount: "face" });
+  B.PDXConsistency.formalPatternIndex.rows(DEEP);
+  if (B.PDXStanceTree) B.PDXStanceTree.sectionHtml(DEEP);
   B.PDXWordAction.searchBadgeHTML(DEEP);
   B.PDXWordAction.recordDepth(DEEP);
   const after = JSON.stringify(B.PDXWordAction.read(DEEP));
@@ -499,7 +455,7 @@ section("6 · the executive lane's summary is not a roll-call wall in disguise")
   const CJS = R("consistency.js");
   const from = CJS.indexOf("✒️ THE COMPACT FORMAL SUMMARY — EXECUTIVE LANE");
   must(from > 0, "the executive formal summary moved — this source slice is stale");
-  const XSRC = CJS.slice(from, CJS.indexOf("── THE FILTERS ──", from));
+  const XSRC = CJS.slice(from, CJS.indexOf("function _fpiUnreadHtml(", from));
   must(XSRC.length > 2000, "the executive summary slice is too small to be the block");
   // Comments carry the reasoning and name the things the code must not do, so the
   // prohibitions are checked against the CODE with the comments stripped.

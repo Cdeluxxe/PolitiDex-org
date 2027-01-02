@@ -654,11 +654,11 @@ section("8 · acceptance — Schumer and a control member");
       ok(t.includes(tierLabel) || t.includes(saysLabel),
         `${pid}/${k}: the row states neither "${tierLabel}" nor "${saysLabel}"`);
     }
-    // The chip's vocabulary is still what the ATLAS speaks, on the same profile.
-    const atlas = P.formalPatternIndex.html(pid, { mount: "face" });
-    has(atlas, 'class="pdxst-pat', `${pid}: the tier chip stopped rendering anywhere on the profile`);
-    has(atlas, "Strongly", `${pid}: …including a deep one-way pattern`);
-    has(atlas, "Thin", `${pid}: …and the thin one-vote lean`);
+    // The flat formal list is retired; the remaining record surface still states its tiers.
+    eq(typeof P.formalPatternIndex.html, "undefined", pid + ": the retired flat formal list renderer remains");
+    ok(!/class="pdxfpi-row/.test(html), pid + ": the flat formal list is absent");
+    const formalTiers = new Set((P.formalPatternIndex.rows(pid) || []).map((r) => r.tier));
+    ok(formalTiers.has("strong") && formalTiers.has("thin"), pid + ": the formal data lost its strong or thin patterns");
 
     has(html, "Not in Direction Match", `${pid}: the public-lane disclosure survives`);
     has(html, "On the formal record", `${pid}: the no-stated-position heading survives`);

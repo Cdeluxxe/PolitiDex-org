@@ -51,6 +51,7 @@
 // No database, no network, no browser. Exit code is non-zero on any failure.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { checkRetiredProfile } from "./lib-profile-retired-sections.mjs";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -929,11 +930,31 @@ ok(!bare.includes('id="pdx-topnav"'), "dom: index.html's two-row nav is not here
     ] },
     count: 3,
   };
+  // Render the profile's evidence chip for the person's strong Locker items and
+  // follow the control it emits. Weaker items open no separate profile control.
+  const lockerItemsView = (win, pid) => {
+    const L = win.PDXProfileLocker;
+    if (!L) return "";
+    const strong = L.items(pid).filter((it) => L.strengthOf(it) === "strong");
+    if (!strong.length) return "";
+    const went = new Set();
+    const original = win.location.assign;
+    try {
+      win.location.assign = (u) => { went.add(u); };
+      for (const it of strong) {
+        const chip = win._pdxEvChip(pid, { issueKey: it.issueKey, spotlight: [it] }) || "";
+        const m = chip.match(/_pdxJumpEvidence\('([^']+)'\)/);
+        if (m) win._pdxJumpEvidence(m[1]);
+      }
+    } finally {
+      if (original === undefined) delete win.location.assign; else win.location.assign = original;
+    }
+    return strong.length + " pieces of evidence " + [...went].join(" ");
+  };
   const views = (win, pid) => {
     const p = win.CMP_DATA[pid];
     return {
-      conn: win._renderEvidenceConnections(pid, p) || "",
-      sum: win._renderEvidenceSummary(pid, p) || "",
+      sum: lockerItemsView(win, pid),
       stances: win._renderIssueStances(pid, p) || "",
       tree: win.PDXStanceTree.sectionHtml(pid) || "",
       wa: win.PDXWordAction.sectionHtml(pid, p) || "",
@@ -945,6 +966,7 @@ ok(!bare.includes('id="pdx-topnav"'), "dom: index.html's two-row nav is not here
     const w0 = boot(false); before = views(w0, PID); otherBefore = views(w0, OTHER);
     const w1 = boot(true);  empty = views(w1, PID);
     const w2 = boot(true);
+    checkRetiredProfile(w2, PID, ok);
     const r = w2.PDXProfileLocker.onBody(JSON.parse(JSON.stringify(BODY)));
     ok(r && r.added === 3, `locker: all three fixture items are ingested (got ${r && r.added})`);
     ok(w2.PDXProfileLocker.items(PID).length === 3, "locker: items(pid) returns the person's items");
@@ -962,12 +984,14 @@ ok(!bare.includes('id="pdx-topnav"'), "dom: index.html's two-row nav is not here
     ok(!/data-pdxtree-locker|data-pdxwa-locker|data-evd-locker/.test(Object.values(empty).join("")),
       "locker: no Locker markup appears on a profile the endpoint returned nothing for");
 
-    // Evidence tab: Connected Evidence + the Locker banner.
-    ok(withItems.conn.includes("Locker excerpt on public_schools") && withItems.conn.includes("Locker excerpt on water_storage"),
-      "locker: the Evidence tab (Connected Evidence) shows the Locker items' excerpts");
-    ok(withItems.conn.includes('data-evd-locker="1"') && withItems.conn.includes("https://example.org/public_schools") &&
-       withItems.conn.includes("Source: campaign page") && withItems.conn.includes("Nov 1, 2026") && /Supports:/.test(withItems.conn),
-      "locker: the Evidence tab card carries link, attribution, date and position");
+    // Evidence: the retired Connected Evidence section is absent; the Locker banner opens the person's file.
+    checkRetiredProfile(null, null, ok, Object.values(withItems).join(""));
+    ok(withItems.tree.includes("Locker excerpt on public_schools") && withItems.tree.includes("Locker excerpt on water_storage"),
+      "locker: All Issues by Topic shows the Locker items' excerpts");
+    ok(withItems.tree.includes("https://example.org/public_schools"),
+      "locker: the topic tree carries the Locker item's source link");
+    ok(withItems.sum.endsWith("/evidence?pol=" + PID),
+      "locker: the evidence control opens /evidence?pol= for this person");
     ok(/3 pieces? of evidence/.test(withItems.sum), "locker: the Evidence Locker banner counts the person's Locker items");
 
     // Topic / stance sections.
@@ -1045,13 +1069,13 @@ ok(!bare.includes('id="pdx-topnav"'), "dom: index.html's two-row nav is not here
     failures.push(`conflict: the sandboxed profile failed to render with a voting record — ${e && e.stack || e}`);
   }
   if (opp && agree && rel && relAgree) {
-    for (const [k, name] of [["conn", "the Evidence tab"], ["tree", "All Issues by Topic"], ["wa", "Word vs Action"]]) {
+    for (const [k, name] of [["tree", "All Issues by Topic"], ["wa", "Word vs Action"]]) {
       ok(cfFor(opp[k], "public_schools") && LINE.test(opp[k]),
         `conflict: an opposing voting record puts the conflict line on the Locker item in ${name}`);
       ok(!CF.test(agree[k]), `conflict: a matching voting record shows no conflict line in ${name}`);
     }
     {
-      const m = opp.conn.match(/data-pdx-locker-conflict="public_schools"[^>]*>([\s\S]*?)<\/p>/);
+      const m = opp.tree.match(/data-pdx-locker-conflict="public_schools"[^>]*>([\s\S]*?)<\/p>/);
       ok(m && /Where this conflicts/.test(m[1]) && /On [^,]*School[^,]*, their voting record runs against this statement\./i.test(m[1].replace(/<[^>]+>/g, "")),
         `conflict: the line names the issue — "On [issue], their voting record runs against this statement." (got ${m && m[1]})`);
     }
@@ -1061,18 +1085,18 @@ ok(!bare.includes('id="pdx-topnav"'), "dom: index.html's two-row nav is not here
       const next = opp.tree.indexOf('data-pdxtree-locker-issue="', at + 1);
       ok(at !== -1 && cf > at && (next === -1 || cf < next), "conflict: the topic-tree line sits with its own Locker line");
     }
-    ok(!cfFor(opp.conn + opp.tree + opp.wa, "water_storage") && !cfFor(opp.conn + opp.tree + opp.wa, "healthcare_costs"),
+    ok(!cfFor(opp.tree + opp.wa, "water_storage") && !cfFor(opp.tree + opp.wa, "healthcare_costs"),
       "conflict: items on issues with no opposing record carry no conflict line");
-    ok(cfFor(rel.wa, "healthcare_costs") && /data-pdx-locker-conflict-on="healthcare"/.test(rel.wa) && cfFor(rel.tree, "healthcare_costs") && cfFor(rel.conn, "healthcare_costs"),
+    ok(cfFor(rel.wa, "healthcare_costs") && /data-pdx-locker-conflict-on="healthcare"/.test(rel.wa) && cfFor(rel.tree, "healthcare_costs"),
       "conflict: an opposing record on a related issue flags the item, naming the related issue");
-    ok(!cfFor(relAgree.conn + relAgree.tree + relAgree.wa, "healthcare_costs"),
+    ok(!cfFor(relAgree.tree + relAgree.wa, "healthcare_costs"),
       "conflict: no flag when a related issue's record agrees with the item");
     {
       const num = (h) => (h.match(/class="pdxwa-num-v">([^<]*)</) || [])[1];
       ok(num(opp.wa) === num(agree.wa), "conflict: the line never moves Word vs Action's figure");
     }
-    ok((opp.conn.match(/data-pdx-locker-conflict="public_schools"/g) || []).length === 1,
-      "conflict: the Evidence tab prints the line once per Locker card");
+    ok((opp.tree.match(/data-pdx-locker-conflict="public_schools"/g) || []).length === 1,
+      "conflict: All Issues by Topic prints the line once per Locker item");
   }
 
   // ── Strength: weak signals and topic mentions ──────────────────────────────
@@ -1170,14 +1194,15 @@ ok(!bare.includes('id="pdx-topnav"'), "dom: index.html's two-row nav is not here
     // Weaker items never reach the evidence the rest of the profile reads.
     ok(mixed.stances === strongOnly.stances && mixed.sum === strongOnly.sum,
       "strength: weak and mention items do not change Key Issue Stances or the Evidence banner counts");
-    ok(mixed.conn.startsWith(strongOnly.conn), "strength: Connected Evidence is unchanged; weaker items are added after it");
+    ok(!/data-evd-locker-weakblock="1"|class="evd-card/.test(Object.values(mixed).join("")),
+      "strength: neither Connected Evidence nor a weaker-signals section is printed");
     ok(!(wMixed.SPOTLIGHT_DATA[PID] || []).some((e) => /\/(weak|mention|low)\//.test(e.source.url)),
       "strength: weak and mention items are kept out of SPOTLIGHT_DATA");
     {
       const num = (h) => (h.match(/class="pdxwa-num-v">([^<]*)</) || [])[1];
       ok(num(mixed.wa) === num(strongOnly.wa), "strength: weak and mention items never move Word vs Action's figure");
     }
-    ok(!/data-evd-locker-weakblock="1"/.test(weakOnly.conn),
+    ok(!/data-evd-locker-weakblock="1"/.test(Object.values(weakOnly).join("")),
       "strength: the weaker-signals block is no longer printed on the profile (Jan 2027)");
     ok(weakOnly.stances === empty.stances && weakOnly.sum === empty.sum,
       "strength: a profile with only weaker items keeps Key Issue Stances and the banner as before");

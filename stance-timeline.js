@@ -1335,7 +1335,7 @@
             }).join('') + '</ul></details>' : '') +
           '<div class="pdxtl-dive">' +
             '<a class="pdxtl-dive-link" href="' + esc(profile + '#stance-' + encodeURIComponent(k)) + '" data-pdxtl-go="proof"' + attrs + '>⚖️ View word vs. action proof</a>' +
-            '<a class="pdxtl-dive-link" href="' + esc(profile + '#flip-evidence-' + encodeURIComponent(k)) + '" data-pdxtl-go="evidence"' + attrs + '>🧩 Connected evidence</a>' +
+            '<a class="pdxtl-dive-link" href="' + esc('/evidence?pol=' + encodeURIComponent(String(pid))) + '" data-pdxtl-go="evidence"' + attrs + '>🧩 Evidence Locker</a>' +
             '<a class="pdxtl-dive-link" href="' + esc(counterLockerHref(pid, key)) + '">📂 Evidence Locker: ' + esc(k === key ? name : issueName(k)) + '</a>' +
           '</div>' +
           (entries.length ? '<details class="pdxtl-more-proof"><summary>Evidence Locker entries (' + entries.length + ')</summary><ul>' +
@@ -1346,31 +1346,11 @@
         '</div></li>';
     }).join('') + '</ol>';
   }
-  function evidenceAnchor(pid, key) {
-    try {
-      if (typeof window._pdxEvAnchor === 'function') return window._pdxEvAnchor(pid, key);
-    } catch (e) {}
-    return 'evd-issue-' + String(pid || '').replace(/[^a-z0-9_-]/gi, '') + '-' + String(key || '').replace(/[^a-z0-9_-]/gi, '');
-  }
   function showEvidence(pid, key) {
-    var id = evidenceAnchor(pid, key), el = null;
+    if (!pid) return '';
     try {
-      if (typeof window._pdxRevealTarget === 'function') window._pdxRevealTarget(id);
-      el = document.getElementById(id);
-      if (!el) {
-        if (typeof window._pdxRevealTarget === 'function') window._pdxRevealTarget('pdxsec-evidence');
-        el = document.getElementById(id);
-      }
-      if (el) {
-        if (typeof window._pdxNavJump === 'function') window._pdxNavJump(id);
-        else el.scrollIntoView({ block: 'center' });
-        if (el.tagName === 'DETAILS') el.open = true;
-        el.classList.remove('pdxtl-landed');
-        void el.offsetWidth;
-        el.classList.add('pdxtl-landed');
-        setTimeout(function () { el.classList.remove('pdxtl-landed'); }, 2200);
-        return 'evidence';
-      }
+      location.assign('/evidence?pol=' + encodeURIComponent(String(pid)));
+      return 'evidence';
     } catch (e) {}
     return '';
   }

@@ -136,7 +136,7 @@ const officialFormatters = [
   ['bill-voting-record.js','fmtDate'], ['issue-page.js','fmtDate'],
   ['profiles-full.js','_vrhiDate'], ['record-card.js','dateText'],
   ['self-defection.js','dateText'], ['share-record-image.js','dayText'],
-  ['consistency.js','_dosDay'], ['exec-record-ui.js','niceDate'], ['index.html','fmtRecordDate'],
+  ['consistency.js','_dosDay'], ['index.html','fmtRecordDate'],
 ];
 const shortMonths=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const longMonths=['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -149,7 +149,7 @@ for (const [file, name] of officialFormatters) {
       const date = new Date(y, m - 1, d, 12);
       let want = shortMonths[m - 1] + ' ' + d + ', ' + y;
       if (file === 'consistency.js') want = day;
-      else if (file === 'share-record-image.js' || file === 'exec-record-ui.js') want = longMonths[m - 1] + ' ' + d + ', ' + y;
+      else if (file === 'share-record-image.js') want = longMonths[m - 1] + ' ' + d + ', ' + y;
       else if (file === 'bill-detail.js' && name === 'shortDate') want = date.toLocaleDateString(undefined, { month:'short', day:'numeric' });
       else if (['bill-detail.js','issue-page.js','index.html'].includes(file)) want = date.toLocaleDateString(undefined, { month:'short', day:'numeric', year:'numeric' });
       same(fn(value, c.record), want, file + ' ' + name + ' ' + c.label + ' ' + value);

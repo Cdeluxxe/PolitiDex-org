@@ -678,7 +678,7 @@ section("9 · ledger-first still holds, and no new number was invented");
 
   // No new percentage anywhere in the added code. Grepped at source, because the
   // renderer is where one would appear first.
-  const added = CS_SRC.slice(CS_SRC.indexOf("function _soPick"), CS_SRC.indexOf("── THE FILTERS ──"));
+  const added = CS_SRC.slice(CS_SRC.indexOf("function _soPick"), CS_SRC.indexOf("function _fpiUnreadHtml("));
   must(added.length > 1000, "the standout block moved — this source slice is stale");
   ok(!/'%'|"%"|\+ '%'|pct/.test(added.replace(/\/\/.*$/gm, "")),
     "the standout block computes or prints a percentage");

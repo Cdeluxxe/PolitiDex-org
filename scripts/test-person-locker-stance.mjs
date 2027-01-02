@@ -15,6 +15,7 @@
 // Each promoted line must appear in the top section ("Said" rows), All Issues
 // by Topic, the Evidence tab and Word vs Action, marked pipeline-sourced.
 // ═══════════════════════════════════════════════════════════════════════════
+import { checkRetiredProfile } from "./lib-profile-retired-sections.mjs";
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -75,7 +76,6 @@ const views = (win) => {
   const p = win.CMP_DATA[PID];
   return {
     tree: win.PDXStanceTree.sectionHtml(PID) || "",
-    conn: win._renderEvidenceConnections(PID, p) || "",
     wa: win.PDXWordAction.sectionHtml(PID, p) || "",
   };
 };
@@ -128,7 +128,8 @@ if (before && after) {
   const WA = w.PDXWordAction;
   const set = WA.saidRowSet(PID, w.CMP_DATA[PID]);
   const top = WA.saidBriefHtml(PID, w.CMP_DATA[PID], { ...set, shown: set.rows }) || "";
-  const surfaces = { top, tree: after.tree, evidence: after.conn, "word vs action": after.wa };
+  checkRetiredProfile(w, PID, ok, Object.values(after).join(""));
+  const surfaces = { top, tree: after.tree, "word vs action": after.wa };
 
   for (const [name, h] of Object.entries(surfaces)) {
     const wl = saidEl(h, "climate_action");
@@ -147,7 +148,7 @@ if (before && after) {
       ok(!h.includes(`data-pdx-locker-said="${k}"`), `${name}: ${k} shows no promoted stance`);
     }
   }
-  ok(/Said:/.test(after.tree) && /Said:/.test(after.conn) && /Said:/.test(after.wa), "the lines read “Said:”");
+  ok(/Said:/.test(after.tree) && /Said:/.test(after.wa), "the lines read “Said:”");
 
   // ── One wording, one strength label, on every surface ─────────────────────
   {
@@ -213,41 +214,8 @@ if (before && after) {
     }
   }
 
-  // ── Evidence tab: no "Stance not yet written" on an issue with a promoted stance
-  {
-    const card = (h, k) => {
-      const a = h.indexOf(`id="${w._pdxEvAnchor(PID, k)}"`);
-      if (a === -1) return null;
-      const nx = h.indexOf('class="evd-card', h.indexOf(">", a));
-      return h.slice(a, nx === -1 ? h.length : nx);
-    };
-    let cards = 0;
-    for (const k of ["climate_action", "border_security", "housing_build"]) {
-      const c = card(after.conn, k);
-      if (c === null) continue;
-      cards++;
-      ok(!/Stance not yet written/i.test(c) && !/evd-read evd-gap/.test(c),
-        `evidence: the ${k} card no longer carries the “Stance not yet written” badge`);
-      ok(/data-evd-read="pipeline"/.test(c), `evidence: the ${k} card's badge says the stance came from the Locker`);
-    }
-    ok(cards > 0, "evidence: at least one promoted issue has its own card");
-    const hc = card(after.conn, "healthcare");
-    ok(hc === null || !/data-evd-read="pipeline"/.test(hc), "evidence: the curated healthcare card keeps its own badge");
-  }
+  ok(!/Stance not yet written/i.test(after.tree + after.wa), "profile: promoted issues do not carry the “Stance not yet written” badge");
   ok(/SAID · PIPELINE/.test(top), "top: the promoted rows carry the pipeline lane tag");
-
-  // ── Evidence tab: the strong issue fills its card's Stated stance slot ────
-  {
-    const anchor = w._pdxEvAnchor(PID, "housing_build");
-    const cardAt = after.conn.indexOf(`id="${anchor}"`);
-    if (cardAt !== -1) {
-      const laneAt = after.conn.indexOf("📌 Stated stance", cardAt);
-      const saidAt = after.conn.indexOf('data-pdx-locker-said="housing_build"', cardAt);
-      const nextLane = after.conn.indexOf('class="evd-lane-h"', laneAt + 1);
-      ok(laneAt !== -1 && saidAt > laneAt && saidAt < nextLane,
-        "evidence: the promoted line sits in the issue card's Stated stance lane");
-    }
-  }
 
   // ── Curated stances are unchanged ─────────────────────────────────────────
   {
@@ -261,20 +229,10 @@ if (before && after) {
     const set0 = w0.PDXWordAction.saidRowSet(PID, w0.CMP_DATA[PID]);
     const row0 = set0.rows.find((r) => r.key === "healthcare");
     ok(!row0 || (row && !row.locker && row.side === row0.side), "curated: the top section's healthcare row is the curated one");
-    const lane = (h) => {
-      const a = h.indexOf(`id="${w._pdxEvAnchor(PID, "healthcare")}"`);
-      if (a === -1) return null;
-      const s = h.indexOf("📌 Stated stance", a);
-      return h.slice(s, h.indexOf('class="evd-lane-h"', s + 1));
-    };
-    // The card may only exist once a Locker item lands, so the lane is checked
-    // against the curated card itself rather than against the empty render.
     const cur = (w._resolveStanceList(PID, w.CMP_DATA[PID]) || []).find((s) => s.issueKey === "healthcare");
-    const ln = lane(after.conn);
-    const escHtml = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-    ok(ln === null || (ln === lane(before.conn)) ||
-       (/evd-stance-badge stance-support/.test(ln) && ln.includes(escHtml(cur.text || cur.topic)) && !/data-pdx-locker-said/.test(ln)),
-      "curated: the healthcare Stated stance lane still prints the curated card, not a promoted line");
+    ok(!!cur, "curated: the healthcare stance remains on record");
+    ok(!after.tree.includes('data-pdx-locker-said="healthcare"') && !after.wa.includes('data-pdx-locker-said="healthcare"'),
+      "curated: healthcare is not replaced by a promoted line");
     const num = (h) => (h.match(/class="pdxwa-num-v">([^<]*)</) || [])[1];
     ok(num(after.wa) === num(before.wa), "word vs action: the figure is unchanged");
   }

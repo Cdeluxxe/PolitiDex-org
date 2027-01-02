@@ -34,6 +34,7 @@
 //
 //   node scripts/test-person-proof-flow.mjs
 // ─────────────────────────────────────────────────────────────────────────────
+import { checkRetiredProfile } from "./lib-profile-retired-sections.mjs";
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -142,8 +143,6 @@ for (const pid of Object.keys(win.CMP_DATA)) {
   try { html = win.PDXStanceTree.html(pid, { uid: "pf" }) || ""; } catch { html = ""; }
   if (!html) continue;
   swept++;
-  let evSection = "";
-  try { evSection = win._renderEvidenceConnections(pid, win.CMP_DATA[pid]) || ""; } catch { evSection = ""; }
   const doors = new Map([...html.matchAll(/data-pdxtree-dos="([^"]+)" data-pdxtree-pid="([^"]+)"/g)].map((m) => [m[1], m[2]]));
   for (const key of keys) {
     if (!doors.has(key)) continue;
@@ -153,7 +152,13 @@ for (const pid of Object.keys(win.CMP_DATA)) {
     if (want) {
       evJumps++;
       ok(want === win._pdxEvAnchor(pid, key), `${pid}/${key}: the evidence anchor is aimed elsewhere`);
-      ok(evSection.includes(`id="${want}"`), `${pid}/${key}: the issue's evidence card is not in the Evidence section`);
+      const originalAssign = win.location.assign;
+      let destination = "";
+      win.location.assign = (u) => { destination = u; };
+      try { win._pdxJumpEvidence(want); } finally {
+        if (originalAssign === undefined) delete win.location.assign; else win.location.assign = originalAssign;
+      }
+      ok(destination === "/evidence?pol=" + encodeURIComponent(pid), pid + "/" + key + ": the evidence control opens " + (destination || "nothing") + ", not this person's Evidence Locker");
     }
   }
 }
@@ -199,36 +204,19 @@ ok(shaped > 3 && bars > 15, `bar sweep too thin: ${shaped} formal-record blocks,
   ok(/CS\.openGap\(dos\.getAttribute\('data-pdxtree-pid'\)/.test(R("stance-tree.js")), "tree cards open the drawer through openGap");
 }
 
-// ── 4 · evidence grouped by the same issues ─────────────────────────────────
-let cards = 0, tinted = 0, ordered = 0;
-for (const pid of Object.keys(win.CMP_DATA)) {
-  let h = "";
-  try { h = win._renderEvidenceConnections(pid, win.CMP_DATA[pid]) || ""; } catch { h = ""; }
-  if (!h) continue;
-  const list = [...h.matchAll(/<div id="([^"]+)" class="evd-card [^"]*" data-pdx-ev-issue="([^"]+)"([^>]*)>/g)];
-  const stated = (typeof WA.statedKeys === "function" ? WA.statedKeys(pid) : null) || (CS.statedStances(pid) || []).map((s) => s.key);
-  const seen = new Set();
-  for (const [, id, key, rest] of list) {
-    cards++;
-    ok(id === win._pdxEvAnchor(pid, key), `${pid}/${key}: card id is not the jump anchor`);
-    ok(!seen.has(key), `${pid}/${key}: two evidence cards for one issue`);
-    seen.add(key);
-    if (win.PDXIssueColors.isCore(key)) {
-      tinted++;
-      ok(rest.includes(`data-ic="on"`) && rest.includes(win.PDXIssueColors.styleFor(key)), `${pid}/${key}: card is not in its issue colour`);
-    }
+// ── 4 · evidence now lives in the person's Evidence Locker ────────────────
+{
+  let banners = 0;
+  for (const pid of Object.keys(win.CMP_DATA)) {
+    const banner = win._pdxEvidenceBanner(pid, { archive: true }) || "";
+    if (banner) banners++;
+    ok(!/class="evd-card\b/.test(banner), pid + ": Connected Evidence cards are absent");
+    for (const m of banner.matchAll(/location\.assign\('([^']+)'\)/g))
+      ok(m[1] === "/evidence?pol=" + encodeURIComponent(pid), pid + ": the Evidence banner opens " + m[1]);
   }
-  // Inside the open lead (before any lid) the stated issues come first, in the
-  // same topic-tree order the stated list prints (word-action.js statedKeys).
-  const lead = h.split("<!--PDXSP:lid")[0];
-  const leadKeys = [...lead.matchAll(/data-pdx-ev-issue="([^"]+)"/g)].map((m) => m[1]);
-  const pos = leadKeys.map((k) => (stated.indexOf(k) < 0 ? Infinity : stated.indexOf(k)));
-  const sorted = pos.every((v, i) => i === 0 || pos[i - 1] <= v);
-  ok(sorted, `${pid}: open evidence cards are not in stated-position order (${leadKeys.join(", ")})`);
-  if (leadKeys.length > 1) ordered++;
+  ok(banners > 0, "evidence sweep: profiles still render the Evidence Locker banner");
+  for (const pid of ["lee", "trump", "warren"]) if (win.CMP_DATA[pid]) checkRetiredProfile(win, pid, ok, win.PDXStanceTree.sectionHtml(pid) || "");
 }
-ok(cards > 20 && tinted > 10, `evidence sweep too thin: ${cards} cards, ${tinted} tinted`);
-ok(/\.evd-card\[data-ic\] \{ border-left-color: var\(--pdx-ic/.test(R("app.css")), "the card's rail takes the issue colour");
 
 // ── 5 · the drawer ──────────────────────────────────────────────────────────
 {

@@ -129,7 +129,7 @@ ok(/href="\/exec\//.test(L.linkHtml({ slug: "eo-14418", id: "Executive Order 144
 const cited = L.findCited("Executive Order 14206, Protecting Second Amendment Rights", "");
 ok(cited.length === 1 && cited[0].slug === "eo-14206", "stance card text citing EO 14206 resolves");
 for (const p of ["person.html", "index.html"]) ok(read(p).includes('<script defer src="/exec-action-links.js"></script>'), p + " loads exec-action-links.js");
-ok(/decorateFormalCards/.test(clientSrc) && /\.pdxer-card\[data-pdxer-doc\]/.test(clientSrc), "formal record cards decorated");
+ok(!/decorateFormalCards/.test(clientSrc) && !/\.pdxer-card\[data-pdxer-doc\]/.test(clientSrc), "removed formal record cards are no longer decorated");
 ok(/pdxdos-rec-id/.test(clientSrc) && /pdxlg-num/.test(clientSrc), "Word vs Action / Formal Record rows decorated");
 ok(/\.sag-item/.test(clientSrc), "stance cards decorated");
 ok(/\.pdxlg-said/.test(clientSrc), "dossier stated-position blocks decorated");

@@ -520,7 +520,7 @@ section('11 · wiring: receipts stage, spine, precache');
   has(SPINE_SRC, "'pdxsec-gaps': 'behind'", 'the gaps anchor is not registered in the profile spine');
   ok(!/'pdxsec-gaps':\s*'(verdict|score|headline)'/.test(SPINE_SRC),
     'the gaps section was placed in the stage where findings are published');
-  ok(FULL_SRC.indexOf('window.PDXGaps.sectionHtml') > FULL_SRC.indexOf('_renderEvidenceSummary'),
+  ok(FULL_SRC.indexOf('id="pdxsec-evidence"') > -1 && FULL_SRC.indexOf('window.PDXGaps.sectionHtml') > FULL_SRC.indexOf('id="pdxsec-evidence"'),
     'the gaps section mounts above the evidence layer it belongs with');
 
   // Shipped together: a phone holding the old shell that picks up only

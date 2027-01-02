@@ -334,7 +334,7 @@ const fingerprint = (w, readContext) => {
       cs.menu.contextHtml(PID, k, { mode: "flat" });
       cs.gapViewHtml(PID, k);
     });
-    cs.formalPatternIndex.html(PID, { sort: "strength", mount: "t" });
+    cs.formalPatternIndex.rows(PID);
   }
   const rows = (cs.formalPatternIndex.rows(PID) || []).map((r) => [
     r.key, r.tier || "", r.patLabel || "", r.read ? 1 : 0,

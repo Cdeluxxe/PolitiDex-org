@@ -11416,7 +11416,7 @@
       var selectors = [
         '#pdx-eye', '.pdx-eye-row', '#pdx-compass-standalone-strip', '#pdx-topnav',
         '#modal-top-bar', 'header', '#pdx-sticky-jump', '#pdx-profile-nav',
-        '.vr-quickjump', '#browse-toolbar'
+        '#browse-toolbar'
       ];
       var candidates = Array.prototype.slice.call(doc.querySelectorAll(selectors.join(',')));
       var body = doc.getElementById('modal-body');

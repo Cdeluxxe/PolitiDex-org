@@ -1044,8 +1044,8 @@ const CODE = SRC.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "
   ok(/pdxwa-feeds-h">What feeds/.test(WAL),
      "lid: the feed map gave its heading to a lid label it no longer has, so the block is now\n" +
      "    unlabelled inside the apparatus fold");
-  ok(/PDXSP:lid id="ev-rest"/.test(PFL) && /PDXSP:lid id="ev-thin"/.test(PFL),
-     "lid: the Connected Evidence grid folds its tail of cards and its no-record stances separately");
+  ok(!/PDXSP:lid id="ev-rest"|PDXSP:lid id="ev-thin"/.test(PFL) && PFL.includes('<span id="pdxsec-evidence" class="pdx-nav-anchor"'),
+     "lid: the Connected Evidence grid and its folds are absent, while the old #pdxsec-evidence anchor remains");
   ok(!/evd-more-btn/.test(PFL) && !/display:none;margin-top:0\.7rem/.test(PFL),
      "lid: and the hand-rolled display:none toggle it used to use is gone, so that fold now has aria-expanded like every other one");
 
@@ -1109,12 +1109,11 @@ const CODE = SRC.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "
 
   // 10i. Reach-ins. A fold is only safe if every route into it mounts it first.
   const jump = PFL.slice(PFL.indexOf("window._pdxJumpEvidence = function"), PFL.indexOf("function _pdxEvCounts"));
-  ok(jump.indexOf("_pdxRevealTarget") < jump.indexOf("document.getElementById(anchorId)") &&
-     /_pdxOpenClosedChain\(el\)/.test(jump),
-     "lid: the evidence anchors mount their card and open the lid above it before looking for it — the chip that used to do nothing now works");
-  ok((PFL.match(/^\s+_pdxOpenClosedChain\(el\);/gm) || []).length === 2 &&
+  ok(/location\.assign\('\/evidence\?pol=' \+ encodeURIComponent\(String\(pid\)\)\)/.test(jump) && !/getElementById/.test(jump),
+     "lid: evidence controls open this person's Evidence Locker at /evidence?pol=");
+  ok((PFL.match(/^\s+_pdxOpenClosedChain\(el\);/gm) || []).length === 1 &&
      /function _pdxOpenClosedChain/.test(PFL),
-     "lid: the jump rail and the evidence anchors share one chain-opening walk rather than keeping two copies of it");
+     "lid: the jump rail keeps one chain-opening walk for older profile anchors");
   ok(/dd-body'\) &&\s*!node\.classList\.contains\('dd-open'\)/.test(PFL),
      "lid: that walk keys off .dd-body without .dd-open, which is why it opens lids and drawers alike with no list to maintain");
   // The flat formal list is a native <details> now, not a .dd-body drawer, and a

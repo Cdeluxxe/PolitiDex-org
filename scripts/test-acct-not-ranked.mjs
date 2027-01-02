@@ -299,12 +299,13 @@ section("5 · formal-first surfaces are untouched, and still counts");
     ok(!/\/100|Accountable|Accountability/i.test(chip),
       `${pid}: the 🏛 formal-inventory chip prints a count, not a grade`);
   }
-  // The atlas markup is inventory. No composite, no band, no percentage of its own.
-  const atlas = String(FPI.html("trump") || "");
-  ok(atlas.length > 100, "the formal atlas still renders for a deep-record member");
+  eq(typeof FPI.html, "undefined", "the retired flat formal list renderer is removed");
+  const atlas = String(win.PDXConsistency.officialRecordSectionHtml("trump") || "");
+  ok(typeof win.PDXConsistency.officialRecordSectionHtml === "function", "the Official Record remains available");
+  ok(!/class="pdxfpi(?:-row|-list)?[ "]/.test(atlas), "the flat formal list is absent from the Official Record");
   ok(!/Highly Accountable|Mostly Accountable|Low Accountability|Questionable/.test(atlas),
-    "the formal atlas prints a moral band");
-  ok(!/\/100/.test(atlas), "the formal atlas prints an N/100");
+    "the Official Record prints a moral band");
+  ok(!/\/100/.test(atlas), "the Official Record prints an N/100");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════

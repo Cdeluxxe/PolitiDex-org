@@ -1233,13 +1233,9 @@ section("10 · nothing on the do-not list moved");
         must(a && b, `${fn}() cannot be read out of both revisions of consistency.js`);
         eq(a, b, `consistency.js ${fn}() is not byte-identical with HEAD — this pass may not move the lane router`);
       }
-      // AND THE BUILDER BEHIND THE ONE THING THE PANEL ASKS THAT FILE FOR. The
-      // eye reaches PDXConsistency at a single entry point, whose namespace hangs
-      // off formalPatternIndexHtml(); that function is pinned by byte, and the
-      // enumeration is asserted beside it so a new call cannot slip past the pin.
-      const a = fnSrc(C_SRC, "formalPatternIndexHtml"), b = fnSrc(h, "formalPatternIndexHtml");
-      must(a && b, "formalPatternIndexHtml() cannot be read out of both revisions of consistency.js");
-      eq(a, b, "formalPatternIndexHtml() is not byte-identical with HEAD — the panel's entry point moved");
+      // The flat formal list renderer was retired in January 2027; the eye still
+      // reaches the remaining formalPatternIndex data functions.
+      eq(fnSrc(C_SRC, "formalPatternIndexHtml") || "", "", "the retired formalPatternIndexHtml() remains");
       const cCalls = [...new Set([...EYE_SRC.matchAll(/PDXConsistency\.([a-zA-Z_$][\w$]*)/g)]
         .map((m) => m[1]))].sort();
       eq(cCalls.join(","), "formalPatternIndex",

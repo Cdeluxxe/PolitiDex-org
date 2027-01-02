@@ -753,7 +753,6 @@
     } catch (e) { return null; }
   }
 
-
   // Every string that would identify this document if a sentence referred to it.
   // Used by the circularity guard below, so it errs toward MORE identifiers: a
   // missed identifier lets a card be tested by the document it was written from,
@@ -3365,108 +3364,6 @@
         'font-weight:800;font-size:0.82rem;letter-spacing:0.05em;text-transform:uppercase;' +
         'border:1px solid rgba(96,165,250,0.3);border-radius:0.55rem;padding:0.5rem 0.6rem;}' +
       '.pdxxs-go:hover,.pdxxs-go:focus-visible{background:rgba(24,38,68,0.85);border-color:rgba(96,165,250,0.55);}' +
-      // ── THE FULL FORMAL-PATTERN ISSUE INDEX ────────────────────────────────
-      // A flat, dense list, not a stack of cards: sixty-four issues is a table's
-      // job, and every ornament repeated sixty-four times is a scroll the reader
-      // pays for. The chip does the colour work — these rules only give it a line
-      // to sit on, and keep the issue name the biggest thing in the row.
-      '.pdxfpi{margin-top:0.9rem;border:1px solid rgba(96,165,250,0.22);border-radius:0.8rem;'
-        + 'background:rgba(9,14,28,0.5);padding:0.75rem 0.8rem 0.6rem;}' +
-      '.pdxfpi-head{display:flex;align-items:baseline;gap:0.5rem;justify-content:space-between;}' +
-      '.pdxfpi-title{font-family:"Bebas Neue",sans-serif;font-size:1.05rem;letter-spacing:0.03em;color:#e8f0ff;}' +
-      '.pdxfpi-count{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:0.78rem;color:#93b4e6;'
-        + 'border:1px solid rgba(147,180,230,0.34);border-radius:999px;padding:0.04rem 0.5rem;}' +
-      '.pdxfpi-q{font-size:0.76rem;color:#9fb4d4;font-style:italic;margin:0.25rem 0 0;}' +
-      '.pdxfpi-lede{font-size:0.74rem;color:#8fa6c6;line-height:1.45;margin:0.3rem 0 0;}' +
-      '.pdxfpi-lede b{color:#cfe0f8;}' +
-      // The census is a row of counts, one per printed label, in that label's own
-      // colour — the shape of a band before anyone opens it. Inline-flex because
-      // it now rides inside a band heading and inside the tail's summary line
-      // rather than standing alone under the lede.
-      '.pdxfpi-census{display:inline-flex;flex-wrap:wrap;gap:0.28rem;}' +
-      '.pdxfpi-cn{font-size:0.62rem;font-weight:700;color:var(--c);border:1px solid var(--c);'
-        + 'border-radius:999px;padding:0.06rem 0.44rem;opacity:0.86;}' +
-      '.pdxfpi-cn b{font-size:0.7rem;}' +
-      '.pdxfpi-segs{display:flex;flex-wrap:wrap;gap:0.26rem;margin-top:0.5rem;}' +
-      '.pdxfpi-seg{cursor:pointer;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:0.63rem;'
-        + 'letter-spacing:0.04em;text-transform:uppercase;color:#9fb4d4;background:rgba(147,180,230,0.06);'
-        + 'border:1px solid rgba(147,180,230,0.24);border-radius:999px;padding:0.3rem 0.6rem;min-height:1.95rem;}' +
-      '.pdxfpi-seg:hover,.pdxfpi-seg:focus-visible{color:#e8f0ff;background:rgba(147,180,230,0.16);}' +
-      '.pdxfpi-seg.is-on{color:#06121f;background:#93b4e6;border-color:#93b4e6;}' +
-      '.pdxfpi-seg-n{font-weight:800;opacity:0.72;}' +
-      '.pdxfpi-shown{font-size:0.68rem;color:#6f88ab;margin:0.45rem 0 0.2rem;}' +
-      '.pdxfpi-shown b{color:#cfe0f8;}' +
-      '.pdxfpi-list{display:flex;flex-direction:column;}' +
-      // ── THE BANDS ─────────────────────────────────────────────────────────
-      // As little chrome as four headings can be. A band heading is one line of
-      // condensed type, a count, and its census; the note under it is one grey
-      // sentence; the rows below are drawn exactly as they were. Nothing here
-      // recolours, reweights or re-borders a row — the hierarchy is made of
-      // headings and one fold, not of making the quiet rows quieter.
-      '.pdxfpi-band{display:flex;flex-direction:column;}' +
-      '.pdxfpi-bh{display:flex;align-items:baseline;flex-wrap:wrap;gap:0.3rem 0.42rem;margin:0.85rem 0 0;}' +
-      '.pdxfpi-list>.pdxfpi-band:first-child>.pdxfpi-bh{margin-top:0.35rem;}' +
-      '.pdxfpi-bh-t{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:0.74rem;'
-        + 'letter-spacing:0.06em;text-transform:uppercase;color:#cfe0f8;}' +
-      '.pdxfpi-bh-n{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:0.66rem;'
-        + 'color:#93b4e6;border:1px solid rgba(147,180,230,0.34);border-radius:999px;'
-        + 'padding:0.02rem 0.42rem;}' +
-      '.pdxfpi-bn{font-size:0.66rem;color:#6f88ab;line-height:1.4;margin:0.16rem 0 0.12rem;}' +
-      // The band note always sits directly above the band's first row, so this is
-      // the rule that keeps the divider off the top of every band.
-      '.pdxfpi-bn+.pdxfpi-row{border-top:none;}' +
-      // ── THE TAIL ──────────────────────────────────────────────────────────
-      // One native <details>: one tap, one focus stop, one thing a screen reader
-      // announces, and nothing to re-arm after a repaint. Its summary carries the
-      // count and the census of what is inside, so opening it is a choice made
-      // with the answer already in hand.
-      '.pdxfpi-tail{margin-top:0.55rem;border-top:1px solid rgba(147,180,230,0.18);}' +
-      '.pdxfpi-tail-s{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;'
-        + 'align-items:center;gap:0.3rem 0.5rem;padding:0.6rem 0.1rem;min-height:2.5rem;}' +
-      '.pdxfpi-tail-s::-webkit-details-marker{display:none;}' +
-      '.pdxfpi-tail-t{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:0.76rem;'
-        + 'letter-spacing:0.02em;color:#9fb4d4;}' +
-      '.pdxfpi-tail-t::before{content:"▸ ";color:#6f88ab;}' +
-      '.pdxfpi-tail[open]>.pdxfpi-tail-s .pdxfpi-tail-t::before{content:"▾ ";}' +
-      '.pdxfpi-tail-s:hover .pdxfpi-tail-t,.pdxfpi-tail-s:focus-visible .pdxfpi-tail-t{color:#e8f0ff;}' +
-      '.pdxfpi-tail-b{display:flex;flex-direction:column;}' +
-      '.pdxfpi-tail-b>.pdxfpi-band:first-child>.pdxfpi-bh{margin-top:0.2rem;}' +
-      '.pdxfpi-cn-more{opacity:0.7;}' +
-      // THE WHOLE ROW IS THE DOOR (see _fpiRowHtml). It gets the pointer and the
-      // 44px thumb target, not just the name inside it — a reader who taps the
-      // pattern chip is tapping the thing they were reading.
-      '.pdxfpi-row{display:flex;align-items:center;flex-wrap:wrap;gap:0.3rem 0.45rem;cursor:pointer;'
-        + 'min-height:2.75rem;padding:0.42rem 0.1rem;border-top:1px solid rgba(147,180,230,0.12);}' +
-      '.pdxfpi-row:first-child{border-top:none;}' +
-      '.pdxfpi-row:hover{background:rgba(147,180,230,0.05);}' +
-      // The issue name is the door, so it is a real target — full-height, its own
-      // hover, and the chevron only appears when the row is pointed at.
-      '.pdxfpi-lbl{flex:1 1 11rem;min-width:0;display:flex;align-items:center;gap:0.3rem;text-align:left;'
-        + 'background:none;border:none;cursor:pointer;padding:0.1rem 0;min-height:1.9rem;'
-        + 'font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:0.86rem;'
-        + 'letter-spacing:0.01em;color:#e8f0ff;}' +
-      '.pdxfpi-lbl:hover,.pdxfpi-lbl:focus-visible{color:#9fdbd0;}' +
-      '.pdxfpi-go{color:#6f88ab;font-size:0.9rem;opacity:0;transition:opacity 0.12s ease;}' +
-      '.pdxfpi-row:hover .pdxfpi-go,.pdxfpi-lbl:hover .pdxfpi-go,'
-        + '.pdxfpi-lbl:focus-visible .pdxfpi-go{opacity:1;}' +
-      // A chevron that only exists on hover does not exist on a touch screen, and
-      // this list was hiding it everywhere except phones under 480px — tablets,
-      // touch laptops and phones held sideways got a row with no sign it opened
-      // anything. Ask the pointer, not the width.
-      '@media (hover:none),(pointer:coarse){.pdxfpi-go{opacity:1;margin-left:auto;}' +
-        '.pdxfpi-lbl{min-height:2.4rem;}}' +
-      '.pdxfpi-chips{display:flex;align-items:center;flex-wrap:wrap;gap:0.26rem;}' +
-      '.pdxfpi-meta{font-size:0.63rem;color:#6f88ab;white-space:nowrap;}' +
-        'display:block;letter-spacing:0.01em;}' +
-      // The profile roll-up. Same amber as the row tag it aggregates, so a reader
-      // who has learned one has learned the other — and one size step down from
-      // the lede above it, because this is context and not a headline.
-        'padding:0.4rem 0.55rem;border-radius:0.4rem;' +
-        'background:rgba(208,171,110,0.07);border:1px solid rgba(208,171,110,0.2);}' +
-        'line-height:1.42;}' +
-      '.pdxfpi-none{font-size:0.74rem;color:#8fa6c6;padding:0.5rem 0;}' +
-      '.pdxfpi-foot{font-size:0.66rem;color:#6f88ab;line-height:1.45;margin:0.5rem 0 0;'
-        + 'border-top:1px solid rgba(147,180,230,0.12);padding-top:0.45rem;}' +
       '.pdxst-txt{font-size:0.74rem;line-height:1.4;color:#9fb4d4;margin-top:0.15rem;}' +
       '.pdxst-links{display:flex;gap:0.3rem;flex-wrap:wrap;margin-top:0.28rem;}' +
       '.pdxst-go{cursor:pointer;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:0.6rem;letter-spacing:0.05em;text-transform:uppercase;color:#9fdbd0;background:rgba(159,219,208,0.08);border:1px solid rgba(159,219,208,0.26);border-radius:999px;padding:0.26rem 0.6rem;min-height:1.9rem;}' +
@@ -3718,16 +3615,6 @@
         // Every jump is a thumb target, not a hover target.
         '.pdxst-go{min-height:2.3rem;padding:0.4rem 0.7rem;font-size:0.62rem;}' +
         '.pdxst-links{gap:0.34rem;}' +
-        // MOBILE: the index becomes one issue per block — name on its own line,
-        // chips beneath it — because a chip and a 24-character issue name cannot
-        // share a phone line without one of them being truncated.
-        '.pdxfpi-row{flex-direction:column;align-items:flex-start;gap:0.24rem;padding:0.5rem 0.1rem;}' +
-        '.pdxfpi-tail-s{min-height:2.7rem;}' +
-        '.pdxfpi-bh{margin-top:0.75rem;}' +
-        '.pdxfpi-lbl{flex:1 1 auto;width:100%;font-size:0.9rem;min-height:2.1rem;}' +
-        '.pdxfpi-go{opacity:1;margin-left:auto;}' +
-        '.pdxfpi-seg{min-height:2.2rem;padding:0.38rem 0.66rem;}' +
-        '.pdxfpi-title{font-size:1rem;}' +
         // MOBILE: the public line stays ONE extra line, not four. The tally and the
         // disclosure tag sit together on the first wrap and the tap drops below them
         // at thumb height — the alternative was a fixed two-column key/value layout
@@ -4156,9 +4043,7 @@
         } catch (e9) {}
         return;
       }
-      // "See proof → Evidence": the matching issue group in the person page's
-      // Evidence section. From inside the drawer the sheet comes down first, so
-      // the jump is not hidden behind it.
+      // "See proof → Evidence": opens this person's Evidence Locker.
       var evj = e.target.closest && e.target.closest('[data-pdxev-jump]');
       if (evj) {
         e.preventDefault();
@@ -4363,15 +4248,6 @@
     }
     return '<span class="pdxor-stance" style="--c:' + m.c + '" title="Their stated position">' + m.ico + ' ' + esc(lead || 'Says:') + ' ' + m.lb + '</span>';
   }
-  // ── THE BASELINE CHIP ───────────────────────────────────────────────────────
-  // The same slot _orStanceChip fills for a stated position, filled from the
-  // formal record instead when there is no stated position to fill it with. Three
-  // rules hold it apart from the chip above it, and all three are visible:
-  // the label is "Baseline", not "Says"; the words are the record lane's own read
-  // (_RD_SAYS, via the baseline projection) rather than the stance vocabulary; and
-  // the chip states in its own accessible name that it is not counted in Direction
-  // Match. It is grey because it is not a side anyone took in words.
-  function _blChipHtml(x) { return _blChipOf(_blEntry(x)); }
   // The same chip, addressed by (pid, issue) for callers that hold a key rather
   // than a formal-pattern row. Both doors reach one projection, so a baseline
   // cannot read one way in the index and another way on the record row.
@@ -9415,11 +9291,7 @@
   function _stTargets(kind, pid, key) {
     if (kind === 'or') return [orRowId(pid, key)];
     if (kind === 'wa') return [wordActionRowId(pid, key)];
-    if (kind === 'ev') {
-      var a = null;
-      try { if (typeof window._pdxEvAnchor === 'function') a = window._pdxEvAnchor(pid, key); } catch (e) {}
-      return a ? [a] : [];
-    }
+    if (kind === 'ev') return ['pdxsec-evidence'];
     return [];
   }
   function _stFocus(el) {
@@ -9822,49 +9694,6 @@
   // one is an admission we have not read it yet — the weaker of the two claims goes
   // last so the top of the list stays the part that says something.
   var _FPI_UNREAD_RANK = 5;
-  // ── THE BANDS: WHAT THE LIST LEADS WITH, AND WHAT IT LEADS AWAY FROM ────────
-  // A sixty-row list sorted strongest-first is still a sixty-row list. The sort
-  // was right and it was invisible: row 1 and row 52 are drawn identically, and
-  // nothing on the way down marks where the readable part ended. On a member with
-  // a wide record that is most of a phone screen of "too few to weigh" and "no
-  // roll-call pattern yet" arriving at the same visual weight as a twelve-vote
-  // run — which is how a reader learns that a full formal record looks like an
-  // empty one.
-  //
-  // So the same rows, in the same order, are FILED. Four bands, cut on the rank
-  // the sort already assigned — no new ordering, no new threshold, no second
-  // opinion about any row, and no row moved relative to any other row. Every band
-  // header is a COUNT of what is already underneath it; none of them is a grade.
-  //
-  //   clear  strong + mostly   the record ran mostly or wholly one way
-  //   split  split             it ran both ways, and that is a finding
-  //   thin   thin              a direction, read off too little to lean on
-  //   rest   none + unread     on file, with no direction read from it at all
-  //
-  // THE LAST TWO ARE THE TAIL, AND THE TAIL ARRIVES CLOSED. Closed is not hidden:
-  // the summary says how many rows are inside AND what kind of nothing they hold,
-  // in the rows' own words, off the same census the bands print — so a reader
-  // decides whether to open it without having to open it. Every row is in the
-  // document either way, which is what keeps a deep link, a find-in-page, a
-  // filter count and the back pill honest; _pdxOpenClosedChain already opens an
-  // ancestor <details> before it scrolls, so a return to a tail row lands on it.
-  var _FPI_BANDS = [
-    { id: 'clear', tail: false, lb: 'Clearest patterns',
-      note: 'Where the formal record ran mostly or wholly one way.',
-      test: function (x) { return x.rank <= 1; } },
-    { id: 'split', tail: false, lb: 'Ran both ways',
-      note: 'A real record on both sides of the issue. That is a finding about the record, not a gap in it.',
-      test: function (x) { return x.rank === 2; } },
-    { id: 'thin', tail: true, lb: 'A direction, but too little to lean on',
-      short: 'too little to lean on',
-      note: 'Something formal on file pointing one way — not enough of it to call a pattern.',
-      test: function (x) { return x.rank === 3; } },
-    { id: 'rest', tail: true, lb: 'On file, nothing readable yet',
-      short: 'nothing readable yet',
-      note: 'The instruments are on file and open in the dossier. No direction is claimed from ' +
-        'them, and every row says which reason it is.',
-      test: function (x) { return x.rank >= 4; } }
-  ];
   // How short a tail has to be before folding it costs more than it saves. Three
   // rows behind a control is a control that has to be operated in order to read
   // three rows; the fold earns its tap somewhere above that.
@@ -9940,26 +9769,6 @@
   var _FPI_WALL = 'Every issue here is drawn from the formal record only — roll-call votes and ' +
     'formal actions on file. A pattern is what that record did; it is never treated as a ' +
     'stated position, and none of it enters Direction Match.';
-  // ── ONE INDEX, MORE THAN ONE MOUNT ──────────────────────────────────────────
-  // The index now renders in two places on one politician: the profile face (the
-  // discovery surface) and the full-record overlay above it (the expanded view).
-  // Both can be in the DOM at the same time, so two things that used to be global
-  // are keyed on the mount instead:
-  //
-  //   · ROW IDS. Two elements cannot share one id, and the row id is what
-  //     `data-pdxst-origin` uses to send a reader back to the row they tapped. An
-  //     unkeyed id would have sent every overlay tap back to the face's copy of
-  //     the row, underneath the overlay.
-  //   · THE REMEMBERED FILTER. Filtering the overlay to "Pattern only" must not
-  //     silently re-filter the face behind it, and vice versa.
-  //
-  // The default mount keeps the exact id shape it had, so nothing that already
-  // addresses these rows has to learn a new one.
-  function _fpiMount(v) { var s = _stSlug(v || ''); return s || 'default'; }
-  function _fpiRowId(mount, pid, key) {
-    var m = _fpiMount(mount);
-    return 'pdxfpi-row-' + (m === 'default' ? '' : m + '-') + _stSlug(pid) + '-' + _stSlug(key);
-  }
 
   // ── A RUN THAT ALL WENT ONE WAY ─────────────────────────────────────────────
   // WHAT IT IS. The index's answer for a row the characterisation engine refused
@@ -11598,84 +11407,8 @@
       '</section>';
   }
 
-  // ── THE FILTERS ─────────────────────────────────────────────────────────────
-  // Six views, and the two that matter are `stated` and `pattern`: the curated
-  // list's "Gaps only" folds an issue with a deep formal record and no stance card
-  // in with the issues nothing at all is known about, which is exactly the framing
-  // this index exists to undo. Here "pattern only" is a FINDING — sixty-odd issues
-  // where the record spoke and nobody has written down what they said — and it is
-  // reachable in one tap from the default view, never behind a gaps filter.
-  var _FPI_VIEWS = {
-    all:      { lb: 'All',                  test: function () { return true; } },
-    stated:   { lb: 'With stated position',  test: function (x) { return !!x.said; } },
-    pattern:  { lb: 'Pattern only',          test: function (x) { return !x.said; } },
-    supports: { lb: 'Supports-leaning',      test: function (x) { return x.tone === 'support'; } },
-    opposes:  { lb: 'Opposes-leaning',       test: function (x) { return x.tone === 'oppose'; } },
-    split:    { lb: 'Split',                 test: function (x) { return x.tier === 'split'; } }
-  };
   var _FPI_VIEW_ORDER = ['all', 'stated', 'pattern', 'supports', 'opposes', 'split'];
-  // Session-level, deliberately: the surface it mounts in re-renders itself whole
-  // on a sort change and on the warm repaint, and a reader's chosen filter
-  // surviving that is the difference between a control and a surprise. Keyed by
-  // mount, so two live indexes on one politician remember two filters rather than
-  // fighting over one — see _fpiRowId above.
-  var _fpiView = {};
-  function _fpiViewOf(v) { return (v && _FPI_VIEWS[v]) ? v : 'all'; }
-  function _fpiViewAt(mount) { return _fpiViewOf(_fpiView[_fpiMount(mount)]); }
 
-  // ── ONE ROW ─────────────────────────────────────────────────────────────────
-  // The issue name is the door, exactly as it is on a stance row: same delegated
-  // [data-pdxst-dos] handler, same openGap(), same accessible name — so the
-  // dossier this opens is the dossier that row opens, not a second view of it.
-  // The row carries its OWN id (never stanceRowId) because the stance section may
-  // be on the page at the same time and two elements cannot share one id; the back
-  // pill then returns the reader to the row they tapped inside this index.
-  //   THE WHOLE ROW IS THE DOOR, not just the name. The chips and the "N votes on
-  // file" meta used to be inert siblings of the label button, which on a phone is
-  // most of the row's height — the reader taps the pattern chip they are reading
-  // and nothing happens. The row div carries the SAME three data-pdxst-* values,
-  // so the delegated handler's closest() finds a door wherever inside the row the
-  // tap landed. Deliberately no role/tabindex on the div: the <button> inside is
-  // still the one focus stop and the one accessible name, so this adds a pointer
-  // target without adding a second thing to tab through or a control nested in a
-  // control. Both carry the same key, so which one closest() reaches cannot
-  // change what opens.
-  function _fpiRowHtml(x, mount) {
-    var skin = _icSkin(x.key);
-    // The pattern, then their word — the same reading order the row faces use, for
-    // the same reason: the chip is the fact every row here has, and "Says: …" is
-    // the one only some of them do.
-    var chip = x.read ? _stPatternHtml(x.row, x.pat) : _fpiUnreadHtml(x);
-    // NOTHING SAID, AND A RECORD THAT READS A SIDE. The says slot used to go
-    // empty here, which left the index printing a pattern with no position beside
-    // it on exactly the rows where the pattern is the only position there is. The
-    // baseline fills that slot with the record's own direction — in the record
-    // lane's own words, under its own label, never "Says:" — and says on the chip
-    // itself that it is not in Direction Match. Stated always wins the slot: the
-    // baseline is only ever consulted when `x.stance` is empty.
-    var says = x.stance ? _orStanceChip(x.pid, x.key) : _blChipHtml(x);
-    var meta = x.held > 0
-      ? (x.held + ' ' + (x.held === 1 ? x.noun.one : x.noun.many) + ' on file')
-      : '';
-    return '<div class="pdxfpi-row' + skin.cls + '" style="' + skin.style + '"' +
-        ' id="' + escAttr(_fpiRowId(mount, x.pid, x.key)) + '"' +
-        ' data-pdxfpi-issue="' + escAttr(x.key) + '"' +
-        ' data-pdxfpi-tier="' + escAttr(x.tier) + '"' +
-        ' data-pdxst-dos="' + escAttr(x.key) + '" data-pdxst-pid="' + escAttr(x.pid) + '"' +
-        ' data-pdxst-origin="' + escAttr(_fpiRowId(mount, x.pid, x.key)) + '"' +
-        ' data-pdxfpi-said="' + (x.said ? '1' : '0') + '"' +
-        (says && !x.stance ? ' data-pdxfpi-baseline="1"' : '') + '>' +
-        '<button type="button" class="pdxfpi-lbl pdxst-open"' +
-          ' data-pdxst-dos="' + escAttr(x.key) + '" data-pdxst-pid="' + escAttr(x.pid) + '"' +
-          ' data-pdxst-origin="' + escAttr(_fpiRowId(mount, x.pid, x.key)) + '"' +
-          ' aria-label="' + escAttr(_dosDoorLabel(x.label, null, x.stance)) + '">' +
-          _icDot(skin) + esc(x.label) +
-          '<span class="pdxfpi-go" aria-hidden="true">›</span>' +
-        '</button>' +
-        '<span class="pdxfpi-chips">' + chip + says + '</span>' +
-        (meta ? '<span class="pdxfpi-meta">' + esc(meta) + '</span>' : '') +
-      '</div>';
-  }
   // A ROW WITH A RECORD AND NO VERB FOR IT. The executive lane is the population
   // this covers: _stDirRaw declines there, so no tier is read and none is invented.
   // The row still belongs in the index — the instruments are on file and the
@@ -11941,224 +11674,6 @@
   // the index can NAME which of them happened. Not a second gate: the engine still
   // decides, and this only reads its published reason.
   var _RD_TIER_MUTED = { no_issue: 1, balance_key: 1, no_pole: 1 };
-
-  // ── THE INDEX ───────────────────────────────────────────────────────────────
-  // `opts.sort` comes from whatever surface hosts this (the Full Stance Record
-  // overlay hands it its own Sort control's state, so one control governs both
-  // lists). `opts.view` overrides the remembered filter; the delegated handler
-  // below uses it to re-render in place.
-  // ── THE CENSUS, NOW A COMPONENT RATHER THAN A STRIP ─────────────────────────
-  // THE CENSUS IS A COUNT, NOT A GRADE: how many issues landed on each printed
-  // label — the honest shape of a list before anyone scrolls it. It reports; it
-  // does not rank the person.
-  //
-  // Keyed on the printed LABEL rather than the tier, which is the whole point of
-  // it now that the refusals each say their own sentence: "too few to weigh",
-  // "procedural only", "only carried inside larger packages" and "still checking"
-  // are four different statements about four different situations, and one grey
-  // "unread × 14" would hide the only ones of them that are ours to fix.
-  //
-  // It used to print once, as a strip under the lede, over the whole list. It now
-  // prints per BAND — under each band's heading, and inside the tail's summary —
-  // because that is where each count answers a question the reader is actually
-  // asking at that moment ("what is in the part I can read", "what kind of
-  // nothing is in the part I would be opening"). Nothing was dropped: every label
-  // that appeared in the strip appears under the band that holds its rows.
-  function _fpiCensus(list) {
-    var seen = {}, order = [];
-    (list || []).forEach(function (x) {
-      var k = x.tier + '|' + x.patLabel;
-      if (!seen[k]) { seen[k] = { n: 0, x: x }; order.push(k); }
-      seen[k].n++;
-    });
-    order.sort(function (a, b) {
-      return (seen[a].x.rank - seen[b].x.rank) || (a < b ? -1 : 1);
-    });
-    return order.map(function (k) { return seen[k]; });
-  }
-  // `max` caps the strip for a slot that cannot hold every label — the tail's one
-  // summary line. What is cut is chosen by COUNT, so the pills that survive are
-  // the ones describing most of what is inside, and the remainder is stated as a
-  // number rather than silently dropped. Uncapped everywhere else.
-  function _fpiCensusHtml(list, max) {
-    var cs = _fpiCensus(list), more = 0;
-    if (max && cs.length > max) {
-      cs = cs.slice().sort(function (a, b) { return b.n - a.n; });
-      more = cs.length - max;
-      cs = cs.slice(0, max).sort(function (a, b) { return a.x.rank - b.x.rank; });
-    }
-    if (!cs.length) return '';
-    return '<span class="pdxfpi-census">' +
-      cs.map(function (c) {
-        var tone = _ST_PAT_TONE[c.x.tone] || _ST_PAT_TONE.muted;
-        return '<span class="pdxfpi-cn" style="--c:' + tone.c + '">' +
-          '<b>' + c.n + '</b> ' + esc(c.x.patLabel) + '</span>';
-      }).join('') +
-      (more ? '<span class="pdxfpi-cn pdxfpi-cn-more" style="--c:#6f88ab">+' + more + ' more</span>' : '') +
-      '</span>';
-  }
-  // One band: a heading, its count, one grey sentence saying what the band means,
-  // its census, and then the rows exactly as they were drawn before.
-  function _fpiBandHtml(b, list, mount) {
-    return '<div class="pdxfpi-band" data-pdxfpi-band="' + escAttr(b.id) + '">' +
-        '<p class="pdxfpi-bh">' +
-          '<span class="pdxfpi-bh-t">' + esc(b.lb) + '</span>' +
-          '<span class="pdxfpi-bh-n">' + list.length + '</span>' +
-          _fpiCensusHtml(list) +
-        '</p>' +
-        '<p class="pdxfpi-bn">' + esc(b.note) + '</p>' +
-        list.map(function (x) { return _fpiRowHtml(x, mount); }).join('') +
-      '</div>';
-  }
-  // The list, filed. Presentation only: `shown` arrives already sorted and already
-  // filtered, every row is rendered by the same _fpiRowHtml it always was, and the
-  // partition is _FPI_BANDS reading the rank the sort already assigned.
-  function _fpiListHtml(shown, mount) {
-    if (!shown.length) {
-      return '<div class="pdxfpi-list">' +
-        '<p class="pdxfpi-none">No issue on the formal record matches this filter.</p></div>';
-    }
-    var groups = [];
-    _FPI_BANDS.forEach(function (b) {
-      var rows = shown.filter(function (x) {
-        try { return !!b.test(x); } catch (e) { return false; }
-      });
-      if (rows.length) groups.push({ b: b, rows: rows });
-    });
-    var lead = groups.filter(function (g) { return !g.b.tail; });
-    var tail = groups.filter(function (g) { return g.b.tail; });
-    var tailN = 0, tailRows = [];
-    tail.forEach(function (g) { tailN += g.rows.length; tailRows = tailRows.concat(g.rows); });
-    // NOTHING READABLE MEANS THE TAIL IS THE RECORD. A profile whose whole formal
-    // record is thin has no strong band to lead with, and folding away the only
-    // rows it has would be a blank surface dressed as restraint — the reader would
-    // be told there is nothing when there is something and it is simply small.
-    // Thin material must not be inflated; it must also not be disappeared. So the
-    // fold exists only where there is something in front of it to fold behind,
-    // and only where the tail is long enough for folding it to be worth the tap.
-    if (!lead.length || tailN < _FPI_TAIL_MIN) {
-      return '<div class="pdxfpi-list">' +
-        groups.map(function (g) { return _fpiBandHtml(g.b, g.rows, mount); }).join('') + '</div>';
-    }
-    return '<div class="pdxfpi-list">' +
-        lead.map(function (g) { return _fpiBandHtml(g.b, g.rows, mount); }).join('') +
-        '<details class="pdxfpi-tail" data-pdxfpi-tail="' + tailN + '">' +
-          '<summary class="pdxfpi-tail-s">' +
-            '<span class="pdxfpi-tail-t">' + tailN + ' more issue' + (tailN === 1 ? '' : 's') +
-              ' — ' + esc(tail.map(function (g) {
-                return g.rows.length + ' ' + g.b.short;
-              }).join(' · ')) + '</span>' +
-            _fpiCensusHtml(tailRows, 3) +
-          '</summary>' +
-          '<div class="pdxfpi-tail-b">' +
-            tail.map(function (g) { return _fpiBandHtml(g.b, g.rows, mount); }).join('') +
-          '</div>' +
-        '</details>' +
-      '</div>';
-  }
-  function formalPatternIndexHtml(pid, opts) {
-    opts = opts || {};
-    if (!pid) return '';
-    ensureStyles();
-    // The rows are doors into the dossier, so the one delegated click listener has
-    // to be armed even when this index is the only thing on screen — the overlay it
-    // mounts in can be opened from a card that never rendered the stance section.
-    bindGateway();
-    _fpiBind();
-    var sort = (opts.sort === 'az') ? 'az' : 'strength';
-    var mount = _fpiMount(opts.mount);
-    var all = _fpiRows(pid, { sort: sort });
-    if (!all.length) return '';
-    if (opts.view) _fpiView[mount] = _fpiViewOf(opts.view);
-    var view = _fpiViewAt(mount);
-    var shown = all.filter(_FPI_VIEWS[view].test);
-    // A filter with nothing behind it is a dead control, so a view is only offered
-    // where it would change what is on screen — and `all` is always offered, so a
-    // reader can always get back to the whole list.
-    var live = _FPI_VIEW_ORDER.filter(function (v) {
-      if (v === 'all') return true;
-      var n = all.filter(_FPI_VIEWS[v].test).length;
-      return n > 0 && n < all.length;
-    });
-    var segs = live.map(function (v) {
-      var on = (v === view);
-      var n = all.filter(_FPI_VIEWS[v].test).length;
-      return '<button type="button" class="pdxfpi-seg' + (on ? ' is-on' : '') + '"' +
-        ' data-pdxfpi-set="' + escAttr(v) + '"' + (on ? ' aria-pressed="true"' : '') + '>' +
-        esc(_FPI_VIEWS[v].lb) + ' <span class="pdxfpi-seg-n">' + n + '</span></button>';
-    }).join('');
-    var stated = all.filter(function (x) { return x.said; }).length;
-    var patternOnly = all.length - stated;
-    // TRULY NOTHING ON FILE IS ITS OWN ANSWER, AND IT IS NOT ON THIS LIST. Every
-    // row here has formal material of some kind; the issues that have none were
-    // dropped upstream by the fail-closed gate in _fpiRows, which is right for a
-    // list OF the formal record and leaves the reader with no way to tell a short
-    // list from a short record. So the difference is stated once, as a count,
-    // taken from the same row model these rows were filtered out of — no second
-    // source, no estimate, and no claim about why any particular issue is missing.
-    var tracked = 0;
-    try { tracked = (issueRows(pid) || []).length; } catch (e) { tracked = 0; }
-    var bare = (tracked > all.length) ? (tracked - all.length) : 0;
-    var viewNote = (view === 'all') ? '' : ' · ' + _FPI_VIEWS[view].lb.toLowerCase();
-    return '<div class="pdxfpi" data-pdxfpi-host="' + escAttr(pid) + '"' +
-        ' data-pdxfpi-mount="' + escAttr(mount) + '"' +
-        ' data-pdxfpi-sort="' + escAttr(sort) + '" data-pdxfpi-view="' + escAttr(view) + '"' +
-        ' aria-label="Every issue on the formal record">' +
-        '<div class="pdxfpi-head">' +
-          '<span class="pdxfpi-title"><span aria-hidden="true">🏛</span> Every issue on the formal record</span>' +
-          '<span class="pdxfpi-count">' + all.length + '</span>' +
-        '</div>' +
-        '<p class="pdxfpi-q">“What did the record itself do — across every issue, not just the ones with a written card?”</p>' +
-        '<p class="pdxfpi-lede">' + all.length + ' issue' + (all.length === 1 ? '' : 's') +
-          ' with something formal on file' +
-          (patternOnly ? ' — <b>' + patternOnly + '</b> of them with no stated position from them yet' : '') +
-          '.' +
-          (bare ? ' <b>' + bare + '</b> more tracked issue' + (bare === 1 ? ' has' : 's have') +
-            ' nothing formal on file at all, so ' + (bare === 1 ? 'it is' : 'they are') +
-            ' not on this list.' : '') +
-          ' Tap any issue for its dossier.</p>' +
-        // 📋 THE COVERAGE INVENTORY, WITHOUT THE CLAUSE THE LEDE ABOVE ALREADY
-        // SAID. The lede is this index's own formal count, in its own words, so the
-        // inventory drops its formal clause here and contributes the halves this
-        // list cannot see: what we hold them SAYING, how much of it has been tested,
-        // what is still open, and when the file last grew. Counts only — this index
-        // has refused a coverage RATIO since the day it was written, for the reason
-        // in the wall above _fpiRows, and the inventory carries no denominator at
-        // all. The atlas can mount outside a profile (an overlay, a dossier), which
-        // is where this line is doing the most work: there is no record strip above
-        // it there to have said any of it.
-        _invLine(pid, ['formal']) +
-        (segs ? '<div class="pdxfpi-segs" role="group" aria-label="Filter the formal record index">' + segs + '</div>' : '') +
-        '<p class="pdxfpi-shown">Showing <b>' + shown.length + '</b> of ' + all.length +
-          ' issue' + (all.length === 1 ? '' : 's') + ' on the formal record' + viewNote + '</p>' +
-        _fpiListHtml(shown, mount) +
-        '<p class="pdxfpi-foot">' + esc(_FPI_WALL) + '</p>' +
-      '</div>';
-  }
-  // Re-render one mounted index in place on a filter tap. In place, not through the
-  // host surface's own re-render, so the reader keeps their scroll position in a
-  // sixty-row list — and armed on the same delegated listener every other control
-  // in this module uses.
-  var _fpiBound = false;
-  function _fpiBind() {
-    if (_fpiBound || !document.addEventListener) return;
-    _fpiBound = true;
-    document.addEventListener('click', function (e) {
-      var b = e.target.closest && e.target.closest('[data-pdxfpi-set]');
-      if (!b) return;
-      var host = b.closest('[data-pdxfpi-host]');
-      if (!host) return;
-      e.preventDefault();
-      var pid = host.getAttribute('data-pdxfpi-host') || '';
-      var sort = host.getAttribute('data-pdxfpi-sort') || 'strength';
-      // The mount rides on the host, so a filter tap re-renders THAT index with
-      // THAT index's remembered state — the other one on the page is untouched.
-      var mount = host.getAttribute('data-pdxfpi-mount') || 'default';
-      var html = formalPatternIndexHtml(pid, { sort: sort, mount: mount,
-        view: b.getAttribute('data-pdxfpi-set') || 'all' });
-      if (html) host.outerHTML = html;
-    }, false);
-  }
 
   // ── Dedicated Say-vs-Do feed (the stance-first public-record dive-in) ────────
   // The sibling of the Official Record view, for the OTHER accountability question.
@@ -18571,7 +18086,6 @@
     }).catch(function () { delete _xlWait[pid]; if (_xlAsked[pid] === mode) delete _xlAsked[pid]; });
   }
 
-
   // DISPLAY ONLY. Repeated votes on the same bill fold into one closed row, with
   // a tap that opens the existing act rows unchanged. Counts used for scoring,
   // verdicts, ground truth, Locker and publish rules are not read or written here.
@@ -24600,7 +24114,7 @@
         'See all evidence for this topic <span aria-hidden="true">↓</span></button>');
     } else if (jump) {
       more.push('<button type="button" class="pdxgap-qp-more" data-pdxev-jump="' + escAttr(jump) + '"' +
-        ' aria-label="' + escAttr('Close the drawer and open ' + _issueLabel(issueKey) + ' in the Evidence section') + '">' +
+        ' aria-label="' + escAttr('Open the Evidence Locker for this official') + '">' +
         'See all evidence for this topic <span aria-hidden="true">↓</span></button>');
     }
     // FULL DETAILS, IN PLACE. The stated quote used to repeat below the Formal
@@ -24694,7 +24208,6 @@
       }) || '';
     } catch (e) { return ''; }
   }
-
 
   // A compact recap of the Formal record tally, for the top of the drawer.
   // Display only: it prints the same `_dosTally` object the "On this issue"
@@ -26106,7 +25619,6 @@
       rowFor: _fpiRowFor1,
       band: _fpiLedgerBand,
       LEDGER_BANDS: _FPI_LEDGER_BANDS,
-      html: formalPatternIndexHtml,
       count: function (pid) { try { return _fpiRows(pid).length; } catch (e) { return 0; } },
       // The four-fact summary of the same rows — depth, tops, splits, thin —
       // for a surface with room for four lines instead of sixty. Counts and

@@ -4,6 +4,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
+import { retiredProfileProblems } from "./lib-profile-retired-sections.mjs";
 import {
   cleanReadableText, lockerStrength, buildLockerItem, readableWeakerItem,
 } from "../netlify/lib/evidence-locker-core.mjs";
@@ -80,16 +81,12 @@ t("the browser drops a junk-only mention before it is shown", () => {
   assert.equal(L.items("doe_j").length, 3);
   assert.equal(L.cleanReadableText(PDF), cleanReadableText(PDF));
 });
-t("weaker signals are grouped by topic, collapsed, with colour, icon and a count", () => {
-  const h = L.evdWeakHtml("doe_j", [], {});
-  assert.match(h, /data-evd-weak-topic="healthcare"[^>]*data-pdxtree-open="0"/);
-  assert.match(h, /data-evd-weak-topic="guns"/);
-  assert.match(h, /🏥 Healthcare Costs &amp; Access/);
-  assert.match(h, /--pdx-ic:healthcare/);
-  assert.match(h, /1 weak signal · 1 mention/);
-  assert.match(h, /1 mention</);
-  assert.equal((h.match(/aria-expanded="false"/g) || []).length, 2);
-  assert.equal((h.match(/class="pdxtree-panel evd-weak-panel"[^>]* hidden/g) || []).length, 2);
+t("weaker signals have no separate profile section while the items remain in the Locker", () => {
+  assert.deepEqual(retiredProfileProblems(null, null), []);
+  assert.equal(typeof L.evdWeakHtml, "undefined");
+  assert.equal(L.items("doe_j").length, 3);
+  const tree = L.treeLeafHtml("doe_j", "healthcare_costs") + L.treeFootHtml("doe_j", []);
+  assert.doesNotMatch(tree, /data-evd-locker-weakblock|evd-weak-panel/);
 });
 t("the Activity hook sees every Locker item's capture date", () => {
   assert.deepEqual([...ctx._pdxLockerItemDates("doe_j")].sort(), ["2026-11-02", "2026-11-02", "2026-11-15"]);

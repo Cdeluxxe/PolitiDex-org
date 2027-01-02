@@ -573,8 +573,10 @@ ok(/CONNECTING THE DOTS IS UNMOUNTED/.test(PF),
 //     computed from a different pool than either Word vs Action or the Official
 //     Record — free to disagree with both, on the same issue, in the same scroll.
 {
-  const readFor = PF.slice(PF.indexOf("function readFor(e)"), PF.indexOf("function readFor(e)") + 900);
-  must(readFor.length > 200, "profiles-full.js no longer defines the evidence read");
+  ok(PF.indexOf("function readFor(e)") === -1 && PF.indexOf("window._renderEvidenceConnections = function") === -1,
+    "the retired Connected Evidence cards and their separate read are absent");
+  const readFor = win.PDXWordAction.sectionHtml("trump", win.CMP_DATA.trump) || "";
+  must(readFor.length > 200, "Word vs Action rendered nothing to check for a third verdict");
   for (const banned of ["Record backs", "Record cuts", "Record is mixed", "Action in progress"]) {
     ok(readFor.indexOf(banned) === -1,
       `the evidence cards publish a verdict of their own ("${banned}") — that is a third read of\n` +
