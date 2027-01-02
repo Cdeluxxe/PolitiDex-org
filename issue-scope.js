@@ -262,6 +262,16 @@
       pole: 'Advanced = the vote funded, staffed or protected the district system. Against = it withdrew a funding protection.',
       note: 'A cut is not treated as a reform. Phasing out “hold harmless” on voted and board levies counts against this topic, because hold harmless is what protects a district’s levy revenue when enrollment or property values fall. Reviewing a program is not treated as a cut: a review bill that reduces no funding counts as smaller support.'
     },
+    education_dept: {
+      inn: 'Whether the U.S. Department of Education should continue as a federal department.',
+      out: 'School funding and staffing (Invest in Public Schools), and state versus federal authority generally (States vs Federal Power).',
+      pole: 'Advanced = the vote kept the Department of Education and its federal role. Against = it closed the Department or returned its role to the states.',
+    },
+    corporate_bailouts: {
+      inn: 'Whether taxpayers should rescue corporations, including banks, automakers and other industries.',
+      out: 'Ordinary spending cuts and antitrust enforcement (Corporate Accountability).',
+      pole: 'Advanced = the vote blocked or ended taxpayer bailouts of corporations. Against = it provided taxpayer bailouts to corporations.',
+    },
     edu_parental: {
       inn: 'The parent’s decision rights over their own child’s schooling: consent and notice requirements, the right to inspect or object to instructional material, opt-out rights, and moving the decision to homeschool closer to the parent and further from state review.',
       out: 'How the district system is funded (Invest in Public Schools) and money that follows a student out of it (School Choice & Education Freedom) — a microschool facility bill is filed here only as a secondary slice, because its text is about occupancy codes rather than parental authority. Also out: what the curriculum should say as a rights or speech question.',
@@ -658,6 +668,8 @@
     econ_balance: "A middle-ground view on the economy: support business growth while keeping worker protections such as overtime and benefit rules.",
     econ_workers: "Raising the minimum wage and strengthening protections for workers.",
     econ_corp_account: "Using antitrust and anti-price-gouging enforcement to check large corporations.",
+    corporate_bailouts: "Whether taxpayers should bail out corporations.",
+    education_dept: "Whether the U.S. Department of Education should continue as a federal department.",
     infrastructure: "Public investment in roads, bridges, water systems and the power grid.",
     broadband: "Bringing fast, affordable internet to rural and underserved communities.",
     water_storage: "Building reservoirs, pipelines and water recycling to secure future water supply.",
@@ -1237,6 +1249,8 @@
   // plain phrase for each direction instead, on its stance timeline and wherever
   // the timeline shows a direction. Add a key here to extend the pattern.
   var DIRECTION_PHRASES = {
+    corporate_bailouts: { support: 'Against taxpayer bailouts of corporations', oppose: 'Backs taxpayer bailouts of corporations' },
+    education_dept: { support: 'Supports keeping the Department of Education', oppose: 'Supports closing the Department of Education' },
     vaccine_policy: {"support": "Supports vaccination programs and vaccine access", "oppose": "Against vaccination programs"},
     drinking_water: {"support": "Supports drinking water protections", "oppose": "Against drinking water protections"},
     legal_immigration_limits: {"support": "Supports limits on legal immigration", "oppose": "Against limits on legal immigration"},

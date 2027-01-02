@@ -871,9 +871,9 @@ ok(/voiceLink\(pid\) \+ boardLink\(pid\)/.test(PF), "…in the kicker row, besid
 }
 has(PF_CSS, ".pf-kick-board", "person-file.css styles the control");
 has(PF_CSS, ".pf-kick-voice + .pf-kick-board", "…and handles both controls being present at once");
-has(PERSON_HTML, 'src="/district-board.js"', "person.html loads the module");
+has(PERSON_HTML, 'src="/district-board-links.js"', "person.html loads the module");
 {
-  const a = PERSON_HTML.indexOf('src="/district-board.js"');
+  const a = PERSON_HTML.indexOf('src="/district-board-links.js"');
   const b = PERSON_HTML.indexOf('src="/person-file.js"');
   ok(a > 0 && b > 0 && a < b,
     "…BEFORE person-file.js, since defer runs in document order and the kicker asks for it");

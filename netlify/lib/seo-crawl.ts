@@ -11,7 +11,14 @@
 
 type Stance = { k?: string; q: string; vq?: number; h?: string; w?: string; d?: string; s?: string; u?: string; id?: string; n?: string };
 type Vote = { d: string; pos: string; t: string; n?: string; q?: string; b?: string; h?: string; u?: string; a?: number };
+type PersonEntity = {
+  bioguide?: string;
+  fec?: string[];
+  party?: string;
+  answers?: { u: string; n: string }[];
+};
 type PersonCrawl = {
+  entity?: PersonEntity;
   score?: { pct: number; label: string; lens?: string; n?: number };
   stances?: Stance[];
   votes?: Vote[];
@@ -19,6 +26,7 @@ type PersonCrawl = {
   utah?: number;
 };
 type IssueCrawl = {
+  nav?: { core: string; strip: string };
   cards?: Stance[];
   bills?: { s: string; n: string; t: string }[];
 };
@@ -151,6 +159,10 @@ export function personSummary(rec: PersonCrawl | null | undefined): string {
     links.push('<a href="/p/' + attr(encodeURIComponent(r.id)) + '">' + text(r.n) + "</a>");
   }
   if (links.length) parts.push("<h2>Related profiles</h2><p>" + links.join(" · ") + "</p>");
+  const answers = [{ u: "/compare", n: "Compare politicians head to head" }, ...((rec.entity && rec.entity.answers) || [])];
+  parts.push('<nav class="pdx-seo-answers" aria-label="Compare records"><p>' +
+    answers.filter((a) => a.u && a.u.startsWith("/") && !a.u.startsWith("//"))
+      .map((a) => '<a href="' + attr(a.u) + '">' + text(a.n) + "</a>").join(" · ") + "</p></nav>");
   if (!parts.length) return "";
   return SUMMARY_STYLE + '<section class="pdx-seo-summary" data-pdx-seo-summary>' + parts.join("") + "</section>";
 }
@@ -176,15 +188,54 @@ function ld(obj: unknown): string {
   return '<script type="application/ld+json" data-pdx-seo-ld>' + JSON.stringify(obj).replace(/</g, "\\u003c") + "</script>";
 }
 
-export function personJsonLd(opts: { name: string; office?: string; state?: string; url: string; judicial?: boolean }): string {
+export function personJsonLd(opts: { name: string; office?: string; state?: string; url: string; judicial?: boolean; description?: string; shard?: PersonCrawl | null }): string {
   const person: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": opts.url + "#person",
     name: opts.name,
     url: opts.url,
+    mainEntityOfPage: { "@id": opts.url + "#profile" },
   };
   if (opts.office) person.jobTitle = opts.office;
   if (opts.state) person.homeLocation = { "@type": "Place", name: opts.state };
+  const entity = opts.shard && opts.shard.entity;
+  if (entity) {
+    if (entity.party) {
+      const party = entity.party;
+      person.affiliation = { "@type": "Organization", name: /^(Republican|Democratic)$/.test(party) ? party + " Party" : party };
+    }
+    const same: string[] = [];
+    const identifiers: Record<string, unknown>[] = [];
+    if (entity.bioguide && /^[A-Z][0-9]{6}$/.test(entity.bioguide)) {
+      same.push("https://bioguide.congress.gov/search/bio/" + entity.bioguide);
+      identifiers.push({ "@type": "PropertyValue", propertyID: "Biographical Directory of the United States Congress", value: entity.bioguide });
+    }
+    for (const id of entity.fec || []) {
+      same.push("https://www.fec.gov/data/candidate/" + encodeURIComponent(id) + "/");
+      identifiers.push({ "@type": "PropertyValue", propertyID: "FEC candidate ID", value: id });
+    }
+    if (same.length) { person.sameAs = same; person.identifier = identifiers; }
+  }
+  const office = String(opts.office || "");
+  if (/^(U\.S\. Senator)/i.test(office)) person.memberOf = { "@type": "GovernmentOrganization", name: "United States Senate" };
+  else if (/^U\.S\. (House )?(Representative|Delegate)/i.test(office)) person.memberOf = { "@type": "GovernmentOrganization", name: "United States House of Representatives" };
+  const topics: string[] = [];
+  for (const c of (opts.shard && opts.shard.stances) || []) {
+    const label = String(c.h || c.k || "").replace(/_/g, " ").replace(/^[^\p{L}\p{N}]+/u, "").trim();
+    if (label && !topics.includes(label)) topics.push(label);
+  }
+  if (topics.length) person.knowsAbout = topics;
+  const profile = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": opts.url + "#profile",
+    url: opts.url,
+    name: opts.name,
+    ...(opts.description ? { description: opts.description } : {}),
+    isPartOf: { "@type": "WebSite", name: "PolitiDex", url: "https://politidex.fyi/" },
+    mainEntity: { "@id": opts.url + "#person" },
+  };
   const crumbs = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -196,11 +247,94 @@ export function personJsonLd(opts: { name: string; office?: string; state?: stri
       { "@type": "ListItem", position: opts.state && (/utah/i.test(opts.state) || /^UT\b/.test(opts.state)) ? 3 : 2, name: opts.name, item: opts.url },
     ],
   };
-  return ld(person) + ld(crumbs);
+  return ld(person) + ld(profile) + ld(crumbs);
+}
+
+export type BillEntity = {
+  sitting: string;
+  number: string;
+  chamber: string;
+  title: string;
+  sittingText?: string;
+  issues?: { issue: string; key: string }[];
+  status?: { key: string; label: string } | null;
+  origin?: { chamber: string; date: string } | null;
+  sponsors?: { role: string; pid: string; name: string }[];
+  recordUrl?: string;
+  text?: { url: string } | null;
+  currentText?: { url: string } | null;
+  crs?: { blurb: string; url?: string } | null;
+};
+
+function officialUrl(u: unknown): string {
+  const s = String(u || "");
+  return /^https?:\/\//i.test(s) ? s : "";
+}
+
+export function billJsonLd(b: BillEntity, url: string, description?: string): string {
+  const federal = /^\d{2,3}$/.test(String(b.sitting || "")) && /^(house|senate)$/i.test(String(b.chamber || ""));
+  const utah = /^utah /i.test(String(b.chamber || "")) || /^ut/i.test(String(b.sitting || ""));
+  const name = billLabel(b.number, b.title || "");
+  const bill: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "Legislation",
+    "@id": url + "#legislation",
+    name,
+    alternateName: b.number,
+    url,
+    identifier: (b.sitting ? b.sitting + "/" : "") + b.number,
+  };
+  if (description) bill.description = description;
+  if (federal) {
+    bill.legislationJurisdiction = "US";
+    const chamber = /^senate$/i.test(b.chamber) ? "United States Senate" : "United States House of Representatives";
+    bill.legislationIdentifier = b.number;
+    bill.legislationType = "Bill";
+    bill.publisher = { "@type": "GovernmentOrganization", name: chamber };
+  } else if (utah) {
+    bill.legislationJurisdiction = "US-UT";
+    bill.legislationIdentifier = b.number;
+    bill.publisher = { "@type": "GovernmentOrganization", name: "Utah State Legislature" };
+  }
+  if (b.origin && /^\d{4}-\d{2}-\d{2}/.test(b.origin.date || "")) bill.legislationDate = b.origin.date.slice(0, 10);
+  const sponsors = (b.sponsors || []).filter((s) => s.role === "sponsor" || s.role === "floor_sponsor");
+  if (sponsors.length) {
+    bill.creator = sponsors.map((s) => s.pid
+      ? { "@type": "Person", "@id": "https://politidex.fyi/p/" + encodeURIComponent(s.pid) + "#person", name: s.name, url: "https://politidex.fyi/p/" + encodeURIComponent(s.pid) }
+      : { "@type": "Person", name: s.name });
+  }
+  const same: string[] = [];
+  for (const u of [b.recordUrl, b.currentText && b.currentText.url, b.text && b.text.url]) {
+    const safe = officialUrl(u);
+    if (safe && !same.includes(safe)) same.push(safe);
+  }
+  if (same.length) bill.sameAs = same;
+  if (b.status && b.status.label) bill.additionalProperty = [{ "@type": "PropertyValue", name: "Status", value: b.status.label }];
+  const about: Record<string, unknown>[] = [];
+  const seen = new Set<string>();
+  for (const i of b.issues || []) {
+    const label = String(i.issue || "").replace(/^[^\p{L}\p{N}]+/u, "").trim();
+    if (!label || seen.has(i.key || label)) continue;
+    seen.add(i.key || label);
+    about.push(i.key ? { "@type": "Thing", name: label, url: "https://politidex.fyi/i/" + encodeURIComponent(i.key) } : { "@type": "Thing", name: label });
+  }
+  if (about.length) bill.about = about;
+  const crumbs: { "@type": string; position: number; name: string; item: string }[] = [
+    { "@type": "ListItem", position: 1, name: "PolitiDex", item: "https://politidex.fyi/" },
+    { "@type": "ListItem", position: 2, name, item: url },
+  ];
+  return ld(bill) + ld({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs });
 }
 
 export function issueJsonLd(name: string, url: string): string {
   return ld({
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name,
+    url,
+    about: { "@type": "Thing", name },
+    isPartOf: { "@type": "WebSite", name: "PolitiDex", url: "https://politidex.fyi/" },
+  }) + ld({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [

@@ -46,7 +46,7 @@ import {
 } from "../lib/share-target.ts";
 import { installBillPagesReader } from "../lib/bill-pages-reader.ts";
 import { searchMeta, T } from "../lib/search-meta.ts";
-import { loadPersonShard, loadIssueShard, personSummary, issueSummary, personJsonLd, issueJsonLd, injectSummary, injectJsonLd } from "../lib/seo-crawl.ts";
+import { loadPersonShard, loadIssueShard, personSummary, issueSummary, personJsonLd, issueJsonLd, billJsonLd, injectSummary, injectJsonLd } from "../lib/seo-crawl.ts";
 import shareIndex from "../../db/share-index.json" with { type: "json" };
 import { compactVisibleFrom, groupHistory } from "../lib/bill-history-milestones.ts";
 import { NO_RECORDED_VOTE_LINE, NO_RECORDED_VOTE_WHY, noRecordedVoteNotes } from "../lib/bill-no-recorded-vote.ts";
@@ -1480,6 +1480,7 @@ export default async (req: Request, context: Context): Promise<Response | undefi
         const canonical = ORIGIN + billDocPath(resolved.bill);
         html = applyMeta(html, resolved, url.origin, canonical);
         html = billSeam(html, billDocBlock(resolved.bill, billForPath));
+        html = injectJsonLd(html, billJsonLd(resolved.bill, canonical, resolved.description || undefined));
       } else {
         // Unknown sitting, unknown number, or an archive we could not ask. The
         // head is left as bill.html ships it (its canonical names no bill), the
@@ -1562,6 +1563,9 @@ export default async (req: Request, context: Context): Promise<Response | undefi
           office: resolved.person.office || undefined,
           state: resolved.person.state || undefined,
           url: canonical,
+          judicial: resolved.judicial,
+          description: resolved.description || undefined,
+          shard: personShard,
         }));
       }
     }
@@ -1574,6 +1578,11 @@ export default async (req: Request, context: Context): Promise<Response | undefi
       const topicBlock = topicCrawlBlock(resolved, canonical, "/i/" + topicAsked[1]);
       const issueShard = await loadIssueShard(url.origin, topicAsked[1]);
       html = injectAfterBody(html, injectSummary(topicBlock, issueSummary(topicAsked[1], issueShard)));
+      if (issueShard && issueShard.nav) {
+        // Inert until the live panel opens; then it becomes the panel's topic navigation.
+        html = injectAfterBody(html, '<template id="pdx-issue-nav" data-key="' + attr(topicAsked[1]) + '">' +
+          issueShard.nav.core + issueShard.nav.strip + "</template>");
+      }
       if (resolved.title) html = injectJsonLd(html, issueJsonLd(resolved.title, canonical));
     }
 

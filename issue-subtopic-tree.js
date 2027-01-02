@@ -442,6 +442,7 @@
     hubHtml: hubHtml,
     stripHtml: stripHtml,
     coreHtml: coreHtml,
+    css: function () { return CSS; },
     mountHub: mountHub,
     mountStrip: mountStrip,
     mountFamily: mountFamily,

@@ -1,0 +1,361 @@
+{
+  "_comment": "Curated primary-source bill positions for Money vs. Votes. Every scored position requires a verified primary-source URL from the organization itself (press release, Hill letter, testimony, or key-vote notice). Organizations that filed Senate LDA reports on a bill without a verified primary-source position here are still shown as 'lobbied, position not stated' and left unscored.",
+  "orgs": {
+    "aba": {
+      "name": "American Bankers Association",
+      "industry": "Banking & Finance",
+      "cmteId": "C00004275",
+      "ldaMatch": "AMERICAN BANKERS ASSOCIATION"
+    },
+    "acu": {
+      "name": "America's Credit Unions",
+      "industry": "Banking & Credit Unions",
+      "cmteId": "C00007880",
+      "ldaMatch": "AMERICAS CREDIT UNIONS|CREDIT UNION NATIONAL ASSOCIATION"
+    },
+    "cba": {
+      "name": "Consumer Bankers Association",
+      "industry": "Banking & Finance",
+      "cmteId": "C00035535",
+      "ldaMatch": "CONSUMER BANKERS ASSOCIATION"
+    },
+    "nar": {
+      "name": "National Association of Realtors",
+      "industry": "Real Estate",
+      "cmteId": "C00030718",
+      "ldaMatch": "NATIONAL ASSOCIATION OF REALTORS"
+    },
+    "mba": {
+      "name": "Mortgage Bankers Association",
+      "industry": "Real Estate & Mortgage",
+      "cmteId": "C00004812",
+      "ldaMatch": "MORTGAGE BANKERS ASSOCIATION"
+    },
+    "api": {
+      "name": "American Petroleum Institute",
+      "industry": "Oil & Gas",
+      "cmteId": "C00483677",
+      "ldaMatch": "AMERICAN PETROLEUM INSTITUTE"
+    },
+    "chevron": {
+      "name": "Chevron Corporation",
+      "industry": "Oil & Gas",
+      "cmteId": "C00035006",
+      "ldaMatch": "CHEVRON"
+    },
+    "nada": {
+      "name": "National Automobile Dealers Association",
+      "industry": "Automotive Retail",
+      "cmteId": "C00040998",
+      "ldaMatch": "NATIONAL AUTOMOBILE DEALERS ASSOCIATION"
+    },
+    "aha": {
+      "name": "American Hospital Association",
+      "industry": "Hospitals & Health Systems",
+      "cmteId": "C00106146",
+      "ldaMatch": "AMERICAN HOSPITAL ASSOCIATION"
+    },
+    "nea": {
+      "name": "National Education Association",
+      "industry": "Public Sector & Education Labor",
+      "cmteId": "C00003251",
+      "ldaMatch": "NATIONAL EDUCATION ASSOCIATION"
+    },
+    "aft": {
+      "name": "American Federation of Teachers",
+      "industry": "Public Sector & Education Labor",
+      "cmteId": "C00028860",
+      "ldaMatch": "AMERICAN FEDERATION OF TEACHERS"
+    },
+    "apwu": {
+      "name": "American Postal Workers Union",
+      "industry": "Postal & Federal Labor",
+      "cmteId": "C00010322",
+      "ldaMatch": "AMERICAN POSTAL WORKERS UNION"
+    },
+    "iaff": {
+      "name": "International Association of Fire Fighters",
+      "industry": "Public Safety Labor",
+      "cmteId": "C00029447",
+      "ldaMatch": "INTERNATIONAL ASSOCIATION OF FIRE FIGHTERS"
+    },
+    "seiu": {
+      "name": "Service Employees International Union",
+      "industry": "Service & Healthcare Labor",
+      "cmteId": "C00004036",
+      "ldaMatch": "SERVICE EMPLOYEES INTERNATIONAL UNION"
+    },
+    "afscme": {
+      "name": "AFSCME",
+      "industry": "Public Sector Labor",
+      "cmteId": "C00011114",
+      "ldaMatch": "AMERICAN FEDERATION OF STATE COUNTY AND MUNICIPAL EMPLOYEES"
+    },
+    "chamber": {
+      "name": "U.S. Chamber of Commerce",
+      "industry": "Business & Trade Associations",
+      "cmteId": "C00082040",
+      "ldaMatch": "CHAMBER OF COMMERCE OF THE U\\.S\\.A"
+    },
+    "sierraclub": {
+      "name": "Sierra Club",
+      "industry": "Environment & Conservation",
+      "cmteId": "C00135368",
+      "ldaMatch": "SIERRA CLUB"
+    },
+    "nab": {
+      "name": "National Association of Broadcasters",
+      "industry": "Media & Broadcasting",
+      "cmteId": "C00009985",
+      "ldaMatch": "NATIONAL ASSOCIATION OF BROADCASTERS"
+    }
+  },
+  "positions": {
+    "119|S.J.Res. 18": {
+      "aba": {
+        "position": "support",
+        "label": "Supported S.J.Res. 18 (letter to Congress)",
+        "date": "2025-02-14",
+        "url": "https://www.aba.com/advocacy/policy-analysis/state-bankers-letter-urging-congress-to-repeal-overdraft-rule"
+      },
+      "acu": {
+        "position": "support",
+        "label": "Supported S.J.Res. 18 (statement)",
+        "date": "2025-03-27",
+        "url": "https://www.americascreditunions.org/news-media/news/senate-passes-resolution-void-cfpb-overdraft-rule"
+      },
+      "cba": {
+        "position": "support",
+        "label": "Supported repealing CFPB overdraft rule (letter to FSC)",
+        "date": "2025-02-05",
+        "url": "https://consumerbankers.com/wp-content/uploads/2025/02/CBA-Letter-for-2.5.25-FSC-Hearing-2.pdf"
+      },
+      "chamber": {
+        "position": "support",
+        "label": "Supported S.J.Res. 18 (Chamber letter)",
+        "date": "2025-03-25",
+        "url": "https://www.uschamber.com/finance/u-s-chamber-supports-s-j-res-18-to-nullify-the-cfpb-overdraft-final-rule"
+      }
+    },
+    "119|S.J.Res. 28": {
+      "chamber": {
+        "position": "support",
+        "label": "Supported S.J.Res. 28 (Chamber letter)",
+        "date": "2025-03-04",
+        "url": "https://www.uschamber.com/improving-government/u-s-chamber-letter-of-support-for-s-j-res-28"
+      }
+    },
+    "119|H.J.Res. 88": {
+      "api": {
+        "position": "support",
+        "label": "Supported H.J.Res. 88 (statement)",
+        "date": "2025-05-21",
+        "url": "https://www.api.org/news-policy-and-issues/news/2025/05/21/api-afpm-applauds-decisive-senate-vote-to-overturn-ca-gas-car-bans"
+      },
+      "nada": {
+        "position": "support",
+        "label": "Supported H.J.Res. 88 (legislative alert)",
+        "date": "2025-05-02",
+        "url": "https://www.nada.org/legislative/stop-californias-zev-mandatesales-ban-gas-powered-vehicles-which-will-harm-all-vehicle"
+      },
+      "sierraclub": {
+        "position": "oppose",
+        "label": "Opposed H.J.Res. 88 (press release)",
+        "date": "2025-05-01",
+        "url": "https://www.sierraclub.org/press-releases/2025/05/house-representatives-sells-out-americans-big-oil-auto-pushing-forward"
+      }
+    },
+    "119|H.J.Res. 89": {
+      "api": {
+        "position": "support",
+        "label": "Supported overturning California EPA waivers (statement)",
+        "date": "2025-05-21",
+        "url": "https://www.api.org/news-policy-and-issues/news/2025/05/21/api-afpm-applauds-decisive-senate-vote-to-overturn-ca-gas-car-bans"
+      },
+      "nada": {
+        "position": "support",
+        "label": "Supported overturning California vehicle waivers (press release)",
+        "date": "2025-05-22",
+        "url": "https://www.nada.org/nada/press-releases/nada-applauds-senate-passage-legislation-stop-california-banning-gas-cars"
+      },
+      "sierraclub": {
+        "position": "oppose",
+        "label": "Opposed revoking California Clean Air Act waivers (press release)",
+        "date": "2025-05-01",
+        "url": "https://www.sierraclub.org/press-releases/2025/05/house-representatives-sells-out-americans-big-oil-auto-pushing-forward"
+      }
+    },
+    "119|H.R. 6644": {
+      "mba": {
+        "position": "support",
+        "label": "Supported 21st Century ROAD to Housing Act (press release)",
+        "date": "2026-06-22",
+        "url": "https://www.mba.org/news-and-research/newsroom/news/2026/06/22/mba-applauds-senate-passage-of-amended-21st-century-road-to-housing-act"
+      },
+      "nar": {
+        "position": "support",
+        "label": "Supported 21st Century ROAD to Housing Act (statement)",
+        "date": "2026-06-22",
+        "url": "https://www.nar.realtor/news/real-estate-news/after-21-months-of-advocacy-nar-leaders-help-deliver-landmark-housing-law"
+      },
+      "aba": {
+        "position": "support",
+        "label": "Supported 21st Century ROAD to Housing Act (press release)",
+        "date": "2026-06-22",
+        "url": "https://www.aba.com/about-us/press-room/press-releases/aba-applauds-senate-passage-of-21st-century-road-to-housing-act"
+      }
+    },
+    "119|S. 1582": {
+      "acu": {
+        "position": "support",
+        "label": "Backed GENIUS Act passage without interchange amendment (statement)",
+        "date": "2025-06-17",
+        "url": "https://www.americascreditunions.org/news-media/news/genius-act-clears-senate-without-interchange-credit-card-rate-cap-amendments"
+      }
+    },
+    "119|H.R. 3633": {
+      "acu": {
+        "position": "support",
+        "label": "Supported CLARITY Act digital-asset framework (statement)",
+        "date": "2025-07-17",
+        "url": "https://www.americascreditunions.org/news-media/news/house-clears-credit-union-backed-digital-assets-anti-cbdc-bills"
+      }
+    },
+    "119|H.R. 1": {
+      "chamber": {
+        "position": "support",
+        "label": "Key Vote: Supported H.R. 1 (key vote letter)",
+        "date": "2025-05-21",
+        "url": "https://www.uschamber.com/improving-government/u-s-chamber-key-vote-letter-on-h-r-1-the-one-big-beautiful-bill-act"
+      },
+      "api": {
+        "position": "support",
+        "label": "Supported H.R. 1 tax and energy provisions (statement)",
+        "date": "2025-07-04",
+        "url": "https://www.api.org/news-policy-and-issues/news/2025/07/04/api-congratulates-president-trump-and-congress-on-pro-growth-tax-bill"
+      },
+      "nar": {
+        "position": "support",
+        "label": "Supported real-estate tax provisions in H.R. 1 (statement)",
+        "date": "2025-07-03",
+        "url": "https://cdn.nar.realtor/newsroom/nar-secures-major-wins-for-real-estate-in-landmark-tax-reform-bill"
+      },
+      "aha": {
+        "position": "oppose",
+        "label": "Opposed Medicaid cuts in Senate reconciliation bill (letter to Senate)",
+        "date": "2025-06-29",
+        "url": "https://www.aha.org/lettercomment/2025-06-29-aha-urges-senate-amend-budget-reconciliation-bill-protect-access-care"
+      },
+      "nea": {
+        "position": "oppose",
+        "label": "Urged Vote NO on reconciliation bill (letter to Congress)",
+        "date": "2025-05-21",
+        "url": "https://www.nea.org/advocating-for-change/action-center/letters-testimony/vote-no-reconciliation-bills-health-care-provisions"
+      },
+      "aft": {
+        "position": "oppose",
+        "label": "Opposed H.R. 1 reconciliation bill (press release)",
+        "date": "2025-05-22",
+        "url": "https://www.aft.org/press-release/big-ugly-betrayal-afts-weingarten-house-reconciliation-bill"
+      },
+      "seiu": {
+        "position": "oppose",
+        "label": "Opposed H.R. 1 Medicaid cuts (press release)",
+        "date": "2025-05-22",
+        "url": "https://www.seiu.org/releases/seius-verrett-house-republicans-who-voted-to-rip-healthcare-from-families-will-be-held-accountable/"
+      },
+      "afscme": {
+        "position": "oppose",
+        "label": "Opposed H.R. 1 public-service and Medicaid cuts (analysis)",
+        "date": "2025-07-03",
+        "url": "https://afscme.org/blog/rising-costs-and-public-service-cuts-the-real-cost-of-the-big-beautiful-bill-one-year-later/"
+      }
+    },
+    "118|H.R. 82": {
+      "nea": {
+        "position": "support",
+        "label": "Supported Social Security Fairness Act (press release)",
+        "date": "2024-12-21",
+        "url": "https://www.nea.org/about-nea/media-center/press-releases/congress-makes-history-passes-bipartisan-social-security-fairness-act"
+      },
+      "iaff": {
+        "position": "support",
+        "label": "Supported Social Security Fairness Act (statement)",
+        "date": "2024-12-21",
+        "url": "https://www.iaff.org/news/social-security-fairness-act-becomes-law/"
+      },
+      "apwu": {
+        "position": "support",
+        "label": "Supported H.R. 82 Social Security Fairness Act (statement)",
+        "date": "2025-01-05",
+        "url": "https://apwu.org/implementation-of-the-social-security-fairness-act-h-r-82/"
+      }
+    },
+    "118|H.R. 3746": {
+      "chamber": {
+        "position": "support",
+        "label": "Key Vote: Supported Fiscal Responsibility Act (key vote letter)",
+        "date": "2023-05-31",
+        "url": "https://www.uschamber.com/economy/u-s-chamber-key-vote-letter-on-the-fiscal-responsibility-act-of-2023"
+      }
+    },
+    "119|H.R. 22": {
+      "nea": {
+        "position": "oppose",
+        "label": "Urged House to vote NO on H.R. 22 SAVE Act (letter to House)",
+        "date": "2025-04-09",
+        "url": "https://www.nea.org/advocating-for-change/action-center/letters-testimony/nea-urges-house-vote-no-save-act"
+      }
+    },
+    "119|H.R. 4776": {
+      "api": {
+        "position": "support",
+        "label": "Supported H.R. 4776 SPEED Act (statement)",
+        "date": "2025-12-18",
+        "url": "https://www.api.org/news-policy-and-issues/news/2025/12/18/api-applauds-bipartisan-house-passage-of-speed-act"
+      },
+      "chamber": {
+        "position": "support",
+        "label": "Supported H.R. 4776 SPEED Act (coalition letter)",
+        "date": "2025-12-15",
+        "url": "https://www.uschamber.com/infrastructure/coalition-in-support-of-h-r-4776-the-speed-act"
+      },
+      "sierraclub": {
+        "position": "oppose",
+        "label": "Opposed H.R. 4776 SPEED Act (coalition letter)",
+        "date": "2025-12-15",
+        "url": "https://www.sierraclub.org/sites/default/files/2025-12/final-letter-opposing-speed-act-over-150-organizations.pdf"
+      }
+    },
+    "119|H.R. 3898": {
+      "chamber": {
+        "position": "support",
+        "label": "Key Vote: Supported H.R. 3898 PERMIT Act (key vote letter)",
+        "date": "2025-12-10",
+        "url": "https://www.uschamber.com/infrastructure/key-vote-h-r-3898-the-promoting-efficient-review-for-modern-infrastructure-for-today-act"
+      }
+    },
+    "119|H.R. 471": {
+      "chamber": {
+        "position": "support",
+        "label": "Key Vote: Supported H.R. 471 Fix Our Forests Act (key vote letter)",
+        "date": "2025-01-22",
+        "url": "https://www.uschamber.com/improving-government/u-s-chamber-key-vote-letter-on-h-r-471-the-fix-our-forests-act-of-2025"
+      },
+      "sierraclub": {
+        "position": "oppose",
+        "label": "Opposed H.R. 471 Fix Our Forests Act (press release)",
+        "date": "2025-10-21",
+        "url": "https://www.sierraclub.org/press-releases/2025/10/sierra-club-pro-logging-bill-would-fail-our-forests"
+      }
+    },
+    "119|H.R. 1919": {
+      "acu": {
+        "position": "support",
+        "label": "Supported H.R. 1919 Anti-CBDC Surveillance State Act (statement)",
+        "date": "2025-07-17",
+        "url": "https://www.americascreditunions.org/news-media/news/house-clears-credit-union-backed-digital-assets-anti-cbdc-bills"
+      }
+    }
+  }
+}

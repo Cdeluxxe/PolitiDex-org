@@ -7,7 +7,7 @@
 // the campaign-pages ledger and run summaries, the floor-remarks scoring state)
 // plus two grouped counts over indexed columns, a read of the existing
 // discovery-search budget, and the raw-ingest finish heartbeat. It never lists the Locker, scores or promotes.
-// The one write is a tiny coverage snapshot (rotation store key
+// The writes are cached database counts in Blobs and a tiny coverage snapshot (rotation store key
 // system-summary/snapshots.json, last ~7 days of locker / stance politician
 // counts) used only to tell if those counts have gone flat — admin metadata,
 // not a live candidate store. Bill / roll-call ingest and generator failures
@@ -32,6 +32,7 @@ import { heartbeatKey } from "../lib/engine-heartbeat.mjs";
 import { PROVISIONS_STORE_NAME, PROVISIONS_STATE_KEY } from "../lib/bill-provisions-core.ts";
 import { readYoutubeUnits, YOUTUBE_SEARCH_GUARD_UNITS } from "../lib/raw-ingest-video.mjs";
 import { switchedEnv } from "../lib/runtime-switches.mjs";
+import { dashboardCache, withDeadline } from "../lib/admin-dashboard-cache.mjs";
 
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
@@ -48,12 +49,29 @@ async function dbStances() {
       FROM pdx_stated_positions WHERE status = 'active' GROUP BY politician_id`));
 }
 
+// Seek the next politician through the existing politician_id indexes instead
+// of reading every member vote just to list the politicians.
 async function dbFormalPids() {
   const { db } = await import("../../db/index.js");
   return rowsOf(await db.execute(sql`
-    SELECT politician_id FROM vr_member_votes
+    WITH RECURSIVE vr_ids(politician_id) AS (
+      (SELECT politician_id FROM vr_member_votes WHERE politician_id IS NOT NULL ORDER BY politician_id LIMIT 1)
+      UNION ALL
+      SELECT (SELECT v.politician_id FROM vr_member_votes v
+               WHERE v.politician_id > vr_ids.politician_id
+               ORDER BY v.politician_id LIMIT 1)
+        FROM vr_ids WHERE vr_ids.politician_id IS NOT NULL
+    ), action_ids(politician_id) AS (
+      (SELECT politician_id FROM pdx_vote_actions WHERE politician_id IS NOT NULL ORDER BY politician_id LIMIT 1)
+      UNION ALL
+      SELECT (SELECT v.politician_id FROM pdx_vote_actions v
+               WHERE v.politician_id > action_ids.politician_id
+               ORDER BY v.politician_id LIMIT 1)
+        FROM action_ids WHERE action_ids.politician_id IS NOT NULL
+    )
+    SELECT politician_id FROM vr_ids WHERE politician_id IS NOT NULL
     UNION
-    SELECT politician_id FROM pdx_vote_actions WHERE politician_id IS NOT NULL`)).map((r: any) => r.politician_id);
+    SELECT politician_id FROM action_ids WHERE politician_id IS NOT NULL`)).map((r: any) => r.politician_id);
 }
 
 // Lifetime floor-remarks totals: one aggregate over the table the pull already fills.
@@ -102,41 +120,50 @@ export type Deps = {
   switchEnv?: Record<string, string | undefined>; switchStore?: any;
   youtubeUnits?: () => Promise<any>;
   engineJobs?: () => Promise<any>;
+  cache?: any;
+  sourceTimeoutMs?: number;
 };
+
+// The attention report reads the same inputs without recording a snapshot.
+// Each input has its own timeout, so one slow query does not hide the others.
+export async function readOnlySystemSummary(timeoutMs = 5000, deps: Deps = {}): Promise<any> {
+  const res = await buildResponse(deps, timeoutMs);
+  return res.json();
+}
 
 export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
   const who = await requireAdmin(req, deps.auth);
   if (!who.ok) return json(who.status, { error: who.status === 401 ? "sign in required" : "not the curator account" });
+  return buildResponse(deps);
+}
+
+async function buildResponse(deps: Deps, readOnlyTimeoutMs?: number): Promise<Response> {
+  const readOnly = readOnlyTimeoutMs !== undefined;
   const now = (deps.now ?? (() => new Date()))();
   const notes: string[] = [];
+  const started = Date.now();
+  let closed = false;
+  const failed = new Set<string>();
+  const note = (l: string) => { if (!closed) notes.push(l); };
+  const remaining = () => Math.max(1, (readOnlyTimeoutMs ?? deps.sourceTimeoutMs ?? 12_000) - (Date.now() - started));
   const safe = async <T>(label: string, fn: () => Promise<T>): Promise<T | null> => {
-    try { return await fn(); } catch (e: any) { notes.push(`${label} unavailable — ${e?.message || e}`); return null; }
+    try { return await withDeadline(fn, remaining(), label); }
+    catch (e: any) {
+      failed.add(label);
+      note(label + " unavailable — " + (readOnly && e?.message === label + " timed out" ? "timed out after " + readOnlyTimeoutMs + " ms" : (e?.message || e)));
+      return null;
+    }
   };
   const rotation = () => deps.rotationStore ?? getStore(ROTATION_STORE_NAME);
-  const env: any = deps.switchEnv ?? await switchedEnv({ ...(deps.switchStore !== undefined ? { store: deps.switchStore } : {}), log: (l: string) => notes.push(l) });
-  const [baseline, ledger, sugg, crec, stances, formalPids, floorTotals, discoveryBudget, snapshots, heartbeat, youtubeUnits] = await Promise.all([
-    safe("Locker baseline counts", () => readJson(rotation(), BASELINE_CACHE_KEY)),
-    safe("campaign-pages ledger", () => readJson(rotation(), CAMPAIGN_PAGES_LEDGER_KEY)),
-    safe("raw-ingest run summaries", () => readJson(deps.suggestionsStore ?? getStore(SUGGESTIONS_STORE_NAME), SUGGESTIONS_KEY)),
-    safe("floor-remarks scoring state", () => readJson(deps.crecStore ?? getStore(SCORE_STATE_STORE), SCORE_STATE_KEY)),
-    safe("stated positions", deps.stances ?? dbStances),
-    safe("formal voting record", deps.formalPids ?? dbFormalPids),
-    safe("floor-remarks totals", deps.floorTotals ?? dbFloorTotals),
-    safe("discovery search budget", () => deps.discoveryBudget
-      ? deps.discoveryBudget()
-      : readBudget(deps.budgetStore ?? getStore(DISCOVERY_BUDGET_STORE), { month: monthOf(now), limit: monthlyLimit(env) })),
-    safe("system-summary snapshots", () => deps.snapshots ? deps.snapshots() : readJson(rotation(), SYSTEM_SUMMARY_SNAPSHOT_KEY)),
-    safe("raw-ingest heartbeat", () => deps.heartbeat ? deps.heartbeat() : readJson(rotation(), RAW_INGEST_HEARTBEAT_KEY)),
-    safe("YouTube units today", () => deps.youtubeUnits ? deps.youtubeUnits() : readYoutubeUnits(rotation(), now)),
-  ]);
-  const engineJobs = await safe("engine run status", async () => {
+  const counts = <T,>(name: string, override: (() => Promise<T>) | undefined, fn: () => Promise<T>) => (): Promise<T> => { const load = override ?? fn; return deps.cache && (readOnly || !override) ? deps.cache.read("summary", name, load, { timeoutMs: remaining() }) : load(); };
+  const enginePromise = safe("engine run status", async () => {
     if (deps.engineJobs) return deps.engineJobs();
-    const hb = (job: string) => readJson(rotation(), heartbeatKey(job)).catch(() => null);
-    const part = async <T>(fn: () => Promise<T>) => { try { return await fn(); } catch { return null; } };
+    const hb = (job: string) => readOnly ? safe(`engine ${job} heartbeat`, () => readJson(rotation(), heartbeatKey(job))) : readJson(rotation(), heartbeatKey(job)).catch(() => null);
+    const part = async <T>(label: string, fn: () => Promise<T>) => safe(label, fn);
     const [fec, ptrDb, ldaDb, ptrHb, ldaHb, billHb, billState, stateVotesHb, aipacHb] = await Promise.all([
-      part(dbFecRuns), part(() => dbPersonStats("pdx_ptr_trades")), part(() => dbPersonStats("pdx_lda_lobbying")),
+      part("FEC runs", dbFecRuns), part("stock trades", () => dbPersonStats("pdx_ptr_trades")), part("lobbying", () => dbPersonStats("pdx_lda_lobbying")),
       hb("ptr-trades"), hb("lda-lobbying"), hb("bill-provisions"),
-      part(() => readJson(getStore(PROVISIONS_STORE_NAME), PROVISIONS_STATE_KEY)),
+      part(readOnly ? "bill provisions state" : "bill provisions", () => readJson(getStore(PROVISIONS_STORE_NAME), PROVISIONS_STATE_KEY)),
       hb("state-votes"), hb("aipac-fec"),
     ]);
     return {
@@ -149,6 +176,23 @@ export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
       stateVotes: { hb: stateVotesHb, has_key: !!process.env.OPENSTATES_API_KEY },
     };
   });
+  const env: any = deps.switchEnv ?? (await safe("engine switches", () => switchedEnv({ ...(deps.switchStore !== undefined ? { store: deps.switchStore } : {}), log: note }))) ?? { ...process.env };
+  const [baseline, ledger, sugg, crec, stances, formalPids, floorTotals, discoveryBudget, snapshots, heartbeat, youtubeUnits] = await Promise.all([
+    safe("Locker baseline counts", () => readJson(rotation(), BASELINE_CACHE_KEY)),
+    safe("campaign-pages ledger", () => readJson(rotation(), CAMPAIGN_PAGES_LEDGER_KEY)),
+    safe("raw-ingest run summaries", () => readJson(deps.suggestionsStore ?? getStore(SUGGESTIONS_STORE_NAME), SUGGESTIONS_KEY)),
+    safe("floor-remarks scoring state", () => readJson(deps.crecStore ?? getStore(SCORE_STATE_STORE), SCORE_STATE_KEY)),
+    safe("stated positions", counts("stated positions", deps.stances, dbStances)),
+    safe("formal voting record", counts("formal voting record", deps.formalPids, dbFormalPids)),
+    safe("floor-remarks totals", counts("floor-remarks totals", deps.floorTotals, dbFloorTotals)),
+    safe("discovery search budget", () => deps.discoveryBudget
+      ? deps.discoveryBudget()
+      : readBudget(deps.budgetStore ?? getStore(DISCOVERY_BUDGET_STORE), { month: monthOf(now), limit: monthlyLimit(env) })),
+    safe("system-summary snapshots", () => deps.snapshots ? deps.snapshots() : readJson(rotation(), SYSTEM_SUMMARY_SNAPSHOT_KEY)),
+    safe("raw-ingest heartbeat", () => deps.heartbeat ? deps.heartbeat() : readJson(rotation(), RAW_INGEST_HEARTBEAT_KEY)),
+    safe("YouTube units today", () => deps.youtubeUnits ? deps.youtubeUnits() : readYoutubeUnits(rotation(), now)),
+  ]);
+  const engineJobs = await enginePromise;
   const promotionEnabled = deps.promotionEnabled ?? stancePromotionEnabled(env);
   const cpRuns = sugg ? normaliseDoc(sugg).campaign_pages_runs : null;
   const body = buildSystemSummary({
@@ -167,7 +211,8 @@ export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
     locker_politicians: body.locker ? body.locker.politicians : null,
     stance_politicians: body.stances ? body.stances.politicians : null,
   }, { now });
-  if (snap.changed) {
+  // A failed read must not replace the saved coverage history.
+  if (snap.changed && !readOnly && !failed.has("system-summary snapshots")) {
     await safe("system-summary snapshot write", async () => {
       if (deps.writeSnapshots) return deps.writeSnapshots({ samples: snap.samples });
       const store = rotation();
@@ -175,10 +220,24 @@ export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
       await store.setJSON(SYSTEM_SUMMARY_SNAPSHOT_KEY, { samples: snap.samples });
     });
   }
-  return json(200, body);
+  if (deps.cache) {
+    if (!readOnly) await deps.cache.flush();
+    const cacheNotes = deps.cache.notes || [];
+    if (cacheNotes.length) body.notes = [...notes, ...cacheNotes];
+    if (!readOnly) console.log("system-summary: " + (Date.now() - started) + " ms; unavailable=" + failed.size);
+  }
+  const response = json(200, body);
+  closed = true;
+  return response;
 }
 
-export default (req: Request) => handle(req);
+export default (req: Request, context?: any) => handle(req, { cache: dashboardCache(req, context) });
+
+export const summaryCountLoaders: Record<string, () => Promise<any>> = {
+  "stated positions": dbStances,
+  "formal voting record": dbFormalPids,
+  "floor-remarks totals": dbFloorTotals,
+};
 
 export const config: Config = {
   path: "/api/admin/system-summary",

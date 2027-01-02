@@ -243,7 +243,7 @@ async function browserChecks() {
       await p.goto(base + "/index.html", { waitUntil: "domcontentloaded" });
       await p.waitForFunction(() => !!window.PDXCompassOverlay, null, { timeout: 30000 });
       await p.evaluate(() => {
-        localStorage.setItem(window.PDXCompassOverlay.CHAT_KEY, JSON.stringify([
+        sessionStorage.setItem(window.PDXCompassOverlay.CHAT_KEY, JSON.stringify([
           { role: "user", text: "Who is my senator?" },
           { role: "compass", text: "Your senator is [John Curtis](/p/curtis). Also see Blake Moore (/p/bmoore) and /p/lee." }
         ]));

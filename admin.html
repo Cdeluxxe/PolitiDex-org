@@ -277,6 +277,11 @@
     #admin-room .adm-raw pre { white-space:pre-wrap; overflow-wrap:anywhere; margin:6px 0; padding:10px; background:#070b16; border-radius:8px; max-height:320px; overflow:auto; }
     #admin-room #admin-alerts { padding:12px; scroll-margin-top:calc(var(--pdx-chrome) + 12px); }
     #admin-room .adm-alerts-title { color:#f5d77a; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; margin:0 0 6px; }
+    #admin-room .adm-report { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:0 0 10px; color:#c2cfe2; font-size:12px; }
+    #admin-room #admin-copy-report { min-height:44px; padding:8px 14px; border:1px solid rgba(255,255,255,.25); border-radius:8px; background:rgba(255,255,255,.06); color:#fff; cursor:pointer; font-size:13px; }
+    #admin-room #admin-copy-report:disabled { opacity:.6; cursor:wait; }
+    #admin-room .adm-report-fallback { width:100%; min-height:160px; margin-bottom:10px; }
+    #admin-room .adm-report-fallback[hidden] { display:none; }
     #admin-room .adm-alert-list { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:minmax(0,1fr); gap:6px; }
     #admin-room .adm-alert { display:flex; align-items:center; gap:10px; min-height:44px; padding:9px 12px; border:1px solid rgba(234,179,8,.4); border-left:4px solid #eab308; border-radius:10px; background:rgba(66,51,12,.35); color:#e7eefb; text-decoration:none; }
     #admin-room .adm-alert[data-tone="red"] { border-color:rgba(239,68,68,.45); border-left-color:#ef4444; background:rgba(80,20,30,.4); }
@@ -486,6 +491,7 @@
        lookups, all labeled pipeline_two. Controller: /admin-pipeline-two.js,
        data: /api/admin/pipeline-two (curator login). -->
   <section id="pipeline-two" class="py-14 md:py-20 border-b border-white/5" style="display:none; background:linear-gradient(180deg,rgba(10,20,38,0.92) 0%,rgba(5,8,20,0.95) 100%);">
+    <script src="/admin-alerts.js"></script>
     <script src="/admin-layout.js"></script>
     <div class="max-w-6xl mx-auto px-4">
       <div class="adm-queue-head"><h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Pipeline Two Review Queue</h2> <span id="pipeline-two-count" class="adm-count" aria-live="polite">Loading…</span></div>
@@ -503,6 +509,8 @@
   <section id="admin-alerts" aria-label="Engine alerts" style="display:none;">
     <div class="max-w-6xl mx-auto">
       <h2 id="admin-alerts-title" class="adm-alerts-title" hidden></h2>
+      <div class="adm-report"><button id="admin-copy-report" type="button">Copy report</button> <span id="admin-report-status" role="status" aria-live="polite"></span> <span id="admin-report-counts"></span></div>
+      <textarea id="admin-report-fallback" class="adm-report-fallback" aria-label="Admin report" readonly hidden></textarea>
       <div id="admin-alerts-body" aria-live="polite"><p class="adm-alert-ok" data-state="loading">Checking engines…</p></div>
     </div>
   </section>
