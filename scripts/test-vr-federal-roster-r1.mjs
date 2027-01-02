@@ -187,6 +187,7 @@ let CMP = null;
       // STATE instead. Rewriting seven curated records' labels to satisfy a check is how a
       // harness starts driving the content.
       if (a.reusesExistingFile) ok(String(rec.state).includes(a.stateFull), `${a.slug}: '${rec.state}' is not in ${a.stateFull}`);
+      else if (SENATE_120.has(a.slug)) ok(rec.state === a.stateFull, a.slug + ': the new Senator should carry the bare state ' + a.stateFull);
       else ok(String(rec.state).includes(MOVED_120[a.slug] || a.districtLabel), a.slug + ': ' + rec.state + ' does not carry the district ' + (MOVED_120[a.slug] || a.districtLabel));
       if (a.reusesExistingFile) {
         ok(String(rec.office).length > 0, `${a.slug}: the reused file lost its office line`);
@@ -246,8 +247,11 @@ let CMP = null;
     for (const pid of unlabelled)
       ok(!waveSlugs.includes(pid) || reusedSlugs.has(pid),
         `${pid} was admitted as a NEW record by this wave and names no district`);
+    // Richard Hudson left on Jan. 3, 2027; Richard Ojeda now holds NC-09.
+    eq(CMP.hudson.office, "Former U.S. Representative", "hudson: should have left with the end of the 119th Congress");
+    eq(CMP.hudson.termEnd, "2027-01-03", "hudson: wrong end of House term");
     for (const a of census.admitted.filter((x) => x.reusesExistingFile))
-      eq((byDistrict.get(REUSED_MOVED_120[a.slug] || a.districtLabel) || []).filter((p) => p !== a.slug).join(" + "), "",
+      eq((byDistrict.get(REUSED_MOVED_120[a.slug] || a.districtLabel) || []).filter((p) => p !== a.slug && !(a.slug === "hudson" && p === "richard_ojeda")).join(" + "), "",
         `${a.districtLabel} is claimed by another record as well as by the reused file ${a.slug}`);
 
     const byName = new Map();
