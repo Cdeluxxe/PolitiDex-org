@@ -102,7 +102,7 @@ const runtime = (f) => { const w = { document: { getElementById: () => null, que
 section("1 · each of the four has a governor board, with no composer");
 // ═════════════════════════════════════════════════════════════════════════════
 for (const [c] of FOUR) ok(GOVERNOR_STATES.has(c), `GOVERNOR_STATES lacks ${c}`);
-const GOV_PID = { ms: "tate_reeves", vt: "phil_scott", mi: "gretchen_whitmer", tn: "bill_lee" };
+const GOV_PID = { ms: "tate_reeves", vt: "phil_scott", mi: "jocelyn_benson", tn: "bill_lee" };  // Benson succeeded Whitmer Jan. 1, 2027
 for (const [code, name] of FOUR) {
   const b = BY.get(`${code}-gov`);
   if (!ok(b, `${name}: no governor board`)) continue;
@@ -122,7 +122,7 @@ eq(PLAN.filter((b) => /-gov$/.test(b.seat) && !isElectionDay(b.seat)).length, 15
 // candidacies on the rows they hold today, and every running mate.
 {
   const b = BY.get("mi-gov");
-  eq(b && b.member, "Gretchen Whitmer", "Michigan: the governor board does not name the sitting governor");
+  eq(b && b.member, "Jocelyn Benson", "Michigan: the governor board does not name the sitting governor");
   const CY = W1.CMP_CANDIDACIES;
   eq(CY.jocelyn_benson && CY.jocelyn_benson.office, "Governor Candidate", "Michigan: Jocelyn Benson's candidacy");
   eq(CY.john_james && CY.john_james.office, "Governor Candidate", "Michigan: John James's candidacy");

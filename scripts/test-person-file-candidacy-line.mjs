@@ -102,7 +102,10 @@ const SEATED = (race) => new RegExp(`\\b(?:holds|holding|sitting member of|curre
 // ═════════════════════════════════════════════════════════════════════════════
 section("1 · each file names its own race");
 // ═════════════════════════════════════════════════════════════════════════════
-for (const r of REC.rows) {
+// Jan. 1, 2027 statewide executive changeover: a candidacy marked "won" whose holder has
+// taken that office (Benson, Gilchrist) no longer prints "Running for".
+const seatedWon = (pid) => CY[pid] && CY[pid].candidacyStatus === "won";
+for (const r of REC.rows.filter((r) => !seatedWon(r.pid))) {
   const html = open(W, r.pid);
   const race = r.office.replace(/ Candidate(?= \(|$)/, "");
   const line = lineOf(html);
