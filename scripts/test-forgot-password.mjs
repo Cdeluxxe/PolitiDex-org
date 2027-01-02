@@ -17,7 +17,7 @@ const must = (cond, msg) => {
   process.exit(2);
 };
 const HUB = read('compare-hub.js');
-const NEUTRAL = 'If an account exists for that email, we sent a reset link. Check your spam folder too.';
+const NEUTRAL = 'If an account exists for that email, we sent a reset link. Check your spam or promotions folder too. If you usually sign in with Google, use the Google Sign-In button instead, since that account has no password to reset. If nothing arrives, make sure you entered the same email you signed up with.';
 
 function block(src, startMarker, endMarker) {
   const a = src.indexOf(startMarker);
@@ -120,7 +120,7 @@ const fail = (code) => () => Promise.reject(Object.assign(new Error('Firebase: E
   h.api.submitPasswordReset();
   await flush();
   ok(h.calls.length === 1 && h.calls[0].email === 'reader@example.com', 'Firebase sendPasswordResetEmail is called with the email');
-  ok(h.calls[0]?.settings?.url === 'https://politidex.fyi', 'reset returns the reader to politidex.fyi');
+  ok(h.calls[0]?.settings === undefined, 'reset is sent without a continue URL, which Firebase rejected with UNAUTHORIZED_DOMAIN');
   ok(h.status() === NEUTRAL, 'success shows the neutral confirmation');
   ok(!h.get('auth-reset-submit').disabled, 'submit is enabled again after sending');
 

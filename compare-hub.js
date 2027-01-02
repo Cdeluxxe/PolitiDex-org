@@ -322,6 +322,10 @@
       toggleAuthMode();
 
       const overlay = document.getElementById('auth-overlay');
+      // Keep the sign-in sheet above the Compass welcome (z 2147483004) and the
+      // first-visit coach (z 2147483000). The sheet's own z-60 left it underneath
+      // both on a first visit, so "Forgot password?" could not be tapped.
+      overlay.style.zIndex = '2147483010';
       overlay.style.display = 'flex';
       overlay.style.alignItems = 'center';
       overlay.style.justifyContent = 'center';
@@ -501,7 +505,7 @@
     // The answer is the same whether or not the email belongs to an account.
     var _resetPending = false;
     var _resetView = 0;
-    var RESET_SENT = 'If an account exists for that email, we sent a reset link. Check your spam folder too.';
+    var RESET_SENT = 'If an account exists for that email, we sent a reset link. Check your spam or promotions folder too. If you usually sign in with Google, use the Google Sign-In button instead, since that account has no password to reset. If nothing arrives, make sure you entered the same email you signed up with.';
 
     function _resetStatus(msg, isError) {
       var status = document.getElementById('auth-reset-status');
@@ -563,7 +567,11 @@
       _resetStatus('', false);
 
       Promise.resolve().then(function () {
-        return auth.sendPasswordResetEmail(email, { url: 'https://politidex.fyi', handleCodeInApp: false });
+        // No continue URL. With one, Firebase checks its domain against the
+        // project's authorized domains, and that check rejected real accounts
+        // with UNAUTHORIZED_DOMAIN, so no email went out. Without it, Firebase
+        // sends its standard reset email, whose link opens the hosted reset page.
+        return auth.sendPasswordResetEmail(email);
       }).then(function () {
         if (view === _resetView) _resetStatus(RESET_SENT, false);
       }).catch(function (error) {
