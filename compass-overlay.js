@@ -1517,22 +1517,68 @@
     } catch (e) { andrewEl = null; }
     return andrewEl;
   }
+  // Prime each output element synchronously inside the visitor's gesture.
+  // Never pause or replace a real reply that started after this silent primer.
+  var audioPrimers = [];
+  function primeOutputElement(a, busy) {
+    if (!a || busy) return;
+    var primer = null;
+    for (var i = 0; i < audioPrimers.length; i++) if (audioPrimers[i].el === a) primer = audioPrimers[i];
+    if (primer && (primer.pending || primer.unlocked)) return;
+    if (a.src && a.src.indexOf('data:audio/wav') !== 0 && !a.ended) return;
+    if (!a.paused) return;
+    if (!primer) {
+      primer = { el: a, pending: false, unlocked: false };
+      audioPrimers.push(primer);
+    }
+    try {
+      if (!a.src || a.ended) a.src = SILENT_WAV;
+      a.muted = false;
+      a.volume = 1;
+      primer.pending = true;
+      var silentSrc = a.src;
+      var finish = function () {
+        primer.pending = false;
+        primer.unlocked = true;
+        // A real clip or reply may now own this element.
+        if (a.src === silentSrc) {
+          try { a.pause(); } catch (e) {}
+        }
+        if (a === andrewEl && a.src === silentSrc) andrewUnlocked = true;
+      };
+      var pr = a.play();
+      if (pr && pr.then) pr.then(finish).catch(function () { primer.pending = false; });
+      else finish();
+    } catch (e) { if (primer) primer.pending = false; }
+  }
+
   // Call inside a user gesture: unlock the reply audio element for later plays.
   function unlockAndrewAudio() {
     andrewGestureAt = Date.now();
     if (andrewPendingGesture) {
       var pend = andrewPendingGesture;
       andrewPendingGesture = null;
-      try { pend(); } catch (e) {}
+      if (!voiceMuted()) {
+        try { pend(); } catch (e) {}
+        return;
+      }
     }
-    if (andrewUnlocked) return;
     var a = ensureAndrewEl();
     if (!a) return;
+    if (!andrewUnlocked && !andrewActive) primeOutputElement(a, false);
     try {
-      if (!a.src) a.src = SILENT_WAV;
-      var pr = a.play();
-      if (pr && pr.then) pr.then(function () { andrewUnlocked = true; try { a.pause(); } catch (e) {} }).catch(function () {});
-      else andrewUnlocked = true;
+      if (typeof turnAckEl !== 'undefined') primeOutputElement(ensureTurnAckEl(), !!(turnAckState && turnAckState.speaking));
+      if (typeof clipEl !== 'undefined') primeOutputElement(ensureClipEl(), !!clipActive);
+    } catch (e) {}
+    try {
+      var AC = root.AudioContext || root.webkitAudioContext;
+      if (AC) {
+        if (!unlockCtx) unlockCtx = new AC();
+        if (unlockCtx.state !== 'running' && unlockCtx.state !== 'closed' && unlockCtx.resume) {
+          var rp = unlockCtx.resume();
+          if (rp && rp.catch) rp.catch(function () {});
+        }
+      }
     } catch (e) {}
   }
   function andrewIsPlaying() {
@@ -1566,6 +1612,57 @@
     return false;
   }
 
+  // Short requests start speaking sooner and recover better from upstream
+  // connection resets than one long text-to-speech request.
+  function splitAndrewText(text) {
+    var max = 180;
+    var parts = [];
+    var sentences = String(text || '').match(/[^.!?]+(?:[.!?]+["')\]]*|$)|[.!?]+/g) || [String(text || '')];
+    var current = '';
+    function pushCurrent() {
+      if (current.trim()) parts.push(current.trim());
+      current = '';
+    }
+    sentences.forEach(function (sentence) {
+      sentence = sentence.trim();
+      if (!sentence) return;
+      if (current && current.length + 1 + sentence.length > max) pushCurrent();
+      while (sentence.length > max) {
+        var cut = sentence.lastIndexOf(' ', max);
+        if (cut < max / 2) cut = max;
+        parts.push(sentence.slice(0, cut).trim());
+        sentence = sentence.slice(cut).trim();
+      }
+      if (sentence) current += (current ? ' ' : '') + sentence;
+    });
+    pushCurrent();
+    return parts;
+  }
+
+  function fetchAndrewChunk(text, seq) {
+    function attempt(n) {
+      return Promise.resolve().then(function () {
+        if (seq !== andrewSeq) throw new Error('superseded');
+        return root.fetch(ANDREW_TTS_URL + encodeURIComponent(text), { credentials: 'same-origin' });
+      }).then(function (r) {
+        if (!r.ok) throw new Error('tts ' + r.status);
+        var ct = r.headers && typeof r.headers.get === 'function' ? r.headers.get('content-type') : '';
+        if (ct && !/audio|octet-stream/i.test(ct)) throw new Error('tts invalid content');
+        return r.blob();
+      }).then(function (blob) {
+        if (!blob || !blob.size) throw new Error('empty');
+        return blob;
+      }).catch(function (e) {
+        if (seq !== andrewSeq || n >= 1) throw e;
+        return new Promise(function (resolve) { setTimeout(resolve, 350); }).then(function () { return attempt(n + 1); });
+      });
+    }
+    // Attach a handler immediately because later chunks may fail before they play.
+    var promise = attempt(0);
+    promise.catch(function () {});
+    return promise;
+  }
+
   // Play text in Andrew's voice. Resolves via cb.onEnd / cb.onFail.
   function playAndrew(text, cb) {
     cb = cb || {};
@@ -1578,66 +1675,104 @@
     var seq = andrewSeq;
     andrewActive = true;
     var spokenText = formatForSpeech(text).slice(0, 900);
-    root.fetch(ANDREW_TTS_URL + encodeURIComponent(spokenText), { credentials: 'same-origin' }).then(function (r) {
-      if (!r.ok) throw new Error('tts ' + r.status);
-      return r.blob();
-    }).then(function (blob) {
-      // A superseded reply must not clear the active state of the reply now playing.
-      if (seq !== andrewSeq) return;
-      if (isCompassMinimizedState()) { andrewActive = false; return; }
-      if (!blob || !blob.size) throw new Error('empty');
-      var url = URL.createObjectURL(blob);
-      andrewUrl = url;
-      a.src = url;
-      a.muted = false;
-      a.volume = 1;
-      var ended = false;
-      a.onended = function () {
-        if (seq !== andrewSeq || ended) return;
-        ended = true;
-        andrewActive = false;
-        andrewKaraokeStop();
-        if (state === 'speaking') setState('idle');
-        if (cb.onEnd) cb.onEnd();
-        resumeListeningAfterCompassAudio();
-      };
-      a.onerror = function () {
-        if (seq !== andrewSeq || ended) return;
-        ended = true;
-        andrewActive = false;
-        andrewKaraokeStop();
-        if (cb.onFail) cb.onFail('error');
-      };
-      var tryPlay = function () {
-        var pr;
-        try { pr = a.play(); } catch (e) { pr = null; }
-        if (pr && pr.then) {
-          pr.then(function () {
-            if (seq !== andrewSeq) return;
-            andrewUnlocked = true;
-            setState('speaking');
-            andrewKaraokeStart(seq, spokenText);
-            if (cb.onStart) cb.onStart();
-          }).catch(function () {
-            if (seq !== andrewSeq || ended) return;
-            // Autoplay refused (e.g. arrival on a new page with no gesture yet):
-            // play on the visitor's next tap instead of dropping the reply.
-            andrewPendingGesture = function () { if (seq === andrewSeq) tryPlay(); };
-            if (cb.onBlocked) cb.onBlocked();
-          });
-        } else {
-          setState('speaking');
-          andrewKaraokeStart(seq, spokenText);
-        }
-      };
-      a.ontimeupdate = function () { if (seq === andrewSeq) andrewKaraokeFromAudio(); };
-      tryPlay();
-    }).catch(function (e) {
+    var parts = splitAndrewText(spokenText);
+    if (!parts.length) { andrewActive = false; if (cb.onEnd) cb.onEnd(); return; }
+    var requests = parts.map(function (part) { return fetchAndrewChunk(part, seq); });
+    var started = false;
+    var offsets = [0];
+
+    function fail(index, reason) {
       if (seq !== andrewSeq) return;
       andrewActive = false;
-      if (cb.onFail) cb.onFail(String(e && e.message || e));
-    });
+      if (state === 'speaking') setState('idle');
+      if (cb.onFail) cb.onFail(String(reason && reason.message || reason), parts.slice(index).join(' '));
+    }
+
+    function playPart(index) {
+      requests[index].then(function (blob) {
+        // A superseded reply must not clear the active state of the reply now playing.
+        if (seq !== andrewSeq) return;
+        if (voiceMuted() || compassDisconnected || isCompassMinimizedState()) {
+          andrewActive = false;
+          if (state === 'speaking') setState('idle');
+          if (cb.onEnd) cb.onEnd();
+          return;
+        }
+        if (andrewUrl) { try { URL.revokeObjectURL(andrewUrl); } catch (e) {} }
+        var url = URL.createObjectURL(blob);
+        andrewUrl = url;
+        a.src = url;
+        a.muted = false;
+        a.volume = 1;
+        var ended = false;
+        a.onended = function () {
+          if (seq !== andrewSeq || ended) return;
+          ended = true;
+          if (index + 1 < parts.length) {
+            var duration = a.duration;
+            offsets[index + 1] = offsets[index] + (isFinite(duration) && duration > 0 ? duration : parts[index].split(/\s+/).length * 0.36);
+            playPart(index + 1);
+            return;
+          }
+          andrewActive = false;
+          andrewKaraokeStop();
+          if (state === 'speaking') setState('idle');
+          if (cb.onEnd) cb.onEnd();
+          resumeListeningAfterCompassAudio();
+        };
+        a.onerror = function () {
+          if (seq !== andrewSeq || ended) return;
+          ended = true;
+          andrewKaraokeStop();
+          fail(index, 'error');
+        };
+        var tryPlay = function () {
+          if (seq !== andrewSeq || ended) return;
+          if (voiceMuted()) return;
+          if (typeof compassPaused !== 'undefined' && compassPaused) return;
+          var pr;
+          try { pr = a.play(); } catch (e) { pr = Promise.reject(e); }
+          if (pr && pr.then) {
+            pr.then(function () {
+              if (seq !== andrewSeq) return;
+              andrewUnlocked = true;
+              setState('speaking');
+              if (!started) {
+                started = true;
+                andrewKaraokeStart(seq, spokenText);
+                if (cb.onStart) cb.onStart();
+              }
+            }).catch(function (err) {
+              if (seq !== andrewSeq || ended) return;
+              if (err && err.name !== 'NotAllowedError' && err.name !== 'AbortError') {
+                ended = true;
+                fail(index, err);
+                return;
+              }
+              if (typeof compassPaused !== 'undefined' && compassPaused) return;
+              // Autoplay refused: retry on the visitor's next tap.
+              andrewUnlocked = false;
+              audioPrimers = audioPrimers.filter(function (p) { return p.el !== a; });
+              andrewPendingGesture = function () { if (seq === andrewSeq) tryPlay(); };
+              if (cb.onBlocked) cb.onBlocked();
+            });
+          } else {
+            setState('speaking');
+            if (!started) {
+              started = true;
+              andrewKaraokeStart(seq, spokenText);
+              if (cb.onStart) cb.onStart();
+            }
+          }
+        };
+        a.ontimeupdate = function () { if (seq === andrewSeq) andrewKaraokeFromAudio(); };
+        andrewChunkState = parts.length > 1 ? { seq: seq, index: index, offsets: offsets, text: spokenText } : null;
+        tryPlay();
+      }).catch(function (e) { fail(index, e); });
+    }
+    playPart(0);
   }
+  var andrewChunkState = null;
 
   var MINI_TOUR_KEY = 'pdx_compass_mini_tour_v1';
   var MINI_PAGE_TOURS = [
@@ -1912,8 +2047,12 @@
         }
       },
       onEnd: done,
-      onBlocked: function () { clearAndrewDoneTimer(); setState('idle'); },
-      onFail: function () { clearAndrewDoneTimer(); speakSynthFallback(text, done); }
+      onBlocked: function () {
+        clearAndrewDoneTimer();
+        setState('idle');
+        try { setGlimpse('Tap anywhere to hear Compass.', 'muted', 7000); } catch (e) {}
+      },
+      onFail: function (reason, remaining) { clearAndrewDoneTimer(); speakSynthFallback(remaining || text, done); }
     });
   }
 
@@ -1948,16 +2087,16 @@
 
   var lastSpokenReply = '';
   var speakAfterAck = false;
-  // Browser speechSynthesis only if the Andrew endpoint is unreachable, and
-  // only with a recognized male voice (never a female system voice).
+  // Browser speechSynthesis only if the Andrew endpoint is unreachable.
+  // Prefer a male voice, but use an available voice rather than leaving the reply silent.
   function speakSynthFallback(text, onDone) {
     var s = readSettings();
     var finished = false;
     function done() { if (finished) return; finished = true; if (typeof onDone === 'function') { try { onDone(); } catch (e) {} } }
     if (isCompassMinimizedState() || !s.voiceAutoSpeak || !text || s.voicePreset === 'text_only' || voiceMuted()) { setState('idle'); done(); return; }
     try {
-      var mv = pickLockedMaleVoice(listVoices() || []);
-      if (!mv) { setState('idle'); done(); return; }
+      var availableVoices = listVoices() || [];
+      var fallbackVoice = pickLockedMaleVoice(availableVoices) || pickVoice(s.voicePreset);
     } catch (e) { setState('idle'); done(); return; }
     stopClip();
     if (typeof compassPaused !== 'undefined') compassPaused = false;
@@ -1976,7 +2115,7 @@
         try { synth.cancel(); } catch (eC) {}
       }
       var u = new root.SpeechSynthesisUtterance(formatForSpeech(text));
-      var v = pickVoice(s.voicePreset);
+      var v = fallbackVoice;
       if (v) { u.voice = v; if (v.lang) u.lang = v.lang; }
       else u.lang = 'en-US'; // no voice object: avoid a British-female browser default
       var basePitch = (VOICE_PRESETS[s.voicePreset] || {}).pitch || 1;
@@ -2031,12 +2170,34 @@
     } catch (e) { setState('idle'); done(); }
   }
 
+  doc.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var control = t.closest('[data-dock="mic"], [data-co="mic"], [data-co="mic-legacy"], [data-co="talk"], [data-co-bar="mic"], [data-co-bar="talk"], [data-hero="mic"], .pdx-co-form button[type="submit"], [data-co-topic], [data-co-sunlight="ask"]');
+    if (control) {
+      try { unlockSpeech(); } catch (e) {}
+    } else if (andrewPendingGesture && t.closest && !t.closest('[data-dock="playback"], [data-dock="pause"], [data-co="voice-mute"]')) {
+      var pending = andrewPendingGesture;
+      andrewPendingGesture = null;
+      if (!voiceMuted()) { try { pending(); } catch (e) {} }
+    }
+  }, true);
+  doc.addEventListener('submit', function (ev) {
+    if (ev.target && ev.target.classList && ev.target.classList.contains('pdx-co-form')) {
+      try { unlockSpeech(); } catch (e) {}
+    }
+  }, true);
+
   /* Mobile speech unlock: iOS/Android only allow speechSynthesis after a speak()
      that started inside a user gesture. Prime it with a silent utterance on the
      first tap of Talk / Send / the orb / the hear cue. */
   var speechPrimed = false;
   function unlockSpeech() {
     try { unlockAndrewAudio(); } catch (e) {}
+    try {
+      if (!(typeof compassPaused !== 'undefined' && compassPaused) &&
+          root.speechSynthesis && root.speechSynthesis.paused && root.speechSynthesis.resume) root.speechSynthesis.resume();
+    } catch (e) {}
     if (speechPrimed) return;
     try {
       if (!root.speechSynthesis || typeof root.SpeechSynthesisUtterance !== 'function') return;
@@ -10243,13 +10404,18 @@
   // Streamed / chunked MP3s can report duration NaN or Infinity until fully
   // buffered; fall back to a spoken-rate estimate (~165 wpm) so the highlight runs.
   function andrewKaraokeDuration() {
+    if (andrewChunkState && andrewChunkState.seq === andrewSeq) {
+      return Math.max(2, karaokeWords.length * 0.36);
+    }
     var d = andrewEl ? andrewEl.duration : NaN;
     if (d && isFinite(d) && d > 0) return d;
     return Math.max(2, karaokeWords.length * 0.36);
   }
   function andrewKaraokeFromAudio() {
     if (!andrewKaraoke || !andrewEl) return;
-    karaokeProgress(andrewEl.currentTime / andrewKaraokeDuration());
+    var t = andrewEl.currentTime;
+    if (andrewChunkState && andrewChunkState.seq === andrewSeq) t += andrewChunkState.offsets[andrewChunkState.index] || 0;
+    karaokeProgress(t / andrewKaraokeDuration());
   }
   function andrewKaraokeTick() {
     if (andrewKaraokeRaf) { try { cancelAnimationFrame(andrewKaraokeRaf); } catch (e) {} }
@@ -10637,6 +10803,8 @@
   }
 
   function toggleMicMuted() {
+    // Microphone toggles only unlock speaker output; they never change its mute setting.
+    try { unlockSpeech(); } catch (e) {}
     if (recorderManaged && recorderActive()) {
       if (recorderPending) {
         stopMic(true);
@@ -11006,6 +11174,8 @@
     setVoiceMuted(v);
     if (v) {
       stopClip();
+      andrewPendingGesture = null;
+      if (andrewActive || activeUtterance) stopSpeaking();
       try { if (root.speechSynthesis && root.speechSynthesis.cancel) root.speechSynthesis.cancel(); } catch (e) {}
       if (heroSpeechState === 'speaking' || heroSpeechState === 'starting' || heroSpeechState === 'waiting') muteHeroVoice(false);
       showHearCue(false);
