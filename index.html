@@ -10360,9 +10360,13 @@ window.PDXLazy = (function () {
       btn.textContent = 'SUBMITTING...';
       btn.style.opacity = '0.6';
 
-      fetch('/api/submit-claim', {
+      Promise.resolve(user.getIdToken ? user.getIdToken() : null).catch(function() { return null; })
+      .then(function(token) {
+      var headers = { 'Content-Type': 'application/json' };
+      if (token) headers.Authorization = 'Bearer ' + token;
+      return fetch('/api/submit-claim', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: headers,
         body: JSON.stringify({
           uid: user.uid,
           politician: politician,
@@ -10372,23 +10376,14 @@ window.PDXLazy = (function () {
           displayName: displayName || null
         })
       })
+      })
       .then(function(res) {
         if (!res.ok) return res.json().then(function(d) { throw new Error(d.error || 'Submission failed'); });
         return res.json();
       })
       .then(function() {
-        db.collection('claims').add({
-          uid: user.uid,
-          politician: politician,
-          verdict: verdict,
-          claim: claim,
-          evidenceUrl: evidenceUrl,
-          displayName: displayName || user.displayName || '',
-          likes: 0,
-          dislikes: 0,
-          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-          status: 'pending'
-        }).catch(function(e) { console.warn('Firestore claims write failed:', e); });
+        // The server stored the claim (filtered) — browsers no longer write Firestore.
+        if (typeof window._htReloadClaims === 'function') window._htReloadClaims();
 
         document.getElementById('claim-politician').value = '';
         document.getElementById('claim-verdict').value = '';
@@ -10636,18 +10631,23 @@ window.PDXLazy = (function () {
       }
     }
 
+    window._htReloadClaims = function() { _htLoadClaims(); };
+
     function _htLoadClaims() {
       var track = document.getElementById('ht-track');
       if (!track) return;
       _htWireTabs();
 
-      db.collection('claims')
-        .orderBy('createdAt', 'desc')
-        .limit(30)
-        .get()
-        .then(function(snapshot) {
+      // Claims are read through the server; browsers cannot read the Firestore
+      // "claims" collection under the live rules.
+      fetch('/api/claims', { headers: { Accept: 'application/json' } })
+        .then(function(res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function(data) {
           _htDocs = [];
-          snapshot.forEach(function(doc) { _htDocs.push({ id: doc.id, d: doc.data() }); });
+          ((data && data.claims) || []).forEach(function(c) { _htDocs.push({ id: c.id, d: c }); });
           _htRenderStats();
           _htRenderView();
         })
@@ -10678,14 +10678,26 @@ window.PDXLazy = (function () {
     window.htVote = function(claimId, voteType, btn) {
       var user = typeof auth !== 'undefined' ? auth.currentUser : null;
       if (!user || user.isAnonymous) { _htShowSignin(); return; }
-      var ref = db.collection('claims').doc(claimId);
-      var field = voteType === 'like' ? 'likes' : 'dislikes';
-      ref.update(
-        Object.fromEntries ? Object.fromEntries([[field, firebase.firestore.FieldValue.increment(1)]]) :
-        (function() { var o = {}; o[field] = firebase.firestore.FieldValue.increment(1); return o; })()
-      ).then(function() {
+      Promise.resolve(user.getIdToken ? user.getIdToken() : null).catch(function() { return null; })
+      .then(function(token) {
+        var headers = { 'Content-Type': 'application/json' };
+        if (token) headers.Authorization = 'Bearer ' + token;
+        return fetch('/api/claims/vote', {
+          method: 'POST',
+          headers: headers,
+          body: JSON.stringify({ id: claimId, vote: voteType })
+        });
+      })
+      .then(function(res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function(data) {
         var item = _htFind(claimId);
-        if (item) {
+        if (item && data) {
+          if (typeof data.likes === 'number') item.d.likes = data.likes;
+          if (typeof data.dislikes === 'number') item.d.dislikes = data.dislikes;
+        } else if (item) {
           if (voteType === 'like') item.d.likes = (item.d.likes || 0) + 1;
           else item.d.dislikes = (item.d.dislikes || 0) + 1;
         }

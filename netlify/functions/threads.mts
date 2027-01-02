@@ -42,6 +42,7 @@ import {
 import { filterFields, REJECT_MESSAGE } from "../lib/content-filter.mjs";
 import { loadBlocks, hidesUid, dropBlockedTree, authorBlocksViewer } from "../lib/user-blocks.mjs";
 import { verifyUser, publicViewer, type AuthUser } from "../../db/firebase-auth.js";
+import { checkLimits, clientIp, tooManyRequests } from "../lib/rate-limit.js";
 
 // Allowed enum-like values — validated rather than trusting the client.
 const ITEM_VOTES = new Set(["like", "dislike"]);
@@ -642,6 +643,16 @@ export default async (req: Request): Promise<Response> => {
 
   try {
     if (path === "" || path === "/") {
+    // Every write is rate-limited per signed-in account and per IP, so one
+    // account or machine cannot flood the board.
+    if (method === "POST" || method === "DELETE" || method === "PUT") {
+      const decision = await checkLimits("threads:write", [
+        { cls: "user", id: viewer?.uid || "", limit: { max: 90, windowSeconds: 600 } },
+        { cls: "ip", id: clientIp(req), limit: { max: 180, windowSeconds: 600 } },
+      ]);
+      if (!decision.ok) return tooManyRequests(decision.retryAfter);
+    }
+
       if (method !== "GET") return json({ error: "Method not allowed" }, 405);
       const single = validTarget(url.searchParams.get("target"));
       if (single) return await getThread(single, viewer);
