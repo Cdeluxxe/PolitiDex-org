@@ -188,7 +188,7 @@ export async function handleSharedVotes(req) {
     invalidate();
     return json({ ok: true, pid, likes: next.likes, dislikes: next.dislikes });
   } catch (e) {
-    console.error("shared votes error:", e?.message || e);
+    console.error("shared votes error:", e?.message || e, e?.cause ? { code: e.cause.code, message: e.cause.message } : "");
     return json({ error: "Could not load or save votes. Please try again." }, 500);
   }
 }
