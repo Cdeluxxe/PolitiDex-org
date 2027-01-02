@@ -2637,3 +2637,13 @@ export const pdxClaims = pgTable(
   },
   (t) => [index("pdx_claims_created_idx").on(t.createdAt)]
 );
+// Compass chat history tied to a signed-in account. See migration
+// 20270101001215_pdx_compass_chat_history.sql.
+export const pdxCompassChatHistory = pgTable("pdx_compass_chat_history", {
+  uid: text().primaryKey(),
+  messages: jsonb().$type<unknown[]>().notNull().default([]),
+  clearedAt: timestamp("cleared_at", { withTimezone: true }),
+  writeWindowStart: timestamp("write_window_start", { withTimezone: true }),
+  writeCount: integer("write_count").notNull().default(0),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+});
