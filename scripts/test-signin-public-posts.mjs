@@ -326,7 +326,7 @@ try {
       const opened = b.state.opened;
       button.listeners.click();
       check(b.state.opened === opened + 1, 'prompt opens the existing sign-in flow');
-      check(b.el('auth-overlay').style.zIndex === '150', 'sign-in appears above the comment sheet');
+      check(Number(b.el('auth-overlay').style.zIndex) > 2147483007, 'sign-in appears above the comment sheet');
       let rejected = false;
       try { await b.ctx.PDXPostAuth.post('/api/legacy-comments', writes[0][2]); } catch { rejected = true; }
       check(rejected && b.state.posts.length === 0, 'guest client sends no post');
