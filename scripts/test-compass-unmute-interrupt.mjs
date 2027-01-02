@@ -83,7 +83,7 @@ async function runCase(c) {
         window.Capacitor = { isNativePlatform: () => true, getPlatform: () => "android", Plugins: {} };
       }
       class FakeSR {
-        start() { window.__mic.recognition++; }
+        start() { window.__mic.recognition++; setTimeout(() => { if (this.onstart) this.onstart({}); }, 0); }
         stop() {}
         abort() {}
       }

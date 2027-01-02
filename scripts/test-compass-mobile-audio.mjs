@@ -68,6 +68,14 @@ async function runCase(c) {
       window.__audio = [];
       window.__plays = [];
       window.__synth = [];
+      window.__webAudio = 0;
+      if (window.AudioBufferSourceNode) {
+        const start = AudioBufferSourceNode.prototype.start;
+        AudioBufferSourceNode.prototype.start = function (...args) {
+          if (this.buffer && this.buffer.duration > 0.2) window.__webAudio++;
+          return start.apply(this, args);
+        };
+      }
       const armed = new WeakSet();
       let blockedOnce = false;
       const play = HTMLMediaElement.prototype.play;
@@ -187,7 +195,16 @@ async function runCase(c) {
       synth: window.__synth
     }));
 
-    if (c.muted) {
+    if (c.blocked) {
+      await page.waitForFunction(() => window.__plays.some(p => p.reply), null, { timeout: 20000 });
+      await page.waitForFunction(() => window.__webAudio > 0 || window.__audio.some(a => a.src.startsWith("blob:") && !a.paused && a.currentTime > 0.1), null, { timeout: 2500 }).catch(() => {});
+      if (await page.evaluate(() => window.__webAudio === 0)) {
+        await page.evaluate(() => document.body.click());
+      }
+      await page.waitForFunction(() => window.__webAudio > 0 || window.__audio.some(a => a.src.startsWith("blob:") && !a.paused && a.currentTime > 0.1), null, { timeout: 15000 });
+      const recovered = await page.evaluate(() => ({ web: window.__webAudio, media: window.__audio.some(a => a.src.startsWith("blob:") && !a.paused && !a.muted && a.volume === 1 && a.currentTime > 0), mic: window.PDXCompassOverlay.micMuted() }));
+      check(c.name + ": blocked media recovers through audible fallback", recovered.mic && (recovered.web > 0 || recovered.media), recovered);
+    } else if (c.muted) {
       await page.waitForFunction(() => document.querySelector(".pdx-co-chat")?.innerText.includes("Congress writes laws"), null, { timeout: 15000 });
       await page.waitForTimeout(1200);
       const st = await snapshot();
