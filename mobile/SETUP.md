@@ -50,7 +50,7 @@ They share the exact same live website and backend, with native push notificatio
 
 ## Step 3 — Update Deep Link Verification Files
 1. Edit `.well-known/apple-app-site-association`: replace `REPLACE_WITH_APPLE_TEAM_ID` with your 10-character Apple Team ID.
-2. Edit `.well-known/assetlinks.json`: after uploading the first App Bundle, replace `REPLACE_WITH_RELEASE_KEYSTORE_SHA256_FINGERPRINT` with the **app signing key certificate** SHA-256 from Google Play Console → **Setup → App signing** (or **Test and release → App integrity → App signing**). Google Play signs the apps delivered to users with this key. The second entry in `sha256_cert_fingerprints` is the upload certificate, for builds signed directly with the upload key; keep it when adding Google's certificate. Get the upload certificate fingerprint with `keytool -printcert -jarfile mobile/android/app/build/outputs/bundle/release/app-release.aab`.
+2. `.well-known/assetlinks.json` already lists Google Play's app signing certificate for `org.politidex.app` (read Jan 1, 2027 from the Play-signed universal APK of versionCode 5 with `apksigner verify --print-certs`). If the app signing key ever changes, replace that entry with the **app signing key certificate** SHA-256 from Google Play Console → **Setup → App signing** (or **Test and release → App integrity → App signing**). Google Play signs the apps delivered to users with this key. The second entry in `sha256_cert_fingerprints` is the upload certificate, for builds signed directly with the upload key; keep it when adding Google's certificate. Get the upload certificate fingerprint with `keytool -printcert -jarfile mobile/android/app/build/outputs/bundle/release/app-release.aab`.
 
 ---
 
