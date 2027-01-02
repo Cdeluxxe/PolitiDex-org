@@ -173,7 +173,7 @@ export async function voteActionsStatus({ publishBudgetMs }: { publishBudgetMs?:
   const publishP = Promise.all([billPublishStats(), rollPublishStats()]);
   publishP.catch(() => {}); // a late failure after the budget must not go unhandled
   const rowsOf = (res: any) => (Array.isArray(res) ? res : res?.rows ?? []);
-  const [bills]: any = rowsOf(await db.execute(sql`
+  const billsP = db.execute(sql`
     SELECT count(*)::int AS bills,
            count(*) FILTER (WHERE cardinality(topic_tags) > 0)::int AS tagged,
            count(*) FILTER (WHERE multi_topic)::int AS multi_topic,
@@ -182,8 +182,8 @@ export async function voteActionsStatus({ publishBudgetMs }: { publishBudgetMs?:
            count(*) FILTER (WHERE measure_type <> 'nomination' AND cardinality(topic_tags) = 0)::int AS taggable_untagged,
            count(*) FILTER (WHERE measure_type IN ('bill','resolution'))::int AS summarisable,
            count(*) FILTER (WHERE NOT has_summary AND measure_type IN ('bill','resolution') AND meta_attempts >= ${META_MAX_ATTEMPTS})::int AS summary_gave_up
-      FROM pdx_action_bills`));
-  const [votes]: any = rowsOf(await db.execute(sql`
+      FROM pdx_action_bills`);
+  const votesP = db.execute(sql`
     SELECT count(*)::int AS votes,
            count(*) FILTER (WHERE politician_id IS NOT NULL)::int AS on_roster,
            count(DISTINCT politician_id)::int AS politicians,
@@ -199,16 +199,16 @@ export async function voteActionsStatus({ publishBudgetMs }: { publishBudgetMs?:
            count(*) FILTER (WHERE is_procedural IS FALSE)::int AS substantive,
            count(*) FILTER (WHERE is_procedural IS NULL)::int AS procedural_unknown
       FROM pdx_vote_actions
-     WHERE jurisdiction = 'us'`));
-  const tags: any = rowsOf(await db.execute(sql`
+     WHERE jurisdiction = 'us'`);
+  const tagsP = db.execute(sql`
     SELECT t AS issue_key, count(*)::int AS bills
       FROM pdx_action_bills, unnest(topic_tags) AS t
-     GROUP BY t ORDER BY 2 DESC LIMIT 40`));
+     GROUP BY t ORDER BY 2 DESC LIMIT 40`);
   // Curator to-do: members with vote rows but no politician, most rows first.
   // "lis id not resolved" = a senator whose LIS id the congress-legislators index
   // did not map (an identity gap); "bioguide not on roster" = the member-map has
   // no roster slug for that bioguide id (a roster gap, often expected).
-  const unmappedMembers: any = rowsOf(await db.execute(sql`
+  const unmappedMembersP = db.execute(sql`
     SELECT member_id_scheme AS scheme, member_id, bioguide_id,
            max(member_name) AS name, max(party) AS party, max(state) AS state, max(chamber) AS chamber,
            CASE WHEN bioguide_id IS NULL THEN 'lis id not resolved' ELSE 'bioguide not on roster' END AS reason,
@@ -217,7 +217,12 @@ export async function voteActionsStatus({ publishBudgetMs }: { publishBudgetMs?:
      WHERE politician_id IS NULL AND jurisdiction = 'us'
      GROUP BY member_id_scheme, member_id, bioguide_id
      ORDER BY (bioguide_id IS NULL) DESC, count(*) DESC, member_id
-     LIMIT 25`));
+     LIMIT 25`);
+  const results = await Promise.all([billsP, votesP, tagsP, unmappedMembersP]);
+  const [bills]: any = rowsOf(results[0]);
+  const [votes]: any = rowsOf(results[1]);
+  const tags: any = rowsOf(results[2]);
+  const unmappedMembers: any = rowsOf(results[3]);
   let timer: any = null;
   const budget = Number(publishBudgetMs) > 0
     ? new Promise<typeof TIMED_OUT>((res) => { timer = setTimeout(() => res(TIMED_OUT), Number(publishBudgetMs)); })

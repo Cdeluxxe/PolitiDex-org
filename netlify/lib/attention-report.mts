@@ -167,7 +167,7 @@ export async function readPipelineQueue(db: any, page: Page): Promise<any> {
   };
 }
 
-export function defaultSources() {
+export function defaultSources(summaryCache?: () => any) {
   let suggestionDoc: Promise<any> | null = null;
   const suggestionsDoc = () => {
     if (!suggestionDoc) suggestionDoc = (async () => {
@@ -180,7 +180,7 @@ export function defaultSources() {
   return {
     summary: async (timeoutMs: number) => {
       const { readOnlySystemSummary } = await import("../functions/system-summary-admin.mts");
-      return readOnlySystemSummary(Math.max(1, timeoutMs - Math.min(500, Math.floor(timeoutMs / 10))));
+      return readOnlySystemSummary(Math.max(1, timeoutMs - Math.min(500, Math.floor(timeoutMs / 10))), summaryCache ? { cache: summaryCache() } : {});
     },
     health: async () => {
       const { healthSection } = await import("./vr-health-run.js");
@@ -259,9 +259,9 @@ function pick(obj: any, keys: string[]) {
   return out;
 }
 
-export async function buildAttentionReport(page: Page, deps: { sources?: Record<string, any>; timeoutMs?: number; now?: () => Date } = {}) {
+export async function buildAttentionReport(page: Page, deps: { sources?: Record<string, any>; timeoutMs?: number; now?: () => Date; summaryCache?: () => any } = {}) {
   const timeoutMs = deps.timeoutMs ?? 7000;
-  const sources: Record<string, any> = { ...defaultSources(), ...(deps.sources || {}) };
+  const sources: Record<string, any> = { ...defaultSources(deps.summaryCache), ...(deps.sources || {}) };
   const names = Object.keys(sources);
   const data: Record<string, any> = {};
   const errors: { source: string; error: string }[] = [];

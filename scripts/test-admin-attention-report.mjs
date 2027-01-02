@@ -10,6 +10,7 @@ import { handle, createRateLimiter } from "../netlify/functions/attention-report
 import { loadDashboard, readPipelineQueue, defaultSources } from "../netlify/lib/attention-report.mts";
 import { readOnlySystemSummary, handle as summaryHandle } from "../netlify/functions/system-summary-admin.mts";
 import { FIREBASE_PROJECT_ID, ADMIN_EMAILS } from "../netlify/lib/admin-auth.mjs";
+import * as C from "../netlify/lib/admin-dashboard-cache.mjs";
 
 const root = new URL("../", import.meta.url);
 const read = (f) => fs.readFileSync(new URL(f, root), "utf8");
@@ -232,6 +233,49 @@ try {
     assert.equal(partial.stances.pairs, 2);
     assert.ok(partial.notes.some((n) => /formal voting record unavailable — timed out/.test(n)), JSON.stringify(partial.notes));
     assert.equal(store.writes.length, 1);
+  });
+
+  await test("attention report summary uses precomputed counts without writing or refreshing", async () => {
+    const store = memoryStore();
+    const cacheStore = memoryStore();
+    let clock = Date.now(), refreshes = 0;
+    const visited = [];
+    const deps = {
+      auth, now: () => NOW, roster: [{ politician_id: "a" }], people: {}, switchEnv: {},
+      rotationStore: store, suggestionsStore: store, crecStore: store, budgetStore: store,
+      stances: async () => { visited.push("stances"); return [{ politician_id: "a", n: 1, strong: 1, recent: 0 }]; },
+      formalPids: async () => { visited.push("formal"); return ["a"]; },
+      floorTotals: async () => { visited.push("floor"); return null; },
+      discoveryBudget: async () => null, snapshots: async () => null,
+      writeSnapshots: async () => { store.writes.push(["writeSnapshots"]); },
+      heartbeat: async () => null, youtubeUnits: async () => null, engineJobs: async () => null,
+    };
+    await C.writeDashboardCache(cacheStore, "production", "stated positions", [{ politician_id: "a", n: 7, strong: 3, recent: 1 }], clock);
+    await C.writeDashboardCache(cacheStore, "production", "formal voting record", ["a"], clock);
+    await C.writeDashboardCache(cacheStore, "production", "floor-remarks totals", { total: 10 }, clock);
+    cacheStore.writes.length = 0;
+    const run = () => readOnlySystemSummary(100, {
+      ...deps,
+      cache: C.makeDashboardCache({ req: request(""), scope: "production", store: cacheStore, readOnly: true, now: () => clock, refresh: async () => { refreshes++; } }),
+    });
+    const cached = await run();
+    assert.equal(cached.stances.pairs, 7);
+    assert.deepEqual(visited, [], "precomputed counts avoid database reads");
+
+    clock += C.ADMIN_CACHE_WARN_MS + 1;
+    const stale = await run();
+    assert.equal(stale.stances.pairs, 7);
+    assert.ok(stale.notes.some((n) => /stated positions: showing saved counts/.test(n)), JSON.stringify(stale.notes));
+    assert.deepEqual(visited, []);
+
+    cacheStore.data.clear();
+    const missing = await run();
+    assert.equal(missing.stances.pairs, 1);
+    assert.deepEqual([...visited].sort(), ["floor", "formal", "stances"], "a cache miss reads the live counts");
+    assert.equal(refreshes, 0);
+    assert.deepEqual(cacheStore.writes, []);
+    assert.equal(cacheStore.data.size, 0);
+    assert.deepEqual(store.writes, []);
   });
 
   function queueDb() {

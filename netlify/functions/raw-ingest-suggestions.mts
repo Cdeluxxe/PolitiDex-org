@@ -32,7 +32,7 @@ export async function handle(req: Request, deps: { store?: any; auth?: any; rota
     const h: any = await (deps.rotationStore ?? getStore("raw-ingest-rotation")).get(HOST_HEALTH_KEY, { type: "json" });
     host_cooldowns = cooldownSummary(h).filter((c: any) => c.active);
   } catch { host_cooldowns = []; }
-  return json(200, { host_cooldowns, updated_at: doc?.updated_at ?? null, total: Array.isArray(doc?.entries) ? doc.entries.length : 0, max: MAX_ENTRIES, entries });
+  return json(200, { host_cooldowns, updated_at: doc?.updated_at ?? null, total: Array.isArray(doc?.entries) ? doc.entries.length - (doc.entries.filter((e: any) => e?.type === "fail").length - visibleEntries(doc, { type: "fail" }).length) : 0, max: MAX_ENTRIES, entries });
 }
 
 export default (req: Request) => handle(req);

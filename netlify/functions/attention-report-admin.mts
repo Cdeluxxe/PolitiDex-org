@@ -6,6 +6,7 @@ import type { Config, Context } from "@netlify/functions";
 import { requireAdmin } from "../lib/admin-auth.mjs";
 import { hasReadOnlyToken } from "./admin-compass-friction-gaps.mts";
 import { buildAttentionReport, renderMarkdown, type Page } from "../lib/attention-report.mts";
+import { dashboardCache } from "../lib/admin-dashboard-cache.mjs";
 
 const BASE_HEADERS = {
   "Cache-Control": "private, no-store",
@@ -98,7 +99,10 @@ export async function handle(req: Request, deps: Deps = {}, context?: { ip?: str
   if (offset == null) return json(400, { error: "offset must be an integer from 0 to 1000000" });
   const page: Page = { limit, offset };
 
-  const report = await buildAttentionReport(page, { sources: deps.sources, timeoutMs: deps.timeoutMs, now: deps.now });
+  const report = await buildAttentionReport(page, {
+    sources: deps.sources, timeoutMs: deps.timeoutMs, now: deps.now,
+    summaryCache: () => dashboardCache(req, context, [], { readOnly: true }),
+  });
   const queue = report.pipeline_two;
   const headers: Record<string, string> = {
     "X-Report-Alerts": String(report.alerts.length),

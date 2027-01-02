@@ -312,6 +312,43 @@ eq([noMembers.refused, noMembers.wrote, ingestCalls], [true, false, 1], "a live 
 const sen = await RE.reingestRollcall({ chamber: "senate", congress: 119, session: 1, roll: 9 }, refreshDeps({ write: true }));
 eq([sen.refused, ingestCalls], [true, 1], "refresh is House only");
 
+section("parity sample: all seven records finish when live reads are slow");
+{
+  let clock = Date.parse("2026-11-30T08:23:00Z");
+  let active = 0, peak = 0;
+  const slowFetch = async (url, o) => {
+    active++; peak = Math.max(peak, active);
+    await new Promise((r) => setTimeout(r, 10));
+    active--;
+    return fakeFetch(url, o);
+  };
+  const tick = setInterval(() => { clock += 5000; }, 9);
+  const samples = [17, 19, 20, 21, 22].map((n) => storedRoll(n));
+  let result;
+  try {
+    result = await RUN.runParitySample({
+      fetch: slowFetch, apiKey: "k", store: memStore(), rawStore: memStore(), memberMap,
+      sampleRollcalls: async () => samples,
+      sampleExecOrders: async () => [storedExec(), storedExec({ id: 901 })],
+      rollcalls: 5, execOrders: 2, now: () => clock, deadline: clock + 22000,
+      log: () => {}, warn: () => {},
+    });
+  } finally { clearInterval(tick); }
+  eq(result.checked, 7, "all five roll calls and both executive orders are checked");
+  eq(result.stoppedEarly, false, "the concurrent check finishes within its budget");
+  ok(peak > 1 && peak <= 10, "live reads run concurrently with a bounded number of workers");
+  eq(result.results.map((r) => r.kind), ["rollcall", "rollcall", "rollcall", "rollcall", "rollcall", "exec", "exec"], "results keep the original order");
+  eq(result.results.slice(0, 5).map((r) => r.item), samples.map((r) => H.rollcallItemId(r)), "roll calls keep their order");
+
+  const start = Date.parse("2026-11-30T08:23:00Z");
+  const stopped = await RUN.runParitySample({
+    fetch: fakeFetch, apiKey: "k", store: null, rawStore: null, memberMap,
+    sampleRollcalls: async () => [storedRoll(17)], sampleExecOrders: async () => [storedExec()],
+    rollcalls: 1, execOrders: 1, now: () => start, deadline: start, log: () => {}, warn: () => {},
+  });
+  eq([stopped.checked, stopped.stoppedEarly], [0, true], "an expired deadline still reports an incomplete check");
+}
+
 rmSync(dir, { recursive: true, force: true });
 console.log(`\n${passed} passed, ${failures.length} failed`);
 if (failures.length) { for (const m of failures) console.log(`  ✗ ${m}`); process.exit(1); }

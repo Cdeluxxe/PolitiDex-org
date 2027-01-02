@@ -170,8 +170,10 @@ export async function fetchLiveHouseRollcall(
   const now = deps.now || Date.now;
   const base = `${CONGRESS_API_BASE}/house-vote/${k.congress}/${k.session}/${k.rollNumber}`;
   const q = `?format=json&api_key=${encodeURIComponent(deps.apiKey)}`;
-  const detail = await capture(deps.fetch, `${base}${q}`, now);
-  const members = await capture(deps.fetch, `${base}/members${q}`, now);
+  const [detail, members] = await Promise.all([
+    capture(deps.fetch, `${base}${q}`, now),
+    capture(deps.fetch, `${base}/members${q}`, now),
+  ]);
   const d = detail.json?.houseRollCallVote || detail.json?.vote || null;
   const container = members.json?.houseRollCallVoteMemberVotes || null;
   let live = null;
@@ -227,52 +229,77 @@ export async function runParitySample(deps: ParityDeps) {
     catch (e: any) { errors.push(`raw store write ${key}: ${e?.message || e}`); return null; }
   };
 
-  // Roll calls (House, Congress.gov).
-  const nRoll = Math.max(0, deps.rollcalls ?? 5);
-  if (nRoll && !deps.apiKey) {
-    errors.push("CONGRESS_GOV_API_KEY not configured — roll calls not sampled");
-  } else if (nRoll) {
-    let stored: StoredRollcall[] = [];
-    try { stored = await (deps.sampleRollcalls || dbSampleRollcalls)(nRoll); }
-    catch (e: any) { errors.push(`roll-call sample: ${e?.message || e}`); }
-    const memberMap = deps.memberMap || (stored.length ? await loadMemberMap() : {});
-    for (const s of stored) {
-      if (expired()) { stoppedEarly = true; break; }
-      const item = rollcallItemId(s);
-      try {
-        const { live, raws } = await fetchLiveHouseRollcall(s, { fetch: fetchImpl, apiKey: deps.apiKey!, now });
-        const rawRef = await keepRaw(`${runId}/rollcall/house-${s.congress}-${s.session}-${s.rollNumber}.json`, {
-          kind: "rollcall", item, runId, stored: s, responses: raws,
-        });
-        const failed = raws.find((r) => r.status == null || r.status >= 400);
-        const r = compareRollcall(s, live, memberMap);
-        results.push({ ...r, rawRef, ...(failed && !live ? { status: "error", note: `live read failed: ${failed.error || `HTTP ${failed.status}`}` } : {}) });
-      } catch (e: any) {
-        results.push({ kind: "rollcall", item, status: "error", mismatches: [], note: e?.message || String(e) });
-      }
+  // Both lanes and the sampled items run concurrently; the saved results keep
+  // their original order (House roll calls, then executive orders).
+  const rollResults: ParityResult[] = [];
+  const rollResultsRun = async () => {
+    // Roll calls (House, Congress.gov).
+    const nRoll = Math.max(0, deps.rollcalls ?? 5);
+    if (nRoll && !deps.apiKey) {
+      errors.push("CONGRESS_GOV_API_KEY not configured — roll calls not sampled");
+    } else if (nRoll) {
+      let stored: StoredRollcall[] = [];
+      try { stored = await (deps.sampleRollcalls || dbSampleRollcalls)(nRoll); }
+      catch (e: any) { errors.push(`roll-call sample: ${e?.message || e}`); }
+      const memberMap = deps.memberMap || (stored.length ? await loadMemberMap() : {});
+      const collected: (ParityResult | undefined)[] = new Array(stored.length);
+      let next = 0;
+      const worker = async () => {
+        while (next < stored.length) {
+          const index = next++;
+          const s = stored[index];
+          if (expired()) { stoppedEarly = true; return; }
+          const item = rollcallItemId(s);
+          try {
+            const { live, raws } = await fetchLiveHouseRollcall(s, { fetch: fetchImpl, apiKey: deps.apiKey!, now });
+            const rawRef = await keepRaw(`${runId}/rollcall/house-${s.congress}-${s.session}-${s.rollNumber}.json`, {
+              kind: "rollcall", item, runId, stored: s, responses: raws,
+            });
+            const failed = raws.find((r) => r.status == null || r.status >= 400);
+            const r = compareRollcall(s, live, memberMap);
+            collected[index] = { ...r, rawRef, ...(failed && !live ? { status: "error", note: `live read failed: ${failed.error || `HTTP ${failed.status}`}` } : {}) };
+          } catch (e: any) {
+            collected[index] = { kind: "rollcall", item, status: "error", mismatches: [], note: e?.message || String(e) };
+          }
+        }
+      };
+      await Promise.all(Array.from({ length: Math.min(4, stored.length) }, () => worker()));
+      for (const r of collected) if (r) rollResults.push(r);
     }
-  }
-
-  // Executive orders (Federal Register — no key needed).
-  const nExec = Math.max(0, deps.execOrders ?? 2);
-  if (nExec) {
-    let stored: StoredExec[] = [];
-    try { stored = await (deps.sampleExecOrders || dbSampleExecOrders)(nExec); }
-    catch (e: any) { errors.push(`executive-order sample: ${e?.message || e}`); }
-    for (const s of stored) {
-      if (expired()) { stoppedEarly = true; break; }
-      const docNo = frDocumentNumberOf(s)!;
-      try {
-        const { doc, raws } = await fetchLiveFrDocument(docNo, { fetch: fetchImpl, now });
-        const rawRef = await keepRaw(`${runId}/exec/${docNo}-m${s.id}.json`, { kind: "exec", item: s.number, runId, stored: s, responses: raws });
-        const r = compareExecOrder(s, doc);
-        const failed = raws[0];
-        results.push({ ...r, rawRef, ...(!doc && (failed.status == null || failed.status >= 400) ? { status: "error", note: `live read failed: ${failed.error || `HTTP ${failed.status}`}` } : {}) });
-      } catch (e: any) {
-        results.push({ kind: "exec", item: String(s.number || s.id), status: "error", mismatches: [], note: e?.message || String(e) });
-      }
+  };
+  const execResults: ParityResult[] = [];
+  const execResultsRun = async () => {
+    // Executive orders (Federal Register — no key needed).
+    const nExec = Math.max(0, deps.execOrders ?? 2);
+    if (nExec) {
+      let stored: StoredExec[] = [];
+      try { stored = await (deps.sampleExecOrders || dbSampleExecOrders)(nExec); }
+      catch (e: any) { errors.push(`executive-order sample: ${e?.message || e}`); }
+      const collected: (ParityResult | undefined)[] = new Array(stored.length);
+      let next = 0;
+      const worker = async () => {
+        while (next < stored.length) {
+          const index = next++;
+          const s = stored[index];
+          if (expired()) { stoppedEarly = true; return; }
+          const docNo = frDocumentNumberOf(s)!;
+          try {
+            const { doc, raws } = await fetchLiveFrDocument(docNo, { fetch: fetchImpl, now });
+            const rawRef = await keepRaw(`${runId}/exec/${docNo}-m${s.id}.json`, { kind: "exec", item: s.number, runId, stored: s, responses: raws });
+            const r = compareExecOrder(s, doc);
+            const failed = raws[0];
+            collected[index] = { ...r, rawRef, ...(!doc && (failed.status == null || failed.status >= 400) ? { status: "error", note: `live read failed: ${failed.error || `HTTP ${failed.status}`}` } : {}) };
+          } catch (e: any) {
+            collected[index] = { kind: "exec", item: String(s.number || s.id), status: "error", mismatches: [], note: e?.message || String(e) };
+          }
+        }
+      };
+      await Promise.all(Array.from({ length: Math.min(4, stored.length) }, () => worker()));
+      for (const r of collected) if (r) execResults.push(r);
     }
-  }
+  };
+  await Promise.all([rollResultsRun(), execResultsRun()]);
+  results.push(...rollResults, ...execResults);
 
   for (const r of results) {
     if (r.status === "mismatch") warn(mismatchLine(r));
