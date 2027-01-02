@@ -7,7 +7,7 @@
 // Join the People.
 //
 // 3-tier Compass usage caps (Colt, Dec 24 2026):
-//   Tier 1  Guest (signed out)              5 AI replies/day, 15/month  -> Join the People CTA
+//   Tier 1  Guest (signed out)              10 AI replies/day, 30/month  -> Join the People CTA
 //   Tier 2  Join the People (free account)  8 AI replies/day, 30/month  -> Membership CTA
 //   Tier 3  Paid member                     $4/yr Compass AI price cap (monthly refill,
 //                                           see COMPASS_ANNUAL_AI_BUDGET_USD)
@@ -24,8 +24,8 @@
 
 import crypto from "node:crypto";
 
-export const GUEST_TASTE_DAILY_TURNS = 5;
-export const GUEST_TASTE_MONTHLY_TURNS = 15;
+export const GUEST_TASTE_DAILY_TURNS = 10;
+export const GUEST_TASTE_MONTHLY_TURNS = 30;
 export const GUEST_CAP_TZ = "America/Denver";
 export const GUEST_CAP_CTA_URL = "/me.html#pdx-me-membership";
 export const GUEST_CAP_CTA_LABEL = "Join the People";
@@ -228,4 +228,24 @@ export function guestTasteMeta(ev) {
     ctaUrl: tier.ctaUrl,
     ctaLabel: tier.ctaLabel,
   };
+}
+
+// Colt, Jan 1 2027 (item 16): only a real model answer to the visitor's own
+// question spends a guest reply. Scripted tour narration, filler
+// acknowledgments ("Sure, one moment.") and system lines never count, even if
+// the microphone picked them up and sent them as if the visitor said them.
+const NON_QUESTION_LINES = [
+  /^explore the record\b/,
+  /^ballot and location\b/,
+  /^sure,? one moment\b/,
+  /^okay,? let me check on that\b/,
+  /^got it,? give me a second\b/,
+  /^alright,? looking into that\b/,
+  /^listening\b/,
+  /^compass\b.*\b(tour|tutorial)\b/,
+];
+export function isCountableGuestQuestion(text) {
+  const t = String(text || "").toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, " ").trim();
+  if (!t) return false;
+  return !NON_QUESTION_LINES.some((re) => re.test(t));
 }

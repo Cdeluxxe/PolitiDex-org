@@ -26,6 +26,8 @@ import {
 } from "./compass-entity-resolver.mjs";
 import ISSUE_KEYS_FIX6 from "../../db/issue-keys.json" with { type: "json" };
 import SHARE_INDEX_FIX6 from "../../db/share-index.json" with { type: "json" };
+import SHARE_STANCES_RANK from "../../db/share-stances.json" with { type: "json" };
+import { COMPASS_WVA_VIEW as WVA_RANK_VIEW } from "./compass-wva-store.mjs";
 
 export const COMPASS_PAGE_NAV_FIND = "/find";
 export const COMPASS_PAGE_NAV_SUNLIGHT = "/sunlight";
@@ -169,9 +171,32 @@ function personCandidates(text) {
   return out;
 }
 
+// A one-word surname only names a person when the sentence really refers to
+// that person. A common noun that happens to be a surname ("public lands" ->
+// Marilyn Lands, "the parks") is not a name unless a title comes before it or
+// the whole request is just the name.
+const COMMON_NOUN_SURNAMES = new Set([
+  ...COMMON_WORD_SURNAMES,
+  "lands", "land", "park", "parks", "fields", "rivers", "waters", "woods", "forest",
+  "forests", "hills", "banks", "brooks", "lane", "lanes", "church", "bridges", "powers",
+]);
+function bareNameRequest(text, phrase) {
+  const words = normalizeEntityText(text).split(" ").filter(Boolean)
+    .filter((w) => !STOP.has(w) && !EXPLICIT_TITLES.has(w) && !/^(please|thanks|thank|hey|hi|hello|ok|okay)$/.test(w));
+  const pw = String(phrase || "").split(" ").filter(Boolean);
+  return words.length > 0 && words.length <= pw.length + 1 && pw.every((w) => words.includes(w));
+}
+function singleTokenIsPersonReference(c, text) {
+  if (c.len !== 1 || c.hasTitle) return true;
+  const tok = String(c.phrase || "").split(" ").pop();
+  if (!COMMON_NOUN_SURNAMES.has(tok)) return true;
+  return bareNameRequest(text, tok);
+}
+
 function findPerson(text, index) {
   const hits = [];
   for (const c of personCandidates(text)) {
+    if (!singleTokenIsPersonReference(c, text)) continue;
     const r = resolveCompassPerson(c.phrase, index);
     if (r.status === "one" && r.person) hits.push({ ...c, person: r.person });
     else if (r.status === "many" && c.len >= 1 && hits.length === 0 && c.len >= 2) return { many: true };
@@ -396,6 +421,213 @@ function resolveIssueFileKey(phrase) {
   return best ? best.key : null;
 }
 
+// ── Issue + place discovery (Colt, Jan 1 2027 Compass test) ─────────────────
+// "I want to see in the state of Utah what politicians are most aligned with
+// protecting public lands." asks which politicians in a state line up with an
+// issue. It opens that issue's page, filtered to the state, with the
+// politicians who support it listed first.
+const US_STATES = [
+  ["alabama", "AL"], ["alaska", "AK"], ["arizona", "AZ"], ["arkansas", "AR"], ["california", "CA"],
+  ["colorado", "CO"], ["connecticut", "CT"], ["delaware", "DE"], ["florida", "FL"], ["georgia", "GA"],
+  ["hawaii", "HI"], ["idaho", "ID"], ["illinois", "IL"], ["indiana", "IN"], ["iowa", "IA"],
+  ["kansas", "KS"], ["kentucky", "KY"], ["louisiana", "LA"], ["maine", "ME"], ["maryland", "MD"],
+  ["massachusetts", "MA"], ["michigan", "MI"], ["minnesota", "MN"], ["mississippi", "MS"], ["missouri", "MO"],
+  ["montana", "MT"], ["nebraska", "NE"], ["nevada", "NV"], ["new hampshire", "NH"], ["new jersey", "NJ"],
+  ["new mexico", "NM"], ["new york", "NY"], ["north carolina", "NC"], ["north dakota", "ND"], ["ohio", "OH"],
+  ["oklahoma", "OK"], ["oregon", "OR"], ["pennsylvania", "PA"], ["rhode island", "RI"], ["south carolina", "SC"],
+  ["south dakota", "SD"], ["tennessee", "TN"], ["texas", "TX"], ["utah", "UT"], ["vermont", "VT"],
+  ["virginia", "VA"], ["washington", "WA"], ["west virginia", "WV"], ["wisconsin", "WI"], ["wyoming", "WY"],
+];
+
+const DISCOVERY_PEOPLE_RE =
+  /\b(politicians?|lawmakers?|legislators?|officials?|representatives?|senators?|candidates?|members of congress|congress(?:wo)?m[ae]n|reps|leaders|delegations?)\b|\bwho\b/;
+const DISCOVERY_RANK_RE =
+  /\b(align\w*|support\w*|backs?|backed|favor\w*|champions?|best|most|top|strongest|stands? (?:up )?for|protect\w*|defend\w*|for|against|oppos\w*|believ\w*)\b/;
+
+function stateInText(t) {
+  // Longest names first so "west virginia" is not read as "virginia".
+  const sorted = US_STATES.slice().sort((a, b) => b[0].length - a[0].length);
+  for (const [name, code] of sorted) {
+    const re = new RegExp("\\b(?:state of |in |from )" + name + "\\b|\\b" + name + "(?:'s)?\\s+(?:politicians?|lawmakers?|legislators?|senators?|representatives?|officials?|candidates?|delegation|reps)\\b");
+    if (re.test(t)) return { name, code };
+  }
+  return null;
+}
+
+const ISSUE_DISCOVERY_ALIASES = [
+  [/\bgovernment\s+transparency\b|\btransparen\w*\b(?!.*\b(?:price|prices|hospital|health)\b)/, "gov_transparency"],
+  [/\bprotect\w*\s+(?:our\s+|the\s+)?(?:public\s+)?lands?\b|\bpublic\s+lands?\b(?!.*\b(?:sell|sale|transfer|energy|drill|mining)\b)/, "lands_preserve"],
+  [/\bkeep\w*\s+public\s+lands?\s+public\b/, "lands_keep_public"],
+];
+
+function discoveryIssueKey(t) {
+  for (const [re, key] of ISSUE_DISCOVERY_ALIASES) if (re.test(t) && ISSUE_FILE_KEYS.has(key)) return key;
+  // Try the words after the alignment / support verb, then the whole sentence.
+  const m = /\b(?:aligned with|aligns with|align with|support\w*|back\w*|favor\w*|champion\w*|protect\w*|for|against|oppos\w*)\s+(?:the\s+)?(.+)$/.exec(t);
+  const tries = [];
+  if (m) tries.push(m[1]);
+  tries.push(t);
+  for (const phrase of tries) {
+    const cleaned = phrase
+      .replace(/\b(?:in|from)?\s*(?:the\s+)?state of\b/g, " ")
+      .replace(/\b(?:politicians?|lawmakers?|legislators?)\b/g, " ")
+      .replace(/\s+/g, " ").trim();
+    const k = resolveIssueFileKey(cleaned);
+    if (k) return k;
+    const k2 = resolveIssueFileKey(phrase);
+    if (k2) return k2;
+  }
+  // Keyword containment: longest multi-word keyword found in the sentence.
+  const kws = ISSUE_KEYS_FIX6.keywords || {};
+  let best = null;
+  for (const key of Object.keys(kws)) {
+    if (!ISSUE_FILE_KEYS.has(key)) continue;
+    for (const w of kws[key] || []) {
+      const kw = issueFileNorm(w);
+      if (!kw || kw.split(" ").length < 2) continue;
+      if (new RegExp("\\b" + kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b").test(t) && (!best || kw.length > best.len)) best = { key, len: kw.length };
+    }
+  }
+  return best ? best.key : null;
+}
+
+export function resolveCompassIssueDiscoveryTurn(text, index = defaultCompassEntityIndex()) {
+  const raw = String(text || "").trim();
+  if (!raw || raw.length > 300) return null;
+  const t = issueFileNorm(raw);
+  if (!DISCOVERY_PEOPLE_RE.test(t) || !DISCOVERY_RANK_RE.test(t)) return null;
+  if (/\b(compare|versus|vs|side by side|my reps?|my representatives?)\b/.test(t)) return null;
+  // A named politician makes it a question about that person.
+  const found = findPerson(raw, index);
+  if (found && found.person && (found.len >= 2 || found.hasTitle)) return null;
+  const state = stateInText(t);
+  const key = discoveryIssueKey(t);
+  if (!key) return null;
+  // Without a state, only ranking questions ("which politicians support X") qualify.
+  if (!state && !/\b(which|what|who)\b/.test(t)) return null;
+  const label = compassIssueFileLabel(key);
+  const route = "/i/" + key + (state ? "?state=" + state.code : "");
+  const where = state ? " in " + state.name.replace(/(^|\s)\w/g, (c) => c.toUpperCase()) : "";
+  const reply = "Opening the " + label + " issue page" + (state ? ", filtered to" + where.replace(/^ in/, "") : "") +
+    ", with the politicians" + where + " who support it listed first.";
+  return {
+    ...baseTurn(reply, {
+      navigate: { route, label: label + " · Issue File" + (state ? " · " + state.code : "") },
+      page_nav: { kind: "issue", topic: key, collapse: true, ...(state ? { state: state.code } : {}) },
+    }),
+    active_topic_key: key,
+    entity_jump: { status: "match", kind: "issue_file", topic: key, route },
+    page_nav: { kind: "issue", topic: key, ...(state ? { state: state.code } : {}) },
+  };
+}
+
+
+// Rank politicians in a state on an issue from PolitiDex records only
+// (Colt, Jan 1 2027, item 18). Stances come from db/share-stances.json and the
+// Word vs Action match on that topic from the Compass WVA view. Nothing is
+// invented: a politician with no topic score is listed as having no scored
+// record on the topic, never given a number.
+const RANK_FOLLOWUP_RE = /\b(says? they support|support it|backs? it up|back it up|aligns? the most|who aligns|backs it|it up the most)\b/;
+
+function rankStatePeople(stateCode, key) {
+  const people = (SHARE_INDEX_FIX6 && SHARE_INDEX_FIX6.people) || {};
+  const stances = (SHARE_STANCES_RANK && SHARE_STANCES_RANK.stances) || {};
+  const wva = (WVA_RANK_VIEW && WVA_RANK_VIEW.people) || {};
+  const rows = [];
+  for (const pid of Object.keys(people)) {
+    const p = people[pid];
+    if (!p || String(p.s || "") !== stateCodeName(stateCode)) continue;
+    const st = stances[pid + "|" + key];
+    if (!st) continue;
+    const topic = wva[pid] && wva[pid].topics && wva[pid].topics[key];
+    rows.push({
+      pid,
+      name: String(p.n || pid),
+      office: String(p.o || ""),
+      dir: String(st.w || ""),
+      pct: Array.isArray(topic) && Number.isFinite(Number(topic[0])) ? Number(topic[0]) : null,
+      n: Array.isArray(topic) ? Number(topic[1]) || 0 : 0,
+    });
+  }
+  return rows;
+}
+function stateCodeName(code) {
+  const hit = US_STATES.find((s) => s[1] === code);
+  return hit ? hit[0].replace(/(^|\s)\w/g, (c) => c.toUpperCase()) : code;
+}
+function lastUserContext(history) {
+  const h = Array.isArray(history) ? history : [];
+  for (let i = h.length - 1; i >= 0; i--) {
+    const m = h[i];
+    if (m && m.role === "user" && typeof m.content === "string") {
+      const t = issueFileNorm(m.content);
+      const state = stateInText(t);
+      const key = discoveryIssueKey(t);
+      if (state || key) return { state, key };
+    }
+  }
+  return { state: null, key: null };
+}
+
+export function resolveCompassStateIssueRankingTurn(text, history = []) {
+  const raw = String(text || "").trim();
+  if (!raw || raw.length > 400) return null;
+  const t = issueFileNorm(raw);
+  let state = stateInText(t);
+  let key = discoveryIssueKey(t);
+  const people = DISCOVERY_PEOPLE_RE.test(t);
+  const followup = !state && !key && RANK_FOLLOWUP_RE.test(t) && /\b(who|which)\b/.test(t);
+  if (followup) {
+    const ctx = lastUserContext(history);
+    state = ctx.state;
+    key = ctx.key;
+    if (!state || !key) return null;
+  } else {
+    if (!people || !DISCOVERY_RANK_RE.test(t)) return null;
+    if (!state || !key) return null;
+    if (/\b(compare|versus|vs|side by side|my reps?|my representatives?)\b/.test(t)) return null;
+  }
+  const rows = rankStatePeople(state.code, key);
+  const label = compassIssueFileLabel(key);
+  const where = state.name.replace(/(^|\s)\w/g, (c) => c.toUpperCase());
+  const route = "/i/" + key + "?state=" + state.code;
+  if (!rows.length) {
+    return {
+      ...baseTurn("PolitiDex has no published " + label + " stances for politicians in " + where + " yet. Here is the " + label + " issue page.", {
+        navigate: { route, label: label + " · Issue File · " + state.code },
+        page_nav: { kind: "issue", topic: key, collapse: true, state: state.code },
+      }),
+      active_topic_key: key,
+    };
+  }
+  const supporters = rows.filter((r) => r.dir === "support");
+  const scored = supporters.filter((r) => r.pct != null).sort((a, b) => b.pct - a.pct || b.n - a.n || a.name.localeCompare(b.name));
+  const unscored = supporters.filter((r) => r.pct == null).sort((a, b) => a.name.localeCompare(b.name));
+  const others = rows.filter((r) => r.dir !== "support");
+  const link = (r) => "[" + r.name + "](/p/" + r.pid + ")";
+  const parts = [];
+  parts.push("From PolitiDex records, " + supporters.length + " politician" + (supporters.length === 1 ? "" : "s") + " in " + where + " say they support " + label + ".");
+  if (scored.length) {
+    parts.push("Ranked by how well their record backs it up on this topic (Word vs Action match): " +
+      scored.slice(0, 5).map((r) => link(r) + " (" + r.pct + "% match, " + r.n + " item" + (r.n === 1 ? "" : "s") + ")").join("; ") + ".");
+  } else {
+    parts.push("None of them has a scored Word vs Action record on this topic yet, so I can't rank who backs it up most.");
+  }
+  if (unscored.length) {
+    const show = unscored.slice(0, 8).map(link).join(", ");
+    parts.push("Say they support it, but have no scored record on this topic yet: " + show + (unscored.length > 8 ? ", and " + (unscored.length - 8) + " more" : "") + ".");
+  }
+  if (others.length) {
+    parts.push(others.length + " more in " + where + " have a mixed or other published position on it.");
+  }
+  parts.push("Full list: [" + label + " in " + where + "](" + route + ").");
+  return {
+    ...baseTurn(parts.join(" "), {}),
+    active_topic_key: key,
+    site_ranking: { state: state.code, topic: key, supporters: supporters.length, scored: scored.length },
+  };
+}
+
 export function resolveCompassIssueFileNavigation(text) {
   const raw = String(text || "").trim();
   if (!raw || raw.length > 240) return null;
@@ -549,6 +781,9 @@ export function resolveCompassWvaTierTurn(text, pageManifest = null, index = def
   const found = findPerson(raw, index);
   if (found && found.many) return null;
   if (found && found.person) { pid = found.person.pid; name = found.person.name || found.phrase; }
+  // A question about several politicians ("which politicians", "Utah reps") is
+  // not about whoever's profile happens to be open.
+  if (!pid && (/\b(politicians|lawmakers|legislators|officials|candidates|senators|representatives|reps)\b/.test(t) || stateInText(t))) return null;
   if (!pid) {
     pid = profilePidFromManifest(pageManifest);
     if (pid) {

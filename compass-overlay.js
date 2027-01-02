@@ -717,9 +717,10 @@
   function syncCompassMinimizedActivity() {
     if (!ui || !ui.root) return;
     try { ensureCompassAlertBits(); } catch (e) {}
-    var closed = compassDrawerClosed();
+    var closed = compassDrawerClosed() || (typeof compassSheetIsMinimized === 'function' && compassSheetIsMinimized() && !(ui.chat && ui.chat.hidden));
     var working = !!(compassTurnPending && closed && state === 'thinking');
     var unread = !!(compassUnreadReply && closed && !working);
+    try { syncMinimizedBarBadge(unread); } catch (eBadge) {}
     ui.root.setAttribute('data-compass-working', working ? 'true' : 'false');
     ui.root.setAttribute('data-compass-unread', unread ? 'true' : 'false');
     if (ui.orb) {
@@ -749,6 +750,21 @@
     } catch (e) {}
   }
 
+  function syncMinimizedBarBadge(unread) {
+    if (!ui || !ui.chat) return;
+    var badge = ui.chat.querySelector('.pdx-co-sheet-badge');
+    if (!badge) {
+      badge = doc.createElement('span');
+      badge.className = 'pdx-co-sheet-badge';
+      badge.setAttribute('aria-hidden', 'true');
+      badge.textContent = '!';
+      badge.hidden = true;
+      ui.chat.appendChild(badge);
+    }
+    badge.hidden = !(unread && compassSheetIsMinimized());
+    ui.chat.classList.toggle('pdx-co-sheet-unread', !badge.hidden);
+  }
+
   function markCompassTurnStarted() {
     compassTurnPending = true;
     compassUnreadReply = false;
@@ -758,7 +774,7 @@
   function markCompassTurnFinished(hasReply) {
     var wasPending = compassTurnPending;
     compassTurnPending = false;
-    if (wasPending && hasReply && compassDrawerClosed()) compassUnreadReply = true;
+    if (wasPending && hasReply && (compassDrawerClosed() || compassSheetIsMinimized())) compassUnreadReply = true;
     syncCompassMinimizedActivity();
   }
 
@@ -769,7 +785,21 @@
     try {
       if (!reply) return;
       compassTurnPending = false;
-      if (compassDrawerClosed()) compassUnreadReply = true;
+      if (compassDrawerClosed() || compassSheetIsMinimized()) compassUnreadReply = true;
+      syncCompassMinimizedActivity();
+    } catch (e) {}
+  }
+
+  // Colt, Jan 1 2027 second video: a reply or system message (like the guest
+  // limit) that arrives while the panel is minimized shows a red badge on the
+  // minimized bar / Compass button.
+  function noteMinimizedArrival(text) {
+    try {
+      if (!text) return;
+      var minimized = compassDrawerClosed() || (typeof compassSheetIsMinimized === 'function' && compassSheetIsMinimized());
+      if (!minimized) return;
+      compassTurnPending = false;
+      compassUnreadReply = true;
       syncCompassMinimizedActivity();
     } catch (e) {}
   }
@@ -943,13 +973,15 @@
       '</section>' +
       '<section class="pdx-co-card pdx-co-chat" role="dialog" aria-modal="false" aria-label="Talk with Compass" data-view="chat" hidden>' +
         '<span class="pdx-co-head-watermark" aria-hidden="true">' + compassWatermarkSvg() + '</span>' +
+        '<button type="button" class="pdx-co-sheet-handle" data-co="sheet-handle" aria-label="Minimize Compass to the bottom panel" aria-expanded="true"><span aria-hidden="true"></span></button>' +
         '<div class="pdx-co-card-head">' +
           '<span class="pdx-co-head-emblem" aria-hidden="true"><picture><source srcset="/assets/compass-truth-north.webp" type="image/webp" /><img src="/assets/compass-truth-north.png" alt="" width="28" height="28" decoding="async" draggable="false" /></picture></span>' +
           '<span class="pdx-co-badge pdx-co-wordmark">Compass</span>' +
           '<span id="pdx-co-jarvis-wave" class="pdx-co-jarvis-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>' +
           '<div class="pdx-co-head-actions">' +
-            '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-wt-toggle" data-co="walkthroughs" aria-expanded="false" title="Tutorial: guided walkthroughs of PolitiDex" aria-label="Tutorial">Tutorial</button>' +
-            '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-profile-toggle" data-co="profile" aria-pressed="false" title="Open Compass Profile">Profile</button>' +
+            '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-wt-toggle" data-co="walkthroughs" role="tab" aria-selected="false" aria-expanded="false" title="Tutorial: guided walkthroughs of PolitiDex" aria-label="Tutorial">Tutorial</button>' +
+            '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-chat-tab" data-co="chat-view" role="tab" aria-selected="true" title="Chat with Compass">Chat</button>' +
+            '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-profile-toggle" data-co="profile" role="tab" aria-selected="false" title="Open Compass Profile">Profile</button>' +
             '<button type="button" class="pdx-co-x" data-co="quiet" aria-label="Close conversation">&times;</button>' +
           '</div>' +
         '</div>' +
@@ -998,7 +1030,7 @@
           '<div class="pdx-co-livebar">' +
             '<span class="pdx-co-status" aria-live="polite">Ready</span>' +
             '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-voice-stop" data-co="voice-stop" hidden>&#9632; Stop voice</button>' +
-            '<button type="button" class="pdx-co-btn pdx-co-minimize" data-co="dock-side" title="Minimize Compass: park it on the side edge until you tap it" aria-label="Minimize Compass"><span class="pdx-co-minimize-ico" aria-hidden="true">&#x2015;</span><span>Minimize</span></button>' +
+            '<button type="button" class="pdx-co-btn pdx-co-minimize" data-co="dock-side" title="Minimize Compass to the bottom panel" aria-label="Minimize Compass" aria-expanded="true"><span class="pdx-co-minimize-ico" aria-hidden="true">&#x2015;</span><span class="pdx-co-minimize-label">Minimize</span></button>' +
             '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-playback" data-co="playback-pause" aria-pressed="false" aria-label="Pause Compass speaking" title="Pause: pause what Compass is saying (tap again to resume)"><span class="pdx-co-playback-ico" aria-hidden="true"></span><span class="pdx-co-playback-label">Pause</span></button>' +
             '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-chat-pause" data-co="pause" aria-pressed="false" aria-label="End Compass session" title="End session: stop Compass speaking and listening until you start it again"><span class="pdx-co-conn-ico" aria-hidden="true"></span><span class="pdx-co-conn-label">End session</span></button>' +
             '<button type="button" class="pdx-co-settings-link pdx-co-settings-btn" data-co="profile">Compass Profile</button>' +
@@ -1018,9 +1050,13 @@
             '</div>' +
           '</div>' +
           '<div class="pdx-co-profile-card">' +
-            '<div class="pdx-co-profile-row-head"><span>Monthly AI Allowance</span><span class="pdx-co-profile-quota-txt"></span></div>' +
+            '<div class="pdx-co-profile-row-head"><span>Compass allowance</span><span class="pdx-co-profile-quota-txt"></span></div>' +
             '<div class="pdx-co-quota-track" aria-hidden="true"><div class="pdx-co-quota-fill pdx-co-profile-quota-fill"></div></div>' +
+            '<p class="pdx-co-profile-status pdx-co-profile-quota-status" role="status"></p>' +
+            '<details class="pdx-co-profile-details"><summary>See details</summary>' +
+            '<p class="pdx-co-profile-hint pdx-co-profile-quota-detail"></p>' +
             '<p class="pdx-co-profile-hint">Member allowance: $4/yr (~$0.33/mo). If reached, manual browsing stays 100% open.</p>' +
+            '</details>' +
           '</div>' +
           '<div class="pdx-co-profile-card">' +
             '<span class="pdx-co-profile-label">Movement &amp; Presence</span>' +
@@ -1553,6 +1589,7 @@
     }
     markChatSessionOpen(true);
     markCompassMinimized(false);
+    if (compassSheetMinimized) setCompassSheetMinimized(false);
     ensureController();
     if (opts.focus && !isMobileLayout()) { try { ui.input.focus({ preventScroll: true }); } catch (e) { try { ui.input.focus(); } catch (e2) {} } }
     if (opts.mic) toggleMic();
@@ -1725,13 +1762,10 @@
     try { if (typeof pauseRecognitionForSpeech === 'function') pauseRecognitionForSpeech(); } catch (e) {}
   }
 
+  // Colt, Jan 1 2027: minimizing Compass (bottom panel / side dock) must not
+  // silence it. Speech stops only on Stop voice, a new prompt, or closing
+  // Compass, so the minimized panel is not treated as a muted state.
   function isCompassMinimizedState() {
-    try {
-      if (compassMinimized()) return true;
-      var s = readSettings();
-      if (s && s.roamingMode === 'dock') return true;
-      if (ui && ui.root && ui.root.getAttribute('data-roam-mode') === 'dock') return true;
-    } catch (e) {}
     return false;
   }
 
@@ -2674,7 +2708,7 @@
       : '';
     body.textContent = isAccount
       ? usedLine + 'PolitiDex is free to browse, always. Membership gives you the full Compass AI allowance.'
-      : usedLine + 'PolitiDex is free to browse, always. Joining the People is free too, and it unlocks a bigger daily and monthly Compass allowance.';
+      : usedLine + 'You are using Compass as a guest. PolitiDex is free to browse, always. Sign in by joining the People (free) to unlock more daily and monthly Compass replies.';
     card.appendChild(title);
     card.appendChild(body);
     var reset = guestCapResetText(meta.resetAt);
@@ -2708,6 +2742,26 @@
   }
 
   function handleResult(res, spoken) {
+    // Guest allowance display (Colt, Jan 1 2027, item 16): only the server's
+    // count of real answers is shown. Tour lines, fillers and system messages
+    // never move it, because the server does not count them.
+    try {
+      var taste = res && (res.guest_taste || res.account_taste);
+      if (taste && taste.daily) {
+        knownTaste = { scope: taste.scope || 'guest', used: Number(taste.daily.used) || 0, limit: Number(taste.daily.limit) || 0 };
+        try { paintProfileView(); } catch (eT) {}
+      }
+      if (res && (res.guest_capped || res.account_capped) && res.guest_cap) {
+        knownTaste = { scope: res.scope === 'account' ? 'account' : 'guest', used: Number(res.guest_cap.limit) || 0, limit: Number(res.guest_cap.limit) || 0 };
+      }
+    } catch (eTaste) {}
+    // Recorded-mic turns (Android) come back with the transcript: a yes/no to
+    // the issue-page offer is handled here without using the AI reply.
+    if (res && spoken && res.transcript && pendingIssueOffer && !res.interrupted && handleIssueOfferAnswer(res.transcript, true)) {
+      stopTurnAck();
+      finishCompassTurnForResult(res);
+      return;
+    }
     if (res && res.transcript && !res.interrupted && isWelcomeTourRequest(res.transcript)) {
       stopTurnAck();
       requestWelcomeTour(res.transcript);
@@ -2740,7 +2794,8 @@
       renderGuestCapCard(res);
       setState('idle');
       if (voiceLoop && !micMuted()) { try { syncDockControls(); } catch (e) {} }
-      speakTurnMessage(spokenCapMessage(res), spoken);
+      speakCapMessageLocally(spokenCapMessage(res), spoken);
+      noteMinimizedArrival(res.reply || spokenCapMessage(res));
       finishCompassTurnForResult(res);
       return;
     }
@@ -2768,6 +2823,8 @@
       pendingGuidedAnswer = null;
       if (pendingGuidedAnswerTimer) { clearTimeout(pendingGuidedAnswerTimer); pendingGuidedAnswerTimer = null; }
     }
+    try { handleCompassStanceDraft(res); } catch (eDraft) {}
+    try { addIssueOfferToReply(res); } catch (eOffer) {}
     if (res.reply) {
       appendMessage('compass', res.reply);
       if (keepCompact) setGlimpse('Compass: ' + res.reply, 'reply');
@@ -3635,6 +3692,7 @@
   function sendText(text) {
     text = String(text || '').trim();
     if (!text) return;
+    if (handleIssueOfferAnswer(text, false)) { if (ui && ui.input) { ui.input.value = ''; autoGrowInput(); } return; }
     claimTurnSeq++;
     if (isWelcomeTourRequest(text)) { requestWelcomeTour(text); return; }
     if (tryHandsFreeCursorCommand(text, false)) {
@@ -3743,7 +3801,8 @@
      Tap Talk → Compass listens (browser SpeechRecognition when available, so the
      words go to the AI as text — the same reliable path as typing). After the
      reply is spoken, listening restarts automatically until Stop / close / typing. */
-  var VOICE_SILENCE_DEBOUNCE_MS = 2000;
+  // Raised from 2s to 2.8s (Colt, Jan 1 2027): natural pauses mid-answer must not end the turn.
+  var VOICE_SILENCE_DEBOUNCE_MS = 2800;
   // Fix 7 echo/7s: when the mic is open and Compass is not guiding a tour or
   // direction, give the visitor 7 seconds of silence to think and speak.
   var VOICE_LISTEN_WINDOW_MS = 7000;
@@ -3810,7 +3869,8 @@
       // speaking. Once they have spoken, keep the established ~2s end-of-
       // utterance silence so a finished sentence is not held for 7s.
       var wait = debounceMs > VOICE_SILENCE_DEBOUNCE_MS ? VOICE_SILENCE_DEBOUNCE_MS : debounceMs;
-      timer = setTimeout(function () { flush(); }, wait);
+      timer = setTimeout(function () { hideAutoSendCountdown(); flush(); }, wait);
+      try { showAutoSendCountdown(wait); } catch (e) {}
     }
     return {
       push: function (finalSeg, interimSeg) {
@@ -3912,9 +3972,17 @@
     }, 350);
   }
 
+  function isCompassOwnScriptedLine(text) {
+    var t = String(text || '').toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ').trim();
+    return /^(explore the record\b|ballot and location\b|sure,? one moment\b|okay,? let me check on that\b|got it,? give me a second\b|alright,? looking into that\b)/.test(t);
+  }
+
   function sendVoiceTranscript(text) {
     text = String(text || '').trim();
     if (!text || isNoiseFragment(text)) { afterSpokenReply(); return; }
+    // Echo of Compass's own tour narration or filler is not a question.
+    if (isCompassOwnScriptedLine(text)) { afterSpokenReply(); return; }
+    if (handleIssueOfferAnswer(text, true)) return;
     claimTurnSeq++;
     if (isWelcomeTourRequest(text)) { requestWelcomeTour(text); return; }
     if (tryHandsFreeCursorCommand(text, true)) {
@@ -4414,6 +4482,48 @@
     try { ensureDockControls(); placeDockControls(); } catch (e) {}
   }
 
+  // Colt, Jan 1 2027 Compass test: the mic cut him off mid-sentence after about
+  // 15 seconds. A recorded turn now ends only after a real pause of about
+  // 2.8 seconds of silence once speech was heard, or when the visitor taps.
+  // The length cap is a safety net well past a minute, not a sentence limit.
+  var RECORDED_SILENCE_STOP_MS = 2800;
+  var RECORDED_MAX_TURN_MS = 180000;
+  var RECORDED_NO_SPEECH_MS = 12000;
+  // Visible countdown before a voice turn auto-sends (Colt, Jan 1 2027, item 20).
+  var autoSendCountdownTimer = null;
+  function showAutoSendCountdown(totalMs) {
+    hideAutoSendCountdown();
+    if (!ui || !ui.root) return;
+    var el = ui.root.querySelector('.pdx-co-autosend');
+    if (!el) {
+      el = doc.createElement('div');
+      el.className = 'pdx-co-autosend';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      (ui.chat || ui.root).appendChild(el);
+    }
+    var ends = Date.now() + totalMs;
+    el.hidden = false;
+    var tick = function () {
+      var left = Math.max(0, ends - Date.now());
+      el.textContent = 'Sending in ' + (Math.ceil(left / 1000) || 1) + '… keep talking or tap the mic to send now';
+      if (left <= 0) hideAutoSendCountdown();
+    };
+    tick();
+    autoSendCountdownTimer = setInterval(tick, 250);
+  }
+  function hideAutoSendCountdown() {
+    if (autoSendCountdownTimer) { clearInterval(autoSendCountdownTimer); autoSendCountdownTimer = null; }
+    try { var el = ui && ui.root && ui.root.querySelector('.pdx-co-autosend'); if (el) el.hidden = true; } catch (e) {}
+  }
+
+  function recordedTurnShouldStop(heard, silentForMs, elapsedMs) {
+    if (elapsedMs >= RECORDED_MAX_TURN_MS) return 'max';
+    if (heard && silentForMs >= RECORDED_SILENCE_STOP_MS) return 'silence';
+    if (!heard && elapsedMs >= RECORDED_NO_SPEECH_MS) return 'no-speech';
+    return '';
+  }
+
   function monitorRecordedSpeech(stream, rec) {
     var started = Date.now(), heard = false, loudSamples = 0, lastSound = started;
     var AC = root.AudioContext || root.webkitAudioContext;
@@ -4432,6 +4542,7 @@
         }
       }
     } catch (e) { analyser = null; }
+    var countdownShownFor = 0;
     var timer = setInterval(function () {
       if (recorder !== rec || rec.state !== 'recording') { cleanupRecorderMonitor(); return; }
       var now = Date.now();
@@ -4451,12 +4562,22 @@
           } else loudSamples = 0;
         } catch (e) {}
       }
-      if ((heard && now - lastSound >= 2000) || now - started >= 15000) {
+      var silentFor = now - lastSound;
+      if (heard && silentFor >= 700 && silentFor < RECORDED_SILENCE_STOP_MS) {
+        if (!countdownShownFor || countdownShownFor !== lastSound) {
+          countdownShownFor = lastSound;
+          try { showAutoSendCountdown(RECORDED_SILENCE_STOP_MS - silentFor); } catch (eC) {}
+        }
+      } else if (!heard || silentFor < 700) {
+        if (countdownShownFor) { countdownShownFor = 0; hideAutoSendCountdown(); }
+      }
+      var stopReason = recordedTurnShouldStop(heard, now - lastSound, now - started);
+      if (stopReason === 'silence' || stopReason === 'max') {
         stopMic(analyzing && !heard);
         setMicMuted(true);
         if (state === 'idle' && ui && ui.chat.hidden) setGlimpse('Mic muted — tap the mic to talk again.', 'muted', 3000);
         syncDockControls();
-      } else if (analyzing && !heard && now - started >= 10000) {
+      } else if (analyzing && stopReason === 'no-speech') {
         stopMic(true);
         setMicMuted(true);
         if (ui && ui.chat.hidden) setGlimpse('No speech heard — tap the mic to talk again.', 'muted', 3500);
@@ -4642,6 +4763,59 @@
     });
     ui.log.appendChild(box);
     scrollLogToBottom();
+  }
+
+  // ── Offer the issue page when Compass suggests issue chips ──────────────
+  // Colt, Jan 1 2027: when Compass shows suggested issue chips, it also asks
+  // out loud whether to open that issue page, and a yes opens it.
+  var pendingIssueOffer = null;
+  var lastIssueOfferKey = '';
+  function issueOfferForResult(res) {
+    if (!res || typeof res !== 'object') return null;
+    if (resultHasNavigation(res)) return null;
+    if (compassDraftFromResult(res)) return null;
+    var list = Array.isArray(res.suggested_topics) ? res.suggested_topics : [];
+    var key = res.active_topic_key || '';
+    if (!key) {
+      for (var i = 0; i < list.length; i++) if (list[i] && list[i].topic_key) { key = list[i].topic_key; break; }
+    }
+    if (!key && !list.length) return null;
+    if (!key) return null;
+    if (!/^[a-z0-9_]{1,80}$/.test(String(key))) return null;
+    if (key === lastIssueOfferKey) return null;
+    return String(key);
+  }
+  function addIssueOfferToReply(res) {
+    var key = issueOfferForResult(res);
+    if (!key || typeof res.reply !== 'string') return;
+    var label = String(topicLabel(key) || key).replace(/^[^\p{L}\p{N}]+/u, '').trim();
+    var ask = "Sounds like you're interested in " + label + ". Want me to open that issue page?";
+    if (res.reply.indexOf('Want me to open that issue page?') === -1) res.reply = (res.reply.trim() + ' ' + ask).trim();
+    pendingIssueOffer = { key: key, label: label };
+    lastIssueOfferKey = key;
+  }
+  var ISSUE_OFFER_YES_RE = /^(?:yes|yeah|yep|yup|sure|ok|okay|please|yes please|go ahead|do it|open it|let's go|lets go|sounds good)\b/i;
+  var ISSUE_OFFER_NO_RE = /^(?:no|nope|nah|not now|no thanks|don't|do not)\b/i;
+  function handleIssueOfferAnswer(text, spoken) {
+    if (!pendingIssueOffer) return false;
+    var t = String(text || '').trim();
+    if (!t || t.length > 40) { pendingIssueOffer = null; return false; }
+    if (ISSUE_OFFER_NO_RE.test(t)) {
+      pendingIssueOffer = null;
+      appendMessage('user', t);
+      appendMessage('compass', "Okay, we can stay here.");
+      return true;
+    }
+    if (!ISSUE_OFFER_YES_RE.test(t)) { pendingIssueOffer = null; return false; }
+    var offer = pendingIssueOffer;
+    pendingIssueOffer = null;
+    appendMessage('user', t);
+    var line = 'Opening the ' + offer.label + ' issue page.';
+    appendMessage('compass', line);
+    try { speak(line, null); } catch (e) {}
+    collapseCompassPanelForPageNav();
+    scheduleCompassPageNavigation('/i/' + encodeURIComponent(offer.key), { spoken: !!spoken });
+    return true;
   }
 
   function renderParked(list) {
@@ -4908,6 +5082,9 @@
     tip.setAttribute('data-placement', placement);
     tip.style.left = Math.round(left) + 'px';
     tip.style.top = Math.round(top) + 'px';
+    // Grow out of the element being pointed at.
+    var ox = Math.max(0, Math.min(tw, (r.left + r.width / 2) - left));
+    tip.style.transformOrigin = Math.round(ox) + 'px ' + (placement === 'above' ? '100%' : '0%');
   }
 
   function clearPointAndTeach() {
@@ -5330,6 +5507,92 @@
     return null;
   }
 
+  // Colt, Jan 1 2027 second video: the walkthrough step bar covered the
+  // highlighted section's "See what's missing" button and could not be moved.
+  // It now sits where it does not cover the highlighted target or the buttons
+  // inside it, and press-and-drag moves it anywhere.
+  function walkthroughAvoidRects(targetEl) {
+    var rects = [];
+    if (!targetEl) return rects;
+    try { rects.push(targetEl.getBoundingClientRect()); } catch (e) {}
+    try {
+      var btns = targetEl.querySelectorAll('a, button, summary, [role="button"]');
+      for (var i = 0; i < btns.length && i < 40; i++) {
+        var r = btns[i].getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) rects.push(r);
+      }
+    } catch (e2) {}
+    return rects;
+  }
+  function placeWalkthroughBar(bar, targetEl) {
+    if (!bar) return;
+    var vw = root.innerWidth || 390, vh = root.innerHeight || 800;
+    var bw = bar.offsetWidth || 300, bh = bar.offsetHeight || 90;
+    var avoid = walkthroughAvoidRects(targetEl);
+    var margin = 8;
+    var cands = [
+      { left: (vw - bw) / 2, top: vh - bh - 12 },
+      { left: (vw - bw) / 2, top: margin + 56 },
+      { left: (vw - bw) / 2, top: (vh - bh) / 2 }
+    ];
+    if (targetEl) {
+      var t = avoid[0];
+      cands.unshift({ left: (vw - bw) / 2, top: t.top - bh - 10 });
+      cands.unshift({ left: (vw - bw) / 2, top: t.bottom + 10 });
+    }
+    var best = null, bestScore = Infinity;
+    for (var i = 0; i < cands.length; i++) {
+      var c = {
+        left: Math.max(margin, Math.min(vw - bw - margin, cands[i].left)),
+        top: Math.max(margin, Math.min(vh - bh - margin, cands[i].top))
+      };
+      var score = i;
+      for (var j = 0; j < avoid.length; j++) {
+        var a = avoid[j];
+        var ox = Math.max(0, Math.min(c.left + bw, a.right) - Math.max(c.left, a.left));
+        var oy = Math.max(0, Math.min(c.top + bh, a.bottom) - Math.max(c.top, a.top));
+        score += ox * oy * (j === 0 ? 2 : 20);
+      }
+      if (score < bestScore) { bestScore = score; best = c; }
+    }
+    if (!best) return;
+    bar.style.left = Math.round(best.left) + 'px';
+    bar.style.top = Math.round(best.top) + 'px';
+    bar.style.bottom = 'auto';
+    bar.style.transform = 'none';
+  }
+  function makeWalkthroughBarDraggable(bar) {
+    if (!bar || bar.getAttribute('data-drag') === '1') return;
+    bar.setAttribute('data-drag', '1');
+    bar.style.touchAction = 'none';
+    var sx = 0, sy = 0, ox = 0, oy = 0, active = false, moved = false;
+    bar.addEventListener('pointerdown', function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest('button, a')) return;
+      active = true; moved = false;
+      sx = ev.clientX; sy = ev.clientY;
+      var r = bar.getBoundingClientRect();
+      ox = r.left; oy = r.top;
+      try { bar.setPointerCapture(ev.pointerId); } catch (e) {}
+    });
+    bar.addEventListener('pointermove', function (ev) {
+      if (!active) return;
+      var dx = ev.clientX - sx, dy = ev.clientY - sy;
+      if (!moved && Math.abs(dx) + Math.abs(dy) < 5) return;
+      moved = true;
+      bar.setAttribute('data-user-moved', '1');
+      var vw = root.innerWidth || 390, vh = root.innerHeight || 800;
+      var left = Math.max(4, Math.min(vw - bar.offsetWidth - 4, ox + dx));
+      var top = Math.max(4, Math.min(vh - bar.offsetHeight - 4, oy + dy));
+      bar.style.left = Math.round(left) + 'px';
+      bar.style.top = Math.round(top) + 'px';
+      bar.style.bottom = 'auto';
+      bar.style.transform = 'none';
+    });
+    function end() { active = false; }
+    bar.addEventListener('pointerup', end);
+    bar.addEventListener('pointercancel', end);
+  }
+
   function mountWalkthroughBar(wt, stepIndex, step, targetEl) {
     removeWalkthroughBar();
     var bar = doc.createElement('div');
@@ -5406,6 +5669,9 @@
 
     bar.appendChild(actions);
     doc.body.appendChild(bar);
+    placeWalkthroughBar(bar, targetEl);
+    makeWalkthroughBarDraggable(bar);
+    setTimeout(function () { if (bar.isConnected && !bar.getAttribute('data-user-moved')) placeWalkthroughBar(bar, targetEl); }, 350);
 
     var onTargetClick = null;
     if (targetEl) {
@@ -6178,7 +6444,6 @@
     var nextMode = mode === 'dock' ? 'dock' : 'roam';
     writeSettings({ roamingMode: nextMode });
     if (nextMode === 'dock') {
-      stopSpeaking();
       cancelIntro(true);
       cancelWalkthrough();
       clearFocusEasing();
@@ -6208,16 +6473,33 @@
     }
   }
 
+  function syncCompassTabs() {
+    if (!ui || !ui.chat) return;
+    var isProfile = ui.chat.getAttribute('data-view') === 'profile';
+    var tutorialOpen = !!(ui.wtPicker && !ui.wtPicker.hidden);
+    var chatTab = ui.root.querySelector('.pdx-co-chat-tab');
+    var set = function (btn, on) {
+      if (!btn) return;
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      btn.classList.toggle('is-active-tab', !!on);
+    };
+    set(chatTab, !isProfile && !tutorialOpen);
+    set(ui.profileToggle, isProfile && !tutorialOpen);
+    set(ui.wtToggle, tutorialOpen);
+    if (ui.profileToggle) {
+      ui.profileToggle.textContent = 'Profile';
+      ui.profileToggle.setAttribute('aria-pressed', isProfile ? 'true' : 'false');
+    }
+  }
+
   function setDrawerView(view) {
     if (!ui || !ui.chat) return;
     var isProfile = view === 'profile';
     ui.chat.setAttribute('data-view', isProfile ? 'profile' : 'chat');
     if (ui.chatBody) ui.chatBody.hidden = isProfile;
     if (ui.profile) ui.profile.hidden = !isProfile;
-    if (ui.profileToggle) {
-      ui.profileToggle.setAttribute('aria-pressed', isProfile ? 'true' : 'false');
-      ui.profileToggle.textContent = isProfile ? 'Chat' : 'Profile';
-    }
+    // Stable tab row (Colt, Jan 1 2027): labels never swap; the active tab is highlighted.
+    syncCompassTabs();
     if (isProfile) paintProfileView();
   }
 
@@ -6225,9 +6507,20 @@
     if (!ui || !ui.profile) return;
     var s = readSettings();
     var b = budgetStats();
-    if (ui.profileQuotaTxt) {
-      ui.profileQuotaTxt.textContent = '$' + b.spent.toFixed(2) + ' / $' + b.cap.toFixed(2) + ' (' + b.turns + ' turns)';
-    }
+    var left = Math.max(0, 100 - b.pct);
+    var capped = !!knownCappedScope;
+    if (capped) left = 0;
+    var tasteMeter = !!(knownTaste && knownTaste.limit > 0);
+    if (tasteMeter) left = capped ? 0 : Math.max(0, Math.round(((knownTaste.limit - knownTaste.used) / knownTaste.limit) * 100));
+    var status = left <= 0 ? 'Used up for today' : left <= 25 ? 'Getting close' : 'Plenty left';
+    if (ui.profileQuotaTxt) ui.profileQuotaTxt.textContent = left + '% left';
+    var statusEl = ui.profile.querySelector('.pdx-co-profile-quota-status');
+    if (statusEl) statusEl.textContent = status;
+    var detailEl = ui.profile.querySelector('.pdx-co-profile-quota-detail');
+    if (detailEl) detailEl.textContent = tasteMeter
+      ? knownTaste.used + ' of ' + knownTaste.limit + ' AI replies used today. Only real answers to your questions count.'
+      : '$' + b.spent.toFixed(2) + ' / $' + b.cap.toFixed(2) + ' used this month (' + b.turns + ' turns).';
+    if (ui.profileQuotaFill) ui.profileQuotaFill.style.width = left + '%';
     if (ui.profileQuotaFill) ui.profileQuotaFill.style.width = b.pct + '%';
     Array.prototype.forEach.call(ui.profile.querySelectorAll('[data-co-roam]'), function (btn) {
       var active = btn.getAttribute('data-co-roam') === (s.roamingMode === 'dock' ? 'dock' : 'roam');
@@ -7598,6 +7891,138 @@
     if (!sd || typeof sd !== 'object') return false;
     return !!(sd.navigate || sd.open_tab || (sd.page_nav && sd.page_nav.chip));
   }
+  // ── Compass stance drafts land on Your Stances (Colt, Jan 1 2027 test) ────
+  // Compass twice said "I've put a draft on screen for you to check" while no
+  // draft was anywhere on screen. A draft now really opens the Stance page
+  // (/my-stances), where the stance studio shows it for confirmation, for
+  // guests and signed-in visitors alike. A reply may only claim a draft is on
+  // screen when that handoff is actually happening.
+  var COMPASS_DRAFT_KEY = 'pdx_compass_stance_draft_v1';
+  var DRAFT_CLAIM_RE = /\b(draft|confirm(ation)? card)\b/i;
+  var DRAFT_SCREEN_RE = /\b(on (the |your )?screen|on screen|below|above|here for you|for you to (check|review|confirm))\b/i;
+
+  function compassSignedIn() {
+    try {
+      var A = root.PDXAuth;
+      if (A && A.known) return A.state === 'in' && !!A.user && !A.user.isAnonymous;
+      var a = root.firebase && root.firebase.auth ? root.firebase.auth() : null;
+      var u = a && a.currentUser;
+      return !!(u && !u.isAnonymous);
+    } catch (e) { return false; }
+  }
+  // After a guest leaves the Stance page to create an account (?join=1 on the
+  // homepage), bring them back to the draft once they are signed in. Session
+  // only: the draft and this marker live in sessionStorage, never by IP.
+  function returnToDraftAfterSignup() {
+    try {
+      var st = root.sessionStorage;
+      if (!st) return;
+      var raw = st.getItem('pdx_compass_draft_signup_v1');
+      if (!raw || !compassSignedIn()) return;
+      var m = JSON.parse(raw);
+      if (!m || !m.topic_key || Date.now() - (m.at || 0) > 60 * 60 * 1000) { st.removeItem('pdx_compass_draft_signup_v1'); return; }
+      if (!st.getItem(COMPASS_DRAFT_KEY)) { st.removeItem('pdx_compass_draft_signup_v1'); return; }
+      st.removeItem('pdx_compass_draft_signup_v1');
+      var href = '/my-stances?issue=' + encodeURIComponent(m.topic_key) + '&draft=compass';
+      if (/^\/my-stances\/?$/.test(currentPath())) return;
+      root.location.assign(href);
+    } catch (e) {}
+  }
+  try {
+    root.addEventListener('pdx-auth-changed', returnToDraftAfterSignup);
+    // Signing in on the homepage can happen in a sheet without a reload, so
+    // check for a little while, only while a signup marker is waiting.
+    var draftReturnTries = 0;
+    var draftReturnTimer = setInterval(function () {
+      draftReturnTries++;
+      var waiting = false;
+      try { waiting = !!root.sessionStorage.getItem('pdx_compass_draft_signup_v1'); } catch (e) {}
+      if (waiting) returnToDraftAfterSignup();
+      if (draftReturnTries > 240) clearInterval(draftReturnTimer);
+    }, 1000);
+  } catch (eRet) {}
+
+  function compassDraftFromResult(res) {
+    if (!res || typeof res !== 'object') return null;
+    var ps = res.proposed_stance;
+    if ((!ps || typeof ps !== 'object') && Array.isArray(res.actions)) {
+      for (var i = 0; i < res.actions.length; i++) {
+        var a = res.actions[i];
+        if (a && a.type === 'open_confirm_card' && a.topic_key) { ps = a; break; }
+      }
+    }
+    if (!ps || typeof ps !== 'object') return null;
+    var key = String(ps.topic_key || '').trim();
+    if (!/^[a-z0-9_]{1,80}$/.test(key)) return null;
+    var dir = String(ps.direction || 'unclear').trim().toLowerCase();
+    if (['support', 'oppose', 'mixed', 'unclear'].indexOf(dir) === -1) dir = 'unclear';
+    return { topic_key: key, direction: dir, exact_user_words: String(ps.exact_user_words || '').slice(0, 600), at: Date.now() };
+  }
+
+  function storeCompassDraft(draft) {
+    try {
+      if (!root.sessionStorage) return false;
+      root.sessionStorage.setItem(COMPASS_DRAFT_KEY, JSON.stringify(draft));
+      return root.sessionStorage.getItem(COMPASS_DRAFT_KEY) !== null;
+    } catch (e) { return false; }
+  }
+
+  function rewriteLastCompassReply(from, to) {
+    try {
+      if (!ui || !ui.log || from === to) return;
+      var msgs = ui.log.querySelectorAll('.pdx-co-msg-compass');
+      var last = msgs[msgs.length - 1];
+      if (last && last.textContent === from) { last.textContent = ''; appendLinkedText(last, to); }
+    } catch (e) {}
+  }
+
+  // Returns the reply text that should be spoken (possibly rewritten).
+  function handleCompassStanceDraft(res) {
+    if (!res || typeof res !== 'object') return null;
+    var reply = typeof res.reply === 'string' ? res.reply : '';
+    var draft = compassDraftFromResult(res);
+    var claims = DRAFT_CLAIM_RE.test(reply) && DRAFT_SCREEN_RE.test(reply);
+    if (!draft) {
+      if (!claims) return null;
+      var honest = reply
+        .replace(/[^.!?]*\b(draft|confirm(ation)? card)\b[^.!?]*\b(on (the |your )?screen|on screen|below|above|here for you|for you to (check|review|confirm))[^.!?]*[.!?]*\s*/gi, '')
+        .replace(/\s+/g, ' ').trim();
+      if (!honest) honest = "I don't have a draft ready to show yet. Tell me a little more about where you stand and I'll draft it for you to confirm.";
+      rewriteLastCompassReply(reply, honest);
+      res.reply = honest;
+      return honest;
+    }
+    var stored = storeCompassDraft(draft);
+    var href = '/my-stances?issue=' + encodeURIComponent(draft.topic_key) + '&draft=compass';
+    var onStancePage = /^\/my-stances\/?$/.test(currentPath());
+    var label = String(topicLabel(draft.topic_key) || draft.topic_key.replace(/_/g, ' ')).replace(/^[^\p{L}\p{N}]+/u, '').trim();
+    var guest = !compassSignedIn();
+    var pitch = guest ? " Sounds like you've got a stance on " + label + ". Create a free account and I'll save it to your profile so politicians get matched to your views." : '';
+    var lead;
+    if (!stored) {
+      lead = "I drafted a stance on " + label + ", but couldn't open it for you to confirm. Open Your Stances to set it yourself.";
+    } else if (onStancePage) {
+      lead = "I've put a draft stance on " + label + " on this page for you to check. Nothing is saved unless you confirm it." + pitch;
+    } else {
+      lead = "I've drafted a stance on " + label + " from what you said. I'm taking you to Your Stances, where the draft is filled in for you to confirm. Nothing is saved unless you confirm it." + pitch;
+    }
+    var rest = reply
+      .replace(/[^.!?]*\b(draft|confirm(ation)? card)\b[^.!?]*[.!?]*\s*/gi, '')
+      .replace(/\s+/g, ' ').trim();
+    var next = (lead + (rest ? ' ' + rest : '')).trim();
+    rewriteLastCompassReply(reply, next);
+    res.reply = next;
+    if (stored) {
+      if (onStancePage) {
+        try { root.location.assign(href); } catch (e) {}
+      } else {
+        try { collapseCompassPanelForPageNav(); } catch (e2) {}
+        scheduleCompassPageNavigation(href, { spoken: !!lastInputWasVoice });
+      }
+    }
+    return next;
+  }
+
   function stripFalseOpenedClaimInLog(res) {
     try {
       if (!res || typeof res.reply !== 'string' || resultHasNavigation(res)) return;
@@ -9313,7 +9738,8 @@
   var pageScrollLockY = 0;
   function syncPageScrollLock() {
     var lock = false;
-    try { lock = !!(ui && ui.chat && !ui.chat.hidden && isMobileLayout()); } catch (e) { lock = false; }
+    // A minimized bottom sheet leaves the page usable, so it does not lock scrolling.
+    try { lock = !!(ui && ui.chat && !ui.chat.hidden && isMobileLayout() && !compassSheetMinimized); } catch (e) { lock = false; }
     if (lock === pageScrollLocked) return;
     pageScrollLocked = lock;
     try {
@@ -9349,6 +9775,7 @@
   function syncDrawerToViewport() {
     if (!ui) return;
     watchChatVisibilityForScrollLock();
+    try { bindCompassSheetHandle(); } catch (eBind) {}
     var open = !ui.chat.hidden || !ui.welcome.hidden;
     ui.root.classList.toggle('pdx-co-drawer-open', !ui.chat.hidden);
     syncPageScrollLock();
@@ -9501,6 +9928,7 @@
           var nextHidden = !ui.wtPicker.hidden;
           ui.wtPicker.hidden = nextHidden;
           if (ui.wtToggle) ui.wtToggle.setAttribute('aria-expanded', nextHidden ? 'false' : 'true');
+          syncCompassTabs();
         }
       }
       else if (act === 'education-hub') {
@@ -9515,7 +9943,8 @@
       else if (act === 'chat-view') setDrawerView('chat');
       else if (act === 'gap-open') toggleGapSubmit(ui.gapBox ? ui.gapBox.hidden : true);
       else if (act === 'gap-cancel') toggleGapSubmit(false);
-      else if (act === 'dock-side') { markCompassMinimized(true); setRoamingMode('dock', { closeDrawer: true }); }
+      else if (act === 'dock-side') { toggleCompassSheet(); }
+      else if (act === 'sheet-handle') { /* handled by the handle's own pointer/keyboard handlers */ }
       else if (act === 'preview-voice') {
         unlockSpeech();
         speak("Hello, I'm Compass. I'm here to help you find true north on PolitiDex.");
@@ -9758,8 +10187,83 @@
   // Compass fix #7 modal: remember that the visitor minimized Compass, so the
   // next page keeps the minimized dock instead of reopening the full chat.
   var MINIMIZED_KEY = 'pdx_compass_minimized_v1';
+  // ── Bottom-sheet minimize (Colt, Jan 1 2027 videos) ─────────────────────
+  // Minimize keeps the chat as a small bottom panel instead of closing it, so
+  // the handle and the Expand button stay reachable, and speech keeps playing.
+  var compassSheetMinimized = false;
+  function compassSheetIsMinimized() { return compassSheetMinimized; }
+  function setCompassSheetMinimized(v) {
+    if (!ui || !ui.chat) return;
+    v = !!v;
+    if (v && ui.chat.hidden) return;
+    compassSheetMinimized = v;
+    ui.root.setAttribute('data-sheet', v ? 'minimized' : 'expanded');
+    ui.chat.classList.toggle('pdx-co-sheet-minimized', v);
+    markCompassMinimized(v);
+    if (!v) { try { clearCompassUnreadReply(); } catch (e) {} }
+    syncSheetControls();
+    try { syncPageScrollLock(); } catch (e2) {}
+    try { syncCompassMinimizedActivity(); } catch (e3) {}
+  }
+  function toggleCompassSheet() {
+    if (!ui || !ui.chat || ui.chat.hidden) return;
+    setCompassSheetMinimized(!compassSheetMinimized);
+  }
+  function syncSheetControls() {
+    if (!ui || !ui.root) return;
+    var min = compassSheetMinimized;
+    var label = min ? 'Expand' : 'Minimize';
+    var title = min ? 'Expand Compass to full-screen chat' : 'Minimize Compass to the bottom panel';
+    Array.prototype.forEach.call(ui.root.querySelectorAll('.pdx-co-minimize'), function (b) {
+      var lab = b.querySelector('.pdx-co-minimize-label');
+      if (lab) lab.textContent = label;
+      b.setAttribute('aria-label', label + ' Compass');
+      b.setAttribute('title', title);
+      b.setAttribute('aria-expanded', min ? 'false' : 'true');
+      b.classList.toggle('is-expand', min);
+    });
+    Array.prototype.forEach.call(ui.root.querySelectorAll('.pdx-co-sheet-handle'), function (h) {
+      h.setAttribute('aria-label', title);
+      h.setAttribute('aria-expanded', min ? 'false' : 'true');
+    });
+  }
+  function bindCompassSheetHandle() {
+    if (!ui || !ui.chat) return;
+    var handle = ui.chat.querySelector('.pdx-co-sheet-handle');
+    if (!handle || handle.getAttribute('data-bound') === '1') return;
+    handle.setAttribute('data-bound', '1');
+    var startY = 0, dy = 0, dragging = false, moved = false, pid = null;
+    handle.addEventListener('pointerdown', function (ev) {
+      dragging = true; moved = false; dy = 0;
+      startY = ev.clientY; pid = ev.pointerId;
+      try { handle.setPointerCapture(pid); } catch (e) {}
+      ui.chat.classList.add('pdx-co-sheet-dragging');
+    });
+    handle.addEventListener('pointermove', function (ev) {
+      if (!dragging) return;
+      dy = ev.clientY - startY;
+      if (Math.abs(dy) > 6) moved = true;
+      var shift = compassSheetMinimized ? Math.min(0, dy) : Math.max(0, dy);
+      ui.chat.style.transform = 'translateY(' + Math.round(shift) + 'px)';
+    });
+    function end(ev) {
+      if (!dragging) return;
+      dragging = false;
+      ui.chat.classList.remove('pdx-co-sheet-dragging');
+      ui.chat.style.transform = '';
+      if (!moved) { toggleCompassSheet(); return; }
+      if (!compassSheetMinimized && dy > 48) setCompassSheetMinimized(true);
+      else if (compassSheetMinimized && dy < -48) setCompassSheetMinimized(false);
+    }
+    handle.addEventListener('pointerup', end);
+    handle.addEventListener('pointercancel', end);
+    handle.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggleCompassSheet(); }
+    });
+  }
+
   function markCompassMinimized(v) {
-    if (v) { try { stopSpeaking(); cancelIntro(true); } catch (e) {} }
+    if (v) { try { cancelIntro(true); } catch (e) {} }
     try { var st = ss(); if (!st) return; if (v) st.setItem(MINIMIZED_KEY, '1'); else st.removeItem(MINIMIZED_KEY); } catch (e) {}
   }
   function compassMinimized() { try { return !!(ss() && ss().getItem(MINIMIZED_KEY) === '1'); } catch (e) { return false; } }
@@ -10498,6 +11002,7 @@
   var turnAckRecent = [];
   var turnAckRotate = 0;
   var knownCappedScope = '';
+  var knownTaste = null;
 
   // Pre-generated in the Compass voice (en-US-AndrewNeural, the same voice as
   // the answers and the intro / tour clips): assets/compass-audio/acks/<key>.mp3.
@@ -10675,6 +11180,36 @@
     st.waiters.push(function () { if (turnAckState === st) turnAckState = null; fn(); });
   }
 
+  // The guest / account limit line is fixed text, so it is spoken with the
+  // browser's own speech (no model call, no AI turn, no TTS request). It is
+  // spoken whenever voice is on, including typed prompts and while minimized.
+  function speakCapMessageLocally(line, spoken) {
+    var resume = function () {
+      if (state === 'speaking') setState('idle');
+      if (voiceLoop) { try { afterSpokenReply(); } catch (e) {} }
+    };
+    try {
+      var s = readSettings();
+      if (!line || compassDisconnected || voiceMuted() || !s.voiceAutoSpeak || s.voicePreset === 'text_only') { resume(); return; }
+      if (!root.speechSynthesis || typeof root.SpeechSynthesisUtterance !== 'function') {
+        // No local speech engine: fall back to the normal voice path.
+        speakTurnMessage(line, spoken);
+        return;
+      }
+      stopSpeaking();
+      var u = new root.SpeechSynthesisUtterance(formatForSpeech(line));
+      var v = null;
+      try { v = pickLockedMaleVoice(listVoices() || []) || pickVoice(s.voicePreset); } catch (eV) { v = null; }
+      if (v) { u.voice = v; if (v.lang) u.lang = v.lang; } else u.lang = 'en-US';
+      u.rate = SPEED_RATES[s.voiceSpeed] || 1;
+      logSpokenText(u.text);
+      u.onstart = function () { setState('speaking'); };
+      u.onend = function () { resume(); };
+      u.onerror = function () { resume(); };
+      root.speechSynthesis.speak(u);
+    } catch (e) { resume(); }
+  }
+
   function spokenCapMessage(res) {
     var meta = (res && res.guest_cap && typeof res.guest_cap === 'object') ? res.guest_cap
       : (res && res.account_cap && typeof res.account_cap === 'object') ? res.account_cap : (res || {});
@@ -10683,7 +11218,7 @@
     if (isAccount) {
       return "You've used " + (monthly ? "this month's" : "today's") + " free account questions. Membership unlocks the full Compass allowance, and everything on PolitiDex stays free to browse.";
     }
-    return "You've used " + (monthly ? "this month's" : "today's") + " free guest questions. Join the People, it's free, and you can keep talking with me.";
+    return "You've used " + (monthly ? "this month's" : "today's") + " free guest questions. You're browsing as a guest. Sign in by joining the People, it's free, and that unlocks more Compass replies so you can keep talking with me.";
   }
 
   /* Play a scripted clip. cb: { onStart, onEnd(reason), onBlocked, onProgress(frac) } */
@@ -12722,6 +13257,9 @@
     launchGuidedTour: launchGuidedTour,
     computeTourCalloutPosition: computeTourCalloutPosition,
     VOICE_SILENCE_DEBOUNCE_MS: VOICE_SILENCE_DEBOUNCE_MS,
+    RECORDED_SILENCE_STOP_MS: RECORDED_SILENCE_STOP_MS,
+    RECORDED_MAX_TURN_MS: RECORDED_MAX_TURN_MS,
+    recordedTurnShouldStop: recordedTurnShouldStop,
     VOICE_LISTEN_WINDOW_MS: VOICE_LISTEN_WINDOW_MS,
     ECHO_COOLDOWN_MS: ECHO_COOLDOWN_MS,
     voiceSilenceDebounceMs: voiceSilenceDebounceMs,

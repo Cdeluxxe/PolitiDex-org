@@ -44,7 +44,7 @@ import {
   billFromPath,
 } from "./compass-bill-explainer.mjs";
 import { COMPASS_BILL_ROWS } from "./compass-entity-bills.mjs";
-import { evaluateGuestTaste, buildGuestCapResponse, guestTasteMeta, COMPASS_USAGE_TIERS } from "./compass-guest-cap.mjs";
+import { evaluateGuestTaste, buildGuestCapResponse, guestTasteMeta, COMPASS_USAGE_TIERS, isCountableGuestQuestion } from "./compass-guest-cap.mjs";
 import { resolveCompassSiteKnowledge } from "./compass-site-knowledge.mjs";
 import { runWithCompassWva } from "./compass-wva-store.mjs";
 import { prefetchCompassWva } from "./compass-wva-live.mjs";
@@ -53,7 +53,7 @@ import { validateGuidedAnswer, attachCompassGuidedAnswer, buildOfflineBillOrIssu
 import { enrichVoteNavigationTurn } from "./compass-site-knowledge-p2.mjs";
 import { recordDemandGap } from "./compass-demand-gaps.mjs";
 import { logCompassFriction } from "./compass-friction-gaps.mjs";
-import { buildCompassMyRepsTurn, buildCompassSunlightPageTurn, resolveCompassPoliticianIssueNavigation, resolveCompassWvaTierTurn, annotateCompassPageNav, resolveCompassIssueFileNavigation, resolveCompassSitePageNavigation, stripFalseCompassOpenedClaim } from "./compass-page-nav.mjs";
+import { buildCompassMyRepsTurn, buildCompassSunlightPageTurn, resolveCompassPoliticianIssueNavigation, resolveCompassStateIssueRankingTurn, resolveCompassIssueDiscoveryTurn, resolveCompassWvaTierTurn, annotateCompassPageNav, resolveCompassIssueFileNavigation, resolveCompassSitePageNavigation, stripFalseCompassOpenedClaim } from "./compass-page-nav.mjs";
 
 export { COMPASS_SITE_MAP, COMPASS_ROUTE_ALIASES, resolveCompassSiteRoute } from "./compass-site-map.mjs";
 
@@ -1105,6 +1105,12 @@ async function handleAgentRequestCore(body, deps) {
   // turned into an "Opening ..." jump. A question this path cannot answer
   // returns null and keeps its existing jump or Q&A path.
   if (mode !== "voice" && typeof effectiveTypedMessage === "string") {
+    const rankTurn = resolveCompassStateIssueRankingTurn(effectiveTypedMessage, body?.history);
+    if (rankTurn) return { ...rankTurn, transcript: null, budget: budgetEval };
+    const discTurn = resolveCompassIssueDiscoveryTurn(effectiveTypedMessage);
+    if (discTurn) return { ...discTurn, transcript: null, budget: budgetEval };
+  }
+  if (mode !== "voice" && typeof effectiveTypedMessage === "string") {
     const tierTurn = resolveCompassWvaTierTurn(effectiveTypedMessage, activeManifest);
     if (tierTurn) return { ...tierTurn, transcript: null, budget: budgetEval };
   }
@@ -1211,6 +1217,10 @@ async function handleAgentRequestCore(body, deps) {
     await prefetchCompassWva(effectiveVoiceMessage, body, deps);
     const lensTurn = resolveCompassLensSwitch(effectiveVoiceMessage, activeManifest);
     if (lensTurn) return { ...lensTurn, transcript, budget: budgetEval };
+    const rankTurn = resolveCompassStateIssueRankingTurn(effectiveVoiceMessage, body?.history);
+    if (rankTurn) return { ...rankTurn, transcript, budget: budgetEval };
+    const discTurn = resolveCompassIssueDiscoveryTurn(effectiveVoiceMessage);
+    if (discTurn) return { ...discTurn, transcript, budget: budgetEval };
     const tierTurn = resolveCompassWvaTierTurn(effectiveVoiceMessage, activeManifest);
     if (tierTurn) return { ...tierTurn, transcript, budget: budgetEval };
     const direct = await directAnswerTurn(effectiveVoiceMessage, transcript, budgetEval, deps, body?.history);
@@ -1373,7 +1383,8 @@ async function handleAgentRequestCore(body, deps) {
     // persists it) and tell the guest how much taste is left.
     let guestMeta = null;
     if (guestGate && guestEval) {
-      if (typeof guestGate.recordTurn === "function") {
+      const countable = isCountableGuestQuestion(userText) && typeof validated.reply === "string" && validated.reply.trim().length > 0 && !validated.fallback_to_manual;
+      if (countable && typeof guestGate.recordTurn === "function") {
         try { await guestGate.recordTurn(); } catch { /* taste accounting never breaks a reply */ }
       }
       guestMeta = guestTasteMeta(evalGate(guestGate.usageAfter ? guestGate.usageAfter() : guestGate.usage));
@@ -1453,7 +1464,9 @@ async function handleAgentRequestInContext(body, deps) {
           if (offline) result = { ...offline, transcript: result.transcript || null };
         } catch {}
       }
-      result = attachCompassGuidedAnswer(result, {
+      // A state/issue ranking already answers from site records and links the
+      // people itself; a guided jump to one of those people would be unrelated.
+      if (!(result && result.site_ranking)) result = attachCompassGuidedAnswer(result, {
         text: String((result && result.transcript) || body?.message || ""),
         pageManifest: body && body.page_manifest,
         entityIndex: (deps && deps.entityIndex) || null,

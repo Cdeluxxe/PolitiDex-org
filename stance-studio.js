@@ -293,6 +293,76 @@
   // and then cleared from the address, because a reader who answers the issue
   // the link named and then reloads should not be handed the same question a
   // second time.
+  // ── Compass draft handoff (Colt, Jan 1 2027 Compass test) ────────────────
+  // When Compass drafts a stance from what the visitor said, it stores the
+  // draft in sessionStorage and opens /my-stances?issue=<key>&draft=compass.
+  // The ask beat then shows the draft (the visitor's own words and the
+  // proposed direction) for confirmation. Nothing is written until the
+  // visitor taps Confirm, and guests use the same device store as everyone.
+  var DRAFT_KEY = 'pdx_compass_stance_draft_v1';
+  var _draft = null;
+  function readCompassDraft() {
+    // The draft lives in sessionStorage for this tab only. Reading it without
+    // requiring ?draft=compass lets a guest who left to create an account come
+    // back to /my-stances and still see the draft.
+    var d = null;
+    try { d = JSON.parse((window.sessionStorage && window.sessionStorage.getItem(DRAFT_KEY)) || 'null'); } catch (e2) { d = null; }
+    if (!d || !d.topic_key || !known(d.topic_key)) return;
+    _draft = {
+      topic_key: String(d.topic_key),
+      direction: String(d.direction || 'unclear'),
+      exact_user_words: String(d.exact_user_words || '').slice(0, 600)
+    };
+    _beat.pending = _draft.topic_key;
+  }
+  function clearCompassDraft() {
+    _draft = null;
+    try { if (window.sessionStorage) window.sessionStorage.removeItem(DRAFT_KEY); } catch (e) {}
+  }
+  function draftDirWord(d) {
+    if (d === 'support') return 'Support';
+    if (d === 'oppose') return 'Oppose';
+    if (d === 'mixed') return 'Mixed';
+    return '';
+  }
+  function studioSignedIn() {
+    try {
+      var A = window.PDXAuth;
+      if (A && A.known) return A.state === 'in' && !!A.user && !A.user.isAnonymous;
+      var a = window.firebase && window.firebase.auth ? window.firebase.auth() : null;
+      var u = a && a.currentUser;
+      return !!(u && !u.isAnonymous);
+    } catch (e) { return false; }
+  }
+  // Item 15 (Colt, Jan 1 2027): guests see the draft plus an offer to create a
+  // free account so the saved stance follows them and feeds matching.
+  function guestDraftPitchHtml(k) {
+    if (studioSignedIn()) return '';
+    var label = String(labelOf(k) || k).replace(/^[^\p{L}\p{N}]+/u, '').trim();
+    return '<div class="mst-draft-guest" data-compass-draft-guest="1">' +
+      '<p>Sounds like you\'ve got a stance on ' + esc(label) + '. Create a free account and I\'ll save it to your profile so politicians get matched to your views.</p>' +
+      '<button type="button" class="mst-ans mst-draft-signup" onclick="window.PDXStanceStudio.createAccountForDraft()">Create a free account</button>' +
+    '</div>';
+  }
+
+  function draftHtml(k) {
+    if (!_draft || _draft.topic_key !== k) return '';
+    var dir = draftDirWord(_draft.direction);
+    var words = _draft.exact_user_words;
+    var canConfirm = _draft.direction === 'support' || _draft.direction === 'oppose' || _draft.direction === 'mixed';
+    return '<div class="mst-draft" data-compass-draft="1" role="region" aria-label="Stance draft from Compass">' +
+      '<p class="mst-draft-h">Draft from Compass &middot; not saved yet</p>' +
+      (words ? '<blockquote class="mst-draft-words">&ldquo;' + esc(words) + '&rdquo;</blockquote>' : '') +
+      '<p class="mst-draft-dir">' + (dir ? 'Proposed stance: <b>' + esc(dir) + '</b>' : 'Compass could not tell which way you lean. Pick your stance below.') + '</p>' +
+      '<p class="mst-draft-note">Nothing is saved unless you confirm it. You can change the direction before saving.</p>' +
+      guestDraftPitchHtml(k) +
+      '<div class="mst-draft-actions">' +
+        (canConfirm ? '<button type="button" class="mst-ans mst-draft-confirm" onclick="window.PDXStanceStudio.confirmDraft()">Confirm &amp; Save ' + esc(dir) + '</button>' : '') +
+        '<button type="button" class="mst-quiet" onclick="window.PDXStanceStudio.discardDraft()">Discard draft</button>' +
+      '</div>' +
+    '</div>';
+  }
+
   function readUrl() {
     var p = null;
     try { p = new URLSearchParams(location.search || ''); } catch (e) { return; }
@@ -397,6 +467,7 @@
       (sc ? '<p class="mst-scope">' + esc(sc) + '</p>'
           : '<p class="mst-scope mst-scope--thin">This issue has no scope note on file yet. Your position is still saved against the same key every politician is read on.</p>') +
       (held ? '<p class="mst-mine">On file now: <b>' + esc(posWord(held)) + '</b></p>' : '') +
+      draftHtml(k) +
       '<div class="mst-answers">' +
         '<button type="button" class="mst-ans mst-ans-for" onclick="window.PDXStanceStudio.answer(\'' + jsq(k) + '\',\'support\')">Support</button>' +
         '<button type="button" class="mst-ans mst-ans-against" onclick="window.PDXStanceStudio.answer(\'' + jsq(k) + '\',\'oppose\')">Oppose</button>' +
@@ -596,6 +667,7 @@
     // move, and the done beat says plainly that nothing was saved.
     answer: function (k, position) {
       if (!known(k)) return;
+      if (_draft) clearCompassDraft();
       if (position === 'unsure') {
         _beat.unsure = true;
       } else {
@@ -614,7 +686,37 @@
       render();
       settle();
     },
-    back: function () { _beat.pending = ''; render(); },
+    back: function () { if (_draft) clearCompassDraft(); _beat.pending = ''; render(); },
+    confirmDraft: function () {
+      if (!_draft) return;
+      var k = _draft.topic_key, dir = _draft.direction;
+      if (dir !== 'support' && dir !== 'oppose' && dir !== 'mixed') return;
+      if (!write(k, dir)) return;
+      clearCompassDraft();
+      _beat.unsure = false;
+      _beat.pending = '';
+      _beat.focus = k;
+      render();
+      settle();
+    },
+    createAccountForDraft: function () {
+      if (!_draft) return;
+      try {
+        window.sessionStorage.setItem('pdx_compass_draft_signup_v1', JSON.stringify({ topic_key: _draft.topic_key, at: Date.now() }));
+      } catch (e) {}
+      var fns = ['openAuthModal', 'openSignInModal', 'showLogin', 'pdxOpenAuth'];
+      for (var i = 0; i < fns.length; i++) {
+        if (typeof window[fns[i]] === 'function') { try { window[fns[i]](); return; } catch (e2) {} }
+      }
+      // No account sheet on this page: the homepage opens it on ?join=1. The
+      // draft stays in sessionStorage, and Compass brings the visitor back here.
+      try { window.location.assign('/?join=1'); } catch (e3) {}
+    },
+    discardDraft: function () {
+      clearCompassDraft();
+      render();
+    },
+    _draft: function () { return _draft ? Object.assign({}, _draft) : null; },
     // SKIP THE TUTORIAL. Not a dismissal of the page — the reader still gets
     // the library and the search, which is everything the page does minus the
     // lesson. Writes nothing, and cannot: there is no flag to write to.
@@ -662,6 +764,7 @@
   function boot() {
     if (!host()) return;
     readUrl();
+    readCompassDraft();
     render();
     backDoor();
   }
@@ -669,6 +772,6 @@
   else boot();
   // The vocabulary and the store both arrive deferred and in no guaranteed
   // order, so the studio settles rather than assuming one paint is enough.
-  [250, 900, 2500].forEach(function (ms) { setTimeout(function () { try { if (host()) render(); } catch (e) {} }, ms); });
+  [250, 900, 2500].forEach(function (ms) { setTimeout(function () { try { if (host()) { if (!_draft) readCompassDraft(); render(); } } catch (e) {} }, ms); });
   try { window.addEventListener('pdx-stances-change', function () { try { render(); } catch (e) {} }); } catch (e) {}
 })();

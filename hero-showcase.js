@@ -695,6 +695,18 @@
   // off below two publishable cards, and any deliberate interaction stops it for
   // good — a carousel that resumes under someone who just took hold of it is worse
   // than one that never moved.
+  function compassHasTakenOver() {
+    try {
+      var root = document.getElementById('pdx-compass-overlay');
+      var mode = root && root.getAttribute('data-mode');
+      if (mode === 'chat' || mode === 'welcome') return true;
+      if (root && root.getAttribute('data-compass-working') === 'true') return true;
+      var chat = document.querySelector('.pdx-co-chat');
+      if (chat && !chat.hidden) return true;
+      return false;
+    } catch (e) { return false; }
+  }
+
   function startAuto() {
     stopAuto();
     if (reduced() || paused) return;
@@ -709,6 +721,9 @@
     }
     autoTimer = setInterval(function () {
       if (paused || document.hidden) return;
+      // Colt, Jan 1 2027 (item 19): once Compass is open or answering, the
+      // homepage record card must not keep cycling through unrelated profiles.
+      if (compassHasTakenOver()) return;
       step(1);
     }, AUTO_MS);
   }

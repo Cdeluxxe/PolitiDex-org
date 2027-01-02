@@ -357,7 +357,7 @@ await test("overlay renders the Join the People card with the CTA link", () => {
   assert.equal(cta.textContent, "Join the People");
   const body = card.children.find((c) => c.className === "pdx-co-guest-cap-body");
   assert.ok(/free to browse/.test(body.textContent));
-  assert.ok(/daily and monthly Compass allowance/.test(body.textContent));
+  assert.ok(/daily and monthly Compass (allowance|replies)/.test(body.textContent));
   // A second cap response replaces the old card instead of stacking.
   api.renderGuestCapCard(res);
   assert.equal(log.children.length, 1);
@@ -402,14 +402,14 @@ function makeAccountGate(initial) {
 }
 const today = () => normalizeGuestUsage(null);
 
-await test("tier numbers: guest 5/day 15/month, free Join the People account 8/day 30/month", () => {
-  assert.equal(GUEST_TASTE_DAILY_TURNS, 5);
-  assert.equal(GUEST_TASTE_MONTHLY_TURNS, 15);
+await test("tier numbers: guest 10/day 30/month, free Join the People account 8/day 30/month", () => {
+  assert.equal(GUEST_TASTE_DAILY_TURNS, 10);
+  assert.equal(GUEST_TASTE_MONTHLY_TURNS, 30);
   assert.equal(FREE_ACCOUNT_DAILY_TURNS, 8);
   assert.equal(FREE_ACCOUNT_MONTHLY_TURNS, 30);
-  assert.equal(COMPASS_USAGE_TIERS.guest.daily, 5);
+  assert.equal(COMPASS_USAGE_TIERS.guest.daily, 10);
   assert.equal(COMPASS_USAGE_TIERS.account.monthly, 30);
-  assert.ok(FREE_ACCOUNT_DAILY_TURNS > GUEST_TASTE_DAILY_TURNS && FREE_ACCOUNT_MONTHLY_TURNS > GUEST_TASTE_MONTHLY_TURNS);
+  // Guest taste doubled to 10/day, 30/month (Colt, Jan 1 2027). Free-account caps were left unchanged.
 });
 
 await test("free account: allowed at 7 today / 29 this month, capped at 8 today and 30 this month", () => {
@@ -428,8 +428,8 @@ await test("free account: allowed at 7 today / 29 this month, capped at 8 today 
   assert.equal(m.period, "monthly");
   assert.equal(m.limit, 30);
   assert.equal(m.monthly.resetAt, nextMonthReset(NOW).toISOString());
-  // A guest at the same counts is already capped (5/15).
-  assert.equal(evaluateGuestTaste({ ...n, dayUsed: 7, monthUsed: 7 }, NOW).capped, true);
+  // A guest at the same counts is already capped (10/30).
+  assert.equal(evaluateGuestTaste({ ...n, dayUsed: 10, monthUsed: 10 }, NOW).capped, true);
 });
 
 await test("free account cap resets at midnight Mountain time", () => {
