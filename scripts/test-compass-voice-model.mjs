@@ -10,7 +10,7 @@ const root = path.resolve(import.meta.dirname, "..");
 const DEFAULT_VOICE_MODEL = fs.readFileSync(path.join(root, "netlify/lib/stance-guide-agent-core.mjs"), "utf8").match(/DEFAULT_VOICE_MODEL = "([^"]+)"/)[1];
 const source = fs.readFileSync(path.join(root, "netlify/functions/stance-guide-agent.mts"), "utf8");
 const start = source.indexOf("async function callVoiceModel");
-const end = source.indexOf("// ── 3-tier Compass usage caps", start);
+const end = source.indexOf("// ── 4-tier Compass usage caps", start);
 assert(start >= 0 && end > start);
 const js = stripTypeScriptTypes(source.slice(start, end));
 
