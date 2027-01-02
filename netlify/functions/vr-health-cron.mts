@@ -21,11 +21,12 @@
 import type { Config } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
 import { checkHealth, runParitySample, type JsonStore } from "../lib/vr-health-run.js";
+import { dashboardScope, openDashboardCache, requestDashboardRefresh } from "../lib/admin-dashboard-cache.mjs";
 import { HEALTH_STORE, PARITY_RAW_STORE } from "../lib/vr-health.js";
 
 const BUDGET_MS = 22_000;
 
-export default async (): Promise<Response> => {
+export async function runHealth(background = false): Promise<Response> {
   const started = Date.now();
   if (process.env.VR_HEALTH_DISABLED === "1") {
     return new Response(JSON.stringify({ skipped: "VR_HEALTH_DISABLED=1" }), { status: 200, headers: { "content-type": "application/json" } });
@@ -47,7 +48,7 @@ export default async (): Promise<Response> => {
         rawStore: open(PARITY_RAW_STORE),
         rollcalls: Number(process.env.VR_PARITY_ROLLCALLS ?? 5),
         execOrders: Number(process.env.VR_PARITY_EXEC_ORDERS ?? 2),
-        deadline: started + BUDGET_MS,
+        deadline: started + (background ? 5 * 60_000 : BUDGET_MS),
       });
     } catch (e: any) {
       console.error("vr-parity: run failed —", e?.message || e);
@@ -61,6 +62,22 @@ export default async (): Promise<Response> => {
       : parity,
   };
   return new Response(JSON.stringify(body), { status: 200, headers: { "content-type": "application/json" } });
+};
+
+// Return promptly to the scheduler, which disconnected after 15 seconds and
+// started overlapping retries. The background worker completes the whole check.
+export default async (req?: Request, context?: any): Promise<Response> => {
+  if (process.env.VR_HEALTH_DISABLED === "1") return runHealth();
+  try {
+    const target = req?.url ? req : new Request(process.env.URL || "https://politidex.fyi");
+    const scope = dashboardScope(target, context);
+    if (await requestDashboardRefresh(target, scope, "health", openDashboardCache())) {
+      return new Response(JSON.stringify({ started: true }), { status: 202, headers: { "content-type": "application/json" } });
+    }
+  } catch (e: any) {
+    console.warn("vr-health: background start failed — " + (e?.message || e));
+  }
+  return runHealth();
 };
 
 // Nightly at 08:23 UTC — after the 07:00 voting-record ingest.
