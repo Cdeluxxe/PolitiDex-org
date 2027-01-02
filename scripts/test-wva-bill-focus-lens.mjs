@@ -420,7 +420,7 @@ console.log("\n── 3 · compact-wva-v3.js DOM toggle, zero-vote disable & car
     ok(filterCards.length === 3 && filterCards.every(card =>
         /<span class="lb">[^<]*<\/span><span class="pdxv3-deck-pct">[^<]*<\/span><\/button>$/.test(card)),
       "each filter shows only its centered label and percentage");
-    const detailStart = h.indexOf('<div class="pdxv3-deck-details">');
+    const detailStart = h.indexOf('<div class="pdxv3-deck-details"');
     ok(detailStart > h.indexOf('class="pdxv3-lens-bar pdxv3-deck"') &&
       ['combined', 'non-omnibus', '4+ topics'].every(text => h.indexOf('<span class="sb">' + text + '</span>', detailStart) > detailStart),
       "below-filter subtitles: All Votes 'combined', Focused 'non-omnibus', Omnibus Bills '4+ topics'");

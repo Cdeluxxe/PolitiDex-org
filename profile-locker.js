@@ -96,9 +96,6 @@
   var WEAK_TITLE = 'Limited evidence: the pipeline read this position at low confidence. It is not a firm stance.';
   var MENTION_LABEL = 'Mentions this topic';
   var MENTION_NOTE = 'not a stance';
-  var EVD_HEAD = '📂 From the Evidence Locker: weaker signals';
-  var EVD_NOTE = 'What the pipeline found that does not reach a firm stance. Weak signals are low-confidence reads; ' +
-    'mentions only show the topic came up. Neither is counted anywhere on this profile.';
 
   var REVIEWED_LABEL = 'Reviewed';
   var REVIEWED_TITLE = 'A PolitiDex editor checked this item against its source.';
@@ -462,8 +459,6 @@
   var PROMO_STRONG_BADGE = 'Stronger signal';
   var PROMO_STRONG_TITLE = 'Stronger stance: a high-confidence Locker item, or ' + PROMOTE_WEAK_N +
     '+ weaker items, on the same side of this issue.';
-  var EVD_SAID_HEAD = '📂 Stated stances read from the Evidence Locker';
-  var EVD_SAID_NOTE = 'Issues with no curated stance yet, where the pipeline found statements that lean one way. Pipeline-sourced; not counted anywhere on this profile.';
   var WA_SAID_HEAD = '✒️ Stated stances read from the Locker';
 
   // Does a hand-curated stance already sit in this issue's slot?
@@ -809,258 +804,6 @@
       conflictHtml(pid, x.item, 'p', 'margin:-0.25rem 0 0.45rem;' + CONFLICT_STYLE);
   }
 
-  // ── 🧩 Connected Evidence (the Evidence tab) ────────────────────────────
-  // The card already prints the item's headline, date and source link (the
-  // item reaches it through SPOTLIGHT_DATA → _issueEvidenceMap). What the card
-  // has no slot for is the quoted excerpt and the position, so they are added
-  // under the headline of each Locker item's card — matched by the exact
-  // escaped headline the card printed — and nowhere else.
-  function evdExcerptHtml(it, pid) {
-    var x = partsOf(it);
-    var cf = pid ? conflictHtml(pid, it, 'p', 'margin:0.1rem 0 0.15rem 1.1rem;' + CONFLICT_STYLE) : '';
-    // A conflict line carries the same marker so a second wrap never repeats it.
-    if (cf) cf = cf.replace('class="pdx-locker-conflict"', 'class="pdx-locker-conflict" data-evd-locker="1"');
-    if (!x.excerpt) return cf;
-    return '<p class="evd-spot-excerpt" data-evd-locker="1" style="margin:0.2rem 0 0.15rem 1.1rem;font-size:0.72rem;line-height:1.45;color:#c9d6ea;">' +
-      (x.pos ? '<b style="color:#f5c842;">' + esc(x.pos) + ':</b> ' : '') +
-      '“' + esc(x.excerpt) + '”' +
-      (x.attribution ? ' <span style="color:#5f7da6;">— ' + esc(x.attribution) + '</span>' : '') +
-      reviewedHtml(it) +
-    '</p>' + cf;
-  }
-  function decorateEvidence(html, pid) {
-    var mine = items(pid).filter(isStrong);
-    if (!html || !mine.length) return html;
-    mine.forEach(function (it) {
-      var add = evdExcerptHtml(it, pid);
-      if (!add) return;
-      var needle = 'evd-spot-headline">' + esc(it.headline);
-      var from = 0, at;
-      while ((at = html.indexOf(needle, from)) !== -1) {
-        var close = html.indexOf('</div>', at);          // end of .evd-spot-head
-        if (close === -1) break;
-        close += 6;
-        // Already decorated (a wrapper applied twice) — leave it.
-        if (html.slice(close, close + 60).indexOf('data-evd-locker="1"') === -1) {
-          html = html.slice(0, close) + add + html.slice(close);
-          close += add.length;
-        }
-        from = close;
-      }
-    });
-    return html;
-  }
-
-  // Weak signals and mentions are not in SPOTLIGHT_DATA, so Connected Evidence
-  // never sees them. They get their own short section right after it, in the
-  // same .evd-spot card markup, grouped by issue: a weak item as a card with
-  // its badge, a mention as a "Mentions this topic" card with no headline.
-  function evdWeakCardHtml(it) {
-    var x = partsOf(it);
-    var st = strengthOf(it);
-    var date = x.date ? ' <span style="color:#5f7da6;font-weight:400;">· ' + esc(x.date) + '</span>' : '';
-    var link = /^https?:\/\//.test(x.url)
-      ? '<div class="evd-spot-links"><a href="' + esc(x.url) + '" target="_blank" rel="noopener" class="evd-src-link" title="' +
-        esc(x.attribution) + '">🔗 ' + esc(x.attribution) + '</a></div>' : '';
-    var head = st === 'mention'
-      ? '<span class="evd-spot-headline">' + mentionLeadHtml() + date + '</span>'
-      : '<span class="evd-spot-headline">' + weakBadgeHtml(it) + esc(x.headline) + date + '</span>';
-    var body = x.excerpt
-      ? '<p class="evd-spot-excerpt" style="margin:0.2rem 0 0.15rem 1.1rem;font-size:0.72rem;line-height:1.45;color:#c9d6ea;">' +
-        (st === 'weak' && x.pos ? '<b style="color:#f5c842;">' + esc(x.pos) + ':</b> ' : '') +
-        '“' + esc(x.excerpt) + '”' +
-        ' <span style="color:#5f7da6;">— ' + esc(x.attribution) + '</span>' + reviewedHtml(it) + '</p>' : '';
-    return '<div class="evd-spot" data-evd-locker-weak="' + esc(st) + '" data-evd-locker-issue="' + esc(it.issueKey) + '"' +
-      (st === 'mention' ? ' data-pdx-locker-mention="1"' : ' data-pdx-locker-strength="weak"') + '>' +
-      '<div class="evd-spot-head"><span class="evd-spot-impact neutral" aria-hidden="true">•</span>' + head + '</div>' +
-      body + link + '</div>';
-  }
-  // ── Weaker signals, collapsed by topic ──────────────────────────────────
-  // The block used to be one long scroll of issue cards. It is now grouped by
-  // the same topics All Issues by Topic files issues under (CORE_NATIONAL_ISSUES,
-  // in its order, then "Other tracked issues"), each topic wearing the same
-  // colour (PDXIssueColors) and icon (the topic's own label) and the same branch
-  // face. Every topic starts closed with a short count on its face; opening one
-  // opens only that one. A topic a reader opened stays open across an in-place
-  // repaint of the same profile.
-  var weakOpen = {};
-  function weakCoreOf(key) {
-    try {
-      var F = window.PDXIssueFamily;
-      if (F && typeof F.coreOf === 'function') { var id = F.coreOf(key); if (id) return id; }
-    } catch (e) {}
-    try {
-      var IC = window.PDXIssueColors;
-      if (IC && typeof IC.coreKeyFor === 'function') { var k = IC.coreKeyFor(key); if (k) return k; }
-    } catch (e) {}
-    try {
-      var c = (typeof window.coreIssueForKey === 'function') ? window.coreIssueForKey(key) : null;
-      if (c && c.key) return c.key;
-    } catch (e) {}
-    return '';
-  }
-  function weakTopics() {
-    var out = [];
-    try {
-      var T = window.PDXStanceTree;
-      if (T && typeof T.TOPICS === 'function') out = T.TOPICS() || [];
-    } catch (e) { out = []; }
-    if (!out.length) {
-      try {
-        (window.CORE_NATIONAL_ISSUES || []).forEach(function (c) {
-          if (c && c.key) out.push({ key: c.key, label: c.label || c.key });
-        });
-      } catch (e) {}
-      out.push({ key: '', label: '🗂 Other tracked issues' });
-    }
-    return out;
-  }
-  function weakSkin(coreKey) {
-    try {
-      var IC = window.PDXIssueColors;
-      if (!IC || typeof IC.styleFor !== 'function') return { on: false, style: '' };
-      var on = coreKey && typeof IC.isCore === 'function' ? !!IC.isCore(coreKey) : false;
-      return { on: on, style: IC.styleFor(coreKey || '') || '' };
-    } catch (e) { return { on: false, style: '' }; }
-  }
-  function weakCountText(list) {
-    var w = 0, m = 0;
-    list.forEach(function (it) { if (strengthOf(it) === 'weak') w++; else m++; });
-    var bits = [];
-    if (w) bits.push(w + ' weak signal' + (w === 1 ? '' : 's'));
-    if (m) bits.push(m + ' mention' + (m === 1 ? '' : 's'));
-    return bits.join(' \u00b7 ');
-  }
-  function weakSlug(s) { return String(s || 'other').replace(/[^A-Za-z0-9_-]/g, '_'); }
-  // One topic opens or closes; no other topic is touched.
-  window._pdxEvdWeakToggle = function (btn) {
-    try {
-      var br = btn && btn.closest ? btn.closest('[data-evd-weak-topic]') : null;
-      if (!br) return;
-      var open = br.getAttribute('data-pdxtree-open') !== '1';
-      br.setAttribute('data-pdxtree-open', open ? '1' : '0');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      var panel = document.getElementById(btn.getAttribute('aria-controls') || '');
-      if (panel) { if (open) panel.removeAttribute('hidden'); else panel.setAttribute('hidden', ''); }
-      var mk = br.getAttribute('data-evd-weak-mem') || '';
-      if (mk) { if (open) weakOpen[mk] = 1; else delete weakOpen[mk]; }
-    } catch (e) {}
-  };
-  function evdWeakHtml(pid, skip, promoBy) {
-    var rest = weaker(pid).filter(function (it) { return !skip || skip.indexOf(it) === -1; });
-    if (!rest.length) return '';
-    var byKey = {}, order = [];
-    rest.forEach(function (it) {
-      if (!byKey[it.issueKey]) { byKey[it.issueKey] = []; order.push(it.issueKey); }
-      byKey[it.issueKey].push(it);
-    });
-    // Issue keys → topics, in the tree's topic order.
-    var byTopic = {};
-    order.forEach(function (k) {
-      var t = weakCoreOf(k);
-      (byTopic[t] || (byTopic[t] = [])).push(k);
-    });
-    var topics = weakTopics();
-    var known = {};
-    topics.forEach(function (t) { known[t.key] = 1; });
-    // A core key the topic list does not carry is filed under Other.
-    Object.keys(byTopic).forEach(function (t) {
-      if (t && !known[t]) {
-        byTopic[''] = (byTopic[''] || []).concat(byTopic[t]);
-        delete byTopic[t];
-      }
-    });
-    var pslug = weakSlug(canon(pid));
-    var issueCard = function (k) {
-      var ps = promoBy && promoBy[k];
-      if (ps) delete promoBy[k];
-      return '<div class="evd-card" data-evd-locker-grp="' + esc(k) + '">' +
-        '<div class="evd-head"><span class="evd-head-label">' + esc(issueLabel(k)) + '</span></div>' +
-        (ps ? saidLineHtml(ps, 'div', 'evd-locker-said', { style: 'margin:0.2rem 0 0.3rem;' }) : '') +
-        byKey[k].map(evdWeakCardHtml).join('') +
-      '</div>';
-    };
-    var faces = topics.filter(function (t) { return byTopic[t.key] && byTopic[t.key].length; }).map(function (t) {
-      var keys = byTopic[t.key];
-      var list = [];
-      keys.forEach(function (k) { list = list.concat(byKey[k]); });
-      var skin = weakSkin(t.key);
-      var mem = canon(pid) + '|' + (t.key || '__other');
-      var open = !!weakOpen[mem];
-      var panel = 'evd-weak-' + pslug + '-' + weakSlug(t.key || '__other');
-      var n = weakCountText(list);
-      return '<div class="pdxtree-branch evd-weak-topic' + (skin.on ? ' pdxtree-ic' : '') + '"' +
-          (skin.style ? ' style="' + esc(skin.style) + '"' : '') +
-          ' data-evd-weak-topic="' + esc(t.key || '__other') + '"' +
-          ' data-evd-weak-mem="' + esc(mem) + '"' +
-          ' data-pdxtree-open="' + (open ? '1' : '0') + '">' +
-          '<button type="button" class="pdxtree-bface evd-weak-face"' +
-            ' aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="' + esc(panel) + '"' +
-            ' title="' + esc(t.label + ' \u00b7 ' + n) + '"' +
-            ' onclick="window._pdxEvdWeakToggle && window._pdxEvdWeakToggle(this)">' +
-            '<span class="pdxtree-caret" aria-hidden="true">\u25b8</span>' +
-            '<span class="pdxtree-btitle">' + esc(t.label) + '</span>' +
-            '<span class="pdxtree-bn">' + esc(n) + '</span>' +
-          '</button>' +
-          '<div class="pdxtree-panel evd-weak-panel" id="' + esc(panel) + '"' + (open ? '' : ' hidden') + '>' +
-            keys.map(issueCard).join('') +
-          '</div>' +
-        '</div>';
-    });
-    return '<div class="modal-section evd-locker-weak" data-evd-locker-weakblock="1">' +
-      '<div class="modal-section-title">' + esc(EVD_HEAD) + '</div>' +
-      '<p class="evd-foot-note" style="margin-top:0;">' + esc(EVD_NOTE) + '</p>' +
-      '<div class="evd-weak-topics" style="display:flex;flex-direction:column;gap:0.4rem;">' + faces.join('') + '</div>' +
-    '</div>';
-  }
-  // The issue card's "📌 Stated stance" lane prints "No curated stance written
-  // yet" when no curated card exists. A promoted stance takes that slot. Returns
-  // the html and a key → stance map of the stances it could not place (no card
-  // for that issue on the tab).
-  var EVD_LANE_H = '<div class="evd-lane-h">📌 Stated stance</div>';
-  function decorateStanceLanes(html, pid) {
-    var rest = {};
-    var promo = items(pid).length ? promotedStances(pid) : [];
-    promo.forEach(function (ps) {
-      var anchor = '';
-      try { anchor = typeof window._pdxEvAnchor === 'function' ? window._pdxEvAnchor(pid, ps.key) : ''; } catch (e) { anchor = ''; }
-      var start = (html && anchor) ? html.indexOf('id="' + anchor + '"') : -1;
-      var tagEnd = start === -1 ? -1 : html.indexOf('>', start);
-      var lane = tagEnd === -1 ? -1 : html.indexOf(EVD_LANE_H, tagEnd);
-      var next = tagEnd === -1 ? -1 : html.indexOf('class="evd-card', tagEnd);
-      if (lane === -1 || (next !== -1 && lane > next)) { rest[ps.key] = ps; return; }
-      var from = lane + EVD_LANE_H.length;
-      var emptyOpen = '<p class="evd-empty-line">';
-      if (html.slice(from, from + emptyOpen.length) !== emptyOpen) {
-        // The lane already holds something (a curated badge, or this line):
-        // never replaced.
-        return;
-      }
-      var end = html.indexOf('</p>', from);
-      if (end === -1) { rest[ps.key] = ps; return; }
-      end += 4;
-      html = html.slice(0, from) + saidLineHtml(ps, 'div', 'evd-locker-said', { style: 'margin:0.15rem 0;' }) + html.slice(end);
-      // The card no longer lacks a stance, so its "◆ Stance not yet written"
-      // read badge (and the gap rail) give way to a pipeline-sourced one.
-      var head = html.slice(start, lane);
-      var fixed = head
-        .replace(/class="evd-card evd-gap"/, 'class="evd-card evd-said"')
-        .replace(/<span class="evd-read evd-gap">[^<]*<\/span>/, EVD_READ_SAID);
-      if (fixed !== head) html = html.slice(0, start) + fixed + html.slice(lane);
-    });
-    return { html: html, rest: rest };
-  }
-  var EVD_READ_SAID = '<span class="evd-read evd-said" data-evd-read="pipeline" title="' + esc(PROMO_TITLE) + '">📂 Stance read from the Locker</span>';
-  function evdSaidRestHtml(rest) {
-    var keys = Object.keys(rest || {});
-    if (!keys.length) return '';
-    return '<div class="modal-section evd-locker-said-block" data-evd-locker-saidblock="1">' +
-      '<div class="modal-section-title">' + esc(EVD_SAID_HEAD) + '</div>' +
-      '<p class="evd-foot-note" style="margin-top:0;">' + esc(EVD_SAID_NOTE) + '</p>' +
-      keys.map(function (k) { return saidLineHtml(rest[k], 'div', 'evd-locker-said', { issue: true }); }).join('') +
-    '</div>';
-  }
-
   // ── The hooks into the two engines that are not edited for this ─────────
   // word-action.js and profiles-full.js are left byte-identical; their public
   // renderers are wrapped instead. Each wrapper returns the original output
@@ -1087,21 +830,6 @@
       };
       sb.__pdxLocker = true;
       WA.saidBriefHtml = sb;
-    }
-    var RC = window._renderEvidenceConnections;
-    if (typeof RC === 'function' && !RC.__pdxLocker) {
-      var e = function (id) {
-        var h = RC.apply(this, arguments);
-        try { h = decorateEvidence(h, id); } catch (er) {}
-        var promoRest = {};
-        try { var sl = decorateStanceLanes(h, id); h = sl.html; promoRest = sl.rest; } catch (er) { promoRest = {}; }
-        var extra = '';
-        try { extra = evdWeakHtml(id, [], promoRest) || ''; } catch (er) { extra = ''; }
-        try { extra += evdSaidRestHtml(promoRest) || ''; } catch (er) {}
-        return extra ? (h || '') + extra : h;
-      };
-      e.__pdxLocker = true;
-      window._renderEvidenceConnections = e;
     }
   }
 
@@ -1324,17 +1052,17 @@
     treeLeafHtml: treeLeafHtml, treeFootHtml: treeFootHtml, treeLineHtml: treeLineHtml,
     waMatches: waMatches, waHtml: waHtml,
     STRONG_MIN: STRONG_MIN, WEAK_MIN: WEAK_MIN, WEAK_BADGE: WEAK_BADGE, MENTION_LABEL: MENTION_LABEL,
-    strengthOf: strengthOf, weaker: weaker, evdWeakHtml: evdWeakHtml,
+    strengthOf: strengthOf, weaker: weaker,
     cleanReadableText: cleanReadableText, readableWeaker: readableWeaker,
     conflictOf: conflictOf, conflictText: conflictText, conflictHtml: conflictHtml,
-    decorateEvidence: decorateEvidence, wrap: wrap,
+    wrap: wrap,
     REVIEWED_LABEL: REVIEWED_LABEL, reviewOf: reviewOf, reviewedHtml: reviewedHtml,
     PROMOTE_WEAK_N: PROMOTE_WEAK_N, PROMO_TAG: PROMO_TAG, PROMO_STRONG_BADGE: PROMO_STRONG_BADGE,
     promotedStance: promotedStance, promotedStances: promotedStances, saidLineHtml: saidLineHtml,
     CONSISTENCY: CONSISTENCY, consistencyOf: consistencyOf, consistencyFromItems: consistencyFromItems,
     consistencyText: consistencyText, consistencyChipHtml: consistencyChipHtml,
     decorateTopRows: decorateTopRows, decorateTopDom: decorateTopDom,
-    curatedOn: curatedOn, decorateStanceLanes: decorateStanceLanes,
+    curatedOn: curatedOn,
     FORMAL_MATCH_ISSUES: FORMAL_MATCH_ISSUES, FORMAL_MATCH_MEMBERS: FORMAL_MATCH_MEMBERS,
     formalMatch: formalMatch, formalMatches: formalMatches, measureNamedIn: measureNamedIn,
     // Test seam: forget everything ingested (does not touch SPOTLIGHT_DATA).

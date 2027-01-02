@@ -12,6 +12,7 @@
 // A hidden item handed to the profile directly (bypassing the endpoint) is
 // also dropped, so the profile fails closed on its own.
 // ═══════════════════════════════════════════════════════════════════════════
+import { checkRetiredProfile } from "./lib-profile-retired-sections.mjs";
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -57,7 +58,6 @@ const views = (win) => {
   const p = win.CMP_DATA[PID];
   return [
     win.PDXGaps.sectionHtml(PID, p) || "",
-    win._renderEvidenceConnections(PID, p) || "",
     win.PDXStanceTree.sectionHtml(PID) || "",
     win.PDXWordAction.sectionHtml(PID, p) || "",
   ].join("\n");
@@ -90,6 +90,7 @@ try {
   const r = win.PDXProfileLocker.onBody(JSON.parse(JSON.stringify(body)));
   ok(r && r.added === 2, `profile ingests the two served items (got ${r && r.added})`);
   const out = views(win);
+  checkRetiredProfile(win, PID, ok, out);
   ok(!out.includes("Review fixture excerpt hidden") && !out.includes(HIDDEN.link), "hidden: the item appears nowhere in the profile output");
   ok(out.includes("Review fixture excerpt reviewed"), "reviewed: the item is shown");
   ok(out.includes("Review fixture excerpt plain"), "plain: the unflagged item is shown");

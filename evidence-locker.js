@@ -1919,6 +1919,22 @@
     // the right edge so the header doubles as the card's top action row.
     function _catHeadHtml(it, bmWhere) {
       var c = _catOf(it) || { label: 'Other / General', icon: '🎯' };
+      // One compact breadcrumb, coloured by the core issue, instead of the
+      // category name stacked over the child issue name.
+      if (it && it.issueKey) {
+        var bits = _issueTreeBits(it.issueKey);
+        var child = it.issueLabel || it.issueKey;
+        var crumb = bits.parent
+          ? '<button type="button" class="el-cat-head-btn" data-core-all="' + _esc(bits.coreKey) + '" title="See all evidence in ' + _esc(bits.parent) + '"><span class="el-cat-head-label">' + _esc(bits.parent) + '</span></button>' +
+            '<span class="el-crumb-sep" aria-hidden="true">›</span>' +
+            '<button type="button" class="el-issue el-issue-btn el-crumb-child" data-el-issue="' + _esc(it.issueKey) + '" title="See all evidence on ' + _esc(child) + '">' + _esc(child) + '</button>'
+          : '<button type="button" class="el-issue el-issue-btn el-crumb-child" data-el-issue="' + _esc(it.issueKey) + '" title="See all evidence on ' + _esc(child) + '">' +
+            (bits.core ? '<span class="el-core-mark">Core issue</span>' : '') + _esc(child) + '</button>';
+        return '<div class="el-cat-head el-issue-crumb"' + bits.skin + '>' + crumb +
+          _tagDotHtml(it) +
+          (bmWhere ? _bmHtml(it, bmWhere) : '') +
+        '</div>';
+      }
       return '<div class="el-cat-head el-cat-c-' + _esc(_catKeyOf(it)) + '">' +
         '<button type="button" class="el-cat-head-btn" data-el-cat="' + _esc(_catKeyOf(it)) +
           '" title="See all evidence in ' + _esc(c.label) + '">' +
@@ -2032,6 +2048,13 @@
     function _elCardStanceChip(it) {
       if (!it || !it.issueKey) return '';
       var dir = '', inferred = false;
+      // Each side of a flip shows the direction of that dated statement.
+      if (it.flipStatement) dir = String(it.statedStance || '').toLowerCase();
+      if (it.flipStatement && _EL_CSTANCE[dir]) {
+        var fm = _EL_CSTANCE[dir];
+        return '<span class="el-cstance ' + fm.cls + '" title="' + _esc('Position in this statement') + '">' +
+          '<span class="el-cstance-ico" aria-hidden="true">' + fm.ico + '</span>' + fm.lbl + '</span>';
+      }
       try {
         if (typeof window._polPositionMap === 'function') {
           var pm = window._polPositionMap(it.id, { name: it.name }) || {};
@@ -2121,7 +2144,7 @@
         ? '<button type="button" class="el-btn el-btn-remove" data-rm-key="' + _esc(it.key) +
             '" data-rm-coll="' + _esc(opts.collId) + '">✕ Remove</button>'
         : '<span class="el-card-hint">Details &amp; connections →</span>';
-      var issueChip = it.issueKey ? '<button type="button" class="el-issue el-issue-btn" data-el-issue="' + _esc(it.issueKey) + '" title="See all evidence on ' + _esc(it.issueLabel) + '">' + _esc(it.issueLabel) + '</button>' : '';
+      var issueChip = '';
       var mandateChip = (it.issueKey && typeof window._pdxMandateChip === 'function')
         ? window._pdxMandateChip(it.issueKey, { compact: true }) : '';
       var dateChip = it.date ? '<span class="el-date">' + _esc(it.date) + '</span>' : '';
@@ -2536,6 +2559,15 @@
       // the flag is off (including after a state reset, which sets relevant:false).
       _relevantSet = _state.relevant ? _getRelevantPids() : null;
       var shown = _sortItems(_items.filter(_matches));
+      if (_flipView && _state.pol === _flipView.pol && _state.issue &&
+          (_state.issue === _flipView.issue)) {
+        var extra = _flipEntries();
+        extra.forEach(function (it) {
+          _itemsByUid[it.uid] = it;
+          if (shown.indexOf(it) < 0) shown.push(it);
+        });
+        shown = _sortItems(shown);
+      }
       var sig = _viewSig();
       if (sig !== _elViewSig) { _elViewSig = sig; _elShowN = EL_PAGE; }
       var more = _moreBtn();
@@ -2897,6 +2929,15 @@
         ? _items.filter(function (o) { return o.uid !== it.uid && o.id === it.id && o.issueKey === it.issueKey; })
         : [];
 
+      if (hasIssue && _flipView && _state.pol === _flipView.pol && it.id === _flipView.pol &&
+          _state.issue === _flipView.issue) {
+        _flipEntries().forEach(function (o) {
+          if (o.uid !== it.uid && related.indexOf(o) < 0) {
+            _itemsByUid[o.uid] = o;
+            related.push(o);
+          }
+        });
+      }
       var head = '<div class="el-connected-title">🔗 Connected on this issue</div>';
       var sub;
       if (hasIssue) {
@@ -2967,9 +3008,7 @@
           '</div>'
         : '';
 
-      var issueChip = it.issueKey
-        ? '<button type="button" class="el-issue el-issue-btn" data-el-issue="' + _esc(it.issueKey) + '" title="See all evidence on ' + _esc(it.issueLabel) + '">' + _esc(it.issueLabel) + '</button>'
-        : '<span class="el-issue">General</span>';
+      var issueChip = it.issueKey ? '' : '<span class="el-issue">General</span>';
       var dateChip = it.date ? '<span class="el-date">' + _esc(it.date) + '</span>' : '';
       // Hero media: the video gets a large cinematic thumbnail, a bill its record
       // tile, and a quote-bearing type its pull-quote. When the quote already
@@ -4229,8 +4268,14 @@
         _statedGen++;
         if (_polActive && _items) { try { _renderPolView(); } catch (e) {} }
       };
-      document.addEventListener('pdx-stated-positions', _statedRepaint);
-      window.addEventListener('pdx-stated-positions', _statedRepaint);
+      var _flipRepaint = function () {
+        _statedRepaint();
+        if (_flipView && _items) {
+          try { _render(); _openFlipEntry(); } catch (e) {}
+        }
+      };
+      document.addEventListener('pdx-stated-positions', _flipRepaint);
+      window.addEventListener('pdx-stated-positions', _flipRepaint);
     } catch (e) {}
 
     function _polRoster() {
@@ -4336,6 +4381,38 @@
 
     // Group the lens's items by the active mode, returning ordered groups each
     // with a label, icon, optional CSS modifier, and newest-first items.
+    function _issueTreeBits(key) {
+      var out = { skin: '', parent: '', core: false, coreKey: '' };
+      if (!key || key === '__general') return out;
+      try {
+        var C = window.PDXIssueColors;
+        if (C && typeof C.skin === 'function') out.skin = C.skin(key).attr || '';
+        var ci = (typeof window.coreIssueForKey === 'function') ? window.coreIssueForKey(key) : null;
+        if (ci && ci.key) {
+          out.coreKey = ci.key;
+          if (ci.key === key) out.core = true;
+          else out.parent = ci.label || '';
+        }
+      } catch (e) {}
+      return out;
+    }
+    function _treeNavHtml(items) {
+      var key = _polIssueSel && _polIssueSel !== '__general' ? _polIssueSel : '';
+      if (!key) return '';
+      var bits = _issueTreeBits(key);
+      if (!bits.coreKey || bits.core) return '';
+      var sibs = _polSubIssueList(items, bits.coreKey).filter(function (r) { return r.key !== key; });
+      var childLbl = '';
+      _polSubIssueList(items, bits.coreKey).forEach(function (r) { if (r.key === key) childLbl = r.label; });
+      return '<nav class="el-tree-nav"' + bits.skin + ' aria-label="Issue tree">' +
+        '<button type="button" data-core-all="' + _esc(bits.coreKey) + '">↑ ' + _esc(bits.parent || 'Core issue') + '</button>' +
+        '<span class="el-tree-crumb">' + _esc(bits.parent) + ' › ' + _esc(childLbl || key) + '</span>' +
+        (sibs.length ? '<span class="el-tree-crumb">Siblings:</span>' + sibs.map(function (r) {
+          return '<button type="button" data-tree-sib="' + _esc(r.key) + '">' + _esc(r.label) + '</button>';
+        }).join('') : '') +
+      '</nav>';
+    }
+
     function _polGroups(items) {
       var mode = _polGroupBy, groups = {}, order = [];
       function bucket(key, label, icon, cls, rank) {
@@ -4601,10 +4678,13 @@
       if (!core) return '';
       var subs = _polSubIssueList(items, core.key);
       var allOn = (_polCoreSel === core.key && !_polIssueSel);
-      return '<div class="el-pol-core-drop" id="el-pol-core-drop">' +
+      var dropSkin = '';
+      try { var Cd = window.PDXIssueColors; if (Cd && typeof Cd.skin === 'function') dropSkin = Cd.skin(core.key).attr || ''; } catch (e) { dropSkin = ''; }
+      return '<div class="el-pol-core-drop" id="el-pol-core-drop"' + dropSkin + '>' +
         '<div class="el-pol-core-drop-head">' +
-          '<span class="el-pol-core-drop-title">' + _esc(core.label) + ' · sub-issues</span>' +
-          '<button type="button" class="el-pol-core-drop-all' + (allOn ? ' active' : '') + '" data-core-all="' + _esc(core.key) + '">All in this issue</button>' +
+          '<span class="el-pol-core-drop-title"><span class="el-core-mark">Core issue</span>' + _esc(core.label) + ' › sub-issues</span>' +
+          '<button type="button" class="el-pol-core-drop-all' + (allOn ? ' active' : '') + '"' + dropSkin + ' data-core-all="' + _esc(core.key) + '">All in this issue</button>' +
+          '<button type="button" class="el-tree-up" data-tree-up="1">↑ Up to core issues</button>' +
         '</div>' +
         '<div class="el-pol-core-drop-list">' +
           (subs.length ? subs.map(_polSubChipHtml).join('') : '<span class="el-pol-core-drop-title">No sub-issues on file.</span>') +
@@ -4684,7 +4764,7 @@
               });
               return '<button type="button" class="el-pol-core-chip' + (on ? ' active' : '') + (open ? ' is-open' : '') +
                 '"' + _coreSkin(c.key) + ' data-core="' + _esc(c.key) + '" aria-pressed="' + (on ? 'true' : 'false') +
-                '" aria-expanded="' + (open ? 'true' : 'false') + '">' + _esc(c.label) +
+                '" aria-expanded="' + (open ? 'true' : 'false') + '"><span class="el-core-mark">Core issue</span>' + _esc(c.label) +
                 (n ? ' <span class="el-pol-core-n">' + n + '</span>' : '') +
                 ' <span class="el-pol-core-caret" aria-hidden="true">' + (open ? '▴' : '▾') + '</span></button>';
             }).join('') +
@@ -4839,9 +4919,13 @@
         var g = groups[_gi];
         var _its = g.items.slice(0, _budget);
         _budget -= _its.length; _rendered += _its.length;
+        var tree = (_polGroupBy === 'issue' || !_polGroupBy) ? _issueTreeBits(g.key) : { skin: '', parent: '', core: false };
+        var parentBit = tree.parent
+          ? '<span class="el-polgrp-parent">' + _esc(tree.parent) + ' › </span>'
+          : (tree.core ? '<span class="el-core-mark">Core issue</span>' : '');
         _parts.push('<section class="el-polgrp' + (g.cls ? ' ' + g.cls : '') + '">' +
-          '<div class="el-polgrp-head">' +
-            '<span class="el-polgrp-title"><span class="el-polgrp-ico" aria-hidden="true">' + _esc(g.icon) + '</span>' + _esc(g.label) + '</span>' +
+          '<div class="el-polgrp-head"' + tree.skin + '>' +
+            '<span class="el-polgrp-title">' + parentBit + '<span class="el-polgrp-ico" aria-hidden="true">' + _esc(g.icon) + '</span>' + _esc(g.label) + '</span>' +
             '<span class="el-polgrp-n">' + g.items.length + '</span>' +
           '</div>' +
           '<div class="el-grid">' + _its.map(function (it) { return _cardHtml(it); }).join('') + '</div>' +
@@ -4851,7 +4935,7 @@
         _parts.push('<div class="el-window-more" id="el-pol-more-sentinel" style="text-align:center;padding:0.75rem 0;">' +
           '<button type="button" class="el-pol-add-chip" id="el-pol-more-btn">Show more (' + (_total - _rendered) + ' more)</button></div>');
       }
-      results.innerHTML = _parts.join('');
+      results.innerHTML = _treeNavHtml(_polFootprintItems(_polSel)) + _parts.join('');
       if (_rendered < _total) {
         var _mb = document.getElementById('el-pol-more-btn');
         if (_mb) _mb.addEventListener('click', _polGrowWindow);
@@ -4938,6 +5022,20 @@
           if (rm) { _polRemove(rm.getAttribute('data-pol-rm')); return; }
           if (e.target.closest('#el-pol-clear')) { _polClear(); return; }
           if (e.target.closest('#el-pol-back')) { _setView('all'); return; }
+          if (e.target.closest('[data-tree-up]')) {
+            _polCoreOpen = '';
+            _polCoreSel = '';
+            _polIssueSel = '';
+            _renderPolSummaryAndResults(_polRoster());
+            return;
+          }
+          var sib = e.target.closest('[data-tree-sib]');
+          if (sib) {
+            _polIssueSel = sib.getAttribute('data-tree-sib') || '';
+            _polCoreSel = '';
+            _renderPolSummaryAndResults(_polRoster());
+            return;
+          }
           var coreClear = e.target.closest('#el-pol-core-clear');
           if (coreClear) {
             _polCoreSel = ''; _polIssueSel = ''; _polCoreOpen = ''; _polSubFind = ''; _polSubFindRaw = '';
@@ -5570,6 +5668,133 @@
     // section into view, and (when a uid is given) opens that item's detail.
     //   opts: { pol, issue, type, search, uid, scroll }
     var _pendingOpen = null;
+    var _flipView = null;
+    var _flipOpened = false;
+
+    // Links from the Changed stances dialog show the Locker receipts, the
+    // documented stated-position cards, and one entry with the verbatim quote
+    // for each side of the flip.
+    var _flipSideCache = Object.create(null);
+    function _flipSideEntries() {
+      var TL = window.PDXStanceTimeline;
+      if (!_flipView || !TL || typeof TL.flipsFor !== 'function') return [];
+      var id = _flipView.pol;
+      var rec = (window.PROFILES && window.PROFILES[id]) ||
+                ((typeof CMP_DATA !== 'undefined') ? CMP_DATA[id] : null) || {};
+      var base = (_items || []).filter(function (it) { return it.id === id; })[0] || {};
+      var imap = _issueMap();
+      var out = [];
+      var flips = [];
+      try { flips = TL.flipsFor(id) || []; } catch (e) {}
+      flips.forEach(function (x) {
+        if (!x || _flipView.issues.indexOf(x.issueKey) < 0) return;
+        var f = x.flip, key = x.issueKey;
+        var topicKey = _flipView.issue === key ? key :
+          (key.indexOf('result_') === 0 ? _flipView.issue : key);
+        var card = TL.cardFor(id, key) || {};
+        var topic = key.indexOf('result_') === 0 && card.topic ? String(card.topic) :
+          String((imap[key] || {}).label || card.topic || key).replace(/^[^A-Za-z0-9]+/, '');
+        [f.promise, f].forEach(function (e, n) {
+          if (!e || !e.sourceUrl || !/^https?:\/\//i.test(e.sourceUrl)) return;
+          var entry = 'flip|' + id + '|' + key + '|' + (n === 0 ? 'then' : 'now') + '|' + e.date + '|' + e.sourceUrl;
+          var quote = String(e.quote || '');
+          var typeKey = _statedTypeKey({}, e.sourceUrl);
+          var catKey = typeof window._pdxCategoryOf === 'function' ? (window._pdxCategoryOf(topicKey) || 'other') : 'other';
+          var catDesc = typeof window._pdxEvidenceCategory === 'function' ? window._pdxEvidenceCategory(catKey) : null;
+          var item = {
+            uid: 'flip-' + encodeURIComponent(entry),
+            id: id, name: base.name || rec.name || id, office: base.office || rec.office || '',
+            district: base.district || rec.district || rec.state || '',
+            headline: topic + ' — ' + (n === 0 ? 'earlier position' : 'later position') + ' (' + String(e.date || '').slice(0, 4) + ')',
+            facts: quote,
+            date: String(e.date || ''),
+            issueKey: topicKey,
+            issueLabel: (imap[topicKey] || {}).label || topic,
+            category: catKey, tagConf: 'author', stanceGuess: '',
+            categoryLabel: catDesc ? catDesc.label : 'Other / General',
+            categoryIcon: catDesc ? catDesc.icon : '🎯',
+            typeKey: typeKey, typeLabel: (EL_TYPES[typeKey] || {}).label || '',
+            url: e.sourceUrl, sourceUrl: e.sourceUrl, timestamp: String(e.timestamp || ''), interview: null,
+            sourceLabel: String(e.sourceLabel || e.sourceType || ''),
+            bills: [], stated: true, flipStatement: true, statedStance: e.direction || '',
+            statedEvidence: quote, provenance: 'curated', key: entry
+          };
+          var cached = _flipSideCache[entry];
+          item.dateRank = _dateRank(item.date);
+          if (cached && cached._flipItems === _items &&
+              cached.facts === item.facts && cached.name === item.name && cached.category === item.category) {
+            out.push(cached);
+            return;
+          }
+          item.strength = _strength(item);
+          item.powerTie = null;
+          item._flipItems = _items;
+          _flipSideCache[entry] = item;
+          _itemsByKey[item.key] = item;
+          out.push(item);
+        });
+      });
+      return out;
+    }
+    function _flipAll() {
+      if (!_flipView) return [];
+      var out = (_items || []).filter(function (it) { return it.id === _flipView.pol; });
+      out = out.concat(_statedItemsFor(_flipView.pol));
+      var sides = _flipSideEntries();
+      sides.forEach(function (side) {
+        // Reuse an existing receipt when it already records the very same words
+        // from the same source.
+        var same = out.filter(function (it) {
+          return it.id === side.id && _flipView.issues.concat([_flipView.issue]).indexOf(it.issueKey) >= 0 &&
+            (it.url === side.url || it.sourceUrl === side.url) &&
+            String(it.facts || '').replace(/^[“"]|[”"]$/g, '').trim() === String(side.statedEvidence || '').trim();
+        })[0];
+        if (same) { side._flipReuse = same; return; }
+        side._flipReuse = null;
+        out.push(side);
+      });
+      return out;
+    }
+    function _flipEntries() {
+      if (!_flipView || !_state.pol || _state.pol !== _flipView.pol) return [];
+      return _flipAll().filter(function (it) {
+        if (_flipView.issues.indexOf(it.issueKey) < 0) return false;
+        if (_state.issue && _state.issue !== _flipView.issue) return _matches(it);
+        var probe = _state.issue;
+        _state.issue = '';
+        try { return _matches(it); } finally { _state.issue = probe; }
+      });
+    }
+    function _flipTarget() {
+      if (!_flipView || !_flipView.entry) return null;
+      var all = _flipAll();
+      var exact = all.filter(function (it) { return it.key === _flipView.entry; })[0];
+      if (exact) return exact;
+      var sides = _flipSideEntries();
+      for (var i = 0; i < sides.length; i++) {
+        var side = sides[i];
+        if (side.key === _flipView.entry ||
+            (_flipView.entry.indexOf('source|') === 0 && side.url === _flipView.entry.slice(7)))
+          return side._flipReuse || side;
+      }
+      if (_flipView.entry.indexOf('source|') === 0) {
+        var want = _flipView.entry.slice(7);
+        return all.filter(function (it) {
+          return _flipView.issues.indexOf(it.issueKey) >= 0 &&
+            (it.url === want || it.sourceUrl === want);
+        })[0] || null;
+      }
+      return null;
+    }
+    function _openFlipEntry() {
+      if (!_flipView || !_flipView.entry || _flipOpened) return;
+      var it = _flipTarget();
+      if (!it) return;
+      _flipOpened = true;
+      _itemsByUid[it.uid] = it;
+      _openModalItem(it);
+    }
+
     function _applyOpen(opts) {
       opts = opts || {};
       // A bare politician deep-link (no issue/category/type/search/uid/mandate)
@@ -5595,6 +5820,12 @@
       _state.bill   = opts.bill   || '';
       _state.type   = opts.type   || '';
       _state.mandate = opts.mandate || '';
+      _flipOpened = false;
+      _flipView = null;
+      if (opts.flip && opts.pol && opts.issue) {
+        var flipIssues = [opts.issue].concat(String(opts.flip).split(',').filter(function (k) { return k && k !== '1'; }));
+        _flipView = { pol: opts.pol, issue: opts.issue, issues: flipIssues, entry: opts.entry || '' };
+      }
       // Comparison context — set when the visitor jumped here from a Compare
       // issue row's "See everyone's evidence" link. The issue filter alone shows
       // every politician on record; this just lets the Locker surface a banner
@@ -5624,6 +5855,14 @@
       _updatePolBridge();
       _render();
       if (opts.uid && _itemsByUid[opts.uid]) _openModalItem(_itemsByUid[opts.uid]);
+      if (_flipView) {
+        var landing = document.getElementById('el-toolbar') || document.getElementById('el-results');
+        if (landing && landing.scrollIntoView) {
+          landing.style.scrollMarginTop = '70px';
+          landing.scrollIntoView({ block: 'start' });
+        }
+        _openFlipEntry();
+      }
     }
     window._pdxOpenEvidenceLocker = function (opts) {
       opts = opts || {};
@@ -6038,7 +6277,7 @@
     // Object.keys order so the same ask always produces the same URL and two
     // readers comparing links see one string. Arrays (pols, comparePols) join on
     // a comma, which is what _queryOpts splits on.
-    var _NAV_KEYS = ['pol', 'pols', 'issue', 'category', 'type', 'search', 'bill', 'uid', 'mandate'];
+    var _NAV_KEYS = ['pol', 'pols', 'issue', 'category', 'type', 'search', 'bill', 'uid', 'mandate', 'flip', 'entry'];
     function _lockerHref(filters) {
       filters = filters || {};
       var q = [];

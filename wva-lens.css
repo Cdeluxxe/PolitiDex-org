@@ -1576,3 +1576,89 @@ button.pdxv3-execinfo-btn:focus-visible { outline: 2px solid #93c5fd; outline-of
   align-items: center;
   justify-items: center;
 }
+
+/* ── Selected lens path (Jan 1, 2027) ─────────────────────────────────────
+   The selected lens's counts grow; the others shrink and dim. A stem drops
+   from under the selected column and points into the score below. */
+.pdxv3-deck-detail {
+  transition: transform .35s ease, opacity .35s ease, font-size .35s ease, color .35s ease;
+  transform-origin: top center;
+}
+.pdxv3-deck-details:has(.pdxv3-deck-detail.is-active) .pdxv3-deck-detail:not(.is-active) {
+  transform: scale(.82);
+  opacity: .42;
+}
+.pdxv3-deck-detail.is-active {
+  transform: scale(1.16);
+  color: #fff;
+}
+.pdxv3-deck-detail.is-active .ct { font-size: 1.08em; }
+.pdxv3-lens-flow {
+  position: relative;
+  height: 34px;
+  margin: 2px 0 0;
+  pointer-events: none;
+}
+.pdxv3-lens-flow-stem {
+  position: absolute;
+  top: 0;
+  bottom: 8px;
+  width: 2px;
+  margin-left: -1px;
+  left: 50%;
+  background: linear-gradient(#f5c842, rgba(245,200,66,.25));
+  border-radius: 2px;
+  animation: pdxv3LensDrop .7s ease both;
+}
+.pdxv3-lens-flow-stem::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 7px;
+  height: 7px;
+  margin-left: -4px;
+  border-right: 2px solid #f5c842;
+  border-bottom: 2px solid #f5c842;
+  transform: rotate(45deg);
+}
+.pdxv3-deck-details.pdxv3-exec-details-two[data-lens-slot="left"] + .pdxv3-lens-flow .pdxv3-lens-flow-stem { left: 25%; }
+.pdxv3-deck-details.pdxv3-exec-details-two[data-lens-slot="right"] + .pdxv3-lens-flow .pdxv3-lens-flow-stem { left: 75%; }
+.pdxv3-deck-details[data-lens-slot="center"] + .pdxv3-lens-flow .pdxv3-lens-flow-stem { left: 50%; }
+.pdxv3-deck-details:not(.pdxv3-exec-details-two)[data-lens-slot="left"] + .pdxv3-lens-flow .pdxv3-lens-flow-stem { left: 16.6%; }
+.pdxv3-deck-details:not(.pdxv3-exec-details-two)[data-lens-slot="right"] + .pdxv3-lens-flow .pdxv3-lens-flow-stem { left: 83.3%; }
+.pdxv3-lens-flow-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #f5c842;
+  opacity: .9;
+}
+.pdxv3-lens-wrap:has(.pdxv3-deck-detail.is-active) ~ .pdxv3-hm-top .pdxv3-hm-tot,
+.pdxv3-lens-wrap:has(.pdxv3-deck-detail.is-active) ~ .pdxv3-stage .pdxv3-pivot-hero {
+  box-shadow: 0 0 0 1px rgba(245,200,66,.55), 0 0 18px rgba(245,200,66,.18);
+  animation: pdxv3LensFeed .9s ease both;
+}
+@keyframes pdxv3LensDrop {
+  from { transform: scaleY(0); transform-origin: top; opacity: 0; }
+  to { transform: scaleY(1); transform-origin: top; opacity: 1; }
+}
+@keyframes pdxv3LensFeed {
+  from { filter: brightness(1); }
+  45% { filter: brightness(1.25); }
+  to { filter: brightness(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pdxv3-deck-detail { transition: none; }
+  .pdxv3-lens-flow-stem,
+  .pdxv3-lens-wrap:has(.pdxv3-deck-detail.is-active) ~ .pdxv3-hm-top .pdxv3-hm-tot,
+  .pdxv3-lens-wrap:has(.pdxv3-deck-detail.is-active) ~ .pdxv3-stage .pdxv3-pivot-hero { animation: none; }
+}
+@media (min-width: 760px) {
+  .pdxv3-lens-flow { max-width: 560px; margin-left: auto; margin-right: auto; }
+}

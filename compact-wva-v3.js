@@ -109,6 +109,9 @@
   }
   function jump(target) {
     try {
+      if (target === 'pdxsec-voting' && typeof window._pdxVotingRecordShowLens === 'function') {
+        window._pdxVotingRecordShowLens();
+      }
       if (window._pdxNavJump) { window._pdxNavJump(target); return; }
       var e = document.getElementById(target);
       if (e && e.scrollIntoView) e.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -246,6 +249,12 @@
     if (n === null || !(n > 0) || n >= 20) return '';
     return '<span class="pdx-early-note pdxv3-early-note">Early record: only ' + n + ' scored check' + (n === 1 ? '' : 's') + ' so far</span>';
   }
+  // Path from the selected lens's counts down into the score. The stem starts
+  // under the active detail column (data-lens-cols / data-lens-slot) and runs to
+  // the score built below, so "28 → 89 → score" can be followed by eye.
+  function lensFlowHtml() {
+    return '<div class="pdxv3-lens-flow" aria-hidden="true"><span class="pdxv3-lens-flow-stem"></span><span class="pdxv3-lens-flow-cap">feeds the score below ↓</span></div>';
+  }
   function lensControlsHtml(pid, lens) {
     var lc = lensCounts(pid);
     noteDeckRotation(lens);
@@ -268,6 +277,9 @@
           tip: 'Approvals by state boards where the governor appointed a majority of sitting members, or the votes of the governor\'s own appointees where the governor appointed a minority (each counted at ' + bw + '× a signed bill).' }
       ];
       var govDetails = [];
+      var govActiveIdx = [];
+      slices.forEach(function (sl, ix) { if (sl.n && flags[sl.key]) govActiveIdx.push(ix); });
+      var govSlot = govActiveIdx.length === 1 ? ['left', 'center', 'right'][govActiveIdx[0]] : 'center';
       var govButtons = slices.map(function (sl) {
         var entry = govSnap && govSnap[sl.lensId];
         var empty = !sl.n;
@@ -289,7 +301,7 @@
       return '<div class="pdxv3-lens-wrap" data-pdxv3-exec-lenses="1" data-pdxv3-gov-lenses="1">' +
         '<div class="pdxv3-lens-top"><span class="pdxv3-lens-k">Filter by action type — view alone or stack</span>' + governorInfoHtml() + '</div>' +
         '<div class="pdxv3-exec-row"><div class="pdxv3-exec-toggles pdxv3-gov-toggles" role="group" aria-label="Filter governor Word vs Action by action type (stackable)">' + govButtons + '</div></div>' +
-        '<div class="pdxv3-deck-details pdxv3-exec-details">' + govDetails.join('') + '</div>' +
+        '<div class="pdxv3-deck-details pdxv3-exec-details" data-lens-slot="' + govSlot + '">' + govDetails.join('') + '</div>' + lensFlowHtml() +
         '<p class="pdxv3-lens-note"><span class="showing">Showing:</span> <b>' + esc(shown.title) + ':</b> ' + esc(shown.body) +
         lensEarlyHtml(pid, activeKey, true, false) + '</p></div>';
     }
@@ -321,7 +333,7 @@
       return '<div class="pdxv3-lens-wrap" data-pdxv3-exec-lenses="1">' +
         '<div class="pdxv3-lens-top"><span class="pdxv3-lens-k">Filter by action type</span>' + executiveInfoHtml(pid) + '</div>' +
         '<div class="pdxv3-exec-row"><div class="pdxv3-exec-toggles" role="group" aria-label="Filter Word vs Action by action type">' + exButtons + '</div></div>' +
-        '<div class="pdxv3-deck-details pdxv3-exec-details pdxv3-exec-details-two">' + exDetails.join('') + '</div>' +
+        '<div class="pdxv3-deck-details pdxv3-exec-details pdxv3-exec-details-two" data-lens-slot="' + (selected === 'bundled' ? 'right' : 'left') + '">' + exDetails.join('') + '</div>' + lensFlowHtml() +
         '<p class="pdxv3-lens-note"><span class="showing">Showing:</span> <b>' +
         (selected === 'bundled' ? 'Bills Signed or Vetoed' : 'All Actions') + ':</b> ' + esc(executiveExplainer(pid, selected)) +
         lensEarlyHtml(pid, selected, true, selected === 'bundled' && !lc.bundled) + '</p></div>';
@@ -392,7 +404,7 @@
           '<span aria-hidden="true">ⓘ</span> What&#39;s the difference?</button>' +
       '</div>' +
       '<div class="pdxv3-lens-bar pdxv3-deck"' + (ex ? ' data-pdxv3-deck-exec="1"' : '') + ' role="group" aria-label="Filter Word vs Action by ' + (ex ? 'action scope' : 'bill type') + ' — use left and right arrow keys to rotate">' + btns + '</div>' +
-      '<div class="pdxv3-deck-details">' + details + '</div>' +
+      '<div class="pdxv3-deck-details" data-lens-slot="' + (['all','focused','bundled'].indexOf(lens) === 0 ? 'left' : (['all','focused','bundled'].indexOf(lens) === 2 ? 'right' : 'center')) + '">' + details + '</div>' + lensFlowHtml() +
       (deckTipHtml(ex)) +
       (open
         ? '<div class="pdxv3-lens-explain" id="pdxv3-lens-explain" role="note">' +
@@ -481,20 +493,6 @@
     badsoft:  { c: '#fb923c', c2: '#fdba74', bg: 'rgba(251,146,60,.20)', b: 'rgba(251,146,60,.85)' }
   };
 
-  // Crossed swords between the Word and Action counts beside the scale.
-  function swordsSvg() {
-    return '<svg class="pdxv3-swords" viewBox="0 0 32 32" aria-hidden="true" focusable="false">' +
-      '<g stroke-linecap="round" fill="none">' +
-        '<path d="M6 4 L24 24" stroke="#e6eefb" stroke-width="2.6"/>' +
-        '<path d="M26 4 L8 24" stroke="#e6eefb" stroke-width="2.6"/>' +
-        '<path d="M3 21 L11 27" stroke="#e2c477" stroke-width="2.4"/>' +
-        '<path d="M29 21 L21 27" stroke="#e2c477" stroke-width="2.4"/>' +
-        '<path d="M6 25 L4 29" stroke="#c9a24a" stroke-width="3"/>' +
-        '<path d="M26 25 L28 29" stroke="#c9a24a" stroke-width="3"/>' +
-      '</g>' +
-    '</svg>';
-  }
-
   function scaleSvg(pct, wordN, actionN) {
     // The beam tilts with how far the read sits from an even split (level at
     // 50%), capped so the pans stay inside the frame. A higher read lifts the
@@ -506,18 +504,18 @@
         '<path d="M175 78 V160 M140 163 H210" stroke="#e6eefb" stroke-width="5"/>' +
         '<g transform="rotate(' + tilt.toFixed(2) + ' 175 86)">' +
           '<path d="M56 86 H294" stroke="#e6eefb" stroke-width="5"/>' +
-          '<g transform="rotate(' + back + ' 64 86)">' +
+          '<g class="pdxv3-scale-pan" data-pdxv3-locker="1" data-pdxv3-kind="word" transform="rotate(' + back + ' 64 86)">' +
             '<path d="M64 86 L26 128 M64 86 L102 128" stroke="#9fb4d4" stroke-width="2"/>' +
-            '<path d="M18 128 H110 Q106 162 64 162 Q22 162 18 128 Z" stroke="#c4b5fd" stroke-width="3.2" fill="#140f2e"/>' +
+            '<path d="M18 128 H110 Q106 162 64 162 Q22 162 18 128 Z" stroke="#c4b5fd" stroke-width="3.2" fill="#140f2e" pointer-events="all"/>' +
             (typeof wordN === 'number'
               ? '<text class="pdxv3-scale-n" x="64" y="146" text-anchor="middle" font-size="22" font-weight="700" font-family="Barlow Condensed, sans-serif" fill="#efe9ff" stroke="none">' + wordN + '</text>' +
                 '<text x="64" y="158" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1.5" font-family="Barlow Condensed, sans-serif" fill="#d8ccff" stroke="none">WORD</text>'
               : '<text x="64" y="149" text-anchor="middle" font-size="19" font-weight="700" letter-spacing="1.5" font-family="Barlow Condensed, sans-serif" fill="#d8ccff" stroke="none">WORD</text>') +
             '<circle cx="64" cy="86" r="4.5" fill="#cbd9ec" stroke="none"/>' +
           '</g>' +
-          '<g transform="rotate(' + back + ' 286 86)">' +
+          '<g class="pdxv3-scale-pan" data-pdxv3-locker="1" data-pdxv3-kind="action" transform="rotate(' + back + ' 286 86)">' +
             '<path d="M286 86 L248 128 M286 86 L324 128" stroke="#9fb4d4" stroke-width="2"/>' +
-            '<path d="M240 128 H332 Q328 162 286 162 Q244 162 240 128 Z" stroke="#93c5fd" stroke-width="3.2" fill="#0a1530"/>' +
+            '<path d="M240 128 H332 Q328 162 286 162 Q244 162 240 128 Z" stroke="#93c5fd" stroke-width="3.2" fill="#0a1530" pointer-events="all"/>' +
             (typeof actionN === 'number'
               ? '<text class="pdxv3-scale-n" x="286" y="146" text-anchor="middle" font-size="22" font-weight="700" font-family="Barlow Condensed, sans-serif" fill="#eaf3ff" stroke="none">' + actionN + '</text>' +
                 '<text x="286" y="158" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1.5" font-family="Barlow Condensed, sans-serif" fill="#cfe3ff" stroke="none">ACTION</text>'
@@ -990,21 +988,13 @@
         '</button>' +
       '</div>' +
       ((window.PDXStanceTimeline && window.PDXStanceTimeline.counterHtml(pid)) ? '<div class="pdxtl-counter-line">' + window.PDXStanceTimeline.counterHtml(pid) + '</div>' : '') +
-      '<div class="pdxv3-vsline" data-pdxv3-vsline="1">' +
-        '<span class="pdxv3-vs-pair" role="img" aria-label="' + esc(tested + ' ' + (tested === 1 ? 'stance' : 'stances') + ' tested vs ' + lensActionN + ' ' + (exH ? (lensActionN === 1 ? 'action' : 'actions') : (lensActionN === 1 ? 'vote' : 'votes'))) + '">' +
-          '<span class="pdxv3-vs-n w"><b>' + tested + '</b><span class="l">Word</span></span>' +
-          '<span class="pdxv3-vs-x">' + swordsSvg() + '<span class="vs">vs</span></span>' +
-          '<span class="pdxv3-vs-n a"><b>' + lensActionN + '</b><span class="l">Action</span></span>' +
-        '</span>' +
-        '<button type="button" class="pdxv3-vs-jump" data-pdxv3-jump="pdxsec-stancetree" aria-label="View stances: jump to the stances breakdown">View stances <span aria-hidden="true">↓</span></button>' +
-      '</div>' +
       '<svg class="pdxv3-branch" viewBox="0 0 350 32" aria-hidden="true">' +
         '<path class="w" d="M62 1 V24"/><path class="w" d="M56 18 L62 26 L68 18"/>' +
         '<path class="a" d="M288 1 V24"/><path class="a" d="M282 18 L288 26 L294 18"/>' +
         '<path class="mid" d="M175 7 V25"/><path class="mid" d="M170 12 L175 6 L180 12"/><path class="mid" d="M170 20 L175 26 L180 20"/>' +
       '</svg>' +
       '<div class="pdxv3-bottom">' +
-        '<button type="button" class="pdxv3-tile pdxv3-word" data-pdxv3-locker="' + esc(pid) + '" aria-label="Word: ' + stated + ' stated ' + (stated === 1 ? 'stance' : 'stances') + ', ' + tested + ' tested — open this profile in the Evidence Locker">' +
+        '<button type="button" class="pdxv3-tile pdxv3-word" data-pdxv3-locker="' + esc(pid) + '" data-pdxv3-kind="word" aria-label="Word: ' + tested + ' stated ' + (tested === 1 ? 'stance' : 'stances') + ' tested — open these stated words in the Evidence Locker">' +
           '<span class="hd"><span class="ci" aria-hidden="true">✒️</span>Word</span>' +
           '<span class="big">' + tested + '</span>' +
           '<span class="sm">of ' + stated + ' stated ' + (stated === 1 ? 'stance' : 'stances') + '</span>' +
@@ -1016,20 +1006,27 @@
           chips +
         '</button>' +
         (exH
-        ? '<button type="button" class="pdxv3-tile pdxv3-action" data-pdxv3-jump="pdxsec-voting" aria-label="Action: ' + lensActionN + ' executive actions across ' + actionTotal + topicWordA + ' — open all actions">' +
+        ? '<button type="button" class="pdxv3-tile pdxv3-action" data-pdxv3-locker="' + esc(pid) + '" data-pdxv3-kind="action" aria-label="Action: ' + lensActionN + ' executive actions across ' + actionTotal + topicWordA + ' — open these actions in the Evidence Locker">' +
           '<span class="hd"><span class="ci" aria-hidden="true">✒️</span>Action</span>' +
           '<span class="big">' + lensActionN + '</span>' +
           '<span class="sm">' + (lensActionN === 1 ? 'Action' : 'Actions') + '</span>' +
           '<span class="sm">across ' + actionTotal + topicWordA + '</span>' +
           '<span class="btn">✒️ All Actions</span>' +
         '</button>'
-        : '<button type="button" class="pdxv3-tile pdxv3-action" data-pdxv3-jump="pdxsec-voting" aria-label="Action: ' + lensActionN + ' votes across ' + actionTotal + topicWordA + ' — open all votes">' +
+        : '<button type="button" class="pdxv3-tile pdxv3-action" data-pdxv3-locker="' + esc(pid) + '" data-pdxv3-kind="action" aria-label="Action: ' + lensActionN + ' votes across ' + actionTotal + topicWordA + ' — open these votes in the Evidence Locker">' +
           '<span class="hd"><span class="ci" aria-hidden="true">🗳️</span>Action</span>' +
           '<span class="big">' + lensActionN + '</span>' +
           '<span class="sm">' + (lensActionN === 1 ? 'Vote' : 'Votes') + '</span>' +
           '<span class="sm">across ' + actionTotal + topicWordA + '</span>' +
           '<span class="btn">🏛 All Votes</span>' +
         '</button>') +
+      // On a phone the WORD and ACTION boxes sit side by side with the score
+      // summary under them; these two arrows carry the eye down from each box
+      // into that score. Hidden on wider screens, where the score sits between them.
+      '<svg class="pdxv3-flow" viewBox="0 0 350 26" aria-hidden="true" focusable="false">' +
+        '<path class="w" d="M88 1 V19"/><path class="w" d="M82 13 L88 21 L94 13"/>' +
+        '<path class="a" d="M262 1 V19"/><path class="a" d="M256 13 L262 21 L268 13"/>' +
+      '</svg>' +
       '</div>' +
       '<p class="pdxv3-math"><b>Math:</b> ' + esc(math) + '</p>' +
       // The Omnibus / Multi-Topic callout sits BELOW the scoreboard so switching
@@ -1556,9 +1553,49 @@
     if (!t || !t.closest) return;
     var lk = t.closest('[data-pdxv3-locker]');
     if (lk) {
-      // The WORD tile opens the Evidence Locker pre-filtered to this profile.
-      var lpid = lk.getAttribute('data-pdxv3-locker') || profilePid();
-      if (lpid) { location.assign('/evidence?pol=' + encodeURIComponent(lpid)); return; }
+      // WORD and ACTION, on the scale and in the bottom boxes, open the Evidence
+      // Locker for this profile, scoped to the active lens and to word or action.
+      var rawPid = lk.getAttribute('data-pdxv3-locker') || '';
+      var lpid = (rawPid && rawPid !== '1') ? rawPid : profilePid();
+      var kind = lk.getAttribute('data-pdxv3-kind') || 'word';
+      var lens = 'all';
+      try { lens = activeLens() || 'all'; } catch (eL) { lens = 'all'; }
+      if (lpid) {
+        ev.preventDefault();
+        try {
+          var words = [];
+          var actions = [];
+          var VR = window.PDXVotingRecord;
+          var readWords = function () {
+            try {
+              var rr = window.PDXWordAction && window.PDXWordAction.read ? window.PDXWordAction.read(lpid) : null;
+              words = ((rr && rr.tested) || []).map(function (it) {
+                return { label: it.label || it.issueKey || '', text: it.text || '', sources: it.sources || [] };
+              });
+            } catch (eW) { words = []; }
+            try {
+              var recs = VR && VR.memberRecords ? (VR.memberRecords(lpid) || []) : [];
+              var exec = false;
+              try { exec = typeof VR.usesExecutiveLenses === 'function' && VR.usesExecutiveLenses(lpid); } catch (eE) { exec = false; }
+              if (exec && (!lens || lens === 'all' || lens === 'focused')) {
+                recs = recs.filter(function (r) {
+                  var n = 0;
+                  try { n = VR._distinctIssueCount(r) || 0; } catch (eN) { n = 0; }
+                  return n >= 1 || ((r.issues || []).length > 0);
+                });
+              }
+              actions = recs.map(function (it) {
+                return { title: it.title || '', number: it.number || '', action: it.action || it.position || '', date: it.date || '' };
+              });
+            } catch (eA) { actions = []; }
+          };
+          if (VR && typeof VR.withBillFocusLens === 'function') VR.withBillFocusLens(lens, readWords);
+          else readWords();
+          sessionStorage.setItem('pdx_locker_lens', JSON.stringify({ pid: lpid, lens: lens, words: words, actions: actions, ts: Date.now() }));
+        } catch (eS) {}
+        location.assign('/evidence?pol=' + encodeURIComponent(lpid) + '&lens=' + encodeURIComponent(lens) + '&kind=' + encodeURIComponent(kind));
+        return;
+      }
     }
     var j = t.closest('[data-pdxv3-jump]');
     if (j) { jump(j.getAttribute('data-pdxv3-jump')); return; }

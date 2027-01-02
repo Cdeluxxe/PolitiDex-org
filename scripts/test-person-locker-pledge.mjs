@@ -19,6 +19,7 @@
 //   5. the top of the profile shows at least 4 stated positions, with a visible
 //      "See all positions" control directly under them.
 // ═══════════════════════════════════════════════════════════════════════════
+import { checkRetiredProfile } from "./lib-profile-retired-sections.mjs";
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -84,7 +85,6 @@ const views = (win) => {
   return {
     gaps: win.PDXGaps.sectionHtml(PID, p) || "",
     panel: win.PDXGaps.panelHtml(PID, p) || "",
-    conn: win._renderEvidenceConnections(PID, p) || "",
     tree: win.PDXStanceTree.sectionHtml(PID) || "",
     wa: win.PDXWordAction.sectionHtml(PID, p) || "",
   };
@@ -105,6 +105,7 @@ try {
 
 console.log("person: Evidence Locker items are not tied to pledges (tracker retired)");
 if (before && empty && after) {
+  checkRetiredProfile(wL, PID, ok, Object.values(after).join(""));
   // ── No Locker items → every place exactly as before ───────────────────────
   for (const k of Object.keys(before)) {
     ok(empty[k] === before[k], `no items: the ${k} view is byte-identical with the module loaded and nothing ingested`);
@@ -112,7 +113,7 @@ if (before && empty && after) {
 
   {
     for (const pr of [P_STRONG, P_WEAK, P_NONE]) {
-      for (const k of ["gaps", "panel", "conn", "tree"]) ok(!after[k].includes(esc(pr.title)), `retired: "${pr.title}" is not shown in the ${k} view`);
+      for (const k of ["gaps", "panel", "tree"]) ok(!after[k].includes(esc(pr.title)), `retired: "${pr.title}" is not shown in the ${k} view`);
     }
     ok(!/locker-pledge|data-pdx-gap-locker/.test(Object.values(after).join("")), "retired: no view ties a Locker item to a pledge");
     ok(typeof wL._pdxPromiseEvidenceLink === "undefined", "retired: there is no Promise Tracker row");
@@ -127,7 +128,9 @@ if (before && empty && after) {
 
   // Additive only: no Locker item is hidden.
   for (const needle of ["Locker excerpt on public_schools", "Weak excerpt on healthcare"]) {
-    for (const k of ["conn", "tree", "wa"]) ok(after[k].includes(needle), `additive: ${needle} still shows in the ${k} view`);
+    for (const k of ["tree", "wa"]) {
+      ok(after[k].includes(needle), `additive: ${needle} still shows in the ${k} view`);
+    }
   }
 }
 

@@ -355,7 +355,7 @@ const fingerprint = (w, readMenu) => {
   const cs = w.PDXConsistency;
   if (readMenu) {
     // Touch every menu surface there is, in the order a profile would.
-    cs.formalPatternIndex.html(PID, { sort: "strength", mount: "t" });
+    cs.formalPatternIndex.rows(PID);
     cs.vehicle.rollupHtml(PID);
     (cs.formalPatternIndex.rows(PID) || []).forEach((r) => {
       cs.menu.kinds(r.vehicle || null);

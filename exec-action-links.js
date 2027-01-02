@@ -3,7 +3,7 @@
    ═══════════════════════════════════════════════════════════════════════════
    The bill-page door (.pdxbill-page, "Bill page") takes a cited bill to /b/….
    This is the same door for an executive action: wherever a profile lists or
-   cites one — the ✒️ Formal Record cards (.pdxer-card), the Word vs Action and
+   cites one — the Word vs Action and
    Formal Record rows in the issue ledger and dossier, and stance cards whose
    source or evidence names an order, proclamation, memorandum, law or veto —
    an "Action page" link to /exec/<slug> is added beside it. The external
@@ -184,20 +184,6 @@
     return t.firstChild;
   }
 
-  function decorateFormalCards(root) {
-    var cards = root.querySelectorAll('.pdxer-card[data-pdxer-doc]');
-    for (var i = 0; i < cards.length; i++) {
-      var c = cards[i];
-      if (c.querySelector('[data-pdxexec-page]')) continue;
-      var rec = findIdent(c.getAttribute('data-pdxer-doc'), true);
-      if (!rec) continue;
-      var doc = c.querySelector('.pdxer-doc');
-      var a = makeLink(rec);
-      if (doc && doc.parentNode) doc.parentNode.insertBefore(a, doc.nextSibling);
-      else c.insertBefore(a, c.firstChild);
-    }
-  }
-
   // Word vs Action / Formal Record rows: the identity cell or line.
   var ROW_IDS = '.pdxdos-rec-id, .pdxlg-num, .pdxlg-more-door, .pdxdos-rec-ttl';
   // The main title of a row (not the "Open ..." door inside Details).
@@ -346,7 +332,6 @@
   function decorate(root) {
     root = root || document;
     if (!build() || !root.querySelectorAll) return;
-    try { decorateFormalCards(root); } catch (e) {}
     try { decorateRows(root); } catch (e) {}
     try { decorateMappedActions(root); } catch (e) {}
     try { decorateStanceCards(root); } catch (e) {}
@@ -363,7 +348,17 @@
   function start() {
     decorate(document);
     if (typeof MutationObserver === 'function') {
-      new MutationObserver(schedule).observe(document.body || document.documentElement, { childList: true, subtree: true });
+      // Search results repaint inside #pdx-eye on every keystroke and never hold
+      // executive-action rows, so those mutations do not re-decorate the document.
+      new MutationObserver(function (list) {
+        for (var i = 0; i < list.length; i++) {
+          var t = list[i].target;
+          if (t && t.nodeType !== 1) t = t.parentElement;
+          if (t && t.closest && t.closest('#pdx-eye')) continue;
+          schedule();
+          return;
+        }
+      }).observe(document.body || document.documentElement, { childList: true, subtree: true });
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);

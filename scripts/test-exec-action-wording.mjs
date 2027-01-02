@@ -78,7 +78,7 @@ ok(/Loading executive actions/.test(shellCox), "Cox's loading line says executiv
 const shellLee = sb._renderVotingRecord("lee", { office: "U.S. Senator" });
 ok(/🗳️ Voting Record<\/div>/.test(shellLee), "Lee's section keeps 🗳️ Voting Record");
 ok(/Loading voting record/.test(shellLee), "Lee's loading line unchanged");
-ok(sb._renderVotingRecord("trump", { office: "45th & 47th President" }) === "", "Trump's roll-call shell stays unmounted (executive lane)");
+ok(/Executive Actions/.test(String(sb._renderVotingRecord("trump", { office: "45th & 47th President" }) || "")), "Trump's full record mounts as the executive-worded navigable record");
 
 const vr = R("voting-record.js");
 ok(/ex \? 'This action advances it' : 'This vote advances it'/.test(vr) && /ex \? 'This action cuts against it' : 'This vote cuts against it'/.test(vr), "multi-issue executive cards say 'This action advances / cuts against it'");

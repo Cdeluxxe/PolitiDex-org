@@ -45,6 +45,7 @@
      node scripts/test-mobile-profile-hierarchy.mjs
    ═══════════════════════════════════════════════════════════════════════════ */
 import fs from 'node:fs';
+import { checkRetiredProfile } from './lib-profile-retired-sections.mjs';
 import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -692,12 +693,10 @@ ok(!/pdxwa-htally-host/.test(CSS) || /DORMANT/.test(CSS),
       `above: the rail pill for #${t} points at an anchor nothing emits — _pdxNavJump no-ops on a\n` +
       '    missing target, so that pill is a control that does nothing');
   });
-  const flatS = /\.pdxfpi-flat-s\s*\{([^}]*)\}/.exec(SPINECSS);
-  must(flatS, 'profile-spine.css no longer has a .pdxfpi-flat-s rule');
-  ok(/min-height:\s*44px/.test(flatS[1]),
-    'above: the collapsed flat-list control is under 44px — it is the only way into those rows now');
-  ok(/list-style:\s*none/.test(flatS[1]),
-    'above: the disclosure still paints the default marker, which on a phone sits outside the padding');
+  ok(!/\.pdxfpi-flat/.test(SPINECSS), 'profile-spine.css still styles the removed flat formal list');
+  ok(PF.includes('<span id="pdxsec-formalatlas" class="pdx-nav-anchor"'), 'the old formal-list anchor is missing');
+  ok(!/<details id="pdxsec-formalatlas"|formalPatternIndex\.html\(/.test(PF), 'the flat formal list is back on the profile');
+  checkRetiredProfile(null, null, ok);
   // ── THE EXECUTIVE LANE'S FIRST SCREEN ─────────────────────────────────────
   // One profile in the roster has no votes, so the member strip fails closed and
   // the slot above the tree was blank on a phone — a reader met identity, then a
@@ -721,7 +720,7 @@ ok(!/pdxwa-htally-host/.test(CSS) || /DORMANT/.test(CSS),
   ok(/'pdxsec-stancetree'/.test(CJ.slice(xsAt)),
     'above: the executive summary\'s route control no longer aims at the gateway');
   // And it stays four lines: no drawer of its own above the tree.
-  ok(!/<details/.test(CJ.slice(xsAt, CJ.indexOf('── THE FILTERS ──', xsAt))),
+  ok(!/<details/.test(CJ.slice(xsAt, CJ.indexOf('function _fpiUnreadHtml(', xsAt))),
     'above: the executive summary grew a disclosure of its own, which on a phone is a second wall\n' +
     '    between the reader and the map');
 

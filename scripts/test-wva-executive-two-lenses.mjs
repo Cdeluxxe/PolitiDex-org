@@ -94,7 +94,7 @@ Object.assign(ui, {
   deckFromSlots: null, lensExplainOpen: false, deckTipHtml: () => "", headerLensRead: () => ({ counts: { tested: 12 } })
 });
 vm.createContext(ui);
-vm.runInContext(["executiveLenses", "executiveBody", "executiveExplainer", "executiveInfoHtml", "lensChecksHtml", "lensEarlyHtml", "lensControlsHtml"].map(extract).join("\n"), ui);
+vm.runInContext(["executiveLenses", "executiveBody", "executiveExplainer", "executiveInfoHtml", "lensChecksHtml", "lensEarlyHtml", "lensFlowHtml", "lensControlsHtml"].map(extract).join("\n"), ui);
 const labels = html => [...html.matchAll(/<span class="lb">([^<]*)<\/span>/g)].map(m => m[1]);
 
 for (const pid of executive) {

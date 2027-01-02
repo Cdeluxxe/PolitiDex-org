@@ -5249,8 +5249,8 @@
         ' aria-label="' + esc(PROOF_LABEL + ' for ' + label + ': open the issue drawer with its evidence and votes') + '">' +
         '<span aria-hidden="true">🧾</span> ' + PROOF_LABEL + '</button>' +
       (ev ? '<button type="button" class="pdxwa-proof-ev" data-pdxev-jump="' + esc(ev) + '" data-pdxwa-proof-ev="' + esc(key) + '"' +
-          ' aria-label="' + esc('Jump to ' + label + ' in the Evidence section') + '">' +
-          PROOF_EV_LABEL + ' <span aria-hidden="true">↓</span></button>' : '') +
+          ' aria-label="' + esc('Open the Evidence Locker for ' + label) + '">' +
+          PROOF_EV_LABEL + ' <span aria-hidden="true">↗</span></button>' : '') +
     '</span>';
   }
   function statedFileHref(key, pid) {

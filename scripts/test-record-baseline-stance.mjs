@@ -248,21 +248,8 @@ section("3 · every surface that prints one marks it, and disowns the score");
   has(CS.baseline.NOTE, "not counted in Direction Match", "…and denies that it is scored");
   eq(CS.baseline.NOT_DM, "Not in Direction Match", "the short tag is one string in one place");
 
-  const html = CS.formalPatternIndex.html(PID, {}) || "";
-  must(html.length > 400, "the formal pattern index rendered nothing to read");
-  const chips = html.match(/<span class="pdxor-stance pdxor-baseline[\s\S]*?<\/span>\s*<\/span>/g) || [];
-  ok(chips.length >= 3, `the index prints a baseline chip on the unquoted rows (${chips.length})`);
-  ok((html.match(/data-pdxfpi-baseline="1"/g) || []).length === chips.length,
-    "…and flags each of those rows as baseline-bearing in its data");
-  chips.forEach((c, i) => {
-    has(c, "Baseline:", `chip ${i}: leads with the Baseline label`);
-    lacks(c, "Says:", `chip ${i}: …and never with Says`);
-    has(c, CS.baseline.NOT_DM, `chip ${i}: …and carries the Direction Match denial on its face`);
-    has(c, 'title="', `chip ${i}: …with the full sentence for pointer users`);
-    has(c, 'aria-label="', `chip ${i}: …and for a screen reader, which cannot see the tag`);
-  });
-  // A stated row is untouched by any of this.
-  has(html, " Says: ", "a row with a stated position still prints Says");
+  eq(typeof CS.formalPatternIndex.html, "undefined", "the retired flat formal list renderer is removed");
+  ok(CS.formalPatternIndex.rows(PID).length > 0, "the formal record data remains available");
 
   // The alignment tools, the tree and the sheet each carry their own copy of the
   // same denial. Checked as strings here so a rewording that drops the wall is a

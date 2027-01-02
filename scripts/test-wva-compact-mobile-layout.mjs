@@ -22,7 +22,7 @@ function extract(name) {
 }
 const names = ["executiveLenses", "executiveBody", "executiveExplainer", "executiveInfoHtml",
   "governorLenses", "boardApprovalFactor", "governorInfoHtml", "governorShowingSummary",
-  "lensChecksHtml", "lensEarlyHtml", "lensControlsHtml"];
+  "lensChecksHtml", "lensEarlyHtml", "lensFlowHtml", "lensControlsHtml"];
 let tested = 12;
 let current;
 let emptyBundled = false;

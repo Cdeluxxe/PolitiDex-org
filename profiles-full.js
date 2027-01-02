@@ -663,15 +663,8 @@
         body += '<div class="sag-pop-empty"><span aria-hidden="true">🔍</span><span>No recorded statement is tied to this position yet. The stance above reflects ' + esc(first) + '’s stated position; connected evidence is added as on-record items are verified and tagged to this issue.</span></div>';
       }
 
-      // For sitting Utah legislators the full Connected Evidence section is on
-      // the page — offer a one-tap jump to this issue's card there, plus a deep
-      // link into the Evidence Locker pre-filtered to this official AND issue.
-      // Action row at the end of the thread: stance → evidence → (promises and
-      // on-record items shown above) → The People's Mandate. The Mandate jump
-      // renders for ANY official whose issue is part of a reform, so the
-      // stance → reform leg is one tap from the evidence itself; the in-profile +
-      // Evidence Locker deep links stay scoped to sitting Utah legislators, whose
-      // Connected Evidence lives on the page.
+      // Action row at the end of the thread: stance → evidence → The People's
+      // Mandate, plus a link into the Evidence Locker for this official.
       var actions = [];
       var _mItems = (s.issueKey && typeof window._pdxMandateForIssue === 'function')
         ? window._pdxMandateForIssue(s.issueKey) : [];
@@ -684,14 +677,10 @@
       }
       if (spotlight.length && s.issueKey &&
           typeof window._pdxEvAnchor === 'function') {
-        var anchor = window._pdxEvAnchor(id, s.issueKey);
-        actions.push('<button type="button" class="sag-pop-jump" onclick="window._pdxCloseStanceEvidence();window._pdxJumpEvidence&&window._pdxJumpEvidence(\'' + anchor + '\');">🧩 See in profile ↓</button>');
-        if (spotlight.length) {
-          var jsId = String(id == null ? '' : id).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-          var jsIk = String(s.issueKey == null ? '' : s.issueKey).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-          actions.push('<button type="button" class="sag-pop-jump is-locker" onclick="window._pdxCloseStanceEvidence();window._pdxOpenEvidenceLocker&&window._pdxOpenEvidenceLocker({pol:\'' + jsId + '\',issue:\'' + jsIk + '\'});">📚 View in the Digital Library ↗</button>');
-        }
+        var lockerHref = '/evidence?pol=' + encodeURIComponent(String(id == null ? '' : id));
+        actions.push('<button type="button" class="sag-pop-jump is-locker" onclick="window._pdxCloseStanceEvidence();location.assign(\'' + esc(lockerHref.replace(/'/g, '%27')) + '\');">🧩 See Evidence ↗</button>');
       }
+
       var jump = actions.length ? '<div class="sag-pop-actions">' + actions.join('') + '</div>' : '';
 
       body += jump;
@@ -1303,48 +1292,6 @@
     '</div>';
   };
 
-
-  // ── Connected Evidence view ──────────────────────────────────────────────
-  // The visible surface for the connected-evidence work: for each issue, it
-  // shows the official's OWN stance beside the promises and recorded
-  // statements/actions tagged to that SAME issue, so a reader sees in one place
-  // what they claim, what they promised, and what they've said or done on
-  // record — and whether the record backs, complicates, or cuts against the
-  // stance. Reads straight from window._issueEvidenceMap (no new data work).
-  //
-  // Scoped to CURRENT SITTING UTAH STATE LEGISLATORS for this first pass — the
-  // cohort whose promises and Spotlight items carry the shared issueKey. Returns
-  // '' for everyone else (federal officials, 2026 candidates, statewide execs)
-  // so the section simply doesn't appear there yet.
-  //
-  // CONTENT_STYLE: every line is about THIS person's own record. No party
-  // framing is introduced here — the view only re-presents already-authored,
-  // individually-sourced positions/promises/Spotlight content.
-
-  // True only for a seated Utah State House/Senate member (not a candidate for
-  // one, not a federal office). Drives the first-pass scope.
-  window._pdxIsUtahStateLegislator = function(p) {
-    if (!p) return false;
-    var state = String(p.state || '');
-    if (!/utah/i.test(state) && !/\bUT\b/.test(state)) return false;
-    var office = String(p.office || '');
-    // Must be a STATE legislative seat …
-    if (!/state\s+(senator|rep|representative|house|senate)/i.test(office)) return false;
-    // … actually held, not merely sought, and not a federal seat.
-    if (/candidate|running for|nominee|challenger|u\.?s\.?\b|federal|congress/i.test(office)) return false;
-    if ((typeof window._pdx2026Candidate === 'function') && window._pdx2026Candidate(p)) return false;
-    if ((typeof window._pdxOfficeStatus === 'function') && window._pdxOfficeStatus(p) === 'candidate') return false;
-    return true;
-  };
-
-  // ── Profile "Evidence" summary strip ──────────────────────────────────────
-  // A compact, clickable lead-in that tells a visitor, at a glance, how much
-  // supporting evidence PolitiDex holds on this official — "12 pieces of
-  // evidence across 7 issues" with a video/post breakdown — and opens the
-  // Evidence Locker pre-filtered to them in one tap. Reads straight from the
-  // shared window._issueEvidenceMap (no new data work) and, like the Connected
-  // Evidence section, is scoped to current sitting Utah State Legislators and
-  // only shown when real on-record evidence exists, so it never reads as empty.
   // Does this official have anything actually FILED on an issue — a recorded
   // Spotlight item or a tracked promise? This is the honest gate for the whole
   // evidence family. It replaces _pdxIsUtahStateLegislator(), which was a SCOPE
@@ -1371,367 +1318,19 @@
     } catch (e) { return false; }
   };
 
-  window._renderEvidenceSummary = function(id, p) {
-    try {
-      p = p || {};
-      if (typeof window._issueEvidenceMap !== 'function') return '';
-      if (typeof window._pdxHasIssueEvidence === 'function' &&
-          !window._pdxHasIssueEvidence(id, p)) return '';
-      var map = window._issueEvidenceMap(id, p) || {};
-      var keys = Object.keys(map);
-      if (!keys.length) return '';
-
-      function esc(s) {
-        if (s == null) return '';
-        if (typeof window._slEsc === 'function') return window._slEsc(s);
-        return String(s).replace(/[&<>"]/g, function(c){
-          return ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' })[c];
-        });
-      }
-
-      // Tally the on-record evidence the Locker holds for this official: total
-      // items, how many distinct issues they touch, and the video / post mix.
-      var totItems = 0, totVideo = 0, totPost = 0, issuesWithEv = 0;
-      keys.forEach(function(k) {
-        var e = map[k] || {};
-        var spot = Array.isArray(e.spotlight) ? e.spotlight : [];
-        if (spot.length) issuesWithEv++;
-        totItems += spot.length;
-        spot.forEach(function(s) {
-          var m = s && s.media;
-          if (m && m.type === 'video') totVideo++;
-          else if (m && (m.type === 'x_post' || m.type === 'facebook')) totPost++;
-        });
-      });
-      // Nothing in the Locker for this person → don't render an empty entry point.
-      if (!totItems) return '';
-
-      var first = (p.name ? String(p.name).split(' ')[0] : 'this official');
-      // Raw politician id, JS-string-escaped for the inline open call (the Locker
-      // filters on the unsanitized id, so it must be passed through verbatim).
-      var jsId = String(id == null ? '' : id).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-      var open = "window._pdxOpenEvidenceLocker&&window._pdxOpenEvidenceLocker({pol:'" + jsId + "'});";
-
-      // Headline count + scannable breakdown chips (only the ones that apply).
-      var headline = totItems + ' piece' + (totItems === 1 ? '' : 's') + ' of evidence across ' +
-        issuesWithEv + ' issue' + (issuesWithEv === 1 ? '' : 's');
-      var chips = '';
-      function chip(ico, label) {
-        return '<span style="display:inline-flex;align-items:center;gap:0.25rem;font-family:\'Barlow Condensed\',sans-serif;font-weight:700;font-size:0.58rem;letter-spacing:0.06em;text-transform:uppercase;color:#9fb4d4;background:rgba(159,180,212,0.1);border:1px solid rgba(159,180,212,0.22);padding:0.1rem 0.45rem;border-radius:999px;white-space:nowrap;">' + ico + ' ' + label + '</span>';
-      }
-      if (totVideo) chips += chip('<span style="color:#f5c842;">▶</span>', totVideo + ' video' + (totVideo === 1 ? '' : 's'));
-      if (totPost)  chips += chip('𝕏', totPost + ' post' + (totPost === 1 ? '' : 's'));
-      var chipRow = chips ? '<div style="display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:0.4rem;">' + chips + '</div>' : '';
-
-      // One clickable banner. Flex layout wraps the CTA below the text on narrow
-      // screens, so it reads cleanly on mobile as well as desktop.
-      return '<div class="modal-section">' +
-          '<button type="button" onclick="' + open + '" ' +
-            'aria-label="Open the Evidence Locker filtered to ' + esc(p.name || first) + '" ' +
-            'style="width:100%;text-align:left;cursor:pointer;display:flex;align-items:center;gap:0.85rem;flex-wrap:wrap;' +
-            'background:linear-gradient(135deg,rgba(245,200,66,0.1) 0%,rgba(19,33,63,0.55) 60%);' +
-            'border:1px solid rgba(245,200,66,0.32);border-radius:0.85rem;padding:0.85rem 1rem;transition:border-color 0.15s ease,box-shadow 0.15s ease;" ' +
-            'onmouseover="this.style.borderColor=\'rgba(245,200,66,0.6)\';this.style.boxShadow=\'0 0 16px rgba(245,200,66,0.18)\';" ' +
-            'onmouseout="this.style.borderColor=\'rgba(245,200,66,0.32)\';this.style.boxShadow=\'none\';">' +
-            '<span aria-hidden="true" style="width:40px;height:40px;flex-shrink:0;border-radius:0.6rem;background:rgba(245,200,66,0.14);border:1px solid rgba(245,200,66,0.3);display:flex;align-items:center;justify-content:center;font-size:1.3rem;">📂</span>' +
-            '<span style="flex:1;min-width:160px;">' +
-              '<span style="display:block;font-family:\'Barlow Condensed\',sans-serif;font-weight:700;font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;color:#f5c842;">Evidence Locker</span>' +
-              '<span style="display:block;font-family:\'Bebas Neue\',sans-serif;font-size:1.25rem;letter-spacing:0.02em;color:#fff;line-height:1.15;">' + headline + '</span>' +
-              '<span style="display:block;font-size:0.72rem;color:#9fb4d4;line-height:1.45;margin-top:0.1rem;">Every recorded statement, formal action and clip PolitiDex has gathered on ' + esc(first) + ' — open the full, filterable file.</span>' +
-              chipRow +
-            '</span>' +
-            '<span style="flex-shrink:0;white-space:nowrap;font-family:\'Barlow Condensed\',sans-serif;font-weight:700;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:#0a0f1e;background:#f5c842;border-radius:0.6rem;padding:0.5rem 0.9rem;">Open ↗</span>' +
-          '</button>' +
-        '</div>';
-    } catch (e) {
-      if (window.console && console.warn) console.warn('evidence summary failed', e);
-      return '';
-    }
-  };
-
-  window._renderEvidenceConnections = function(id, p) {
-    try {
-      p = p || {};
-      if (typeof window._issueEvidenceMap !== 'function') return '';
-      if (typeof window._pdxHasIssueEvidence === 'function' &&
-          !window._pdxHasIssueEvidence(id, p)) return '';
-      var map = window._issueEvidenceMap(id, p) || {};
-      var keys = Object.keys(map);
-      if (!keys.length) return '';
-
-      var first = (p.name ? String(p.name).split(' ')[0] : 'this official');
-      function esc(s) {
-        if (s == null) return '';
-        if (typeof window._slEsc === 'function') return window._slEsc(s);
-        return String(s).replace(/[&<>"]/g, function(c){
-          return ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' })[c];
-        });
-      }
-      function issueLabel(k) {
-        var l = (typeof window._issueLabel === 'function') ? window._issueLabel(k) : '';
-        l = l || (map[k].position && map[k].position.topic) || k;
-        // ISSUE_MAP labels lead with an emoji; the card already shows that icon
-        // separately, so drop the leading emoji token to avoid doubling it.
-        var parts = String(l).trim().split(/\s+/);
-        if (parts.length > 1 && /[^\x00-\x7F]/.test(parts[0])) parts.shift();
-        return parts.join(' ');
-      }
-      function issueIco(k) {
-        if (map[k].position && map[k].position.icon) return map[k].position.icon;
-        // ISSUE_MAP labels lead with an emoji (e.g. "🏔 Protect Public Lands") —
-        // reuse it so the panel matches the icon the Alignment Tool shows for the
-        // same issue. Fall back to a neutral target when the lead token is plain.
-        var lbl = (typeof window._issueLabel === 'function') ? window._issueLabel(k) : '';
-        var head = String(lbl || '').trim().split(/\s+/)[0] || '';
-        return (head && /[^\x00-\x7F]/.test(head)) ? head : '🎯';
-      }
-
-      // Each issue's overall "read": does the official's own record back the
-      // stance, cut against it, or complicate it? Built only from kept/broken
-      // promises and positive/negative recorded items on THIS issue.
-      // What this card HOLDS, not how it grades. This used to publish a per-issue
-      // verdict — "✓ Record backs the stance" / "✗ Record cuts against it" /
-      // "~ Record is mixed" / "… Action in progress" — computed from kept/broken
-      // promises and Spotlight impact markers. That was a THIRD verdict vocabulary
-      // on the profile, over a different evidence pool from the one ⚖️ Word vs
-      // Action and the 🏛️/✒️ Official Record judge, free to disagree with both on
-      // the same issue in the same scroll. Connected Evidence is the supporting
-      // layer; it documents, it does not rate. The two honest coverage states
-      // survive, because "nothing is written here yet" is a fact about the file
-      // rather than a judgement about the politician.
-      function readFor(e) {
-        var connected = e.promises.length + e.spotlight.length;
-        if (!e.position) {
-          // Evidence exists but no curated stance — an honest gap to surface.
-          return { cls: 'evd-gap', label: '◆ Stance not yet written', kind: 'gap' };
-        }
-        if (!connected) return { cls: 'evd-thin', label: '○ No connected record yet', kind: 'thin' };
-        return { cls: 'evd-has', label: '🧾 ' + connected + ' item' + (connected === 1 ? '' : 's') + ' on file', kind: 'has' };
-      }
-
-      var STANCE_META = {
-        support: { cls: 'stance-support', ico: '✓', label: 'Supports' },
-        oppose:  { cls: 'stance-oppose',  ico: '✗', label: 'Opposes' },
-        mixed:   { cls: 'stance-mixed',   ico: '~', label: 'Mixed' }
-      };
-      // One recorded Spotlight item → headline + impact marker + media/source
-      // links (video & X with timestamps where available).
-      function renderSpot(s) {
-        var imp = s.impact === 'positive' ? { c:'positive', g:'▲' }
-                : s.impact === 'negative' ? { c:'negative', g:'▼' }
-                : { c:'neutral', g:'•' };
-        var links = [];
-        var m = s.media || null;
-        var mediaUrl = m && m.url ? m.url : null;
-        if (mediaUrl) {
-          var isX = m.type === 'x_post';
-          var glyph, txt;
-          if (m.type === 'video') { var _vk = (typeof window._slVideoKindWord === 'function') ? window._slVideoKindWord(m) : ''; glyph = '▶'; txt = 'Watch ' + _vk + 'video' + (m.timestamp ? ' · ' + esc(m.timestamp) : ''); }
-          else if (isX)           { glyph = '𝕏'; txt = 'View post'; }
-          else if (m.type === 'facebook') { glyph = '📘'; txt = 'View Facebook post'; }
-          else if (m.type === 'audio') { glyph = '🎧'; txt = 'Listen'; }
-          else if (m.type === 'text')  { glyph = '📄'; txt = 'Read'; }
-          else { glyph = '🔗'; txt = 'Open'; }
-          var ttl = m.label ? ' title="' + esc(m.label) + '"' : '';
-          links.push('<a href="' + esc(mediaUrl) + '" target="_blank" rel="noopener" class="evd-media-link' +
-            (isX ? ' is-x' : '') + '"' + ttl + '>' + glyph + ' ' + txt + '</a>');
-        }
-        // All-Seeing Eye cue when this on-record item is backed by video.
-        if (typeof window._pdxItemVideo === 'function' && typeof window._pdxVideoEye === 'function') {
-          var _spotVid = window._pdxItemVideo(s);
-          if (_spotVid) links.unshift(window._pdxVideoEye(_spotVid, { stop: false }));
-        }
-        // Show the citation when it adds a distinct destination beyond the media.
-        if (s.source && s.source.url && (!mediaUrl || s.source.url !== mediaUrl)) {
-          links.push('<a href="' + esc(s.source.url) + '" target="_blank" rel="noopener" class="evd-src-link" title="' +
-            esc(s.source.label || 'Source') + '">🔗 ' + esc(s.source.label || 'Source') + '</a>');
-        }
-        var dateBit = s.date ? ' <span style="color:#5f7da6;font-weight:400;">· ' + esc(s.date) + '</span>' : '';
-        return '<div class="evd-spot">' +
-            '<div class="evd-spot-head">' +
-              '<span class="evd-spot-impact ' + imp.c + '" aria-hidden="true">' + imp.g + '</span>' +
-              '<span class="evd-spot-headline">' + esc(s.headline) + dateBit +
-              '</span>' +
-            '</div>' +
-            (links.length ? '<div class="evd-spot-links">' + links.join('') + '</div>' : '') +
-          '</div>';
-      }
-
-      function renderCard(e) {
-        var read = readFor(e);
-        var pos = e.position;
-        // Stance lane
-        var stanceLane;
-        if (pos) {
-          var sm = STANCE_META[pos.stance] || STANCE_META.mixed;
-          stanceLane =
-            '<div class="evd-stance-badge ' + sm.cls + '">' + sm.ico + ' ' + sm.label + '</div>' +
-            '<p class="evd-stance-text">' + esc(pos.text || pos.topic || '') + '</p>';
-        } else {
-          stanceLane = '<p class="evd-empty-line">No curated stance written yet — surfaced here so the gap is visible, not hidden.</p>';
-        }
-        // Recorded lane
-        var spotLane = e.spotlight.length
-          ? e.spotlight.map(renderSpot).join('')
-          : '<p class="evd-empty-line">No recorded statements or actions tagged yet.</p>';
-
-        // On-record items live in the Evidence Locker — when this issue has any,
-        // offer a direct, pre-filtered jump straight to them.
-        var lockerLink = '';
-        if (e.spotlight.length) {
-          var jsId = String(id == null ? '' : id).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-          var jsIk = String(e.issueKey == null ? '' : e.issueKey).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-          lockerLink = '<button type="button" class="evd-locker-link" ' +
-            'onclick="window._pdxOpenEvidenceLocker&&window._pdxOpenEvidenceLocker({pol:\'' + jsId + '\',issue:\'' + jsIk + '\'});">' +
-            '📚 View ' + e.spotlight.length + ' in the Digital Library ↗</button>';
-        }
-
-        // THE CARD WEARS ITS ISSUE. Same colour token every other surface on the
-        // page paints this issue with (PDXIssueColors), so a "See proof" jump from
-        // a stated-position row lands on a card of the same colour as the row.
-        var tint = '';
-        try {
-          var IC = window.PDXIssueColors;
-          if (IC && typeof IC.styleFor === 'function' &&
-              (typeof IC.isCore !== 'function' || IC.isCore(e.issueKey))) {
-            tint = ' data-ic="on" style="' + esc(IC.styleFor(e.issueKey)) + '"';
-          }
-        } catch (er) { tint = ''; }
-        return '<div id="' + window._pdxEvAnchor(id, e.issueKey) + '" class="evd-card ' + read.cls + '"' +
-            ' data-pdx-ev-issue="' + esc(e.issueKey) + '"' + tint + '>' +
-            '<div class="evd-head">' +
-              '<span class="evd-head-ico" aria-hidden="true">' + issueIco(e.issueKey) + '</span>' +
-              '<span class="evd-head-label">' + esc(issueLabel(e.issueKey)) + '</span>' +
-              '<span class="evd-read ' + read.cls + '">' + read.label + '</span>' +
-            '</div>' +
-            '<div class="evd-lanes">' +
-              '<div class="evd-lane"><div class="evd-lane-h">📌 Stated stance</div>' + stanceLane + '</div>' +
-              '<div class="evd-lane"><div class="evd-lane-h">🔦 On record<span class="evd-lane-n">' + e.spotlight.length + '</span></div>' + spotLane + '</div>' +
-            '</div>' +
-            lockerLink +
-          '</div>';
-      }
-
-      // Rank issues by how much CONNECTED evidence they carry, so the richest,
-      // most useful issues lead and stance-only / thin ones fall to the bottom.
-      var entries = keys.map(function(k){ return map[k]; });
-      function richness(e) {
-        return (e.promises.length + e.spotlight.length) * 10 +
-               (e.position ? 1 : 0) +
-               e.spotlight.reduce(function(n,s){ return n + (s.media && s.media.url ? 1 : 0); }, 0);
-      }
-      // ORGANISED BY THE SAME ISSUES. Issues with a ✒️ stated position on file
-      // come first, in the stated list's own order (the order the rows above the
-      // tree print in), so the evidence reads as the proof of those rows, one
-      // group per row; every other issue follows, richest first as before.
-      // THE STATED LIST'S OWN ORDER IS THE TOPIC TREE'S (word-action.js statedKeys),
-      // so the groups read in the tree's order too. Every other issue follows in the
-      // shared topic order (issue-colors.js), richest first inside one topic.
-      var statedAt = {};
-      try {
-        var _WAx = window.PDXWordAction;
-        var _sk = (_WAx && typeof _WAx.statedKeys === 'function') ? (_WAx.statedKeys(id) || []) : null;
-        if (_sk && _sk.length) {
-          _sk.forEach(function(k, i){ if (k && !(k in statedAt)) statedAt[k] = i; });
-        } else {
-          var _CSx = window.PDXConsistency;
-          var _sl = (_CSx && typeof _CSx.statedStances === 'function') ? (_CSx.statedStances(id) || []) : [];
-          _sl.forEach(function(se, i){ if (se && se.key && !(se.key in statedAt)) statedAt[se.key] = i; });
-        }
-      } catch (er) { statedAt = {}; }
-      var _ICx = window.PDXIssueColors;
-      var _tr = function(k){ try { return (_ICx && typeof _ICx.topicRank === 'function') ? _ICx.topicRank(k) : 0; } catch (er) { return 0; } };
-      entries.sort(function(a,b){
-        var sa = (a.issueKey in statedAt) ? statedAt[a.issueKey] : Infinity;
-        var sb = (b.issueKey in statedAt) ? statedAt[b.issueKey] : Infinity;
-        if (sa !== sb) return sa < sb ? -1 : 1;
-        var ta = _tr(a.issueKey), tb = _tr(b.issueKey);
-        if (ta !== tb) return ta - tb;
-        return richness(b) - richness(a);
-      });
-
-      // Totals for the scannable summary line.
-      var totStance = 0, totSpot = 0, totMedia = 0, totConnected = 0;
-      entries.forEach(function(e){
-        if (e.position) totStance++;
-        totSpot += e.spotlight.length;
-        totMedia += e.spotlight.filter(function(s){ return s.media && s.media.url; }).length;
-        if (e.spotlight.length) totConnected++;
-      });
-
-      // Nothing connected anywhere — the Key Issue Stances section already
-      // carries the bare positions, so don't add an empty duplicate here.
-      if (!totSpot) return '';
-
-      var sumChips = '';
-      sumChips += '<span class="evd-sum-chip"><span class="evd-sum-ico">🧩</span>' + totConnected + ' connected issue' + (totConnected === 1 ? '' : 's') + '</span>';
-      if (totStance) sumChips += '<span class="evd-sum-chip"><span class="evd-sum-ico">📌</span>' + totStance + ' stance' + (totStance === 1 ? '' : 's') + '</span>';
-      if (totSpot) sumChips += '<span class="evd-sum-chip"><span class="evd-sum-ico">🔦</span>' + totSpot + ' on record</span>';
-      if (totMedia) sumChips += '<span class="evd-sum-chip"><span class="evd-sum-ico">▶</span>' + totMedia + ' with video / post</span>';
-
-      // Cards are ranked by how much connected evidence they carry, so the first few
-      // are the ones worth reading. Those stay open; the rest of the connected cards
-      // fold, and the stance-only tail folds separately with its own honest label.
-      // Each card is a three-lane grid — stance, promises, on-record — so an official
-      // with a dozen documented issues used to put a dozen of them on screen before
-      // the next section started. Nothing is dropped and no count is rounded down:
-      // the summary chips above still tally every card behind both lids, and a chip
-      // anywhere on the profile still jumps straight into one (see _pdxJumpEvidence).
-      var lead = entries.filter(function(e){ return e.promises.length || e.spotlight.length; });
-      var tail = entries.filter(function(e){ return !(e.promises.length || e.spotlight.length); });
-      // Two open, not three. This section is now explicitly the supporting layer
-      // under the Official Record, so it opens with a sample and keeps the rest
-      // one tap away rather than printing a third of the file inline.
-      var EV_OPEN = 2;
-      var leadHtml = lead.slice(0, EV_OPEN).map(renderCard).join('');
-      var restLead = lead.slice(EV_OPEN);
-      if (restLead.length) {
-        leadHtml += '<!--PDXSP:lid id="ev-rest" label="Show ' + restLead.length +
-          ' more connected issue' + (restLead.length === 1 ? '' : 's') + '" defer-->' +
-          restLead.map(renderCard).join('') + '<!--PDXSP:/lid-->';
-      }
-      var tailBlock = tail.length
-        ? '<!--PDXSP:lid id="ev-thin" label="Show ' + tail.length + ' stance' +
-            (tail.length === 1 ? '' : 's') + ' with no connected record yet" defer-->' +
-            tail.map(renderCard).join('') + '<!--PDXSP:/lid-->'
-        : '';
-
-      return '<div class="modal-section">' +
-          '<div class="modal-section-title" style="justify-content:space-between;">' +
-            '<span style="display:inline-flex;align-items:center;gap:0.45rem;">🧩 Connected Evidence</span>' +
-            '<span style="font-family:\'Barlow Condensed\',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;background:rgba(159,180,212,0.12);border:1px solid rgba(159,180,212,0.2);color:#7596c0;padding:0.12rem 0.5rem;border-radius:999px;">' + entries.length + ' issue' + (entries.length === 1 ? '' : 's') + '</span>' +
-          '</div>' +
-          '<p class="modal-section-sub">What ' + esc(first) + ' said, promised and put on record, issue by issue — the documents behind the verdict above, not a second read of it.</p>' +
-          (sumChips ? '<div class="evd-summary">' + sumChips + '</div>' : '') +
-          leadHtml +
-          tailBlock +
-          '<p class="evd-foot-note">Built only from ' + esc(first) + '\'s own documented positions and recorded items — never their party\'s record. “On record” links open the original source.</p>' +
-        '</div>';
-    } catch (e) {
-      if (window.console && console.warn) console.warn('evidence view failed', e);
-      return '';
-    }
-  };
-
-
-  // ── Connected-evidence quick-access (Promises ↔ Issue Positions ↔ Evidence) ──
-  // The Connected Evidence section above groups everything by issue; these helpers
-  // let an individual Promise or Issue Position card link STRAIGHT to its matching
-  // issue card there — surfacing the floor video / on-record proof right where the
-  // user is reading the claim. Scoped, like the section itself, to sitting Utah
-  // State Legislators, and only shown when real connected evidence exists.
-
-  // Stable DOM id for one issue's card inside the Connected Evidence section, so a
-  // promise/stance chip and that card agree on the same anchor.
+  // ── Evidence controls open the Evidence Locker ──────────────────────────
+  // Each control carries a key for its person and issue. The key is mapped back
+  // to the person here, so a tap opens /evidence?pol=<id> for that person.
+  var _pdxEvOwners = Object.create(null);
   window._pdxEvAnchor = function(id, issueKey) {
-    return 'evd-issue-' + String(id || '').replace(/[^a-z0-9_-]/gi, '') +
+    var key = 'evd-issue-' + String(id || '').replace(/[^a-z0-9_-]/gi, '') +
       '-' + String(issueKey || '').replace(/[^a-z0-9_-]/gi, '');
+    if (id) _pdxEvOwners[key] = String(id);
+    return key;
   };
 
-  // The anchor of an issue's Connected Evidence card when that card carries
-  // something to show (a promise or an on-record item), else ''. The same test
-  // the section uses to put a card in its lead, so a "See proof → Evidence"
-  // control is only drawn where the jump lands on real material.
+  // The key for an issue that has evidence (a promise or an on-record item),
+  // else ''. An Evidence control is only drawn where there is material.
   window._pdxEvHas = function(id, issueKey) {
     try {
       if (!id || !issueKey || typeof window._issueEvidenceMap !== 'function') return '';
@@ -1743,28 +1342,13 @@
     } catch (e2) { return ''; }
   };
 
-  // Smooth-scroll to an issue's Connected Evidence card and pulse it briefly so the
-  // jump is obvious. No-ops cleanly when the anchor isn't on the page.
   window._pdxJumpEvidence = function(anchorId) {
-    try {
-      // The card being aimed at may sit under a lid, and on a rich profile it may not
-      // be in the document at all yet. Mount it, then open whatever is shut above it,
-      // before asking where it is — otherwise a promise chip that has a perfectly good
-      // receipt behind it does nothing when tapped.
-      if (typeof window._pdxRevealTarget === 'function') window._pdxRevealTarget(anchorId);
-      var el = document.getElementById(anchorId);
-      if (!el) return;
-      _pdxOpenClosedChain(el);
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      var prev = el.style.boxShadow;
-      el.style.transition = 'box-shadow 0.45s ease';
-      el.style.boxShadow = '0 0 0 2px rgba(245,200,66,0.6)';
-      setTimeout(function() { el.style.boxShadow = prev || ''; }, 1500);
-    } catch (e) {}
+    var pid = _pdxEvOwners[anchorId] || window._pdxCurrentProfileId || '';
+    if (!pid) return;
+    location.assign('/evidence?pol=' + encodeURIComponent(String(pid)));
   };
 
-  // Per-issue evidence tallies from the shared map (kept identical to the counts
-  // the Connected Evidence cards show).
+  // Per-issue evidence tallies from the shared map.
   function _pdxEvCounts(e) {
     var spot = (e && Array.isArray(e.spotlight)) ? e.spotlight : [];
     return {
@@ -1853,10 +1437,9 @@
     // Strongest openable proof on this issue — the link the cue leads with.
     var directLink = _pdxDirectMediaLink(_pdxIssueBestMedia(e), stop);
     var col, text, title, arrow;
-      // The Connected Evidence section sits just BELOW the stances, so point down.
       var total = c.spotN;
       if (!total) return '';
-      arrow = ' ↓';
+      arrow = ' ↗';
       text = '🧩 See ' + total + ' connected' + (c.videoN && !directLink ? ' · ▶ video' : '');
       col = '117,150,192';
       title = 'See the on-record items — video and posts where available — connected to this position.';
@@ -1870,7 +1453,6 @@
   window._pdxEvChip = _pdxEvChip;
 
   <!-- Stance-at-a-Glance rendering helpers moved to stance-helpers.js -->
-
 
   // ── Camera-eye · video-evidence indicator ─────────────────────────────────
   // A small video-camera icon with an eye in the lens used to flag that VERIFIED
@@ -2140,8 +1722,6 @@
     window._pdxOpenVideo(a.href, { timestamp: ts });
   }, true);
 
-
-
   // ── Shared evidence surfacing ─────────────────────────────────────────
   // One set of helpers that put the gold All-Seeing Eye, a direct "Watch" jump
   // to the strongest clip, and a one-tap "See Evidence" jump into the
@@ -2284,7 +1864,10 @@
     var _p = (window.PROFILES && window.PROFILES[pid]) ? window.PROFILES[pid] : _d;
     var first = (_p && _p.name) ? String(_p.name).split(' ')[0] : 'this official';
     var fullName = (_p && _p.name) ? _p.name : first;
-    var openLocker = "window._pdxOpenEvidenceLocker&&window._pdxOpenEvidenceLocker({pol:'" + jsId + "'});";
+    // Evidence lives in the Evidence Locker: every evidence control on the profile
+    // opens /evidence?pol=<id>, where the reader can sort through it.
+    var lockerHref = '/evidence?pol=' + encodeURIComponent(String(pid == null ? '' : pid));
+    var openLocker = "location.assign('" + lockerHref.replace(/'/g, '%27') + "');";
     var counts = [];
     if (t.videos) counts.push('<span class="pdx-evb-chip is-video">' + window._pdxEyeGlyph('pdx-evb-chip-eye') + '<strong>' + t.videos + '</strong> video' + (t.videos === 1 ? '' : 's') + '</span>');
     if (t.posts) counts.push('<span class="pdx-evb-chip">𝕏 ' + t.posts + ' post' + (t.posts === 1 ? '' : 's') + '</span>');
@@ -2407,7 +1990,6 @@
 
   <!-- _pdxStanceRecordMiniLink moved to stance-helpers.js -->
 
-
   // ── "Suggest a receipt / Track this issue" bridge ─────────────────────
   // A single, low-friction on-ramp that turns a visible gap (a "No record yet"
   // row, a thin profile, a sparse Evidence Locker issue group) into a suggestion
@@ -2483,7 +2065,6 @@
       return ISSUE_MAP[issueKey].label || '';
     } catch (e) { return ''; }
   };
-
 
   // ── The limited-record card (formerly "Candidate Snapshot") ──────────
   // WHAT THIS IS NOW. A member or candidate with no scorable record still needs
@@ -2650,7 +2231,6 @@
       // index below the shape strip is where a reader browses them by outcome.
       // This card now points at both instead of restating either.
       var alignHasUser = (typeof _alignIssues !== 'undefined' && _alignIssues && _alignIssues.size > 0);
-
 
       // ── Issue positions (the centerpiece) ─────────────────────────────
       // The heart of a thin profile USED to be a full per-issue list here. It is
@@ -2870,7 +2450,6 @@
       return '';
     }
   };
-
 
   // ── Follow the Money — the campaign-finance funding lens ──────────────────
   // Historically "The People's Mandate Alignment": a four-tile scorecard of
@@ -3233,8 +2812,6 @@
     });
     return bits.join(' · ');
   };
-
-
 
   // ── ON THIS PAGE — ONE RECAP AND GATEWAY ─────────────────────────────────────
   // The header used to carry two navigation strips: the jump-chip stack (Activity,
@@ -5883,7 +5460,7 @@
     // the caller asked for AND the canonical id the rows are filed under, and
     // they differ for every aliased pid — the members whose record was hardest to
     // find. A strict detail.pid test dropped the repaint on exactly those. Same
-    // two-sided match _bindAtlasLate makes, for the same reason.
+    // two-sided match the late hosts make, for the same reason.
     //
     // The listener removes itself once the host is gone — but only after the host
     // has been seen, because this arms from a setTimeout beside markup the caller
@@ -5923,64 +5500,6 @@
       } catch (e) {}
       try { setTimeout(function () { _bindRecChips(uid); }, 0); } catch (e) {}
       return '<span class="profile-rec-chips" data-pdx-recchips="' + uid + '">' + html + '</span>';
-    };
-
-    // ── 🏛 THE FLAT FORMAL LIST'S LATE HOST ───────────────────────────────────
-    // Its gate (FPI.count(id) >= 8) is a question about a read that has usually
-    // not happened at first paint. `_atlasLateHost` is what the gate returns
-    // INSTEAD of '' when the file demonstrably has a record — memberRecords rows
-    // in memory, or acts on the shipped static index — so the block has somewhere
-    // to appear once the read lands. Neither test is a stance ledger: the
-    // identity-only members this pass is about carry no stated positions at all,
-    // and coverage.scorable is asked nowhere here.
-    const _atlasExpected = function () {
-      try {
-        var VR = window.PDXVotingRecord;
-        var rows = (VR && typeof VR.memberRecords === 'function') ? VR.memberRecords(id) : null;
-        if (rows && rows.length) return true;
-      } catch (e) {}
-      try {
-        var FX = window.PDXFormalIndex;
-        if (FX && typeof FX.has === 'function' && FX.has(id)) return true;
-      } catch (e) {}
-      return false;
-    };
-    // Re-render THE SAME BLOCK, gate included, into the host. The renderer is
-    // passed in by the block itself so there is one copy of that markup and one
-    // copy of that gate; a second implementation here is how two surfaces come to
-    // disagree about how many rows are on file.
-    const _bindAtlasLate = function (uid, render) {
-      if (!window.addEventListener) return;
-      var evs = ['pdx-consistency-warm', 'pdx-voting-warm', 'pdx-record-noted'];
-      var seen = false;
-      var h = function (ev) {
-        var host = document.querySelector('[data-pdx-atlas-late="' + uid + '"]');
-        // Not in the document yet is not the same as gone: this arms from a
-        // setTimeout beside markup the caller is still assembling.
-        if (!host) { if (seen) evs.forEach(function (n) { window.removeEventListener(n, h); }); return; }
-        seen = true;
-        if (ev && ev.detail && ev.detail.pid && ev.detail.canon &&
-            String(ev.detail.pid) !== String(id) && String(ev.detail.canon) !== String(id)) return;
-        if (ev && ev.detail && ev.detail.pid && !ev.detail.canon &&
-            String(ev.detail.pid) !== String(id)) return;
-        var html = '';
-        try { html = render(false) || ''; } catch (e) { html = ''; }
-        // Only ever fill; never blank a block that is already on screen, and stop
-        // listening once it is, because the gate cannot un-pass.
-        if (html) {
-          try { host.outerHTML = html; } catch (e) { return; }
-          evs.forEach(function (n) { window.removeEventListener(n, h); });
-        }
-      };
-      evs.forEach(function (n) { window.addEventListener(n, h); });
-      try { setTimeout(function () { h(null); }, 0); } catch (e) {}
-    };
-    let _atlasRender = function (/* mayHost */) { return ''; };
-    const _atlasLateHost = function (countedNow) {
-      if (countedNow > 0 || !_atlasExpected()) return '';
-      var uid = ('atlaslate-' + String(id) + '-' + Date.now()).replace(/[^A-Za-z0-9_-]/g, '');
-      try { setTimeout(function () { _bindAtlasLate(uid, _atlasRender); }, 0); } catch (e) {}
-      return '<div data-pdx-atlas-late="' + uid + '" hidden></div>';
     };
 
     // Assemble full modal content.
@@ -6217,7 +5736,6 @@
           ${scoreRing}
         </div>
       </div>
-
 
       <!-- WHAT USED TO BE HERE. Two full-width strips hung off the letterhead: the
            four-count ⚖️ Word vs Action tally ("the shape behind it — contradicted,
@@ -6531,7 +6049,6 @@
         ? (function(){ try { return window.PDXSelfDefection.personHtml(id, p); } catch(e){ return ''; } })()
         : ''}
 
-
       <!-- 🧩 TWO AXES — one declared pair, read side by side.
            IT SITS DIRECTLY UNDER THE TREE ON PURPOSE, and it travelled with the tree
            into the explore stage rather than being left behind under the score. The tree is where a reader
@@ -6551,98 +6068,11 @@
            so the post-paint record lane can fill it. -->
       <!-- The two-axis elections card (ballot-axes.js profileHtml) is no longer mounted on the profile page (owner's call, Dec 2026). The module and its data are unchanged. -->
 
-      <!-- 🏛 THE FLAT FORMAL LIST — every issue on the formal record, one row each,
-           BEHIND ONE CLOSED CONTROL AND BELOW THE TREE.
-
-           WHAT IT IS. PDXConsistency.formalPatternIndex: one row per issue this
-           person's formal record actually touched, each carrying the same 🏛 Record
-           pattern chip the row faces carry, the same counts, and the same door into
-           the same issue dossier. Nothing here is new information and nothing here
-           is new arithmetic — it is the shared row model, filtered to the formal
-           lane, sorted by how much the record said.
-
-           WHY IT IS COLLAPSED, AND WHY IT IS HERE. It shipped open, directly under
-           the standout strip, ahead of everything else on the page. That was right
-           when it was the only complete index of the formal record and the tree
-           still waited on stated positions. It is not right now: 🌳 All Issues by
-           Topic above carries a RECORD pattern chip on every leaf and opens the same
-           dossier, so the flat list had become a SECOND full inventory of the same
-           issues, printed first — fifty-odd rows a phone reader scrolled past before
-           reaching the surface built to be scrolled. Two complete catalogues of one
-           person's record is not twice the depth; it is one catalogue and one wall.
-
-           So the tree is the index and this is its alternate view: same stage,
-           directly beneath it, closed on arrival, one line of chrome that says how
-           many rows are inside. Nothing was deleted and nothing moved behind a
-           different product — #pdxsec-formalatlas still resolves, every deep link
-           into it still lands, the overlay still holds the expanded copy, and
-           _pdxNavJump opens the control before it scrolls.
-
-           IT DOES NOT COMPETE WITH THE SCORE. No percentage — the engine publishes
-           tiers and counts and refuses to return a ratio (see _recordDirectionIndex
-           in stance-helpers.js), so there is no second formal number on this page and
-           scripts/test-no-second-score.mjs still holds. A pattern read here is never
-           a stated position and never enters Direction Match; the list prints that
-           wall at its own foot. -->
-      ${(_atlasRender = function (mayHost) {
-        try {
-          var FPI = window.PDXConsistency && window.PDXConsistency.formalPatternIndex;
-          if (!FPI || typeof FPI.html !== 'function') return '';
-          // A SIMPLE DEPTH GATE, AND IT COUNTS ISSUES RATHER THAN ITEMS. The point
-          // of this surface is breadth — that the formal record reaches further
-          // than the written-up positions do — and a member with a handful of
-          // issues on file has no breadth to show that the tree above is not
-          // already showing.
-          var FACE_MIN = 8;
-          var n = (typeof FPI.count === 'function') ? (FPI.count(id) || 0) : 0;
-          // …AND THE GATE IS READ ONCE, WHILE THE RECORD IS STILL ARRIVING.
-          // count() reads the roll-call index, which on a cold /p/<pid> holds
-          // nothing yet — so a member with ninety acts on file counts ZERO here,
-          // fails the depth gate, and the block returns '' into a template string
-          // that is rendered exactly once. The record lands a second later with
-          // nothing to land into. That is the mount bug, not a thin file.
-          //
-          // So a failed gate leaves a HOST behind whenever the file has a record
-          // that this surface has simply not read yet: rows already in memory, or
-          // acts counted by the shipped static index. The host fills itself on the
-          // same repaint set the letterhead and the chips use, re-running this
-          // exact gate against the read that has since arrived — so nothing prints
-          // below FACE_MIN, and a deep file stops depending on the order two
-          // asynchronous things happened in.
-          if (n < FACE_MIN) return mayHost ? _atlasLateHost(n) : '';
-          // `mount` names this instance. The overlay renders the same index for the
-          // same person, and both can be in the DOM at once — the key is what keeps
-          // their row ids distinct and stops a filter tap in one from re-filtering
-          // the other. Strongest-first here always: the face has no Sort control of
-          // its own, and the overlay owns that state.
-          var html = FPI.html(id, { sort: 'strength', mount: 'face', rollup: false }) || '';
-          if (!html) return '';
-          // 🚂 THE PROFILE ROLL-UP RIDES ABOVE THE FOLD, NOT INSIDE IT. The index
-          // below is closed by default, and a note about how much of this record
-          // travelled inside larger packages is worth exactly nothing to a reader
-          // who never opens it. So it is lifted out here and the index is told not
-          // to print its own copy (`rollup: false`), which keeps one sentence in
-          // one place in this block.
-          //   IT IS ALLOWED TO BE ABSENT AND USUALLY IS. vehicleRollupHtml()
-          // returns '' unless the file is deep enough to divide into and more than
-          // one issue is actually marked — see the three silences over
-          // vehicleRollup(). Nothing here forces a line where there is none.
-          // The package roll-up line that rode above this fold is no longer printed
-          // (owner's call, Dec 2026). The read stays in PDXConsistency.vehicle.rollup.
-          // THE SUMMARY LINE IS THE WHOLE COST OF THIS BLOCK WHEN CLOSED. It states
-          // what is inside and how much of it there is, in the same breath, so a
-          // reader deciding whether to open it never has to open it to find out.
-          // <details> because it is a native, keyboard-operable disclosure that a
-          // screen reader announces as one — no JS, no state, nothing to re-arm.
-          return '<details id="pdxsec-formalatlas" class="modal-section pdxfpi-flat">' +
-              '<summary class="pdxfpi-flat-s">' +
-                '<span class="pdxfpi-flat-t"><span aria-hidden="true">🏛</span> View the flat formal list</span>' +
-                '<span class="pdxfpi-flat-n">Every issue on the formal record · ' + n + '</span>' +
-              '</summary>' +
-              '<div class="pdxfpi-flat-b pdxfpi-face">' + html + '</div>' +
-            '</details>';
-        } catch (e) { return ''; }
-      }, _atlasRender(true))}
+      <!-- 🏛 The flat formal list that sat here, behind one closed control,
+           is removed (owner's call, Jan 2027): 🌳 All Issues by Topic is the one place
+           topics show on a profile, and the flat list repeated the same issues. The
+           anchor stays so older links to #pdxsec-formalatlas still land, on the tree. -->
+      <span id="pdxsec-formalatlas" class="pdx-nav-anchor" aria-hidden="true"></span>
 
       <!-- The Word vs Action section's Evidence Locker lines, now under the tree. -->
       ${_waLockerHold}
@@ -6776,9 +6206,9 @@
            core profile (not only inside the Compare tool). Same window._pdxFunding
            lookup and 🌱/⚖️/🏦 language as Compare, with a calm "Not on file"
            state and one-tap paths to the filings and into a side-by-side. -->
-      <!--PDXSP:moneyglance-->
-      <!-- Money at a glance rides right after the verdict (its own stage); the full
-           Money & Funding section below keeps its Full breakdown. One node, one id. -->
+      <!--PDXSP:money-->
+      <!-- Money at a glance opens the Money stage (section 6), ahead of Money &
+           Funding, which keeps its Full breakdown. One node, one id. -->
       ${(window.PDXMoneyGlance && typeof window.PDXMoneyGlance.blockMount === 'function')
         ? (function(){ try { return window.PDXMoneyGlance.blockMount(id, p) || ''; } catch(e){ return ''; } })()
         : ''}
@@ -6992,16 +6422,9 @@
       ${(typeof window._renderIssueStances === 'function') ? window._renderIssueStances(id, p) : ''}
 
       <!--PDXSP:receipts-->
-      <!-- Connected Evidence — stance + promises + recorded words/actions per
-           issue (current sitting Utah State Legislators; '' for everyone else) -->
+      <!-- Evidence: old links to #pdxsec-evidence still land here; the Evidence
+           Locker banner below opens /evidence?pol=<id>. -->
       <span id="pdxsec-evidence" class="pdx-nav-anchor" aria-hidden="true"></span>
-      <!-- 🧩 Connected Evidence leads the stage: one card per issue, each tinted
-           with its issue colour and ordered like the ✒️ stated positions above, so
-           a "See proof → Evidence" jump lands on the matching group. The full
-           Evidence Locker card — the complete set — sits under it, at the foot of
-           the evidence (it used to open the stage). -->
-      ${(typeof window._renderEvidenceConnections === 'function') ? window._renderEvidenceConnections(id, p) : ''}
-      ${(typeof window._renderEvidenceSummary === 'function') ? window._renderEvidenceSummary(id, p) : ''}
 
       <!--PDXSP:record-->
       <!-- ONE record lane. Two things used to sit here and both have been folded in.
@@ -7514,7 +6937,12 @@
         // belongs in the votes drawer. Emitting the spine sentinel between them lets
         // PDXProfileSpine split this block where it should be split, without moving
         // a line of the markup that builds either half.
+        // The drawer carries the live, navigable record (#pdx-voting-record) for
+        // every office, the President included, so the curated annotated selection
+        // is not repeated underneath it as a second flat list.
         return _vrHighlightsSection +
+          '<!--PDXSP:dw:votes-->' +
+          ((typeof window._renderVotingRecord === 'function') ? '' :
           '<!--PDXSP:dw:votes-->' +
           '<div class="modal-section">' +
           '<div class="modal-section-title">' + (_vrActionLane
@@ -7534,7 +6962,7 @@
           '<p style="font-size:0.6rem;color:#4e72a0;line-height:1.5;margin:0.5rem 0 0;text-align:center;">' + (_vrActionLane
             ? 'Executive actions from the Federal Register, GPO, White House and state executive records.'
             : 'Voting data from Congress.gov, Clerk.house.gov, Senate.gov roll calls, and state legislative records.') + '</p>' +
-        '</div>';
+'</div>');
       })()}
 
       <!--PDXSP:record-->
@@ -7592,7 +7020,8 @@
         } catch (e) {}
         // One plain line; the longer explainer and its repeat are retired.
         var _slFirst = (p && p.name) ? String(p.name).trim().split(/\s+/).pop() : 'this official';
-        var slTitle = '<div class="modal-section-title">\u{1F526} In the Spotlight · Accountability</div>' +
+        // The duplicate "In the Spotlight" heading is removed (Jan 2027).
+        var slTitle = '' +
           '<p class="modal-section-sub pdx-sl-what"><b>What this is:</b> the moments when ' + _slFirst +
           '’s public statements or conduct drew the most attention, each with its source. Kept apart from the ' +
           (_slExecLane
@@ -8400,7 +7829,6 @@
     _pdxHoldAlign(false);
   }
 
-
   // Charts whose canvas is inside a closed drawer. A canvas in a max-height:0
   // container measures zero, and a chart drawn into a zero-height box comes out
   // blank — Chart.js does not reliably redraw when the box is later revealed. So
@@ -8516,6 +7944,23 @@
       }
     } catch (e) {}
     return reopened;
+  };
+
+  // Opens the "Full executive record" / voting record drawer and scrolls to it.
+  // Used by the short link that replaced the executive-actions list under the
+  // Official Record.
+  window._pdxOpenFullRecord = function () {
+    var id = 'pdxsp-dw-votes';
+    var body = document.getElementById(id);
+    if (!body) {
+      if (typeof window._pdxNavJump === 'function') window._pdxNavJump('pdxsec-voting');
+      return;
+    }
+    if (!body.classList.contains('dd-open')) toggleDD(id);
+    var btn = document.getElementById('btn-' + id) || body;
+    setTimeout(function () {
+      try { btn.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { btn.scrollIntoView(); }
+    }, 60);
   };
 
   function toggleDD(id) {
@@ -8892,7 +8337,21 @@
   window._pdxClearCompassStrip = clear;
   function boot() {
     schedule();
-    try { new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'style', 'class'] }); } catch (e) {}
+    // Typing in the site search repaints its results on every keystroke. Those
+    // mutations are inside the search box (#pdx-eye) and can never move the
+    // Compass strip or the profile, so they do not trigger a re-measure — the
+    // re-measure reads layout (getBoundingClientRect) and was holding up typing.
+    try {
+      new MutationObserver(function (list) {
+        for (var i = 0; i < list.length; i++) {
+          var t = list[i].target;
+          if (t && t.nodeType !== 1) t = t.parentElement;
+          if (t && t.closest && t.closest('#pdx-eye')) continue;
+          schedule();
+          return;
+        }
+      }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'style', 'class'] });
+    } catch (e) {}
     window.addEventListener('resize', schedule);
     window.addEventListener('orientationchange', schedule);
     window.addEventListener('load', schedule);

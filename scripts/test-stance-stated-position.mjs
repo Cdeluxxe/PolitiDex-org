@@ -20,6 +20,7 @@
 //     normal stated positions too (never formal records); secondary sources,
 //     implication-only pages and other people's quotes stay lower.
 // ═══════════════════════════════════════════════════════════════════════════
+import { checkRetiredProfile } from "./lib-profile-retired-sections.mjs";
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -352,7 +353,8 @@ await t("profile: the insulin claim is a stated position (no Weak signal); Word 
   assert.equal(num(wa), num(wa0), "Word vs Action figure unchanged (floor speech, release and co-sponsor reads are not formal records)");
   assert.equal(P.forIssue(PID, "public_schools")[0] && P.strengthOf(P.forIssue(PID, "public_schools")[0]), "strong", "the floor-speech claim is a stated position");
   const tree = w.PDXStanceTree.sectionHtml(PID) || "";
-  const surfaces = wa + tree + (w._renderEvidenceConnections(PID, p) || "");
+  const surfaces = wa + tree;
+  checkRetiredProfile(w, PID, (c, m) => assert.ok(c, m), surfaces);
   const near = (h) => { const i = h.indexOf("insulin at $35"); return i === -1 ? "" : h.slice(Math.max(0, i - 1500), i + 1500); };
   assert.ok(surfaces.includes("insulin at $35"), "the claim prints on the profile");
   assert.ok(!/Weak signal/.test(near(wa)) && !/Weak signal/.test(near(tree)), "no Weak signal badge beside the claim");

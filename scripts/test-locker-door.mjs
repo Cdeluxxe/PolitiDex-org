@@ -508,7 +508,7 @@ function boot(opts) {
   // URL or two readers comparing links see two different strings.
   eq(href({ mandate: "m", issue: "guns", pol: "lee" }), "/evidence?pol=lee&issue=guns&mandate=m",
     "the parameters are emitted in call order instead of the declared key order");
-  eq(keys.join(","), "pol,pols,issue,category,type,search,bill,uid,mandate",
+  eq(keys.join(","), "pol,pols,issue,category,type,search,bill,uid,mandate,flip,entry",
     "the navigable key set changed — _applyOpen and the address must read the same keys");
 
   const parse = (search) => { bag.location.search = search; return qopts(); };
@@ -523,7 +523,8 @@ function boot(opts) {
   eq(JSON.stringify(parse("?issue=a%20b%26c%3Dd")), '{"issue":"a b&c=d"}', "the value was not decoded on arrival");
   // The round trip, which is the assertion the reader actually cares about.
   const ask = { pol: "lee", pols: ["lee", "curtis"], issue: "water_drought", category: "environment",
-                type: "vote", search: "clean air", bill: "H.B. 461", uid: "u1", mandate: "m1" };
+                type: "vote", search: "clean air", bill: "H.B. 461", uid: "u1", mandate: "m1",
+                flip: "result_end_ukraine_war", entry: "source|https://example.com/a,b?c=1&d=2" };
   eq(JSON.stringify(parse(href(ask).slice("/evidence".length))), JSON.stringify(ask),
     "a link made from a filter does not land on that filter");
 

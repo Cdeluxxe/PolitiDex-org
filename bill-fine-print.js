@@ -209,7 +209,6 @@
       var stance = leaf.querySelector('.pdxv3-card .pdxv3-col.l');
       if (stance) add(stance, k, 'stance');
     });
-    each('.pdxfpi-row[data-pdxfpi-issue]', function (el) { add(el, el.getAttribute('data-pdxfpi-issue'), 'topic'); });
     each('.pdxwa-shape-row', function (el) {
       add(el, el.getAttribute('data-pdx-locker-said') || attrsKey(el), el.classList.contains('pdxwa-said-row') ? 'stance' : 'topic');
     });

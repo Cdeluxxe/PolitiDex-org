@@ -35,6 +35,7 @@
 // Real shipped modules in a node:vm sandbox, real profile data, votes seeded the
 // way a completed /api/voting-record fetch leaves the cache.
 
+import { checkRetiredProfile } from "./lib-profile-retired-sections.mjs";
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -171,28 +172,16 @@ const CS = A.PDXConsistency;
 const FPI = CS.formalPatternIndex;
 const ROWS = FPI.rows(PID);
 const rowOf = (k) => ROWS.filter((x) => x.key === k)[0];
-const INDEX = FPI.html(PID, { sort: "strength", view: "all" });
-// The Full Stance Record overlay that used to host this index was retired; the
-// index is checked as the engine renders it, and against the cold profile.
-const COLD_INDEX = COLD.PDXConsistency.formalPatternIndex.html(PID, { sort: "strength", view: "all" }) || "";
-// One rendered row, by issue key.
-const chunkOf = (html, k) => {
-  for (const c of html.split(/<div class="pdxfpi-row["\s]/).slice(1)) {
-    if ((c.match(/data-pdxfpi-issue="([^"]*)"/) || [])[1] === k) return c;
-  }
-  return "";
-};
-const countRows = (html) => (html.match(/class="pdxfpi-row/g) || []).length;
-must(ROWS.length > 20, `the seeded fixture produced only ${ROWS.length} index rows`);
+must(ROWS.length > 20, "the seeded fixture produced too few index rows");
+eq(typeof FPI.html, "undefined", "the retired flat formal list renderer is removed");
+checkRetiredProfile(A, PID, ok, A.PDXConsistency.officialRecordSectionHtml(PID) || "");
 
-// ═════════════════════════════════════════════════════════════════════════════
 section("1 · it is the longer list");
 // ═════════════════════════════════════════════════════════════════════════════
 {
-  eq(countRows(COLD_INDEX), 0,
-    "with no vote record on file the formal index does not render at all");
-  eq(countRows(INDEX), ROWS.length,
-    "every index row the engine built is rendered");
+  eq((COLD.PDXConsistency.formalPatternIndex.rows(PID) || []).length, 0,
+    "with no vote record on file the formal index has no rows");
+  eq(FPI.count(PID), ROWS.length, "the formal index counts every row the engine built");
   eq(A._pdxStanceRecordStats(PID, A.CMP_DATA[PID]).formal, ROWS.length,
     "the profile's stats read the index's own count, so they cannot drift from it");
   eq(typeof A._pdxStanceRecordBody, "undefined", "the retired overlay body is not rebuilt");
@@ -206,20 +195,7 @@ section("2 · pattern-only rows are first-class");
   must(patternOnly.length > 5, "the fixture has no pattern-only population");
   ok(patternOnly.length > ROWS.filter((x) => x.said).length,
     `most of the formal record has no stated position beside it (${patternOnly.length} of ${ROWS.length})`);
-  // In the DEFAULT view, not behind a filter.
-  for (const x of patternOnly.slice(0, 6)) {
-    ok(!!chunkOf(INDEX, x.key), `${x.key}: a pattern-only row renders in the default view`);
-  }
-  has(INDEX, "with no stated position from them yet",
-    "the lede names the pattern-only population as a finding");
-  // …and it has its own filter, which is not a "gaps" filter.
-  const pat = FPI.html(PID, { sort: "strength", view: "pattern" });
-  eq(countRows(pat), patternOnly.length, "the pattern-only filter shows exactly that population");
-  has(pat, "Pattern only", "…and is labelled for what it is");
-  lacks(INDEX, "Gaps only", "the index never files a record-with-no-card under gaps");
-  lacks(INDEX, "No record yet", "…nor under an empty state it does not have");
-  // Restore the shared view state for the assertions below.
-  FPI.html(PID, { view: "all" });
+  ok(patternOnly.every((x) => x.stance === ""), "pattern-only rows remain data without inventing a stated position");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -229,24 +205,7 @@ section("3 · stated + pattern rows show both, pattern first");
   const x = rowOf(SPOKEN);
   must(!!x && x.said, "the fixture lost its stated-position-with-a-record row");
   eq(x.tier, "strong", "a deep one-way record on a stated issue reads as Strongly");
-  const c = chunkOf(INDEX, SPOKEN);
-  ok(!!c, "the row renders");
-  has(c, "pdxst-pat", "…carrying the record's own pattern chip");
-  has(c, "pdxor-stance", "…and their stated position beside it");
-  ok(c.indexOf("pdxst-pat") < c.indexOf("pdxor-stance"),
-    "…the record first, their word second — the one every row has leads");
-  has(c, "not a stated position",
-    "…with the disclosure that keeps the two apart travelling on the chip");
-  // The two are independent: the stated position is read from the position map,
-  // the pattern from the vote index, and neither is derived from the other.
-  const stated = FPI.html(PID, { sort: "strength", view: "stated" });
-  eq(countRows(stated), ROWS.filter((r) => r.said).length,
-    "the with-stated-position filter shows exactly the rows that have one");
-  for (const r of ROWS.filter((y) => y.said)) {
-    has(chunkOf(stated, r.key), 'data-pdxfpi-said="1"',
-      `${r.key}: the row states which population it is in`);
-  }
-  FPI.html(PID, { view: "all" });
+  ok(!!x.said && !!x.patLabel, "the data keeps the stated position and the record pattern");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -259,15 +218,6 @@ section("4 · thin stays thin");
   eq(x.patLabel, "Thin opposes", "…named as thin, and it still says which way");
   eq(x.counts, "1 vote against", "…with the count beside it");
   eq(x.weight, "thin", "…in the thin weight class");
-  const c = chunkOf(INDEX, THIN);
-  has(c, "w-thin", "the rendered chip carries the thin weight");
-  lacks(c, "Strongly", "…never borrowing the deep tier's word");
-  lacks(c, "Mostly", "…nor the dominant tier's");
-  // Visibly weaker: the thin tier takes no fill, the deep tiers do.
-  const strongChunk = chunkOf(INDEX, STRONG);
-  has(strongChunk, "--bg:rgba(74,222,128,0.18)", "a deep pattern is filled with its own colour");
-  has(c, "--bg:rgba(10,15,30,0.32)", "…and a thin one is not filled at all");
-  // …and it sorts below every deep tier.
   const rank = {};
   ROWS.forEach((r, i) => { if (rank[r.tier] === undefined) rank[r.tier] = i; });
   for (const deep of ["strong", "mostly", "split"]) {
@@ -306,76 +256,23 @@ section("5 · the sort");
   for (let i = 1; i < az.length; i++) if (az[i - 1].label > az[i].label) alpha = false;
   ok(alpha, "…in label order");
   // The host's Sort control drives it, so one control governs both lists.
-  has(FPI.html(PID, { sort: "az" }), 'data-pdxfpi-sort="az"',
-    "the rendered index records which sort it was built with");
-  FPI.html(PID, { view: "all" });
+
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-section("6 · the filters");
-// ═════════════════════════════════════════════════════════════════════════════
+section("6 · the flat list and its filters are absent");
 {
-  const seen = new Set();
-  for (const v of ["all", "stated", "pattern", "supports", "opposes", "split"]) {
-    const h = FPI.html(PID, { sort: "strength", view: v });
-    const n = countRows(h);
-    has(h, `data-pdxfpi-view="${v}"`, `the ${v} view records itself on the host`);
-    has(h, `Showing <b>${n}</b> of ${ROWS.length}`,
-      `the ${v} view says how much of the list it is showing`);
-    if (v === "all") {
-      eq(n, ROWS.length, "the default view hides nothing");
-      ROWS.forEach((r) => seen.add(r.key));
-    } else {
-      ok(n > 0 && n <= ROWS.length, `the ${v} view shows a real subset (${n})`);
-    }
-  }
-  eq(seen.size, ROWS.length, "every row in the index is reachable from the default view");
-  const sup = FPI.html(PID, { view: "supports" });
-  const opp = FPI.html(PID, { view: "opposes" });
-  eq(countRows(sup), ROWS.filter((r) => r.tone === "support").length,
-    "supports-leaning is exactly the support-toned rows");
-  eq(countRows(opp), ROWS.filter((r) => r.tone === "oppose").length,
-    "opposes-leaning is exactly the oppose-toned rows");
-  eq(countRows(FPI.html(PID, { view: "split" })), ROWS.filter((r) => r.tier === "split").length,
-    "split is exactly the split rows");
-  ok(countRows(sup) + countRows(opp) < ROWS.length,
-    "…and neither direction filter is the whole list");
-  // A filter that would change nothing is not offered.
-  const offered = (FPI.html(PID, { view: "all" }).match(/data-pdxfpi-set="([a-z]+)"/g) || [])
-    .map((s) => s.replace(/.*="([a-z]+)".*/, "$1"));
-  has(offered.join(","), "all", "the way back to the whole list is always offered");
-  const thinOnly = boot();
-  thinOnly.PDXVotingRecord.noteMember(PID, [vote(1, THIN, "nay")].map((v) => JSON.parse(JSON.stringify(v))));
-  const tHtml = thinOnly.PDXConsistency.formalPatternIndex.html(PID, { view: "all" });
-  const tOffered = (tHtml.match(/data-pdxfpi-set="([a-z]+)"/g) || []).length;
-  ok(tOffered <= 1, `a one-population index offers no dead filters (${tOffered})`);
-  FPI.html(PID, { view: "all" });
+  const profile = R("profiles-full.js");
+  lacks(profile, "formalPatternIndex.html(", "the profile does not mount the flat formal list");
+  has(profile, '<span id="pdxsec-formalatlas" class="pdx-nav-anchor"', "the old formal-list anchor remains");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
 section("7 · every row is a door into the dossier");
 // ═════════════════════════════════════════════════════════════════════════════
 {
-  const ids = new Set();
-  for (const x of ROWS) {
-    const c = chunkOf(INDEX, x.key);
-    ok(!!c, `${x.key}: renders`);
-    if (!c) continue;
-    // The SAME delegated attribute the stance rows use — one handler, one dossier.
-    has(c, `data-pdxst-dos="${x.key}"`, `${x.key}: the issue name is the dossier door`);
-    has(c, `data-pdxst-pid="${PID}"`, `${x.key}: …for this politician`);
-    const id = (c.match(/id="(pdxfpi-row-[^"]*)"/) || [])[1];
-    ok(!!id, `${x.key}: the row has an id to come back to`);
-    has(c, `data-pdxst-origin="${id}"`, `${x.key}: …and the door carries it, so closing returns here`);
-    ok(!ids.has(id), `${x.key}: the row id is unique in the document`);
-    ids.add(id);
-    // NOT the stance row's id: that row may be on the page at the same time and
-    // two elements cannot share one id.
-    ok(id.indexOf("pdxfpi-row-") === 0, `${x.key}: the index owns its own row ids`);
-    has(c, "Open the issue dossier", `${x.key}: …announced the way every other door is`);
-  }
-  // The index carries the doors, and the shipped delegated handler is armed.
-  has(INDEX, "data-pdxst-dos=", "the doors are live inside the index");
+  ok(!R("profile-spine.css").includes(".pdxfpi-flat") && !R("profile-spine.css").includes(".pdxfpi-row"),
+    "no unused flat-list styles remain in the profile spine");
   has(R("consistency.js"), "closest('[data-pdxst-dos]')",
     "…handled by the one shipped [data-pdxst-dos] listener, not a second one");
   // And the dossier those doors open actually assembles for an index row.
@@ -404,10 +301,6 @@ section("8 · it fails closed");
   eq(bal.tier, "unread", "a key with no support pole reads as unread, not as a tier");
   eq(bal.directional, false, "…claims no direction");
   eq(bal.patLabel, "No side to read on this issue", "…and says why in its own words");
-  const bc = chunkOf(INDEX, BALANCE);
-  lacks(bc, "supports", "…never wording it as support");
-  lacks(bc, "opposes", "…nor as opposition");
-  has(bc, "gap in our mapping", "…and names the gap as ours, not theirs");
   ok(ROWS.indexOf(bal) > ROWS.length - 1 - ROWS.filter((x) => x.tier === "unread").length,
     "…and it sorts to the bottom, below the rows that do say something");
   // The exec lane is listed, with its own sentence and no borrowed verb.
@@ -416,15 +309,7 @@ section("8 · it fails closed");
   must(exRows.length > 5, "the executive fixture no longer has a record");
   ok(exRows.every((x) => x.tier === "unread"),
     `every exec row is honest about having no pattern read (${exRows.length} rows)`);
-  const exHtml = EX.PDXConsistency.formalPatternIndex.html("trump", { view: "all" });
-  has(exHtml, "Pattern not read on this lane yet", "…in the lane's own words");
-  has(exHtml, "has not been extended to executive actions yet", "…saying exactly why");
-  has(exHtml, "actions on file", "…while still naming the instruments it holds");
-  lacks(exHtml, "No clear pattern yet",
-    "…and never borrowing the tier that means we DID read the record");
-  // No formal record at all: no index, rather than an empty one promising rows.
-  eq(COLD.PDXConsistency.formalPatternIndex.html(PID, { view: "all" }), "",
-    "a profile with nothing formal on file renders no index at all");
+  eq(typeof EX.PDXConsistency.formalPatternIndex.html, "undefined", "executive profiles have no flat formal list renderer either");
   eq(FPI.count("nobody-at-all"), 0, "an unknown politician counts zero, it does not throw");
 }
 
@@ -447,14 +332,9 @@ section("9 · it is not a score, and not a stance");
   eq(differing, 0, "not one row's Direction Match, state, verdict or tier moves");
   eq(JSON.stringify(CS.verdictTally(PID)), JSON.stringify(B.PDXConsistency.verdictTally(PID)),
     "the verdict tally is byte-identical");
-  // No percentage anywhere in the index. The one formal percentage on this site is
-  // Direction Match, and a second number here would read as a second score.
-  eq(INDEX.indexOf("%"), -1, "the index prints no percentage");
-  eq(INDEX.indexOf("Direction match"), -1, "…and never borrows Direction Match's name");
-  has(INDEX, "none of it enters Direction Match", "…while stating the wall it sits behind");
   // Rendering the index does not write a stance anywhere.
   const before = JSON.stringify(A._polPositionMap ? A._polPositionMap(PID, A.CMP_DATA[PID]) : {});
-  FPI.rows(PID); FPI.html(PID, { view: "all" });
+  FPI.rows(PID);
   const after = JSON.stringify(A._polPositionMap ? A._polPositionMap(PID, A.CMP_DATA[PID]) : {});
   eq(after, before, "the position map is untouched by building or rendering the index");
   // A ROW WITH NOTHING STATED ON IT STILL MAY NOT CLAIM A QUOTE. What it may do —
@@ -466,17 +346,6 @@ section("9 · it is not a score, and not a stance");
   for (const x of ROWS) {
     if (x.said) continue;
     eq(x.stance, "", `${x.key}: a pattern read never becomes a stated position`);
-    const chunk = chunkOf(INDEX, x.key);
-    lacks(chunk, "Says:", `${x.key}: …and no "Says:" chip is invented for it`);
-    const bl = CSB ? CSB.for(PID, x.key) : null;
-    if (chunk.indexOf("pdxor-stance") >= 0) {
-      ok(!!bl, `${x.key}: a chip in the stated slot is there because the record read a side`);
-      has(chunk, "pdxor-baseline", `${x.key}: …and is marked as the baseline it is`);
-      has(chunk, "Baseline:", `${x.key}: …under the Baseline label`);
-      has(chunk, "Not in Direction Match", `${x.key}: …disowning the score on its face`);
-    } else {
-      eq(bl, null, `${x.key}: …and the slot is empty exactly when the record read no side`);
-    }
   }
   // Nothing in the row model changed either: the index is a reader of it.
   const shape = CS.issueRows(PID).map((r) => `${r.key}:${r.tier}:${r.verdict.token}`).join("|");
@@ -489,17 +358,6 @@ section("9 · it is not a score, and not a stance");
 section("10 · formal lane only, and no party framing");
 // ═════════════════════════════════════════════════════════════════════════════
 {
-  has(INDEX, "formal record only", "the index states which lane it is");
-  // The public lane is absent from this surface entirely — no tag of its own, no
-  // evidence tag, no items. Checked on the classes rather than on the sentence,
-  // because the record-derived baseline denies Direction Match in the same words
-  // and it is a formal-lane thing saying a formal-lane thing.
-  lacks(INDEX, "pdxst-pub-tag",
-    "…and carries no public-lane tag, because it holds no public-lane items");
-  lacks(INDEX, "pdxst-ev-tag", "…nor a public-lane evidence tag");
-  for (const bad of ["Democrat", "Republican", "GOP", "party line", "party-line", "their party"]) {
-    lacks(INDEX, bad, `no party framing: "${bad}"`);
-  }
   // A public receipt cannot put an issue on this list or move a chip on it. The
   // index is built from the same seeds either way, with the public lane untouched.
   const P = boot();

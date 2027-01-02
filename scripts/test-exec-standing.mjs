@@ -33,6 +33,7 @@
 
    Run: node scripts/test-exec-standing.mjs
    ═══════════════════════════════════════════════════════════════════════════ */
+import { checkRetiredProfile } from "./lib-profile-retired-sections.mjs";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -246,38 +247,9 @@ must(typeof EX.comparable === "function", "PDXExecRecord.comparable() is missing
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-// Contract 3 — the gate renders FIRST, and the compact rendering carries it too
+// Contract 3 — the embedded executive actions list is retired
 // ═════════════════════════════════════════════════════════════════════════════
 {
-  ok(/coverageGateHtml\(\)/.test(EXEC_UI), "exec-record-ui.js does not render a coverage gate");
-  // The body is assembled once, in bodyParts(), and shared by every rendering of
-  // the lane (its own section, and the block embedded in the Official Record).
-  // One assembly means the gate cannot be present in one and missing in the other.
-  const section = fnSrc(EXEC_UI, "bodyParts", "exec-record-ui.js");
-  // Probe the RETURNED expression, not the whole function body. The cards are now
-  // built in two steps above the return — the newest few inline, the rest appended
-  // behind a <details> — so `cards +` appears as an assignment long before the gate.
-  // The contract is about render order, which only the return expression states.
-  const iHtml = section.indexOf("html:");
-  const iGate = section.indexOf("coverageGateHtml()", iHtml);
-  const iSum = section.indexOf("pdxer-sum", iHtml);
-  const iCards = section.indexOf("cards +", iHtml);
-  must(iHtml !== -1 && iGate !== -1 && iSum !== -1 && iCards !== -1,
-    "bodyParts no longer assembles the gate, the count summary and the cards in one expression");
-  ok(iGate < iSum,
-    "the coverage gate renders BELOW the count summary. Under the counts it is a footnote to a\n" +
-    "    claim the reader has already formed; above them it is a condition on all of it.");
-  ok(iGate < iCards, "the coverage gate renders below the action cards");
-
-  const pill = fnSrc(EXEC_UI, "navPill", "exec-record-ui.js");
-  ok(/coverage\s*===\s*'function'|typeof ex\.coverage/.test(pill),
-    "the nav pill does not consult the coverage gate — the compact rendering is where a\n" +
-    "    qualifier is most easily lost, and it is exactly where it must survive");
-  ok(/comparable/.test(pill), "the nav pill does not carry the comparability flag");
-  ok(pill.indexOf("%") === -1, "the nav pill prints a percentage");
-
-  // And end to end: the shipped section for the one covered figure actually contains
-  // the banner, ahead of everything else.
   const uiCtx = laneSandbox({});
   const els = [];
   uiCtx.document = {
@@ -287,35 +259,21 @@ must(typeof EX.comparable === "function", "PDXExecRecord.comparable() is missing
     documentElement: { appendChild: (n) => els.push(n) }
   };
   vm.runInContext(EXEC_UI, uiCtx, { filename: "exec-record-ui.js" });
-  const html = uiCtx.window.PDXExecRecordUI.sectionHtml("trump");
-  must(html && html.length > 500, "the shipped section for trump did not render — the end-to-end probe cannot run");
-  ok(/pdxer-gate/.test(html), "the rendered trump section carries no coverage gate");
-  ok(html.indexOf("pdxer-gate") < html.indexOf("pdxer-sum"),
-    "in the rendered section the gate comes after the counts");
-  const cov = EX.coverage();
-  ok(html.indexOf(cov.line) !== -1, "the rendered gate does not carry the checkable coverage sentence");
-
-  // The profile mounts the lane INSIDE the Official Record rather than as a rival
-  // section. That embedded rendering is the one a reader actually meets, so the
-  // gate has to survive the merge — not just the standalone section nobody sees.
-  const embed = uiCtx.window.PDXExecRecordUI.embedHtml("trump");
-  must(embed && embed.length > 500,
-    "embedHtml('trump') did not render — the Official Record has no executive lane to embed");
-  ok(/pdxer-gate/.test(embed), "the embedded executive lane carries no coverage gate");
-  ok(embed.indexOf("pdxer-gate") < embed.indexOf("pdxer-sum"),
-    "in the embedded lane the gate comes after the counts");
-  ok(embed.indexOf(cov.line) !== -1,
-    "the embedded lane drops the coverage declaration — merging the lane into the Official\n" +
-    "    Record must not launder away the condition on its counts");
+  const U = uiCtx.window.PDXExecRecordUI;
+  ok(typeof U.sectionHtml === "undefined", "the retired executive actions section renderer remains");
+  ok(typeof U.navPill === "undefined", "the retired executive nav pill renderer remains");
+  const embed = U.embedHtml("trump");
+  must(!!embed, "embedHtml('trump') did not render");
+  ok(embed.includes('id="pdxsec-exec-record"'), "the #pdxsec-exec-record anchor is missing for older links");
+  ok(embed.includes("window._pdxOpenFullRecord"), "the embedded executive link does not open the Full Executive Record");
+  ok(!/pdxer-card|pdxer-gate|pdxer-sum|pdxer-embed-h|<article|<details/.test(embed),
+    "the executive actions behind this record are still listed on the profile");
+  ok(!FORBIDDEN.test(embed), "the embedded executive link uses forbidden EER vocabulary");
   ok(!/\bvoted\b|\broll ?call\b|\byea\b|\bnay\b/i.test(embed),
     "the embedded executive lane uses vote vocabulary on a president");
-  const pillOut = uiCtx.window.PDXExecRecordUI.navPill("trump");
-  must(!!pillOut, "navPill('trump') returned nothing — the compact-rendering probe cannot run");
-  eq(pillOut.comparable, false, "the rendered nav pill claims the lane is comparable");
-  ok(pillOut.tip.indexOf(cov.line) !== -1,
-    "the nav pill tip drops the coverage declaration — a reader who only hovers the rail is\n" +
-    "    told the record is complete");
-  ok(!FORBIDDEN.test(pillOut.tip), `the nav pill tip uses forbidden EER vocabulary: ${JSON.stringify(pillOut.tip)}`);
+  const cov = EX.coverage();
+  ok(cov && typeof cov.line === "string" && cov.line.length > 0, "the executive read path lost its coverage declaration");
+  checkRetiredProfile(null, null, ok, embed);
 }
 
 // ═════════════════════════════════════════════════════════════════════════════

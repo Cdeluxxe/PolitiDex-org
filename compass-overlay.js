@@ -340,11 +340,11 @@
 
   function ensureCss() {
     if (doc.getElementById(CSS_ID)) return;
-    if (doc.querySelector('link[href="/compass-overlay.css"]')) return;
+    if (doc.querySelector('link[href="/compass-overlay.5d033a3545.css"]')) return;
     var link = doc.createElement('link');
     link.id = CSS_ID;
     link.rel = 'stylesheet';
-    link.href = '/compass-overlay.css';
+    link.href = '/compass-overlay.5d033a3545.css';
     var settled = function () {
       try { doc.documentElement.setAttribute('data-pdx-compass-css', '1'); } catch (e) {}
       try { placeDockControls(); } catch (e2) {}
@@ -11416,7 +11416,7 @@
       var selectors = [
         '#pdx-eye', '.pdx-eye-row', '#pdx-compass-standalone-strip', '#pdx-topnav',
         '#modal-top-bar', 'header', '#pdx-sticky-jump', '#pdx-profile-nav',
-        '.vr-quickjump', '#browse-toolbar'
+        '#browse-toolbar'
       ];
       var candidates = Array.prototype.slice.call(doc.querySelectorAll(selectors.join(',')));
       var body = doc.getElementById('modal-body');
@@ -11773,6 +11773,12 @@
       var left = orbLeft - w - 6;
       var top = r.top + (r.height || 52) / 2 - h / 2;
       if (left < pad) { left = vw - w - pad; top = r.top - h - 8; }
+      // On a phone the control pill is wide enough to cover list text beside
+      // the corner Compass. Park it above the orb, against the right edge.
+      if (vw <= 480) {
+        left = Math.max(pad, vw - w - pad);
+        top = Math.max(pad, r.top - h - 6);
+      }
       if (followupEl) {
         try {
           var fr = followupEl.getBoundingClientRect();
@@ -13988,12 +13994,24 @@ function billJumpReply(res) {
         if (!want) return;
         var have = currentOverlayName();
         var missing = !doc.getElementById('pdx-compass-overlay');
-        if (have === want && !missing) return;
+        // A missing launcher is not a stale script. Remount it in place.
+        // Reloading for that flashed the TRUTH splash when the tab became
+        // visible again, even though the published overlay had not changed.
+        if (missing && have && have === want) {
+          try { mountOverlay(); } catch (e) {}
+          return;
+        }
+        if (have && have === want) return;
         if (busy()) return;
+        // One freshness reload per tab session, even if the two names change
+        // again after that reload.
         try {
-          if (sessionStorage.getItem('pdx_compass_fresh_reload') === want + '|' + have) return;
-          sessionStorage.setItem('pdx_compass_fresh_reload', want + '|' + have);
-        } catch (e) {}
+          if (sessionStorage.getItem('pdx_compass_fresh_reload') === '1') return;
+          sessionStorage.setItem('pdx_compass_fresh_reload', '1');
+        } catch (e) {
+          if (window.__pdxCompassFreshReload) return;
+          window.__pdxCompassFreshReload = 1;
+        }
         window.location.reload();
       }).catch(function () { checking = false; });
     }

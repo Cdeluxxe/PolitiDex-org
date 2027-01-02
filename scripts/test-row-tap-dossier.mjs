@@ -38,6 +38,7 @@
 // Real shipped modules in a node:vm sandbox, real profile data, votes seeded the
 // way a completed /api/voting-record fetch leaves the cache.
 
+import { checkRetiredProfile } from "./lib-profile-retired-sections.mjs";
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -175,14 +176,14 @@ function render(mutants) {
   return {
     win,
     rows: FPI.rows(PID),
-    index: FPI.html(PID, { sort: "strength", view: "all" }) || "",
-    face: FPI.html(PID, { sort: "strength", mount: "face" }) || "",
+    index: win.PDXConsistency.officialRecordSectionHtml(PID) || "",
+    face: win._pdxEvidenceBanner(PID, { archive: true }) || "",
   };
 }
 const A = render();
 must(A.rows.length > 20, `the seeded fixture produced only ${A.rows.length} index rows`);
-// The Full Stance Record overlay and its curated rows were retired; what remains
-// is the formal index and the profile face's formal list.
+// The Full Stance Record overlay and the flat formal list were retired; the topic
+// tree and the Official Record remain the ways into an issue dossier.
 ok(typeof A.win._pdxStanceRecordBody === "undefined", "the retired overlay body is not rebuilt");
 
 // ── Shape helpers ────────────────────────────────────────────────────────────
@@ -208,53 +209,23 @@ const CJS = R("consistency.js");
 const JCSS = R("journey.css");
 
 // ═════════════════════════════════════════════════════════════════════════════
-section("1 · nothing interactive nests inside anything interactive");
-// ═════════════════════════════════════════════════════════════════════════════
+section("1 · the flat formal list is absent");
 {
-  // This is the blocker, stated as an invariant. A depth of 2 means the browser
-  // rewrote the row and ejected its own contents; it is not a style question.
-  eq(maxDepth(A.index, "button"), 1,
-    "the formal index never nests a <button> inside a <button>");
-  eq(maxDepth(A.face, "button"), 1,
-    "the profile face's formal list never nests a <button> inside a <button>");
+  eq(typeof A.win.PDXConsistency.formalPatternIndex.html, "undefined", "the retired flat formal list renderer remains");
+  for (const h of [A.index, A.face]) {
+    eq(fpiRows(h).length, 0, "the Official Record and evidence banner contain no flat formal list");
+    ok(maxDepth(h, "button") <= 1, "the remaining surfaces never nest a <button> inside a <button>");
+  }
+  checkRetiredProfile(A.win, PID, ok, A.index + A.face);
 }
 
-// ═════════════════════════════════════════════════════════════════════════════
-section("2 · the whole formal row is the door — thin, split and unread included");
-// ═════════════════════════════════════════════════════════════════════════════
+section("2 · the remaining record issues still open dossiers");
 {
-  const seen = {};
-  for (const c of fpiRows(A.index)) {
-    const t = openTag(c);
-    const key = attr(t, "data-pdxfpi-issue");
-    const tier = attr(t, "data-pdxfpi-tier");
-    must(key, "a formal index row rendered without an issue key");
-    seen[tier] = (seen[tier] || 0) + 1;
-    eq(attr(t, "data-pdxst-dos"), key, `${key}: the ROW carries the door, not only the name`);
-    eq(attr(t, "data-pdxst-pid"), PID, `${key}: …with the politician on it`);
-    eq(attr(t, "data-pdxst-origin"), attr(t, "id"), `${key}: …and its own id as the way back`);
-    // Same key on both, so it cannot matter which one closest() reaches first.
-    const inner = c.slice(c.indexOf('class="pdxfpi-lbl'));
-    eq(attr(inner, "data-pdxst-dos"), key, `${key}: the name inside opens the same issue`);
-    eq(attr(inner, "data-pdxst-pid"), PID, `${key}: …for the same politician`);
-    // The parts that used to be inert siblings are now inside a row that is a door.
-    if (c.indexOf('class="pdxfpi-chips"') < 0) continue;
-    ok(c.indexOf('class="pdxfpi-chips"') > c.indexOf("data-pdxst-dos"),
-      `${key}: the pattern chip sits inside the door, not beside it`);
-  }
-  // Acceptance 2, spelled out: the row classes that carry the least curation are
-  // the ones that most needed a door, and each is present in the fixture.
-  for (const tier of ["strong", "mostly", "split", "thin", "unread"]) {
-    ok((seen[tier] || 0) > 0, `the fixture exercises a ${tier} row`);
-  }
-  eq(fpiRows(A.face).length, fpiRows(A.index).length,
-    "the profile face's flat list is the same list, so it gets the same doors");
-  for (const c of fpiRows(A.face)) {
-    has(openTag(c), "data-pdxst-dos=", "…every face row carries the door too");
+  for (const r of A.rows.slice(0, 5)) {
+    ok(!!A.win.PDXConsistency.gapViewHtml(PID, r.key), r.key + ": the issue dossier renders");
   }
 }
 
-// ═════════════════════════════════════════════════════════════════════════════
 section("3 · every door reaches the one shared entry point");
 // ═════════════════════════════════════════════════════════════════════════════
 {
@@ -271,52 +242,19 @@ section("3 · every door reaches the one shared entry point");
   has(CJS, "_gapFallbackHtml", "…and an issue with nothing assembled still opens on a fallback body");
   has(CJS, "e.preventDefault();", "the tap is consumed only when a sheet actually went up");
   // The keys the rows publish are the keys the dossier understands.
-  const keys = fpiRows(A.index).map((c) => attr(openTag(c), "data-pdxst-dos"));
+  const keys = A.rows.map((r) => r.key);
   const known = new Set(Object.keys(A.win.ISSUE_MAP || {}));
   ok(keys.length > 20 && keys.every((k) => known.has(k)),
     `every formal row door names a real issue (${keys.length} rows)`);
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-section("4 · mobile: the target is visible and thumb-sized");
-// ═════════════════════════════════════════════════════════════════════════════
+section("4 · mobile and journey layers");
 {
-  // The chevron used to be revealed by :hover, with one width override for phones
-  // under 480px. Ask the pointer instead — that is what tablets and touch laptops
-  // and a phone held sideways actually are.
-  has(CJS, "'@media (hover:none),(pointer:coarse){.pdxfpi-go{opacity:1;margin-left:auto;}'",
-    "the formal chevron is visible on every coarse pointer, not just narrow ones");
-  has(CJS, "'.pdxfpi-row:hover .pdxfpi-go,.pdxfpi-lbl:hover .pdxfpi-go,'",
-    "…and hovering anywhere in the row reveals it, not only the name");
-  has(CJS, "cursor:pointer;'\n        + 'min-height:2.75rem;",
-    "the formal row is a 44px-class target in its own right");
-  // Acceptance 4's other half: nothing sticky sits over these rows. The journey
-  // bar is the only fixed bottom rail in the product, and it is far below both
-  // the dossier's own backdrop.
+  ok(!CJS.includes("'.pdxfpi-row{") && !CJS.includes("'.pdxfpi-go{"),
+    "the removed flat formal list leaves no styles behind");
   has(JCSS, "bottom: 0; z-index: 45;", "the sticky journey rail sits at z-index 45");
   has(CJS, "z-index:2147483000", "…and the dossier's own backdrop is above everything");
-}
-
-// ═════════════════════════════════════════════════════════════════════════════
-section("5 · counterfactuals — each guard is load-bearing");
-// ═════════════════════════════════════════════════════════════════════════════
-{
-  // M3 · the door back on the name only, leaving the chips and meta inert.
-  const m3 = render({ "consistency.js": [[
-    "        ' data-pdxst-dos=\"' + escAttr(x.key) + '\" data-pdxst-pid=\"' + escAttr(x.pid) + '\"' +\n        ' data-pdxst-origin=\"' + escAttr(_fpiRowId(mount, x.pid, x.key)) + '\"' +\n        ' data-pdxfpi-said=\"'",
-    "        ' data-pdxfpi-said=\"'",
-  ]] });
-  const m3rows = fpiRows(m3.index);
-  must(m3rows.length > 0, "M3 produced no formal rows");
-  ok(m3rows.every((c) => !attr(openTag(c), "data-pdxst-dos")),
-    "M3: without the row-level door the chips and the meta line are dead space again");
-
-  // M4 · the chevron back behind :hover only.
-  const m4src = R("consistency.js").replace(
-    "'@media (hover:none),(pointer:coarse){.pdxfpi-go{opacity:1;margin-left:auto;}'", "''");
-  ok(m4src.indexOf("(pointer:coarse){.pdxfpi-go") < 0,
-    "M4: removing the coarse-pointer rule is what hides the chevron on touch");
-
 }
 
 // ── Result ───────────────────────────────────────────────────────────────────

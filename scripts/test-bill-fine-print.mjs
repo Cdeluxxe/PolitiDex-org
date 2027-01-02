@@ -149,7 +149,7 @@ let pr=await boot('/p/trump',{setup:body=>{
  rows.stance=card.appendChild(new El('div',{},'pdxv3-col l'));
  rows.perm=body.appendChild(new El('div',{'data-pdxtree-issue':'housing_support'},'pdxtree-leaf'));
  rows.none=body.appendChild(new El('div',{'data-pdxtree-issue':'border_wall'},'pdxtree-leaf'));
- rows.tax=body.appendChild(new El('div',{'data-pdxfpi-issue':'tax_middle_class'},'pdxfpi-row'));
+ rows.tax=body.appendChild(new El('div',{'data-pdxtree-issue':'tax_middle_class'},'pdxtree-leaf'));
  rows.brief=body.appendChild(new El('li',{},'pdxwa-shape-row'));
  rows.brief.appendChild(new El('button',{'data-pdxwa-jump-votes':'no_tax_on_tips'}));
  rows.sag=body.appendChild(new El('div',{},'sag-item'));

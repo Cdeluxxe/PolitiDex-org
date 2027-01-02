@@ -1438,13 +1438,13 @@ function servedSeo(kind, id) {
         ' question and the official performance evaluation. PolitiDex publishes no figure' +
         ' of its own for this office."' +
         ' onclick="return window.PDXPerson.kickerClick(event);">' +
-        esc(String(url(pid)).replace(/^https?:\/\//, '')) + '</a>';
+        esc('politidex.fyi' + path(pid)) + '</a>';
       return;
     }
 
     var F = floor();
     var ok = F && fn(F.clears) ? F.clears(pid) : false;
-    var addr = String(url(pid)).replace(/^https?:\/\//, '');
+    var addr = 'politidex.fyi' + path(pid);
 
     // The reviewed "why is this file empty" sentence, when there is one. Asked
     // only on the below-floor path, and it answers null for anybody who has a
@@ -2636,6 +2636,16 @@ function servedSeo(kind, id) {
       if (tgt === 'pdxsec-stancetree' && !document.getElementById('pdxsec-stancetree') && document.getElementById('pdxsec-stances')) {
         tgt = 'pdxsec-stances';
       }
+      var judge = document.getElementById('modal-panel') && document.getElementById('modal-panel').getAttribute('data-pdx-judge') === '1';
+      if (judge) {
+        if (tgt === 'pdxsec-wordaction' && document.getElementById('pdxjf-retention')) tgt = 'pdxjf-retention';
+        if (tgt === 'pdxsec-stancetree' && document.getElementById('pdxjf-formal')) tgt = 'pdxjf-formal';
+        if (tgt === 'pdxsec-voting' && document.getElementById('pdxjf-formal')) tgt = 'pdxjf-formal';
+      }
+      if (tgt === 'pdxsec-wordaction') {
+        var wa = document.getElementById('pdxsec-wordaction');
+        if (!wa) return;
+      }
       if (typeof window._pdxNavJump === 'function') window._pdxNavJump(tgt, btn);
       else {
         var el = document.getElementById(tgt);
@@ -2670,6 +2680,24 @@ function servedSeo(kind, id) {
       var mb = typeof document !== 'undefined' ? document.getElementById('modal-body') : null;
       var scrollTop = mb ? (mb.scrollTop || 0) : 0;
       var winY = typeof window !== 'undefined' ? (window.scrollY || window.pageYOffset || 0) : 0;
+      var anchorId = '';
+      var anchorOff = 0;
+      if (mb) {
+        var mr = mb.getBoundingClientRect();
+        var nodes = mb.querySelectorAll('[id]');
+        var best = null;
+        for (var ai = 0; ai < nodes.length; ai++) {
+          var node = nodes[ai];
+          if (!node.id || node.id === 'modal-body' || node.id === 'pdx-sticky-jump') continue;
+          var nr = node.getBoundingClientRect();
+          if (nr.height < 1 && nr.width < 1) continue;
+          var off = nr.top - mr.top;
+          if (off > -40 && off < 280) {
+            if (!best || Math.abs(off) < Math.abs(best.off)) best = { id: node.id, off: off };
+          }
+        }
+        if (best) { anchorId = best.id; anchorOff = Math.round(best.off); }
+      }
       var branches = [];
       if (typeof document !== 'undefined') {
         var openEls = document.querySelectorAll('[data-pdxtree-branch][data-pdxtree-open="1"]');
@@ -2682,6 +2710,8 @@ function servedSeo(kind, id) {
         sessionStorage.setItem(pfScrollKey(id), JSON.stringify({
           scrollTop: scrollTop,
           winY: winY,
+          anchorId: anchorId,
+          anchorOff: anchorOff,
           branches: branches,
           ts: Date.now()
         }));
@@ -2720,13 +2750,21 @@ function servedSeo(kind, id) {
       var cancel = function () { cancelled = true; };
       if (typeof window !== 'undefined') {
         window.addEventListener('wheel', cancel, { once: true, passive: true });
-        window.addEventListener('touchstart', cancel, { once: true, passive: true });
+        window.addEventListener('touchmove', cancel, { once: true, passive: true });
       }
       var apply = function () {
         if (cancelled) return;
         applySavedBranches(saved.branches || []);
         var mb = typeof document !== 'undefined' ? document.getElementById('modal-body') : null;
-        if (mb && typeof saved.scrollTop === 'number' && saved.scrollTop > 0) {
+        if (mb && saved.anchorId) {
+          var anchor = document.getElementById(saved.anchorId);
+          if (anchor && mb.contains(anchor)) {
+            var delta = anchor.getBoundingClientRect().top - mb.getBoundingClientRect().top - (saved.anchorOff || 0);
+            if (Math.abs(delta) > 2) mb.scrollTop = Math.max(0, (mb.scrollTop || 0) + delta);
+          } else if (typeof saved.scrollTop === 'number' && saved.scrollTop > 0) {
+            mb.scrollTop = saved.scrollTop;
+          }
+        } else if (mb && typeof saved.scrollTop === 'number' && saved.scrollTop > 0) {
           mb.scrollTop = saved.scrollTop;
         }
         if (typeof saved.winY === 'number' && saved.winY > 0 && typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
@@ -2734,10 +2772,10 @@ function servedSeo(kind, id) {
         }
       };
       apply();
-      [60, 220, 500, 1000].forEach(function (ms) {
+      [60, 220, 500, 1000, 1800, 2800, 4200, 6500, 8500].forEach(function (ms) {
         setTimeout(function () {
           apply();
-          if (ms === 1000) {
+          if (ms === 8500) {
             try { sessionStorage.removeItem(pfScrollKey(id)); } catch (eR) {}
           }
         }, ms);
@@ -2749,7 +2787,7 @@ function servedSeo(kind, id) {
     document.addEventListener('click', function (ev) {
       var t = ev && ev.target;
       if (!t || !t.closest) return;
-      var issueLink = t.closest('a[href^="/i/"], a[href^="/issue/"], .pdxtree-file, a[href^="/library"], a[href^="/b/"], [data-vr-bill-link], [data-vr-library-link]');
+      var issueLink = t.closest('a[href^="/i/"], a[href^="/issue/"], .pdxtree-file, a[href^="/library"], a[href^="/b/"], [data-vr-bill-link], [data-vr-library-link], [data-pdxv3-locker], a[href^="/evidence"]');
       if (issueLink && (window._pdxCurrentProfileId || fromPath())) {
         saveProfileScrollState(window._pdxCurrentProfileId || fromPath());
       }
@@ -2761,7 +2799,7 @@ function servedSeo(kind, id) {
     });
     window.addEventListener('pageshow', function (ev) {
       var pid = window._pdxCurrentProfileId || fromPath();
-      if (pid && ev && ev.persisted) restoreProfileScrollState(pid);
+      if (pid) restoreProfileScrollState(pid);
     });
   }
 

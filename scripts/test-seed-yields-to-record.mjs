@@ -527,21 +527,9 @@ section("8 · the explore stage mounts on an identity-only file");
   eq(TR_COLD.PDXStanceTree.sectionHtml(HONESTLY_EMPTY), "",
     `${HONESTLY_EMPTY}: no record, no tree, no empty stage`);
 
-  // 🏛 THE FLAT FORMAL LIST leaves a host behind for the same reason. Its gate
-  // reads FPI.count(id), which is zero until the payload lands.
+  // The flat formal list is gone from the profile (Jan 2027), and so is its late host.
   const PF = R("profiles-full.js");
-  has(PF, "_atlasLateHost", "the flat formal list has no late host, so its gate is still read once and for ever");
-  has(PF, "data-pdx-atlas-late", "…and no marker a late read could find");
-  const gi = PF.indexOf("const _atlasExpected");
-  must(gi !== -1, "profiles-full.js no longer defines _atlasExpected");
-  const exp = PF.slice(gi, gi + 700);
-  has(exp, "memberRecords", "the atlas's expectation test does not consult the rows in memory");
-  has(exp, "PDXFormalIndex", "…nor the shipped static index");
-  ok(!/scorable|hasStance|warming/.test(exp),
-    "the atlas's expectation test consults a stance ledger — the identity-only class is what it is for");
-  const bi = PF.indexOf("const _bindAtlasLate");
-  must(bi !== -1, "profiles-full.js no longer defines _bindAtlasLate");
-  has(PF.slice(bi, bi + 900), "pdx-record-noted", "the atlas host does not listen for the arrival itself");
+  ok(!/_atlasLateHost|_atlasExpected|_bindAtlasLate/.test(PF), "the removed flat formal list left its late-host code behind");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
