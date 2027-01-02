@@ -3836,7 +3836,7 @@
     ui.mic.classList.toggle('is-live-listening', mode === 'listening');
     ui.mic.classList.toggle('is-live-speaking', mode === 'speaking');
     if (ui.micLabel && ui.mic && ui.mic.classList.contains('pdx-co-chat-mic')) {
-      var cmmNow = micMuted();
+      var cmmNow = micMuted() || (!voiceLoop && !(typeof recorderActive === 'function' && recorderActive()));
       ui.micLabel.textContent = cmmNow ? 'Unmute mic' : 'Mute mic';
     } else if (ui.micLabel) {
       if (mode === 'idle') ui.micLabel.textContent = 'Talk';
