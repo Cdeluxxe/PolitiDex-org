@@ -88,8 +88,12 @@ const J = (x) => JSON.stringify(x);
   eq(byState["me state"], 55, "…55 in Maine");
   eq(byState["nv state"], 6, "…6 in Nevada");
   eq(byState["mn state"], 1, "…1 in Minnesota");
-  eq(byState.federal, 5, "5 former federal seats are vacant");
-  for (const s of ["ca-house-34", "oh-us-senate-jon_husted", "ok-us-senate-alan_armstrong", "sc-us-senate-graham", "co-house-4"]) ok(SEAT_HOLDERS[s] && SEAT_HOLDERS[s].pid === null, s + " is vacant");
+  // Jan. 3, 2027: CA-34 and CO-4 gained new members. Old senator-specific boards
+  // become historical when those senators leave. TX-37 is held by Greg Casar,
+  // whose leadership title does not change his district seat.
+  eq(byState.federal, 20, "20 former federal seats are vacant");
+  for (const s of ["oh-us-senate-jon_husted", "ok-us-senate-alan_armstrong", "sc-us-senate-graham"]) ok(SEAT_HOLDERS[s] && SEAT_HOLDERS[s].pid === null, s + " is vacant");
+  for (const [s, pid] of [["ca-house-34", "angela_torres"], ["co-house-4", "eileen_laubacher"], ["tx-house-37", "casar"]]) ok(SEAT_HOLDERS[s] && SEAT_HOLDERS[s].pid === pid, s + " has its Jan. 3, 2027 member");
   const stillFormer = Object.entries(SEAT_HOLDERS).filter(([, h]) => h.pid && former.has(h.pid)).map(([s]) => s);
   eq(J(stillFormer), J([]), "no Former lawmaker is an active holder");
   for (const s of Object.keys(COMPOSER_SEATS)) ok(!!(SEAT_HOLDERS[s] && SEAT_HOLDERS[s].pid && RO[SEAT_HOLDERS[s].pid]), s + " names a sitting holder");

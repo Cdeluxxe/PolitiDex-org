@@ -25,8 +25,8 @@
   "db/own-campaign-hosts.json"
  ],
  "summary": {
-  "politicians": 223,
-  "pages": 296,
+  "politicians": 224,
+  "pages": 297,
   "shared_hosts": 0,
   "shared_urls": 2,
   "own_hosts": 2
@@ -2786,6 +2786,19 @@
     "label": "Texas Oil & Gas Association",
     "keys": [
      "cost_living"
+    ]
+   }
+  ],
+  "sean_mccann": [
+   {
+    "url": "https://seanmccannforcongress.com/issues/",
+    "label": "Sean McCann for Congress — Issues",
+    "keys": [
+     "healthcare_costs",
+     "tariffs_prices",
+     "climate_action",
+     "public_schools",
+     "pro_choice"
     ]
    }
   ],

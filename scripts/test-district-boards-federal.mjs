@@ -25,7 +25,7 @@
 //      Utah rows still lead every allow-list in their old order.
 //   6. Driven /voice for Missouri, Wyoming and New York: the U.S. House and both
 //      U.S. Senate cards open their boards; the governor's card does not.
-//   7. The coverage sentence on /voice and the homepage counts BOARD_ROUTES.
+//   7. The coverage sentence on /voice counts BOARD_ROUTES.
 // ─────────────────────────────────────────────────────────────────────────────
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -157,7 +157,7 @@ section("2 · the composer, the poll and the residency check, and no offline cop
   // below, and the election-day wave's) are v517's seats, and each is on the
   // composer lists like any other FED_VOICED board.
   eq(FED.filter((b) => b.readOnly).length, 0, "v517: no federal board is read-only");
-  eq(FED.filter((b) => isEveryBoardSeat(b.seat) && !EDAY.has(b.seat)).map((b) => b.seat).join(","), "co-house-1,co-house-2,me-house-1,me-house-2,mi-house-5,mi-house-6,mi-house-9,mi-house-12,mn-house-2,mn-house-5,mn-house-6,ne-house-2", "the read-only federal boards");
+  eq(FED.filter((b) => isEveryBoardSeat(b.seat) && !EDAY.has(b.seat)).map((b) => b.seat).join(","), "co-house-1,co-house-2,co-house-4,me-house-1,me-house-2,mi-house-5,mi-house-6,mi-house-9,mi-house-12,mn-house-2,mn-house-5,mn-house-6,ne-house-2", "the read-only federal boards");
   eq(FED.filter((b) => EDAY.has(b.seat) && !isEveryBoardSeat(b.seat)).length, 0, "every election-day House board was read-only until v517");
   for (const b of FED.filter((x) => x.readOnly)) no(CORE, `"${b.seat}"`, `${b.seat}: a read-only board is on the server's COMPOSER_SEATS`);
   for (const b of FED_VOICED) {
@@ -262,7 +262,7 @@ for (const b of FED) {
 }
 const FIXTURES = [
   ["mo-cd-5", "emanuel_cleaver", "Emanuel Cleaver"],
-  ["wy-cd-1", "harriet_hageman", "Harriet M. Hageman"],
+  ["wy-cd-1", "chuck_gray", "Chuck Gray"],
   ["vt-cd-1", "becca_balint", "Becca Balint"],
   ["mo-us-senate-hawley", "hawley", "Josh Hawley"],
   ["tx-us-senate-cruz", "cruz", "Ted Cruz"],
@@ -284,7 +284,7 @@ for (const [alias, pid, name] of FIXTURES) {
   must(typeof M.personLinkHtml === "function" || typeof M.boardForPid === "function", "district-board.js: no person-file door to test");
   const door = (pid) => (typeof M.boardForPid === "function" ? (M.boardForPid(pid) || {}).alias || "" : M.personLinkHtml(pid));
   const maloy = door("maloy");
-  ok(String(maloy).indexOf("ut-cd-2") >= 0, "Maloy's person-file door is still UT-2's");
+  ok(String(maloy).indexOf("ut-cd-3") >= 0, "Maloy's person-file door is now UT-3's");
   for (const b of FED.filter((x) => x.usHouse && x.district <= 4)) {
     no(String(door(w.pdxSeatedMemberFor(`ut-house-${b.district}`))), b.alias,
       `${b.alias}: a Utah member's door never opens another state's district ${b.district}`);
@@ -317,7 +317,9 @@ section("5 · Utah is unchanged");
 // band's own document (/reps) now that the three tools left the front page.
 // Moved again for the January 1, 2027 changeover: the Utah boards name the new
 // holders and keep each district's recorded place label.
-const UT_DOCS_SHA256 = "9071cbfae765e4b5c8f004da0b1d92629ea5d365ae9f57ad4d11abcf550372ac";
+// Moved again to match main: the January 1, 2027 changeover, time-zone labels,
+// search titles and share images on the Utah boards.
+const UT_DOCS_SHA256 = "27737289c0aaeb74e528b9d135977b8aaa3f37821319d5b706d9ab1888daed94";
 {
   const fl = readdirSync(ROOT).filter((f) => /^district-ut-.*\.html$/.test(f)).sort();
   eq(fl.length, HAND_SEATS.length + UT.length, "one Utah document per Utah board");
@@ -401,22 +403,20 @@ const opens = (who, html, alias, pid) => {
 }
 {
   const { html } = voice({ state: "Wyoming", city: "Cheyenne", county: "Laramie County", district: "1" });
-  opens("Cheyenne", html, "wy-cd-1", "harriet_hageman");
+  opens("Cheyenne", html, "wy-cd-1", "chuck_gray");
 }
 {
-  // NEW YORK'S 9TH: the roster names nobody the House join admits (the
-  // election-day wave opened NY-9), so the House card has no door.
-  must(FED_SKIPPED.some((s) => s.seat === "ny-house-9"), "NY-9 is no longer a seat the roster names nobody for");
-  const { html, seats } = voice({ state: "New York", city: "Brooklyn", county: "Kings County", district: "9" });
-  const house = seats.filter((s) => s.key === "house")[0];
-  must(!!house, "Brooklyn: no U.S. House card");
-  eq(house.board, "", "Brooklyn: NY-9 has no board");
-  const card = cardWith(html, "U.S. House District 9");
-  must(!!card, "Brooklyn: the U.S. House card did not paint");
-  has(card, "Board not on hand for this seat.", "Brooklyn: NY-9 says the board is not on hand");
-  no(card, "Open board", "Brooklyn: NY-9 has no door");
-  no(card, "/district/", "Brooklyn: NY-9 offers no board address");
-  ok(!/\byet\b/i.test(card.replace(/<[^>]+>/g, " ")), "Brooklyn: NY-9's card never says \"yet\"");
+  // NEW YORK'S 9TH: Yvette Clarke holds this district; her caucus title does
+  // not remove her seat. An unknown district still offers no board.
+  must(!FED_SKIPPED.some((s) => s.seat === "ny-house-9"), "NY-9 is skipped");
+  const { html } = voice({ state: "New York", city: "Brooklyn", county: "Kings County", district: "9" });
+  opens("Brooklyn", html, "ny-cd-9", "yvette_clarke");
+  {
+    const missing = voice({ state: "New York", city: "Brooklyn", county: "Kings County", district: "99" });
+    const house = missing.seats.filter((s) => s.key === "house")[0];
+    if (house) eq(house.board, "", "New York: an unknown district has no board");
+    eq(V.boardPath("ny-house-99"), "", "New York: an unknown district has no board route");
+  }
   const sw = JOIN._pdxStatewideSeats("New York");
   for (const pid of sw.senators) opens("Brooklyn", html, `ny-us-senate-${pid}`, pid);
 }
@@ -431,7 +431,7 @@ const opens = (who, html, alias, pid) => {
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-section("7 · the coverage sentence counts BOARD_ROUTES on /voice and the homepage");
+section("7 · the coverage sentence counts BOARD_ROUTES on /voice");
 // ═════════════════════════════════════════════════════════════════════════════
 {
   const ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven",
@@ -443,7 +443,9 @@ section("7 · the coverage sentence counts BOARD_ROUTES on /voice and the homepa
   const N = Object.keys(V.BOARD_ROUTES).length;
   const w = spell(N);
   const sentence = `${w[0].toUpperCase() + w.slice(1)} seats have a board on file today. Every other seat says the room is not open.`;
-  has(R("index.html"), `<p class="pdxhv-note">${sentence}</p>`, "the homepage card counts BOARD_ROUTES");
+  // The homepage's District Voice card was removed; /voice carries the count now.
+  no(R("index.html"), 'id="pdx-home-voice-door"', "the removed homepage card is not restored");
+  no(R("index.html"), '<p class="pdxhv-note">', "the homepage carries no stale board count");
   has(R("voice.html"), `<p class="pdxvr-cover" data-pdxvr-cover="1">${sentence}</p>`, "/voice counts BOARD_ROUTES");
   ok(!/\d/.test(sentence), "the count is spelled, not printed as a figure");
 }

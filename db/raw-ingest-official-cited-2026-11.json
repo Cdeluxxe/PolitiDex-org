@@ -4245,6 +4245,18 @@
     ]
    }
   ],
+  "hudson": [
+   {
+    "url": "https://hudson.house.gov/media/press-releases",
+    "label": "hudson.house.gov",
+    "keys": [
+     "energy_production",
+     "gun_rights",
+     "border_security",
+     "healthcare_market"
+    ]
+   }
+  ],
   "isaly_mt": [
    {
     "url": "https://www.jamieisaly.com/issues",
@@ -7919,18 +7931,6 @@
      "child_care",
      "healthcare",
      "health_mental"
-    ]
-   }
-  ],
-  "michelle_lujan_grisham": [
-   {
-    "url": "https://www.governor.state.nm.us/category/press-releases/",
-    "label": "governor.nm.gov",
-    "keys": [
-     "pro_choice",
-     "enviro_energy",
-     "border_security",
-     "gun_safety"
     ]
    }
   ],

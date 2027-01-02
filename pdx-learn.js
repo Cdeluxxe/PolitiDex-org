@@ -95,8 +95,8 @@
     },
     congress: {
       term: 'Congress (119th, 120th…)', kind: 'Term of office', cat: 'What the numbers mean',
-      aka: ['119th Congress', '119th'],
-      short: 'A numbered two-year term of the legislature. The 119th Congress runs 2025–2027, split into two one-year sessions.',
+      aka: ['120th Congress', '120th', '119th Congress', '119th'],
+      short: 'A numbered two-year term of the legislature. The 120th Congress runs 2027–2029, split into two one-year sessions.',
       long: 'Bill numbers reset with each new Congress, so “H.R. 1” exists in every one of them and means a different bill each time. Any bill not passed by the end of a Congress dies and has to be reintroduced.',
       see: ['hr', 's'], src: CONGRESS_GLOSSARY
     },

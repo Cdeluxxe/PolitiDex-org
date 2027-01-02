@@ -8,6 +8,7 @@
   var T = window.PDX_SEAT_ROSTER = window.PDX_SEAT_ROSTER || {};
   var rows = {
     "abi_boatman_ks": {"name":"Abi Boatman","office":"Kansas State Representative","state":"Kansas","district":"District 86"},
+    "adam_hamilton": {"name":"Adam Hamilton","office":"U.S. Senator","state":"Kansas","party":"D"},
     "adam_smith_ks": {"name":"Adam Smith","office":"Kansas State Representative","state":"Kansas","district":"District 120"},
     "adam_thomas_ks": {"name":"Adam Thomas","office":"Kansas State Senator","state":"Kansas","district":"District 23"},
     "adam_turk_ks": {"name":"Adam Turk","office":"Kansas State Representative","state":"Kansas","district":"District 117"},
@@ -137,7 +138,6 @@
     "rick_kloos_ks": {"name":"Rick Kloos","office":"Kansas State Senator","state":"Kansas","district":"District 3"},
     "rick_wilborn_ks": {"name":"Rick Wilborn","office":"Kansas State Representative","state":"Kansas","district":"District 73"},
     "robyn_essex_ks": {"name":"Robyn Essex","office":"Kansas State Representative","state":"Kansas","district":"District 78"},
-    "roger_marshall": {"name":"Roger Marshall","office":"U.S. Senator","state":"Kansas","party":"R"},
     "ron_bryce_ks": {"name":"Ron Bryce","office":"Kansas State Representative","state":"Kansas","district":"District 11"},
     "ron_estes": {"name":"Ron Estes","office":"U.S. Representative","state":"Kansas · KS-04","party":"R"},
     "ron_ryckman_ks": {"name":"Ron Ryckman","office":"Kansas State Senator","state":"Kansas","district":"District 38"},

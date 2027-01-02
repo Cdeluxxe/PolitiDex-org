@@ -116,6 +116,7 @@ await test("db/mi-legislature-votes.json has 90 official roll calls (45 House + 
     vm.runInNewContext(fs.readFileSync(path.join(ROOT, "cmp-data.js"), "utf8"), sb);
     const D = sb.window.CMP_DATA;
     const isLeg = (o) => /Michigan State (Senator|Representative)|State House Speaker|State House Democratic Leader|State Senate Majority Leader|State Senate/i.test(o || "");
+    const { SEAT_HOLDERS } = await import(pathToFileURL(path.join(ROOT, "netlify/lib/seat-holders.mjs")).href);
     for (const r of votes.rolls) for (const id of Object.keys(r.v)) {
       if (valid[r.c].has(id)) continue;
       const row = D[id];
@@ -130,7 +131,15 @@ await test("db/mi-legislature-votes.json has 90 official roll calls (45 House + 
       const toExecutive = row.state === "Michigan" && row.termStart === "2027-01-01"
         && !/^Former /.test(row.office || "") && isLeg(held.replace(/^Former /, ""))
         && heldChamber === r.c;
-      if (left || moved || toExecutive) valid[r.c].add(id);
+      // Former Michigan legislators elected to Congress on Jan. 3, 2027 keep
+      // the 2025-2026 votes of the state chamber where seat history records them.
+      const statePrefix = r.c === "H" ? "mi-statehouse-" : "mi-statesenate-";
+      const toCongress = row.termStart === "2027-01-03"
+        && String(row.state || "").startsWith("Michigan · MI-")
+        && ["U.S. Representative", "U.S. Senator"].includes(row.office)
+        && Object.entries(SEAT_HOLDERS).some(([seat, h]) => seat.startsWith(statePrefix)
+          && (h.previous || []).some((prev) => prev.pid === id));
+      if (left || moved || toExecutive || toCongress) valid[r.c].add(id);
     }
   }
   const perBill = new Map();

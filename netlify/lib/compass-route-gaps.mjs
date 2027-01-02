@@ -272,7 +272,7 @@ export function resolveCompassVoteNavigation(text) {
 
   if (congress === null || !chamber || roll === null) {
     const missing = [];
-    if (congress === null) missing.push("the Congress (for example, 119th Congress)");
+    if (congress === null) missing.push("the Congress (for example, 120th Congress)");
     if (!chamber) missing.push("the chamber (House or Senate)");
     if (roll === null) missing.push("the roll-call number");
     return turn(

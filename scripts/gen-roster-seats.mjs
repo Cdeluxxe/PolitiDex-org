@@ -86,7 +86,8 @@ export function buildFiles() {
     const utahLeg = /^(UT|Utah)\b/.test(String(rec.state || "")) && !/^U\.S\.|governor/i.test(office);
     const bucket = utahLeg ? byState.utah : (stateOf(rec.state) === "utah" ? null : byState[stateOf(rec.state)]);
     if (!bucket) continue;
-    if (!SEAT_OFFICE.test(office) || /lieutenant/i.test(office)) continue;
+    const houseRecord = typeof win.pdxIsUsHouseRecord === "function" && win.pdxIsUsHouseRecord(rec);
+    if ((!SEAT_OFFICE.test(office) && !houseRecord) || /lieutenant/i.test(office)) continue;
     if (typeof status === "function" && status(rec) !== "office") continue;
     const row = {};
     for (const k of FIELDS) {

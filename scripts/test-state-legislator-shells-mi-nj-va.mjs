@@ -444,6 +444,18 @@ section("3b · the January 1, 2027 holders");
         eq(old.heldOffice, "Former State Senate Majority Leader", "2027: Winnie Brinks keeps her Senate history");
         eq(old.heldDistrict, "SD 29", "2027: Winnie Brinks keeps her former Senate district");
         eq(CURRENT._pdxStateLegSeat(st, ch, d) === previous, false, "2027: mover " + previous + " still holds " + key);
+      } else if (["jeremy_moss", "sean_mccann", "donavan_mckinney"].includes(previous) && st === "Michigan") {
+        // These former Michigan legislators moved to the U.S. House on Jan. 3, 2027.
+        const federal = {
+          jeremy_moss: ["Michigan|statesenate|7", "MI-11"],
+          sean_mccann: ["Michigan|statesenate|19", "MI-04"],
+          donavan_mckinney: ["Michigan|statehouse|11", "MI-13"]
+        }[previous];
+        eq(key, federal[0], "2027: " + previous + " former state seat");
+        eq(old.office, "U.S. Representative", "2027: " + previous + " moved to Congress");
+        eq(old.district, federal[1], "2027: " + previous + " congressional district");
+        eq(old.termStart, "2027-01-03", "2027: " + previous + " congressional start");
+        eq(CURRENT._pdxStateLegSeat(st, ch, d) === previous, false, "2027: mover " + previous + " still holds " + key);
       } else {
         // A member who changed seats must now hold another 2027 seat.
         ok(Object.entries(CHANGED_2027).some(([other, pair]) => other !== key && pair[1] === previous), "2027: " + previous + " left " + key + " without ending the term or moving");

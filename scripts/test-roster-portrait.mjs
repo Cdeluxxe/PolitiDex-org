@@ -184,11 +184,12 @@ section("3 · Khanna's file and the UT-2 board paint the portrait the card had")
   // The UT card: Maloy's board on the roster field (district-board suite pins
   // the whole band; this is the one-portrait check across surfaces).
   const b = makeSandbox();
-  b.__PDX_DISTRICT_BOARD_SEAT = "ut-cd-2";
+  // Jan. 3, 2027 redistricting: Celeste Maloy now represents UT-3.
+  b.__PDX_DISTRICT_BOARD_SEAT = "ut-cd-3";
   const bctx = vm.createContext(b);
   for (const f of ["cmp-data.js", "roster-portrait.js", "issue-map.js", "voter-hub-location.js", "district-board.js"])
     vm.runInContext(R(f), bctx, { filename: f });
-  has(b.PDXDistrictBoard.seatHtml(), `src="${MALOY_CARD}"`, "UT-2's band 1 paints the portrait the card had for Maloy");
+  has(b.PDXDistrictBoard.seatHtml(), `src="${MALOY_CARD}"`, "UT-3's band 1 paints the portrait the card had for Maloy");
   eq(card(home, "maloy", "Celeste Maloy").url, MALOY_CARD, "…and the card paints the same one");
   eq(letterhead(page(), "maloy", b.CMP_DATA.maloy), MALOY_CARD, "…and so does /p/maloy");
 }

@@ -2717,9 +2717,38 @@
     // Majority Whip", "Assistant House Democratic Leader", "House Agriculture
     // Ranking Member". A record like this names its district only on `district`,
     // so one without it still holds no seat here.
-    if (/^(assistant\s+)?house\b/i.test(o) && /\b(leader|whip|chair|ranking\s+member)\b/i.test(o)) return true;
+    if (/^(assistant\s+)?house\b/i.test(o) && /\b(leader|whip|chair|chairman|chairwoman|chairperson|ranking\s+member)\b/i.test(o)) return true;
+    // Caucus and campaign-committee leaders are display titles too.
+    if (/\b(caucus|DCCC|NRCC|Republican Study Committee|Speaker of the House)\b/i.test(o) &&
+        !/\bsenat(e|or)\b|\bNRSC\b|\bDSCC\b|-elect\b/i.test(o) &&
+        (/speaker of the house/i.test(o) || /\b(chair|chairman|chairwoman|chairperson|co-?chair|leader|whip|ranking\s+member)\b/i.test(o))) return true;
     return false;
   }
+
+  // The seat comes from the congressional district recorded on the member.
+  // Leadership, committee and caucus titles are only display labels, so any
+  // current officeholder whose record explicitly names a federal House district
+  // holds that district whatever their title says. Bare numbers are not enough:
+  // state legislative and local records use them too.
+  function _pdxIsUsRepRecord(rec) {
+    if (!rec) return false;
+    if (_pdxIsUsRepOffice(rec.office)) return true;
+    if (rec.candidate === true) return false;
+    var o = String(rec.office == null ? '' : rec.office).trim();
+    var district = String(rec.district == null ? '' : rec.district).trim();
+    var explicit = _pdxCdOfRosterState(rec.state) ||
+      (/^[A-Za-z]{2}-(\d{1,2}|AL)$/i.test(district) ? district : '');
+    if (!explicit) return false;
+    // Non-voting delegates and the resident commissioner are not voting
+    // U.S. House district seats.
+    if (/\b(delegate to|u\.?\s*s\.?\s*delegate|resident commissioner)\b/i.test(o)) return false;
+    if (/^(District of Columbia|Puerto Rico|Guam|American Samoa|U\.S\. Virgin Islands|Northern Mariana Islands)\b/i.test(String(rec.state || ''))) return false;
+    if (/\bformer\b|\bex-|[\s-]elect\b|\bcandidate\b|\bnominee\b|\bretired\b|\bresigned\b/i.test(o)) return false;
+    if (/\bstate\b|\bassembly\b|\bwhite house\b|\btrade representative\b|\bgovernor\b|\bcounty\b|\bcity\b|\bmayor\b|\bcouncil\b/i.test(o)) return false;
+    if (/\bsenat(e|or)\b|\bNRSC\b|\bDSCC\b/i.test(o) && !/\bhouse\b/i.test(o)) return false;
+    return true;
+  }
+  window.pdxIsUsHouseRecord = _pdxIsUsRepRecord;
 
   // The district a roster record CLAIMS, read off its own `state` string, which
   // is the only place the roster records it. Two dialects are in the data and
@@ -2820,7 +2849,7 @@
       if (!rec || _pdxStateName(rec.state) !== st) continue;
       var key = _pdxCdOfRosterRec(rec);
       if (!key) continue;
-      if (!_pdxIsUsRepOffice(rec.office)) continue;
+      if (!_pdxIsUsRepRecord(rec)) continue;
       if (!_pdxArchiveInOffice(rec)) continue;
       if (_pdxSlugShared(pid)) continue;
       // TWO CLAIMANTS ON ONE DISTRICT IS NOT A TIE TO BREAK. A seat is held by
@@ -3666,7 +3695,7 @@
       // district, and that IS a mismatch rather than a silence: a state
       // senator's record is perfectly legible, and what it legibly says is
       // that this is not their seat. An empty office string still says nothing.
-      if (String(rec.office || '').trim() && !_pdxIsUsRepOffice(rec.office)) return 'mismatch';
+      if (String(rec.office || '').trim() && !_pdxIsUsRepRecord(rec)) return 'mismatch';
       var claim = _pdxCdOfRosterRec(rec);
       if (!claim) return 'unknown';
       if (claim === key) return 'match';
@@ -3687,7 +3716,7 @@
     // no district at all, and either way it is not this card's.
     // heldOffice is the seat they hold today, so a Governor-elect who is still
     // a sitting state senator is classified by that seat, not the elect title.
-    if (!ch && (_pdxIsUsRepOffice(rec.office) || _pdxIsUsSenatorOffice(rec.office) ||
+    if (!ch && (_pdxIsUsRepRecord(rec) || _pdxIsUsSenatorOffice(rec.office) ||
                 _pdxIsGovernorProper(rec.office))) return 'mismatch';
     var d = _pdxLegDistrictOfRosterState(rec.state);
     if (!d) return 'unknown';

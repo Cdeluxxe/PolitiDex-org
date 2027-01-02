@@ -129,13 +129,17 @@ if (ok(!!CMP, "CMP_DATA did not boot")) {
     // The row's whole field set, so a field nobody argued for cannot arrive unnoticed.
     // `photo` is identity: the one-portrait pass (v294) moved each member's bundled
     // portrait onto their roster row, so it is argued for, and nothing else is.
+    // These three kept their identity and left office when the 120th Congress began.
+    const left120 = ["haley_stevens", "zach_nunn", "hyde_smith"].includes(a.slug);
+    if (left120) eq(rec.termEnd, "2027-01-03", a.slug + ': did not leave with the end of the 119th Congress');
     eq(Object.keys(rec).filter((k) => k !== "photo").sort().join(","),
-      "broken,icon,issues,kept,name,office,party,pending,score,state",
+      left120 ? "broken,icon,issues,kept,name,office,party,pending,score,state,termEnd" :
+        "broken,icon,issues,kept,name,office,party,pending,score,state",
       `${a.slug}: the row's shape is not the identity-only shape`);
 
     // THE SEAT, in the form the roster already uses.
     eq(rec.name, a.name, `${a.slug}: the row's name is not the name the census admitted`);
-    eq(rec.office, a.chamber === "house" ? "U.S. Representative" : "U.S. Senator",
+    eq(rec.office, (left120 ? "Former " : "") + (a.chamber === "house" ? "U.S. Representative" : "U.S. Senator"),
       `${a.slug}: office is not the roster's one spelling for this chamber`);
     eq(rec.state, a.stateLabel, `${a.slug}: the seat label is not the one the census recorded`);
     if (a.chamber === "house") {
@@ -147,7 +151,7 @@ if (ok(!!CMP, "CMP_DATA did not boot")) {
     } else {
       eq(rec.state, a.stateFull, `${a.slug}: a Senate seat carries the bare state name (see lee, curtis)`);
     }
-    ok(!("termEnd" in rec), `${a.slug}: carries termEnd, which marks a FORMER office — these twelve are sitting members`);
+    ok(left120 ? rec.termEnd === "2027-01-03" : !("termEnd" in rec), `${a.slug}: carries termEnd, which marks a FORMER office — these twelve are sitting members`);
   }
 
   // ── the slug's Bioguide, held in BOTH directions by every source that claims it ──

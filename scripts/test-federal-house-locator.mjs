@@ -188,20 +188,24 @@ section("1 · the seat lookup places a member, or nobody");
 
   // A district nobody in the roster claims is a blank, not a neighbour.
   eq(seat("Ohio", 99), null, "seat: an unclaimed district resolved a person anyway");
-  eq(seat("Texas", 35), null, "seat: a district with no roster row resolved somebody");
+  eq(seat("Texas", 35), "johnny_garcia", "seat: TX-35 does not resolve its 120th Congress member");
+  {
+    const empty = boot(COLUMBUS, { "cmp-data.js": R("cmp-data.js") + "\ndelete window.CMP_DATA.johnny_garcia;\n" });
+    eq(empty._pdxUsHouseSeat("Texas", 35), null, "seat: a district with no roster row resolved somebody");
+  }
 
   // At-large states, and the tolerance is ONE-WAY. TIGER writes "00" for an
   // at-large seat, which /find reads as district 1, so district 1 may answer an
   // AL row — but Montana's 2nd may never reach one.
-  eq(seat("Wyoming", "AL"), "harriet_hageman", "seat: an at-large key does not resolve the at-large member");
-  eq(seat("Wyoming", 1), "harriet_hageman",
+  eq(seat("Wyoming", "AL"), "chuck_gray", "seat: an at-large key does not resolve the at-large member");
+  eq(seat("Wyoming", 1), "chuck_gray",
     "seat: district 1 no longer reaches the at-large row, so every at-large state reads as unresolved");
   eq(seat("Alaska", 1), "nicholas_begich", "seat: Alaska's single seat does not resolve from district 1");
   eq(seat("Alaska", 2), null,
     "seat: a district number an at-large state does not have resolved its at-large member anyway");
 
   // Utah is not special-cased out: the same lookup answers it.
-  eq(seat("Utah", 2), "maloy", "seat: Utah stopped resolving through the same lookup as every other state");
+  eq(seat("Utah", 2), "bmoore", "seat: Utah stopped resolving through the same lookup as every other state");
 
   // No state, no district, no answer — and 'national' is not a state.
   for (const [st, d] of [["", 3], ["national", 3], ["Ohio", ""], ["Ohio", null], ["Narnia", 3]])
@@ -256,7 +260,7 @@ section("2 · the congressional map widened and the legislative one did not");
   const ur = U.pdxRepsForMe();
   eq(ur.districtsResolvable, true, "flags: a Utah reader lost the district flag");
   eq(ur.congressMapped, true, "flags: a Utah reader is not congress-mapped");
-  eq((ur.levels.filter((l) => l.key === "house")[0] || {}).pid, "maloy",
+  eq((ur.levels.filter((l) => l.key === "house")[0] || {}).pid, "bmoore",
     "flags: Utah's own U.S. House answer changed — the UGRC path must be untouched by the national one");
 }
 
@@ -295,10 +299,11 @@ section("3 · a mapped blank and an unmapped blank do not read the same");
   lacks(band(boot(KC, UNMAPPED)), "set your address in the district finder",
     "band: the finder prompt is printed for a reader whose U.S. House seat is already resolved");
 
-  // A district we located with nobody on file keeps its own third sentence:
-  // Florida's 20th has no member on the roster, so the district is real and
-  // the seat is not ours to fill.
-  const gap = band(boot({ state: "Florida", city: "Fort Lauderdale", county: "Broward County", district: "20" }));
+  // A district we located with nobody on file keeps its own third sentence.
+  // Florida's 20th is filled in the 120th Congress, so this copy removes that
+  // member: the district is real and the seat is not ours to fill.
+  const gap = band(boot({ state: "Florida", city: "Fort Lauderdale", county: "Broward County", district: "20" },
+    { "cmp-data.js": R("cmp-data.js") + "\ndelete window.CMP_DATA.debbie_wasserman_schultz;\n" }));
   has(gap, "District 20 — no member on file yet",
     "band: a located district with no member on file lost the sentence that says which half is missing");
   lacks(gap, "District 20 — no member on file yet</span><span class=\"wrm-rowsub\">We&rsquo;d rather leave this blank than guess",

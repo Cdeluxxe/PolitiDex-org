@@ -1,7 +1,7 @@
 {
   "_comment": "bioguide -> roster slug for the Voting Record ingest. Regenerate with scripts/vr-gen-member-map.mjs. The ingest reads `map`; `members` is for human review only. Roster scope is db/vr-roster-admitted.json.",
-  "count": 550,
-  "serving119": 531,
+  "count": 665,
+  "serving119": 412,
   "annotated": true,
   "unadmittedPortraits": 11,
   "map": {
@@ -12,11 +12,15 @@
     "A000371": "aguilar",
     "A000372": "rick_allen",
     "A000375": "arrington",
+    "A000376": "colin_allred",
     "A000379": "mark_alford",
     "A000380": "gabe_amo",
     "A000381": "yassamin_ansari",
     "A000382": "alsobrooks",
     "A000383": "alan_armstrong",
+    "A000384": "michael_alfonso",
+    "A000385": "darializa_chevalier",
+    "A000386": "jamie_ager",
     "B000490": "sanford_bishop",
     "B000668": "cliff_bentz",
     "B000740": "stephanie_bice",
@@ -25,6 +29,7 @@
     "B001230": "tammy_baldwin",
     "B001236": "boozman",
     "B001243": "blackburn",
+    "B001253": "melissa_bean",
     "B001257": "gus_bilirakis",
     "B001260": "vern_buchanan",
     "B001261": "barrasso",
@@ -64,6 +69,18 @@
     "B001325": "sheri_biggs",
     "B001326": "janelle_bynum",
     "B001327": "rob_bresnahan",
+    "B001329": "jon_bonck",
+    "B001330": "mitchell_berman",
+    "B001331": "donna_miller",
+    "B001332": "paul_barringer",
+    "B001333": "victoria_broderick",
+    "B001334": "luke_bronin",
+    "B001335": "bob_brooks",
+    "B001336": "teresa_benitez_thompson",
+    "B001337": "rebecca_bennett",
+    "B001338": "christina_bohannan",
+    "B001339": "daniel_biss",
+    "B001340": "adrian_boafo",
     "C000059": "ken_calvert",
     "C000127": "cantwell",
     "C000537": "clyburn",
@@ -74,6 +91,7 @@
     "C001047": "capito",
     "C001051": "john_carter",
     "C001053": "tom_cole",
+    "C001054": "jerry_carl",
     "C001055": "ed_case",
     "C001056": "john_cornyn",
     "C001059": "jim_costa",
@@ -116,6 +134,13 @@
     "C001133": "juan_ciscomani",
     "C001136": "herbert_conaway",
     "C001137": "jeff_crank",
+    "C001138": "john_cowan",
+    "C001139": "anthony_constantino",
+    "C001140": "jasmine_clark",
+    "C001141": "rebecca_cooke",
+    "C001142": "cait_conley",
+    "C001143": "wes_climer",
+    "C001144": "paige_cognetti",
     "D000032": "donalds",
     "D000096": "danny_davis",
     "D000197": "diana_degette",
@@ -138,6 +163,8 @@
     "D000631": "madeleine_dean",
     "D000634": "troy_downing",
     "D000635": "maxine_dexter",
+    "D000636": "zach_dembo",
+    "D000637": "pia_dandiya",
     "E000071": "jake_ellzey",
     "E000235": "mike_ezell",
     "E000246": "charles_chuck_edwards",
@@ -149,6 +176,7 @@
     "E000299": "veronica_escobar",
     "E000300": "gabe_evans",
     "E000301": "sarah_elfreth",
+    "E000302": "ryan_elijah",
     "F000110": "cleo_fields",
     "F000246": "pat_fallon",
     "F000446": "randy_feenstra",
@@ -175,6 +203,10 @@
     "F000483": "laura_friedman",
     "F000484": "rfine",
     "F000485": "clay_fuller",
+    "F000486": "la_ford",
+    "F000487": "jd_ford",
+    "F000488": "sam_forstag",
+    "F000490": "firment",
     "G000321": "al_gore",
     "G000359": "graham",
     "G000386": "grassley",
@@ -211,6 +243,17 @@
     "G000606": "adelita_grijalva",
     "G000607": "james_gallagher",
     "G000608": "darline_graham",
+    "G000609": "gallrein",
+    "G000610": "johnny_garrett",
+    "G000611": "houston_gaines",
+    "G000612": "sydney_gruters",
+    "G000613": "chris_gober",
+    "G000614": "oliver_gilbert",
+    "G000615": "patty_garcia",
+    "G000616": "chuck_gray",
+    "G000617": "angela_torres",
+    "G000618": "leticia_gutierrez",
+    "G000619": "johnny_garcia",
     "H000273": "hickenlooper",
     "H000601": "hagerty",
     "H000874": "steny_hoyer",
@@ -245,8 +288,15 @@
     "H001101": "pat_harrigan",
     "H001102": "mark_harris",
     "H001104": "jon_husted",
+    "H001105": "bob_harvie",
+    "H001106": "charlie_hatcher",
+    "H001107": "christina_hines",
+    "H001108": "adam_hamawy",
+    "H001109": "frederick_haynes",
+    "H001110": "chuck_hubbard",
     "I000056": "darrell_issa",
     "I000058": "glenn_ivey",
+    "I000059": "jacqui_irwin",
     "J000288": "hank_johnson",
     "J000289": "jim_jordan",
     "J000293": "ron_johnson",
@@ -263,6 +313,11 @@
     "J000310": "julie_johnson",
     "J000311": "brian_jack",
     "J000312": "jim_justice",
+    "J000313": "cyril_jefferson",
+    "J000314": "lindsay_james",
+    "J000315": "eric_jones",
+    "J000316": "marty_jackley",
+    "J000318": "jake_johnson",
     "K000009": "marcy_kaptur",
     "K000367": "klobuchar",
     "K000375": "william_keating",
@@ -285,6 +340,11 @@
     "K000402": "timothy_kennedy",
     "K000403": "kennedy",
     "K000405": "brad_knott",
+    "K000406": "james_kingston",
+    "K000407": "dan_koh",
+    "K000408": "kristina_knickerbocker",
+    "K000409": "jessica_killin",
+    "K000410": "melat_kiros",
     "L000273": "teresa_leger_fernandez",
     "L000397": "zoe_lofgren",
     "L000491": "frank_lucas",
@@ -300,6 +360,7 @@
     "L000583": "barry_loudermilk",
     "L000585": "darin_lahood",
     "L000590": "susie_lee",
+    "L000591": "elaine_luria",
     "L000593": "mike_levin",
     "L000595": "julia_letlow",
     "L000596": "luna",
@@ -312,6 +373,16 @@
     "L000603": "morgan_luttrell",
     "L000606": "george_latimer",
     "L000607": "sam_liccardo",
+    "L000608": "alicia_garrido_limtiaco",
+    "L000609": "matt_little",
+    "L000610": "micah_lasher",
+    "L000611": "william_lawrence",
+    "L000612": "paul_lepage",
+    "L000613": "brad_lander",
+    "L000614": "nancy_lacore",
+    "L000615": "eileen_laubacher",
+    "L000616": "mark_lamb",
+    "L000617": "don_leonard",
     "M000133": "markey",
     "M000194": "nancy_mace",
     "M000312": "jim_mcgovern",
@@ -342,6 +413,7 @@
     "M001205": "carol_miller",
     "M001206": "joseph_morelle",
     "M001208": "lucy_mcbath",
+    "M001209": "ben_mcadams",
     "M001210": "gregory_murphy",
     "M001211": "mary_miller",
     "M001212": "barry_moore",
@@ -377,6 +449,15 @@
     "M001244": "ashley_moody",
     "M001245": "christian_menefee",
     "M001246": "analilia_mejia",
+    "M001247": "joanna_mendoza",
+    "M001248": "chris_mcgowan",
+    "M001249": "donavan_mckinney",
+    "M001250": "sean_mccann",
+    "M001251": "amanda_mckinney",
+    "M001252": "jeremy_moss",
+    "M001253": "zack_mullock",
+    "M001254": "mike_mcguire",
+    "M001255": "blake_miguez",
     "N000002": "nadler",
     "N000015": "neal",
     "N000026": "troy_nehls",
@@ -385,6 +466,7 @@
     "N000190": "ralph_norman",
     "N000191": "neguse",
     "N000193": "zach_nunn",
+    "N000195": "trever_nehls",
     "O000019": "jay_obernolte",
     "O000086": "owens",
     "O000170": "beto_orourke",
@@ -394,6 +476,7 @@
     "O000175": "andrew_ogles",
     "O000176": "johnny_olszewski",
     "O000177": "robert_onder",
+    "O000178": "richard_ojeda",
     "P000034": "pallone",
     "P000048": "pfluger",
     "P000145": "padilla",
@@ -412,6 +495,11 @@
     "P000620": "brittany_pettersen",
     "P000621": "nellie_pou",
     "P000622": "jimmy_patronis",
+    "P000623": "brian_poindexter",
+    "P000624": "richard_pan",
+    "P000625": "katy_stout",
+    "P000626": "denise_powell",
+    "P000627": "bobby_pulido",
     "Q000023": "mike_quigley",
     "R000122": "reed",
     "R000305": "deborah_ross",
@@ -436,6 +524,9 @@
     "R000620": "luz_rivas",
     "R000621": "emily_randall",
     "R000622": "josh_riley",
+    "R000623": "manny_rutinel",
+    "R000624": "austin_rogers",
+    "R000625": "rabb_pa",
     "S000033": "sanders",
     "S000148": "schumer",
     "S000168": "maria_salazar",
@@ -448,6 +539,7 @@
     "S001145": "jan_schakowsky",
     "S001148": "mike_simpson",
     "S001150": "schiff",
+    "S001153": "hilda_solis",
     "S001156": "linda_sanchez",
     "S001159": "marilyn_strickland",
     "S001172": "adrian_smith",
@@ -490,6 +582,16 @@
     "S001230": "suhas_subramanyam",
     "S001231": "lateefah_simon",
     "S001232": "sheehy",
+    "S001233": "joe_strada",
+    "S001234": "jim_schwartzel",
+    "S001235": "chris_stigall",
+    "S001236": "janelle_sarauw",
+    "S001237": "janelle_stelson",
+    "S001238": "amish_shah",
+    "S001239": "stefany_shaheen",
+    "S001240": "tom_sell",
+    "S001241": "jessica_steinmann",
+    "S001242": "raymond_smith",
     "T000165": "thomas_tiffany",
     "T000193": "bennie_thompson",
     "T000250": "thune",
@@ -511,7 +613,12 @@
     "T000488": "shri_thanedar",
     "T000490": "david_taylor",
     "T000491": "derek_tran",
+    "T000492": "mark_teixeira",
     "T000493": "mark_tedford",
+    "T000494": "steve_toth",
+    "T000495": "brent_taylor",
+    "T000496": "shannon_taylor",
+    "T000497": "sarah_trone_garriott",
     "U000040": "lauren_underwood",
     "V000081": "nydia_velazquez",
     "V000128": "van_hollen",
@@ -525,6 +632,9 @@
     "V000137": "vance",
     "V000138": "eugene_vindman",
     "V000139": "matt_van_epps",
+    "V000140": "randy_villegas",
+    "V000141": "claire_valdez",
+    "V000142": "marni_wilpert",
     "W000187": "maxine_waters",
     "W000437": "wicker",
     "W000779": "wyden",
@@ -551,8 +661,13 @@
     "W000830": "george_whitesides",
     "W000831": "james_walkinshaw",
     "W000832": "aisha_wahab",
+    "W000833": "lakesha_womack",
+    "W000834": "wiener_ca",
+    "W000835": "robert_white_dc",
+    "W000836": "fred_wellman",
     "Y000064": "todd_young",
     "Y000067": "rudy_yakym",
+    "Y000068": "jace_yarbrough",
     "Z000017": "zeldin",
     "Z000018": "ryan_zinke"
   },
@@ -585,6 +700,16 @@
       "serving119": true
     },
     {
+      "bioguide": "H001108",
+      "slug": "adam_hamawy",
+      "name": "Adam Hamawy",
+      "chamber": "house",
+      "state": "NJ",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "S000510",
       "slug": "adam_smith",
       "name": "Adam Smith",
@@ -600,7 +725,7 @@
       "chamber": "house",
       "state": "NC",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "G000606",
@@ -610,6 +735,16 @@
       "state": "AZ",
       "party": "Democrat",
       "serving119": true
+    },
+    {
+      "bioguide": "B001340",
+      "slug": "adrian_boafo",
+      "name": "Adrian Boafo",
+      "chamber": "house",
+      "state": "MD",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "S001172",
@@ -627,7 +762,7 @@
       "chamber": "house",
       "state": "NY",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "A000371",
@@ -663,7 +798,7 @@
       "chamber": "house",
       "state": "TX",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "A000383",
@@ -673,6 +808,16 @@
       "state": "OK",
       "party": "Republican",
       "serving119": false
+    },
+    {
+      "bioguide": "L000608",
+      "slug": "alicia_garrido_limtiaco",
+      "name": "Alicia Garrido Limtiaco",
+      "chamber": "house",
+      "state": "GU",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "A000370",
@@ -693,6 +838,16 @@
       "serving119": true
     },
     {
+      "bioguide": "M001251",
+      "slug": "amanda_mckinney",
+      "name": "Amanda McKinney",
+      "chamber": "house",
+      "state": "WA",
+      "party": "Republican",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "B001287",
       "slug": "ami_bera",
       "name": "Ami Bera",
@@ -700,6 +855,16 @@
       "state": "CA",
       "party": "Democrat",
       "serving119": true
+    },
+    {
+      "bioguide": "S001238",
+      "slug": "amish_shah",
+      "name": "Amish Shah",
+      "chamber": "house",
+      "state": "AZ",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "M001246",
@@ -744,7 +909,7 @@
       "chamber": "house",
       "state": "TN",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "B001282",
@@ -762,7 +927,7 @@
       "chamber": "house",
       "state": "AZ",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "H001052",
@@ -783,13 +948,23 @@
       "serving119": true
     },
     {
+      "bioguide": "G000617",
+      "slug": "angela_torres",
+      "name": "Angela Gonzales-Torres",
+      "chamber": "house",
+      "state": "CA",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "C001119",
       "slug": "angie_craig",
       "name": "Angie Craig",
       "chamber": "house",
       "state": "MN",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "K000383",
@@ -807,7 +982,17 @@
       "chamber": "house",
       "state": "MO",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
+    },
+    {
+      "bioguide": "C001139",
+      "slug": "anthony_constantino",
+      "name": "Anthony Thomas Constantino",
+      "chamber": "house",
+      "state": "NY",
+      "party": "Republican",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "O000172",
@@ -834,7 +1019,7 @@
       "chamber": "house",
       "state": "TX",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "H001091",
@@ -843,7 +1028,7 @@
       "chamber": "house",
       "state": "IA",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "M001244",
@@ -853,6 +1038,16 @@
       "state": "FL",
       "party": "Republican",
       "serving119": true
+    },
+    {
+      "bioguide": "R000624",
+      "slug": "austin_rogers",
+      "name": "Austin J. Rogers",
+      "chamber": "house",
+      "state": "FL",
+      "party": "Republican",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "S001189",
@@ -897,7 +1092,7 @@
       "chamber": "house",
       "state": "GA",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "M001212",
@@ -925,6 +1120,16 @@
       "state": "VA",
       "party": "Republican",
       "serving119": true
+    },
+    {
+      "bioguide": "M001209",
+      "slug": "ben_mcadams",
+      "name": "Ben McAdams",
+      "chamber": "house",
+      "state": "UT",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "B001267",
@@ -987,7 +1192,7 @@
       "chamber": "house",
       "state": "MI",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "B001243",
@@ -997,6 +1202,16 @@
       "state": "TN",
       "party": "Republican",
       "serving119": true
+    },
+    {
+      "bioguide": "M001255",
+      "slug": "blake_miguez",
+      "name": "Blake Miguez",
+      "chamber": "house",
+      "state": "LA",
+      "party": "Republican",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "B001277",
@@ -1026,6 +1241,36 @@
       "serving119": true
     },
     {
+      "bioguide": "B001335",
+      "slug": "bob_brooks",
+      "name": "Robert R. Brooks",
+      "chamber": "house",
+      "state": "PA",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
+      "bioguide": "H001105",
+      "slug": "bob_harvie",
+      "name": "Bob Harvie",
+      "chamber": "house",
+      "state": "PA",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
+      "bioguide": "P000627",
+      "slug": "bobby_pulido",
+      "name": "Bobby Pulido",
+      "chamber": "house",
+      "state": "TX",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "S000185",
       "slug": "bobby_scott",
       "name": "Robert C. \"Bobby\" Scott",
@@ -1050,7 +1295,7 @@
       "chamber": "house",
       "state": "NJ",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "B001288",
@@ -1077,7 +1322,7 @@
       "chamber": "house",
       "state": "MN",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "K000405",
@@ -1086,7 +1331,17 @@
       "chamber": "house",
       "state": "NC",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
+    },
+    {
+      "bioguide": "L000613",
+      "slug": "brad_lander",
+      "name": "Brad Lander",
+      "chamber": "house",
+      "state": "NY",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "S001190",
@@ -1125,6 +1380,16 @@
       "serving119": true
     },
     {
+      "bioguide": "T000495",
+      "slug": "brent_taylor",
+      "name": "Brent Taylor",
+      "chamber": "house",
+      "state": "TN",
+      "party": "Republican",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "B001291",
       "slug": "brian_babin",
       "name": "Brian Babin",
@@ -1150,6 +1415,16 @@
       "state": "FL",
       "party": "Republican",
       "serving119": true
+    },
+    {
+      "bioguide": "P000623",
+      "slug": "brian_poindexter",
+      "name": "Brian Poindexter",
+      "chamber": "house",
+      "state": "OH",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "B001319",
@@ -1185,7 +1460,7 @@
       "chamber": "house",
       "state": "WI",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "C001103",
@@ -1194,7 +1469,7 @@
       "chamber": "house",
       "state": "GA",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "F000472",
@@ -1204,6 +1479,16 @@
       "state": "FL",
       "party": "Republican",
       "serving119": true
+    },
+    {
+      "bioguide": "C001142",
+      "slug": "cait_conley",
+      "name": "Cait Conley",
+      "chamber": "house",
+      "state": "NY",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "C000127",
@@ -1257,7 +1542,7 @@
       "chamber": "senate",
       "state": "LA",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "E000246",
@@ -1266,7 +1551,17 @@
       "chamber": "house",
       "state": "NC",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
+    },
+    {
+      "bioguide": "H001106",
+      "slug": "charlie_hatcher",
+      "name": "Charlie Hatcher",
+      "chamber": "house",
+      "state": "TN",
+      "party": "Republican",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "P000597",
@@ -1284,7 +1579,7 @@
       "chamber": "house",
       "state": "TX",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "D000530",
@@ -1294,6 +1589,26 @@
       "state": "PA",
       "party": "Democrat",
       "serving119": true
+    },
+    {
+      "bioguide": "G000613",
+      "slug": "chris_gober",
+      "name": "Chris Gober",
+      "chamber": "house",
+      "state": "TX",
+      "party": "Republican",
+      "serving119": false,
+      "serving120": true
+    },
+    {
+      "bioguide": "M001248",
+      "slug": "chris_mcgowan",
+      "name": "Chris McGowan",
+      "chamber": "house",
+      "state": "IA",
+      "party": "Republican",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "M001169",
@@ -1323,6 +1638,16 @@
       "serving119": true
     },
     {
+      "bioguide": "S001235",
+      "slug": "chris_stigall",
+      "name": "Chris Stigall",
+      "chamber": "house",
+      "state": "MO",
+      "party": "Republican",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "H001085",
       "slug": "chrissy_houlahan",
       "name": "Chrissy Houlahan",
@@ -1341,6 +1666,26 @@
       "serving119": true
     },
     {
+      "bioguide": "B001338",
+      "slug": "christina_bohannan",
+      "name": "Christina Bohannan",
+      "chamber": "house",
+      "state": "IA",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
+      "bioguide": "H001107",
+      "slug": "christina_hines",
+      "name": "Christina Hines",
+      "chamber": "house",
+      "state": "MI",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "F000459",
       "slug": "chuck_fleischmann",
       "name": "Charles J. \"Chuck\" Fleischmann",
@@ -1350,13 +1695,43 @@
       "serving119": true
     },
     {
+      "bioguide": "G000616",
+      "slug": "chuck_gray",
+      "name": "Chuck Gray",
+      "chamber": "house",
+      "state": "WY",
+      "party": "Republican",
+      "serving119": false,
+      "serving120": true
+    },
+    {
+      "bioguide": "H001110",
+      "slug": "chuck_hubbard",
+      "name": "Chuck Hubbard",
+      "chamber": "house",
+      "state": "NC",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "G000586",
       "slug": "chuy_garcia",
       "name": "Jesús G. \"Chuy\" García",
       "chamber": "house",
       "state": "IL",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
+    },
+    {
+      "bioguide": "V000141",
+      "slug": "claire_valdez",
+      "name": "Claire Valdez",
+      "chamber": "house",
+      "state": "NY",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "T000478",
@@ -1392,7 +1767,7 @@
       "chamber": "house",
       "state": "LA",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "B000668",
@@ -1413,13 +1788,23 @@
       "serving119": true
     },
     {
+      "bioguide": "A000376",
+      "slug": "colin_allred",
+      "name": "Colin Z. Allred",
+      "chamber": "house",
+      "state": "TX",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "C001035",
       "slug": "collins",
       "name": "Susan M. Collins",
       "chamber": "senate",
       "state": "ME",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "C001108",
@@ -1455,7 +1840,7 @@
       "chamber": "house",
       "state": "FL",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "C001095",
@@ -1491,7 +1876,7 @@
       "chamber": "house",
       "state": "TX",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "C001098",
@@ -1521,13 +1906,23 @@
       "serving119": true
     },
     {
+      "bioguide": "J000313",
+      "slug": "cyril_jefferson",
+      "name": "Cyril Jefferson",
+      "chamber": "house",
+      "state": "NC",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "D000618",
       "slug": "daines",
       "name": "Steve Daines",
       "chamber": "senate",
       "state": "MT",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "S001220",
@@ -1545,7 +1940,7 @@
       "chamber": "house",
       "state": "TX",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "G000599",
@@ -1554,7 +1949,17 @@
       "chamber": "house",
       "state": "NY",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
+    },
+    {
+      "bioguide": "K000407",
+      "slug": "dan_koh",
+      "name": "Dan Arrigg Koh",
+      "chamber": "house",
+      "state": "MA",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "N000189",
@@ -1563,7 +1968,7 @@
       "chamber": "house",
       "state": "WA",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "S001198",
@@ -1572,7 +1977,17 @@
       "chamber": "senate",
       "state": "AK",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
+    },
+    {
+      "bioguide": "B001339",
+      "slug": "daniel_biss",
+      "name": "Daniel Biss",
+      "chamber": "house",
+      "state": "IL",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "M001204",
@@ -1590,7 +2005,7 @@
       "chamber": "house",
       "state": "FL",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "D000096",
@@ -1599,7 +2014,17 @@
       "chamber": "house",
       "state": "IL",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
+    },
+    {
+      "bioguide": "A000385",
+      "slug": "darializa_chevalier",
+      "name": "Darializa Avila Chevalier",
+      "chamber": "house",
+      "state": "NY",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "L000585",
@@ -1617,7 +2042,7 @@
       "chamber": "senate",
       "state": "SC",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "I000056",
@@ -1626,7 +2051,7 @@
       "chamber": "house",
       "state": "CA",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "S001200",
@@ -1680,7 +2105,7 @@
       "chamber": "house",
       "state": "AZ",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "T000490",
@@ -1698,7 +2123,7 @@
       "chamber": "house",
       "state": "CA",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "F000463",
@@ -1764,6 +2189,16 @@
       "serving119": true
     },
     {
+      "bioguide": "P000626",
+      "slug": "denise_powell",
+      "name": "Denise Powell",
+      "chamber": "house",
+      "state": "NE",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "S001228",
       "slug": "derek_schmidt",
       "name": "Derek Schmidt",
@@ -1788,7 +2223,7 @@
       "chamber": "house",
       "state": "WI",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "D000197",
@@ -1797,7 +2232,7 @@
       "chamber": "house",
       "state": "CO",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "H001086",
@@ -1824,7 +2259,7 @@
       "chamber": "house",
       "state": "NE",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "D000230",
@@ -1834,6 +2269,16 @@
       "state": "NC",
       "party": "Democrat",
       "serving119": true
+    },
+    {
+      "bioguide": "L000617",
+      "slug": "don_leonard",
+      "name": "Don R. Leonard",
+      "chamber": "house",
+      "state": "OH",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "B001292",
@@ -1860,7 +2305,27 @@
       "chamber": "house",
       "state": "FL",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
+    },
+    {
+      "bioguide": "M001249",
+      "slug": "donavan_mckinney",
+      "name": "Donavan McKinney",
+      "chamber": "house",
+      "state": "MI",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
+      "bioguide": "B001331",
+      "slug": "donna_miller",
+      "name": "Donna Black Miller",
+      "chamber": "house",
+      "state": "IL",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "M001163",
@@ -1887,7 +2352,7 @@
       "chamber": "senate",
       "state": "IL",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "J000301",
@@ -1896,7 +2361,7 @@
       "chamber": "house",
       "state": "SD",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "E000296",
@@ -1905,7 +2370,7 @@
       "chamber": "house",
       "state": "PA",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "C001055",
@@ -1915,6 +2380,26 @@
       "state": "HI",
       "party": "Democrat",
       "serving119": true
+    },
+    {
+      "bioguide": "L000615",
+      "slug": "eileen_laubacher",
+      "name": "Eileen Laubacher",
+      "chamber": "house",
+      "state": "CO",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
+      "bioguide": "L000591",
+      "slug": "elaine_luria",
+      "name": "Elaine G. Luria",
+      "chamber": "house",
+      "state": "VA",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "C001132",
@@ -1971,6 +2456,16 @@
       "serving119": true
     },
     {
+      "bioguide": "J000315",
+      "slug": "eric_jones",
+      "name": "Eric Jones",
+      "chamber": "house",
+      "state": "CA",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "S001225",
       "slug": "eric_sorensen",
       "name": "Eric Sorensen",
@@ -1995,7 +2490,7 @@
       "chamber": "senate",
       "state": "IA",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "V000138",
@@ -2016,13 +2511,23 @@
       "serving119": true
     },
     {
+      "bioguide": "F000490",
+      "slug": "firment",
+      "name": "Gabe Firment",
+      "chamber": "house",
+      "state": "LA",
+      "party": "Republican",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "F000466",
       "slug": "fitzpatrick",
       "name": "Brian K. Fitzpatrick",
       "chamber": "house",
       "state": "PA",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "F000450",
@@ -2031,7 +2536,7 @@
       "chamber": "house",
       "state": "NC",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "L000491",
@@ -2052,13 +2557,33 @@
       "serving119": true
     },
     {
+      "bioguide": "W000836",
+      "slug": "fred_wellman",
+      "name": "Fred Wellman",
+      "chamber": "house",
+      "state": "MO",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "W000808",
       "slug": "frederica_wilson",
       "name": "Frederica S. Wilson",
       "chamber": "house",
       "state": "FL",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
+    },
+    {
+      "bioguide": "H001109",
+      "slug": "frederick_haynes",
+      "name": "Frederick Douglas Haynes III",
+      "chamber": "house",
+      "state": "TX",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "H001072",
@@ -2085,7 +2610,7 @@
       "chamber": "house",
       "state": "CO",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "V000136",
@@ -2113,6 +2638,16 @@
       "state": "AZ",
       "party": "Democrat",
       "serving119": true
+    },
+    {
+      "bioguide": "G000609",
+      "slug": "gallrein",
+      "name": "Ed Gallrein",
+      "chamber": "house",
+      "state": "KY",
+      "party": "Republican",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "G000597",
@@ -2247,7 +2782,7 @@
       "chamber": "house",
       "state": "NC",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "B001257",
@@ -2319,7 +2854,7 @@
       "chamber": "house",
       "state": "MI",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "J000288",
@@ -2385,6 +2920,16 @@
       "serving119": true
     },
     {
+      "bioguide": "S001153",
+      "slug": "hilda_solis",
+      "name": "Hilda L. Solis",
+      "chamber": "house",
+      "state": "CA",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "C001041",
       "slug": "hillary_clinton",
       "name": "Hillary Clinton",
@@ -2421,13 +2966,23 @@
       "serving119": true
     },
     {
+      "bioguide": "G000611",
+      "slug": "houston_gaines",
+      "name": "Houston Gaines",
+      "chamber": "house",
+      "state": "GA",
+      "party": "Republican",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "H001067",
       "slug": "hudson",
       "name": "Richard Hudson",
       "chamber": "house",
       "state": "NC",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "H001079",
@@ -2436,7 +2991,7 @@
       "chamber": "senate",
       "state": "MS",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "C001110",
@@ -2448,6 +3003,16 @@
       "serving119": true
     },
     {
+      "bioguide": "Y000068",
+      "slug": "jace_yarbrough",
+      "name": "Jace Yarbrough",
+      "chamber": "house",
+      "state": "TX",
+      "party": "Republican",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "B001301",
       "slug": "jack_bergman",
       "name": "Jack Bergman",
@@ -2455,6 +3020,16 @@
       "state": "MI",
       "party": "Republican",
       "serving119": true
+    },
+    {
+      "bioguide": "I000059",
+      "slug": "jacqui_irwin",
+      "name": "Jacqui V. Irwin",
+      "chamber": "house",
+      "state": "CA",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "H001081",
@@ -2484,6 +3059,16 @@
       "serving119": true
     },
     {
+      "bioguide": "J000318",
+      "slug": "jake_johnson",
+      "name": "Jake Johnson",
+      "chamber": "house",
+      "state": "MN",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "B001307",
       "slug": "james_baird",
       "name": "James R. Baird",
@@ -2499,7 +3084,17 @@
       "chamber": "house",
       "state": "CA",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
+    },
+    {
+      "bioguide": "K000406",
+      "slug": "james_kingston",
+      "name": "Jim Kingston",
+      "chamber": "house",
+      "state": "GA",
+      "party": "Republican",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "W000831",
@@ -2511,13 +3106,23 @@
       "serving119": true
     },
     {
+      "bioguide": "A000386",
+      "slug": "jamie_ager",
+      "name": "Jamie Ager",
+      "chamber": "house",
+      "state": "NC",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "S001145",
       "slug": "jan_schakowsky",
       "name": "Janice D. Schakowsky",
       "chamber": "house",
       "state": "IL",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "B001326",
@@ -2529,13 +3134,33 @@
       "serving119": true
     },
     {
+      "bioguide": "S001236",
+      "slug": "janelle_sarauw",
+      "name": "Janelle K. Sarauw",
+      "chamber": "house",
+      "state": "VI",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
+      "bioguide": "S001237",
+      "slug": "janelle_stelson",
+      "name": "Janelle Stelson",
+      "chamber": "house",
+      "state": "PA",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "G000592",
       "slug": "jared_golden",
       "name": "Jared F. Golden",
       "chamber": "house",
       "state": "ME",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "H001068",
@@ -2554,6 +3179,16 @@
       "state": "FL",
       "party": "Democrat",
       "serving119": true
+    },
+    {
+      "bioguide": "C001140",
+      "slug": "jasmine_clark",
+      "name": "Jasmine Clark",
+      "chamber": "house",
+      "state": "GA",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "C001121",
@@ -2592,13 +3227,23 @@
       "serving119": true
     },
     {
+      "bioguide": "F000487",
+      "slug": "jd_ford",
+      "name": "J. D. Ford",
+      "chamber": "house",
+      "state": "IN",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "C001137",
       "slug": "jeff_crank",
       "name": "Jeff Crank",
       "chamber": "house",
       "state": "CO",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "H001100",
@@ -2625,7 +3270,7 @@
       "chamber": "house",
       "state": "NJ",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "J000294",
@@ -2643,7 +3288,7 @@
       "chamber": "house",
       "state": "VA",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "M001227",
@@ -2655,6 +3300,26 @@
       "serving119": true
     },
     {
+      "bioguide": "M001252",
+      "slug": "jeremy_moss",
+      "name": "Jeremy Moss",
+      "chamber": "house",
+      "state": "MI",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
+      "bioguide": "C001054",
+      "slug": "jerry_carl",
+      "name": "Jerry L. Carl",
+      "chamber": "house",
+      "state": "AL",
+      "party": "Republican",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "M000934",
       "slug": "jerry_moran",
       "name": "Jerry Moran",
@@ -2662,6 +3327,26 @@
       "state": "KS",
       "party": "Republican",
       "serving119": true
+    },
+    {
+      "bioguide": "K000409",
+      "slug": "jessica_killin",
+      "name": "Jessica Killin",
+      "chamber": "house",
+      "state": "CO",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
+      "bioguide": "S001241",
+      "slug": "jessica_steinmann",
+      "name": "Jessica Steinmann",
+      "chamber": "house",
+      "state": "TX",
+      "party": "Republican",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "T000487",
@@ -2718,6 +3403,16 @@
       "serving119": true
     },
     {
+      "bioguide": "S001234",
+      "slug": "jim_schwartzel",
+      "name": "Jim Schwartzel",
+      "chamber": "house",
+      "state": "FL",
+      "party": "Republican",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "G000585",
       "slug": "jimmy_gomez",
       "name": "Jimmy Gomez",
@@ -2745,6 +3440,16 @@
       "serving119": true
     },
     {
+      "bioguide": "M001247",
+      "slug": "joanna_mendoza",
+      "name": "JoAnna Mendoza",
+      "chamber": "house",
+      "state": "AZ",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "C001091",
       "slug": "joaquin_castro",
       "name": "Joaquin Castro",
@@ -2761,6 +3466,16 @@
       "state": "CT",
       "party": "Democrat",
       "serving119": true
+    },
+    {
+      "bioguide": "S001233",
+      "slug": "joe_strada",
+      "name": "Joe Strada",
+      "chamber": "house",
+      "state": "FL",
+      "party": "Republican",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "W000795",
@@ -2787,7 +3502,17 @@
       "chamber": "senate",
       "state": "TX",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
+    },
+    {
+      "bioguide": "C001138",
+      "slug": "john_cowan",
+      "name": "John A. Cowan, Jr.",
+      "chamber": "house",
+      "state": "GA",
+      "party": "Republican",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "G000559",
@@ -2805,7 +3530,7 @@
       "chamber": "house",
       "state": "MI",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "J000302",
@@ -2823,7 +3548,7 @@
       "chamber": "house",
       "state": "CT",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "M001231",
@@ -2859,7 +3584,7 @@
       "chamber": "house",
       "state": "TN",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "R000609",
@@ -2871,6 +3596,26 @@
       "serving119": true
     },
     {
+      "bioguide": "G000619",
+      "slug": "johnny_garcia",
+      "name": "Johnny C. Garcia",
+      "chamber": "house",
+      "state": "TX",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
+      "bioguide": "G000610",
+      "slug": "johnny_garrett",
+      "name": "Johnny Garrett",
+      "chamber": "house",
+      "state": "TN",
+      "party": "Republican",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "O000176",
       "slug": "johnny_olszewski",
       "name": "Johnny Olszewski, Jr.",
@@ -2878,6 +3623,16 @@
       "state": "MD",
       "party": "Democrat",
       "serving119": true
+    },
+    {
+      "bioguide": "B001329",
+      "slug": "jon_bonck",
+      "name": "Jon Bonck",
+      "chamber": "house",
+      "state": "TX",
+      "party": "Republican",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "H001104",
@@ -2967,7 +3722,7 @@
       "chamber": "house",
       "state": "AZ",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "V000130",
@@ -2994,7 +3749,7 @@
       "chamber": "house",
       "state": "CA",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "L000595",
@@ -3021,7 +3776,7 @@
       "chamber": "house",
       "state": "TX",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "K000384",
@@ -3058,6 +3813,16 @@
       "state": "FL",
       "party": "Democrat",
       "serving119": true
+    },
+    {
+      "bioguide": "P000625",
+      "slug": "katy_stout",
+      "name": "Katy Padilla Stout",
+      "chamber": "house",
+      "state": "TX",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "C001101",
@@ -3138,7 +3903,7 @@
       "chamber": "house",
       "state": "CA",
       "party": "Independent",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "M001225",
@@ -3186,6 +3951,16 @@
       "serving119": true
     },
     {
+      "bioguide": "K000408",
+      "slug": "kristina_knickerbocker",
+      "name": "Kristina Knickerbocker",
+      "chamber": "house",
+      "state": "OH",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "M000687",
       "slug": "kweisi_mfume",
       "name": "Kweisi Mfume",
@@ -3193,6 +3968,26 @@
       "state": "MD",
       "party": "Democrat",
       "serving119": true
+    },
+    {
+      "bioguide": "F000486",
+      "slug": "la_ford",
+      "name": "La Shawn K. Ford",
+      "chamber": "house",
+      "state": "IL",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
+      "bioguide": "W000833",
+      "slug": "lakesha_womack",
+      "name": "LaKesha Womack",
+      "chamber": "house",
+      "state": "NC",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "M001229",
@@ -3276,6 +4071,16 @@
       "serving119": true
     },
     {
+      "bioguide": "G000618",
+      "slug": "leticia_gutierrez",
+      "name": "Leticia Gutierrez",
+      "chamber": "house",
+      "state": "TX",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "S001156",
       "slug": "linda_sanchez",
       "name": "Linda T. Sánchez",
@@ -3283,6 +4088,16 @@
       "state": "CA",
       "party": "Democrat",
       "serving119": true
+    },
+    {
+      "bioguide": "J000314",
+      "slug": "lindsay_james",
+      "name": "Lindsay James",
+      "chamber": "house",
+      "state": "IA",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "F000468",
@@ -3300,7 +4115,7 @@
       "chamber": "house",
       "state": "TX",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "S001199",
@@ -3348,13 +4163,23 @@
       "serving119": true
     },
     {
+      "bioguide": "B001334",
+      "slug": "luke_bronin",
+      "name": "Luke Bronin",
+      "chamber": "house",
+      "state": "CT",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "L000571",
       "slug": "lummis",
       "name": "Cynthia M. Lummis",
       "chamber": "senate",
       "state": "WY",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "L000596",
@@ -3411,13 +4236,23 @@
       "serving119": true
     },
     {
+      "bioguide": "R000623",
+      "slug": "manny_rutinel",
+      "name": "Manny Rutinel",
+      "chamber": "house",
+      "state": "CO",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "V000131",
       "slug": "marc_veasey",
       "name": "Marc A. Veasey",
       "chamber": "house",
       "state": "TX",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "K000009",
@@ -3444,7 +4279,7 @@
       "chamber": "house",
       "state": "IA",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "G000600",
@@ -3489,7 +4324,7 @@
       "chamber": "house",
       "state": "NV",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "D000623",
@@ -3519,6 +4354,16 @@
       "serving119": true
     },
     {
+      "bioguide": "L000616",
+      "slug": "mark_lamb",
+      "name": "Mark Lamb",
+      "chamber": "house",
+      "state": "AZ",
+      "party": "Republican",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "M001233",
       "slug": "mark_messmer",
       "name": "Mark B. Messmer",
@@ -3546,6 +4391,16 @@
       "serving119": true
     },
     {
+      "bioguide": "T000492",
+      "slug": "mark_teixeira",
+      "name": "Mark Teixeira",
+      "chamber": "house",
+      "state": "TX",
+      "party": "Republican",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "M000133",
       "slug": "markey",
       "name": "Edward J. Markey",
@@ -3562,6 +4417,26 @@
       "state": "IN",
       "party": "Republican",
       "serving119": true
+    },
+    {
+      "bioguide": "V000142",
+      "slug": "marni_wilpert",
+      "name": "Marni von Wilpert",
+      "chamber": "house",
+      "state": "CA",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
+      "bioguide": "J000316",
+      "slug": "marty_jackley",
+      "name": "Marty J. Jackley",
+      "chamber": "house",
+      "state": "SD",
+      "party": "Republican",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "M001211",
@@ -3588,7 +4463,17 @@
       "chamber": "house",
       "state": "KY",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
+    },
+    {
+      "bioguide": "L000609",
+      "slug": "matt_little",
+      "name": "Matt Little",
+      "chamber": "house",
+      "state": "MN",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "V000139",
@@ -3606,7 +4491,7 @@
       "chamber": "house",
       "state": "OH",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "D000635",
@@ -3651,7 +4536,7 @@
       "chamber": "senate",
       "state": "KY",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "M001243",
@@ -3681,6 +4566,26 @@
       "serving119": true
     },
     {
+      "bioguide": "K000410",
+      "slug": "melat_kiros",
+      "name": "Melat Kiros",
+      "chamber": "house",
+      "state": "CO",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
+      "bioguide": "B001253",
+      "slug": "melissa_bean",
+      "name": "Melissa L. Bean",
+      "chamber": "house",
+      "state": "IL",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "M001176",
       "slug": "merkley",
       "name": "Jeff Merkley",
@@ -3688,6 +4593,26 @@
       "state": "OR",
       "party": "Democrat",
       "serving119": true
+    },
+    {
+      "bioguide": "L000610",
+      "slug": "micah_lasher",
+      "name": "Micah Lasher",
+      "chamber": "house",
+      "state": "NY",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
+      "bioguide": "A000384",
+      "slug": "michael_alfonso",
+      "name": "Michael Alfonso",
+      "chamber": "house",
+      "state": "WI",
+      "party": "Republican",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "B001322",
@@ -3723,7 +4648,7 @@
       "chamber": "house",
       "state": "TX",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "R000619",
@@ -3741,7 +4666,7 @@
       "chamber": "house",
       "state": "OH",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "F000470",
@@ -3768,7 +4693,7 @@
       "chamber": "house",
       "state": "OH",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "C001129",
@@ -3777,7 +4702,7 @@
       "chamber": "house",
       "state": "GA",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "E000235",
@@ -3831,7 +4756,7 @@
       "chamber": "house",
       "state": "NY",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "L000593",
@@ -3841,6 +4766,16 @@
       "state": "CA",
       "party": "Democrat",
       "serving119": true
+    },
+    {
+      "bioguide": "M001254",
+      "slug": "mike_mcguire",
+      "name": "Mike McGuire",
+      "chamber": "house",
+      "state": "CA",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "P000587",
@@ -3894,7 +4829,7 @@
       "chamber": "house",
       "state": "CA",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "W000823",
@@ -3904,6 +4839,16 @@
       "state": "FL",
       "party": "Republican",
       "serving119": false
+    },
+    {
+      "bioguide": "B001330",
+      "slug": "mitchell_berman",
+      "name": "Mitchell Berman",
+      "chamber": "house",
+      "state": "WI",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "R000615",
@@ -3921,7 +4866,7 @@
       "chamber": "house",
       "state": "TX",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "M001242",
@@ -3939,7 +4884,7 @@
       "chamber": "house",
       "state": "TX",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "M001220",
@@ -3993,7 +4938,17 @@
       "chamber": "house",
       "state": "NY",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
+    },
+    {
+      "bioguide": "L000614",
+      "slug": "nancy_lacore",
+      "name": "Nancy Lacore",
+      "chamber": "house",
+      "state": "SC",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "M000194",
@@ -4002,7 +4957,7 @@
       "chamber": "house",
       "state": "SC",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "P000197",
@@ -4011,7 +4966,7 @@
       "chamber": "house",
       "state": "CA",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "B001300",
@@ -4047,7 +5002,7 @@
       "chamber": "house",
       "state": "FL",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "N000191",
@@ -4137,7 +5092,17 @@
       "chamber": "house",
       "state": "NY",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
+    },
+    {
+      "bioguide": "G000614",
+      "slug": "oliver_gilbert",
+      "name": "Oliver G. Gilbert III",
+      "chamber": "house",
+      "state": "FL",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "O000173",
@@ -4155,7 +5120,7 @@
       "chamber": "house",
       "state": "UT",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "P000145",
@@ -4165,6 +5130,16 @@
       "state": "CA",
       "party": "Democrat",
       "serving119": true
+    },
+    {
+      "bioguide": "C001144",
+      "slug": "paige_cognetti",
+      "name": "Paige G. Cognetti",
+      "chamber": "house",
+      "state": "PA",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "P000034",
@@ -4203,6 +5178,26 @@
       "serving119": true
     },
     {
+      "bioguide": "G000615",
+      "slug": "patty_garcia",
+      "name": "Patty García",
+      "chamber": "house",
+      "state": "IL",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
+      "bioguide": "B001332",
+      "slug": "paul_barringer",
+      "name": "Paul Barringer",
+      "chamber": "house",
+      "state": "NC",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "G000565",
       "slug": "paul_gosar",
       "name": "Paul A. Gosar",
@@ -4210,6 +5205,16 @@
       "state": "AZ",
       "party": "Republican",
       "serving119": true
+    },
+    {
+      "bioguide": "L000612",
+      "slug": "paul_lepage",
+      "name": "Paul R. LePage",
+      "chamber": "house",
+      "state": "ME",
+      "party": "Republican",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "T000469",
@@ -4245,7 +5250,7 @@
       "chamber": "senate",
       "state": "MI",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "P000048",
@@ -4257,13 +5262,33 @@
       "serving119": true
     },
     {
+      "bioguide": "D000637",
+      "slug": "pia_dandiya",
+      "name": "Pia P. Dandiya",
+      "chamber": "house",
+      "state": "FL",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
+      "bioguide": "R000625",
+      "slug": "rabb_pa",
+      "name": "Christopher M. Rabb",
+      "chamber": "house",
+      "state": "PA",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "K000391",
       "slug": "raja_krishnamoorthi",
       "name": "Raja Krishnamoorthi",
       "chamber": "house",
       "state": "IL",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "N000190",
@@ -4272,7 +5297,7 @@
       "chamber": "house",
       "state": "SC",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "P000603",
@@ -4290,7 +5315,17 @@
       "chamber": "house",
       "state": "IA",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
+    },
+    {
+      "bioguide": "V000140",
+      "slug": "randy_villegas",
+      "name": "Randy Villegas",
+      "chamber": "house",
+      "state": "CA",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "W000814",
@@ -4320,6 +5355,36 @@
       "serving119": true
     },
     {
+      "bioguide": "S001242",
+      "slug": "raymond_smith",
+      "name": "Raymond E. Smith, Jr.",
+      "chamber": "house",
+      "state": "NC",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
+      "bioguide": "B001337",
+      "slug": "rebecca_bennett",
+      "name": "Rebecca A. Bennett",
+      "chamber": "house",
+      "state": "NJ",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
+      "bioguide": "C001141",
+      "slug": "rebecca_cooke",
+      "name": "Rebecca J. Cooke",
+      "chamber": "house",
+      "state": "WI",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "R000122",
       "slug": "reed",
       "name": "Jack Reed",
@@ -4345,6 +5410,26 @@
       "state": "GA",
       "party": "Republican",
       "serving119": true
+    },
+    {
+      "bioguide": "O000178",
+      "slug": "richard_ojeda",
+      "name": "Richard Ojeda II",
+      "chamber": "house",
+      "state": "NC",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
+      "bioguide": "P000624",
+      "slug": "richard_pan",
+      "name": "Richard J. Pan",
+      "chamber": "house",
+      "state": "CA",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "A000372",
@@ -4416,7 +5501,7 @@
       "chamber": "house",
       "state": "PA",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "A000055",
@@ -4464,13 +5549,23 @@
       "serving119": true
     },
     {
+      "bioguide": "W000835",
+      "slug": "robert_white_dc",
+      "name": "Robert White, Jr.",
+      "chamber": "house",
+      "state": "DC",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "W000804",
       "slug": "robert_wittman",
       "name": "Robert J. Wittman",
       "chamber": "house",
       "state": "VA",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "K000385",
@@ -4479,7 +5574,7 @@
       "chamber": "house",
       "state": "IL",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "M001198",
@@ -4488,7 +5583,7 @@
       "chamber": "senate",
       "state": "KS",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "W000816",
@@ -4572,13 +5667,23 @@
       "serving119": true
     },
     {
+      "bioguide": "E000302",
+      "slug": "ryan_elijah",
+      "name": "Ryan Elijah",
+      "chamber": "house",
+      "state": "FL",
+      "party": "Republican",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "M001230",
       "slug": "ryan_mackenzie",
       "name": "Ryan Mackenzie",
       "chamber": "house",
       "state": "PA",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "Z000018",
@@ -4587,7 +5692,7 @@
       "chamber": "house",
       "state": "MT",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "C001112",
@@ -4599,13 +5704,23 @@
       "serving119": true
     },
     {
+      "bioguide": "F000488",
+      "slug": "sam_forstag",
+      "name": "Sam Forstag",
+      "chamber": "house",
+      "state": "MT",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "G000546",
       "slug": "sam_graves",
       "name": "Sam Graves",
       "chamber": "house",
       "state": "MO",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "L000607",
@@ -4662,6 +5777,16 @@
       "serving119": true
     },
     {
+      "bioguide": "T000497",
+      "slug": "sarah_trone_garriott",
+      "name": "Sarah Trone Garriott",
+      "chamber": "house",
+      "state": "IA",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "S001176",
       "slug": "scalise",
       "name": "Steve Scalise",
@@ -4713,7 +5838,7 @@
       "chamber": "house",
       "state": "TN",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "F000471",
@@ -4731,7 +5856,7 @@
       "chamber": "house",
       "state": "PA",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "P000608",
@@ -4752,6 +5877,16 @@
       "serving119": true
     },
     {
+      "bioguide": "M001250",
+      "slug": "sean_mccann",
+      "name": "Sean McCann",
+      "chamber": "house",
+      "state": "MI",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "M001223",
       "slug": "seth_magaziner",
       "name": "Seth Magaziner",
@@ -4767,7 +5902,7 @@
       "chamber": "house",
       "state": "MA",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "S001181",
@@ -4776,7 +5911,17 @@
       "chamber": "senate",
       "state": "NH",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
+    },
+    {
+      "bioguide": "T000496",
+      "slug": "shannon_taylor",
+      "name": "Shannon L. Taylor",
+      "chamber": "house",
+      "state": "VA",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "D000629",
@@ -4839,7 +5984,7 @@
       "chamber": "house",
       "state": "MI",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "S001208",
@@ -4857,7 +6002,17 @@
       "chamber": "house",
       "state": "NY",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
+    },
+    {
+      "bioguide": "S001239",
+      "slug": "stefany_shaheen",
+      "name": "Stefany Shaheen",
+      "chamber": "house",
+      "state": "NH",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "H000874",
@@ -4866,7 +6021,7 @@
       "chamber": "house",
       "state": "MD",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "B000740",
@@ -4893,7 +6048,17 @@
       "chamber": "house",
       "state": "TN",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
+    },
+    {
+      "bioguide": "T000494",
+      "slug": "steve_toth",
+      "name": "Steve Toth",
+      "chamber": "house",
+      "state": "TX",
+      "party": "Republican",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "W000809",
@@ -4950,6 +6115,16 @@
       "serving119": true
     },
     {
+      "bioguide": "G000612",
+      "slug": "sydney_gruters",
+      "name": "Sydney Gruters",
+      "chamber": "house",
+      "state": "FL",
+      "party": "Republican",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "K000400",
       "slug": "sydney_kamlager_dove",
       "name": "Sydney Kamlager-Dove",
@@ -5004,6 +6179,16 @@
       "serving119": true
     },
     {
+      "bioguide": "B001336",
+      "slug": "teresa_benitez_thompson",
+      "name": "Teresa Benitez-Thompson",
+      "chamber": "house",
+      "state": "NV",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "L000273",
       "slug": "teresa_leger_fernandez",
       "name": "Teresa Leger Fernandez",
@@ -5037,7 +6222,7 @@
       "chamber": "house",
       "state": "NJ",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "T000165",
@@ -5046,7 +6231,7 @@
       "chamber": "house",
       "state": "WI",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "T000250",
@@ -5064,7 +6249,7 @@
       "chamber": "senate",
       "state": "NC",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "B001309",
@@ -5082,7 +6267,7 @@
       "chamber": "house",
       "state": "NC",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "S001184",
@@ -5109,7 +6294,7 @@
       "chamber": "senate",
       "state": "MN",
       "party": "Democrat",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "T000481",
@@ -5136,7 +6321,7 @@
       "chamber": "house",
       "state": "MI",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "C001053",
@@ -5157,6 +6342,16 @@
       "serving119": true
     },
     {
+      "bioguide": "S001240",
+      "slug": "tom_sell",
+      "name": "Tom Sell",
+      "chamber": "house",
+      "state": "TX",
+      "party": "Republican",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "S001201",
       "slug": "tom_suozzi",
       "name": "Thomas R. Suozzi",
@@ -5172,7 +6367,7 @@
       "chamber": "senate",
       "state": "AL",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "W000829",
@@ -5211,6 +6406,16 @@
       "serving119": true
     },
     {
+      "bioguide": "N000195",
+      "slug": "trever_nehls",
+      "name": "Trever J. Nehls",
+      "chamber": "house",
+      "state": "TX",
+      "party": "Republican",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "B001306",
       "slug": "troy_balderson",
       "name": "Troy Balderson",
@@ -5244,7 +6449,7 @@
       "chamber": "house",
       "state": "TX",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "F000477",
@@ -5289,7 +6494,7 @@
       "chamber": "house",
       "state": "FL",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "E000299",
@@ -5310,13 +6515,23 @@
       "serving119": true
     },
     {
+      "bioguide": "B001333",
+      "slug": "victoria_broderick",
+      "name": "Victoria Broderick",
+      "chamber": "house",
+      "state": "TN",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "S000929",
       "slug": "victoria_spartz",
       "name": "Victoria Spartz",
       "chamber": "house",
       "state": "IN",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "F000480",
@@ -5391,6 +6606,16 @@
       "serving119": true
     },
     {
+      "bioguide": "C001143",
+      "slug": "wes_climer",
+      "name": "Wes Climer",
+      "chamber": "house",
+      "state": "SC",
+      "party": "Republican",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "B001324",
       "slug": "wesley_bell",
       "name": "Wesley Bell",
@@ -5406,7 +6631,7 @@
       "chamber": "house",
       "state": "TX",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "W000802",
@@ -5427,6 +6652,16 @@
       "serving119": true
     },
     {
+      "bioguide": "W000834",
+      "slug": "wiener_ca",
+      "name": "Scott Wiener",
+      "chamber": "house",
+      "state": "CA",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "K000375",
       "slug": "william_keating",
       "name": "William R. Keating",
@@ -5434,6 +6669,16 @@
       "state": "MA",
       "party": "Democrat",
       "serving119": true
+    },
+    {
+      "bioguide": "L000611",
+      "slug": "william_lawrence",
+      "name": "William Lawrence",
+      "chamber": "house",
+      "state": "MI",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "T000480",
@@ -5469,7 +6714,7 @@
       "chamber": "house",
       "state": "CA",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
     },
     {
       "bioguide": "C001067",
@@ -5481,13 +6726,33 @@
       "serving119": true
     },
     {
+      "bioguide": "D000636",
+      "slug": "zach_dembo",
+      "name": "Zach Dembo",
+      "chamber": "house",
+      "state": "KY",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
+    },
+    {
       "bioguide": "N000193",
       "slug": "zach_nunn",
       "name": "Zachary Nunn",
       "chamber": "house",
       "state": "IA",
       "party": "Republican",
-      "serving119": true
+      "serving119": false
+    },
+    {
+      "bioguide": "M001253",
+      "slug": "zack_mullock",
+      "name": "Zack Mullock",
+      "chamber": "house",
+      "state": "NJ",
+      "party": "Democrat",
+      "serving119": false,
+      "serving120": true
     },
     {
       "bioguide": "Z000017",

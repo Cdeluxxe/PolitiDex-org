@@ -326,10 +326,11 @@ const HOLD = {};
   // What the reader is owed about the difference is stated on the panel itself,
   // not smuggled into the seat row: the redistricting banner says the lines may
   // still move, and `redrawn` still publishes unchanged so it keeps saying it.
-  eq((HOLD.house.pids || []).join(","), "maloy",
+  // Jan. 3, 2027: Blake Moore now holds UT-2 (previously UT-1); Celeste Maloy moved to UT-3.
+  eq((HOLD.house.pids || []).join(","), "bmoore",
     "the House seat does not resolve to the member of the district this ballot votes in");
-  ok((HOLD.house.pids || []).indexOf("bmoore") < 0,
-    "the House seat names UT-1's member on a UT-2 ballot seat");
+  ok((HOLD.house.pids || []).indexOf("maloy") < 0,
+    "the House seat names UT-3's member on a UT-2 ballot seat");
   ok(!HOLD.house.statewide, "the House seat is marked statewide");
 
   eq((HOLD.statesenate.pids || []).join(","), "tamara_tran_kaysville",
@@ -383,7 +384,7 @@ const BAND = band(W);
   ok(BAND.length > 500, "the band painted nothing");
   const BT = strip(BAND);
   [["lee", "Mike Lee"], ["curtis", "John Curtis"], ["cox", "Spencer Cox"],
-   ["maloy", "Celeste Maloy"], ["tamara_tran_kaysville", "Tamara Tran"]].forEach(([pid, name]) => {
+   ["bmoore", "Blake Moore"], ["tamara_tran_kaysville", "Tamara Tran"]].forEach(([pid, name]) => {
     const p = W.CMP_DATA[pid];
     has(BT, (p && p.name) || name, `${pid} is not named in the band`);
   });
@@ -409,7 +410,7 @@ const BAND = band(W);
   // And UT-1's member is not named on this ballot: the seat the band prints is
   // the seat this reader votes in, so the only House member on it is that
   // district's. See section 2 for the whole argument.
-  lacks(BT, "Blake Moore", "the band names UT-1's member on a UT-2 ballot seat");
+  lacks(BT, "Celeste Maloy", "the band names UT-3's member on a UT-2 ballot seat");
 }
 
 {
@@ -458,7 +459,7 @@ section("5 · 'Work this seat' tags the pin's member, not the other district's")
 
   const houseField = W.PDXRaceSheet._field("house") || [];
   ok(houseField.length > 0, "the House seat has no field at all in this fixture");
-  ok(houseField.some((c) => c.pid === "maloy" && c.incumbent),
+  ok(houseField.some((c) => c.pid === "bmoore" && c.incumbent),
     "the House desk does not tag this seat's sitting member as holding it");
   // THE FIELD IS THE DISTRICT, AND THE DISTRICT IS THE ONE ON THIS BALLOT.
   //
@@ -480,8 +481,8 @@ section("5 · 'Work this seat' tags the pin's member, not the other district's")
   // votes in, which is the 2026 map, which is what every other surface on the
   // page prints. UT-2's member is tagged; UT-1's member is not in the field at
   // all, because UT-1 is not a seat on this ballot.
-  ok(!houseField.some((c) => c.pid === "bmoore"),
-    "the House field carries UT-1's member on a UT-2 ballot seat");
+  ok(!houseField.some((c) => c.pid === "maloy"),
+    "the House field carries UT-3's member on a UT-2 ballot seat");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -505,8 +506,8 @@ section("6 · The workspace header agrees with the pane under it");
   has(HT, "Holds this seat now", "the House pane does not say who holds the seat");
   has(HT, W.CMP_DATA[houseLv.pid].name,
     "the House header does not name the same member the band pinned");
-  lacks(strip(holderGroup(house)), W.CMP_DATA.bmoore.name,
-    "the House header names UT-1's member as the holder of a UT-2 seat");
+  lacks(strip(holderGroup(house)), W.CMP_DATA.maloy.name,
+    "the House header names UT-3's member as the holder of a UT-2 seat");
   lacks(HT, "No record on file",
     "the House header claims no record over a member with a file");
 

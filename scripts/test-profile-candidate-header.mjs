@@ -33,9 +33,9 @@ const cases = [
   [{ office: 'Former U.S. Senate Candidate', state: 'Iowa' }, 'IOWA', 'FORMER U.S. SENATE CANDIDATE'],
   [{ office: 'U.S. House', state: 'Utah', candidate: true }, 'UTAH', 'U.S. HOUSE — CANDIDATE'],
   [{ office: 'Utah House of Representatives', state: 'Utah' }, 'UTAH LEGISLATURE', 'STATE HOUSE'],
-  [{ office: 'U.S. Representative', state: 'Utah', candidacyStatus: 'active' }, '119TH CONGRESS', 'U.S. HOUSE OF REPRESENTATIVES'],
-  [{ office: 'U.S. Senator', state: 'Utah' }, '119TH CONGRESS', 'U.S. SENATE'],
-  [{ office: 'Speaker of the U.S. House', state: 'Louisiana' }, '119TH CONGRESS', 'U.S. HOUSE OF REPRESENTATIVES'],
+  [{ office: 'U.S. Representative', state: 'Utah', candidacyStatus: 'active' }, '120TH CONGRESS', 'U.S. HOUSE OF REPRESENTATIVES'],
+  [{ office: 'U.S. Senator', state: 'Utah' }, '120TH CONGRESS', 'U.S. SENATE'],
+  [{ office: 'Speaker of the U.S. House', state: 'Louisiana' }, '120TH CONGRESS', 'U.S. HOUSE OF REPRESENTATIVES'],
   [{ office: 'State Representative', state: 'Utah' }, 'UTAH LEGISLATURE', 'STATE HOUSE'],
   [{ office: 'Governor', state: 'Utah' }, 'STATE OF UTAH', 'GOVERNOR'],
 ];

@@ -6022,7 +6022,7 @@
       const off = String(pp.office || '').replace(/\s+/g, ' ').trim();
       const low = off.toLowerCase();
       const st = String(pp.state || '').replace(/\s+/g, ' ').trim();
-      const cong = (pp.congress && /^\d{2,3}$/.test(String(pp.congress))) ? String(pp.congress) + 'TH CONGRESS' : '119TH CONGRESS';
+      const cong = (pp.congress && /^\d{2,3}$/.test(String(pp.congress))) ? String(pp.congress) + 'TH CONGRESS' : '120TH CONGRESS';
       // A candidacy is not the office itself. Show the race exactly as recorded.
       // Officeholders whose recorded title describes their office keep that title.
       const bandTitle = off.replace(/^[^A-Za-z0-9]+/, '');
@@ -6056,6 +6056,10 @@
         if (/\bformer\b/.test(low)) chamberLabel = bandTitle.toUpperCase();
         return { left: stateLegislature[1].toUpperCase() + ' LEGISLATURE', right: chamberLabel };
       }
+      // Leadership and caucus titles do not change which chamber the member sits in.
+      const currentLeader = !/\b(former|candidate|nominee|retired)\b|\bex-|-elect\b/i.test(low) && pp.candidate !== true;
+      if (!isState && currentLeader && (/^(assistant\s+)?senate\b/.test(low) || /^(dscc|nrsc)\b/.test(low))) return { left: cong, right: 'U.S. SENATE' };
+      if (!isState && currentLeader && (/^(assistant\s+)?house\b.*\b(leader|whip|chair|chairman|chairwoman|chairperson|ranking member)\b/.test(low) || /^speaker of the (u\.s\. )?house\b/.test(low) || (/^(congressional\b.*\bcaucus|dccc|nrcc|republican study committee)\b/.test(low) && /\b(chair|chairman|chairwoman|chairperson|leader|whip)\b/.test(low)))) return { left: cong, right: 'U.S. HOUSE OF REPRESENTATIVES' };
       if (!isState && /u\.?s\.?\s*rep|representative|congressman|congresswoman|u\.?s\.?\s*house|delegate to|resident commissioner/.test(low)) return { left: cong, right: 'U.S. HOUSE OF REPRESENTATIVES' };
       if (!isState && /u\.?s\.?\s*senat|united states senat/.test(low)) return { left: cong, right: 'U.S. SENATE' };
       if (isState && /senat/.test(low)) return { left: st ? st.toUpperCase() + ' LEGISLATURE' : 'STATE LEGISLATURE', right: 'STATE SENATE' };

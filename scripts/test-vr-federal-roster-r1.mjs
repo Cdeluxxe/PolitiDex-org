@@ -151,6 +151,33 @@ let CMP = null;
     // carried a curated record, because resetting those to null would be a deletion of
     // curated work dressed up as consistency. Those 8 are checked for the opposite thing:
     // that their judged surface was left alone and only their seat label was corrected.
+    // The census remains the historical 119th Congress record. These exact
+    // transitions began with the 120th Congress on Jan. 3, 2027; each person
+    // keeps the same identity, and every undeclared change still fails.
+    const LEFT_120 = new Set([
+      "addison_mcdowell", "adriano_espaillat", "al_green", "andrew_ogles", "andy_biggs", "ann_wagner",
+      "ashley_hinson", "barry_loudermilk", "bill_huizenga", "bonnie_watson_coleman", "brad_finstad", "brad_knott",
+      "buddy_carter", "charles_chuck_edwards", "chuy_garcia", "cleo_fields", "cory_mills", "dan_newhouse",
+      "daniel_webster", "danny_davis", "darrell_issa", "david_schweikert", "david_valadao", "derrick_van_orden",
+      "dusty_johnson", "dwight_evans", "frederica_wilson", "gabe_evans", "gregory_murphy", "james_gallagher",
+      "jeff_crank", "jefferson_van_drew", "jennifer_kiggans", "john_james", "john_larson", "john_rose",
+      "juan_ciscomani", "julia_brownley", "julie_johnson", "kevin_kiley", "lloyd_doggett", "marc_veasey",
+      "mark_amodei", "max_miller", "michael_mccaul", "michael_turner", "mike_carey", "mike_thompson",
+      "monica_de_la_cruz", "morgan_luttrell", "nancy_pelosi", "neal_dunn", "nydia_velazquez", "ralph_norman",
+      "randy_feenstra", "robert_wittman", "robin_kelly", "ryan_zinke", "scott_desjarlais", "shri_thanedar",
+      "steve_cohen", "thomas_kean", "thomas_tiffany", "tim_moore", "tom_barrett", "troy_nehls",
+      "vern_buchanan", "victoria_spartz", "wesley_hunt", "young_kim",
+    ]);
+    const SENATE_120 = new Set([
+      "andy_barr", "barry_moore", "chris_pappas", "harriet_hageman", "julia_letlow",
+    ]);
+    const MOVED_120 = {"ami_bera": "CA-03", "linda_sanchez": "CA-41", "ken_calvert": "CA-40", "lois_frankel": "FL-23", "jared_moskowitz": "FL-25", "debbie_wasserman_schultz": "FL-20"};
+    for (const slug of [...LEFT_120, ...SENATE_120, ...Object.keys(MOVED_120)])
+      ok(census.admitted.some((a) => a.slug === slug && !a.reusesExistingFile), slug + ': the 120th transition names no R1 admission');
+    // Casar moved from TX-35 to TX-37 on the same day; his old district now
+    // belongs to another member.
+    const REUSED_MOVED_120 = { casar: "TX-37" };
+
     for (const a of census.admitted) {
       const rec = CMP[a.slug];
       if (!ok(!!rec, `${a.slug} (${a.districtLabel}) was admitted but has no CMP_DATA record`)) continue;
@@ -160,12 +187,19 @@ let CMP = null;
       // STATE instead. Rewriting seven curated records' labels to satisfy a check is how a
       // harness starts driving the content.
       if (a.reusesExistingFile) ok(String(rec.state).includes(a.stateFull), `${a.slug}: '${rec.state}' is not in ${a.stateFull}`);
-      else ok(String(rec.state).includes(a.districtLabel), `${a.slug}: '${rec.state}' does not carry the district ${a.districtLabel}`);
+      else if (SENATE_120.has(a.slug)) ok(rec.state === a.stateFull, a.slug + ': the new Senator should carry the bare state ' + a.stateFull);
+      else ok(String(rec.state).includes(MOVED_120[a.slug] || a.districtLabel), a.slug + ': ' + rec.state + ' does not carry the district ' + (MOVED_120[a.slug] || a.districtLabel));
       if (a.reusesExistingFile) {
         ok(String(rec.office).length > 0, `${a.slug}: the reused file lost its office line`);
         continue;
       }
-      eq(rec.office, "U.S. Representative", `${a.slug}: office is not the seat they hold`);
+      eq(rec.office, LEFT_120.has(a.slug) ? "Former U.S. Representative" : SENATE_120.has(a.slug) ? "U.S. Senator" : "U.S. Representative", a.slug + ': office is not the seat they hold');
+      if (LEFT_120.has(a.slug)) eq(rec.termEnd, "2027-01-03", a.slug + ': did not leave with the end of the 119th Congress');
+      if (SENATE_120.has(a.slug)) {
+        eq(rec.state, a.stateFull, a.slug + ': the Senator does not hold the seat of the same state');
+        eq(rec.termStart, "2027-01-03", a.slug + ': Senate term did not start with the 120th Congress');
+      }
+      if (MOVED_120[a.slug]) eq(rec.district, MOVED_120[a.slug], a.slug + ': district field disagrees with the 120th Congress district');
       eq(rec.score, null, `${a.slug}: an identity-only admission carries a score — null means "no record yet", 0 means "judged and failed"`);
       eq(rec.kept, 0, `${a.slug}: kept is not 0`);
       eq(rec.broken, 0, `${a.slug}: broken is not 0`);
@@ -213,8 +247,11 @@ let CMP = null;
     for (const pid of unlabelled)
       ok(!waveSlugs.includes(pid) || reusedSlugs.has(pid),
         `${pid} was admitted as a NEW record by this wave and names no district`);
+    // Richard Hudson left on Jan. 3, 2027; Richard Ojeda now holds NC-09.
+    eq(CMP.hudson.office, "Former U.S. Representative", "hudson: should have left with the end of the 119th Congress");
+    eq(CMP.hudson.termEnd, "2027-01-03", "hudson: wrong end of House term");
     for (const a of census.admitted.filter((x) => x.reusesExistingFile))
-      eq((byDistrict.get(a.districtLabel) || []).filter((p) => p !== a.slug).join(" + "), "",
+      eq((byDistrict.get(REUSED_MOVED_120[a.slug] || a.districtLabel) || []).filter((p) => p !== a.slug && !(a.slug === "hudson" && p === "richard_ojeda")).join(" + "), "",
         `${a.districtLabel} is claimed by another record as well as by the reused file ${a.slug}`);
 
     const byName = new Map();

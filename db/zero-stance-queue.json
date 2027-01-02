@@ -23,8 +23,8 @@
     "UT"
   ],
   "summary": {
-    "total": 950,
-    "house": 0,
+    "total": 1036,
+    "house": 86,
     "state_legislators": 950,
     "priority_state_legislators": 643,
     "remaining_state_legislators": 307,
@@ -43,6 +43,92 @@
     }
   },
   "queue": [
+    "jerry_carl",
+    "amish_shah",
+    "mark_lamb",
+    "joanna_mendoza",
+    "eric_jones",
+    "richard_pan",
+    "randy_villegas",
+    "jacqui_irwin",
+    "angela_torres",
+    "hilda_solis",
+    "marni_wilpert",
+    "melat_kiros",
+    "eileen_laubacher",
+    "jessica_killin",
+    "manny_rutinel",
+    "luke_bronin",
+    "austin_rogers",
+    "ryan_elijah",
+    "joe_strada",
+    "sydney_gruters",
+    "jim_schwartzel",
+    "pia_dandiya",
+    "oliver_gilbert",
+    "james_kingston",
+    "houston_gaines",
+    "john_cowan",
+    "jasmine_clark",
+    "donna_miller",
+    "patty_garcia",
+    "la_ford",
+    "melissa_bean",
+    "daniel_biss",
+    "jd_ford",
+    "firment",
+    "blake_miguez",
+    "adrian_boafo",
+    "dan_koh",
+    "donavan_mckinney",
+    "jake_johnson",
+    "matt_little",
+    "fred_wellman",
+    "chris_stigall",
+    "zack_mullock",
+    "rebecca_bennett",
+    "adam_hamawy",
+    "claire_valdez",
+    "brad_lander",
+    "micah_lasher",
+    "darializa_chevalier",
+    "cait_conley",
+    "anthony_constantino",
+    "raymond_smith",
+    "chuck_hubbard",
+    "cyril_jefferson",
+    "jamie_ager",
+    "paul_barringer",
+    "lakesha_womack",
+    "brian_poindexter",
+    "kristina_knickerbocker",
+    "don_leonard",
+    "bob_harvie",
+    "rabb_pa",
+    "nancy_lacore",
+    "wes_climer",
+    "charlie_hatcher",
+    "johnny_garrett",
+    "brent_taylor",
+    "steve_toth",
+    "jessica_steinmann",
+    "leticia_gutierrez",
+    "chris_gober",
+    "bobby_pulido",
+    "tom_sell",
+    "mark_teixeira",
+    "trever_nehls",
+    "katy_stout",
+    "frederick_haynes",
+    "jace_yarbrough",
+    "colin_allred",
+    "johnny_garcia",
+    "jon_bonck",
+    "shannon_taylor",
+    "elaine_luria",
+    "amanda_mckinney",
+    "michael_alfonso",
+    "chuck_gray",
     "albus_mt",
     "beard_mt",
     "bedey_mt",
@@ -994,7 +1080,524 @@
     "stephanie_hollist",
     "zane_woolstenhulme"
   ],
-  "house": [],
+  "house": [
+    {
+      "politician_id": "jerry_carl",
+      "name": "Jerry Carl",
+      "state": "Alabama · AL-01",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "amish_shah",
+      "name": "Amish Shah",
+      "state": "Arizona · AZ-01",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "mark_lamb",
+      "name": "Mark Lamb",
+      "state": "Arizona · AZ-05",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "joanna_mendoza",
+      "name": "JoAnna Mendoza",
+      "state": "Arizona · AZ-06",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "eric_jones",
+      "name": "Eric Jones",
+      "state": "California · CA-04",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "richard_pan",
+      "name": "Richard Pan",
+      "state": "California · CA-06",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "randy_villegas",
+      "name": "Randy Villegas",
+      "state": "California · CA-22",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "jacqui_irwin",
+      "name": "Jacqui Irwin",
+      "state": "California · CA-26",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "angela_torres",
+      "name": "Angela Gonzales-Torres",
+      "state": "California · CA-34",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "hilda_solis",
+      "name": "Hilda Solis",
+      "state": "California · CA-38",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "marni_wilpert",
+      "name": "Marni von Wilpert",
+      "state": "California · CA-48",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "melat_kiros",
+      "name": "Melat Kiros",
+      "state": "Colorado · CO-01",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "eileen_laubacher",
+      "name": "Eileen Laubacher",
+      "state": "Colorado · CO-04",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "jessica_killin",
+      "name": "Jessica Killin",
+      "state": "Colorado · CO-05",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "manny_rutinel",
+      "name": "Manny Rutinel",
+      "state": "Colorado · CO-08",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "luke_bronin",
+      "name": "Luke Bronin",
+      "state": "Connecticut · CT-01",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "austin_rogers",
+      "name": "Austin Rogers",
+      "state": "Florida · FL-02",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "ryan_elijah",
+      "name": "Ryan Elijah",
+      "state": "Florida · FL-07",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "joe_strada",
+      "name": "Joe Strada",
+      "state": "Florida · FL-11",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "sydney_gruters",
+      "name": "Sydney Gruters",
+      "state": "Florida · FL-16",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "jim_schwartzel",
+      "name": "Jim Schwartzel",
+      "state": "Florida · FL-19",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "pia_dandiya",
+      "name": "Pia Dandiya",
+      "state": "Florida · FL-22",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "oliver_gilbert",
+      "name": "Oliver G. Gilbert III",
+      "state": "Florida · FL-24",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "james_kingston",
+      "name": "James “Jim” Kingston",
+      "state": "Georgia · GA-01",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "houston_gaines",
+      "name": "Houston Gaines",
+      "state": "Georgia · GA-10",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "john_cowan",
+      "name": "John Cowan",
+      "state": "Georgia · GA-11",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "jasmine_clark",
+      "name": "Jasmine Clark",
+      "state": "Georgia · GA-13",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "donna_miller",
+      "name": "Donna Miller",
+      "state": "Illinois · IL-02",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "patty_garcia",
+      "name": "Patty Garcia",
+      "state": "Illinois · IL-04",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "la_ford",
+      "name": "La Shawn K. Ford",
+      "state": "Illinois · IL-07",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "melissa_bean",
+      "name": "Melissa L. Bean",
+      "state": "Illinois · IL-08",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "daniel_biss",
+      "name": "Daniel Biss",
+      "state": "Illinois · IL-09",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "jd_ford",
+      "name": "J.D. Ford",
+      "state": "Indiana · IN-05",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "firment",
+      "name": "\"Gabe\" Firment",
+      "state": "Louisiana · LA-05",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "blake_miguez",
+      "name": "Blake Miguez",
+      "state": "Louisiana · LA-06",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "adrian_boafo",
+      "name": "Adrian Boafo",
+      "state": "Maryland · MD-05",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "dan_koh",
+      "name": "Dan Koh",
+      "state": "Massachusetts · MA-06",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "donavan_mckinney",
+      "name": "Donavan McKinney",
+      "state": "Michigan · MI-13",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "jake_johnson",
+      "name": "Jake Johnson",
+      "state": "Minnesota · MN-01",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "matt_little",
+      "name": "Matt Little",
+      "state": "Minnesota · MN-02",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "fred_wellman",
+      "name": "Fred Wellman",
+      "state": "Missouri · MO-02",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "chris_stigall",
+      "name": "Chris Stigall",
+      "state": "Missouri · MO-06",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "zack_mullock",
+      "name": "Zack Mullock",
+      "state": "New Jersey · NJ-02",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "rebecca_bennett",
+      "name": "Rebecca Bennett",
+      "state": "New Jersey · NJ-07",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "adam_hamawy",
+      "name": "Adam Hamawy",
+      "state": "New Jersey · NJ-12",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "claire_valdez",
+      "name": "Claire Valdez",
+      "state": "New York · NY-07",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "brad_lander",
+      "name": "Brad Lander",
+      "state": "New York · NY-10",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "micah_lasher",
+      "name": "Micah C. Lasher",
+      "state": "New York · NY-12",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "darializa_chevalier",
+      "name": "Darializa Avila Chevalier",
+      "state": "New York · NY-13",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "cait_conley",
+      "name": "Cait Conley",
+      "state": "New York · NY-17",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "anthony_constantino",
+      "name": "Anthony Constantino",
+      "state": "New York · NY-21",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "raymond_smith",
+      "name": "Raymond Smith",
+      "state": "North Carolina · NC-03",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "chuck_hubbard",
+      "name": "Chuck Hubbard",
+      "state": "North Carolina · NC-05",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "cyril_jefferson",
+      "name": "Cyril Jefferson",
+      "state": "North Carolina · NC-06",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "jamie_ager",
+      "name": "Jamie Ager",
+      "state": "North Carolina · NC-11",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "paul_barringer",
+      "name": "Paul Barringer",
+      "state": "North Carolina · NC-13",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "lakesha_womack",
+      "name": "Lakesha Womack",
+      "state": "North Carolina · NC-14",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "brian_poindexter",
+      "name": "Brian Poindexter",
+      "state": "Ohio · OH-07",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "kristina_knickerbocker",
+      "name": "Kristina Knickerbocker",
+      "state": "Ohio · OH-10",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "don_leonard",
+      "name": "Don Leonard",
+      "state": "Ohio · OH-15",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "bob_harvie",
+      "name": "Bob Harvie",
+      "state": "Pennsylvania · PA-01",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "rabb_pa",
+      "name": "Christopher M. Rabb",
+      "state": "Pennsylvania · PA-03",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "nancy_lacore",
+      "name": "Nancy Lacore",
+      "state": "South Carolina · SC-01",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "wes_climer",
+      "name": "Wes Climer",
+      "state": "South Carolina · SC-05",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "charlie_hatcher",
+      "name": "Charlie Hatcher",
+      "state": "Tennessee · TN-05",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "johnny_garrett",
+      "name": "Johnny Garrett",
+      "state": "Tennessee · TN-06",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "brent_taylor",
+      "name": "Brent Taylor",
+      "state": "Tennessee · TN-09",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "steve_toth",
+      "name": "Steve Toth",
+      "state": "Texas · TX-02",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "jessica_steinmann",
+      "name": "Jessica Hart Steinmann",
+      "state": "Texas · TX-08",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "leticia_gutierrez",
+      "name": "Leticia Gutierrez",
+      "state": "Texas · TX-09",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "chris_gober",
+      "name": "Chris Gober",
+      "state": "Texas · TX-10",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "bobby_pulido",
+      "name": "Bobby Pulido",
+      "state": "Texas · TX-15",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "tom_sell",
+      "name": "Tom Sell",
+      "state": "Texas · TX-19",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "mark_teixeira",
+      "name": "Mark Teixeira",
+      "state": "Texas · TX-21",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "trever_nehls",
+      "name": "Trever Nehls",
+      "state": "Texas · TX-22",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "katy_stout",
+      "name": "Katy Padilla Stout",
+      "state": "Texas · TX-23",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "frederick_haynes",
+      "name": "Frederick D. Haynes III",
+      "state": "Texas · TX-30",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "jace_yarbrough",
+      "name": "Jace Yarbrough",
+      "state": "Texas · TX-32",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "colin_allred",
+      "name": "Colin Allred",
+      "state": "Texas · TX-33",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "johnny_garcia",
+      "name": "Johnny C. Garcia",
+      "state": "Texas · TX-35",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "jon_bonck",
+      "name": "Jon Bonck",
+      "state": "Texas · TX-38",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "shannon_taylor",
+      "name": "Shannon L. Taylor",
+      "state": "Virginia · VA-01",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "elaine_luria",
+      "name": "Elaine G. Luria",
+      "state": "Virginia · VA-02",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "amanda_mckinney",
+      "name": "Amanda McKinney",
+      "state": "Washington · WA-04",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "michael_alfonso",
+      "name": "Michael Alfonso",
+      "state": "Wisconsin · WI-07",
+      "office": "U.S. Representative"
+    },
+    {
+      "politician_id": "chuck_gray",
+      "name": "Chuck Gray",
+      "state": "Wyoming · WY-AL",
+      "office": "U.S. Representative"
+    }
+  ],
   "state_legislators": [
     {
       "politician_id": "albus_mt",
