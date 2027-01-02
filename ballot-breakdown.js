@@ -1974,10 +1974,10 @@
     };
 
     var KR_CONGRESSIONAL_INCUMBENTS = {
-      1: { pid: 'bmoore', label: 'Incumbent — current Utah U.S. Representative' },
-      2: { pid: 'maloy',  label: 'Incumbent — current Utah U.S. Representative' },
-      3: { pid: 'kennedy', label: 'Incumbent — current Utah U.S. Representative' },
-      4: { pid: 'owens',  label: 'Incumbent — current Utah U.S. Representative' }
+      1: { pid: 'ben_mcadams', label: 'Incumbent — current Utah U.S. Representative' },
+      2: { pid: 'bmoore', label: 'Incumbent — current Utah U.S. Representative' },
+      3: { pid: 'maloy', label: 'Incumbent — current Utah U.S. Representative' },
+      4: { pid: 'kennedy', label: 'Incumbent — current Utah U.S. Representative' }
     };
     // Sitting Utah State Representative per district. Keys are POST-2023 district
     // numbers and must agree with `_UTAH_HOUSE_INFO[pid].d` — and since the July 2026

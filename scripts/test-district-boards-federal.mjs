@@ -25,7 +25,7 @@
 //      Utah rows still lead every allow-list in their old order.
 //   6. Driven /voice for Missouri, Wyoming and New York: the U.S. House and both
 //      U.S. Senate cards open their boards; the governor's card does not.
-//   7. The coverage sentence on /voice and the homepage counts BOARD_ROUTES.
+//   7. The coverage sentence on /voice counts BOARD_ROUTES.
 // ─────────────────────────────────────────────────────────────────────────────
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -317,7 +317,9 @@ section("5 · Utah is unchanged");
 // band's own document (/reps) now that the three tools left the front page.
 // Moved again for the January 1, 2027 changeover: the Utah boards name the new
 // holders and keep each district's recorded place label.
-const UT_DOCS_SHA256 = "9071cbfae765e4b5c8f004da0b1d92629ea5d365ae9f57ad4d11abcf550372ac";
+// Moved again to match main: the January 1, 2027 changeover, time-zone labels,
+// search titles and share images on the Utah boards.
+const UT_DOCS_SHA256 = "27737289c0aaeb74e528b9d135977b8aaa3f37821319d5b706d9ab1888daed94";
 {
   const fl = readdirSync(ROOT).filter((f) => /^district-ut-.*\.html$/.test(f)).sort();
   eq(fl.length, HAND_SEATS.length + UT.length, "one Utah document per Utah board");
@@ -429,7 +431,7 @@ const opens = (who, html, alias, pid) => {
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-section("7 · the coverage sentence counts BOARD_ROUTES on /voice and the homepage");
+section("7 · the coverage sentence counts BOARD_ROUTES on /voice");
 // ═════════════════════════════════════════════════════════════════════════════
 {
   const ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven",
@@ -441,7 +443,9 @@ section("7 · the coverage sentence counts BOARD_ROUTES on /voice and the homepa
   const N = Object.keys(V.BOARD_ROUTES).length;
   const w = spell(N);
   const sentence = `${w[0].toUpperCase() + w.slice(1)} seats have a board on file today. Every other seat says the room is not open.`;
-  has(R("index.html"), `<p class="pdxhv-note">${sentence}</p>`, "the homepage card counts BOARD_ROUTES");
+  // The homepage's District Voice card was removed; /voice carries the count now.
+  no(R("index.html"), 'id="pdx-home-voice-door"', "the removed homepage card is not restored");
+  no(R("index.html"), '<p class="pdxhv-note">', "the homepage carries no stale board count");
   has(R("voice.html"), `<p class="pdxvr-cover" data-pdxvr-cover="1">${sentence}</p>`, "/voice counts BOARD_ROUTES");
   ok(!/\d/.test(sentence), "the count is spelled, not printed as a figure");
 }

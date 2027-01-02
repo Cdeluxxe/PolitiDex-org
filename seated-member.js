@@ -73,8 +73,8 @@
   // COPIED VERBATIM FROM ballot-breakdown.js LINES 1976–1981.
     var KR_CONGRESSIONAL_INCUMBENTS = {
       1: { pid: 'ben_mcadams', label: 'Incumbent — current Utah U.S. Representative' },
-      2: { pid: 'bmoore',  label: 'Incumbent — current Utah U.S. Representative' },
-      3: { pid: 'maloy',   label: 'Incumbent — current Utah U.S. Representative' },
+      2: { pid: 'bmoore', label: 'Incumbent — current Utah U.S. Representative' },
+      3: { pid: 'maloy', label: 'Incumbent — current Utah U.S. Representative' },
       4: { pid: 'kennedy', label: 'Incumbent — current Utah U.S. Representative' }
     };
 

@@ -64,6 +64,9 @@ export const GENERATORS = [
   { script: "gen-roster-seats.mjs" },
   // Logs what the seat files changed (the /changes feed's roster lane).
   { script: "gen-roster-changes.mjs" },
+  // Utah U.S. House members from the roster → ballot-breakdown.js, and its
+  // mirror seated-member.js.
+  { script: "gen-seated-member.mjs" },
   { script: "gen-roster-names.mjs" },
   { script: "gen-district-boards.mjs" },
   { script: "gen-seat-holders.mjs" },
