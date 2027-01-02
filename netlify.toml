@@ -306,7 +306,7 @@
 # public, max-age=31536000, immutable. The originals stay published unchanged.
 # Like the fold, it never fails the build: on any error the files ship as-is.
 [build]
-  command = "node scripts/fold-campaign-site-discovery.mjs && node scripts/gen-money-index.mjs && node scripts/build-pipeline-two-curated.mjs && node scripts/build-assets.mjs"
+  command = "node scripts/test-roster-id-collisions.mjs && node scripts/test-profile-candidate-header.mjs && node scripts/fold-campaign-site-discovery.mjs && node scripts/gen-money-index.mjs && node scripts/build-pipeline-two-curated.mjs && node scripts/build-assets.mjs"
 
 [build.environment]
   SECRETS_SCAN_SMART_DETECTION_OMIT_VALUES = "AIzaSyDNkLuB8wmLuz38dfL8ZP6rvnv-efZvnyU"

@@ -86,20 +86,6 @@
     _voteSaveTimer = setTimeout(function() { toast.classList.remove('visible'); }, 2200);
   }
 
-  var _voteNudgeTimer = null;
-  function _showVoteSigninNudge() {
-    var toast = document.getElementById('vote-signin-nudge');
-    if (!toast) return;
-    toast.classList.add('visible');
-    if (_voteNudgeTimer) clearTimeout(_voteNudgeTimer);
-    _voteNudgeTimer = setTimeout(function() { toast.classList.remove('visible'); }, 5000);
-  }
-  window._hideVoteSigninNudge = function() {
-    var toast = document.getElementById('vote-signin-nudge');
-    if (toast) toast.classList.remove('visible');
-    if (_voteNudgeTimer) clearTimeout(_voteNudgeTimer);
-  };
-
   function _isRealUser() {
     var user = auth.currentUser;
     return user && !user.isAnonymous;
@@ -109,11 +95,10 @@
   // rules no longer let browsers read or write. One server request reads every
   // tally; writes send a +1/-1 change and the server applies it.
   function _sharedVoteWrite(pid, likes, dislikes, label) {
-    return fetch('/api/shared-votes', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ pid: pid, likes: likes, dislikes: dislikes })
-    }).then(function(res) {
+    var request = window.PDXPostAuth
+      ? window.PDXPostAuth.post('/api/shared-votes', { pid: pid, likes: likes, dislikes: dislikes })
+      : Promise.reject(new Error('Sign in to do that.'));
+    return request.then(function(res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.json();
     }).then(function(data) {
@@ -140,10 +125,7 @@
     var basePid = pid.replace(/^(modal-|catch-|dir-)/, '');
     if (_likedPids.has(basePid)) return;
 
-    var user = auth.currentUser;
-    if (!user || user.isAnonymous) {
-      _showVoteSigninNudge();
-    }
+    if (_commentRequiresSignIn()) return;
 
     if (_dislikedPids.has(basePid)) {
       _dislikedPids.delete(basePid);
@@ -167,10 +149,7 @@
     var basePid = pid.replace(/^(modal-|catch-|dir-)/, '');
     if (_dislikedPids.has(basePid)) return;
 
-    var user = auth.currentUser;
-    if (!user || user.isAnonymous) {
-      _showVoteSigninNudge();
-    }
+    if (_commentRequiresSignIn()) return;
 
     if (_likedPids.has(basePid)) {
       _likedPids.delete(basePid);
@@ -1181,25 +1160,18 @@
 
   // ════════════════════════════════════════════════════════
   // COMMENT SYSTEM — Real-time Firestore + Local Storage Sync
-  // Public, instant, threaded with likes/dislikes/replies
+  // Public to read; signed-in accounts can post, vote and reply
   // ════════════════════════════════════════════════════════
   var _currentCommentPolitician = '';
   var _replyToCommentId = null;
-  var _commentUserIdentifier = localStorage.getItem('pdx_comment_uid') || ('anon_' + Math.random().toString(36).slice(2, 10));
-  localStorage.setItem('pdx_comment_uid', _commentUserIdentifier);
   var _myCommentVotes = JSON.parse(localStorage.getItem('pdx_comment_votes') || '{}');
   var _firestoreComments = [];
   var _legacyDbComments = [];
   // New messages go only to the server, which applies the shared content filter.
   function _legacyCommentPost(payload) {
-    var u = null;
-    try { u = window.firebase && firebase.auth && firebase.auth().currentUser; } catch (e) {}
-    var authReady = u ? u.getIdToken() : Promise.resolve(null);
-    return authReady.then(function (t) {
-      var headers = { 'content-type': 'application/json' };
-      if (t) headers.Authorization = 'Bearer ' + t;
-      return fetch('/api/legacy-comments', { method: 'POST', headers: headers, body: JSON.stringify(payload) });
-    }).then(function (res) {
+    var A = window.PDXPostAuth;
+    if (!A) return Promise.reject(new Error('Sign in to do that.'));
+    return A.post('/api/legacy-comments', payload).then(function (res) {
       return res.json().catch(function () { return {}; }).then(function (data) {
         if (!res.ok || !data.comment) throw new Error(data.error || 'Could not post this. Please try again.');
         return data.comment;
@@ -1213,11 +1185,9 @@
       .then(function (data) { return Array.isArray(data.comments) ? data.comments : []; });
   }
   function _legacyCommentVote(id, likes, dislikes) {
-    return fetch('/api/legacy-comments/vote', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ id: id, likes: likes, dislikes: dislikes })
-    }).catch(function () {});
+    var A = window.PDXPostAuth;
+    if (!A) return Promise.resolve();
+    return A.post('/api/legacy-comments/vote', { id: id, likes: likes, dislikes: dislikes }).catch(function () {});
   }
   function _legacyCommentMerge(a, b) {
     var out = a.slice(), ids = {};
@@ -1254,12 +1224,6 @@
   var _commentsUnsubscribe = null;
   var _commentCounts = {};
   var _commentedPids = new Set(JSON.parse(localStorage.getItem('pdx_commented_pids') || '[]'));
-
-  function _getUserIdentifier() {
-    var user = typeof auth !== 'undefined' ? auth.currentUser : null;
-    if (user && !user.isAnonymous) return 'fb_' + user.uid;
-    return _commentUserIdentifier;
-  }
 
   function _updateUserAvatar() {
     var nameVal = document.getElementById('cf-name').value.trim();
@@ -1300,6 +1264,38 @@
     _showCommentModal();
   }
 
+  function _commentRequiresSignIn() {
+    if (window.PDXPostAuth) return !window.PDXPostAuth.requireUser();
+    return true;
+  }
+
+  function _syncCommentComposerAuth() {
+    var A = window.PDXPostAuth;
+    if (!A) return;
+    var avatar = document.getElementById('cf-user-avatar');
+    if (avatar) {
+      var form = avatar.parentNode;
+      A.composer('cf-signin-prompt', {
+        anchor: 'cf-user-avatar',
+        container: function () { return form; },
+        targets: function () { return [form]; },
+        name: 'cf-name',
+        onName: _updateUserAvatar
+      });
+    }
+    if (document.getElementById('evidence-form-wrap')) {
+      A.composer('ev-signin-prompt', {
+        anchor: 'evidence-form-wrap',
+        targets: function () {
+          return [document.getElementById('evidence-form-wrap'), document.getElementById('ev-submit-btn')];
+        },
+        name: 'ev-name',
+        label: 'Sign in to submit evidence',
+        message: 'Sign in with a free account to share evidence for this discussion.'
+      });
+    }
+  }
+
   function _showCommentModal() {
     var nameInput = document.getElementById('cf-name');
     nameInput.value = localStorage.getItem('pdx_comment_name') || '';
@@ -1311,6 +1307,7 @@
       nameInput.value = user.displayName;
     }
     _updateUserAvatar();
+    _syncCommentComposerAuth();
 
     document.getElementById('cf-error').classList.add('hidden');
     document.getElementById('cf-btn-label').textContent = 'Comment';
@@ -1542,6 +1539,7 @@
   }
 
   function _startReply(commentId, authorName) {
+    if (_commentRequiresSignIn()) return;
     _replyToCommentId = commentId;
     var repInd = document.getElementById('cf-reply-indicator');
     if (repInd) {
@@ -1567,6 +1565,7 @@
   }
 
   function _voteCommentNode(commentId, voteType) {
+    if (_commentRequiresSignIn()) return;
     var currentVote = _myCommentVotes[commentId];
     var likeChange = 0;
     var dislikeChange = 0;
@@ -1633,6 +1632,7 @@
 
   var _commentSubmitting = false;
   function submitComment() {
+    if (_commentRequiresSignIn()) return;
     var name    = document.getElementById('cf-name').value.trim();
     var comment = document.getElementById('cf-comment').value.trim();
     var errEl   = document.getElementById('cf-error');
@@ -1698,6 +1698,7 @@
     document.getElementById('evidence-form-wrap').classList.remove('hidden');
     document.getElementById('evidence-success').classList.add('hidden');
     document.getElementById('evidence-footer').classList.remove('hidden');
+    _syncCommentComposerAuth();
     document.getElementById('ev-btn-label').textContent = 'Submit Evidence';
     document.getElementById('ev-submit-btn').disabled = false;
     document.getElementById('ev-submit-btn').style.opacity = '1';
@@ -1720,6 +1721,7 @@
 
   var _evidenceSubmitting = false;
   function submitEvidence() {
+    if (_commentRequiresSignIn()) return;
     var name = document.getElementById('ev-name').value.trim();
     var text = document.getElementById('ev-comment').value.trim();
     var source = document.getElementById('ev-source').value.trim();

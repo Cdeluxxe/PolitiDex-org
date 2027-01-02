@@ -442,7 +442,7 @@ function stanceSlug(s) {
 function resolveStanceList(id, p) {
   if (id && STANCE_DATA[id]) return STANCE_DATA[id];
   if (id && stanceAliases[id] && STANCE_DATA[stanceAliases[id]]) return STANCE_DATA[stanceAliases[id]];
-  const nameSlug = p && p.name ? stanceSlug(p.name) : "";
+  const nameSlug = p && p.name && id !== "stephen_miller_ut" ? stanceSlug(p.name) : "";
   if (nameSlug && STANCE_DATA[nameSlug]) return STANCE_DATA[nameSlug];
   if (nameSlug && stanceAliases[nameSlug] && STANCE_DATA[stanceAliases[nameSlug]]) {
     return STANCE_DATA[stanceAliases[nameSlug]];
@@ -531,7 +531,7 @@ for (const id of Object.keys(roster).sort()) {
     rec.k = [...new Set(list.map((x) => x && x.issueKey).filter(Boolean))].sort();
   }
   const alts = [];
-  const ns = roster[id] && roster[id].name ? stanceSlug(roster[id].name) : "";
+  const ns = roster[id] && roster[id].name && id !== "stephen_miller_ut" ? stanceSlug(roster[id].name) : "";
   for (const x of [stanceAliases[id], stanceAliases[ns]]) if (x && x !== id && !alts.includes(x)) alts.push(x);
   if (alts.length) rec.a = alts;
   if (Object.keys(rec).length) positions[id] = rec;

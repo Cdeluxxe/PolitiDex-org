@@ -6023,7 +6023,39 @@
       const low = off.toLowerCase();
       const st = String(pp.state || '').replace(/\s+/g, ' ').trim();
       const cong = (pp.congress && /^\d{2,3}$/.test(String(pp.congress))) ? String(pp.congress) + 'TH CONGRESS' : '120TH CONGRESS';
-      const isState = /\bstate\b/.test(low) || /assembly|general assembly|house of delegates|state senate|state house/.test(low);
+      // A candidacy is not the office itself. Show the race exactly as recorded.
+      // Officeholders whose recorded title describes their office keep that title.
+      const bandTitle = off.replace(/^[^A-Za-z0-9]+/, '');
+      const bandRank = String(pp.rank || '').toLowerCase();
+      const bandStatus = String(pp.candidacyStatus || '').toLowerCase();
+      const namedRace = /\b(candidates?|nominees?|challengers?|running for)\b/.test(low);
+      const flaggedRace = (pp.candidate === true || bandRank === 'candidate' || bandRank === 'nominee') &&
+        !/-elect\b|^former\b/.test(low.replace(/^[^a-z]+/, '')) &&
+        !/^(?:(?:u\.?s\.?|united states)\s+(?:rep|representative|senator)\b|speaker\b)/i.test(bandTitle);
+      if (namedRace || flaggedRace) {
+        let race = bandTitle;
+        if (!namedRace) {
+          const raceKind = bandRank === 'nominee' ? 'Nominee' : 'Candidate';
+          race = race ? race + ' — ' + raceKind : raceKind;
+        }
+        let raceOutcome = '';
+        if (bandStatus === 'lost_primary' || bandStatus === 'eliminated_primary') raceOutcome = 'LOST PRIMARY';
+        else if (/^(withdrew|withdrawn|suspended)$/.test(bandStatus)) raceOutcome = 'WITHDREW';
+        else if (/^(eliminated|lost|defeated|conceded)$/.test(bandStatus)) raceOutcome = 'OUT OF RACE';
+        const raceLocation = st ? st.toUpperCase() : (/u\.?s\.?\s*(house|senat)|united states|congress/.test(low) ? 'UNITED STATES' : 'POLITIDEX FILE');
+        return { left: raceLocation + (raceOutcome ? ' · ' + raceOutcome : ''), right: race.toUpperCase() };
+      }
+      // State legislatures may be named directly after the state, e.g.
+      // "Utah House of Representatives", without the word "State".
+      const stateLegislature = low.match(/\b(alabama|alaska|arizona|arkansas|california|colorado|connecticut|delaware|florida|georgia|hawaii|idaho|illinois|indiana|iowa|kansas|kentucky|louisiana|maine|maryland|massachusetts|michigan|minnesota|mississippi|missouri|montana|nebraska|nevada|new hampshire|new jersey|new mexico|new york|north carolina|north dakota|ohio|oklahoma|oregon|pennsylvania|rhode island|south carolina|south dakota|tennessee|texas|utah|vermont|virginia|washington|west virginia|wisconsin|wyoming)(?:'s|’s)?\s+(house|senate|senator|representative|representatives|legislature|legislative)\b/);
+      const isState = !!stateLegislature || /\bstate\b/.test(low) || /assembly|general assembly|house of delegates|state senate|state house/.test(low);
+      if (stateLegislature && !/\bstate\b/.test(low)) {
+        const legislatureChamber = stateLegislature[2];
+        let chamberLabel = /^(senate|senator)$/.test(legislatureChamber) ? 'STATE SENATE' :
+          (/^(legislature|legislative)$/.test(legislatureChamber) ? 'STATE LEGISLATURE' : 'STATE HOUSE');
+        if (/\bformer\b/.test(low)) chamberLabel = bandTitle.toUpperCase();
+        return { left: stateLegislature[1].toUpperCase() + ' LEGISLATURE', right: chamberLabel };
+      }
       // Leadership and caucus titles do not change which chamber the member sits in.
       const currentLeader = !/\b(former|candidate|nominee|retired)\b|\bex-|-elect\b/i.test(low) && pp.candidate !== true;
       if (!isState && currentLeader && (/^(assistant\s+)?senate\b/.test(low) || /^(dscc|nrsc)\b/.test(low))) return { left: cong, right: 'U.S. SENATE' };

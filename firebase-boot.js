@@ -744,6 +744,31 @@
     try { return /[?&]nocache=1(&|$)/.test(location.search); } catch (e) { return false; }
   }
 
+  // ── Two different people named Stephen Miller ────────────────────────────
+  // stephen_miller is the White House official. The Firestore document stored
+  // under that id recorded the Utah House District 41 candidate, who is now
+  // stephen_miller_ut. Every live source (daily snapshot, browser cache, REST
+  // and SDK reads) passes through this mapping.
+  function _pdxIsLegacyUtahMiller(id, obj) {
+    return id === 'stephen_miller' && !!obj && /^(utah|ut)$/i.test(String(obj.state || '').trim());
+  }
+  function _pdxLivePid(id, obj) {
+    return _pdxIsLegacyUtahMiller(id, obj) ? 'stephen_miller_ut' : id;
+  }
+  function _pdxSplitLiveDocs(docs) {
+    if (!docs || !_pdxIsLegacyUtahMiller('stephen_miller', docs.stephen_miller)) return docs;
+    var out = {};
+    var hasNew = Object.prototype.hasOwnProperty.call(docs, 'stephen_miller_ut');
+    Object.keys(docs).forEach(function (id) {
+      if (id === 'stephen_miller') {
+        if (!hasNew) out.stephen_miller_ut = docs[id];
+      } else out[id] = docs[id];
+    });
+    return out;
+  }
+  window.PDXLiveRosterPid = _pdxLivePid;
+  window.PDXSplitLiveRoster = _pdxSplitLiveDocs;
+
   // Ids the index says exist. A document the index did not list does not exist,
   // so asking for it one by one would be a billed read that can only answer
   // "not found". _pdxEnsureFullProfile consults this (only once a complete index
@@ -811,8 +836,9 @@
       if (!snap) { _pdxLoadIndexFromCacheOrServer(); return; }
       var ids = {}, c = 0;
       // A pristine copy for the saved cache, before PROFILES adds its flags.
-      var raw = JSON.parse(JSON.stringify(snap.docs));
-      Object.keys(snap.docs).forEach(function (id) { ids[id] = 1; _pdxApplyLite(id, snap.docs[id]); c++; });
+      var snapDocs = _pdxSplitLiveDocs(snap.docs);
+      var raw = JSON.parse(JSON.stringify(snapDocs));
+      Object.keys(snapDocs).forEach(function (id) { ids[id] = 1; _pdxApplyLite(id, snapDocs[id]); c++; });
       window._pdxIndexIds = ids;
       // Keep it in this browser too, stamped with the snapshot's own time, so a
       // later outage still has a saved copy to fall back on.
@@ -826,6 +852,7 @@
     cachedP.then(function (cached) {
       if (cached && (Date.now() - cached.t) < _PDX_INDEX_TTL_MS && cached.t <= Date.now() + 60000) {
         var ids = {}, c = 0;
+        cached.docs = _pdxSplitLiveDocs(cached.docs);
         Object.keys(cached.docs).forEach(function (id) { ids[id] = 1; _pdxApplyLite(id, cached.docs[id]); c++; });
         window._pdxIndexIds = ids;
         _pdxIndexDone(c, 'cached ' + Math.round((Date.now() - cached.t) / 60000) + ' min ago, 0 reads');
@@ -838,7 +865,7 @@
   function _pdxLoadIndexFromServer(stale) {
     return _pdxAuthToken().then(function (tok) {
       var headers = tok ? { Authorization: 'Bearer ' + tok } : {};
-      var count = 0, pages = 0, raw = {};
+      var count = 0, pages = 0, raw = {}, legacyUtah = false;
       function page(token) {
         return fetch(_pdxIndexUrl(token), { headers: headers }).then(function (r) {
           if (!r.ok) throw _pdxHttpErr(r.status);
@@ -851,8 +878,22 @@
             var obj = {};
             for (var k in fields) obj[k] = _pdxRestVal(fields[k]);
             // Keep a pristine copy for the cache before PROFILES adds its flags.
-            raw[id] = JSON.parse(JSON.stringify(obj));
-            _pdxApplyLite(id, obj);
+            var live = (id === 'stephen_miller' && _pdxIsLegacyUtahMiller(id, obj)) ? 'stephen_miller_ut' : id;
+            if (live !== id) {
+              if (Object.prototype.hasOwnProperty.call(raw, live)) return;
+              legacyUtah = true;
+            } else if (id === 'stephen_miller_ut' && legacyUtah) {
+              // An explicit document under the new id outranks the legacy one.
+              raw[id] = JSON.parse(JSON.stringify(obj));
+              if (!window._pdxFullIds.has(id) || !PROFILES[id]) {
+                obj.__lite = true;
+                PROFILES[id] = _pdxFixPhoto(id, obj);
+              }
+              legacyUtah = false;
+              return;
+            }
+            raw[live] = JSON.parse(JSON.stringify(obj));
+            _pdxApplyLite(live, obj);
             count++;
           });
           if (data.nextPageToken) return page(data.nextPageToken).catch(function (e) {
@@ -874,6 +915,7 @@
         window._pdxQuotaHit = true;
         if (stale && stale.docs) {
           var ids = {}, c = 0;
+          stale.docs = _pdxSplitLiveDocs(stale.docs);
           Object.keys(stale.docs).forEach(function (id) { ids[id] = 1; _pdxApplyLite(id, stale.docs[id]); c++; });
           window._pdxIndexIds = ids;
           console.warn('⚠️ Roster read failed (' + (err && err.message) + '); using the saved copy from ' +
@@ -902,9 +944,12 @@
     }
     db.collection('politicians').get().then(function (querySnapshot) {
       console.log('📥 Fetched full politicians collection (fallback). Count:', querySnapshot.size);
-      querySnapshot.forEach(function (doc) {
-        PROFILES[doc.id] = _pdxFixPhoto(doc.id, doc.data());
-        window._pdxFullIds.add(doc.id);
+      var liveDocs = {};
+      querySnapshot.forEach(function (doc) { liveDocs[doc.id] = doc.data(); });
+      liveDocs = _pdxSplitLiveDocs(liveDocs);
+      Object.keys(liveDocs).forEach(function (id) {
+        PROFILES[id] = _pdxFixPhoto(id, liveDocs[id]);
+        window._pdxFullIds.add(id);
       });
       window._pdxRosterState = 'done'; _pdxRenderRosterStatus();
       _firestoreLoaded = true;
@@ -944,7 +989,29 @@
       if (typeof window.PDXDataChanged === 'function') window.PDXDataChanged();
       return Promise.resolve(PROFILES[id] || null);
     }
-    var pr = db.collection('politicians').doc(id).get().then(function (doc) {
+    var col = db.collection('politicians');
+    var read = col.doc(id).get();
+    if (id === 'stephen_miller_ut') {
+      // Before the stored Utah document is moved, it is still filed under the
+      // legacy id. The explicit document under the new id always wins.
+      read = read.then(function (doc) {
+        if (doc.exists) return doc;
+        return col.doc('stephen_miller').get().then(function (old) {
+          if (old.exists && !_pdxIsLegacyUtahMiller('stephen_miller', old.data())) {
+            return { exists: false, data: function () { return null; } };
+          }
+          return old;
+        });
+      });
+    } else if (id === 'stephen_miller') {
+      read = read.then(function (doc) {
+        if (doc.exists && _pdxIsLegacyUtahMiller(id, doc.data())) {
+          return { exists: false, data: function () { return null; } };
+        }
+        return doc;
+      });
+    }
+    var pr = read.then(function (doc) {
       if (doc.exists) {
         var full = doc.data() || {};
         var merged = Object.assign({}, PROFILES[id] || {}, full);
@@ -1204,6 +1271,7 @@
       if (typeof updateNavAuth === 'function') updateNavAuth(PDXAuth.user, PDXAuth.state);
     } catch (e) {}
     try { if (typeof _fbAuthResolve === 'function') _fbAuthResolve(); } catch (e) {}
+    try { if (window.PDXPostAuth) window.PDXPostAuth.refresh(); } catch (e) {}
 
     var jobs = _pdxAuthOwnJobs(user);
     _authSubs.slice().forEach(function (rec) {
@@ -1300,3 +1368,178 @@
       (document.head || document.documentElement).appendChild(ugc);
     }
   } catch (e) {}
+
+// Shared sign-in gate for public comments, evidence submissions and votes.
+// The server verifies every write; this only decides what the page shows.
+(function () {
+  var callbacks = [];
+  var expired = false;
+  var gates = {};
+  var hidden = new Map();
+  var RETURN_KEY = 'pdx_comment_signin_return';
+
+  function user() {
+    try {
+      var u = (typeof auth !== 'undefined' && auth && auth.currentUser) ||
+        (window.firebase && firebase.auth && firebase.auth().currentUser);
+      return u && !u.isAnonymous ? u : null;
+    } catch (e) { return null; }
+  }
+  function checking() {
+    return !expired && !!window.PDXAuth && window.PDXAuth.state === 'unknown';
+  }
+  function notify() {
+    Object.keys(gates).forEach(function (id) { gates[id](); });
+    callbacks.forEach(function (cb) { try { cb(); } catch (e) { console.warn(e); } });
+  }
+  function hide(el, off) {
+    if (!el) return;
+    if (off) {
+      if (!hidden.has(el)) hidden.set(el, {
+        value: el.style.getPropertyValue('display'),
+        priority: el.style.getPropertyPriority('display')
+      });
+      el.style.setProperty('display', 'none', 'important');
+    } else if (hidden.has(el)) {
+      var prev = hidden.get(el);
+      hidden.delete(el);
+      el.style.removeProperty('display');
+      if (prev.value) el.style.setProperty('display', prev.value, prev.priority);
+    }
+  }
+  function safeReturn(raw) {
+    if (typeof raw !== 'string' || raw.charAt(0) !== '/' || raw.slice(0, 2) === '//' || raw.indexOf('\\') !== -1) return '';
+    try {
+      var u = new URL(raw, location.origin);
+      return u.origin === location.origin ? u.pathname + u.search + u.hash : '';
+    } catch (e) { return ''; }
+  }
+  function open() {
+    var overlay = document.getElementById('auth-overlay');
+    if (overlay && typeof window.openAuthModal === 'function') {
+      // Keep the sign-in sheet above the comment and evidence sheets and the Compass welcome.
+      overlay.style.zIndex = '2147483010';
+      window.openAuthModal();
+      return;
+    }
+    try { sessionStorage.setItem(RETURN_KEY, location.pathname + location.search + location.hash); } catch (e) {}
+    location.assign('/?comment_signin=1');
+  }
+  function requireUser() {
+    if (user()) return true;
+    open();
+    notify();
+    return false;
+  }
+  function post(url, body) {
+    var u = user();
+    if (!u) {
+      open();
+      notify();
+      return Promise.reject(new Error('Sign in to do that.'));
+    }
+    return Promise.resolve().then(function () { return u.getIdToken(); }).then(function (t) {
+      if (!t) throw new Error('Sign in to do that.');
+      return fetch(url, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', Authorization: 'Bearer ' + t },
+        body: JSON.stringify(body)
+      });
+    }).then(function (res) {
+      if (res.status === 401) open();
+      return res;
+    });
+  }
+
+  function composer(id, opts) {
+    if (gates[id]) { gates[id](); return; }
+    var anchor = document.getElementById(opts.anchor);
+    if (!anchor) return;
+    anchor = opts.container ? opts.container(anchor) : anchor;
+    var targets = opts.targets();
+    var prompt = document.createElement('div');
+    prompt.id = id;
+    prompt.className = 'pdx-comment-signin';
+    prompt.setAttribute('role', 'status');
+    prompt.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.03);color:#e2e8f0;font-size:14px;';
+    var message = document.createElement('p');
+    message.style.cssText = 'margin:0;flex:1 1 200px;line-height:1.4;';
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = opts.label || 'Sign in to comment';
+    button.style.cssText = 'padding:9px 18px;border:0;border-radius:999px;background:#2563eb;color:#fff;font-weight:700;cursor:pointer;';
+    button.addEventListener('click', open);
+    prompt.appendChild(message);
+    prompt.appendChild(button);
+    anchor.parentNode.insertBefore(prompt, anchor);
+
+    gates[id] = function () {
+      var u = user();
+      targets.forEach(function (t) { hide(t, !u); });
+      prompt.style.display = !u && !(opts.suppress && opts.suppress()) ? 'flex' : 'none';
+      message.textContent = checking() ? 'Checking your account…' :
+        (opts.message || 'Anyone can read this discussion. Sign in with a free account to join it.');
+      button.hidden = checking();
+      if (u && opts.name) {
+        var input = document.getElementById(opts.name);
+        if (input && !input.value) {
+          input.value = u.displayName || 'Member';
+          if (opts.onName) opts.onName();
+        }
+      }
+    };
+    gates[id]();
+  }
+
+  var pendingReturn = null;
+  function settled() {
+    if (pendingReturn === null) return false;
+    var back = pendingReturn;
+    pendingReturn = null;
+    try { sessionStorage.removeItem(RETURN_KEY); } catch (e) {}
+    if (!back) return false;
+    location.assign(back);
+    return true;
+  }
+
+  window.PDXPostAuth = {
+    user: user,
+    requireUser: requireUser,
+    open: open,
+    post: post,
+    composer: composer,
+    subscribe: function (cb) { callbacks.push(cb); },
+    refresh: notify,
+    settled: settled
+  };
+
+  setTimeout(function () {
+    if (window.PDXAuth && window.PDXAuth.state === 'unknown') { expired = true; notify(); }
+  }, 6000);
+
+  // Pages without their own sign-in sheet send the reader to the homepage one.
+  try {
+    var params = new URLSearchParams(location.search);
+    if ((location.pathname === '/' || location.pathname === '/index.html') && params.get('comment_signin') === '1') {
+      pendingReturn = safeReturn(sessionStorage.getItem(RETURN_KEY));
+      var start = function () {
+        var waited = 0;
+        (function attempt() {
+          var ready = typeof window.openAuthModal === 'function' && document.getElementById('auth-overlay');
+          if (!ready || (checking() && waited < 6000)) {
+            waited += 100;
+            if (waited <= 8000) setTimeout(attempt, 100);
+            return;
+          }
+          var cleanUrl = new URL(location.href);
+          cleanUrl.searchParams.delete('comment_signin');
+          history.replaceState(history.state, '', cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
+          if (user()) { settled(); return; }
+          open();
+        })();
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+      else start();
+    }
+  } catch (e) {}
+})();

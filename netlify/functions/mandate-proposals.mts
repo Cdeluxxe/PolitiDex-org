@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // The People's Mandate — community reform proposals API ("Forging Tomorrow")
 // ─────────────────────────────────────────────────────────────────────────────
-// The participation layer behind the Mandate page. It lets any visitor submit a
+// The participation layer behind the Mandate page. Signed-in members use it to submit a
 // reform idea, lists what the community has proposed, and records one-click
 // support so proposals can be ranked by how many people back them.
 //
@@ -10,13 +10,11 @@
 // per idea, with a denormalised `support_count`) and `pdx_proposal_votes` (one
 // row per participant per proposal, uniquely indexed to stop double-voting).
 //
-// IDENTITY (intentionally lightweight for now): there is no auth wall. Each
-// browser mints a stable random "participant key" and sends it as `submitterKey`
-// / `voterKey`. That key is all we need to attribute a submission and to enforce
-// one support per participant per proposal. This keeps the flow approachable and
-// anonymous while remaining trivially upgradeable: when Firebase auth is wired in
-// the client simply sends the verified uid in the same field — no schema change.
-//
+// IDENTITY: every proposal and support vote requires a verified, non-anonymous
+// Firebase account. The server stores the uid derived from that token and ignores
+// client-chosen identity for new writes. Former browser keys only identify older
+// support votes so their owners can still undo them.
+
 // Routes (all under /api/mandate-proposals):
 //   GET  /                     list proposals + live stats
 //                                query: sort=top|new (default top),
@@ -60,12 +58,12 @@
 // to a person's vote row: there is no endpoint here that upvotes a roll call.
 //
 // RATE LIMITS: both write routes go through netlify/lib/rate-limit.ts, keyed on
-// the participant key AND the client IP, because the participant key is minted
-// client-side and rotating it is otherwise a one-line bypass. A count of people
+// the verified account AND the client IP. A count of people
 // that a script can inflate is not a count of people.
 
 import type { Config } from "@netlify/functions";
-import { and, desc, eq, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, sql } from "drizzle-orm";
+import { verifyUser } from "../../db/firebase-auth.js";
 import { db } from "../../db/index.js";
 import { pdxProposals, pdxProposalVotes } from "../../db/schema.js";
 import { checkLimits, clientIp, tooManyRequests, type Limit } from "../lib/rate-limit.js";
@@ -80,6 +78,17 @@ const DESC_MAX = 2000;
 const NAME_MAX = 60;
 const CATEGORY_MAX = 40;
 const KEY_MAX = 128;
+const ACCOUNT_PREFIX = "fb:";
+
+const unauth = () => json({ error: "Sign in to do that." }, 401);
+
+// Legacy browser keys may only refer to votes cast before sign-in was required.
+function participantKeys(uid: string | null, legacy: unknown): string[] {
+  const keys: string[] = uid ? [ACCOUNT_PREFIX + uid] : [];
+  const old = clean(legacy, KEY_MAX);
+  if (old && !old.startsWith(ACCOUNT_PREFIX)) keys.push(old);
+  return keys;
+}
 // A single proposal can target a handful of politicians/races — enough to link a
 // reform to the seats it affects without turning into an unbounded tag dump. Each
 // id is itself capped so a malformed client can't store megabytes.
@@ -174,7 +183,7 @@ function seatSpellings(raw: unknown): string[] {
 }
 
 // ── GET / — list proposals + live stats ──────────────────────────────────────
-async function listProposals(url: URL): Promise<Response> {
+async function listProposals(url: URL, req: Request): Promise<Response> {
   // Headline numbers only — one aggregate over every live proposal, no rows. Lets
   // the top of the page show the community total without downloading the board.
   if (url.searchParams.get("stats") === "1") {
@@ -190,7 +199,8 @@ async function listProposals(url: URL): Promise<Response> {
     });
   }
   const sort = url.searchParams.get("sort") === "new" ? "new" : "top";
-  const viewerKey = clean(url.searchParams.get("key"), KEY_MAX);
+  const reader = req.headers.has("authorization") ? await verifyUser(req) : null;
+  const viewerKeys = participantKeys(reader && !reader.isAnonymous ? reader.uid : null, url.searchParams.get("key"));
   // Optional: restrict to proposals linked to one politician (their profile id).
   // Powers the "Related Proposals" section rendered on a politician's profile.
   const politician = clean(url.searchParams.get("politician"), LINK_ID_MAX);
@@ -235,11 +245,11 @@ async function listProposals(url: URL): Promise<Response> {
   // Which of these proposals has THIS participant already supported? One small
   // query keyed by their participant key lets every card render the right state.
   let supportedIds = new Set<number>();
-  if (viewerKey && rows.length) {
+  if (viewerKeys.length && rows.length) {
     const mine = await db
       .select({ proposalId: pdxProposalVotes.proposalId })
       .from(pdxProposalVotes)
-      .where(eq(pdxProposalVotes.voterKey, viewerKey));
+      .where(inArray(pdxProposalVotes.voterKey, viewerKeys));
     supportedIds = new Set(mine.map((r) => r.proposalId));
   }
 
@@ -285,6 +295,8 @@ async function listProposals(url: URL): Promise<Response> {
 
 // ── POST / — submit a proposal ───────────────────────────────────────────────
 async function createProposal(req: Request): Promise<Response> {
+  const viewer = await verifyUser(req);
+  if (!viewer || viewer.isAnonymous) return unauth();
   let body: any;
   try {
     body = await req.json();
@@ -295,7 +307,7 @@ async function createProposal(req: Request): Promise<Response> {
   let title = clean(body?.title, TITLE_MAX);
   let description = clean(body?.description, DESC_MAX);
   let category = clean(body?.category, CATEGORY_MAX) || null;
-  const submitterKey = clean(body?.submitterKey, KEY_MAX) || null;
+  const submitterKey = ACCOUNT_PREFIX + viewer.uid;
   // Empty name → "Anonymous" so the participation flow never demands a real name.
   let submitterName = clean(body?.submitterName, NAME_MAX) || "Anonymous";
   const cleaned = filterFields({ title, description, submitterName, category });
@@ -368,14 +380,16 @@ async function createProposal(req: Request): Promise<Response> {
 // voter_key) index makes the "already supported?" check race-safe, and the
 // denormalised counter is bumped in the same direction so lists stay accurate.
 async function toggleSupport(id: number, req: Request): Promise<Response> {
+  const viewer = await verifyUser(req);
+  if (!viewer || viewer.isAnonymous) return unauth();
   let body: any;
   try {
     body = await req.json();
   } catch {
     return json({ error: "Invalid JSON body" }, 400);
   }
-  const voterKey = clean(body?.voterKey, KEY_MAX);
-  if (!voterKey) return json({ error: "Missing voterKey" }, 400);
+  const voterKey = ACCOUNT_PREFIX + viewer.uid;
+  const voterKeys = participantKeys(viewer.uid, body?.voterKey);
 
   // A toggle is cheap and idempotent, but it is also the endpoint that moves the
   // number on screen, so it is the one worth metering.
@@ -396,19 +410,20 @@ async function toggleSupport(id: number, req: Request): Promise<Response> {
   if (!proposal) return json({ error: "Proposal not found" }, 404);
 
   // Has this participant already supported it?
-  const [existing] = await db
+  const existing = await db
     .select({ id: pdxProposalVotes.id })
     .from(pdxProposalVotes)
-    .where(and(eq(pdxProposalVotes.proposalId, id), eq(pdxProposalVotes.voterKey, voterKey)))
-    .limit(1);
+    .where(and(eq(pdxProposalVotes.proposalId, id), inArray(pdxProposalVotes.voterKey, voterKeys)));
 
   let supported: boolean;
-  if (existing) {
+  if (existing.length) {
     // Toggle OFF — remove the vote and decrement (guarded so it never goes < 0).
-    await db.delete(pdxProposalVotes).where(eq(pdxProposalVotes.id, existing.id));
+    const removed = await db.delete(pdxProposalVotes)
+      .where(inArray(pdxProposalVotes.id, existing.map((v) => v.id)))
+      .returning({ id: pdxProposalVotes.id });
     await db
       .update(pdxProposals)
-      .set({ supportCount: sql`GREATEST(${pdxProposals.supportCount} - 1, 0)` })
+      .set({ supportCount: sql`GREATEST(${pdxProposals.supportCount} - ${removed.length}, 0)` })
       .where(eq(pdxProposals.id, id));
     supported = false;
   } else {
@@ -506,7 +521,7 @@ export default async (req: Request): Promise<Response> => {
 
     // /  (GET list, POST create)
     if (path === "" || path === "/") {
-      if (method === "GET") return await listProposals(url);
+      if (method === "GET") return await listProposals(url, req);
       if (method === "POST") return await createProposal(req);
       return json({ error: "Method not allowed" }, 405);
     }

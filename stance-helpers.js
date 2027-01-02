@@ -150,6 +150,8 @@
       if (id && ISSUE_STANCE_DATA[id]) return ISSUE_STANCE_DATA[id];
       if (id && STANCE_ALIASES[id] && ISSUE_STANCE_DATA[STANCE_ALIASES[id]]) return ISSUE_STANCE_DATA[STANCE_ALIASES[id]];
       var nameSlug = (p && p.name) ? _stanceSlug(p.name) : '';
+      // A different person shares this display name; use only this person's own id.
+      if (id === 'stephen_miller_ut') nameSlug = '';
       if (nameSlug && ISSUE_STANCE_DATA[nameSlug]) return ISSUE_STANCE_DATA[nameSlug];
       if (nameSlug && STANCE_ALIASES[nameSlug] && ISSUE_STANCE_DATA[STANCE_ALIASES[nameSlug]]) return ISSUE_STANCE_DATA[STANCE_ALIASES[nameSlug]];
       return null;
@@ -242,7 +244,7 @@
       try { add(window.PDXCanonicalPid(id)); } catch (e) {}
       if (id && STANCE_ALIASES[id]) add(STANCE_ALIASES[id]);
       try { if (typeof window.PDXProfilePid === 'function') add(window.PDXProfilePid(id)); } catch (e) {}
-      if (p && p.name) add(_stanceSlug(p.name));
+      if (p && p.name && id !== 'stephen_miller_ut') add(_stanceSlug(p.name));
       for (var i = 0; i < ids.length; i++) if (_pipe[ids[i]] && _pipe[ids[i]].length) return _pipe[ids[i]];
       return null;
     }
@@ -255,7 +257,7 @@
       try { add(window.PDXCanonicalPid(id)); } catch (e) {}
       if (id && STANCE_ALIASES[id]) add(STANCE_ALIASES[id]);
       try { if (typeof window.PDXProfilePid === 'function') add(window.PDXProfilePid(id)); } catch (e) {}
-      if (p && p.name) add(_stanceSlug(p.name));
+      if (p && p.name && id !== 'stephen_miller_ut') add(_stanceSlug(p.name));
       var out = null;
       ids.forEach(function (x) {
         var byKey = Object.prototype.hasOwnProperty.call(_support, x) ? _support[x] : null;
@@ -360,7 +362,7 @@
         } catch (e) {}
         try {
           var d = (window.CMP_DATA && window.CMP_DATA[id]) || (window.PROFILES && window.PROFILES[id]) || null;
-          if (d && d.name) add(_stanceSlug(d.name));
+          if (d && d.name && id !== 'stephen_miller_ut') add(_stanceSlug(d.name));
         } catch (e) {}
         return PIPELINE_ENDPOINT + '?pid=' + ids.map(encodeURIComponent).join(',');
       } catch (e) { return PIPELINE_ENDPOINT; }
@@ -3582,6 +3584,8 @@
         return !!(k && window.SPOTLIGHT_DATA && Array.isArray(window.SPOTLIGHT_DATA[k]));
       };
       var _slNameKey = (p && p.name) ? _stanceSlug(p.name) : '';
+      // A different person shares this display name; use only this person's own id.
+      if (id === 'stephen_miller_ut') _slNameKey = '';
       var _slKey = _slHasAcct(id) ? id
                  : (id && window.ACCT_ALIAS && _slHasAcct(window.ACCT_ALIAS[id])) ? window.ACCT_ALIAS[id]
                  : (_slHasAcct(_slNameKey) || _slHasNews(_slNameKey)) ? _slNameKey

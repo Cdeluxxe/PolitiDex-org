@@ -1631,6 +1631,7 @@
  "joanne_kuniansky": { "bio": "Joanne Kuniansky is the Socialist Workers Party nominee for U.S. Senate in New Jersey, a West New York resident who has worked in oil refineries, meatpacking and a Walmart deli." },
  "dianne_blais": { "bio": "Dianne L. Blais is the Green Party nominee for Virginia's 11th Congressional District, a Fairfax County volunteer and peace activist who convenes the Jane Addams branch of the Women's International League for Peace and Freedom." },
  "ed_hershey": { "bio": "Ed Hershey is the Working Class Party nominee for Illinois' 4th Congressional District, a teacher at Lindblom High School in Chicago's West Englewood neighborhood and longtime union representative at his school." },
+ "stephen_miller_ut": {"bio": "Stephen Miller is a Salt Lake County Democrat from Murray who filed as a 2026 candidate for Utah House District 41, a seat covering Cottonwood Heights, Holladay, Murray, and Midvale. He challenged appointed Democratic incumbent John Arthur for the party nomination but was not selected at the April 2026 Salt Lake County Democratic convention and did not advance to the ballot. Beyond his candidacy filing, little of his professional background or policy platform is documented in public sources. (This profile reflects only verifiable public records; positions and quotes are intentionally omitted rather than invented.)"}
 };
   Object.keys(X).forEach(function (k) {
     var src = X[k], dst = D[k] || (D[k] = {});

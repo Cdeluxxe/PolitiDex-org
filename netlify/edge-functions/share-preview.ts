@@ -374,6 +374,11 @@ function personCrawlBlock(r: Resolved, canonical: string, forPath: string): stri
     positions +
     record +
     `<p><a href="${attr(canonical)}">Open the full file</a></p>` +
+    (who.pid === "stephen_miller"
+      ? `<p data-pdx-namesake>Looking for <a href="/p/stephen_miller_ut">Stephen Miller, the Utah House District 41 candidate</a>?</p>`
+      : who.pid === "stephen_miller_ut"
+        ? `<p data-pdx-namesake>Looking for <a href="/p/stephen_miller">Stephen Miller, White House Chief of Staff</a>?</p>`
+        : "") +
     `</header>`
   );
 }
@@ -1444,6 +1449,22 @@ export default async (req: Request, context: Context): Promise<Response | undefi
 
   // "My Stances" share links belong to stance-share.ts. Leave them entirely alone.
   if (url.searchParams.has("views")) return;
+
+  // The former shared address remains the White House official's file. An old
+  // link that names Utah, or a hyphenated form of the Utah id, goes to the Utah
+  // candidate instead.
+  const millerPath = new RegExp("^/p/(stephen[_-]miller(?:[_-](?:ut|utah))?)[/]?$", "i").exec(url.pathname);
+  if (millerPath) {
+    const requested = millerPath[1].toLowerCase().replace(/-/g, "_");
+    const state = (url.searchParams.get("state") || "").trim().toLowerCase();
+    const utah = requested !== "stephen_miller" || state === "utah" || state === "ut";
+    if (utah && url.pathname !== "/p/stephen_miller_ut") {
+      const dest = new URL(url.href);
+      dest.pathname = "/p/stephen_miller_ut";
+      if (state === "utah" || state === "ut") dest.searchParams.delete("state");
+      return new Response(null, { status: 301, headers: { Location: dest.pathname + dest.search } });
+    }
+  }
 
   if (url.pathname.startsWith("/d/") || url.pathname.startsWith("/district/") || /^\/district-[A-Za-z0-9_-]+\.html$/.test(url.pathname)) {
     try {

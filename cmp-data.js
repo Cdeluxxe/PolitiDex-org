@@ -9106,6 +9106,9 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Executive Power"
   ]
  },
+ // Utah — Stephen Miller, 2026 House District 41 candidate. A different person
+ // from Stephen Miller, White House Chief of Staff (stephen_miller).
+ "stephen_miller_ut": {"name":"Stephen Miller","office":"Utah House of Representatives — 2026 Candidate (House District 41)","state":"Utah","district":"District 41","party":"D","partyFiled":"Democratic","candidate":false,"candidacyStatus":"eliminated","candidacyOutcome":"Was not selected at the April 2026 Salt Lake County Democratic convention and did not advance to the House District 41 ballot.","score":null,"kept":0,"broken":0,"pending":0,"icon":"🏛","issues":[]},
  "blackburn": {
   "name": "Marsha Blackburn",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/B001243.jpg",

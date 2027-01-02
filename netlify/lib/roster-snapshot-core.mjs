@@ -35,6 +35,8 @@
 // scripts/test-roster-snapshot.mjs runs it with canned answers.
 // ─────────────────────────────────────────────────────────────────────────────
 import { createSign } from "node:crypto";
+import { splitLiveRoster, isLegacyUtahMiller, LEGACY_UTAH_ID } from "./roster-identity-split.mjs";
+import { migrateFirestoreStephenMiller } from "./migrate-firestore-stephen-miller.mjs";
 
 export const ROSTER_STORE = "roster";
 export const ROSTER_KEY = "politicians-index.json";
@@ -164,7 +166,8 @@ export async function pullRoster({ fetchFn, token, projectId }) {
 }
 
 export function buildSnapshot(docs, count, now = new Date()) {
-  return { v: SNAPSHOT_VERSION, asOf: now.toISOString(), count, docs };
+  const split = splitLiveRoster(docs);
+  return { v: SNAPSHOT_VERSION, asOf: now.toISOString(), count: split === docs ? count : Object.keys(split).length, docs: split };
 }
 
 /** Is `next` a believable replacement for a snapshot that held `prevCount`? */
@@ -195,6 +198,14 @@ export async function runSnapshot({ env = {}, fetchFn, store, now = () => new Da
     if (!believable(count, prevCount)) {
       log(`roster-snapshot: read ${count} people but the last snapshot held ${prevCount} — not written, previous snapshot kept.`);
       return { ok: false, wrote: false, reason: "not-believable", count };
+    }
+    if (env.CONTEXT === "production" && isLegacyUtahMiller(LEGACY_UTAH_ID, docs[LEGACY_UTAH_ID])) {
+      try {
+        const moved = await migrateFirestoreStephenMiller({ fetchFn, token, projectId: sa.project_id });
+        log("roster-snapshot: Stephen Miller Firestore move: " + moved);
+      } catch (e) {
+        log("roster-snapshot: Stephen Miller Firestore move failed: " + (e && e.message || e));
+      }
     }
     const snap = buildSnapshot(docs, count, now());
     const body = JSON.stringify(snap);

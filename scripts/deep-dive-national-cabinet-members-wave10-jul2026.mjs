@@ -194,7 +194,7 @@ const NEW = {
     roster: { name: 'Jerry Nadler', office: 'U.S. Representative', state: 'New York', party: 'D', score: 57, icon: '⚖️', issues: ['Rule of Law', 'Civil Liberties', 'Oversight', 'Gun Safety'] },
     label: 'Jerry Nadler — ⚖️ U.S. Representative (D-NY)',
     cards: [
-      { topic: 'Rule of Law', icon: '⚖️', pos: 'support', issueKey: 'democracy_balance', issueStance: 'support',
+      { topic: 'Rule of Law', icon: '⚖️', pos: 'support', issueKey: 'checks_balances', issueStance: 'support',
         text: "A former House Judiciary chair, Nadler is a senior voice on the rule of law, checks on executive power, and constitutional oversight.",
         evidence: 'Former Chair of the House Judiciary Committee.', source: S.nadler },
       { topic: 'Civil Liberties & Rights', icon: '🗽', pos: 'support', issueKey: 'rights_balance', issueStance: 'support',

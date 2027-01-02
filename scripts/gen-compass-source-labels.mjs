@@ -44,7 +44,7 @@ function resolveList(id) {
   if (id && DATA[id]) return DATA[id];
   if (id && ALIASES[id] && DATA[ALIASES[id]]) return DATA[ALIASES[id]];
   const p = roster[id];
-  const nameSlug = p && p.name ? slug(p.name) : "";
+  const nameSlug = p && p.name && id !== "stephen_miller_ut" ? slug(p.name) : "";
   if (nameSlug && DATA[nameSlug]) return DATA[nameSlug];
   if (nameSlug && ALIASES[nameSlug] && DATA[ALIASES[nameSlug]]) return DATA[ALIASES[nameSlug]];
   return null;
