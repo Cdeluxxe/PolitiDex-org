@@ -2913,6 +2913,15 @@
         ? _items.filter(function (o) { return o.uid !== it.uid && o.id === it.id && o.issueKey === it.issueKey; })
         : [];
 
+      if (hasIssue && _flipView && _state.pol === _flipView.pol && it.id === _flipView.pol &&
+          _state.issue === _flipView.issue) {
+        _flipEntries().forEach(function (o) {
+          if (o.uid !== it.uid && related.indexOf(o) < 0) {
+            _itemsByUid[o.uid] = o;
+            related.push(o);
+          }
+        });
+      }
       var head = '<div class="el-connected-title">🔗 Connected on this issue</div>';
       var sub;
       if (hasIssue) {
