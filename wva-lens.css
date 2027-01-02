@@ -1467,3 +1467,97 @@ button.pdxv3-execinfo-btn:focus-visible { outline: 2px solid #93c5fd; outline-of
   margin-top: 3px; color: #b8c9e3; font-size: 12px; line-height: 1.4;
   font-weight: 400; text-align: left; white-space: normal; overflow-wrap: anywhere;
 }
+
+/* Shared across executive, legislative and judicial profiles:
+   each filter shows only its centered label and percentage. */
+.pdxv3-lens-bar.pdxv3-deck button.pdxv3-lens-btn[data-pdxv3-deck-card],
+.pdxv3-lens-bar.pdxv3-deck[data-pdxv3-deck-exec="1"] button.pdxv3-lens-btn[data-pdxv3-deck-card] {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 60px;
+  height: auto;
+  padding: 8px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+}
+.pdxv3-lens-bar.pdxv3-deck button.pdxv3-lens-btn[data-pdxv3-deck-card] .lb,
+.pdxv3-lens-bar.pdxv3-deck button.pdxv3-lens-btn[data-pdxv3-deck-card] .pdxv3-deck-pct {
+  display: block;
+  align-self: center;
+  max-width: 100%;
+  margin: 0;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.15;
+}
+.pdxv3-deck-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 0 4px;
+  margin: 5px 0 0;
+}
+@media (min-width: 760px) {
+  .pdxv3-deck-details { max-width: 560px; margin-left: auto; margin-right: auto; }
+}
+.pdxv3-deck-detail {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  text-align: center;
+  color: #cbd9ee;
+  font-size: 11px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.pdxv3-deck-detail.is-active { color: #f1f5f9; font-weight: 700; }
+.pdxv3-lens-wrap .pdxv3-lens-note > .pdxv3-early-note {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+
+.pdxv3-lens-wrap[data-pdxv3-exec-lenses] .pdxv3-exec-row .pdxv3-exec-toggles button.pdxv3-lens-btn {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 60px !important;
+  padding: 8px 5px;
+  text-align: center;
+}
+.pdxv3-lens-wrap[data-pdxv3-exec-lenses] .pdxv3-exec-row .pdxv3-exec-toggles button.pdxv3-lens-btn > span {
+  flex: 0 0 auto;
+  align-self: center;
+  max-width: 100%;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.pdxv3-deck-details.pdxv3-exec-details-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pdxv3-exec-details .pdxv3-lens-checks { color: #e6cf86; }
+
+.pdxv3-lens-wrap[data-pdxv3-exec-lenses="1"] .pdxv3-exec-row .pdxv3-exec-toggles button.pdxv3-lens-btn[data-pdxv3-exec-toggle] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  grid-template-areas: none;
+  align-content: center;
+  justify-content: center;
+  align-items: center;
+  justify-items: center;
+}

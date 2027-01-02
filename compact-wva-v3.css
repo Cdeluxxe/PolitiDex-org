@@ -538,3 +538,78 @@
   100% { box-shadow: 0 0 0 9px rgba(143, 224, 168, 0); }
 }
 @media (prefers-reduced-motion: reduce) { .pdxv3-hm-loading-dot { animation: none; } }
+
+/* Compact Word and Action tallies on mobile, shared by every branch. */
+@media (max-width: 759px) {
+  .pdxv3-hm .pdxv3-bottom,
+  .pdxv3-bottom.pdxv3-bottom {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "word action"
+      "summary summary";
+    gap: 6px;
+    align-items: stretch;
+  }
+  .pdxv3-bottom.pdxv3-bottom > .pdxv3-word { grid-area: word; }
+  .pdxv3-bottom.pdxv3-bottom > .pdxv3-action { grid-area: action; }
+  .pdxv3-bottom.pdxv3-bottom > .pdxv3-mid {
+    grid-area: summary;
+    margin: 0;
+    padding: 5px 6px;
+    gap: 3px;
+  }
+  .pdxv3-bottom.pdxv3-bottom > .pdxv3-tile {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    align-content: center;
+    gap: 1px 6px;
+    padding: 6px;
+    min-width: 0;
+    text-align: left;
+  }
+  .pdxv3-bottom.pdxv3-bottom > .pdxv3-tile .hd {
+    grid-column: 1 / -1;
+    justify-content: center;
+    margin-bottom: 1px;
+  }
+  .pdxv3-bottom.pdxv3-bottom > .pdxv3-tile .big {
+    grid-column: 1;
+    grid-row: 2 / span 2;
+    font-size: 22px;
+    min-height: 22px;
+  }
+  .pdxv3-bottom.pdxv3-bottom > .pdxv3-tile .sm {
+    grid-column: 2;
+    min-width: 0;
+    font-size: 11px;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+  .pdxv3-bottom.pdxv3-bottom > .pdxv3-tile .btn {
+    box-sizing: border-box;
+    grid-column: 1 / -1;
+    align-self: end;
+    margin-top: 3px;
+    padding: 3px 2px;
+    font-size: 11px;
+    white-space: normal;
+    text-align: center;
+  }
+  .pdxv3-bottom.pdxv3-bottom > .pdxv3-mid .pdxv3-chips {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px 5px;
+    margin-top: 0;
+    width: 100%;
+  }
+  .pdxv3-bottom.pdxv3-bottom > .pdxv3-mid .pdxv3-chips span {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    padding: 1px 4px;
+  }
+}

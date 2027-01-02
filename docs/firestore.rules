@@ -1,0 +1,120 @@
+rules_version = '2';
+
+// PolitiDex Firestore rules.
+//
+// Live rules before this file: only /politicians was open
+//   (read: true; write: if request.auth != null).
+// Everything else was denied to browsers, which broke the private account
+// data below. Shared public data (votes, claims, comments_v2) stays closed to
+// browsers and is read and written by the site's server endpoints with the
+// Firebase service account.
+//
+// Committing this file does not publish it. Paste it into
+// Firebase Console > Firestore Database > Rules. See docs/firestore-rules-guide.md.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // The owner of a per-user document. Anonymous guest sessions count as
+    // signed in to Firebase, but they may only touch their own uid.
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // The curator account that runs the Politician Manager on /admin.
+    // This account signs in with email and password and its email is not verified.
+    function isCurator() {
+      return signedIn()
+        && request.auth.token.email.lower() == 'cdeluxxe@gmail.com';
+    }
+
+    function smallDoc() {
+      return request.resource.data.keys().size() <= 60;
+    }
+
+    // Politician profiles: anyone may read. Only the curator may write.
+    // Before, any signed-in account (including anonymous guests) could
+    // overwrite or delete any politician.
+    match /politicians/{politicianId} {
+      allow read: if true;
+      allow write: if isCurator();
+    }
+
+    // Private account document: profile, ballot, favorites, location,
+    // alignment preferences, evidence collections, public stance snapshot.
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create, update: if isOwner(uid) && smallDoc();
+      allow delete: if isOwner(uid);
+
+      // The member's own like/dislike history.
+      match /votes/{politicianId} {
+        allow read: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && request.resource.data.keys().hasOnly(['type', 'timestamp'])
+          && request.resource.data.type in ['like', 'dislike'];
+        allow delete: if isOwner(uid);
+      }
+
+      // Profiles the member has commented on (read back on sign-in).
+      match /comments/{commentId} {
+        allow read, write: if isOwner(uid);
+      }
+    }
+
+    // Saved teams. Guest sessions save their team here too, keyed by their
+    // own uid, so anonymous owners are allowed on their own document only.
+    match /userTeams/{uid} {
+      allow read: if isOwner(uid);
+      allow create, update: if isOwner(uid) && smallDoc();
+      allow delete: if isOwner(uid);
+
+      match /teams/{teamId} {
+        allow read: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && smallDoc()
+          && (!('ownerUid' in request.resource.data) || request.resource.data.ownerUid == uid);
+        allow delete: if isOwner(uid);
+      }
+    }
+
+    // Personal notes, if any client stores them here.
+    match /userNotes/{uid} {
+      allow read, write: if isOwner(uid);
+      match /{notePath=**} {
+        allow read, write: if isOwner(uid);
+      }
+    }
+
+    // Followed money trails: one document per member, keyed by uid.
+    match /followMoney/{uid} {
+      allow read: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && smallDoc()
+        && (!('politicians' in request.resource.data) || request.resource.data.politicians is list);
+      allow delete: if isOwner(uid);
+    }
+
+    // Shared public data. Browsers get no direct access. The server endpoints
+    // /api/shared-votes, /api/claims, /api/submit-claim and
+    // /api/legacy-comments use the service account, which bypasses rules.
+    match /votes/{voteId} {
+      allow read, write: if false;
+    }
+    match /claims/{claimId} {
+      allow read, write: if false;
+    }
+    match /comments_v2/{commentId} {
+      allow read, write: if false;
+    }
+
+    // Everything else stays closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

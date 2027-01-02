@@ -87,11 +87,53 @@ try {
 
   const external = [];
   let firestoreFails = false;
+  // Fake comments_v2 collection served through the Firestore REST API.
+  const fsDocs = new Map();
+  const FS = 'https://firestore.googleapis.com/v1/projects/politidex-979bd/databases/(default)/documents';
+  const fsDoc = (id, d) => ({
+    name: 'projects/politidex-979bd/databases/(default)/documents/comments_v2/' + id,
+    fields: {
+      pid: { stringValue: d.pid }, name: { stringValue: d.name }, text: { stringValue: d.text },
+      parent_id: d.parent_id ? { stringValue: d.parent_id } : { nullValue: null },
+      created_at: { integerValue: String(d.created_at) },
+      likes: { integerValue: String(d.likes || 0) }, dislikes: { integerValue: String(d.dislikes || 0) },
+    },
+  });
   globalThis.fetch = async (url, opts = {}) => {
     const u = String(url);
     external.push({ url: u, opts });
     if (u === 'https://oauth2.googleapis.com/token') return Response.json({ access_token: 'test-admin-token' });
-    if (u.startsWith('https://firestore.googleapis.com/')) return new Response('{}', { status: firestoreFails ? 500 : 200 });
+    if (u.startsWith('https://firestore.googleapis.com/')) {
+      if (firestoreFails) return new Response('{}', { status: 500 });
+      if (u === FS + ':runQuery') {
+        const q = JSON.parse(opts.body).structuredQuery;
+        const pid = q.where.fieldFilter.value.stringValue;
+        const docs = [...fsDocs.entries()].filter(([, d]) => d.pid === pid).map(([id, d]) => ({ document: fsDoc(id, d) }));
+        return Response.json(docs.length ? docs : [{ readTime: 'now' }]);
+      }
+      if (u.startsWith(FS + '/comments_v2?documentId=')) return Response.json({});
+      if (u.startsWith(FS + '/comments_v2?') && (opts.method || 'GET') === 'GET') {
+        const q = new URL(u).searchParams;
+        assert.equal(q.get('mask.fieldPaths'), 'pid');
+        // One document per page exercises pagination.
+        const all = [...fsDocs.entries()];
+        const start = Number(q.get('pageToken') || 0);
+        const per = Math.max(1, Math.ceil(all.length / 2));
+        const page = all.slice(start, start + per);
+        return Response.json({
+          documents: page.map(([id, d]) => ({ name: fsDoc(id, d).name, fields: { pid: { stringValue: d.pid } } })),
+          ...(start + per < all.length ? { nextPageToken: String(start + per) } : {}),
+        });
+      }
+      const m = u.slice((FS + '/comments_v2/').length).split('?');
+      const id = decodeURIComponent(m[0]);
+      if (!fsDocs.has(id)) return new Response('{}', { status: 404 });
+      if ((opts.method || 'GET') === 'PATCH') {
+        const f = JSON.parse(opts.body).fields;
+        Object.assign(fsDocs.get(id), { likes: Number(f.likes.integerValue), dislikes: Number(f.dislikes.integerValue) });
+      }
+      return Response.json(fsDoc(id, fsDocs.get(id)));
+    }
     throw new Error('Unexpected external request: ' + u);
   };
 
@@ -180,12 +222,50 @@ try {
     check(fields.parent_id.nullValue === null && typeof fields.created_at.integerValue === 'string', kind + ' preserves the existing document format');
   }
   check(count() === beforeFs, 'production Firestore writes do not duplicate into the database');
-  check((await call()).data.poll === false, 'production does not poll the database chat');
+  check((await call()).data.poll === true, 'production tells browsers to refresh from the server');
+
+  // Production reads: Firestore messages come back through the server.
+  fsDocs.set('chat_old1', { pid: 'person-a', name: 'Earlier', text: 'Existing Firestore message', created_at: 1000, likes: 2 });
+  fsDocs.set('chat_hidden', { pid: 'person-a', name: 'Hidden', text: 'Removed by a moderator', created_at: 2000 });
+  fsDocs.set('chat_other', { pid: 'person-z', name: 'Other', text: 'Different discussion', created_at: 3000 });
+  sqlite.prepare("insert into pdx_ugc_hidden(kind,content_id) values ('chat_message','chat_hidden')").run();
+  const merged = await call();
+  check(merged.status === 200 && merged.data.firestore === 'ok', 'production reads Firestore on the server');
+  check(merged.data.comments.some(c => c.id === 'chat_old1' && c.text === 'Existing Firestore message' && c.likes === 2), 'Firestore messages are returned to readers');
+  check(merged.data.comments.filter(c => c.id.startsWith('db_')).length === 3, 'database messages are merged with Firestore messages');
+  check(!merged.data.comments.some(c => c.id === 'chat_hidden'), 'moderator-hidden Firestore messages are not returned');
+  check(!merged.data.comments.some(c => c.id === 'chat_other'), 'only the requested discussion is returned');
+  const times = merged.data.comments.map(c => c.created_at);
+  check(times.every((t, i) => i === 0 || times[i - 1] >= t), 'merged messages are newest first');
+  check(external.filter(e => e.url === FS + ':runQuery').every(e => e.opts.headers.Authorization === 'Bearer test-admin-token'), 'Firestore reads use server credentials');
+
+  const fsVote = (id, likes, dislikes) => rawCall('/api/legacy-comments/vote', {
+    method: 'POST', body: JSON.stringify({ id, likes, dislikes }),
+  });
+  let vr = await fsVote('chat_old1', 1, 0);
+  let vd = await vr.json();
+  check(vr.status === 200 && vd.likes === 3 && fsDocs.get('chat_old1').likes === 3, 'like on a Firestore message is saved by the server');
+  vr = await fsVote('chat_old1', -1, 1);
+  vd = await vr.json();
+  check(vr.status === 200 && vd.likes === 2 && vd.dislikes === 1, 'switching a vote updates both counters');
+  check((await fsVote('chat_old1', 3, 0)).status === 400, 'large vote changes on Firestore messages are rejected');
+  check((await fsVote('no_such_message', 1, 0)).status === 404, 'vote on a missing Firestore message returns 404');
+  check((await fsVote('../politicians/x', 1, 0)).status === 400, 'vote ids cannot escape the collection');
+  globalThis.__legacyLimited = true;
+  check((await fsVote('chat_old1', 1, 0)).status === 429, 'Firestore votes are rate limited');
+  globalThis.__legacyLimited = false;
+  console.error = () => {};
+  firestoreFails = true;
+  const degraded = await call();
+  check(degraded.status === 200 && degraded.data.firestore === 'error' && degraded.data.comments.length === 3, 'a failed Firestore read still returns database messages');
+  firestoreFails = false;
+  console.error = originalError;
 
   const writesBefore = external.length;
   host = 'https://deploy-preview-2070--politidex-org.netlify.app';
   const preview = await call(base('chat'));
-  check(preview.status === 201 && preview.data.comment.id.startsWith('db_') && external.length === writesBefore, 'preview posts stay out of live Firestore');
+  check(preview.status === 201 && preview.data.comment.id.startsWith('db_'), 'preview posts stay out of live Firestore');
+  check(!external.slice(writesBefore).some(e => e.opts.method === 'POST' && e.url.includes('documentId=')), 'preview posts are not written to live Firestore');
   check((await call()).data.poll === true, 'preview chat polls the database');
   host = 'https://politidex.fyi';
 
@@ -242,7 +322,7 @@ try {
       fetch: (url, opts) => rawCall(url, opts),
       setInterval: () => 1,
       renderChatMessages() {}, cancelChatReply() {}, cancelReply() {},
-      _loadCommentsAndRender() {}, _syncCommentCountToUI() {},
+      _loadCommentsAndRender() {}, _syncCommentCountToUI() {}, _recordCommentCountPost() {},
     };
     ctx.window = ctx;
     vm.createContext(ctx);
@@ -276,18 +356,36 @@ try {
   await c.submitChatMessage();
   check(ce('chat-message-input').value === '', 'accepted chat clears the input');
   check(get(c, '_chatMessagesList[0].text') === 'This policy is s***', 'chat displays the masked message');
-  c.state.snapshot(oldDocs('old-chat'));
-  check(get(c, '_chatMessagesList.length') === 2, 'existing Firestore chat merges with new messages');
-  c.voteChatMessage('old-chat', 'like');
-  c.voteChatMessage(get(c, '_chatDbList[0].id'), 'like');
+  check(c.firestoreWrites.length === 0, 'chat never touches Firestore from the browser');
+  c.voteChatMessage(get(c, '_chatMessagesList[0].id'), 'like');
   await settle();
-  check(c.firestoreWrites.length === 1 && c.firestoreWrites[0].id === 'old-chat', 'chat only writes votes directly to existing Firestore messages');
+  check(c.firestoreWrites.length === 0, 'chat votes never write Firestore directly');
   check(sqlite.prepare("select likes from pdx_legacy_comments where pid='chat-test'").get().likes === 1, 'chat database vote reaches the server');
+
+  const chatSetup = "var _currentChatPid='chat-test', _chatUnsubscribe=null, _chatReplyToId=null, _chatVotes={}, _chatMessagesList=[];\n" +
+    section(chatSrc, '  var _chatDbList = [];', '  function initChatSystem()') +
+    section(chatSrc, '  function startChatRealtimeListener()', '  function renderChatMessages()');
+  const posted = await call({ kind: 'chat', pid: 'chat-test', name: 'Poster', text: 'Visible to everyone' });
+  check(posted.status === 201, 'chat post is accepted');
+  const reader = environment();
+  vm.runInContext(chatSetup, reader);
+  reader.startChatRealtimeListener();
+  await settle();
+  check(get(reader, '_chatMessagesList').some(m => m.text === 'Visible to everyone'), 'another session loads the posted chat message from the server');
+
+  // Before Firebase finishes loading, db.collection is not a function. The chat must still load.
+  const early = environment();
+  early.db = { collection: null };
+  vm.runInContext(chatSetup, early);
+  early.startChatRealtimeListener();
+  await settle();
+  check(get(early, '_chatMessagesList').some(m => m.text === 'Visible to everyone'), 'chat loads even before Firestore is ready');
+  check(!/db\.collection\('comments_v2'\)/.test(chatSrc), 'chat no longer opens a Firestore listener');
 
   const src = read('like-dislike.js');
   const m = environment();
   vm.runInContext(
-    "var _currentCommentPolitician='person-b', _replyToCommentId=null, _commentsUnsubscribe=null, _firestoreComments=[], _commentCounts={}, _commentedPids=new Set(), _myCommentVotes={};\n" +
+    "var _currentCommentPolitician='person-b', _replyToCommentId=null, _commentsUnsubscribe=null, _firestoreComments=[], _commentsPollTimer=null, _commentCounts={}, _commentedPids=new Set(), _myCommentVotes={};\n" +
     section(src, '  var _legacyDbComments = [];', '  var _commentsUnsubscribe = null;') +
     section(src, '  function _startCommentsRealtimeListener()', '  function _loadCommentsAndRender()') +
     section(src, '  function _voteCommentNode(', '  function closeCommentModal()') +
@@ -318,20 +416,126 @@ try {
   await m.submitEvidence();
   check(local().length === 2 && local()[1].text.startsWith('[EVIDENCE: SOURCE]') && local()[1].text.includes('s***'), 'accepted evidence stores the filtered text');
 
-  m.state.snapshot(oldDocs('old-comment'));
-  check(get(m, '_firestoreComments.length') === 3, 'existing politician comments remain alongside new ones');
-  m._voteCommentNode('old-comment', 'like');
+  check(get(m, '_firestoreComments.length') === 2, 'politician comments and evidence load from the server');
   m._voteCommentNode(local()[0].id, 'like');
   await settle();
-  check(m.firestoreWrites.length === 1 && m.firestoreWrites[0].id === 'old-comment', 'politician comments and evidence never create Firestore documents directly');
-  assert.deepEqual({ ...m.firestoreWrites[0].data }, { likes: 1, dislikes: 0 });
+  check(m.firestoreWrites.length === 0, 'politician comment votes never write Firestore directly');
   check(local().find(x => x.id.startsWith('db_lc_')).likes === 1, 'politician comment vote persists');
+
+  process.env.FIREBASE_SERVICE_ACCOUNT = JSON.stringify({
+    client_email: 'test@example.invalid',
+    private_key: privateKey.export({ type: 'pkcs8', format: 'pem' }),
+  });
+  host = 'https://politidex.fyi';
+  fsDocs.set('lc_old_person_b', { pid: 'person-b', name: 'Earlier', text: 'Existing politician comment', created_at: 1000, likes: 0, dislikes: 0 });
+  const other = environment();
+  vm.runInContext(
+    "var _currentCommentPolitician='person-b', _replyToCommentId=null, _commentsUnsubscribe=null, _firestoreComments=[], _commentsPollTimer=null, _commentCounts={}, _commentedPids=new Set(), _myCommentVotes={};\n" +
+    section(src, '  var _legacyDbComments = [];', '  var _commentsUnsubscribe = null;') +
+    section(src, '  function _startCommentsRealtimeListener()', '  function _loadCommentsAndRender()') +
+    section(src, '  function _voteCommentNode(', '  function closeCommentModal()') +
+    section(src, '  var _commentSubmitting = false;', '  function _timeAgo(date)'),
+    other
+  );
+  other._startCommentsRealtimeListener();
+  await settle();
+  const otherLocal = () => JSON.parse(other.localStorage.getItem('pdx_local_comments_v3') || '[]');
+  check(otherLocal().some(x => x.id === 'lc_old_person_b'), 'another session sees a Firestore politician comment');
+  check(otherLocal().filter(x => x.pid === 'person-b' && x.id.startsWith('db_')).length === 2, 'another session sees database politician comments and evidence');
+  other._voteCommentNode('lc_old_person_b', 'like');
+  await settle();
+  check(fsDocs.get('lc_old_person_b').likes === 1 && other.firestoreWrites.length === 0, 'like on a Firestore politician comment goes through the server');
+  check(!/onSnapshot/.test(section(src, '  function _startCommentsRealtimeListener()', '  function _loadCommentsAndRender()')), 'politician comments no longer open a Firestore listener');
+  // Card counts: one batched server request combines Firestore and database comments.
+  const countsCall = async (query = '') => {
+    const res = await rawCall('/api/legacy-comments/counts' + query);
+    return { status: res.status, data: await res.json() };
+  };
+  const expected = () => {
+    const hidden = new Set(sqlite.prepare("select content_id from pdx_ugc_hidden where kind='chat_message'").all().map(r => r.content_id));
+    const all = new Map();
+    for (const r of sqlite.prepare('select id, pid from pdx_legacy_comments').all()) all.set(r.id, r.pid);
+    for (const [id, d] of fsDocs) if (!all.has(id)) all.set(id, d.pid);
+    const out = {};
+    for (const [id, pid] of all) if (pid && !hidden.has(id)) out[pid] = (out[pid] || 0) + 1;
+    return out;
+  };
+  const listCalls = () => external.filter(e => e.url.includes('/comments_v2?pageSize=')).length;
+  let beforeList = listCalls();
+  const allCounts = await countsCall();
+  check(allCounts.status === 200, 'counts endpoint answers');
+  assert.deepEqual(allCounts.data.counts, expected());
+  passed++;
+  check(allCounts.data.counts['person-b'] >= 3, 'counts include Firestore and database comments');
+  check(listCalls() - beforeList >= 2, 'counts follow Firestore pagination');
+  check(external.filter(e => e.url.includes('/comments_v2?pageSize=')).every(e => e.opts.headers.Authorization === 'Bearer test-admin-token'), 'counts read Firestore with server credentials');
+  check(!JSON.stringify(allCounts.data).includes('Existing politician comment'), 'counts expose no comment text');
+
+  beforeList = listCalls();
+  const subset = await countsCall('?pid=person-b&pid=nobody');
+  assert.deepEqual(subset.data.counts, { 'person-b': expected()['person-b'], nobody: 0 });
+  passed++;
+  check(listCalls() === beforeList, 'repeated count requests use the cache');
+  check((await countsCall('?pid=' + 'x'.repeat(201))).status === 400, 'oversized count pid is rejected');
+
+  sqlite.prepare("insert into pdx_ugc_hidden(kind,content_id) values ('chat_message','lc_old_person_b')").run();
+  check((await countsCall('?pid=person-b')).data.counts['person-b'] === subset.data.counts['person-b'] - 1, 'hidden comments are removed from cached counts immediately');
+  sqlite.prepare("delete from pdx_ugc_hidden where kind='chat_message' and content_id='lc_old_person_b'").run();
+
+  const countPost = await call({ ...base('comment'), pid: 'count-new-person' });
+  check(countPost.status === 201, 'comment for a new politician is posted');
+  fsDocs.set(countPost.data.comment.id, { pid: 'count-new-person', name: 'Visitor', text: 'New comment', created_at: 1 });
+  check((await countsCall('?pid=count-new-person')).data.counts['count-new-person'] === 1, 'posting invalidates cached counts');
+
+  // A fresh browser with no local storage renders the server counts on its cards.
+  function countBrowser(pids) {
+    const env = environment();
+    const chips = pids.map(pid => {
+      const span = { textContent: '0' };
+      return { pid, span, getAttribute: () => pid, querySelector: () => span };
+    });
+    const requests = [];
+    env.document.querySelectorAll = sel => sel === '[data-comment-pid]' ? chips : [];
+    env.db = { collection() { throw new Error('direct Firestore access'); } };
+    env._initCommentButtons = () => {};
+    env._commentCounts = {};
+    env._syncCommentCountToUI = (pid, n) => { env._commentCounts[pid] = n; chips.filter(c => c.pid === pid).forEach(c => { c.span.textContent = n; }); };
+    env.fetch = (url, opts) => { requests.push(url); return rawCall(url, opts); };
+    vm.runInContext(section(src, '  var _commentCountsServer = null;', '  function _startVotesListener()'), env);
+    return { env, chips, requests };
+  }
+  const fresh = countBrowser(['person-b', 'count-new-person', 'nobody']);
+  const first = fresh.env._loadCommentCounts();
+  await Promise.all([first, fresh.env._loadCommentCounts()]);
+  check(fresh.requests.length === 1 && fresh.requests[0] === '/api/legacy-comments/counts', 'all card counts load in one server request');
+  check(Number(fresh.chips[0].span.textContent) === expected()['person-b'], 'fresh browser shows the politician comment count');
+  check(Number(fresh.chips[1].span.textContent) === 1 && Number(fresh.chips[2].span.textContent) === 0, 'other cards show their own counts');
+  check(fresh.env.localStorage.getItem('pdx_local_comments_v3') === null, 'loading counts does not copy comments into local storage');
+  await fresh.env._loadCommentCounts();
+  check(fresh.requests.length === 1, 'browser reuses recent counts');
+  check(!/_commentsColl\s*\(|db\.collection\(['"]comments_v2['"]\)/.test(src), 'politician comment code has no direct Firestore reads');
+
+  const freshPost = await call({ ...base('comment'), pid: 'count-failure' });
+  check(freshPost.status === 201, 'another post invalidates the count cache');
+  console.error = () => {};
+  firestoreFails = true;
+  const failedCounts = await countsCall();
+  check(failedCounts.status === 500 && !failedCounts.data.counts, 'failed Firestore count read does not return misleading counts');
+  firestoreFails = false;
+  console.error = originalError;
+  check((await countsCall()).status === 200, 'counts recover after a failed read');
+
+  const reportLookup = await reports.loadContent('chat_message', 'lc_old_person_b', 'Bearer member');
+  check(reportLookup && reportLookup.body === 'Existing politician comment', 'reported Firestore comment can be loaded');
+  check(external.at(-1).opts.headers.Authorization === 'Bearer test-admin-token', 'report lookup uses server credentials');
+
+  delete process.env.FIREBASE_SERVICE_ACCOUNT;
 
   const fetchThroughServer = m.fetch;
   m.fetch = async () => { throw new Error('Network unavailable'); };
   me('cf-comment').value = 'Another reasonable comment';
   await m.submitComment();
-  check(local().length === 2 && me('cf-error-text').textContent === 'Network unavailable' && m.firestoreWrites.length === 1, 'network failure does not fall back to a direct write');
+  check(local().length === 2 && me('cf-error-text').textContent === 'Network unavailable' && m.firestoreWrites.length === 0, 'network failure does not fall back to a direct write');
   m.fetch = fetchThroughServer;
 
   const rules = [

@@ -108,31 +108,33 @@
   function _loadAgendaVotes() {
     var upBtns = document.querySelectorAll('.agenda-vote-up');
     var pending = 0;
+    var cards = [];
     upBtns.forEach(function(upBtn) {
       var match = upBtn.getAttribute('onclick').match(/handleAgendaVote\(this,'([^']+)'/);
-      if (!match) return;
-      var pid = match[1];
-      pending++;
-      // One-time read instead of a persistent per-card onSnapshot listener.
-      // Each agenda card previously opened its own real-time Firestore listener
-      // that stayed open for the life of the page and re-scanned the whole grid
-      // on every change — dozens of live listeners and O(n^2) total recomputes
-      // on load. The user's own vote is already reflected optimistically in
-      // handleAgendaVote, so a single get() per card is all that's needed.
-      db.collection('votes').doc(pid).get().then(function(doc) {
-        if (!doc.exists) return;
-        var data = doc.data();
-        var card = upBtn.closest('.card-holo');
+      if (match) cards.push({ pid: match[1], upBtn: upBtn });
+    });
+    // One batched server read for every agenda card. The tallies live in the
+    // Firestore "votes" collection, which browsers can no longer read directly.
+    var apply = function(votes) {
+      cards.forEach(function(c) {
+        var data = votes[c.pid];
+        if (!data) return;
+        var card = c.upBtn.closest('.card-holo');
         if (!card) return;
         var dBtn = card.querySelector('.agenda-vote-down');
-        if (typeof data.likes === 'number') { var lv = Math.max(0, data.likes); upBtn.dataset.count = lv; upBtn.querySelector('.vote-count').textContent = lv; }
+        if (typeof data.likes === 'number') { var lv = Math.max(0, data.likes); c.upBtn.dataset.count = lv; c.upBtn.querySelector('.vote-count').textContent = lv; }
         if (dBtn && typeof data.dislikes === 'number') { var dv = Math.max(0, data.dislikes); dBtn.dataset.count = dv; dBtn.querySelector('.vote-count').textContent = dv; }
-      }, function(e) { console.warn("agenda votes read error:", e); }).then(function() {
-        // Recompute the "Total Votes Cast" figure once, after the last card
-        // resolves — not once per card.
-        if (--pending <= 0) { _updateMandateVoteTotal(); if (typeof _mandateMaybeSortByVotes === 'function') _mandateMaybeSortByVotes(); }
       });
-    });
+    };
+    var done = function() { _updateMandateVoteTotal(); if (typeof _mandateMaybeSortByVotes === 'function') _mandateMaybeSortByVotes(); };
+    if (!cards.length) { done(); }
+    else {
+      fetch('/api/shared-votes', { headers: { Accept: 'application/json' } })
+        .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function(j) { apply((j && j.votes) || {}); })
+        .catch(function(e) { console.warn("agenda votes read error:", e); })
+        .then(done, done);
+    }
     Object.keys(_agendaVoted).forEach(function(pid) {
       var dir = _agendaVoted[pid]; if (!dir) return;
       var sel = dir === 'up' ? '.agenda-vote-up' : '.agenda-vote-down';
@@ -183,12 +185,14 @@
 
     if (typeof _updateMandateVoteTotal === 'function') _updateMandateVoteTotal();
     localStorage.setItem('pdx_agenda_voted', JSON.stringify(_agendaVoted));
-    var update = { updated: firebase.firestore.FieldValue.serverTimestamp() };
-    if (upDelta !== 0) update.likes = firebase.firestore.FieldValue.increment(upDelta);
-    if (downDelta !== 0) update.dislikes = firebase.firestore.FieldValue.increment(downDelta);
-    _fbAuthReady.then(function() {
-      db.collection('votes').doc(pid).set(update, { merge: true }).catch(function(e) { console.warn("agenda vote write error:", e); });
-    });
+    if (upDelta !== 0 || downDelta !== 0) {
+      fetch('/api/shared-votes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pid: pid, likes: upDelta, dislikes: downDelta })
+      }).then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); })
+        .catch(function(e) { console.warn("agenda vote write error:", e); });
+    }
     // The Firestore write above is the whole of it. A mirror POST to /api/votes
     // used to sit here; no Function was ever routed at that path, so it 404'd on
     // every agenda tap. Removed rather than repointed — the agenda tally has one
