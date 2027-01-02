@@ -117,6 +117,26 @@ async function main() {
     after += Buffer.byteLength(code);
   }
 
+  // Compass injects its stylesheet from JavaScript, by the plain name
+  // /compass-overlay.css. That name is not fingerprinted, so the service
+  // worker can serve a returning visitor a cached copy from before the
+  // deploy. An older copy hides the floating Compass button while Compass
+  // is idle. Point both the published plain script and its fingerprinted
+  // copy at the fingerprinted stylesheet, whose URL changes with the CSS.
+  // A stale page that asks for a retired script fingerprint falls back to
+  // the plain script, so that copy is rewritten too.
+  const compassCss = map.get('/compass-overlay.css');
+  if (compassCss) {
+    const jsUrls = ['/compass-overlay.js', map.get('/compass-overlay.js')].filter(Boolean);
+    for (const jsUrl of jsUrls) {
+      const jsPath = path.join(root, jsUrl.slice(1));
+      if (!fs.existsSync(jsPath)) continue;
+      const beforeJs = fs.readFileSync(jsPath, 'utf8');
+      const afterJs = beforeJs.split('/compass-overlay.css').join(compassCss);
+      if (afterJs !== beforeJs) fs.writeFileSync(jsPath, afterJs);
+    }
+  }
+
   // 3. Point the HTML tags at the fingerprinted copies.
   let touched = 0;
   for (const [file, html] of sources) {

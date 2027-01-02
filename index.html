@@ -16137,6 +16137,64 @@ window.PDXLazy = (function () {
   })();
   </script>
 
+  <script>
+  // A tab left open, or restored from the back-forward cache, keeps the
+  // document it already loaded. If that document predates Compass, or
+  // points at an older overlay script, the floating button stays missing
+  // until the tab is replaced. A new tab loads the current document, which
+  // is why Compass can appear there and not in the old tab.
+  // When this tab is shown again, compare its overlay script with a fresh
+  // copy of the homepage and reload only when the overlay is missing or old.
+  (function () {
+    var checking = false;
+    function overlayName(text) {
+      var m = String(text || '').match(/compass-overlay(?:\.[0-9a-f]{10})?\.js/);
+      return m ? m[0] : '';
+    }
+    function currentOverlayName() {
+      var nodes = document.querySelectorAll('script[src*="compass-overlay"]');
+      for (var i = 0; i < nodes.length; i++) {
+        var name = overlayName(nodes[i].getAttribute('src'));
+        if (name) return name;
+      }
+      return '';
+    }
+    function busy() {
+      try {
+        var a = document.activeElement;
+        if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT' || a.isContentEditable)) return true;
+      } catch (e) {}
+      return false;
+    }
+    function check() {
+      if (checking || busy()) return;
+      checking = true;
+      // Query string so the service worker's cached '/' shell is not reused.
+      fetch('/?pdx-fresh=' + Date.now(), { cache: 'no-store', credentials: 'same-origin' }).then(function (res) {
+        if (!res || !res.ok) return '';
+        return res.text();
+      }).then(function (html) {
+        checking = false;
+        if (!html) return;
+        var want = overlayName(html);
+        if (!want) return;
+        var have = currentOverlayName();
+        var missing = !document.getElementById('pdx-compass-overlay');
+        if (have === want && !missing) return;
+        if (busy()) return;
+        try {
+          if (sessionStorage.getItem('pdx_compass_fresh_reload') === want + '|' + have) return;
+          sessionStorage.setItem('pdx_compass_fresh_reload', want + '|' + have);
+        } catch (e) {}
+        location.reload();
+      }).catch(function () { checking = false; });
+    }
+    window.addEventListener('pageshow', function (e) { if (e && e.persisted) check(); });
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') check();
+    });
+  })();
+  </script>
   <script defer src="/compass-overlay.js"></script>
   <script defer src="/money-vs-votes.js"></script>
 </body>

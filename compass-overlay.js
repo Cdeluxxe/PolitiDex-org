@@ -13951,6 +13951,58 @@ function billJumpReply(res) {
   }
 
 
+  // Long-lived tabs and back-forward cache keep the overlay they already
+  // loaded. When the tab is shown again, reload if the published overlay
+  // script is newer, or if this page should have the launcher and does not.
+  (function watchOverlayFreshness() {
+    var checking = false;
+    function overlayName(text) {
+      var m = String(text || '').match(/compass-overlay(?:\.[0-9a-f]{10})?\.js/);
+      return m ? m[0] : '';
+    }
+    function currentOverlayName() {
+      var nodes = doc.querySelectorAll('script[src*="compass-overlay"]');
+      for (var i = 0; i < nodes.length; i++) {
+        var name = overlayName(nodes[i].getAttribute('src'));
+        if (name) return name;
+      }
+      return '';
+    }
+    function busy() {
+      try {
+        var a = doc.activeElement;
+        if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT' || a.isContentEditable)) return true;
+      } catch (e) {}
+      return false;
+    }
+    function check() {
+      if (checking || busy()) return;
+      checking = true;
+      fetch('/?pdx-fresh=' + Date.now(), { cache: 'no-store', credentials: 'same-origin' }).then(function (res) {
+        if (!res || !res.ok) return '';
+        return res.text();
+      }).then(function (html) {
+        checking = false;
+        if (!html) return;
+        var want = overlayName(html);
+        if (!want) return;
+        var have = currentOverlayName();
+        var missing = !doc.getElementById('pdx-compass-overlay');
+        if (have === want && !missing) return;
+        if (busy()) return;
+        try {
+          if (sessionStorage.getItem('pdx_compass_fresh_reload') === want + '|' + have) return;
+          sessionStorage.setItem('pdx_compass_fresh_reload', want + '|' + have);
+        } catch (e) {}
+        window.location.reload();
+      }).catch(function () { checking = false; });
+    }
+    window.addEventListener('pageshow', function (e) { if (e && e.persisted) check(); });
+    doc.addEventListener('visibilitychange', function () {
+      if (doc.visibilityState === 'visible') check();
+    });
+  })();
+
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot);
   else boot();
 })(typeof window !== 'undefined' ? window : globalThis);
