@@ -45,7 +45,7 @@ const PLAN = [
   { id: 'tucker_smith',      kind: 'candidate', office: 'Utah State Senate — 2026 Candidate (Senate District 23)' },
 
   // — House 2026 candidates (each shares a seat with a recorded incumbent) —
-  { id: 'stephen_miller',    kind: 'candidate', office: 'Utah House of Representatives — 2026 Candidate (House District 41)' },
+  { id: 'stephen_miller_ut', kind: 'candidate', office: 'Utah House of Representatives — 2026 Candidate (House District 41)' },
   { id: 'steve_aste',        kind: 'candidate', office: 'Utah House of Representatives — 2026 Candidate (House District 41)' },
   { id: 'eryn_russo',        kind: 'candidate', office: 'Utah House of Representatives — 2026 Candidate (House District 41)' },
   { id: 'tom_waqa',          kind: 'candidate', office: 'Utah House of Representatives — 2026 Candidate (House District 61)' },

@@ -87,7 +87,7 @@ export function buildCurated(root = ROOT) {
   const roster = vm.runInNewContext(read("cmp-data.js") + "\n;window.CMP_DATA;", { window: {} }) || {};
   for (const id of Object.keys(roster).sort()) {
     const p = roster[id];
-    const name = p && p.name ? slug(p.name) : "";
+    const name = p && p.name && id !== "stephen_miller_ut" ? slug(p.name) : "";
     const list = data[id]
       || (aliases[id] && data[aliases[id]])
       || (name && data[name])

@@ -551,10 +551,39 @@
         return _pmDupCache;
       }
 
+      // Before a curator writes either Stephen Miller, physically move the Utah
+      // candidate's legacy Firestore document so neither write can overwrite or
+      // delete the other person's record.
+      function _pmMoveLegacyMiller(ids) {
+        if (!ids.some(function (id) { return id === 'stephen_miller' || id === 'stephen_miller_ut'; })) return Promise.resolve();
+        var col = db.collection('politicians');
+        var oldRef = col.doc('stephen_miller'), newRef = col.doc('stephen_miller_ut');
+        return oldRef.get().then(function (old) {
+          var d = old.exists ? old.data() : null;
+          if (!d || !/^(utah|ut)$/i.test(String(d.state || '').trim())) return;
+          return db.runTransaction(function (tx) {
+            return Promise.all([tx.get(oldRef), tx.get(newRef)]).then(function (rows) {
+              var cur = rows[0].exists ? rows[0].data() : null;
+              if (!cur || !/^(utah|ut)$/i.test(String(cur.state || '').trim())) return;
+              if (rows[1].exists) {
+                // The new document is the curator's later version. It can be
+                // edited, but the older Utah document must not be overwritten.
+                if (ids.indexOf('stephen_miller') >= 0) throw new Error('Both stephen_miller and stephen_miller_ut hold a Utah record; resolve the duplicate before editing.');
+                return;
+              }
+              tx.set(newRef, cur);
+              tx.delete(oldRef);
+            });
+          });
+        });
+      }
+
       // Write a record to Firestore and keep the in-memory mirrors + directory
       // in sync. Shared by save, create, and the quick-action buttons.
       function _pmPersist(id, merged, okMsg, after) {
-        return db.collection('politicians').doc(id).set(merged).then(function () {
+        return _pmMoveLegacyMiller([id]).then(function () {
+          return db.collection('politicians').doc(id).set(merged);
+        }).then(function () {
           PROFILES[id] = merged;
           _pmMirror(id);
           if (typeof CMP_DATA !== 'undefined') { CMP_DATA[id] = merged; }
@@ -1150,7 +1179,8 @@
             if (_pmInFirestore(item.id)) batch.update(ref, { district: item.to, updatedAt: stamp });
             else { var fullDoc = _pmCopy(PROFILES[item.id] || {}); fullDoc.district = item.to; fullDoc.updatedAt = stamp; batch.set(ref, fullDoc); }
           });
-          batch.commit().then(function () {
+          _pmMoveLegacyMiller(chunks[idx].map(function (item) { return item.id; }))
+            .then(function () { return batch.commit(); }).then(function () {
             chunks[idx].forEach(function (item) {
               if (PROFILES[item.id]) { PROFILES[item.id].district = item.to; PROFILES[item.id].updatedAt = stamp; _pmMirror(item.id); }
               if (typeof CMP_DATA !== 'undefined' && CMP_DATA[item.id]) { CMP_DATA[item.id].district = item.to; }
@@ -1720,7 +1750,8 @@
             if (_pmInFirestore(it.id)) batch.update(ref, upd);
             else { var fullDoc = _pmCopy(PROFILES[it.id] || {}); for (var uk in upd) fullDoc[uk] = upd[uk]; batch.set(ref, fullDoc); }
           });
-          batch.commit().then(function () {
+          _pmMoveLegacyMiller(items.map(function (it) { return it.id; }))
+            .then(function () { return batch.commit(); }).then(function () {
             chunks[idx].forEach(function (it) {
               var patch = { district: 'District ' + it.num, districtSource: 'bulk-manual', districtAssignedAt: stamp, updatedAt: stamp };
               if (PROFILES[it.id]) { for (var k in patch) PROFILES[it.id][k] = patch[k]; _pmMirror(it.id); }
@@ -2775,6 +2806,20 @@
           var explicitId = (rec && rec.id != null) ? _pmSlug(rec.id) : '';
           if (!name && !explicitId) { failed.push({ label: label, reason: 'missing both name and id' }); return; }
 
+          // Two different people are named Stephen Miller. Route Utah imports,
+          // including older exports still carrying the shared id, to the Utah file.
+          var importUtah = /^(utah|ut)$/i.test(String(rec.state || '').trim());
+          if ((explicitId === 'stephen_miller' || (!explicitId && _pmSlug(name) === 'stephen_miller')) && importUtah) {
+            explicitId = 'stephen_miller_ut';
+            rec = Object.assign({}, rec, { id: explicitId });
+          } else if (!explicitId && _pmSlug(name) === 'stephen_miller') {
+            if (!String(rec.state || '').trim() && !/white house/i.test(String(rec.office || ''))) {
+              failed.push({ label: label, reason: 'two people are named Stephen Miller; include an id (stephen_miller or stephen_miller_ut) or a state' });
+              return;
+            }
+            explicitId = 'stephen_miller';
+          }
+
           // Resolve a target id + action against existing data AND records
           // already staged in this same paste, so repeats merge instead of
           // colliding (Firestore forbids writing one doc twice per batch).
@@ -2819,7 +2864,8 @@
           batch.set(db.collection('politicians').doc(item.id), item.doc);
         });
 
-        batch.commit().then(function () {
+        _pmMoveLegacyMiller(planned.map(function (item) { return item.id; }))
+        .then(function () { return batch.commit(); }).then(function () {
           planned.forEach(function (item) {
             PROFILES[item.id] = item.doc;
             _pmMirror(item.id);
@@ -3011,7 +3057,9 @@
       window.pmDeleteConfirmed = function (id) {
         var p = (typeof PROFILES === 'object' && PROFILES && PROFILES[id]) ? PROFILES[id] : {};
         var label = p.name || id;
-        db.collection('politicians').doc(id).delete().then(function () {
+        _pmMoveLegacyMiller([id]).then(function () {
+          return db.collection('politicians').doc(id).delete();
+        }).then(function () {
           // Removes the Firestore doc. A roster politician stays on the roster
           // (the roster is not Firestore) and falls back to its roster row.
           _pmMirror(id, true);
@@ -3049,10 +3097,17 @@
           if (g) {
             Object.keys(g).forEach(function (k) { delete g[k]; });
             if (window._pdxFullIds) window._pdxFullIds.clear();
-            qs.forEach(function (doc) {
-              g[doc.id] = doc.data();
-              if (typeof CMP_DATA !== 'undefined') { CMP_DATA[doc.id] = doc.data(); }
-              if (window._pdxFullIds) window._pdxFullIds.add(doc.id);
+            var liveDocs = {};
+            qs.forEach(function (doc) { liveDocs[doc.id] = doc.data(); });
+            var oldMiller = liveDocs.stephen_miller;
+            if (oldMiller && /^(utah|ut)$/i.test(String(oldMiller.state || '').trim())) {
+              if (!Object.prototype.hasOwnProperty.call(liveDocs, 'stephen_miller_ut')) liveDocs.stephen_miller_ut = oldMiller;
+              delete liveDocs.stephen_miller;
+            }
+            Object.keys(liveDocs).forEach(function (id) {
+              g[id] = liveDocs[id];
+              if (typeof CMP_DATA !== 'undefined') { CMP_DATA[id] = liveDocs[id]; }
+              if (window._pdxFullIds) window._pdxFullIds.add(id);
             });
           }
           return _pmLoadRoster(true).then(function () { return qs; });

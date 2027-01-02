@@ -105,7 +105,19 @@
     return hits.length === 1 ? hits[0] : '';
   }
 
+  function splitLegacyMiller(docs) {
+    var old = docs && docs.stephen_miller;
+    if (!old || !/^(utah|ut)$/i.test(String(old.state || '').trim())) return docs;
+    var out = {};
+    Object.keys(docs).forEach(function (id) {
+      if (id !== 'stephen_miller') out[id] = docs[id];
+      else if (!Object.prototype.hasOwnProperty.call(docs, 'stephen_miller_ut')) out.stephen_miller_ut = old;
+    });
+    return out;
+  }
+
   function apply(docs) {
+    docs = splitLegacyMiller(docs);
     var C = window.CMP_DATA = window.CMP_DATA || {};
     var P = window.PROFILES;
     var byName = {};
