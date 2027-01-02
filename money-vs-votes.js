@@ -2,7 +2,7 @@
    money-vs-votes.js — Money vs. Votes (separate from Word vs Action)
    ----------------------------------------------------------------------------
    Single client module powered by /money-vs-votes.json across:
-     1. Congress profiles (/p/<pid>): header badge beside Word vs Action,
+     1. Congress profiles (/p/<pid>): standalone chip below Word vs Action,
         money icons on topic rows, and Follow the Money section below topics.
      2. Issue/topic pages (/i/<topic>): lobbying groups, documented positions,
         reported spending, and member vote alignment linking back to profiles.
@@ -121,27 +121,34 @@
     }
   }
 
-  // ── 1. Profile Header Badge HTML ────────────────────────────────────────
+  // ── 1. Standalone Money vs. Votes chip below Word vs Action ─────────────
   function badgeHtml(m) {
     if (!m) return '';
     var scored = m.hasEnoughData && typeof m.matchPct === 'number';
     var min = (cachedData && cachedData.minScoredVotes) || 5;
     var fill = scored ? m.matchPct : Math.min(100, Math.round((m.scoredVotes / min) * 100));
-    var bar = '<span class="pdxmvv-hdr-meter" aria-hidden="true"><span style="width:' + Math.max(0, Math.min(100, fill)) + '%"></span></span>';
-    if (scored) {
-      return '<a href="#pdxsec-money-votes" class="pdxmvv-hdr-badge" data-pdxmvv-badge="' + esc(m.pid) + '"' +
-        ' aria-label="Money vs. Votes: votes match donor lobbying ' + m.matchPct + ' percent, matched ' + m.matchedVotes + ' of ' + m.scoredVotes + ' scored votes">' +
-        '<span class="pdxmvv-hdr-kicker">Money vs. Votes</span>' +
-        '<span class="pdxmvv-hdr-val">Votes match donor lobbying: ' + m.matchPct + '%</span>' + bar +
-        '<span class="pdxmvv-hdr-sub">Matched ' + m.matchedVotes + ' of ' + m.scoredVotes + ' scored votes · Alignment, not proof ↓</span>' +
-      '</a>';
-    }
+    var cash = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+      '<rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="3"></circle>' +
+      '<path d="M12.9 10.8c-.3-.3-1.7-.4-1.8.5 0 .8 1.8.5 1.8 1.4-.1.8-1.4.8-1.9.4M12 10.3v3.4M5 9.5v5M19 9.5v5"></path></svg>';
+    var vote = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+      '<path d="M7 12V3h10v9"></path><path d="m9.5 7.5 1.8 1.8 3.4-3.5"></path>' +
+      '<path d="M3.5 12h4l1.5 2h6l1.5-2h4V21h-17z"></path></svg>';
+    var title = scored ? 'Votes match donor lobbying: ' + m.matchPct + '%' : 'Not enough data yet';
     var remaining = Math.max(0, min - m.scoredVotes);
-    return '<a href="#pdxsec-money-votes" class="pdxmvv-hdr-badge is-nodata" data-pdxmvv-badge="' + esc(m.pid) + '">' +
-      '<span class="pdxmvv-hdr-kicker">Money vs. Votes</span>' +
-      '<span class="pdxmvv-hdr-val">Not enough data yet</span>' + bar +
-      '<span class="pdxmvv-hdr-sub">' + m.scoredVotes + ' of ' + min + ' scored votes collected · ' + remaining + ' more needed</span>' +
-      '<span class="pdxmvv-hdr-sub pdxmvv-hdr-more">View donors and votes ↓</span>' +
+    var sub = scored
+      ? 'Matched ' + m.matchedVotes + ' of ' + m.scoredVotes + ' scored votes'
+      : m.scoredVotes + ' of ' + min + ' scored votes collected · ' + remaining + ' more needed';
+    return '<a href="#pdxsec-money-votes" class="pdxmvv-hdr-badge' + (scored ? '' : ' is-nodata') + '" data-pdxmvv-badge="' + esc(m.pid) + '">' +
+      '<span class="pdxmvv-chip-titlebar">' +
+        '<span class="pdxmvv-chip-icon" aria-hidden="true">' + cash + '</span>' +
+        '<span class="pdxmvv-hdr-kicker">Money vs. Votes</span>' +
+        '<span class="pdxmvv-chip-icon" aria-hidden="true">' + vote + '</span>' +
+      '</span>' +
+      '<span class="pdxmvv-hdr-val">' + esc(title) + '</span>' +
+      '<span class="pdxmvv-hdr-sub">' + esc(sub) + '</span>' +
+      '<span class="pdxmvv-hdr-meter" aria-hidden="true"><span style="width:' + Math.max(0, Math.min(100, fill)) + '%"></span></span>' +
+      '<span class="pdxmvv-hdr-sub pdxmvv-hdr-more">View Follow the Money <span aria-hidden="true">↓</span></span>' +
+      '<span class="pdxmvv-chip-fine">Shows alignment, not proof of influence.</span>' +
     '</a>';
   }
 
@@ -476,19 +483,34 @@
   // ── Mount orchestrator across all pages ─────────────────────────────────
   function mountProfile(data) {
     var pid = currentPid();
-    if (!pid || !data.members || !data.members[pid]) return;
+    if (!pid || !data.members || !data.members[pid]) {
+      if (/^\/p\//.test(location.pathname || '')) {
+        var stale = document.querySelectorAll('.pdxmvv-hdr-wrap');
+        for (var si = 0; si < stale.length; si++) if (stale[si].parentNode) stale[si].parentNode.removeChild(stale[si]);
+      }
+      return;
+    }
     var m = data.members[pid];
 
-    // 1) Header second badge beside Word vs Action (.pdxv3-pivot-hero)
-    var wvaHero = document.querySelector('.pdxv3-pivot-hero');
-    if (wvaHero && !document.querySelector('[data-pdxmvv-badge="' + pid + '"]')) {
-      var wrap = document.createElement('div');
-      wrap.className = 'pdxmvv-hdr-wrap';
-      wrap.setAttribute('data-pdxmvv-wrap', pid);
-      wrap.innerHTML = badgeHtml(m);
-      // The Word vs Action scale has a fixed height; keep this card in normal flow below it.
-      var stage = wvaHero.closest('.pdxv3-stage') || wvaHero;
-      stage.insertAdjacentElement('afterend', wrap);
+    // 1) One standalone chip directly below the entire Word vs Action card.
+    var wvaBlock = document.querySelector('.pdxv3-hm');
+    var existingWrap = null;
+    var wraps = document.querySelectorAll('.pdxmvv-hdr-wrap');
+    for (var wi = 0; wi < wraps.length; wi++) {
+      var w = wraps[wi];
+      if (!existingWrap && wvaBlock && w.getAttribute('data-pdxmvv-wrap') === pid) existingWrap = w;
+      else if (w.parentNode) w.parentNode.removeChild(w);
+    }
+    if (wvaBlock && wvaBlock.parentNode) {
+      if (!existingWrap) {
+        existingWrap = document.createElement('div');
+        existingWrap.className = 'pdxmvv-hdr-wrap';
+        existingWrap.setAttribute('role', 'region');
+        existingWrap.setAttribute('aria-label', 'Money vs. Votes');
+        existingWrap.setAttribute('data-pdxmvv-wrap', pid);
+        existingWrap.innerHTML = badgeHtml(m);
+      }
+      if (wvaBlock.nextElementSibling !== existingWrap) wvaBlock.insertAdjacentElement('afterend', existingWrap);
     }
 
     // 2) Small money icon on topic rows (.pdxtree-leaf[data-pdxtree-issue])
@@ -618,6 +640,16 @@
   document.addEventListener('click', function (ev) {
     var t = ev.target && ev.target.closest ? ev.target : null;
     if (!t) return;
+    var chip = t.closest('[data-pdxmvv-badge]');
+    if (chip) {
+      var moneySection = document.getElementById('pdxsec-money-votes');
+      if (moneySection && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey && !ev.altKey) {
+        ev.preventDefault();
+        try { moneySection.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        catch (e) { moneySection.scrollIntoView(); }
+      }
+      return;
+    }
     var jump = t.closest('[data-pdxmvv-topic-jump]');
     if (jump) {
       ev.preventDefault();

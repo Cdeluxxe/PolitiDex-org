@@ -1017,6 +1017,21 @@
   }
 }
 
+/* Money vs. Votes occupies row 9 when present; keep every following module in order. */
+.profile-hero.pdxv3-wva-promoted:has(> .pdxmvv-hdr-wrap) > .pdxv3-finance-mod { grid-row: 10; }
+.profile-hero.pdxv3-wva-promoted:has(> .pdxmvv-hdr-wrap) .profile-hero-id > .pdx-onpage,
+.profile-hero.pdxv3-wva-promoted:has(> .pdxmvv-hdr-wrap) .profile-hero-id > .pdx-atk { grid-row: 11; }
+.profile-hero.pdxv3-wva-promoted:has(> .pdxmvv-hdr-wrap) .profile-hero-score:has(.pdxwa-shape),
+.profile-hero.pdxv3-wva-promoted:has(> .pdxmvv-hdr-wrap) .profile-hero-score:has(.pdxwa-brief) { grid-row: 12; }
+.profile-hero.pdxv3-wva-promoted:has(> .pdxmvv-hdr-wrap):has(> .pdxv3-finance-mod:not([hidden]) .pdx-mchip-host > *) .profile-hero-id > .pdx-onpage,
+.profile-hero.pdxv3-wva-promoted:has(> .pdxmvv-hdr-wrap):has(> .pdxv3-finance-mod:not([hidden]) .pdx-mchip-host > *) .profile-hero-id > .pdx-atk { grid-row: 11; }
+.profile-hero.pdxv3-wva-promoted:has(> .pdxmvv-hdr-wrap):has(> .pdxv3-finance-mod:not([hidden]) .pdx-mchip-host > *) .profile-hero-score:has(.pdxwa-shape),
+.profile-hero.pdxv3-wva-promoted:has(> .pdxmvv-hdr-wrap):has(> .pdxv3-finance-mod:not([hidden]) .pdx-mchip-host > *) .profile-hero-score:has(.pdxwa-brief) { grid-row: 12; }
+@media (max-width: 480px) {
+  .profile-hero.pdxv3-wva-promoted:has(> .pdxmvv-hdr-wrap) .profile-hero-score { grid-row: 12; }
+  .profile-hero.pdxv3-wva-promoted:has(> .pdxmvv-hdr-wrap):has(> .pdxv3-finance-mod:not([hidden]) .pdx-mchip-host > *) .profile-hero-score { grid-row: 12; }
+}
+
 /* ── Campaign Finance: HUD telemetry console ────────────────────────────────
    On screens up to 768px the generic `section:not(#hero) { padding: 3.5rem
    !important }` page spacing inflated this <section> with ~56px empty bands

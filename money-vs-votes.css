@@ -15,55 +15,6 @@
   --mvv-panel-border: rgba(148, 163, 184, 0.22);
 }
 
-/* ── Profile Header Second Badge (beside Word vs Action) ───────────────── */
-.pdxmvv-hdr-badge {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.14rem;
-  margin-top: 0.45rem;
-  padding: 0.42rem 0.78rem;
-  border-radius: 10px;
-  background: var(--mvv-bg);
-  border: 1.5px solid var(--mvv-border);
-  color: var(--mvv-text);
-  font-family: 'Barlow', system-ui, sans-serif;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
-}
-.pdxmvv-hdr-badge:hover {
-  background: rgba(15, 118, 110, 0.24);
-  border-color: var(--mvv-accent);
-  transform: translateY(-1px);
-}
-.pdxmvv-hdr-kicker {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 0.64rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--mvv-accent);
-}
-.pdxmvv-hdr-val {
-  font-family: 'Bebas Neue', 'Barlow Condensed', sans-serif;
-  font-size: 1.15rem;
-  letter-spacing: 0.03em;
-  line-height: 1.05;
-  color: #f0fdfa;
-}
-.pdxmvv-hdr-sub {
-  font-size: 0.72rem;
-  color: var(--mvv-muted);
-}
-.pdxmvv-hdr-badge.is-nodata {
-  background: rgba(100, 116, 139, 0.14);
-  border-color: rgba(148, 163, 184, 0.32);
-}
-.pdxmvv-hdr-badge.is-nodata .pdxmvv-hdr-kicker { color: #cbd5e1; }
-.pdxmvv-hdr-badge.is-nodata .pdxmvv-hdr-val { font-size: 0.88rem; font-family: 'Barlow', sans-serif; font-weight: 600; color: #cbd5e1; }
-
 /* ── Topic Row Money Icon (on .pdxtree-leaf) ───────────────────────────── */
 .pdxmvv-topic-ico {
   display: inline-flex;
@@ -386,30 +337,81 @@
 .pdxmvv-fineprint a { color: var(--mvv-accent); text-decoration: none; }
 .pdxmvv-fineprint a:hover { text-decoration: underline; }
 
-/* ── Header card below the fixed-height Word vs Action scale ───────────── */
-.pdxmvv-hdr-wrap { position: relative; display: block; width: 100%; margin: .65rem 0 .35rem; }
-a.pdxmvv-hdr-badge {
-  position: relative; display: flex; flex-direction: column; align-items: stretch;
+/* ── Standalone Money vs. Votes chip below the whole Word vs Action card ── */
+.pdxmvv-hdr-wrap {
+  position: relative; display: block; box-sizing: border-box;
+  width: 100%; min-width: 0; margin: .75rem 0 .25rem; padding: 0;
+}
+.profile-hero.pdxv3-wva-promoted > .pdxmvv-hdr-wrap {
+  grid-column: 1 / -1; grid-row: 9; margin: .75rem 0 0;
+}
+.pdxmvv-hdr-wrap a.pdxmvv-hdr-badge {
+  --mvv-chip: #4fe0d0;
+  position: relative; display: flex; flex-direction: column; align-items: center;
   box-sizing: border-box; width: 100%; max-width: 100%; height: auto; min-height: 0;
-  margin: 0; padding: .7rem .85rem; gap: .35rem; overflow: visible;
-  white-space: normal; overflow-wrap: anywhere; text-align: left; line-height: 1.35;
-  background: rgba(15, 118, 110, .14);
+  margin: 0; padding: .85rem .9rem .75rem; gap: .25rem;
+  border: 1px solid rgba(79, 224, 208, .55); border-radius: 20px;
+  background:
+    radial-gradient(90% 80% at 0% 0%, rgba(20, 184, 166, .23), transparent 65%),
+    radial-gradient(90% 80% at 100% 100%, rgba(6, 182, 212, .17), transparent 65%),
+    linear-gradient(135deg, #0c262c 0%, #0a1d29 52%, #0b2331 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 6px 20px rgba(2,10,18,.28);
+  color: #e6fffa; font-family: 'Barlow', system-ui, sans-serif;
+  text-align: center; text-decoration: none; cursor: pointer;
+  white-space: normal; overflow: visible; overflow-wrap: anywhere; line-height: 1.35;
+  transition: border-color .15s ease, box-shadow .15s ease;
 }
-a.pdxmvv-hdr-badge span { position: static; display: block; width: auto; height: auto; max-width: 100%; white-space: normal; overflow: visible; text-overflow: clip; }
-a.pdxmvv-hdr-badge .pdxmvv-hdr-kicker { font-size: .78rem; line-height: 1.2; }
-a.pdxmvv-hdr-badge .pdxmvv-hdr-val { font-family: 'Barlow', sans-serif; font-size: 1.05rem; font-weight: 700; letter-spacing: 0; line-height: 1.3; }
-a.pdxmvv-hdr-badge .pdxmvv-hdr-sub { font-size: .82rem; line-height: 1.4; color: #c7e8e2; }
-a.pdxmvv-hdr-badge .pdxmvv-hdr-meter {
-  display: block; width: 100%; height: 6px; border-radius: 999px; overflow: hidden;
-  background: rgba(148, 163, 184, .22);
+.pdxmvv-hdr-wrap a.pdxmvv-hdr-badge:hover {
+  border-color: var(--mvv-chip);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 8px 24px rgba(20,184,166,.18);
 }
-a.pdxmvv-hdr-badge .pdxmvv-hdr-meter > span { display: block; height: 100%; border-radius: inherit; background: var(--mvv-accent); }
-a.pdxmvv-hdr-badge.is-nodata { background: rgba(30, 41, 59, .85); border: 1.5px solid rgba(148, 163, 184, .5); }
-a.pdxmvv-hdr-badge.is-nodata .pdxmvv-hdr-val { color: #f1f5f9; font-size: 1.02rem; }
-a.pdxmvv-hdr-badge.is-nodata .pdxmvv-hdr-sub { color: #cbd5e1; }
-a.pdxmvv-hdr-badge.is-nodata .pdxmvv-hdr-meter > span { background: #5eead4; }
-a.pdxmvv-hdr-badge .pdxmvv-hdr-more { color: var(--mvv-accent); font-weight: 600; }
-a.pdxmvv-hdr-badge:focus-visible { outline: 2px solid var(--mvv-accent); outline-offset: 2px; }
+.pdxmvv-hdr-wrap a.pdxmvv-hdr-badge:focus-visible { outline: 2px solid var(--mvv-chip); outline-offset: 3px; }
+.pdxmvv-hdr-wrap a.pdxmvv-hdr-badge span {
+  position: static; display: block; box-sizing: border-box; max-width: 100%;
+  min-width: 0; white-space: normal; text-align: center;
+}
+.pdxmvv-hdr-wrap a.pdxmvv-hdr-badge .pdxmvv-chip-titlebar {
+  display: grid; grid-template-columns: 42px minmax(0,1fr) 42px;
+  align-items: center; gap: .45rem; width: 100%;
+  padding-bottom: .6rem; margin-bottom: .35rem;
+  border-bottom: 1px solid rgba(79,224,208,.22);
+}
+.pdxmvv-hdr-wrap a.pdxmvv-hdr-badge .pdxmvv-chip-icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 42px; height: 42px; border-radius: 50%;
+  color: var(--mvv-chip); background: rgba(79,224,208,.1);
+  border: 1px solid rgba(79,224,208,.35);
+}
+.pdxmvv-hdr-wrap .pdxmvv-chip-icon svg { display: block; width: 26px; height: 26px; flex: none; }
+.pdxmvv-hdr-wrap a.pdxmvv-hdr-badge .pdxmvv-hdr-kicker {
+  font-family: 'Barlow Condensed', sans-serif; font-size: 1.45rem;
+  font-weight: 700; letter-spacing: .035em; text-transform: none;
+  line-height: 1.1; color: #f0fdfa;
+}
+.pdxmvv-hdr-wrap a.pdxmvv-hdr-badge .pdxmvv-hdr-val {
+  font-family: 'Barlow', sans-serif; font-size: 1.08rem; font-weight: 700;
+  letter-spacing: 0; line-height: 1.3; color: var(--mvv-chip);
+}
+.pdxmvv-hdr-wrap a.pdxmvv-hdr-badge .pdxmvv-hdr-sub { font-size: .82rem; line-height: 1.4; color: #c7e8e2; }
+.pdxmvv-hdr-wrap a.pdxmvv-hdr-badge .pdxmvv-hdr-meter {
+  display: block; width: min(100%, 360px); height: 5px; margin: .25rem 0 .2rem;
+  border-radius: 999px; overflow: hidden; background: rgba(148,163,184,.2);
+}
+.pdxmvv-hdr-wrap a.pdxmvv-hdr-badge .pdxmvv-hdr-meter > span {
+  display: block; height: 100%; border-radius: inherit;
+  background: linear-gradient(90deg,#14b8a6,#67e8f9);
+}
+.pdxmvv-hdr-wrap a.pdxmvv-hdr-badge .pdxmvv-hdr-more { color: var(--mvv-chip); font-weight: 600; margin-top: .1rem; }
+.pdxmvv-hdr-wrap a.pdxmvv-hdr-badge .pdxmvv-hdr-more > span { display: inline; }
+.pdxmvv-hdr-wrap a.pdxmvv-hdr-badge .pdxmvv-chip-fine { font-size: .73rem; line-height: 1.4; color: #a8bfc9; }
+@media (min-width: 768px) {
+  .pdxmvv-hdr-wrap a.pdxmvv-hdr-badge { padding: 1rem 1.25rem .85rem; }
+  .pdxmvv-hdr-wrap a.pdxmvv-hdr-badge .pdxmvv-hdr-kicker { font-size: 1.65rem; }
+  .pdxmvv-hdr-wrap a.pdxmvv-hdr-badge .pdxmvv-hdr-val { font-size: 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pdxmvv-hdr-wrap a.pdxmvv-hdr-badge { transition: none; }
+}
 
 /* ── Shared topic colors (issue-colors.js) ─────────────────────────────── */
 a.pdxmvv-topic-chip {

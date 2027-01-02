@@ -103,6 +103,14 @@ await t("money-vs-votes.js renders badges, Follow the Money, Topic, Bill, Compar
   const lee = win.PDXMoneyVotes.getMember("lee");
   const cruzBadge = win.PDXMoneyVotes.badgeHtml(cruz);
   const leeBadge = win.PDXMoneyVotes.badgeHtml(lee);
+  {
+    const badges = [win.PDXMoneyVotes.badgeHtml(cruz), leeBadge];
+    for (const badge of badges) {
+      assert.equal((badge.match(/<svg /g) || []).length, 2);
+      assert.ok(badge.includes('Shows alignment, not proof of influence.'));
+      assert.ok(badge.includes('href="#pdxsec-money-votes"'));
+    }
+  }
   assert.ok(cruzBadge.includes("Votes match donor lobbying: " + cruz.matchPct + "%"));
   assert.ok(cruzBadge.includes("Matched " + cruz.matchedVotes + " of " + cruz.scoredVotes + " scored votes"));
   assert.ok(leeBadge.includes("Not enough data yet"));
@@ -161,7 +169,7 @@ await t("all target HTML pages, Compare, and Compass wire money-vs-votes cleanly
   assert.ok(R("netlify/lib/compass-direct-answers.mjs").includes("buildCompassMoneyVotesAnswerTurn"));
 });
 
-await t('header badge sits outside the fixed-height scale and topic chips reuse shared issue colors', async () => {
+await t('Money vs. Votes chip sits below the whole Word vs Action card and topic chips reuse shared issue colors', async () => {
   const win = {
     location: { pathname: '/p/lee', hash: '' },
     document: { readyState: 'complete', addEventListener: () => {}, querySelector: () => null, querySelectorAll: () => [], getElementById: () => null },
@@ -183,7 +191,7 @@ await t('header badge sits outside the fixed-height scale and topic chips reuse 
   const html = win.PDXMoneyVotes.renderProfileSection(data.members.lee, '');
   assert.ok(html.includes('data-pdxmvv-chip="climate_action" data-ic="on" style="--pdx-ic:#22c55e;"'));
   assert.ok(html.includes('pdxmvv-list-more'));
-  assert.ok(R('money-vs-votes.js').includes("wvaHero.closest('.pdxv3-stage')"));
+  assert.ok(R('money-vs-votes.js').includes("wvaBlock.insertAdjacentElement('afterend', existingWrap)"));
   const index = R('index.html').replace(/<!--[\s\S]*?-->/g, '');
   assert.ok(index.includes('<script defer src="/money-vs-votes.js"></script>'), 'homepage loads the script outside comments');
 });

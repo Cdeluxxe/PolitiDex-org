@@ -1153,8 +1153,12 @@
           '<div class="pdxv3-finance-meter-track" aria-hidden="true"><span class="pdxv3-finance-meter-fill"></span></div>' +
         '</div>';
     }
-    if (fin.parentNode !== hero || box.nextElementSibling !== fin) {
-      hero.insertBefore(fin, box.nextSibling);
+    var finAnchor = box;
+    if (box.nextElementSibling && box.nextElementSibling.classList && box.nextElementSibling.classList.contains('pdxmvv-hdr-wrap')) {
+      finAnchor = box.nextElementSibling;
+    }
+    if (fin.parentNode !== hero || finAnchor.nextElementSibling !== fin) {
+      hero.insertBefore(fin, finAnchor.nextSibling);
     }
     var finChips = fin.querySelector('.pdxv3-finance-chips');
     var money = hero.querySelectorAll('.profile-meta .pdx-mchip-host, .pdxv3-topchips .pdx-mchip-host');
