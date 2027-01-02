@@ -196,7 +196,7 @@ test("both issue maps have the same 14 core topics", () => {
   const moved = ["gov_transparency", "epstein_files_transparency", "campaign_finance", "lobbying_revolving_door", "stock_trading_ban", "scotus_ethics", "one_subject_rule"];
   assert.deepEqual(Array.from(t.keys), moved);
   const checks = a.find((c) => c.key === "checks_and_balances");
-  assert.equal(checks.keys.length, 19);
+  assert.equal(checks.keys.length, 20);
   for (const k of moved) assert.equal(checks.keys.includes(k), false);
 });
 
@@ -256,15 +256,15 @@ test("Trump Epstein topic scores 20%: one backing action, one contradiction, one
   assert.equal(ov.score, 20);
   assert.equal(withFlip.PDXStanceTimeline.tier(ov.score).label, "Says one thing, does another");
   assert.equal(noFlip.PDXConsistency.officialRecord("trump", "epstein_files_transparency").score, 50);
-  // Epstein, Bitcoin & crypto adoption (2019->2024), No New Wars, Ukraine war result, and FISA Section 702 (2024->2026).
-  assert.match(withFlip.PDXStanceTimeline.counterHtml("trump"), /Changed stances: 5/);
+  // Epstein, Bitcoin & crypto adoption (2019->2024), No New Wars, Ukraine war result, and FISA Section 702 (2024->2026), DACA, Clinton special prosecutor, and TikTok.
+  assert.match(withFlip.PDXStanceTimeline.counterHtml("trump"), /Changed stances: 8/);
   const inf = withFlip.PDXStanceTimeline.info("trump", "epstein_files_transparency");
   assert.equal(inf.flip.date, "2026-02-03");
   assert.equal(inf.timeline.length, 7);
   assert.equal(inf.timeline.find((e) => e.date === "2025-07-08").unclear, true);
   assert.match(withFlip.PDXStanceTimeline.timelineHtml(inf), /Are you still talking about Jeffrey Epstein/);
   // With the Epstein change removed, the Bitcoin and No New Wars flips still count.
-  assert.match(noFlip.PDXStanceTimeline.counterHtml("trump"), /Changed stances: 4/);
+  assert.match(noFlip.PDXStanceTimeline.counterHtml("trump"), /Changed stances: 7/);
 });
 
 test("a flipped topic counts four times in the headline of every lens", () => {

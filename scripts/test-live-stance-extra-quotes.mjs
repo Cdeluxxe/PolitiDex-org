@@ -187,10 +187,12 @@ section("4 · wiring");
   const pidBuild = fn.slice(fn.indexOf("async function buildPidBody"), fn.indexOf("function slicePids"));
   ok(/const withExtras = applyLiveStanceExtraQuotes\(body\);/.test(fullBuild)
     && /return withExtras;/.test(fullBuild)
-    && /const body = await buildFullBody\(t\);\s*const snap: Snapshot = \{[^\n]*\bbody,/.test(fn)
+    && /async function rebuildAndStore\(t: Timing\): Promise<any> \{\s*return saveBody\(await buildFullBody\(t\), t\);/.test(fn)
+    && /async function saveBody[^]*?const snap: Snapshot = \{[^}]*?\bbody,/.test(fn.slice(fn.indexOf("async function saveBody"), fn.indexOf("async function rebuildAndStore")))
     && /applyLiveStanceExtraQuotes\(cardsBody\(active,/.test(pidBuild)
     && /full = snap\.body;/.test(fn)
-    && /if \(keysView\) out = keysBody\(out\);\s*const s = Date\.now\(\);\s*const res = Response\.json\(out,/.test(fn),
+    && /if \(keysView\) out = keysBody\(out\);/.test(fn)
+    && /const res = Response\.json\(out, \{ headers: publicCdnHeaders\(\{ status: 200, body: out, cacheControl,/.test(fn),
     "both views are built from the enriched body");
 }
 
