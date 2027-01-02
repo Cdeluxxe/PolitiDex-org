@@ -365,6 +365,20 @@ export const ISSUE_TOPIC_VOCAB = {
   edu_balance: { label: "Strengthen Every School", pos: "Fully fund public schools while letting some funding follow students to other options",
     terms: String.raw`every school|public schools?|school options|all students`,
     pro: [String.raw`\bpublic schools?\b[^.!?]{0,80}\b(?:charters?|choice|options|follow (?:the )?students?)\b[^.!?]{0,40}\b(?:both|as well|too|while|alongside)\b`, String.raw`\b(?:both|strong) public schools? and (?:school )?(?:choice|charters?|options)\b`, String.raw`\bevery (?:school|student)\b[^.!?]{0,40}\bwhether (?:public|they attend)`] },
+  education_dept: {
+    "label": "Keep the Department of Education",
+    "pos": "Keep the U.S. Department of Education",
+    "terms": "department of education|education department",
+    "up": [
+      "(?:(?:u\\.?s\\.?|united states|federal) )?(?:department of education|education department)"
+    ],
+    "downCon": [
+      "(?:(?:u\\.?s\\.?|united states|federal) )?(?:department of education|education department)"
+    ],
+    "con": [
+      "\\b(?:shut(?:ting)? down|get(?:ting)? rid of)\\b(?:\\s+the)?\\s+(?:(?:u\\.?s\\.?|united states|federal) )?(?:department of education|education department)\\b"
+    ]
+  },
   public_schools: { label: "Invest in Public Schools", pos: "Raise teacher pay and fund public schools and classrooms",
     terms: String.raw`public (?:schools?|education)|teachers?|teacher pay|classrooms?|school funding`,
     up: [String.raw`(?:our )?public (?:schools?|education)`, String.raw`teacher (?:pay|salaries)`, String.raw`(?:our )?teachers`, String.raw`classrooms?`, String.raw`school funding`, String.raw`(?:pre-?k|universal pre-?k)`],
@@ -518,6 +532,26 @@ export const ISSUE_TOPIC_VOCAB = {
     down: [String.raw`(?:corporate )?price gouging`, String.raw`monopol(?:ies|y|istic)`, String.raw`corporate (?:greed|consolidation|monopolies)`, String.raw`junk fees`],
     pro: [String.raw`\b(?:cannot|can['’]t|must not|should not) (?:continue to )?allow\b[^.!?]{0,40}\b(?:large |big |giant )?(?:corporations|companies|monopolies|wall street)\b[^.!?]{0,60}\bprice gouging\b`, String.raw`\bhold\w{0,3}\b[^.!?]{0,40}\b(?:corporations|big (?:corporations|tech|pharma|oil|banks?)|wall street)\b[^.!?]{0,20}\baccountable\b`, String.raw`\bbreak\w{0,3} up\b[^.!?]{0,30}\b(?:monopolies|big tech)\b`],
     problems: [String.raw`(?:corporate )?price gouging`, String.raw`monopolies`, String.raw`corporate greed`, String.raw`junk fees`] },
+  corporate_bailouts: {
+    "label": "No Taxpayer Bailouts",
+    "pos": "Oppose taxpayer bailouts of corporations",
+    "terms": "bailouts?|bail-outs?|(?:bail|bails|bailing|bailed) (?:\\w+ ){0,3}out|too big to fail|troubled asset relief program",
+    "down": [
+      "(?:(?:taxpayer|government|federal|corporate|bank|wall street) )?bail[- ]?outs?",
+      "too big to fail"
+    ],
+    "upCon": [
+      "(?:(?:taxpayer|government|federal|corporate|bank|wall street) )?bail[- ]?outs?"
+    ],
+    "pro": [
+      "\\b(?:against|oppos\\w{0,3}|reject\\w{0,3}|refus\\w{0,3}|voted against|no more)\\b(?:\\s+\\w+){0,4}\\s+bail[- ]?outs?\\b",
+      "\\b(?:oppos\\w{0,3}|against|reject\\w{0,3}|refus\\w{0,3})\\b(?:\\s+\\w+){0,2}\\s+(?:bail(?:ing)? out) (?:the )?(?:banks|corporations|companies|automakers|wall street)\\b"
+    ],
+    "con": [
+      "\\b(?:support\\w{0,3}|voted for|favou?r\\w{0,3})\\s+(?:the |a )?(?:troubled asset relief program)\\b",
+      "\\bbail[- ]?outs? (?:was|were|is|are) (?:necessary|needed|essential)\\b"
+    ]
+  },
   rural_ag: { label: "Farmers & Rural Communities", pos: "Support family farms, ranchers and rural communities with fair prices and access",
     terms: String.raw`farm(?:ers|s|ing)?|ranch(?:ers|es)?|rural|agricultur\w+|farm bill|producers`,
     up: [String.raw`(?:our |family |america'?s )?(?:farmers|ranchers|family farms|farm families|producers)`, String.raw`rural (?:america|communities|texas|economies)`, String.raw`(?:american )?agriculture`, String.raw`(?:a |the )?farm bill`, String.raw`crop insurance`],
@@ -1540,6 +1574,18 @@ export const ISSUE_TOPIC_VOCAB = {
     terms: String.raw`long[- ]term care|nursing homes?|home and community[- ]based services|hcbs|home health care|home care|elder care`,
     up: [String.raw`(?:long[- ]term care|nursing home (?:staffing|care|standards)|home and community[- ]based services|hcbs|home care|home health care)(?: funding| services)?`],
     downCon: [String.raw`long[- ]term care(?: funding| services| benefits)?`, String.raw`home and community[- ]based services`, String.raw`hcbs`, String.raw`nursing home (?:minimum )?staffing (?:rule|standards?|mandate)`] },
+  vaccine_policy: { label: "Vaccination & Vaccine Access", pos: "Support science-based vaccination programs and access to vaccines",
+    terms: "vaccine policy|vaccine policies|vaccination|vaccines|vaccinate|acip",
+    up: ["vaccine policy|vaccine policies|vaccination|vaccines|vaccinate|acip"], },
+  drinking_water: { label: "Safe Drinking Water", pos: "Set and enforce health protections for safe drinking water",
+    terms: "drinking water|safe drinking water act|drinking water standards|pfas|lead and copper rule",
+    up: ["drinking water|safe drinking water act|drinking water standards|pfas|lead and copper rule"], },
+  legal_immigration_limits: { label: "Limits on Legal Immigration", pos: "Limit legal immigration and place stricter controls on visas",
+    terms: "limit legal immigration|immigration levels|immigration controls|visa fees|j\\-1 visa",
+    up: ["limit legal immigration|immigration levels|immigration controls|visa fees|j-1 visa"], },
+  special_prosecutor: { label: "Clinton Special Prosecutor", pos: "Appoint a special prosecutor to investigate Hillary Clinton",
+    terms: "special prosecutor for hillary clinton|investigate hillary clinton|hillary clinton special prosecutor",
+    up: ["special prosecutor for hillary clinton|investigate hillary clinton|hillary clinton special prosecutor"], },
   pandemic_preparedness: { label: "Pandemic Preparedness", pos: "Fund pandemic preparedness, including stockpiles, disease monitoring and early warning",
     terms: String.raw`pandemic (?:preparedness|prevention|response|planning)|prepar\w+ for (?:the next |another |future )?(?:pandemics?|outbreaks?)|(?:strategic national|medical) stockpiles?|disease surveillance|biosecurity|\bpahpa\b|next pandemic`,
     up: [String.raw`pandemic (?:preparedness|prevention|response)(?: funding)?`, String.raw`\bpahpa\b`, String.raw`(?:the )?strategic national stockpile`, String.raw`disease surveillance`],

@@ -262,6 +262,16 @@
       pole: 'Advanced = the vote funded, staffed or protected the district system. Against = it withdrew a funding protection.',
       note: 'A cut is not treated as a reform. Phasing out “hold harmless” on voted and board levies counts against this topic, because hold harmless is what protects a district’s levy revenue when enrollment or property values fall. Reviewing a program is not treated as a cut: a review bill that reduces no funding counts as smaller support.'
     },
+    education_dept: {
+      inn: 'Whether the U.S. Department of Education should continue as a federal department.',
+      out: 'School funding and staffing (Invest in Public Schools), and state versus federal authority generally (States vs Federal Power).',
+      pole: 'Advanced = the vote kept the Department of Education and its federal role. Against = it closed the Department or returned its role to the states.',
+    },
+    corporate_bailouts: {
+      inn: 'Whether taxpayers should rescue corporations, including banks, automakers and other industries.',
+      out: 'Ordinary spending cuts and antitrust enforcement (Corporate Accountability).',
+      pole: 'Advanced = the vote blocked or ended taxpayer bailouts of corporations. Against = it provided taxpayer bailouts to corporations.',
+    },
     edu_parental: {
       inn: 'The parent’s decision rights over their own child’s schooling: consent and notice requirements, the right to inspect or object to instructional material, opt-out rights, and moving the decision to homeschool closer to the parent and further from state review.',
       out: 'How the district system is funded (Invest in Public Schools) and money that follows a student out of it (School Choice & Education Freedom) — a microschool facility bill is filed here only as a secondary slice, because its text is about occupancy codes rather than parental authority. Also out: what the curriculum should say as a rights or speech question.',
@@ -430,6 +440,26 @@
       inn: 'Rules, standards and programmes about the pollutants people breathe: soot and fine particles, ozone and smog, nitrogen oxides, engine and ship emission standards under the Clean Air Act, winter inversions, dust from dry lakebeds, and state air-quality permits and plans.',
       out: 'Programmes and credits aimed at greenhouse gases and clean energy (Climate Action & Clean Energy), zero-emission vehicle sales rules (Electric-Vehicle Rules & Credits), a data centre’s own pollution guardrails, lakebed dust as part of saving the Great Salt Lake, and how long a permit review takes.',
       pole: 'Advanced = the vote set, kept or tightened limits on air pollution, or funded steps that cut it. Against = it repealed, cancelled, weakened or exempted sources from those limits.',
+    },
+    special_prosecutor: {
+      inn: "Appoint a special prosecutor to investigate Hillary Clinton.",
+      out: "General anti-corruption investigations, which stay under Transparency & Anti-Corruption.",
+      pole: "Advanced = the vote advanced this policy: Appoint a special prosecutor to investigate Hillary Clinton. Against = the vote opposed it.",
+    },
+    legal_immigration_limits: {
+      inn: "Limit legal immigration and place stricter controls on visas.",
+      out: "Green cards and other pathways for legal immigrants (Modernize Legal Immigration), H-1B visas, and unauthorized border crossings.",
+      pole: "Advanced = the vote advanced this policy: Limit legal immigration and place stricter controls on visas. Against = the vote opposed it.",
+    },
+    drinking_water: {
+      inn: "Set and enforce health protections for safe drinking water.",
+      out: "Water conservation (Water Conservation) and water storage projects (Water Storage & Infrastructure).",
+      pole: "Advanced = the vote advanced this policy: Set and enforce health protections for safe drinking water. Against = the vote opposed it.",
+    },
+    vaccine_policy: {
+      inn: "Support science-based vaccination programs and access to vaccines.",
+      out: "Personal choice over medical mandates (Medical Freedom), drug and vaccine liability (Drug & Vaccine Liability), and pandemic preparation (Pandemic Preparedness).",
+      pole: "Advanced = the vote advanced this policy: Support science-based vaccination programs and access to vaccines. Against = the vote opposed it.",
     },
     // Congressional Accountability key (Dec 16, 2026, PD-339), transcribed from the SCOPE / POLARITY comment over the key in issue-map.js.
     congress_accountability: {
@@ -638,6 +668,8 @@
     econ_balance: "A middle-ground view on the economy: support business growth while keeping worker protections such as overtime and benefit rules.",
     econ_workers: "Raising the minimum wage and strengthening protections for workers.",
     econ_corp_account: "Using antitrust and anti-price-gouging enforcement to check large corporations.",
+    corporate_bailouts: "Whether taxpayers should bail out corporations.",
+    education_dept: "Whether the U.S. Department of Education should continue as a federal department.",
     infrastructure: "Public investment in roads, bridges, water systems and the power grid.",
     broadband: "Bringing fast, affordable internet to rural and underserved communities.",
     water_storage: "Building reservoirs, pipelines and water recycling to secure future water supply.",
@@ -762,6 +794,10 @@
     medical_debt: "Whether to cancel or limit medical debt, including keeping it off credit reports.",
     long_term_care: "Whether to expand and fund long-term care, including home care and nursing home staffing.",
     pandemic_preparedness: "Whether to fund pandemic preparedness, including stockpiles, disease monitoring and early warning.",
+    special_prosecutor: "Appoint a special prosecutor to investigate Hillary Clinton.",
+    legal_immigration_limits: "Limit legal immigration and place stricter controls on visas.",
+    drinking_water: "Set and enforce health protections for safe drinking water.",
+    vaccine_policy: "Support science-based vaccination programs and access to vaccines.",
     institutional_homebuyers: "Whether to limit large investors from buying up single-family homes.",
     border_wall: "Whether to build and finish a physical wall or barrier along the southern border.",
     sanctuary_cities: "Whether to end sanctuary policies and require local police and jails to cooperate with federal immigration agents.",
@@ -1213,6 +1249,14 @@
   // plain phrase for each direction instead, on its stance timeline and wherever
   // the timeline shows a direction. Add a key here to extend the pattern.
   var DIRECTION_PHRASES = {
+    corporate_bailouts: { support: 'Against taxpayer bailouts of corporations', oppose: 'Backs taxpayer bailouts of corporations' },
+    education_dept: { support: 'Supports keeping the Department of Education', oppose: 'Supports closing the Department of Education' },
+    vaccine_policy: {"support": "Supports vaccination programs and vaccine access", "oppose": "Against vaccination programs"},
+    drinking_water: {"support": "Supports drinking water protections", "oppose": "Against drinking water protections"},
+    legal_immigration_limits: {"support": "Supports limits on legal immigration", "oppose": "Against limits on legal immigration"},
+    special_prosecutor: {"support": "Supports a special prosecutor for Hillary Clinton", "oppose": "Opposes a special prosecutor for Hillary Clinton"},
+    daca_dreamers: {"support": "Supports protecting DACA and Dreamers", "oppose": "Against protecting DACA and Dreamers"},
+    tiktok_ban: {"support": "Supports banning TikTok or forcing a sale", "oppose": "Supports saving TikTok"},
     bitcoin_crypto_support: { support: 'Backs Bitcoin and crypto', oppose: 'Against Bitcoin and crypto' },
     national_monuments_heritage: { support: 'Backs monuments and historic names honoring American history', oppose: 'Against monuments and historic names honoring American history' },
     teacher_tenure: { support: 'Supports keeping teacher tenure', oppose: 'Supports ending teacher tenure' },
