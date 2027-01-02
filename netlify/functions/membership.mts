@@ -26,7 +26,7 @@
 import type { Config } from "@netlify/functions";
 import { and, eq, inArray, sql } from "drizzle-orm";
 import { db } from "../../db/index.js";
-import { voiceMembership, voiceResidency, voiceVerifyCredit } from "../../db/schema.js";
+import { compassCreditPack, voiceMembership, voiceResidency, voiceVerifyCredit } from "../../db/schema.js";
 import { verifyUser } from "../../db/firebase-auth.js";
 import { checkLimits, clientIp, tooManyRequests } from "../lib/rate-limit.js";
 import { STRIPE_API, handleMembership } from "../lib/membership-core.mjs";
@@ -40,7 +40,13 @@ const deps = {
       secretKey: process.env.STRIPE_SECRET_KEY || "",
       webhookSecret: process.env.STRIPE_WEBHOOK_SECRET || "",
       priceId: process.env.STRIPE_PRICE_ID || "",
+      ultraPriceId: process.env.STRIPE_PRICE_ULTRA_ANNUAL || "",
       verifyPriceId: process.env.STRIPE_VERIFY_PRICE_ID || "",
+      creditPriceIds: {
+        pack_250: process.env.STRIPE_PRICE_CREDITS_250 || "",
+        pack_500: process.env.STRIPE_PRICE_CREDITS_500 || "",
+        pack_1200: process.env.STRIPE_PRICE_CREDITS_1200 || "",
+      },
     };
   },
 
@@ -77,9 +83,21 @@ const deps = {
     }, uid));
   },
 
+  async findCompassCredits(accountHash: string) {
+    const [row] = await db
+      .select({ n: sql<number>`coalesce(sum(${compassCreditPack.creditsRemaining}), 0)` })
+      .from(compassCreditPack)
+      .where(eq(compassCreditPack.accountHash, accountHash));
+    return Number(row?.n) || 0;
+  },
+
   async findMembership(accountHash: string) {
     const [row] = await db
-      .select({ status: voiceMembership.status, currentPeriodEnd: voiceMembership.currentPeriodEnd })
+      .select({
+        status: voiceMembership.status,
+        tier: voiceMembership.tier,
+        currentPeriodEnd: voiceMembership.currentPeriodEnd,
+      })
       .from(voiceMembership)
       .where(eq(voiceMembership.accountHash, accountHash));
     return row || null;

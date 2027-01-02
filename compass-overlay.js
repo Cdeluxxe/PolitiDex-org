@@ -355,33 +355,20 @@
   }
 
   /* ═══════════════ Settings panel (/compass.html#settings) ═══════════════ */
-  function budgetStats() {
-    var spent = 0, turns = 0, cap = 0.33;
-    try {
-      var raw = ls() && ls().getItem(BUDGET_KEY);
-      if (raw) {
-        var b = JSON.parse(raw);
-        if (b && typeof b === 'object') {
-          spent = Number(b.spentUsd || 0);
-          turns = Number(b.turnsUsed || 0);
-          if (Number(b.budgetUsd) > 0) cap = Number(b.budgetUsd);
-        }
-      }
-    } catch (e) {}
-    var pct = Math.max(0, Math.min(100, Math.round((spent / (cap || 0.33)) * 100)));
-    return { spent: spent, turns: turns, cap: cap, pct: pct };
-  }
+  var BASE_MEMBERSHIP_LABEL = 'Membership';
+  var ULTRA_MEMBERSHIP_LABEL = 'Grand Jury';
+  var ULTRA_MEMBERSHIP_DESCRIPTOR = 'Grand Jury · Ultra membership';
+  var COMPASS_CREDIT_DISCLOSURE = 'Voice replies use 2 credits, text replies use 1.';
 
   function budgetSummary() {
-    try {
-      var raw = ls() && ls().getItem(BUDGET_KEY);
-      var b = raw ? JSON.parse(raw) : null;
-      var d = new Date();
-      var mk = d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0');
-      if (!b || b.monthKey !== mk) return 'Monthly AI allowance: $0.00 of $0.33 used this month (0 turns).';
-      return 'Monthly AI allowance: $' + Number(b.spentUsd || 0).toFixed(2) + ' of $' + Number(b.budgetUsd || 0.3333).toFixed(2) +
-        ' used this month (' + (b.turnsUsed || 0) + ' turns).';
-    } catch (e) { return 'Monthly AI allowance: unavailable on this device.'; }
+    if (knownTaste && knownTaste.limit > 0) {
+      var unit = knownTaste.unit === 'credits' ? 'credits' : 'AI replies';
+      var line = 'Compass allowance: ' + knownTaste.used + ' of ' + knownTaste.limit + ' ' + unit + ' used today.';
+      if (knownTaste.packCredits > 0) line += ' ' + knownTaste.packCredits + ' pack credits available.';
+      if (knownTaste.scope === 'ultra' || knownTaste.packCredits > 0) line += ' ' + COMPASS_CREDIT_DISCLOSURE;
+      return line;
+    }
+    return 'Compass allowance: only real answers to your questions count. Manual browsing stays 100% open.';
   }
 
   function mountSettingsPanel() {
@@ -1055,7 +1042,8 @@
             '<p class="pdx-co-profile-status pdx-co-profile-quota-status" role="status"></p>' +
             '<details class="pdx-co-profile-details"><summary>See details</summary>' +
             '<p class="pdx-co-profile-hint pdx-co-profile-quota-detail"></p>' +
-            '<p class="pdx-co-profile-hint">Member allowance: $4/yr (~$0.33/mo). If reached, manual browsing stays 100% open.</p>' +
+            '<p class="pdx-co-profile-hint pdx-co-profile-quota-disclosure" hidden></p>' +
+            '<p class="pdx-co-profile-hint">If reached, manual browsing stays 100% open. Top-off packs never expire and can go past daily tier caps up to 200 credits a day.</p>' +
             '</details>' +
           '</div>' +
           '<div class="pdx-co-profile-card">' +
@@ -2664,9 +2652,12 @@
       ui.budget.innerHTML = 'Compass AI is resting — the full guide and manual topic browser are always open on <a class="pdx-co-settings-link" href="/compass.html">the Compass page</a>.';
       return;
     }
-    if (!b) return;
+    var al = st.allowance || knownTaste;
+    if (!al || !al.daily) return;
     ui.budget.hidden = false;
-    ui.budget.textContent = 'Monthly AI Refill: $' + Number(b.spentUsd || 0).toFixed(2) + ' / $' + Number(b.budgetUsd || 0.3333).toFixed(2);
+    var leftToday = Math.max(0, Number(al.daily.limit || 0) - Number(al.daily.used || 0));
+    var unitLabel = al.unit === 'credits' ? 'credits' : 'replies';
+    ui.budget.textContent = leftToday + ' ' + unitLabel + ' left today' + (al.packCredits > 0 ? ' · ' + al.packCredits + ' pack credits' : '');
   }
 
   /* ══ Phase 4: guest taste → Join the People cap card ═══════════════════════
@@ -2677,11 +2668,11 @@
   var GUEST_CAP_CTA_URL = '/me.html#pdx-me-membership';
   var GUEST_CAP_CTA_LABEL = 'Join the People';
 
-  // 3-tier caps: also recognizes a free Join the People account that used up
-  // its 20/day, 60/month allowance (account_capped, scope 'account').
+  // 4-tier caps: guest, free account, Base Membership, and Grand Jury · Ultra.
   function isGuestCapResult(res) {
     return !!(res && (res.guest_capped === true || res.account_capped === true ||
-      (res.capped === true && (res.scope === 'guest' || res.scope === 'account'))));
+      res.member_capped === true || res.ultra_capped === true ||
+      (res.capped === true && (res.scope === 'guest' || res.scope === 'account' || res.scope === 'member' || res.scope === 'ultra'))));
   }
 
   function safeGuestCapUrl(u) {
@@ -2697,45 +2688,83 @@
     } catch (e) { return ''; }
   }
 
+  function capScopeOf(res, meta) {
+    if (res && (res.scope === 'ultra' || res.ultra_capped === true)) return 'ultra';
+    if (meta && meta.scope === 'ultra') return 'ultra';
+    if (res && (res.scope === 'member' || res.member_capped === true)) return 'member';
+    if (meta && meta.scope === 'member') return 'member';
+    if (res && (res.scope === 'account' || res.account_capped === true)) return 'account';
+    if (meta && meta.scope === 'account') return 'account';
+    return 'guest';
+  }
+
   function renderGuestCapCard(res) {
     if (!ui || !ui.log) return null;
     var meta = (res && res.guest_cap && typeof res.guest_cap === 'object') ? res.guest_cap
       : (res && res.account_cap && typeof res.account_cap === 'object') ? res.account_cap : (res || {});
-    var isAccount = !!res && (res.scope === 'account' || res.account_capped === true || meta.scope === 'account');
+    var scope = capScopeOf(res, meta);
     var old = ui.log.querySelector('[data-guest-cap]');
     if (old && old.parentNode) old.parentNode.removeChild(old);
     var card = doc.createElement('div');
     card.className = 'pdx-co-msg pdx-co-guest-cap';
     card.setAttribute('data-guest-cap', '1');
+    card.setAttribute('data-cap-scope', scope);
     card.setAttribute('role', 'note');
     var title = doc.createElement('p');
     title.className = 'pdx-co-guest-cap-title';
-    title.textContent = isAccount ? 'Want more Compass? See Membership' : 'Enjoying Compass? Join the People';
+    title.textContent = scope === 'ultra'
+      ? 'Need more credits? Add a Compass Credit Pack'
+      : scope === 'member'
+        ? 'Need more Compass? Upgrade to ' + ULTRA_MEMBERSHIP_LABEL + ' or add Credit Packs'
+        : scope === 'account'
+          ? 'Want more Compass? See ' + BASE_MEMBERSHIP_LABEL + ' or Credit Packs'
+          : 'Enjoying Compass? Join the People';
     var body = doc.createElement('p');
     body.className = 'pdx-co-guest-cap-body';
-    var period = meta.period === 'monthly' ? 'monthly' : 'daily';
+    var period = meta.period === 'monthly' ? 'monthly' : (meta.period === 'pack_daily_ceiling' ? 'pack_daily_ceiling' : 'daily');
     var limit = Number(meta.limit);
-    var usedLine = Number.isFinite(limit) && limit > 0
-      ? 'You\'ve used ' + (period === 'monthly' ? 'this month\'s' : 'today\'s') + (isAccount ? ' free account allowance (' : ' guest taste (') + limit + ' AI ' + (limit === 1 ? 'reply' : 'replies') + '). '
-      : '';
-    body.textContent = isAccount
-      ? usedLine + 'PolitiDex is free to browse, always. Membership gives you the full Compass AI allowance.'
-      : usedLine + 'You are using Compass as a guest. PolitiDex is free to browse, always. Sign in by joining the People (free) to unlock more daily and monthly Compass replies: 20 AI replies a day and 60 a month.';
+    var unitWord = (meta.unit === 'credits' || scope === 'ultra') ? 'credits' : (limit === 1 ? 'AI reply' : 'AI replies');
+    var usedLine = period === 'pack_daily_ceiling'
+      ? 'You\'ve reached today\'s safety ceiling for top-off pack credits (' + (Number.isFinite(limit) && limit > 0 ? limit : 200) + ' credits/day). '
+      : (Number.isFinite(limit) && limit > 0
+        ? 'You\'ve used ' + (period === 'monthly' ? 'this month\'s ' : 'today\'s ') +
+          (scope === 'ultra' ? ULTRA_MEMBERSHIP_DESCRIPTOR + ' allowance ('
+            : scope === 'member' ? BASE_MEMBERSHIP_LABEL + ' allowance ('
+            : scope === 'account' ? 'free account allowance ('
+            : 'guest taste (') + limit + ' ' + unitWord + '). '
+        : '');
+    if (scope === 'ultra') {
+      body.textContent = usedLine + 'PolitiDex stays free to browse. Add a non-expiring credit top-off pack (250/$3.30, 500/$5.50, or 1,200/$11) to keep talking right away. ' + COMPASS_CREDIT_DISCLOSURE;
+    } else if (scope === 'member') {
+      body.textContent = usedLine + 'PolitiDex stays free to browse. Upgrade to ' + ULTRA_MEMBERSHIP_DESCRIPTOR + ' ($50/yr: 700 credits/month, 100/day) or add non-expiring credit top-off packs. ' + COMPASS_CREDIT_DISCLOSURE;
+    } else if (scope === 'account') {
+      body.textContent = usedLine + 'PolitiDex is free to browse, always. ' + BASE_MEMBERSHIP_LABEL + ' ($20/yr: 25/day, 100/mo), ' + ULTRA_MEMBERSHIP_DESCRIPTOR + ' ($50/yr: 700 credits/mo), or credit top-off packs unlock more Compass. ' + COMPASS_CREDIT_DISCLOSURE;
+    } else {
+      body.textContent = usedLine + 'You are using Compass as a guest. PolitiDex is free to browse, always. Sign in by joining the People (free) to unlock more daily and monthly Compass replies: 20 AI replies a day and 60 a month.';
+    }
     card.appendChild(title);
     card.appendChild(body);
     var reset = guestCapResetText(meta.resetAt);
     if (reset) {
       var r = doc.createElement('p');
       r.className = 'pdx-co-guest-cap-reset';
-      r.textContent = (isAccount ? 'Your free allowance opens up again ' : 'Your guest taste opens up again ') + reset + '.';
+      var resetLead = scope === 'guest' ? 'Your guest taste opens up again '
+        : scope === 'account' ? 'Your free allowance opens up again '
+        : scope === 'member' ? 'Your ' + BASE_MEMBERSHIP_LABEL + ' allowance opens up again '
+        : 'Your ' + ULTRA_MEMBERSHIP_LABEL + ' allowance opens up again ';
+      r.textContent = resetLead + reset + '.';
       card.appendChild(r);
     }
     var row = doc.createElement('div');
     row.className = 'pdx-co-guest-cap-actions';
     var a = doc.createElement('a');
     a.className = 'pdx-co-btn pdx-co-btn-gold pdx-co-btn-sm pdx-co-guest-cap-cta';
-    a.href = safeGuestCapUrl(meta.ctaUrl || res.ctaUrl);
-    a.textContent = String(meta.ctaLabel || res.ctaLabel || (isAccount ? 'See Membership' : GUEST_CAP_CTA_LABEL));
+    a.href = safeGuestCapUrl(meta.ctaUrl || res.ctaUrl || (scope === 'ultra' ? '/me.html#pdx-me-compass-packs' : GUEST_CAP_CTA_URL));
+    var defaultCta = scope === 'ultra' ? 'Buy Credit Packs'
+      : scope === 'member' ? 'Upgrade to ' + ULTRA_MEMBERSHIP_LABEL + ' or Buy Credits'
+      : scope === 'account' ? 'See ' + BASE_MEMBERSHIP_LABEL + ' & Credit Packs'
+      : GUEST_CAP_CTA_LABEL;
+    a.textContent = String(meta.ctaLabel || res.ctaLabel || defaultCta);
     row.appendChild(a);
     var dismiss = doc.createElement('button');
     dismiss.type = 'button';
@@ -2757,18 +2786,20 @@
     // Guest and free-account allowance display: only the server's count of
     // real answers is shown. Tour lines, fillers and system messages never move it.
     try {
-      var taste = res && (res.guest_taste || res.account_taste);
-      if (!taste && res && (res.guest_capped || res.account_capped)) taste = res.account_cap || res.guest_cap || null;
-      if (res && res.viewer && res.viewer.scope === 'member') {
-        knownTaste = null;
-        knownViewerScope = 'member';
-      } else if (taste && taste.daily) {
+      var taste = res && (res.allowance || res.guest_taste || res.account_taste);
+      if (!taste && res && isGuestCapResult(res)) taste = res.account_cap || res.guest_cap || null;
+      if (taste && taste.daily) {
         knownTaste = {
-          scope: taste.scope || 'guest',
+          scope: taste.scope || (res && res.viewer && res.viewer.scope) || 'guest',
+          tierLabel: taste.tierLabel || '',
+          unit: taste.unit || (taste.scope === 'ultra' ? 'credits' : 'replies'),
           used: Number(taste.daily.used) || 0,
           limit: Number(taste.daily.limit) || 0,
           monthUsed: taste.monthly ? Number(taste.monthly.used) || 0 : null,
           monthLimit: taste.monthly ? Number(taste.monthly.limit) || 0 : 0,
+          packCredits: Number(taste.packCredits) || 0,
+          packDailyUsed: Number(taste.packDailyUsed) || 0,
+          packDailyCeiling: Number(taste.packDailyCeiling) || 200,
           resetAt: taste.daily.resetAt || '',
           capped: !!taste.capped,
           period: taste.period || ''
@@ -2823,7 +2854,7 @@
       // Item 1: cut off any acknowledgement and speak the cap message itself,
       // then go back to listening so the conversation never hangs.
       stopTurnAck();
-      knownCappedScope = (res.scope === 'account' || res.account_capped === true) ? 'account' : 'guest';
+      knownCappedScope = capScopeOf(res, res.account_cap || res.guest_cap);
       if (res.reply) appendMessage('compass', res.reply);
       renderGuestCapCard(res);
       setState('idle');
@@ -6548,39 +6579,79 @@
   function paintProfileView() {
     if (!ui || !ui.profile) return;
     var s = readSettings();
-    var b = budgetStats();
-    var left = Math.max(0, 100 - b.pct);
+    var left = 100;
     var capped = !!knownCappedScope;
-    if (capped) left = 0;
     var authKnown = !!(root.PDXAuth && root.PDXAuth.known);
     var signedInProfile = typeof compassSignedIn === 'function' && compassSignedIn();
     // After signing in or out, don't show the previous tier's allowance.
-    var scopeMatches = function (scope) { return !authKnown || ((scope === 'account' || scope === 'member') === signedInProfile); };
+    var isSignedInScope = function (sc) { return sc === 'account' || sc === 'member' || sc === 'ultra'; };
+    var scopeMatches = function (scope) { return !authKnown || (isSignedInScope(scope) === signedInProfile); };
     var meterTaste = knownTaste && scopeMatches(knownTaste.scope) ? knownTaste : null;
     var viewerScope = knownViewerScope && scopeMatches(knownViewerScope) ? knownViewerScope : (authKnown ? (signedInProfile ? '' : 'guest') : '');
     var tasteMeter = !!(meterTaste && meterTaste.limit > 0);
     if (!meterTaste && knownTaste) capped = false;
-    if (!capped) left = Math.max(0, 100 - b.pct);
+    var tierScope = tasteMeter ? meterTaste.scope : viewerScope;
+    var isUltra = tierScope === 'ultra';
+    var packCredits = tasteMeter ? Math.max(0, Number(meterTaste.packCredits) || 0) : 0;
+    var unitLabel = isUltra ? 'credits' : 'AI replies';
     var monthUsedUp = !!(tasteMeter && ((meterTaste.monthLimit > 0 && meterTaste.monthUsed != null && meterTaste.monthUsed >= meterTaste.monthLimit) || (meterTaste.capped && meterTaste.period === 'monthly')));
+    var dayRemaining = tasteMeter ? Math.max(0, meterTaste.limit - meterTaste.used) : null;
+    var monthRemaining = (tasteMeter && meterTaste.monthLimit > 0 && meterTaste.monthUsed != null) ? Math.max(0, meterTaste.monthLimit - meterTaste.monthUsed) : null;
+    var effectiveLeft = dayRemaining != null && monthRemaining != null ? Math.min(dayRemaining, monthRemaining) : dayRemaining;
     if (tasteMeter) {
       left = (capped || meterTaste.capped) ? 0 : Math.max(0, Math.round(((meterTaste.limit - meterTaste.used) / meterTaste.limit) * 100));
       if (meterTaste.monthLimit > 0 && meterTaste.monthUsed != null) {
         left = Math.min(left, Math.max(0, Math.round(((meterTaste.monthLimit - meterTaste.monthUsed) / meterTaste.monthLimit) * 100)));
       }
+      if (left <= 0 && packCredits > 0 && !meterTaste.capped) left = 15;
+    } else if (capped) {
+      left = 0;
     }
-    var status = left <= 0 ? (monthUsedUp ? 'Used up for this month' : 'Used up for today') : left <= 25 ? 'Getting close' : 'Plenty left';
-    var tierScope = tasteMeter ? meterTaste.scope : viewerScope;
-    // Signed-in pages on this site don't tell a free account from a paid member
-    // until the server answers, so only name the tier once it is known.
-    if (tierScope === 'account') status += ' · Free account: 20 AI replies a day, 60 a month';
+    var status = (left <= 0 && packCredits <= 0)
+      ? (monthUsedUp ? 'Used up for this month' : 'Used up for today')
+      : (effectiveLeft === 0 && packCredits > 0)
+        ? 'Using top-off pack credits (' + packCredits + ' left)'
+        : left <= 25 ? 'Getting close' : 'Plenty left';
+    if (tierScope === 'ultra') status += ' · ' + ULTRA_MEMBERSHIP_DESCRIPTOR + ': 100 credits/day, 700/month';
+    else if (tierScope === 'member') status += ' · ' + BASE_MEMBERSHIP_LABEL + ': 25 replies a day, 100 a month';
+    else if (tierScope === 'account') status += ' · Free account: 20 AI replies a day, 60 a month';
     else if (tierScope === 'guest') status += ' · Guest: 10 AI replies a day, 30 a month';
-    if (ui.profileQuotaTxt) ui.profileQuotaTxt.textContent = left + '% left';
+    if (ui.profileQuotaTxt) {
+      if (isUltra && effectiveLeft != null) {
+        ui.profileQuotaTxt.textContent = (effectiveLeft + packCredits) + ' credits left';
+      } else if (packCredits > 0 && effectiveLeft != null) {
+        ui.profileQuotaTxt.textContent = effectiveLeft + ' replies + ' + packCredits + ' pack credits left';
+      } else if (packCredits > 0) {
+        ui.profileQuotaTxt.textContent = packCredits + ' pack credits left';
+      } else {
+        ui.profileQuotaTxt.textContent = left + '% left';
+      }
+    }
     var statusEl = ui.profile.querySelector('.pdx-co-profile-quota-status');
     if (statusEl) statusEl.textContent = status;
+    var discEl = ui.profile.querySelector('.pdx-co-profile-quota-disclosure');
+    if (discEl) {
+      var showDisc = isUltra || packCredits > 0;
+      discEl.hidden = !showDisc;
+      discEl.textContent = showDisc ? COMPASS_CREDIT_DISCLOSURE : '';
+    }
     var detailEl = ui.profile.querySelector('.pdx-co-profile-quota-detail');
-    if (detailEl) detailEl.textContent = tasteMeter
-      ? meterTaste.used + ' of ' + meterTaste.limit + ' AI replies used today.' + (meterTaste.monthLimit > 0 && meterTaste.monthUsed != null ? ' ' + meterTaste.monthUsed + ' of ' + meterTaste.monthLimit + ' used this month.' : '') + ' Only real answers to your questions count.'
-      : '$' + b.spent.toFixed(2) + ' / $' + b.cap.toFixed(2) + ' used this month (' + b.turns + ' turns).';
+    if (detailEl) {
+      if (tasteMeter) {
+        var dTxt = meterTaste.used + ' of ' + meterTaste.limit + ' ' + unitLabel + ' used today.';
+        if (meterTaste.monthLimit > 0 && meterTaste.monthUsed != null) {
+          dTxt += ' ' + meterTaste.monthUsed + ' of ' + meterTaste.monthLimit + ' used this month.';
+        }
+        if (packCredits > 0) {
+          dTxt += ' ' + packCredits + ' non-expiring pack credits available (up to ' + (meterTaste.packDailyCeiling || 200) + '/day).';
+        }
+        dTxt += ' Only real answers to your questions count.';
+        if (isUltra || packCredits > 0) dTxt += ' ' + COMPASS_CREDIT_DISCLOSURE;
+        detailEl.textContent = dTxt;
+      } else {
+        detailEl.textContent = 'Ask Compass a question to load your current allowance. Only real answers to your questions count.';
+      }
+    }
     if (ui.profileQuotaFill) ui.profileQuotaFill.style.width = left + '%';
     Array.prototype.forEach.call(ui.profile.querySelectorAll('[data-co-roam]'), function (btn) {
       var active = btn.getAttribute('data-co-roam') === (s.roamingMode === 'dock' ? 'dock' : 'roam');
@@ -11283,10 +11354,19 @@
   function spokenCapMessage(res) {
     var meta = (res && res.guest_cap && typeof res.guest_cap === 'object') ? res.guest_cap
       : (res && res.account_cap && typeof res.account_cap === 'object') ? res.account_cap : (res || {});
-    var isAccount = !!res && (res.scope === 'account' || res.account_capped === true || meta.scope === 'account');
+    var scope = capScopeOf(res, meta);
     var monthly = meta.period === 'monthly';
-    if (isAccount) {
-      return "You've used " + (monthly ? "this month's" : "today's") + " free account questions. Membership unlocks the full Compass allowance, and everything on PolitiDex stays free to browse.";
+    if (meta.period === 'pack_daily_ceiling') {
+      return "You've reached today's safety ceiling for top-off pack credits. Your remaining credits never expire and open up again tomorrow, and everything on PolitiDex stays free to browse.";
+    }
+    if (scope === 'ultra') {
+      return "You've used " + (monthly ? "this month's" : "today's") + " Grand Jury Ultra allowance. You can add a non-expiring credit top-off pack to keep talking right away. " + COMPASS_CREDIT_DISCLOSURE + " Everything on PolitiDex stays free to browse.";
+    }
+    if (scope === 'member') {
+      return "You've used " + (monthly ? "this month's" : "today's") + " " + BASE_MEMBERSHIP_LABEL + " questions. You can upgrade to Grand Jury Ultra membership for 700 credits a month or add a non-expiring credit pack. " + COMPASS_CREDIT_DISCLOSURE + " Everything on PolitiDex stays free to browse.";
+    }
+    if (scope === 'account') {
+      return "You've used " + (monthly ? "this month's" : "today's") + " free account questions. " + BASE_MEMBERSHIP_LABEL + ", Grand Jury Ultra membership, or non-expiring credit packs unlock more Compass replies. " + COMPASS_CREDIT_DISCLOSURE + " Everything on PolitiDex stays free to browse.";
     }
     return "You've used " + (monthly ? "this month's" : "today's") + " free guest questions. You're browsing as a guest. Sign in by joining the People, it's free, and that unlocks 20 AI replies a day and 60 a month so you can keep talking with me.";
   }

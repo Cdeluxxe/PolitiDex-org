@@ -7,8 +7,9 @@
 //   - Every model reply is validated into a strict JSON schema.
 //   - Stop-and-revert interrupts are detected deterministically before any LLM call.
 //   - Adjacent topics raised during debate/Q&A are parked as one-click prompts.
-//   - monthly AI budget guardrail ($4/yr = ~$0.33/mo per paid member) downgrades
-//     gracefully to manual mode with zero lockout of stance data.
+//   - 4-tier reply/credit caps (Guest, Free, Membership, Grand Jury · Ultra) +
+//     non-expiring credit top-off packs, plus a site-wide daily spend ceiling
+//     that gracefully downgrades to manual mode with zero lockout of stance data.
 //   - Any gateway error, timeout, or invalid output falls back cleanly to manual mode.
 
 import {
@@ -44,7 +45,33 @@ import {
   billFromPath,
 } from "./compass-bill-explainer.mjs";
 import { COMPASS_BILL_ROWS } from "./compass-entity-bills.mjs";
-import { evaluateGuestTaste, buildGuestCapResponse, guestTasteMeta, COMPASS_USAGE_TIERS, isCountableGuestQuestion } from "./compass-guest-cap.mjs";
+import {
+  evaluateGuestTaste,
+  buildGuestCapResponse,
+  guestTasteMeta,
+  guestDayKey,
+  normalizeTierScope,
+  COMPASS_USAGE_TIERS,
+  COMPASS_MEMBERSHIP_ANNUAL_USD,
+  COMPASS_ULTRA_ANNUAL_USD,
+  BASE_MEMBERSHIP_LABEL,
+  ULTRA_MEMBERSHIP_LABEL,
+  ULTRA_MEMBERSHIP_DESCRIPTOR,
+  COMPASS_CREDIT_DISCLOSURE,
+  COMPASS_CREDIT_PACKS,
+  isCountableGuestQuestion,
+} from "./compass-guest-cap.mjs";
+
+export {
+  COMPASS_MEMBERSHIP_ANNUAL_USD,
+  COMPASS_ULTRA_ANNUAL_USD,
+  BASE_MEMBERSHIP_LABEL,
+  ULTRA_MEMBERSHIP_LABEL,
+  ULTRA_MEMBERSHIP_DESCRIPTOR,
+  COMPASS_CREDIT_DISCLOSURE,
+  COMPASS_CREDIT_PACKS,
+  COMPASS_USAGE_TIERS,
+};
 import { resolveCompassSiteKnowledge } from "./compass-site-knowledge.mjs";
 import { runWithCompassWva } from "./compass-wva-store.mjs";
 import { prefetchCompassWva } from "./compass-wva-live.mjs";
@@ -325,46 +352,17 @@ export function validateStageDirections(raw, entityIndex = null) {
   return Object.keys(out).length ? out : null;
 }
 
-// ── Locked Baseline Pricing & Monthly Refill Guardrail (Dec 19, 2026) ────────
-// Tier 3 (paid members), Colt Dec 24 2026: Compass AI price cap of $4.00/yr
-// (400 cents) per member, refilled monthly ($4.00 / 12 = ~$0.33/month).
-// Previously 25% of the $20/yr membership = $5.00/yr (~$0.42/month).
-export const COMPASS_MEMBERSHIP_ANNUAL_USD = 20;
-export const COMPASS_AI_BUDGET_SHARE = 0.2;
-export const COMPASS_ANNUAL_AI_BUDGET_USD = 4; // $4.00/yr
-export const COMPASS_ANNUAL_AI_BUDGET_CENTS = 400;
-export const COMPASS_MONTHLY_AI_BUDGET_USD = Number(
-  (COMPASS_ANNUAL_AI_BUDGET_USD / 12).toFixed(4)
-); // 0.3333 (~$0.33/mo)
+// ── Estimated Model Turn Costs & Site-Wide Daily Spend Ceiling ──────────────
+// Per-member usage is governed by tier reply/credit caps and top-off packs
+// (netlify/lib/compass-guest-cap.mjs). This module also enforces a site-wide
+// daily spend ceiling (env COMPASS_SITE_DAILY_SPEND_CAP_USD, default $25/day)
+// that switches Compass gracefully to manual mode if a traffic spike hits it.
+export const DEFAULT_SITE_DAILY_SPEND_CAP_USD = 25;
 
 export const ESTIMATED_TURN_COST_USD = Object.freeze({
   frontier_text: 0.0035,  // ~$0.035 per 10-turn conversation ($0.02-$0.05 range)
   frontier_voice: 0.0085, // frontier thinking + native audio listening
   hybrid_text: 0.000125,  // 0.005c-0.02c midpoint
-});
-
-export const COMPASS_TIERS = Object.freeze({
-  free: Object.freeze({
-    id: "free",
-    label: "Free",
-    monthlyBudgetUsd: 0.08,
-    monthlyTurnCap: 20,
-    voiceEnabled: false,
-  }),
-  basic: Object.freeze({
-    id: "basic",
-    label: "Basic Membership",
-    monthlyBudgetUsd: COMPASS_MONTHLY_AI_BUDGET_USD,
-    monthlyTurnCap: 120,
-    voiceEnabled: false,
-  }),
-  premium: Object.freeze({
-    id: "premium",
-    label: "Premium Compass",
-    monthlyBudgetUsd: COMPASS_MONTHLY_AI_BUDGET_USD,
-    monthlyTurnCap: 120,
-    voiceEnabled: true,
-  }),
 });
 
 export function currentMonthKey(date = new Date()) {
@@ -374,69 +372,47 @@ export function currentMonthKey(date = new Date()) {
 }
 
 export function estimateTurnCostUsd(mode) {
-  return mode === "voice"
+  return String(mode || "").toLowerCase() === "voice"
     ? ESTIMATED_TURN_COST_USD.frontier_voice
     : ESTIMATED_TURN_COST_USD.frontier_text;
 }
 
-/**
- * Evaluate per-member / session monthly Compass AI budget against the locked
- * member price cap ($4/yr = ~$0.33/month). Never locks out stance data: when the
- * monthly refill cap is reached, Compass gracefully hands off to manual mode.
- */
-export function evaluateMonthlyBudget(rawBudget, opts = {}) {
-  const nowMonth = opts.monthKey || currentMonthKey();
-  const requestedTier = String(rawBudget?.tier || opts.tier || "premium").toLowerCase();
-  const tierCfg = COMPASS_TIERS[requestedTier] || COMPASS_TIERS.premium;
-  const mode = String(opts.mode || "turn").toLowerCase();
+export function parseSiteDailySpendCapUsd(raw) {
+  if (raw == null || String(raw).trim() === "") return DEFAULT_SITE_DAILY_SPEND_CAP_USD;
+  const n = Number(raw);
+  return Number.isFinite(n) && n >= 0 ? n : DEFAULT_SITE_DAILY_SPEND_CAP_USD;
+}
 
-  const sameMonth = rawBudget?.monthKey === nowMonth;
-  const spentUsd = sameMonth && Number.isFinite(Number(rawBudget?.spentUsd))
-    ? Math.max(0, Number(rawBudget.spentUsd))
+export function normalizeSiteDailySpend(raw, now = new Date()) {
+  const dayKey = guestDayKey(now);
+  const r = raw && typeof raw === "object" ? raw : {};
+  const spentUsd = r.dayKey === dayKey && Number.isFinite(Number(r.spentUsd))
+    ? Math.max(0, Number(Number(r.spentUsd).toFixed(6)))
     : 0;
-  const turnsUsed = sameMonth && Number.isFinite(Number(rawBudget?.turnsUsed))
-    ? Math.max(0, Math.floor(Number(rawBudget.turnsUsed)))
-    : 0;
+  return { dayKey, spentUsd };
+}
 
-  const estCost = estimateTurnCostUsd(mode);
-  const budgetUsd = tierCfg.monthlyBudgetUsd;
-  const turnCap = tierCfg.monthlyTurnCap;
-  const remainingUsd = Math.max(0, Number((budgetUsd - spentUsd).toFixed(4)));
-  const percentUsed = Math.min(100, Math.round((spentUsd / budgetUsd) * 100));
-
-  const overBudget = spentUsd + estCost > budgetUsd + 1e-9;
-  const overTurns = turnsUsed >= turnCap;
-  const allowed = !overBudget && !overTurns;
-
+export function evaluateSiteDailySpend(raw, opts = {}) {
+  const now = opts.now instanceof Date ? opts.now : new Date();
+  const capUsd = parseSiteDailySpendCapUsd(opts.capUsd);
+  const estCost = estimateTurnCostUsd(opts.mode);
+  const s = normalizeSiteDailySpend(raw, now);
+  const overCap = s.spentUsd + estCost > capUsd + 1e-9;
   return {
-    allowed,
-    tier: tierCfg.id,
-    tierLabel: tierCfg.label,
-    monthKey: nowMonth,
-    spentUsd: Number(spentUsd.toFixed(4)),
-    budgetUsd,
-    remainingUsd,
-    turnsUsed,
-    turnCap,
-    percentUsed,
+    allowed: !overCap,
+    dayKey: s.dayKey,
+    spentUsd: Number(s.spentUsd.toFixed(4)),
+    capUsd,
+    remainingUsd: Math.max(0, Number((capUsd - s.spentUsd).toFixed(4))),
     estimatedTurnCostUsd: estCost,
-    downgradedToManual: !allowed,
-    reason: overBudget ? "monthly_budget_cap_reached" : overTurns ? "monthly_turn_cap_reached" : null,
+    reason: overCap ? "site_daily_spend_cap_reached" : null,
   };
 }
 
-export function applyTurnToBudget(budgetEval) {
-  const nextSpent = Number((budgetEval.spentUsd + budgetEval.estimatedTurnCostUsd).toFixed(4));
-  const nextTurns = budgetEval.turnsUsed + 1;
-  const remainingUsd = Math.max(0, Number((budgetEval.budgetUsd - nextSpent).toFixed(4)));
-  const percentUsed = Math.min(100, Math.round((nextSpent / budgetEval.budgetUsd) * 100));
-  return {
-    ...budgetEval,
-    spentUsd: nextSpent,
-    turnsUsed: nextTurns,
-    remainingUsd,
-    percentUsed,
-  };
+export function recordSiteDailySpend(raw, costUsd, now = new Date()) {
+  const s = normalizeSiteDailySpend(raw, now);
+  const add = Number.isFinite(Number(costUsd)) && Number(costUsd) > 0 ? Number(costUsd) : 0;
+  return { dayKey: s.dayKey, spentUsd: Number((s.spentUsd + add).toFixed(6)) };
 }
 
 const INTERRUPT_RE =
@@ -774,10 +750,9 @@ export function parseModelTurnOutput(rawText, userWords, validIssueKeys, entityI
  * Standard safe fallback payload — puts the UI cleanly into manual mode without losing state.
  */
 export function buildManualFallback(reason, transcript = null, budget = null) {
-  const isBudgetCap =
-    reason === "monthly_budget_cap_reached" || reason === "monthly_turn_cap_reached";
-  const reply = isBudgetCap
-    ? "You've reached this month's Compass AI refill cap (~$0.33/mo of the $4/yr member allowance). Switching smoothly to manual mode — every topic and every saved stance stays 100% open, and your AI allowance refills next month."
+  const isSiteCap = reason === "site_daily_spend_cap_reached";
+  const reply = isSiteCap
+    ? "Compass AI is resting for today after heavy site-wide traffic. Switching smoothly to manual mode — every topic, record, and saved stance stays 100% open."
     : "Switching to manual mode so you can keep going without interruption — pick a topic or type your stance below, and nothing is saved until you click Confirm & Save.";
 
   return {
@@ -1009,41 +984,44 @@ async function handleAgentRequestCore(body, deps) {
     callVoiceModel,
     env = {},
     monthKey,
-    // Phase 4: { usage } for an unauthenticated visitor, null/undefined when signed in.
+    // 4-tier usage gate (guest | account | member | ultra) + optional pack credits.
     guestGate = null,
-    // 3-tier caps: "guest" | "account" (free Join the People) | "member" (paid).
-    // When omitted, a passed guestGate means guest and no gate means the legacy
-    // member-style monthly refill flow.
+    // Server-verified tier: "guest" | "account" | "member" | "ultra".
     viewerTier = null,
+    // Site-wide daily spend ceiling guardrail (optional; degrades to manual mode if exceeded).
+    siteSpendGate = null,
   } = deps || {};
-
-  // The usage gate (daily/monthly AI reply caps) applies to guests and free
-  // signed-in accounts. Paid members use the $4/yr monthly refill budget only.
-  const gateScope = guestGate ? (guestGate.scope === "account" || viewerTier === "account" ? "account" : "guest") : null;
-  const gateCaps = gateScope ? { ...COMPASS_USAGE_TIERS[gateScope] } : null;
-  const evalGate = (usage) => evaluateGuestTaste(usage, guestGate && typeof guestGate.now === "function" ? new Date(guestGate.now()) : new Date(), gateCaps || {});
 
   const validIssueKeys = new Set(issueKeys);
   const mode = String(body?.mode || "turn").toLowerCase();
+
+  const gateNow = () => (guestGate && typeof guestGate.now === "function" ? new Date(guestGate.now()) : new Date());
+  const gateScope = guestGate ? normalizeTierScope(guestGate.scope || viewerTier) : null;
+  const gateCaps = gateScope ? { ...COMPASS_USAGE_TIERS[gateScope] } : null;
+  const currentPackCredits = () => {
+    if (!guestGate || gateScope === "guest") return 0;
+    const raw = typeof guestGate.packCredits === "function" ? guestGate.packCredits() : guestGate.packCredits;
+    return Math.max(0, Math.floor(Number(raw) || 0));
+  };
+  const evalGate = (usage, evalMode = mode) => evaluateGuestTaste(usage, gateNow(), {
+    ...(gateCaps || {}),
+    mode: evalMode,
+    packCredits: currentPackCredits(),
+    ...(guestGate && Number.isFinite(guestGate.packDailyCeiling) ? { packDailyCeiling: guestGate.packDailyCeiling } : {}),
+  });
 
   if (mode === "interrupt") {
     return buildInterruptResponse(body?.command || "stop", Boolean(body?.switchToManual));
   }
 
-
-  // Evaluate 25% monthly refill budget BEFORE any paid model call.
-  // Never locks out stance data: gracefully hands off to manual mode.
-  // Guests and free accounts are governed by their daily/monthly reply caps, so
-  // the per-IP monthly refill budget (shared by everyone on that IP, and sized
-  // for paid members) must not lock them out early. The tier comes from the
-  // server (viewerTier), never from the client.
-  const budgetEval = gateScope
-    ? { ...evaluateMonthlyBudget({ monthKey }, { mode, tier: "premium", monthKey }), uncappedByTier: gateScope }
-    : evaluateMonthlyBudget(viewerTier === "member" ? { ...(body?.budget || {}), tier: "premium" } : body?.budget, {
-        mode,
-        tier: viewerTier === "member" ? "premium" : body?.tier || body?.budget?.tier || "premium",
-        monthKey,
-      });
+  // Site-wide daily spend ceiling check (applied before any paid model call).
+  const checkSiteSpend = (evalMode = mode) => {
+    if (!siteSpendGate) return { allowed: true };
+    const now = typeof siteSpendGate.now === "function" ? new Date(siteSpendGate.now()) : gateNow();
+    const capRaw = siteSpendGate.capUsd != null ? siteSpendGate.capUsd : env.COMPASS_SITE_DAILY_SPEND_CAP_USD;
+    return evaluateSiteDailySpend(siteSpendGate.spend, { mode: evalMode, capUsd: capRaw, now });
+  };
+  const budgetEval = null;
 
   // Still allow deterministic typed interrupts even if monthly cap is reached.
   if (mode !== "voice") {
@@ -1132,8 +1110,9 @@ async function handleAgentRequestCore(body, deps) {
 
 
 
-  if (!budgetEval.allowed) {
-    return buildManualFallback(budgetEval.reason || "monthly_budget_cap_reached", null, budgetEval);
+  const preSiteSpend = checkSiteSpend(mode);
+  if (!preSiteSpend.allowed) {
+    return buildManualFallback("site_daily_spend_cap_reached", null);
   }
 
 
@@ -1149,10 +1128,10 @@ async function handleAgentRequestCore(body, deps) {
     if (audioBase64.length > MAX_AUDIO_BASE64_BYTES) {
       return buildManualFallback("audio_too_large", null, budgetEval);
     }
-    // Phase 4: a guest who used up the taste never spends a paid voice call.
+    // A capped visitor never spends a paid voice transcription call.
     if (guestGate) {
-      const gEv = evalGate(guestGate.usage);
-      if (gEv.capped) return buildGuestCapResponse(gEv, null, budgetEval);
+      const gEv = evalGate(guestGate.usage, "voice");
+      if (gEv.capped) return buildGuestCapResponse(gEv, null);
     }
     if (typeof callVoiceModel !== "function") {
       return buildManualFallback("voice_gateway_unavailable", null, budgetEval);
@@ -1240,8 +1219,8 @@ async function handleAgentRequestCore(body, deps) {
   // turn above still works for a capped visitor. Paid members never pass guestGate.
   let guestEval = null;
   if (guestGate) {
-    guestEval = evalGate(guestGate.usage);
-    if (guestEval.capped) return buildGuestCapResponse(guestEval, transcript, budgetEval);
+    guestEval = evalGate(guestGate.usage, mode);
+    if (guestEval.capped) return buildGuestCapResponse(guestEval, transcript);
   }
 
   if (typeof callThinkingModel !== "function") {
@@ -1349,7 +1328,9 @@ async function handleAgentRequestCore(body, deps) {
     if (!validated) {
       return buildManualFallback("invalid_model_json", transcript, budgetEval);
     }
-    const updatedBudget = applyTurnToBudget(budgetEval);
+    if (siteSpendGate && typeof siteSpendGate.recordSpend === "function") {
+      try { await siteSpendGate.recordSpend(estimateTurnCostUsd(mode)); } catch { /* spend telemetry never breaks a reply */ }
+    }
     const knowledgeMeta =
       siteKnowledge && siteKnowledge.matched
         ? {
@@ -1384,18 +1365,26 @@ async function handleAgentRequestCore(body, deps) {
     let guestMeta = null;
     if (guestGate && guestEval) {
       const countable = isCountableGuestQuestion(userText) && typeof validated.reply === "string" && validated.reply.trim().length > 0 && !validated.fallback_to_manual;
+      const spentFrom = countable ? guestEval.source : null;
       if (countable && typeof guestGate.recordTurn === "function") {
-        try { await guestGate.recordTurn(); } catch { /* taste accounting never breaks a reply */ }
+        const turnCost = guestEval.source === "pack" ? guestEval.creditCost : guestEval.tierCost;
+        try {
+          await guestGate.recordTurn({ source: guestEval.source, cost: turnCost, mode });
+        } catch { /* allowance accounting never breaks a reply */ }
       }
-      guestMeta = guestTasteMeta(evalGate(guestGate.usageAfter ? guestGate.usageAfter() : guestGate.usage));
+      guestMeta = guestTasteMeta(
+        evalGate(guestGate.usageAfter ? guestGate.usageAfter() : guestGate.usage, mode),
+        { spentFrom }
+      );
     }
     return stripFalseCompassOpenedClaim({
       ...validated,
       ...(knowledgeMeta ? { site_knowledge: knowledgeMeta } : {}),
-      ...(guestMeta ? (guestMeta.scope === "account" ? { account_taste: guestMeta } : { guest_taste: guestMeta }) : {}),
+      ...(guestMeta ? { allowance: guestMeta } : {}),
+      ...(guestMeta ? (guestMeta.scope === "guest" ? { guest_taste: guestMeta } : { account_taste: guestMeta }) : {}),
       ...(execOrderContext && execOrderContext.resolved ? { exec_order_context: { slug: execOrderContext.resolved.slug, found: Boolean(execOrderContext.resolved.action) } } : {}),
       transcript,
-      budget: updatedBudget,
+      mode: "frontier",
     });
   } catch (err) {
     return buildManualFallback(`thinking_error:${err?.message || "failed"}`, transcript, budgetEval);

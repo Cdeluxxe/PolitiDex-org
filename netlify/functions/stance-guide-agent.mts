@@ -7,8 +7,9 @@
 // HARD SUNLIGHT RULE: this endpoint NEVER writes user stances to any database.
 // Every response returns validated screen-control actions, parked adjacent
 // topics, and a draft stance proposal that requires an explicit client-side
-// "Confirm & Save" click. Enforces Colt's locked 25% monthly AI budget
-// member price cap ($4/yr = ~$0.33/mo) with graceful downgrade to manual mode.
+// "Confirm & Save" click. Enforces 4-tier reply/credit caps, non-expiring
+// credit top-off packs, and a site-wide daily spend ceiling with graceful
+// downgrade to manual mode.
 
 import type { Config } from "@netlify/functions";
 import Anthropic from "@anthropic-ai/sdk";
@@ -19,7 +20,9 @@ import {
   DEFAULT_THINK_MODEL,
   DEFAULT_VOICE_MODEL,
   buildManualFallback,
-  currentMonthKey,
+  normalizeSiteDailySpend,
+  parseSiteDailySpendCapUsd,
+  recordSiteDailySpend,
   handleAgentRequest,
 } from "../lib/stance-guide-agent-core.mjs";
 import { getStore } from "@netlify/blobs";
@@ -32,9 +35,9 @@ import {
   recordGuestTasteTurn,
   accountUsageKey,
 } from "../lib/compass-guest-cap.mjs";
-import { accountHash, isMember } from "../lib/membership-core.mjs";
-import { voiceMembership } from "../../db/schema.js";
-import { and, desc, eq, inArray, ne, notInArray } from "drizzle-orm";
+import { accountHash, membershipTier } from "../lib/membership-core.mjs";
+import { compassCreditPack, voiceMembership } from "../../db/schema.js";
+import { and, asc, desc, eq, gt, inArray, ne, notInArray, sql } from "drizzle-orm";
 import { db } from "../../db/index.js";
 import {
   pdxStatedPositions,
@@ -60,45 +63,6 @@ const ISSUE_KEYS: string[] = Array.isArray((issueKeysData as any)?.keys)
   : Array.isArray(issueKeysData)
     ? issueKeysData.map((item: any) => (typeof item === "string" ? item : item?.key)).filter(Boolean)
     : [];
-
-// Soft per-IP monthly usage accumulator (in-memory per warm lambda instance;
-// paired with client session budget state so zero SQL migrations are needed).
-const ipMonthlyUsage = new Map<string, { monthKey: string; spentUsd: number; turnsUsed: number }>();
-
-function mergeIpBudget(ip: string, clientBudget: any) {
-  const monthKey = currentMonthKey();
-  const key = `${ip}:${monthKey}`;
-  const rec = ipMonthlyUsage.get(key) || { monthKey, spentUsd: 0, turnsUsed: 0 };
-  const clientSameMonth = clientBudget?.monthKey === monthKey;
-  const clientSpent = clientSameMonth && Number.isFinite(Number(clientBudget?.spentUsd))
-    ? Math.max(0, Number(clientBudget.spentUsd))
-    : 0;
-  const clientTurns = clientSameMonth && Number.isFinite(Number(clientBudget?.turnsUsed))
-    ? Math.max(0, Math.floor(Number(clientBudget.turnsUsed)))
-    : 0;
-
-  return {
-    monthKey,
-    tier: clientBudget?.tier || "premium",
-    spentUsd: Math.max(rec.spentUsd, clientSpent),
-    turnsUsed: Math.max(rec.turnsUsed, clientTurns),
-  };
-}
-
-function recordIpBudget(ip: string, updatedBudget: any) {
-  if (!updatedBudget || !updatedBudget.monthKey) return;
-  const key = `${ip}:${updatedBudget.monthKey}`;
-  ipMonthlyUsage.set(key, {
-    monthKey: updatedBudget.monthKey,
-    spentUsd: Number(updatedBudget.spentUsd || 0),
-    turnsUsed: Number(updatedBudget.turnsUsed || 0),
-  });
-  // Bound memory if lambda stays warm across many visitors
-  if (ipMonthlyUsage.size > 4000) {
-    const firstKey = ipMonthlyUsage.keys().next().value;
-    if (firstKey) ipMonthlyUsage.delete(firstKey);
-  }
-}
 
 async function callThinkingModel(opts: {
   model: string;
@@ -182,18 +146,20 @@ async function callVoiceModel(opts: { audioBase64: string; mimeType: string; mod
 }
 
 
-// ── 3-tier Compass usage caps (Colt, Dec 24 2026) ────────────────────────────
-// Tier 1  Guest (signed out):              10 AI replies/day, 30/month → Join the People
-// Tier 2  Join the People (free account):  20 AI replies/day, 60/month → Membership
-// Tier 3  Paid member:                     $4/yr Compass AI price cap (monthly refill)
-// A request is "signed in" only when it carries a Firebase ID token that
-// verifies server-side for a non-anonymous account. A signed-in account is a
-// paid member only when its voice_membership row (keyed by the same account
-// hash the membership endpoint uses) is active; a lookup error fails closed to
-// the free-account tier. Guests are counted per hashed IP and free accounts per
-// hashed uid, server-side in Netlify Blobs (strong consistency), with a
-// warm-instance memory fallback if Blobs is unavailable.
+// ── 4-tier Compass usage caps, credit packs & site-wide daily spend ceiling ──
+// Tier 1  Guest (signed out):                  10 replies/day,   30/month → Join the People
+// Tier 2  Join the People (free account):      20 replies/day,   60/month → Membership or packs
+// Tier 3  Membership ($20/yr, base):           25 replies/day,  100/month → Grand Jury · Ultra or packs
+// Tier 4  Grand Jury · Ultra ($50/yr, ultra): 100 credits/day,  700/month → Credit top-off packs
+// Credit top-off packs (250/$3.30, 500/$5.50, 1,200/$11) never expire and are
+// spent only after the tier's daily or monthly allowance runs out (1 credit
+// text, 2 credits voice), up to 200 pack credits/day.
+// Site-wide daily spend ceiling (COMPASS_SITE_DAILY_SPEND_CAP_USD, default $25)
+// switches Compass gracefully to manual mode if a traffic spike hits it.
 const guestUsageMemory = new Map<string, any>();
+const SITE_SPEND_STORE = "compass-site-spend";
+const SITE_SPEND_KEY = "daily-v1";
+let siteSpendMemory: { dayKey: string; spentUsd: number } | null = null;
 
 async function callerAccount(req: Request): Promise<{ uid: string } | null> {
   const header = req.headers.get("authorization") || "";
@@ -206,16 +172,63 @@ async function callerAccount(req: Request): Promise<{ uid: string } | null> {
   }
 }
 
-async function callerIsPaidMember(uid: string): Promise<boolean> {
+async function callerMembershipTier(uid: string): Promise<"account" | "member" | "ultra"> {
   try {
     const [row] = await db
-      .select({ status: voiceMembership.status, currentPeriodEnd: voiceMembership.currentPeriodEnd })
+      .select({
+        status: voiceMembership.status,
+        tier: voiceMembership.tier,
+        currentPeriodEnd: voiceMembership.currentPeriodEnd,
+      })
       .from(voiceMembership)
       .where(eq(voiceMembership.accountHash, accountHash(uid)));
-    return isMember(row || null);
+    return membershipTier(row || null) as "account" | "member" | "ultra";
   } catch {
-    return false;
+    return "account";
   }
+}
+
+async function loadPackCredits(uid: string): Promise<number> {
+  try {
+    const [row] = await db
+      .select({ n: sql<number>`coalesce(sum(${compassCreditPack.creditsRemaining}), 0)` })
+      .from(compassCreditPack)
+      .where(eq(compassCreditPack.accountHash, accountHash(uid)));
+    return Math.max(0, Math.floor(Number(row?.n) || 0));
+  } catch {
+    return 0;
+  }
+}
+
+async function spendPackCredits(uid: string, cost: number): Promise<number> {
+  const hash = accountHash(uid);
+  const need = Math.max(1, Math.floor(cost));
+  return db.transaction(async (tx) => {
+    const rows = await tx
+      .select({ id: compassCreditPack.id, rem: compassCreditPack.creditsRemaining })
+      .from(compassCreditPack)
+      .where(and(eq(compassCreditPack.accountHash, hash), gt(compassCreditPack.creditsRemaining, 0)))
+      .orderBy(asc(compassCreditPack.id))
+      .for("update");
+    const total = rows.reduce((sum, r) => sum + Number(r.rem || 0), 0);
+    if (total < need) return total;
+    let left = need;
+    for (const r of rows) {
+      if (left <= 0) break;
+      const take = Math.min(left, Number(r.rem || 0));
+      if (take > 0) {
+        await tx
+          .update(compassCreditPack)
+          .set({
+            creditsRemaining: sql`${compassCreditPack.creditsRemaining} - ${take}`,
+            updatedAt: sql`now()`,
+          })
+          .where(eq(compassCreditPack.id, r.id));
+        left -= take;
+      }
+    }
+    return total - need;
+  });
 }
 
 function guestStore(): any {
@@ -251,25 +264,78 @@ async function saveGuestUsage(key: string, value: any) {
   }
 }
 
-async function buildGuestGate(ip: string, accountUid: string | null = null) {
+function siteSpendStore(): any {
+  try {
+    return getStore({ name: SITE_SPEND_STORE, consistency: "strong" });
+  } catch {
+    return null;
+  }
+}
+
+async function loadSiteSpend() {
+  const store = siteSpendStore();
+  if (store) {
+    try {
+      const v = await store.get(SITE_SPEND_KEY, { type: "json" });
+      if (v) return v;
+    } catch {
+      /* fall through to memory */
+    }
+  }
+  return siteSpendMemory;
+}
+
+async function saveSiteSpend(value: { dayKey: string; spentUsd: number }) {
+  siteSpendMemory = value;
+  const store = siteSpendStore();
+  if (store) {
+    try { await store.setJSON(SITE_SPEND_KEY, value); } catch { /* memory copy still counts */ }
+  }
+}
+
+async function buildSiteSpendGate() {
+  const capUsd = parseSiteDailySpendCapUsd(process.env.COMPASS_SITE_DAILY_SPEND_CAP_USD);
+  let current = normalizeSiteDailySpend(await loadSiteSpend(), new Date());
+  return {
+    capUsd,
+    get spend() { return current; },
+    async recordSpend(costUsd: number) {
+      const latest = normalizeSiteDailySpend(await loadSiteSpend(), new Date());
+      const base = {
+        dayKey: current.dayKey,
+        spentUsd: Math.max(latest.spentUsd, current.spentUsd),
+      };
+      current = recordSiteDailySpend(base, costUsd, new Date());
+      await saveSiteSpend(current);
+    },
+  };
+}
+
+async function buildUsageGate(ip: string, accountUid: string | null, scope: "guest" | "account" | "member" | "ultra") {
   const key = accountUid ? accountUsageKey(accountUid) : guestUsageKey(ip);
-  const scope = accountUid ? "account" : "guest";
   const now = new Date();
   let current = normalizeGuestUsage(await loadGuestUsage(key), now);
+  let packBal = accountUid ? await loadPackCredits(accountUid) : 0;
   return {
     scope,
     get usage() { return current; },
     usageAfter() { return current; },
-    async recordTurn() {
-      // Re-read so parallel turns from the same guest are less likely to be lost.
+    packCredits() { return packBal; },
+    async recordTurn(opts: { source?: string; cost?: number } = {}) {
+      const source = opts && opts.source === "pack" ? "pack" : "tier";
+      const cost = Number.isFinite(Number(opts?.cost)) && Number(opts.cost) > 0 ? Math.floor(Number(opts.cost)) : 1;
+      if (source === "pack" && accountUid) {
+        packBal = await spendPackCredits(accountUid, cost);
+      }
       const latest = normalizeGuestUsage(await loadGuestUsage(key), new Date());
       const base = {
         dayKey: current.dayKey,
         monthKey: current.monthKey,
         dayUsed: Math.max(latest.dayUsed, current.dayUsed),
         monthUsed: Math.max(latest.monthUsed, current.monthUsed),
+        packDayUsed: Math.max(latest.packDayUsed || 0, current.packDayUsed || 0),
       };
-      current = recordGuestTasteTurn(base, new Date());
+      current = recordGuestTasteTurn(base, new Date(), { source, cost });
       await saveGuestUsage(key, current);
     },
   };
@@ -300,16 +366,17 @@ export default async (req: Request, context?: { waitUntil?: (p: Promise<unknown>
     return Response.json(buildManualFallback("invalid_request_json"), { status: 400 });
   }
 
-  const mergedBudget = mergeIpBudget(ip, body?.budget);
-
-  // 3-tier caps: guests get the 10/30 taste, free signed-in accounts get the
-  // 20/60 allowance, paid members skip the daily/monthly gate and keep the
-  // $4/yr monthly refill budget.
+  // 4-tier caps + non-expiring credit top-off packs + site-wide daily spend ceiling.
   const account = await callerAccount(req);
   const signedIn = !!account;
-  const paidMember = account ? await callerIsPaidMember(account.uid) : false;
-  const viewerTier: "guest" | "account" | "member" = !account ? "guest" : paidMember ? "member" : "account";
-  const guestGate = viewerTier === "member" ? null : await buildGuestGate(ip, viewerTier === "account" ? account!.uid : null);
+  const viewerTier: "guest" | "account" | "member" | "ultra" = account
+    ? await callerMembershipTier(account.uid)
+    : "guest";
+  const paidMember = viewerTier === "member" || viewerTier === "ultra";
+  const [guestGate, siteSpendGate] = await Promise.all([
+    buildUsageGate(ip, account ? account.uid : null, viewerTier),
+    buildSiteSpendGate(),
+  ]);
 
   // Who Reps Me handoff (Colt, Dec 23 2026): Compass never runs its own ZIP-only
   // rep lookup and never asks for a ZIP in chat. "My reps" questions, a ZIP, or a
@@ -333,7 +400,7 @@ export default async (req: Request, context?: { waitUntil?: (p: Promise<unknown>
   });
 
   const result = await handleAgentRequest(
-    { ...body, budget: mergedBudget },
+    body,
     {
       issueKeys: ISSUE_KEYS,
       callThinkingModel,
@@ -344,20 +411,24 @@ export default async (req: Request, context?: { waitUntil?: (p: Promise<unknown>
       loadLiveWva,
       waitUntil,
       guestGate,
+      siteSpendGate,
       viewerTier,
       env: {
         STANCE_GUIDE_THINK_MODEL: process.env.STANCE_GUIDE_THINK_MODEL || DEFAULT_THINK_MODEL,
         STANCE_GUIDE_VOICE_MODEL: process.env.STANCE_GUIDE_VOICE_MODEL || DEFAULT_VOICE_MODEL,
+        COMPASS_SITE_DAILY_SPEND_CAP_USD: process.env.COMPASS_SITE_DAILY_SPEND_CAP_USD || "",
       },
     }
   );
 
-  if (result?.mode === "frontier" && result?.budget) {
-    recordIpBudget(ip, result.budget);
-  }
-
   if (result && typeof result === "object") {
-    (result as any).viewer = { signedIn, scope: viewerTier, member: paidMember };
+    (result as any).viewer = {
+      signedIn,
+      scope: viewerTier,
+      tier: viewerTier,
+      member: paidMember,
+      ultra: viewerTier === "ultra",
+    };
   }
 
   return Response.json(result, {
@@ -498,103 +569,3 @@ async function loadLiveVotingRecord(pid: string): Promise<any[]> {
       const ch = String(v.chamber || "").toLowerCase();
       const route =
         federal && v.session != null && v.rollNumber != null
-          ? "/vote/" + v.congress + "/" + ch + "/" + v.session + "/" + v.rollNumber
-          : null;
-      rows.push({
-        billNumber: v.number ? String(v.number) : "",
-        title: String(v.title || ""),
-        chamber: String(v.chamber || ""),
-        congress: v.congress ?? null,
-        session: v.session != null ? String(v.session) : String(ext.utahSession || ""),
-        rollNumber: v.rollNumber ?? null,
-        voteDate: isoDay(v.voteDate),
-        question: String(v.question || ""),
-        actionType: String(v.actionType || ""),
-        position: String(v.position || ""),
-        result: String(v.result || ""),
-        totals: v.totals && typeof v.totals === "object" ? v.totals : null,
-        issueKeys: [...new Set(effects.map((e) => e.issueKey))],
-        issueEffects: effects,
-        jurisdiction: federal ? "federal" : "state",
-        state: null,
-        route,
-        sourceUrl: v.sourceUrl ? String(v.sourceUrl) : null,
-      });
-      seen.add(String(v.number || "").replace(/\s+/g, "").toUpperCase() + "|" + isoDay(v.voteDate));
-    }
-
-    // State legislature rows mirrored in pdx_vote_actions (jurisdiction <> 'us').
-    try {
-      const stateRows = await db
-        .select({
-          jurisdiction: pdxVoteActions.jurisdiction,
-          chamber: pdxVoteActions.chamber,
-          session: pdxVoteActions.session,
-          rollNumber: pdxVoteActions.rollNumber,
-          voteDate: pdxVoteActions.voteDate,
-          billKey: pdxVoteActions.billKey,
-          measureNumber: pdxVoteActions.measureNumber,
-          state: pdxVoteActions.state,
-          vote: pdxVoteActions.vote,
-          question: pdxVoteActions.question,
-          voteKind: pdxVoteActions.voteKind,
-          result: pdxVoteActions.result,
-          topicTags: pdxVoteActions.topicTags,
-          sourceUrl: pdxVoteActions.sourceUrl,
-        })
-        .from(pdxVoteActions)
-        .where(and(eq(pdxVoteActions.politicianId, pid), ne(pdxVoteActions.jurisdiction, "us")))
-        .orderBy(desc(pdxVoteActions.voteDate))
-        .limit(LIVE_VOTING_RECORD_CAP);
-      for (const r of stateRows as any[]) {
-        const num = String(r.measureNumber || r.billKey || "");
-        const day = isoDay(r.voteDate);
-        if (seen.has(num.replace(/\s+/g, "").toUpperCase() + "|" + day)) continue;
-        const keys = [
-          ...new Set<string>(
-            Array.isArray(r.topicTags) ? r.topicTags.map((k: any) => String(k).trim().toLowerCase()).filter(Boolean) : []
-          ),
-        ];
-        rows.push({
-          billNumber: num,
-          title: "",
-          chamber: String(r.chamber || ""),
-          congress: null,
-          session: r.session != null ? String(r.session) : "",
-          rollNumber: r.rollNumber ?? null,
-          voteDate: day,
-          question: String(r.question || ""),
-          actionType: String(r.voteKind || ""),
-          position: String(r.vote || ""),
-          result: String(r.result || ""),
-          totals: null,
-          issueKeys: keys,
-          issueEffects: keys.map((k) => ({ issueKey: k, supportMeaning: "yea_supports" })),
-          jurisdiction: "state",
-          state: r.state ? String(r.state) : String(r.jurisdiction || "").toUpperCase() || null,
-          route: null,
-          sourceUrl: r.sourceUrl ? String(r.sourceUrl) : null,
-        });
-      }
-    } catch {
-      // State mirror unavailable: keep the vr_* rows.
-    }
-  } catch {
-    rows = [];
-    ok = false;
-  }
-  // Cache successes (including a genuine empty record); never cache a DB failure.
-  if (ok) {
-    liveVotingRecordCache.set(pid, { at: Date.now(), rows });
-    if (liveVotingRecordCache.size > 500) {
-      const first = liveVotingRecordCache.keys().next().value;
-      if (first) liveVotingRecordCache.delete(first);
-    }
-  }
-  return rows;
-}
-
-export const config: Config = {
-  path: "/api/stance-guide-agent",
-  method: "POST",
-};

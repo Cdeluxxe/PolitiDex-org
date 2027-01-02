@@ -1913,6 +1913,7 @@ export const voiceMembership = pgTable(
     id: serial().primaryKey(),
     accountHash: text("account_hash").notNull(),
     status: text().notNull(),
+    tier: text().notNull().default("member"),
     subscriptionId: text("subscription_id").notNull(),
     currentPeriodEnd: timestamp("current_period_end", { withTimezone: true }),
     lastEventAt: timestamp("last_event_at", { withTimezone: true }).notNull(),
@@ -1922,6 +1923,7 @@ export const voiceMembership = pgTable(
   (t) => [
     uniqueIndex("voice_membership_account_unique").on(t.accountHash),
     check("voice_membership_status_check", sql`${t.status} in ('active', 'inactive')`),
+    check("voice_membership_tier_check", sql`${t.tier} in ('member', 'ultra')`),
   ]
 );
 
@@ -1956,6 +1958,32 @@ export const voiceVerifyCredit = pgTable(
     uniqueIndex("voice_verify_credit_checkout_unique").on(t.checkoutId),
     index("voice_verify_credit_account_idx").on(t.accountHash),
     check("voice_verify_credit_starts_check", sql`${t.startsRemaining} >= 0`),
+  ]
+);
+
+// Compass credit top-off packs (250 / 500 / 1,200 credits). Never expire, tied
+// to the account hash, spent only after the tier's daily or monthly allowance
+// runs out. Only the signature-verified Stripe webhook inserts rows; checkout_id
+// is unique so repeated webhook deliveries grant credits once.
+export const compassCreditPack = pgTable(
+  "compass_credit_pack",
+  {
+    id: serial().primaryKey(),
+    accountHash: text("account_hash").notNull(),
+    checkoutId: text("checkout_id").notNull(),
+    eventId: text("event_id"),
+    packId: text("pack_id").notNull(),
+    creditsGranted: integer("credits_granted").notNull(),
+    creditsRemaining: integer("credits_remaining").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex("compass_credit_pack_checkout_unique").on(t.checkoutId),
+    index("compass_credit_pack_account_idx").on(t.accountHash),
+    check("compass_credit_pack_granted_check", sql`${t.creditsGranted} > 0`),
+    check("compass_credit_pack_remaining_check", sql`${t.creditsRemaining} >= 0`),
+    check("compass_credit_pack_pack_id_check", sql`${t.packId} in ('pack_250', 'pack_500', 'pack_1200')`),
   ]
 );
 

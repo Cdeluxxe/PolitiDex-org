@@ -27,10 +27,8 @@ import {
   accountUsageKey,
 } from "../netlify/lib/compass-guest-cap.mjs";
 import {
-  COMPASS_ANNUAL_AI_BUDGET_USD,
-  COMPASS_ANNUAL_AI_BUDGET_CENTS,
-  COMPASS_MONTHLY_AI_BUDGET_USD,
-  evaluateMonthlyBudget,
+  DEFAULT_SITE_DAILY_SPEND_CAP_USD,
+  evaluateSiteDailySpend,
 } from "../netlify/lib/stance-guide-agent-core.mjs";
 import { accountHash, isMember } from "../netlify/lib/membership-core.mjs";
 
@@ -241,7 +239,7 @@ await test("capped guest can still use free deterministic navigation", async () 
 
 await test("signed-in account (no guest gate) is never blocked by the guest cap", async () => {
   let called = false;
-  const res = await handleAgentRequest({ mode: "turn", message: MSG, budget: { tier: "premium", monthKey: new Date().toISOString().slice(0, 7), turnsUsed: 3 } }, {
+  const res = await handleAgentRequest({ mode: "turn", message: MSG }, {
     issueKeys: ISSUE_KEYS,
     callThinkingModel: async () => { called = true; return modelReply(); },
   });
@@ -249,40 +247,39 @@ await test("signed-in account (no guest gate) is never blocked by the guest cap"
   assert.equal(res.mode, "frontier");
   assert.ok(!res.guest_capped);
   assert.ok(!res.guest_taste);
-  assert.equal(res.budget.turnsUsed, 4);
 });
 
 await test("signed-in account past the guest daily/monthly counts still gets AI replies", async () => {
   let called = false;
-  const mk = new Date().toISOString().slice(0, 7);
-  const res = await handleAgentRequest({ mode: "turn", message: MSG, budget: { tier: "premium", monthKey: mk, turnsUsed: 40, spentUsd: 0.1 } }, {
+  const res = await handleAgentRequest({ mode: "turn", message: MSG }, {
     issueKeys: ISSUE_KEYS,
+    viewerTier: "member",
     callThinkingModel: async () => { called = true; return modelReply(); },
   });
   assert.equal(called, true);
   assert.equal(res.mode, "frontier");
   assert.ok(!res.guest_capped && !res.guest_taste);
-  assert.equal(res.budget.turnsUsed, 41);
 });
 
-await test("signed-in account keeps the existing monthly refill cap behavior", async () => {
-  const res = await handleAgentRequest({ mode: "turn", message: MSG, budget: { monthKey: "2026-12", spentUsd: 0.416, turnsUsed: 118, tier: "premium" } }, {
-    issueKeys: ISSUE_KEYS, monthKey: "2026-12", callThinkingModel: modelReply,
+await test("site-wide daily spend cap degrades smoothly to manual mode", async () => {
+  const res = await handleAgentRequest({ mode: "turn", message: MSG }, {
+    issueKeys: ISSUE_KEYS,
+    siteSpendGate: { spend: { dayKey: "2027-01-01", spentUsd: 25.0 }, capUsd: 25, now: () => new Date("2027-01-01T18:00:00Z") },
+    callThinkingModel: modelReply,
   });
   assert.equal(res.mode, "manual");
-  assert.equal(res.fallback_reason, "monthly_budget_cap_reached");
+  assert.equal(res.fallback_reason, "site_daily_spend_cap_reached");
 });
 
-await test("endpoint verifies sign-in server-side and resolves the 3 tiers", () => {
+await test("endpoint verifies sign-in server-side and resolves the 4 tiers", () => {
   const fn = readRel("netlify/functions/stance-guide-agent.mts");
   assert.ok(fn.includes('import { verifyUser } from "../../db/firebase-auth.js"'));
-  assert.ok(fn.includes('const guestGate = viewerTier === "member" ? null : await buildGuestGate(ip, viewerTier === "account" ? account!.uid : null);'));
+  assert.ok(fn.includes("buildUsageGate("));
   assert.ok(fn.includes("viewerTier,"));
-  // Paid membership comes from the same voice_membership row + account hash as /api/membership.
-  assert.ok(fn.includes('import { accountHash, isMember } from "../lib/membership-core.mjs"'));
+  assert.ok(fn.includes("siteSpendGate,"));
+  assert.ok(fn.includes('import { accountHash, membershipTier } from "../lib/membership-core.mjs"'));
   assert.ok(fn.includes("voiceMembership"));
-  assert.ok(fn.includes("return isMember(row || null);"));
-  assert.ok(fn.includes("guestGate,"));
+  assert.ok(fn.includes("compassCreditPack"));
   assert.ok(fn.includes("!user.isAnonymous"));
   assert.ok(fn.includes("GUEST_USAGE_STORE"));
 });
@@ -330,6 +327,11 @@ function loadOverlayFns() {
   const ctx = {
     ui: { log },
     doc: { createElement: fakeEl },
+    BASE_MEMBERSHIP_LABEL: "Membership",
+    ULTRA_MEMBERSHIP_LABEL: "Grand Jury",
+    ULTRA_MEMBERSHIP_DESCRIPTOR: "Grand Jury \u00b7 Ultra membership",
+    ULTRA_MEMBERSHIP_FULL: "Grand Jury \u00b7 Ultra membership",
+    COMPASS_CREDIT_DISCLOSURE: "Voice replies use 2 credits, text replies use 1.",
   };
   vm.createContext(ctx);
   vm.runInContext(src.slice(start, end) + "\nthis.__api = { isGuestCapResult: isGuestCapResult, renderGuestCapCard: renderGuestCapCard };", ctx);
@@ -554,44 +556,51 @@ await test("guests and free accounts are not locked by the shared per-IP member 
   }
 });
 
-await test("paid member: Compass AI price cap is $4/yr (400 cents), refilled monthly", () => {
-  assert.equal(COMPASS_ANNUAL_AI_BUDGET_USD, 4);
-  assert.equal(COMPASS_ANNUAL_AI_BUDGET_CENTS, 400);
-  assert.ok(Math.abs(COMPASS_MONTHLY_AI_BUDGET_USD - 0.3333) < 0.0005);
-  assert.ok(Math.abs(COMPASS_MONTHLY_AI_BUDGET_USD * 12 - 4) < 0.001);
-  const under = evaluateMonthlyBudget({ monthKey: "2026-12", spentUsd: 0.3, turnsUsed: 80, tier: "premium" }, { monthKey: "2026-12" });
+await test("4-tier Compass allowances + site-wide daily spend ceiling", () => {
+  assert.equal(COMPASS_USAGE_TIERS.guest.daily, 10);
+  assert.equal(COMPASS_USAGE_TIERS.guest.monthly, 30);
+  assert.equal(COMPASS_USAGE_TIERS.account.daily, 20);
+  assert.equal(COMPASS_USAGE_TIERS.account.monthly, 60);
+  assert.equal(COMPASS_USAGE_TIERS.member.daily, 25);
+  assert.equal(COMPASS_USAGE_TIERS.member.monthly, 100);
+  assert.equal(COMPASS_USAGE_TIERS.ultra.daily, 100);
+  assert.equal(COMPASS_USAGE_TIERS.ultra.monthly, 700);
+  assert.equal(DEFAULT_SITE_DAILY_SPEND_CAP_USD, 25);
+  const d1 = new Date("2027-01-01T18:00:00Z");
+  const d2 = new Date("2027-01-02T18:00:00Z");
+  const under = evaluateSiteDailySpend({ dayKey: "2027-01-01", spentUsd: 12.5 }, { now: d1, capUsd: 25 });
   assert.equal(under.allowed, true);
-  assert.equal(under.budgetUsd, COMPASS_MONTHLY_AI_BUDGET_USD);
-  const over = evaluateMonthlyBudget({ monthKey: "2026-12", spentUsd: 0.3333, turnsUsed: 95, tier: "premium" }, { monthKey: "2026-12" });
+  const over = evaluateSiteDailySpend({ dayKey: "2027-01-01", spentUsd: 25.0 }, { now: d1, capUsd: 25 });
   assert.equal(over.allowed, false);
-  assert.equal(over.reason, "monthly_budget_cap_reached");
-  // Monthly refill: a new month starts fresh.
-  const refill = evaluateMonthlyBudget({ monthKey: "2026-11", spentUsd: 0.3333, turnsUsed: 95, tier: "premium" }, { monthKey: "2026-12" });
-  assert.equal(refill.allowed, true);
-  assert.equal(refill.spentUsd, 0);
+  assert.equal(over.reason, "site_daily_spend_cap_reached");
+  const nextDay = evaluateSiteDailySpend({ dayKey: "2027-01-01", spentUsd: 25.0 }, { now: d2, capUsd: 25 });
+  assert.equal(nextDay.allowed, true);
 });
 
-await test("paid member past the old $5/yr-era monthly spend of $0.30 still gets AI replies; stops at ~$0.33", async () => {
+await test("site-wide daily spend ceiling gracefully degrades to manual mode", async () => {
   let called = false;
-  const ok = await handleAgentRequest({ mode: "turn", message: MSG, budget: { monthKey: "2026-12", spentUsd: 0.3, turnsUsed: 80, tier: "premium" } }, {
-    issueKeys: ISSUE_KEYS, monthKey: "2026-12", viewerTier: "member",
+  const capped = await handleAgentRequest({ mode: "turn", message: MSG }, {
+    issueKeys: ISSUE_KEYS, viewerTier: "member",
+    siteSpendGate: {
+      spend: { dayKey: "2027-01-01", spentUsd: 25.1 },
+      capUsd: 25,
+      now: () => new Date("2027-01-01T18:00:00Z"),
+    },
     callThinkingModel: async () => { called = true; return modelReply(); },
   });
-  assert.equal(called, true);
-  assert.equal(ok.mode, "frontier");
-  const capped = await handleAgentRequest({ mode: "turn", message: MSG, budget: { monthKey: "2026-12", spentUsd: 0.3333, turnsUsed: 95, tier: "premium" } }, {
-    issueKeys: ISSUE_KEYS, monthKey: "2026-12", viewerTier: "member", callThinkingModel: modelReply,
-  });
+  assert.equal(called, false);
   assert.equal(capped.mode, "manual");
-  assert.equal(capped.fallback_reason, "monthly_budget_cap_reached");
+  assert.equal(capped.fallback_reason, "site_daily_spend_cap_reached");
 });
 
 await test("paid member ignores a client-sent free tier (server decides the tier)", async () => {
-  const res = await handleAgentRequest({ mode: "turn", message: MSG, budget: { monthKey: "2026-12", spentUsd: 0.1, turnsUsed: 25, tier: "free" }, tier: "free" }, {
-    issueKeys: ISSUE_KEYS, monthKey: "2026-12", viewerTier: "member", callThinkingModel: modelReply,
+  const res = await handleAgentRequest({ mode: "turn", message: MSG, tier: "free" }, {
+    issueKeys: ISSUE_KEYS, viewerTier: "member",
+    guestGate: { scope: "member", usage: null, now: () => NOW, record: async () => {} },
+    callThinkingModel: modelReply,
   });
   assert.equal(res.mode, "frontier");
-  assert.equal(res.budget.tier, "premium");
+  assert.equal(res.allowance.scope, "member");
 });
 
 await test("membership flag: only an active, in-period voice_membership row counts as paid", () => {
@@ -614,10 +623,10 @@ await test("overlay renders the Membership card for a capped free account", () =
   assert.ok(/Membership/.test(title.textContent));
   const body = card.children.find((c) => c.className === "pdx-co-guest-cap-body");
   assert.ok(/free account allowance \(20 AI replies\)/.test(body.textContent), body.textContent);
-  assert.ok(/Membership gives you the full Compass AI allowance/.test(body.textContent));
+  assert.ok(/Membership \(\$20\/yr\)|Grand Jury/.test(body.textContent), body.textContent);
   const cta = card.children.find((c) => c.className === "pdx-co-guest-cap-actions").children[0];
   assert.equal(cta.href, "/me.html#pdx-me-membership");
-  assert.equal(cta.textContent, "See Membership");
+  assert.equal(cta.textContent, "See Membership & Credit Packs");
   // Guest card is unchanged.
   const g = api.renderGuestCapCard(buildGuestCapResponse(evaluateGuestTaste({ ...n, dayUsed: 5, monthUsed: 5 }, NOW)));
   assert.equal(g.children.find((c) => c.className === "pdx-co-guest-cap-actions").children[0].textContent, "Join the People");

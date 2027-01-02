@@ -136,11 +136,11 @@
 
     // Phase 4: guest taste used up → warm Join the People link (never a paywall).
     function appendGuestCapLink(res) {
-      if (!chatLogEl || !res || !(res.guest_capped === true || res.account_capped === true || (res.capped === true && (res.scope === 'guest' || res.scope === 'account')))) return;
-      var isAccount = res.scope === 'account' || res.account_capped === true;
+      if (!chatLogEl || !res || !(res.guest_capped === true || res.account_capped === true || res.member_capped === true || res.ultra_capped === true || res.capped === true)) return;
+      var scope = res.scope || (res.ultra_capped ? 'ultra' : res.member_capped ? 'member' : res.account_capped ? 'account' : 'guest');
       var meta = res.guest_cap && typeof res.guest_cap === 'object' ? res.guest_cap
         : res.account_cap && typeof res.account_cap === 'object' ? res.account_cap : res;
-      var url = String(meta.ctaUrl || res.ctaUrl || '/me.html#pdx-me-membership');
+      var url = String(meta.ctaUrl || res.ctaUrl || (scope === 'ultra' ? '/me.html#pdx-me-compass-packs' : '/me.html#pdx-me-membership'));
       if (!/^\/[a-z0-9\-._~\/]*(#[a-z0-9\-_]+)?$/i.test(url)) url = '/me.html#pdx-me-membership';
       var div = doc.createElement('div');
       div.className = 'cp-msg cp-msg-system cp-guest-cap';
@@ -148,10 +148,15 @@
       var a = doc.createElement('a');
       a.href = url;
       a.className = 'cp-guest-cap-cta';
-      a.textContent = String(meta.ctaLabel || res.ctaLabel || (isAccount ? 'See Membership' : 'Join the People')) + ' \u2192';
-      div.appendChild(doc.createTextNode(isAccount
-        ? 'PolitiDex is free to browse, always. Membership gives you the full Compass AI allowance. '
-        : 'PolitiDex is free to browse. Joining is free too and unlocks a bigger daily and monthly Compass allowance. '));
+      a.textContent = String(meta.ctaLabel || res.ctaLabel || 'See Membership & Credit Packs') + ' \u2192';
+      var note = scope === 'ultra'
+        ? 'Add a non-expiring credit pack to keep going. Voice replies use 2 credits, text replies use 1. '
+        : scope === 'member'
+          ? 'Upgrade to Grand Jury · Ultra membership or add a non-expiring credit pack. Voice replies use 2 credits, text replies use 1. '
+          : scope === 'account'
+            ? 'PolitiDex is free to browse, always. Membership, Grand Jury · Ultra membership, or credit packs unlock more Compass. Voice replies use 2 credits, text replies use 1. '
+            : 'PolitiDex is free to browse. Joining is free too and unlocks 20 AI replies a day and 60 a month. ';
+      div.appendChild(doc.createTextNode(note));
       div.appendChild(a);
       chatLogEl.appendChild(div);
       chatLogEl.scrollTop = chatLogEl.scrollHeight;
@@ -164,13 +169,20 @@
       });
     }
 
-    function renderBudget(b) {
-      if (!b || !budgetTextEl || !budgetFillEl) return;
-      var spent = Number(b.spentUsd || 0).toFixed(2);
-      var cap = Number(b.budgetUsd || 0.3333).toFixed(2);
-      var pct = Math.min(100, Math.max(0, Number(b.percentUsed || 0)));
-      budgetTextEl.textContent = 'Monthly AI Refill: $' + spent + ' / $' + cap + ' (' + (b.turnsUsed || 0) + ' turns)';
-      budgetFillEl.style.width = pct + '%';
+    function renderBudget(b, al) {
+      if (!budgetTextEl || !budgetFillEl) return;
+      var a = al || (b && b.daily ? b : null);
+      if (a && a.daily && a.daily.limit > 0) {
+        var left = Math.max(0, Number(a.daily.limit) - Number(a.daily.used || 0));
+        var pctLeft = Math.min(100, Math.max(0, Math.round((left / Number(a.daily.limit)) * 100)));
+        var unit = a.unit === 'credits' ? 'credits' : 'replies';
+        var pack = Number(a.packCredits || 0);
+        budgetTextEl.textContent = (a.tierLabel ? a.tierLabel + ': ' : '') + left + ' ' + unit + ' left today' + (pack > 0 ? ' · ' + pack + ' pack credits' : '');
+        budgetFillEl.style.width = pctLeft + '%';
+        return;
+      }
+      budgetTextEl.textContent = 'Compass allowance: only real answers count';
+      budgetFillEl.style.width = '100%';
     }
 
     function renderParkedTopics(list) {
@@ -317,7 +329,7 @@
       if (modeToggleBtn) {
         modeToggleBtn.textContent = st.mode === 'manual' ? 'Switch to Compass AI' : 'Switch to Manual Mode';
       }
-      renderBudget(st.budget);
+      renderBudget(st.budget, st.allowance);
       renderParkedTopics(st.parkedTopics);
       renderActiveTopic(st);
       renderConfirmCard(st.pendingConfirmDraft);
