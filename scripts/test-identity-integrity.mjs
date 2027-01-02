@@ -488,6 +488,9 @@ for (const [id, rec] of Object.entries(ROSTER || {})) {
 // only be invented. Each entry names its two ids exactly; a third id with the
 // same name, or either id under another name, is still a failure.
 const DISTINCT_PEOPLE = {
+  // White House Chief of Staff, and the Utah Democratic candidate for Utah House
+  // District 41 in 2026. They formerly shared the id stephen_miller.
+  "stephen miller": ["stephen_miller", "stephen_miller_ut"],
   // Georgia State Representative, House District 46 (ga roster shells), and
   // Colorado State Senator, Senate District 30 (co-ballot-2026.js). The
   // Georgia House and leg.colorado.gov each list him as "John Carson".

@@ -7785,7 +7785,7 @@
       if (A[pid] && isList(S[A[pid]])) return A[pid];
       var pr = window.PROFILES && window.PROFILES[pid];
       var d = window.CMP_DATA && window.CMP_DATA[pid];
-      var names = [p && p.name, pr && pr.name, d && d.name];
+      var names = pid === 'stephen_miller_ut' ? [] : [p && p.name, pr && pr.name, d && d.name];
       for (var i = 0; i < names.length; i++) {
         var slug = saidSlug(names[i]);
         if (!slug || slug === pid) continue;

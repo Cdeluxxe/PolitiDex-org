@@ -268,7 +268,7 @@ function pendingTable(floor, roster, aliases, ids) {
     const alts = [];
     const add = (x) => { if (x && x !== pid && !alts.includes(x)) alts.push(x); };
     add(aliases[pid]);
-    const ns = roster[pid] && roster[pid].name ? slug(roster[pid].name) : "";
+    const ns = roster[pid] && roster[pid].name && pid !== "stephen_miller_ut" ? slug(roster[pid].name) : "";
     add(ns);
     add(aliases[ns]);
     if (alts.length) row.a = alts;

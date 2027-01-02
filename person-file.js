@@ -1403,6 +1403,19 @@ function servedSeo(kind, id) {
   // It states no finding. There is no figure, no verdict and no Direction Match
   // in this element, deliberately: the moment the chrome carries a number, the
   // number is the headline, and the formal record inside the file is not.
+  // The old /p/stephen_miller address served two different people. Each file
+  // links to the other so a visitor who followed that address can still reach
+  // the person they meant.
+  function namesakeLink(pid) {
+    var other = pid === 'stephen_miller'
+      ? ['stephen_miller_ut', 'the Utah House District 41 candidate']
+      : pid === 'stephen_miller_ut' ? ['stephen_miller', 'White House Chief of Staff'] : null;
+    if (!other) return '';
+    return '<div class="pf-kick-generals" data-pdx-namesake>' +
+      '<a class="pf-kick-general" href="/p/' + other[0] + '" style="text-decoration:underline">' +
+      'Looking for Stephen Miller, ' + other[1] + '? Open his file</a></div>';
+  }
+
   function kicker(pid) {
     var host = document.getElementById('modal-file-kicker');
     if (!host) return;
@@ -1463,8 +1476,9 @@ function servedSeo(kind, id) {
         'is still being built, so we do not advertise one for it yet.">record still being built</span>';
     }
 
+    var namesake = namesakeLink(pid);
     host.innerHTML = '<span class="pf-kick-what">Person file</span>' + state +
-      voiceLink(pid) + boardLink(pid) + generalLinks(pid);
+      voiceLink(pid) + boardLink(pid) + generalLinks(pid) + namesake;
   }
 
   // The address in the kicker is a real anchor so it can be copied, opened in a

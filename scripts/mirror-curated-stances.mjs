@@ -127,7 +127,7 @@ function stanceSlug(s) {
 function resolveCurated(id, name) {
   if (id && ISSUE_STANCE_DATA[id]) return ISSUE_STANCE_DATA[id];
   if (id && STANCE_ALIASES[id] && ISSUE_STANCE_DATA[STANCE_ALIASES[id]]) return ISSUE_STANCE_DATA[STANCE_ALIASES[id]];
-  const slug = stanceSlug(name);
+  const slug = id === "stephen_miller_ut" ? "" : stanceSlug(name);
   if (slug && ISSUE_STANCE_DATA[slug]) return ISSUE_STANCE_DATA[slug];
   if (slug && STANCE_ALIASES[slug] && ISSUE_STANCE_DATA[STANCE_ALIASES[slug]]) return ISSUE_STANCE_DATA[STANCE_ALIASES[slug]];
   return null;
@@ -160,7 +160,10 @@ async function listAll() {
   const matchedKeys = new Set();
   let touched = 0, added = 0, alreadyComplete = 0, noCurated = 0;
   for (const doc of docs) {
-    const list = resolveCurated(doc._id, doc.name);
+    // A legacy Utah document must never receive the White House official's positions.
+    const resolveId = doc._id === 'stephen_miller' && /^(utah|ut)$/i.test(String(doc.state || '').trim())
+      ? 'stephen_miller_ut' : doc._id;
+    const list = resolveCurated(resolveId, doc.name);
     if (!list) { noCurated++; continue; }
     const positions = positionsFor(list);
     if (!Object.keys(positions).length) { noCurated++; continue; }

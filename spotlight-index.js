@@ -477,7 +477,7 @@
     "nancy_mace":[30,34],
     "ariel_defay":[32,44],
     "brinker_harding":[32,39],
-    "tcamp":[32,39],
+    "tyler_clancy":[32,39],
     "klobuchar":[32],
     "warner":[32,35],
     "peters":[32,34],

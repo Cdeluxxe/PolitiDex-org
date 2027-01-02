@@ -4205,7 +4205,39 @@
     var low = off.toLowerCase();
     var st = clean(p.state);
     var cong = (p.congress && /^\d{2,3}$/.test(str(p.congress))) ? str(p.congress) + 'TH CONGRESS' : '119TH CONGRESS';
-    var isState = /\bstate\b/.test(low) || /assembly|general assembly|house of delegates|state senate|state house/.test(low);
+    // A candidacy is not the office itself. Show the race exactly as recorded.
+    // Officeholders whose recorded title describes their office keep that title.
+    var bandTitle = off.replace(/^[^A-Za-z0-9]+/, '');
+    var bandRank = String(p.rank || '').toLowerCase();
+    var bandStatus = String(p.candidacyStatus || '').toLowerCase();
+    var namedRace = /\b(candidates?|nominees?|challengers?|running for)\b/.test(low);
+    var flaggedRace = (p.candidate === true || bandRank === 'candidate' || bandRank === 'nominee') &&
+      !/-elect\b|^former\b/.test(low.replace(/^[^a-z]+/, '')) &&
+      !/^(?:(?:u\.?s\.?|united states)\s+(?:rep|representative|senator)\b|speaker\b)/i.test(bandTitle);
+    if (namedRace || flaggedRace) {
+      var race = bandTitle;
+      if (!namedRace) {
+        var raceKind = bandRank === 'nominee' ? 'Nominee' : 'Candidate';
+        race = race ? race + ' — ' + raceKind : raceKind;
+      }
+      var raceOutcome = '';
+      if (bandStatus === 'lost_primary' || bandStatus === 'eliminated_primary') raceOutcome = 'LOST PRIMARY';
+      else if (/^(withdrew|withdrawn|suspended)$/.test(bandStatus)) raceOutcome = 'WITHDREW';
+      else if (/^(eliminated|lost|defeated|conceded)$/.test(bandStatus)) raceOutcome = 'OUT OF RACE';
+      var raceLocation = st ? st.toUpperCase() : (/u\.?s\.?\s*(house|senat)|united states|congress/.test(low) ? 'UNITED STATES' : 'POLITIDEX FILE');
+      return { left: raceLocation + (raceOutcome ? ' · ' + raceOutcome : ''), right: race.toUpperCase() };
+    }
+    // State legislatures may be named directly after the state, e.g.
+    // "Utah House of Representatives", without the word "State".
+    var stateLegislature = low.match(/\b(alabama|alaska|arizona|arkansas|california|colorado|connecticut|delaware|florida|georgia|hawaii|idaho|illinois|indiana|iowa|kansas|kentucky|louisiana|maine|maryland|massachusetts|michigan|minnesota|mississippi|missouri|montana|nebraska|nevada|new hampshire|new jersey|new mexico|new york|north carolina|north dakota|ohio|oklahoma|oregon|pennsylvania|rhode island|south carolina|south dakota|tennessee|texas|utah|vermont|virginia|washington|west virginia|wisconsin|wyoming)(?:'s|’s)?\s+(house|senate|senator|representative|representatives|legislature|legislative)\b/);
+    var isState = !!stateLegislature || /\bstate\b/.test(low) || /assembly|general assembly|house of delegates|state senate|state house/.test(low);
+    if (stateLegislature && !/\bstate\b/.test(low)) {
+      var legislatureChamber = stateLegislature[2];
+      var chamberLabel = /^(senate|senator)$/.test(legislatureChamber) ? 'STATE SENATE' :
+        (/^(legislature|legislative)$/.test(legislatureChamber) ? 'STATE LEGISLATURE' : 'STATE HOUSE');
+      if (/\bformer\b/.test(low)) chamberLabel = bandTitle.toUpperCase();
+      return { left: stateLegislature[1].toUpperCase() + ' LEGISLATURE', right: chamberLabel };
+    }
     if (!isState && /u\.?s\.?\s*rep|representative|congressman|congresswoman|u\.?s\.?\s*house|delegate to|resident commissioner/.test(low)) {
       return { left: cong, right: 'U.S. HOUSE OF REPRESENTATIVES' };
     }
@@ -4456,7 +4488,7 @@
     var party = partyFullName(data.party || p.party);
     var topOffice = clean(data.topOffice || [office, district || state].filter(Boolean).join(' · '));
     var seatLine = clean(data.seatLine || [district || state, party].filter(Boolean).join(' · '));
-    var goldBand = data.goldBand || profileGoldBandOf({ office: office, state: state, congress: data.congress || p.congress });
+    var goldBand = data.goldBand || profileGoldBandOf({ office: office, state: state, congress: data.congress || p.congress, candidate: data.candidate !== undefined ? data.candidate : p.candidate, rank: data.rank || p.rank, candidacyStatus: data.candidacyStatus || p.candidacyStatus });
     // Years served, the same line the profile header prints under the seat
     // (window._pdxTenure, including non-consecutive priorTerms such as Trump's).
     var tenureLine = clean(data.tenureLine);

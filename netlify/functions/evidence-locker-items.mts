@@ -22,7 +22,7 @@
 // section: { kind: "dirkey_flag", politician_id, key, note? }. Recorded with a
 // timestamp in the "dirkey-flags" Blobs store for a later batch pass
 // (netlify/lib/dirkey-flag-core.mjs). It changes nothing anyone sees; the GET
-// side never reads it. Rate-limited per IP; no sign-in.
+// side never reads it. Rate-limited per IP; requires a signed-in account.
 
 import type { Config } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
@@ -116,6 +116,11 @@ export async function listLockerEntries(store: any, flagsDoc: any = reviewFile, 
 }
 
 async function flag(req: Request): Promise<Response> {
+  const { verifyUser } = await import("../../db/firebase-auth.js");
+  const viewer = await verifyUser(req);
+  if (!viewer || viewer.isAnonymous) {
+    return Response.json({ error: "Sign in to do that." }, { status: 401, headers: { "cache-control": "no-store" } });
+  }
   try {
     // Loaded here so the GET path (and the suite that imports this file) never touches the database.
     const { checkLimits, clientIp, tooManyRequests } = await import("../lib/rate-limit.js");

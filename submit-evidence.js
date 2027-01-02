@@ -46,14 +46,9 @@
   var _chatDbList = [];
   // New messages go only to the server, which applies the shared content filter.
   function _chatServerPost(payload) {
-    var u = null;
-    try { u = window.firebase && firebase.auth && firebase.auth().currentUser; } catch (e) {}
-    var authReady = u ? u.getIdToken() : Promise.resolve(null);
-    return authReady.then(function (t) {
-      var headers = { 'content-type': 'application/json' };
-      if (t) headers.Authorization = 'Bearer ' + t;
-      return fetch('/api/legacy-comments', { method: 'POST', headers: headers, body: JSON.stringify(payload) });
-    }).then(function (res) {
+    var A = window.PDXPostAuth;
+    if (!A) return Promise.reject(new Error('Sign in to do that.'));
+    return A.post('/api/legacy-comments', payload).then(function (res) {
       return res.json().catch(function () { return {}; }).then(function (data) {
         if (!res.ok || !data.comment) throw new Error(data.error || 'Could not post this. Please try again.');
         return data.comment;
@@ -67,11 +62,9 @@
       .then(function (data) { return Array.isArray(data.comments) ? data.comments : []; });
   }
   function _chatVote(id, likes, dislikes) {
-    return fetch('/api/legacy-comments/vote', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ id: id, likes: likes, dislikes: dislikes })
-    }).catch(function () {});
+    var A = window.PDXPostAuth;
+    if (!A) return Promise.resolve();
+    return A.post('/api/legacy-comments/vote', { id: id, likes: likes, dislikes: dislikes }).catch(function () {});
   }
   function _chatMerge(a, b) {
     var out = a.slice(), ids = {};
@@ -107,6 +100,25 @@
     });
   }
 
+  function _chatRequiresSignIn() {
+    return window.PDXPostAuth ? !window.PDXPostAuth.requireUser() : true;
+  }
+
+  function _syncChatComposerAuth() {
+    var A = window.PDXPostAuth;
+    if (!A) return;
+    var name = document.getElementById('chat-name-input');
+    if (!name) return;
+    var form = name.parentNode && name.parentNode.parentNode;
+    if (!form) return;
+    A.composer('chat-signin-prompt', {
+      anchor: 'chat-name-input',
+      container: function () { return form; },
+      targets: function () { return [form]; },
+      name: 'chat-name-input'
+    });
+  }
+
   function initChatSystem() {
     var nameInput = document.getElementById('chat-name-input');
     if (nameInput) {
@@ -119,6 +131,8 @@
       localStorage.setItem('pdx_comment_name', e.target.value.trim());
     });
 
+    if (window.PDXPostAuth) _syncChatComposerAuth();
+    else if (document.readyState !== 'complete') document.addEventListener('DOMContentLoaded', _syncChatComposerAuth, { once: true });
     startChatRealtimeListener();
   }
 
@@ -329,6 +343,7 @@
   }
 
   function startChatReply(msgId, authorName) {
+    if (_chatRequiresSignIn()) return;
     _chatReplyToId = msgId;
     var ind = document.getElementById('chat-reply-indicator');
     if (ind) {
@@ -353,6 +368,7 @@
   }
 
   function voteChatMessage(msgId, voteType) {
+    if (_chatRequiresSignIn()) return;
     var currentVote = _chatVotes[msgId];
     var likeChange = 0;
     var dislikeChange = 0;
@@ -395,6 +411,7 @@
 
   var _chatSubmitting = false;
   function submitChatMessage() {
+    if (_chatRequiresSignIn()) return;
     var nameInput = document.getElementById('chat-name-input');
     var msgInput = document.getElementById('chat-message-input');
     var errAlert = document.getElementById('chat-error-alert');
