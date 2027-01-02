@@ -3435,7 +3435,7 @@ body:has(#pdx-compass-glimpse:not([hidden])) #pdx-compass-karaoke { display: non
     width: calc(100% - 16px);
     box-sizing: border-box;
     padding: 0.35rem 0.5rem;
-    z-index: 2147483007;
+    z-index: 2147483006;
   }
   html body #pdx-compass-tourbar .pdx-co-tourbar-pills {
     flex: 1 1 100%;
@@ -3444,5 +3444,16 @@ body:has(#pdx-compass-glimpse:not([hidden])) #pdx-compass-karaoke { display: non
   html body #pdx-compass-tourbar [data-tour="skip"] {
     order: 1;
     flex: 1 0 auto;
+  }
+}
+
+/* A full-screen mobile chat covers the tour controls underneath it. */
+@media (max-width: 900px), (max-height: 500px) and (pointer: coarse) {
+  html body #pdx-compass-overlay[data-mode="chat"]:not([hidden]) {
+    z-index: 2147483007 !important;
+  }
+  body:has(#pdx-compass-overlay[data-mode="chat"]:not([hidden])) #pdx-compass-tourbar {
+    visibility: hidden;
+    pointer-events: none;
   }
 }
