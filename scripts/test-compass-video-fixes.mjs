@@ -2,7 +2,7 @@
 // Tests — Compass video fixes (Colt screen recording, Dec 20 2026)
 //   1. Voice lock: live Q&A speechSynthesis never picks a female / British-female
 //      voice; natural US male voices first, male en-GB Daniel as male fallback.
-//      All assets/compass-audio/*.mp3 URLs carry ?v=andrew-5 cache-busting.
+//      All assets/compass-audio/*.mp3 URLs carry ?v=andrew-7 cache-busting.
 //   2. Sunlight hijack: site how-to questions ("How can I set my stances?") never
 //      trigger the Sunlight Governance answer; "How can I set my stances?" answers
 //      directly and points to /me (server + browser fallback). Real solution
@@ -65,7 +65,7 @@ console.log("1. Voice lock + cache-busting");
   check("british_concierge preferred list has no female voices", !/Female|Serena|Kate/.test(presetBlock), presetBlock);
   const srcAssign = [...js.matchAll(/\.src = CLIP_BASE \+ \w+ \+ '\.mp3'([^;]*);/g)];
   check("every compass-audio clip src assignment exists (preload + play)", srcAssign.length === 2, String(srcAssign.length));
-  check("every compass-audio clip URL carries ?v=andrew-5", /var CLIP_VERSION = '\?v=andrew-5'/.test(js) && srcAssign.every((m) => /CLIP_VERSION/.test(m[1])), JSON.stringify(srcAssign.map((m) => m[0])));
+  check("every compass-audio clip URL carries ?v=andrew-7", /var CLIP_VERSION = '\?v=andrew-7'/.test(js) && srcAssign.every((m) => /CLIP_VERSION/.test(m[1])), JSON.stringify(srcAssign.map((m) => m[0])));
 }
 
 console.log("2. Sunlight hijack");
@@ -90,7 +90,7 @@ const genericFixQs = ["How do we fix it?", "How do we fix Congress?", "How can w
   }
   check("browser fallback detects 'How can I set my stances?'", isSetStancesHowTo("How can I set my stances?") && typeof O.buildSetStancesHowToReply === "function");
   const local = O.buildSetStancesHowToReply && O.buildSetStancesHowToReply("How can I set my stances?");
-  check("browser fallback answers 'How can I set my stances?' and points to /me", !!local && /\]\(\/me\)/.test(local) && !/sunlight/i.test(local), String(local));
+  check("browser fallback answers 'How can I set my stances?' and names Your Stances", !!local && /Your Stances/.test(local) && !/sunlight/i.test(local), String(local));
   check("browser fallback leaves 'How do we fix it?' to Sunlight", O.buildSetStancesHowToReply && O.buildSetStancesHowToReply("How do we fix it?") === null);
   check("send paths use the local fallback reply (typed + voice)", (js.match(/var sgReply = buildLocalCompassReply\(text\);/g) || []).length === 2);
 
@@ -98,7 +98,7 @@ const genericFixQs = ["How do we fix it?", "How do we fix Congress?", "How can w
   const deps = { issueKeys: ["healthcare"], callThinkingModel: async () => { modelCalls++; return JSON.stringify({ reply: "model" }); }, env: {} };
   const r1 = await handleAgentRequest({ message: "How can I set my stances?" }, deps);
   check("server answers 'How can I set my stances?' directly without a model call", r1 && r1.site_howto === "set_stances" && modelCalls === 0 && !r1.sunlight_solution, JSON.stringify(r1 && r1.reply));
-  check("server answer points to /me and not Sunlight", r1 && /\]\(\/me\)/.test(r1.reply) && !/sunlight/i.test(r1.reply), r1 && r1.reply);
+  check("server answer points to /my-stances and not Sunlight", r1 && r1.stage_directions && r1.stage_directions.navigate && r1.stage_directions.navigate.route === "/my-stances" && !/sunlight/i.test(r1.reply), r1 && r1.reply);
   const r2 = await handleAgentRequest({ message: "How do we fix it?" }, deps);
   check("server does not answer generic 'How do we fix it?' with Sunlight Governance", r2 && r2.sunlight_solution !== true);
   const rDrug = await handleAgentRequest({ message: "How do we fix drug prices?" }, deps);
@@ -199,7 +199,7 @@ if (!chromium || !exe) {
       check(tag + ": Done / Mute / Skip controls sit below the options row", s.btns.length === 3 && s.btns.every((b) => b.top >= pillBottom - 1), JSON.stringify(s.btns));
       check(tag + ": caption sits below the end-of-tour bar", !!s.k && s.k.top >= s.bar.bottom - 1, JSON.stringify({ k: s.k, barBottom: s.bar.bottom }));
       const clipSrcs = s.srcs.filter((u) => /compass-audio\//.test(u));
-      check(tag + ": played clips use ?v=andrew-5", clipSrcs.length > 0 && clipSrcs.every((u) => /\.mp3\?v=andrew-5$/.test(u)), JSON.stringify(clipSrcs));
+      check(tag + ": played clips use ?v=andrew-7", clipSrcs.length > 0 && clipSrcs.every((u) => /\.mp3\?v=andrew-7$/.test(u)), JSON.stringify(clipSrcs));
       await ctx.close();
     }
 

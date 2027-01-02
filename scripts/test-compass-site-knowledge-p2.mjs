@@ -3,7 +3,7 @@
 // Compass Mission 4 — Live Site-Knowledge Part 2 Test Suite
 // ─────────────────────────────────────────────────────────────────────────────
 import assert from "node:assert/strict";
-import fs from "node:fs";
+import fs from "node:fs"; import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -65,7 +65,17 @@ await test("1b. State voting record lookup returns real Kentucky Act roll call (
 });
 
 await test("1c. Honest gap disclosure + zero-PII missing_voting_record gap for uningested state / missing bill vote", async () => {
-  const res = await resolveCompassSiteKnowledgeP2("Show me the Massachusetts voting record");
+  // All 50 states may be present in the committed data, so build a fixture
+  // repository that still lacks Massachusetts.
+  const fixtureRoot = fs.mkdtempSync(path.join(os.tmpdir(), "compass-missing-state-"));
+  fs.mkdirSync(path.join(fixtureRoot, "db"));
+  fs.writeFileSync(path.join(fixtureRoot, "db", "ut-legislature-votes.json"), "{}");
+  let res;
+  try {
+    res = await resolveCompassSiteKnowledgeP2("Show me the Massachusetts voting record", { repoRoot: fixtureRoot });
+  } finally {
+    fs.rmSync(fixtureRoot, { recursive: true, force: true });
+  }
   assert.equal(res.matched, true);
   assert.equal(res.intent, "voting_record_lookup");
   assert.equal(res.votingRecord.found, false);
@@ -184,20 +194,37 @@ await test("5. District Voice status lookup accurately distinguishes live ut-hd-
 await test("6a. handleAgentRequest injects P2 promptBlock, returns metadata & logs zero-PII missing_voting_record", async () => {
   const store = createMemoryGapStore();
   let capturedSystemPrompt = "";
-  const res = await handleAgentRequest(
-    { message: "Show me the Massachusetts voting record", mode: "text" },
-    {
-      issueKeys: ["guns", "healthcare"],
-      demandGapStore: store,
-      callThinkingModel: async ({ systemPrompt }) => {
-        capturedSystemPrompt = systemPrompt;
-        return JSON.stringify({
-          reply: "PolitiDex has not ingested Massachusetts's state legislative voting record yet.",
-          actions: [],
-        });
-      },
-    }
-  );
+  // Simulate a missing state only for this integration test, without changing
+  // any committed data.
+  const originalReaddir = fs.readdirSync;
+  const dbDir = path.join(ROOT, "db");
+  getIngestedStates({ repoRoot: path.join(ROOT, "scripts") });
+  fs.readdirSync = function (dir, ...args) {
+    const files = originalReaddir.call(fs, dir, ...args);
+    if (path.resolve(String(dir)) === dbDir) return files.filter((f) => f !== "ma-legislature-votes.json");
+    return files;
+  };
+  let res;
+  try {
+  res = await handleAgentRequest(
+      { message: "Show me the Massachusetts voting record", mode: "text" },
+      {
+        issueKeys: ["guns", "healthcare"],
+        demandGapStore: store,
+        callThinkingModel: async ({ systemPrompt }) => {
+          capturedSystemPrompt = systemPrompt;
+          return JSON.stringify({
+            reply: "PolitiDex has not ingested Massachusetts's state legislative voting record yet.",
+            actions: [],
+          });
+        },
+      }
+    );
+  } finally {
+    fs.readdirSync = originalReaddir;
+    getIngestedStates({ repoRoot: path.join(ROOT, "scripts") });
+    getIngestedStates();
+  }
   assert.equal(res.mode, "frontier");
   assert.ok(capturedSystemPrompt.includes("LIVE POLITIDEX SITE KNOWLEDGE — PART 2"));
   assert.equal(res.site_knowledge.intent, "voting_record_lookup");

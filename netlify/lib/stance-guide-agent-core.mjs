@@ -1021,7 +1021,7 @@ async function handleAgentRequestCore(body, deps) {
   // signed-in accounts. Paid members use the $4/yr monthly refill budget only.
   const gateScope = guestGate ? (guestGate.scope === "account" || viewerTier === "account" ? "account" : "guest") : null;
   const gateCaps = gateScope ? { ...COMPASS_USAGE_TIERS[gateScope] } : null;
-  const evalGate = (usage) => evaluateGuestTaste(usage, new Date(), gateCaps || {});
+  const evalGate = (usage) => evaluateGuestTaste(usage, guestGate && typeof guestGate.now === "function" ? new Date(guestGate.now()) : new Date(), gateCaps || {});
 
   const validIssueKeys = new Set(issueKeys);
   const mode = String(body?.mode || "turn").toLowerCase();

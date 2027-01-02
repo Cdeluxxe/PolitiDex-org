@@ -21,7 +21,10 @@ const onresult = start.slice(start.indexOf("r.onresult"), start.indexOf("r.onerr
 check("onresult drops transcripts while muted or echo-gated", /micMuted\(\) \|\| echoGateClosed\(\)\) return;/.test(onresult));
 check("committed transcript ignored while muted or echo-gated", /if \(micMuted\(\) \|\| echoGateClosed\(\)\) \{ afterSpokenReply\(\); return; \}/.test(start));
 check("playClip stops listening before Compass clips play", /pauseRecognitionForSpeech/.test(fn("playClip").slice(0, 300)));
-check("playAndrew stops listening before Andrew speaks", /pauseRecognitionForSpeech/.test(fn("playAndrew").slice(0, 400)));
+const andrewSrc = js.slice(js.indexOf("function playAndrew("), js.indexOf("function playAndrew(") + 2000);
+const andrewFetch = andrewSrc.indexOf("fetchAndrewChunk(part, seq)");
+const andrewPause = andrewSrc.indexOf("pauseRecognitionForSpeech()");
+check("playAndrew stops listening before Andrew speaks", andrewPause >= 0 && andrewFetch > andrewPause);
 check("listening resumes after clip / Andrew / tour end", (js.match(/resumeListeningAfterCompassAudio\(\);/g) || []).length >= 3);
 check("resume after Compass audio re-checks micMuted", /micMuted\(\)/.test(fn("resumeListeningAfterCompassAudio")));
 

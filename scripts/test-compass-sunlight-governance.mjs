@@ -109,7 +109,8 @@ for (const [q] of queries) {
 check("no model calls for solution questions", modelCalls === 0, String(modelCalls));
 const capped = await handleAgentRequest({ message: "How do we fix drug prices?", budget: { spentUsd: 99, turnsUsed: 999 } }, deps);
 check("solution answer still works when monthly allowance is used up", capped && capped.sunlight_solution === true);
-const normal = await handleAgentRequest({ message: "I support term limits" }, deps);
+// Issue statements now open the matching issue page, so use a question that still needs the model.
+const normal = await handleAgentRequest({ message: "I would like to think through the pros and cons of various policies" }, deps);
 check("ordinary turns still go to the model", modelCalls === 1 && normal && normal.reply === "model", JSON.stringify(normal && normal.reply));
 const stop = await handleAgentRequest({ message: "stop" }, deps);
 check("stop interrupt still wins", stop && stop.interrupted === true);
@@ -127,7 +128,8 @@ const sandbox = { window: {}, console };
 vm.createContext(sandbox);
 const helperSrc = overlay.slice(overlay.indexOf("  var SUNLIGHT_ROUTES = {"), overlay.indexOf("  function sendText(text) {"));
 const speechSrc = (overlay.match(/  function formatForSpeech\(text\) \{[\s\S]*?\n  \}/) || [""])[0];
-vm.runInContext(helperSrc + "\n" + speechSrc + "\nthis.api = { SUNLIGHT_ROUTES, detectSunlightSolutionIntent, buildSunlightSolutionReply, formatForSpeech };", sandbox);
+const plainSrc = (overlay.match(/  function plainCompassText\(text\) \{[\s\S]*?\n  \}/) || [""])[0];
+vm.runInContext(plainSrc + "\n" + helperSrc + "\n" + speechSrc + "\nthis.api = { SUNLIGHT_ROUTES, detectSunlightSolutionIntent, buildSunlightSolutionReply, formatForSpeech };", sandbox);
 const api = sandbox.api;
 check("client route table matches server", JSON.stringify(api.SUNLIGHT_ROUTES) === JSON.stringify(SUNLIGHT_ROUTES));
 let parity = true;

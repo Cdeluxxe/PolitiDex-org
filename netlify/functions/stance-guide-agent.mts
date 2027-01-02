@@ -184,7 +184,7 @@ async function callVoiceModel(opts: { audioBase64: string; mimeType: string; mod
 
 // ── 3-tier Compass usage caps (Colt, Dec 24 2026) ────────────────────────────
 // Tier 1  Guest (signed out):              10 AI replies/day, 30/month → Join the People
-// Tier 2  Join the People (free account):  8 AI replies/day, 30/month → Membership
+// Tier 2  Join the People (free account):  20 AI replies/day, 60/month → Membership
 // Tier 3  Paid member:                     $4/yr Compass AI price cap (monthly refill)
 // A request is "signed in" only when it carries a Firebase ID token that
 // verifies server-side for a non-anonymous account. A signed-in account is a
@@ -303,7 +303,7 @@ export default async (req: Request, context?: { waitUntil?: (p: Promise<unknown>
   const mergedBudget = mergeIpBudget(ip, body?.budget);
 
   // 3-tier caps: guests get the 10/30 taste, free signed-in accounts get the
-  // 8/30 allowance, paid members skip the daily/monthly gate and keep the
+  // 20/60 allowance, paid members skip the daily/monthly gate and keep the
   // $4/yr monthly refill budget.
   const account = await callerAccount(req);
   const signedIn = !!account;

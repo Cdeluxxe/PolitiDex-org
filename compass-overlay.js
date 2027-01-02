@@ -2331,6 +2331,18 @@
     try { var sy = root.speechSynthesis; if (sy && sy.cancel && (sy.speaking || sy.pending)) sy.cancel(); } catch (e) {}
   }
 
+  function stopCompassSpeechForUser() {
+    queuedSpeechGeneration++;
+    try { stopTurnAck(); } catch (e) {}
+    stopSpeaking();
+    // Local speech for fixed system messages may still be active.
+    try { var sy = root.speechSynthesis; if (sy && sy.cancel && (sy.speaking || sy.pending)) sy.cancel(); } catch (e2) {}
+  }
+
+  function isStopVoiceCommand(text) {
+    return /^stop (the )?voice[.!?]*$/i.test(String(text || '').trim());
+  }
+
   function speakAndrewOnly(text, onDone) {
     if (compassDisconnected || isCompassMinimizedState()) {
       if (text && typeof setTopStripLine === 'function') setTopStripLine(text);
@@ -2666,7 +2678,7 @@
   var GUEST_CAP_CTA_LABEL = 'Join the People';
 
   // 3-tier caps: also recognizes a free Join the People account that used up
-  // its 8/day, 30/month allowance (account_capped, scope 'account').
+  // its 20/day, 60/month allowance (account_capped, scope 'account').
   function isGuestCapResult(res) {
     return !!(res && (res.guest_capped === true || res.account_capped === true ||
       (res.capped === true && (res.scope === 'guest' || res.scope === 'account'))));
@@ -2708,7 +2720,7 @@
       : '';
     body.textContent = isAccount
       ? usedLine + 'PolitiDex is free to browse, always. Membership gives you the full Compass AI allowance.'
-      : usedLine + 'You are using Compass as a guest. PolitiDex is free to browse, always. Sign in by joining the People (free) to unlock more daily and monthly Compass replies.';
+      : usedLine + 'You are using Compass as a guest. PolitiDex is free to browse, always. Sign in by joining the People (free) to unlock more daily and monthly Compass replies: 20 AI replies a day and 60 a month.';
     card.appendChild(title);
     card.appendChild(body);
     var reset = guestCapResetText(meta.resetAt);
@@ -2742,17 +2754,32 @@
   }
 
   function handleResult(res, spoken) {
-    // Guest allowance display (Colt, Jan 1 2027, item 16): only the server's
-    // count of real answers is shown. Tour lines, fillers and system messages
-    // never move it, because the server does not count them.
+    // Guest and free-account allowance display: only the server's count of
+    // real answers is shown. Tour lines, fillers and system messages never move it.
     try {
       var taste = res && (res.guest_taste || res.account_taste);
-      if (taste && taste.daily) {
-        knownTaste = { scope: taste.scope || 'guest', used: Number(taste.daily.used) || 0, limit: Number(taste.daily.limit) || 0 };
-        try { paintProfileView(); } catch (eT) {}
+      if (!taste && res && (res.guest_capped || res.account_capped)) taste = res.account_cap || res.guest_cap || null;
+      if (res && res.viewer && res.viewer.scope === 'member') {
+        knownTaste = null;
+        knownViewerScope = 'member';
+      } else if (taste && taste.daily) {
+        knownTaste = {
+          scope: taste.scope || 'guest',
+          used: Number(taste.daily.used) || 0,
+          limit: Number(taste.daily.limit) || 0,
+          monthUsed: taste.monthly ? Number(taste.monthly.used) || 0 : null,
+          monthLimit: taste.monthly ? Number(taste.monthly.limit) || 0 : 0,
+          resetAt: taste.daily.resetAt || '',
+          capped: !!taste.capped,
+          period: taste.period || ''
+        };
+        knownViewerScope = knownTaste.scope;
+      } else if (res && res.viewer && res.viewer.scope) {
+        knownViewerScope = res.viewer.scope;
       }
-      if (res && (res.guest_capped || res.account_capped) && res.guest_cap) {
-        knownTaste = { scope: res.scope === 'account' ? 'account' : 'guest', used: Number(res.guest_cap.limit) || 0, limit: Number(res.guest_cap.limit) || 0 };
+      if (taste || (res && res.viewer)) {
+        try { if (ss()) ss().setItem('pdx_compass_allowance_v1', JSON.stringify({ taste: knownTaste, scope: knownViewerScope })); } catch (eSaveT) {}
+        try { paintProfileView(); } catch (eT) {}
       }
     } catch (eTaste) {}
     // Recorded-mic turns (Android) come back with the transcript: a yes/no to
@@ -2765,6 +2792,13 @@
     if (res && res.transcript && !res.interrupted && isWelcomeTourRequest(res.transcript)) {
       stopTurnAck();
       requestWelcomeTour(res.transcript);
+      finishCompassTurnForResult(res);
+      return;
+    }
+    // Recorded voice (Android) reaches the server before the client sees its text.
+    if (res && res.transcript && isStopVoiceCommand(res.transcript)) {
+      stopCompassSpeechForUser();
+      setState('idle');
       finishCompassTurnForResult(res);
       return;
     }
@@ -3692,6 +3726,12 @@
   function sendText(text) {
     text = String(text || '').trim();
     if (!text) return;
+    stopCompassSpeechForUser();
+    if (isStopVoiceCommand(text)) {
+      if (ui && ui.input) { ui.input.value = ''; autoGrowInput(); }
+      setState('idle');
+      return;
+    }
     if (handleIssueOfferAnswer(text, false)) { if (ui && ui.input) { ui.input.value = ''; autoGrowInput(); } return; }
     claimTurnSeq++;
     if (isWelcomeTourRequest(text)) { requestWelcomeTour(text); return; }
@@ -3982,6 +4022,8 @@
     if (!text || isNoiseFragment(text)) { afterSpokenReply(); return; }
     // Echo of Compass's own tour narration or filler is not a question.
     if (isCompassOwnScriptedLine(text)) { afterSpokenReply(); return; }
+    if (isStopVoiceCommand(text)) { stopCompassSpeechForUser(); setState('idle'); afterSpokenReply(); return; }
+    stopCompassSpeechForUser();
     if (handleIssueOfferAnswer(text, true)) return;
     claimTurnSeq++;
     if (isWelcomeTourRequest(text)) { requestWelcomeTour(text); return; }
@@ -6510,18 +6552,36 @@
     var left = Math.max(0, 100 - b.pct);
     var capped = !!knownCappedScope;
     if (capped) left = 0;
-    var tasteMeter = !!(knownTaste && knownTaste.limit > 0);
-    if (tasteMeter) left = capped ? 0 : Math.max(0, Math.round(((knownTaste.limit - knownTaste.used) / knownTaste.limit) * 100));
-    var status = left <= 0 ? 'Used up for today' : left <= 25 ? 'Getting close' : 'Plenty left';
+    var authKnown = !!(root.PDXAuth && root.PDXAuth.known);
+    var signedInProfile = typeof compassSignedIn === 'function' && compassSignedIn();
+    // After signing in or out, don't show the previous tier's allowance.
+    var scopeMatches = function (scope) { return !authKnown || ((scope === 'account' || scope === 'member') === signedInProfile); };
+    var meterTaste = knownTaste && scopeMatches(knownTaste.scope) ? knownTaste : null;
+    var viewerScope = knownViewerScope && scopeMatches(knownViewerScope) ? knownViewerScope : (authKnown ? (signedInProfile ? '' : 'guest') : '');
+    var tasteMeter = !!(meterTaste && meterTaste.limit > 0);
+    if (!meterTaste && knownTaste) capped = false;
+    if (!capped) left = Math.max(0, 100 - b.pct);
+    var monthUsedUp = !!(tasteMeter && ((meterTaste.monthLimit > 0 && meterTaste.monthUsed != null && meterTaste.monthUsed >= meterTaste.monthLimit) || (meterTaste.capped && meterTaste.period === 'monthly')));
+    if (tasteMeter) {
+      left = (capped || meterTaste.capped) ? 0 : Math.max(0, Math.round(((meterTaste.limit - meterTaste.used) / meterTaste.limit) * 100));
+      if (meterTaste.monthLimit > 0 && meterTaste.monthUsed != null) {
+        left = Math.min(left, Math.max(0, Math.round(((meterTaste.monthLimit - meterTaste.monthUsed) / meterTaste.monthLimit) * 100)));
+      }
+    }
+    var status = left <= 0 ? (monthUsedUp ? 'Used up for this month' : 'Used up for today') : left <= 25 ? 'Getting close' : 'Plenty left';
+    var tierScope = tasteMeter ? meterTaste.scope : viewerScope;
+    // Signed-in pages on this site don't tell a free account from a paid member
+    // until the server answers, so only name the tier once it is known.
+    if (tierScope === 'account') status += ' · Free account: 20 AI replies a day, 60 a month';
+    else if (tierScope === 'guest') status += ' · Guest: 10 AI replies a day, 30 a month';
     if (ui.profileQuotaTxt) ui.profileQuotaTxt.textContent = left + '% left';
     var statusEl = ui.profile.querySelector('.pdx-co-profile-quota-status');
     if (statusEl) statusEl.textContent = status;
     var detailEl = ui.profile.querySelector('.pdx-co-profile-quota-detail');
     if (detailEl) detailEl.textContent = tasteMeter
-      ? knownTaste.used + ' of ' + knownTaste.limit + ' AI replies used today. Only real answers to your questions count.'
+      ? meterTaste.used + ' of ' + meterTaste.limit + ' AI replies used today.' + (meterTaste.monthLimit > 0 && meterTaste.monthUsed != null ? ' ' + meterTaste.monthUsed + ' of ' + meterTaste.monthLimit + ' used this month.' : '') + ' Only real answers to your questions count.'
       : '$' + b.spent.toFixed(2) + ' / $' + b.cap.toFixed(2) + ' used this month (' + b.turns + ' turns).';
     if (ui.profileQuotaFill) ui.profileQuotaFill.style.width = left + '%';
-    if (ui.profileQuotaFill) ui.profileQuotaFill.style.width = b.pct + '%';
     Array.prototype.forEach.call(ui.profile.querySelectorAll('[data-co-roam]'), function (btn) {
       var active = btn.getAttribute('data-co-roam') === (s.roamingMode === 'dock' ? 'dock' : 'roam');
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
@@ -9900,7 +9960,7 @@
       else if (act === 'talk') showChat({ mic: true });
       else if (act === 'type') showChat({ focus: true });
       else if (act === 'browse' && handoffPending && ui.root.getAttribute('data-mode') === 'welcome') openWelcome();
-      else if (act === 'browse' || act === 'quiet') { markChatSessionOpen(false); sitBack(); }
+      else if (act === 'browse' || act === 'quiet') { stopCompassSpeechForUser(); markChatSessionOpen(false); sitBack(); }
       else if (act === 'stop-compass') stopCompassGuide();
       else if (act === 'pause') toggleCompassPauseOnly();
       else if (act === 'playback-pause') toggleCompassPlaybackPause();
@@ -10039,6 +10099,7 @@
       if (introActive) { cancelIntro(true); return; }
       if (ui && (!ui.chat.hidden || !ui.welcome.hidden)) {
         if (controller && state !== 'idle') { try { controller.stopAndRevert(); } catch (e) {} }
+        stopCompassSpeechForUser();
         sitBack();
       }
     });
@@ -10277,6 +10338,7 @@
     if (b) b.hidden = !(readGuided() || chatSessionOpen());
   }
   function stopCompassGuide() {
+    stopCompassSpeechForUser();
     clearGuided();
     markChatSessionOpen(false);
     hideGuidePrompt();
@@ -11003,6 +11065,14 @@
   var turnAckRotate = 0;
   var knownCappedScope = '';
   var knownTaste = null;
+  var knownViewerScope = '';
+  try {
+    var savedAllowance = ss() && JSON.parse(ss().getItem('pdx_compass_allowance_v1') || 'null');
+    if (savedAllowance) {
+      knownViewerScope = savedAllowance.scope || '';
+      if (savedAllowance.taste && savedAllowance.taste.resetAt && Date.parse(savedAllowance.taste.resetAt) > Date.now()) knownTaste = savedAllowance.taste;
+    }
+  } catch (eLoadT) {}
 
   // Pre-generated in the Compass voice (en-US-AndrewNeural, the same voice as
   // the answers and the intro / tour clips): assets/compass-audio/acks/<key>.mp3.
@@ -11218,7 +11288,7 @@
     if (isAccount) {
       return "You've used " + (monthly ? "this month's" : "today's") + " free account questions. Membership unlocks the full Compass allowance, and everything on PolitiDex stays free to browse.";
     }
-    return "You've used " + (monthly ? "this month's" : "today's") + " free guest questions. You're browsing as a guest. Sign in by joining the People, it's free, and that unlocks more Compass replies so you can keep talking with me.";
+    return "You've used " + (monthly ? "this month's" : "today's") + " free guest questions. You're browsing as a guest. Sign in by joining the People, it's free, and that unlocks 20 AI replies a day and 60 a month so you can keep talking with me.";
   }
 
   /* Play a scripted clip. cb: { onStart, onEnd(reason), onBlocked, onProgress(frac) } */
@@ -11824,6 +11894,9 @@
   // Full-overlay "Stop voice": same one-tap behavior as the mic button.
   // Submit any buffered speech first, then mute the visitor mic and stop listening.
   function stopVoiceAndMute() {
+    // Stop what Compass is saying before submitting any buffered visitor speech.
+    stopCompassSpeechForUser();
+    if (state === 'speaking') setState('idle');
     if (!micMuted() && voiceTurnBuf && voiceTurnBuf.hasPending()) {
       try { voiceTurnBuf.flushNow(); } catch (e) {}
     }

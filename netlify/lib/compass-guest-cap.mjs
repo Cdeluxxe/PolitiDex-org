@@ -8,7 +8,7 @@
 //
 // 3-tier Compass usage caps (Colt, Dec 24 2026):
 //   Tier 1  Guest (signed out)              10 AI replies/day, 30/month  -> Join the People CTA
-//   Tier 2  Join the People (free account)  8 AI replies/day, 30/month  -> Membership CTA
+//   Tier 2  Join the People (free account)  20 AI replies/day, 60/month  -> Membership CTA
 //   Tier 3  Paid member                     $4/yr Compass AI price cap (monthly refill,
 //                                           see COMPASS_ANNUAL_AI_BUDGET_USD)
 // Tiers 1 and 2 share the daily/monthly counting below; Tier 2 is counted per
@@ -32,8 +32,8 @@ export const GUEST_CAP_CTA_LABEL = "Join the People";
 export const GUEST_USAGE_STORE = "compass-guest-taste";
 
 // Tier 2: free signed-in "Join the People" accounts get a modest step up.
-export const FREE_ACCOUNT_DAILY_TURNS = 8;
-export const FREE_ACCOUNT_MONTHLY_TURNS = 30;
+export const FREE_ACCOUNT_DAILY_TURNS = 20;
+export const FREE_ACCOUNT_MONTHLY_TURNS = 60;
 export const ACCOUNT_CAP_CTA_URL = "/me.html#pdx-me-membership";
 export const ACCOUNT_CAP_CTA_LABEL = "See Membership";
 
@@ -160,7 +160,7 @@ function resetWords(iso) {
 
 export function accountCapReply(ev) {
   const when = ev.period === "monthly" ? "this month's" : "today's";
-  return "That's " + when + " Compass AI allowance for your free Join the People account used up. " +
+  return "You've used " + when + " free Join the People account allowance (" + ev.limit + " AI replies). " +
     "Everything on PolitiDex stays free to browse, and Compass can still take you to pages, bills, and profiles. " +
     "Membership gives you the full Compass AI allowance. Your free allowance opens up again " +
     resetWords(ev.resetAt) + ".";
@@ -171,7 +171,7 @@ export function guestCapReply(ev) {
   const when = ev.period === "monthly" ? "this month's" : "today's";
   return "That's " + when + " guest taste of Compass AI used up. Thanks for trying it out! " +
     "Everything on PolitiDex stays free to browse, and Compass can still take you to pages, bills, and profiles. " +
-    "Join the People (free) to unlock a bigger daily and monthly Compass allowance. Your guest taste opens up again " +
+    "Join the People (free) to unlock a bigger Compass allowance: " + COMPASS_USAGE_TIERS.account.daily + " AI replies a day and " + COMPASS_USAGE_TIERS.account.monthly + " a month. Your guest taste opens up again " +
     resetWords(ev.resetAt) + ".";
 }
 

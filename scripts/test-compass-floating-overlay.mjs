@@ -81,7 +81,7 @@ check("Talk / Type / Just browsing buttons", /> Talk<\/button>/.test(js) && /> T
 
 check("highlight ring + action pill", css.includes(".pdx-co-highlight") && js.includes("'Showing: ' + label"));
 check("smooth scroll to target", js.includes("scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth'"));
-check("Sit back / Quiet + Settings link", js.includes("Sit back / Quiet") && js.includes('href="/compass.html#settings"'));
+check("Close conversation + Settings link", js.includes('data-co="quiet" aria-label="Close conversation"') && js.includes('href="/compass.html#settings"'));
 check("glide & dock helpers exported", js.includes("aimAngle: aimAngle") && js.includes("dockPosition: dockPosition"));
 check("needle uses atan2 and returns to 0deg", js.includes("Math.atan2(dx, -dy)") && js.includes("setNeedle(0)"));
 check("breathing scale while speaking / quiet scale at rest", css.includes("scale(1.12)") && css.includes('[data-mode="idle"][data-state="idle"] .pdx-co-orb { transform: scale(0.92); }'));

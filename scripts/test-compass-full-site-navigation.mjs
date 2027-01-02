@@ -70,7 +70,9 @@ for (const e of site.COMPASS_SITE_MAP) {
 }
 check("0 dead routes in the site map", dead.length === 0, dead.join(", "));
 for (const d of ["/p/bmoore", "/b/hr1", "/i/healthcare", "/ballot/fl", "/ballot/ut-amendment-a"]) check("detail route " + d + " resolves in repo", repoResolves(d));
-for (const d of ["/education", "/learn", "/bills", "/compare", "/bill/hr1", "/ballot/ut"]) check("brief/legacy path " + d + " is NOT a live repo page (handled only as alias or rejected)", !repoResolves(d));
+// /compare.html is now a committed page; Compass still maps /compare to /tracker (alias checks below).
+check("/compare.html is a committed page", repoResolves("/compare"));
+for (const d of ["/education", "/learn", "/bills", "/bill/hr1", "/ballot/ut"]) check("brief/legacy path " + d + " is NOT a live repo page (handled only as alias or rejected)", !repoResolves(d));
 const sitemapSrc = read("sitemap.xml");
 for (const e of site.COMPASS_SITE_MAP.filter((x) => x.route.startsWith("/sunlight"))) {
   check("Sunlight route " + e.route + " is listed in sitemap.xml or is the pretty /sunlight hub", sitemapSrc.includes(e.route + "<") || e.route === "/sunlight");

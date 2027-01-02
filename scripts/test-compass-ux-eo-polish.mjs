@@ -52,7 +52,7 @@ check("spin keyframes exist", css.includes("@keyframes pdxCoWorkSpin") && css.in
 check("tucked corner tab also signals working", css.includes(".pdx-co-tuck-tab.is-compass-working"));
 
 console.log("2. Unread reply alert while minimized");
-check("reply finishing while drawer closed raises unread", /if \(wasPending && hasReply && compassDrawerClosed\(\)\) compassUnreadReply = true;/.test(js));
+check("reply finishing while drawer closed raises unread", js.includes("if (wasPending && hasReply && (compassDrawerClosed() || compassSheetIsMinimized())) compassUnreadReply = true;"));
 check("unread attribute set on overlay", js.includes("ui.root.setAttribute('data-compass-unread', unread ? 'true' : 'false')"));
 check("unread badge element created", js.includes("badge.className = 'pdx-co-unread-badge'"));
 check("reply pill says 'Compass answered — tap to read' and opens the chat",
@@ -161,7 +161,7 @@ console.log("4. One welcome modal at a time + dock controls clear of 'Not right 
       releaseWelcomeHold() { c.hold = false; log.push("release"); },
       showAskCompassLink() { log.push("ask"); },
       emblemOut: false, guidedAnswerRunning: () => false, returnPointingEmblemHome() { log.push("emblem home"); },
-      welcomeExtrasDone: false,
+      welcomeExtrasDone: false, userInterruptedCompass: false,
       returningAtLoad: !!opts.lapsed,
       VISIT_KIND: opts.lapsed ? "lapsed" : "first",
       welcomeCard: () => c.coachOpen ? {} : null,

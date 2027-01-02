@@ -166,6 +166,7 @@ function makeGate(initial) {
   return {
     get usage() { return usage; },
     usageAfter() { return usage; },
+    now: () => NOW,
     async recordTurn() { recorded++; usage = recordGuestTasteTurn(usage, NOW); },
     recorded: () => recorded,
     set: (u) => { usage = u; },
@@ -190,7 +191,7 @@ await test("guest under the cap gets a real AI reply and the turn is counted", a
 });
 
 await test("guest at the daily cap gets the Join the People payload, no paid model call", async () => {
-  const gate = makeGate({ dayKey: guestDayKey(new Date()), dayUsed: GUEST_TASTE_DAILY_TURNS, monthKey: normalizeGuestUsage(null).monthKey, monthUsed: GUEST_TASTE_DAILY_TURNS });
+  const gate = makeGate({ dayKey: guestDayKey(NOW), dayUsed: GUEST_TASTE_DAILY_TURNS, monthKey: normalizeGuestUsage(null, NOW).monthKey, monthUsed: GUEST_TASTE_DAILY_TURNS });
   let called = false;
   const res = await handleAgentRequest({ mode: "turn", message: MSG }, {
     issueKeys: ISSUE_KEYS, guestGate: gate,
@@ -205,7 +206,7 @@ await test("guest at the daily cap gets the Join the People payload, no paid mod
 });
 
 await test("guest at the monthly cap gets the monthly Join the People payload", async () => {
-  const n = normalizeGuestUsage(null);
+  const n = normalizeGuestUsage(null, NOW);
   const gate = makeGate({ dayKey: n.dayKey, dayUsed: 0, monthKey: n.monthKey, monthUsed: GUEST_TASTE_MONTHLY_TURNS });
   const res = await handleAgentRequest({ mode: "turn", message: MSG }, { issueKeys: ISSUE_KEYS, guestGate: gate, callThinkingModel: modelReply });
   assert.equal(res.guest_capped, true);
@@ -213,7 +214,7 @@ await test("guest at the monthly cap gets the monthly Join the People payload", 
 });
 
 await test("capped guest voice turn never spends a paid voice call", async () => {
-  const n = normalizeGuestUsage(null);
+  const n = normalizeGuestUsage(null, NOW);
   const gate = makeGate({ dayKey: n.dayKey, dayUsed: GUEST_TASTE_DAILY_TURNS, monthKey: n.monthKey, monthUsed: GUEST_TASTE_DAILY_TURNS });
   let voice = false;
   const res = await handleAgentRequest({ mode: "voice", audioBase64: "AAAA", mimeType: "audio/webm" }, {
@@ -226,7 +227,7 @@ await test("capped guest voice turn never spends a paid voice call", async () =>
 });
 
 await test("capped guest can still use free deterministic navigation", async () => {
-  const n = normalizeGuestUsage(null);
+  const n = normalizeGuestUsage(null, NOW);
   const gate = makeGate({ dayKey: n.dayKey, dayUsed: GUEST_TASTE_DAILY_TURNS, monthKey: n.monthKey, monthUsed: GUEST_TASTE_DAILY_TURNS });
   const res = await handleAgentRequest({ mode: "turn", message: "take me to Lee" }, { issueKeys: ISSUE_KEYS, guestGate: gate, callThinkingModel: modelReply });
   assert.ok(!res.guest_capped, "deterministic nav should not be blocked: " + JSON.stringify(res).slice(0, 200));
@@ -400,45 +401,46 @@ function makeAccountGate(initial) {
   g.scope = "account";
   return g;
 }
-const today = () => normalizeGuestUsage(null);
+const today = () => normalizeGuestUsage(null, NOW);
 
-await test("tier numbers: guest 10/day 30/month, free Join the People account 8/day 30/month", () => {
+await test("tier numbers: guest 10/day 30/month, free Join the People account 20/day 60/month", () => {
   assert.equal(GUEST_TASTE_DAILY_TURNS, 10);
   assert.equal(GUEST_TASTE_MONTHLY_TURNS, 30);
-  assert.equal(FREE_ACCOUNT_DAILY_TURNS, 8);
-  assert.equal(FREE_ACCOUNT_MONTHLY_TURNS, 30);
+  assert.equal(FREE_ACCOUNT_DAILY_TURNS, 20);
+  assert.equal(FREE_ACCOUNT_MONTHLY_TURNS, 60);
   assert.equal(COMPASS_USAGE_TIERS.guest.daily, 10);
-  assert.equal(COMPASS_USAGE_TIERS.account.monthly, 30);
-  // Guest taste doubled to 10/day, 30/month (Colt, Jan 1 2027). Free-account caps were left unchanged.
+  assert.equal(COMPASS_USAGE_TIERS.account.monthly, 60);
+  assert.ok(FREE_ACCOUNT_DAILY_TURNS > GUEST_TASTE_DAILY_TURNS && FREE_ACCOUNT_MONTHLY_TURNS > GUEST_TASTE_MONTHLY_TURNS);
 });
 
-await test("free account: allowed at 7 today / 29 this month, capped at 8 today and 30 this month", () => {
+await test("free account: allowed at 19 today / 59 this month, capped at 20 today and 60 this month", () => {
   const n = normalizeGuestUsage(null, NOW);
   const caps = COMPASS_USAGE_TIERS.account;
-  const a = evaluateGuestTaste({ ...n, dayUsed: 7, monthUsed: 7 }, NOW, caps);
+  const a = evaluateGuestTaste({ ...n, dayUsed: 19, monthUsed: 19 }, NOW, caps);
   assert.equal(a.allowed, true);
   assert.equal(a.scope, "account");
-  const d = evaluateGuestTaste({ ...n, dayUsed: 8, monthUsed: 8 }, NOW, caps);
+  assert.equal(evaluateGuestTaste({ ...n, dayUsed: 0, monthUsed: 59 }, NOW, caps).allowed, true);
+  const d = evaluateGuestTaste({ ...n, dayUsed: 20, monthUsed: 20 }, NOW, caps);
   assert.equal(d.capped, true);
   assert.equal(d.period, "daily");
-  assert.equal(d.limit, 8);
+  assert.equal(d.limit, 20);
   assert.equal(d.daily.resetAt, nextDayReset(NOW).toISOString());
-  const m = evaluateGuestTaste({ ...n, dayUsed: 0, monthUsed: 30 }, NOW, caps);
+  const m = evaluateGuestTaste({ ...n, dayUsed: 0, monthUsed: 60 }, NOW, caps);
   assert.equal(m.capped, true);
   assert.equal(m.period, "monthly");
-  assert.equal(m.limit, 30);
+  assert.equal(m.limit, 60);
   assert.equal(m.monthly.resetAt, nextMonthReset(NOW).toISOString());
   // A guest at the same counts is already capped (10/30).
   assert.equal(evaluateGuestTaste({ ...n, dayUsed: 10, monthUsed: 10 }, NOW).capped, true);
 });
 
 await test("free account cap resets at midnight Mountain time", () => {
-  const before = new Date("2026-12-25T06:59:00Z"); // 23:59 MT
-  const after = new Date("2026-12-25T07:00:00Z"); // 00:00 MT
-  const stale = { dayKey: guestDayKey(before), dayUsed: 8, monthKey: "2026-12", monthUsed: 12 };
+  const before = new Date("2026-12-25T06:59:00Z");
+  const after = new Date("2026-12-25T07:00:00Z");
+  const stale = { dayKey: guestDayKey(before), dayUsed: 20, monthKey: "2026-12", monthUsed: 20 };
   assert.equal(evaluateGuestTaste(stale, before, COMPASS_USAGE_TIERS.account).capped, true);
   assert.equal(evaluateGuestTaste(stale, after, COMPASS_USAGE_TIERS.account).allowed, true);
-  const staleMonth = { dayKey: "2026-12-31", dayUsed: 3, monthKey: "2026-12", monthUsed: 30 };
+  const staleMonth = { dayKey: "2026-12-31", dayUsed: 3, monthKey: "2026-12", monthUsed: 60 };
   assert.equal(evaluateGuestTaste(staleMonth, new Date("2027-01-01T06:59:00Z"), COMPASS_USAGE_TIERS.account).capped, true);
   assert.equal(evaluateGuestTaste(staleMonth, new Date("2027-01-01T07:00:00Z"), COMPASS_USAGE_TIERS.account).allowed, true);
 });
@@ -461,14 +463,14 @@ await test("free account under the cap gets an AI reply, counted, with account t
   assert.ok(!res.account_capped && !res.guest_capped);
   assert.equal(gate.recorded(), 1);
   assert.equal(res.account_taste.scope, "account");
-  assert.equal(res.account_taste.daily.limit, 8);
-  assert.equal(res.account_taste.monthly.limit, 30);
+  assert.equal(res.account_taste.daily.limit, 20);
+  assert.equal(res.account_taste.monthly.limit, 60);
   assert.ok(!res.guest_taste);
 });
 
-await test("free account past the guest limits (6 today) still gets AI replies", async () => {
+await test("free account past the guest limits (10 today) still gets AI replies", async () => {
   const n = today();
-  const gate = makeAccountGate({ dayKey: n.dayKey, dayUsed: 6, monthKey: n.monthKey, monthUsed: 16 });
+  const gate = makeAccountGate({ dayKey: n.dayKey, dayUsed: 10, monthKey: n.monthKey, monthUsed: 31 });
   let called = false;
   const res = await handleAgentRequest({ mode: "turn", message: MSG }, {
     issueKeys: ISSUE_KEYS, guestGate: gate, viewerTier: "account",
@@ -479,9 +481,9 @@ await test("free account past the guest limits (6 today) still gets AI replies",
   assert.ok(!res.account_capped);
 });
 
-await test("free account at 8/day gets the Membership payload, no paid model call", async () => {
+await test("free account at 20/day gets the Membership payload, no paid model call", async () => {
   const n = today();
-  const gate = makeAccountGate({ dayKey: n.dayKey, dayUsed: 8, monthKey: n.monthKey, monthUsed: 8 });
+  const gate = makeAccountGate({ dayKey: n.dayKey, dayUsed: 20, monthKey: n.monthKey, monthUsed: 20 });
   let called = false;
   const res = await handleAgentRequest({ mode: "turn", message: MSG }, {
     issueKeys: ISSUE_KEYS, guestGate: gate, viewerTier: "account",
@@ -493,7 +495,7 @@ await test("free account at 8/day gets the Membership payload, no paid model cal
   assert.equal(res.capped, true);
   assert.equal(res.scope, "account");
   assert.equal(res.period, "daily");
-  assert.equal(res.limit, 8);
+  assert.equal(res.limit, 20);
   assert.equal(res.fallback_to_manual, false);
   assert.equal(res.ctaUrl, ACCOUNT_CAP_CTA_URL);
   assert.equal(res.ctaLabel, ACCOUNT_CAP_CTA_LABEL);
@@ -502,20 +504,20 @@ await test("free account at 8/day gets the Membership payload, no paid model cal
   assert.equal(gate.recorded(), 0);
 });
 
-await test("free account at 30/month gets the monthly Membership payload", async () => {
+await test("free account at 60/month gets the monthly Membership payload", async () => {
   const n = today();
-  const gate = makeAccountGate({ dayKey: n.dayKey, dayUsed: 0, monthKey: n.monthKey, monthUsed: 30 });
+  const gate = makeAccountGate({ dayKey: n.dayKey, dayUsed: 0, monthKey: n.monthKey, monthUsed: 60 });
   const res = await handleAgentRequest({ mode: "turn", message: MSG }, {
     issueKeys: ISSUE_KEYS, guestGate: gate, viewerTier: "account", callThinkingModel: modelReply,
   });
   assert.equal(res.account_capped, true);
   assert.equal(res.period, "monthly");
-  assert.equal(res.limit, 30);
+  assert.equal(res.limit, 60);
 });
 
 await test("capped free account voice turn never spends a paid voice call", async () => {
   const n = today();
-  const gate = makeAccountGate({ dayKey: n.dayKey, dayUsed: 8, monthKey: n.monthKey, monthUsed: 8 });
+  const gate = makeAccountGate({ dayKey: n.dayKey, dayUsed: 20, monthKey: n.monthKey, monthUsed: 20 });
   let voice = false;
   const res = await handleAgentRequest({ mode: "voice", audioBase64: "AAAA", mimeType: "audio/webm" }, {
     issueKeys: ISSUE_KEYS, guestGate: gate, viewerTier: "account",
@@ -528,7 +530,7 @@ await test("capped free account voice turn never spends a paid voice call", asyn
 
 await test("capped free account can still use free deterministic navigation", async () => {
   const n = today();
-  const gate = makeAccountGate({ dayKey: n.dayKey, dayUsed: 8, monthKey: n.monthKey, monthUsed: 30 });
+  const gate = makeAccountGate({ dayKey: n.dayKey, dayUsed: 8, monthKey: n.monthKey, monthUsed: 60 });
   const res = await handleAgentRequest({ mode: "turn", message: "take me to Lee" }, { issueKeys: ISSUE_KEYS, guestGate: gate, viewerTier: "account", callThinkingModel: modelReply });
   assert.ok(!res.account_capped && !res.guest_capped, "deterministic nav should not be blocked");
   assert.ok(/Mike Lee/.test(res.reply || ""), "deterministic nav reply expected: " + res.reply);
@@ -603,7 +605,7 @@ await test("membership flag: only an active, in-period voice_membership row coun
 await test("overlay renders the Membership card for a capped free account", () => {
   const { log, api } = loadOverlayFns();
   const n = normalizeGuestUsage(null, NOW);
-  const res = buildGuestCapResponse(evaluateGuestTaste({ ...n, dayUsed: 8, monthUsed: 8 }, NOW, COMPASS_USAGE_TIERS.account));
+  const res = buildGuestCapResponse(evaluateGuestTaste({ ...n, dayUsed: 20, monthUsed: 20 }, NOW, COMPASS_USAGE_TIERS.account));
   assert.equal(api.isGuestCapResult(res), true);
   assert.equal(api.isGuestCapResult({ account_capped: true, scope: "account" }), true);
   const card = api.renderGuestCapCard(res);
@@ -611,7 +613,7 @@ await test("overlay renders the Membership card for a capped free account", () =
   const title = card.children.find((c) => c.className === "pdx-co-guest-cap-title");
   assert.ok(/Membership/.test(title.textContent));
   const body = card.children.find((c) => c.className === "pdx-co-guest-cap-body");
-  assert.ok(/free account allowance \(8 AI replies\)/.test(body.textContent), body.textContent);
+  assert.ok(/free account allowance \(20 AI replies\)/.test(body.textContent), body.textContent);
   assert.ok(/Membership gives you the full Compass AI allowance/.test(body.textContent));
   const cta = card.children.find((c) => c.className === "pdx-co-guest-cap-actions").children[0];
   assert.equal(cta.href, "/me.html#pdx-me-membership");
