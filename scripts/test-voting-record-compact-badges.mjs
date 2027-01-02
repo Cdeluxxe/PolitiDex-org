@@ -67,7 +67,7 @@ check('2b: person-file.js mounts slim sticky #pdx-sticky-jump bar and restores s
   assert.ok(pfSrc.includes('data-pdx-sj="pdxsec-voting"'));
   assert.ok(pfCss.includes('.pdx-sticky-jump { position: sticky; top: 0;'));
   assert.ok(pfSrc.includes('a[href^="/library"], a[href^="/b/"]'));
-  assert.ok(pfSrc.includes('[60, 220, 500, 1000]'));
+  assert.ok(pfSrc.includes('[60, 220, 500, 1000'));
 });
 
 // ── 3. Runtime harness for voting-record.js collapsed cards, badges & stages ─

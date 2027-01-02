@@ -323,3 +323,12 @@
 .pdx-sj-lbl { flex: none; font-family: "Barlow Condensed", sans-serif; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: #7596c0; margin-right: 0.1rem; }
 .pdx-sj-btn { flex: none; display: inline-flex; align-items: center; gap: 0.24rem; cursor: pointer; background: rgba(96, 165, 250, 0.12); border: 1px solid rgba(147, 197, 253, 0.3); color: #dbeafe; border-radius: 999px; padding: 0.24rem 0.6rem; font-size: 0.72rem; font-weight: 600; line-height: 1.2; white-space: nowrap; }
 .pdx-sj-btn:hover, .pdx-sj-btn:focus-visible { background: rgba(96, 165, 250, 0.24); border-color: rgba(147, 197, 253, 0.6); color: #fff; outline: none; }
+
+/* On a phone the Compass controls stack in the right-edge column. Keep list
+   text out of that column so the controls do not cover it. */
+@media (max-width: 480px) {
+  #modal-body,
+  .pdxpf-page #modal-body {
+    padding-right: 3.4rem !important;
+  }
+}

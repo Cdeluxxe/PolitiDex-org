@@ -2012,6 +2012,10 @@ html[data-pdx-compass-surface="active"] #pdx-eye-compass-btn {
 .pdx-co-dockbtn[data-dock="pause"],
 .pdx-co-dockbtn[data-dock="tuck"] { width: 32px; height: 32px; min-width: 32px; }
 .pdx-co-dockbtn[data-dock="pause"].is-active { background: rgba(245, 197, 66, 0.16); color: #fde68a; }
+@media (max-width: 480px) {
+  /* Stack the idle Compass controls in the right-edge column above the orb so the wide pill does not sit over list text. */
+  .pdx-co-dockctl { flex-direction: column; border-radius: 18px; }
+}
 @media (max-width: 420px) {
   .pdx-co-dockctl { gap: 2px; padding: 2px 3px; max-width: calc(100vw - 20px); }
   .pdx-co-dockbtn[data-dock="mic"],

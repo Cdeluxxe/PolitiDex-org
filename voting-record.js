@@ -2649,8 +2649,15 @@
     // a roll call was attributed — but a party-agreement rate is not a measure of
     // what someone said against what they did, and printing it here would make it
     // the first number a reader meets on the Official Record. It is internal.
+    var lensRecs = null;
+    try { lensRecs = lensActionRecords(_state && _state.id); } catch (eLens) { lensRecs = null; }
+    var lensN = lensRecs ? lensRecs.length : (s.totalRecords || 0);
+    var onFileN = s.totalRecords || 0;
+    var lensName = '';
+    try { lensName = lensScopeLabel(_state && _state.id); } catch (eName) { lensName = ''; }
     var strip = '<div class="vr-summary">' +
-      stat(s.totalRecords || 0, 'Actions on file') +
+      stat(lensN, lensName ? ('Actions in ' + lensName) : 'Actions on file') +
+      stat(onFileN, 'On file in total') +
       statT(s.votes || 0, 'rollcall', 'Roll-call Votes') +
       (s.positions ? stat(s.positions, 'Other Actions') : '') +
       '</div>';

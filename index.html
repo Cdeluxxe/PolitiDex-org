@@ -16076,50 +16076,18 @@ window.PDXLazy = (function () {
         ? function (fn) { window.requestIdleCallback(fn, { timeout: 5000 }); }
         : function (fn) { setTimeout(fn, 2000); };
       window.addEventListener('load', function () { whenIdle(function () {
-        // Was this page ALREADY under a worker's control before we registered?
-        // This is the only reliable way to tell a genuine shell update from a
-        // first install, and getting it wrong was a real bug: sw.js calls
-        // skipWaiting() on install and clients.claim() on activate, so on a
-        // visitor's FIRST ever load the brand-new worker claims this
-        // uncontrolled page, 'controllerchange' fires, and the old code below
-        // reloaded — every first visit rebooted itself mid-read, a few seconds
-        // in. The `refreshing` flag never guarded that; it only stopped a
-        // second reload within the same page.
-        var hadController = !!navigator.serviceWorker.controller;
+        // sw.js calls skipWaiting() on install and clients.claim() on activate,
+        // so a new worker can take control while this page is open, including
+        // on a first visit. Do not reload for that. The updated shell arrives
+        // on the next navigation.
         navigator.serviceWorker.register('/sw.js').then(function (reg) {
-          var refreshing = false;
-
-          // A reload is never urgent, but it IS destructive: it throws away an
-          // open profile, a half-typed composer, and the reader's place on the
-          // page. So when a genuine update lands we only reload at a moment
-          // where that costs nothing — otherwise we wait until the tab is
-          // backgrounded and do it off-screen, or simply leave it for the next
-          // navigation (the worker has already refreshed the cached shell).
-          function busy() {
-            try {
-              if (window.PDXStability && window.PDXStability.isLocked()) return true;
-              var a = document.activeElement;
-              if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT' ||
-                        a.isContentEditable)) return true;
-            } catch (e) {}
-            return false;
-          }
-          function reloadWhenIdle() {
-            if (refreshing) return;
-            if (!busy()) { refreshing = true; location.reload(); return; }
-            // Try again the moment the tab goes to the background.
-            document.addEventListener('visibilitychange', function onHide() {
-              if (document.visibilityState !== 'hidden' || refreshing) return;
-              document.removeEventListener('visibilitychange', onHide);
-              refreshing = true;
-              location.reload();
-            });
-          }
-
-          navigator.serviceWorker.addEventListener('controllerchange', function () {
-            if (!hadController) return;   // first install — nothing to refresh to
-            reloadWhenIdle();
-          });
+          // A controller change means a new worker took over. Reloading here
+          // threw the reader back through the TRUTH splash with no tap: a
+          // deploy can activate a worker while the profile is open, and a
+          // reload scheduled for the moment the tab was hidden showed that
+          // splash as soon as the tab came back. The new worker already
+          // controls later fetches, and the next navigation loads the updated
+          // shell, so this page does not reload itself.
           reg.addEventListener('updatefound', function () {
             var nw = reg.installing;
             if (!nw) return;
@@ -16180,12 +16148,18 @@ window.PDXLazy = (function () {
         if (!want) return;
         var have = currentOverlayName();
         var missing = !document.getElementById('pdx-compass-overlay');
-        if (have === want && !missing) return;
+        // Missing launcher with the current script, or before the script tag
+        // is known, is not proof the document is stale. Do not reload for it.
+        if (missing && have && have === want) return;
+        if (have && have === want) return;
         if (busy()) return;
         try {
-          if (sessionStorage.getItem('pdx_compass_fresh_reload') === want + '|' + have) return;
-          sessionStorage.setItem('pdx_compass_fresh_reload', want + '|' + have);
-        } catch (e) {}
+          if (sessionStorage.getItem('pdx_compass_fresh_reload') === '1') return;
+          sessionStorage.setItem('pdx_compass_fresh_reload', '1');
+        } catch (e) {
+          if (window.__pdxCompassFreshReload) return;
+          window.__pdxCompassFreshReload = 1;
+        }
         location.reload();
       }).catch(function () { checking = false; });
     }

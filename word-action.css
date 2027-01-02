@@ -2468,6 +2468,8 @@
   font-size: 1.25rem;
   line-height: 1;
   color: var(--pdxwa-col, #9fb4d4);
+  white-space: nowrap;
+  flex: none;
 }
 .pdxwa-tally-i.is-zero .pdxwa-tally-n { color: #7f97b8; }
 .pdxwa-tally-lbl {

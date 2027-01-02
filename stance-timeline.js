@@ -1164,7 +1164,9 @@
     var n = flipsFor(pid).length;
     if (!n) return '';
     ensureCss();
-    return '<button type="button" class="pdxtl-counter" data-pdxtl-counter="' + esc(pid) + '" aria-haspopup="dialog"><span class="pdxtl-counter-ico" aria-hidden="true">⇄</span>Changed stances: ' + n + '</button>';
+    var person = (window.CMP_DATA || {})[pid] || (window.PROFILES || {})[pid] || {};
+    var who = person.name ? person.name : 'this official';
+    return '<span class="pdxtl-counter-wrap"><button type="button" class="pdxtl-counter" data-pdxtl-counter="' + esc(pid) + '" aria-haspopup="dialog"><span class="pdxtl-counter-ico" aria-hidden="true">⇄</span>Changed stances: ' + n + '</button><span class="pdxtl-counter-note">Topics where ' + esc(who) + ' flipped a stated position</span></span>';
   }
   function counterIssueKey(key) {
     var rt = resultTopicAny(key);
@@ -1318,6 +1320,10 @@
       var parentNote = k !== key ? '<span class="pdxtl-topic-core">Related issue: ' + esc(issueName(k)) + '</span>' :
         (core && core !== name ? '<span class="pdxtl-topic-core">' + esc(core) + '</span>' : '');
       return '<li class="pdxtl-row pdxtl-flipcard" data-pdxtl-counter-issue="' + esc(key) + '" style="' + esc(counterSkin(key)) + '">' +
+        '<details class="pdxtl-fold">' +
+        '<summary class="pdxtl-fold-sum"><span class="pdxtl-topic-icon" aria-hidden="true">' + esc(counterIcon(key)) + '</span>' +
+          '<span class="pdxtl-topic-name">' + esc(name) + '</span>' +
+          '<span class="pdxtl-fold-years">Then ' + esc(yearOf(a.date)) + ' · Now ' + esc(yearOf(f.date)) + '</span></summary>' +
         '<h3 class="pdxtl-counter-topic"><a class="pdxtl-topic-link" href="' + esc(issueHref) + '" aria-label="' + esc(name + ' — open the issue page') + '">' +
           '<span class="pdxtl-topic-icon" aria-hidden="true">' + esc(counterIcon(key)) + '</span>' +
           '<span class="pdxtl-topic-text"><span class="pdxtl-topic-name">' + esc(name) + '</span>' + parentNote + '</span>' +
@@ -1343,7 +1349,7 @@
               return '<li><a class="pdxtl-src" href="' + esc(counterLockerHref(pid, key, it.entry)) + '">' + esc(it.headline) + '</a>' +
                 (it.date ? ' <span class="pdxtl-type">· ' + esc(it.date) + '</span>' : '') + '</li>';
             }).join('') + '</ul></details>' : '') +
-        '</div></li>';
+        '</div></details></li>';
     }).join('') + '</ol>';
   }
   function showEvidence(pid, key) {
@@ -1438,7 +1444,68 @@
       if (!done) location.assign(go.getAttribute('href'));
     });
     if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', '');
+    try {
+      var st = history.state || {};
+      if (!st.pdxtlModal) {
+        history.pushState(Object.assign({}, st, { pdxtlModal: pid, pdxtlScroll: d.scrollTop || 0 }), '', location.href);
+      }
+    } catch (eH) {}
+    d.addEventListener('scroll', function () {
+      try {
+        var cur = history.state || {};
+        if (cur.pdxtlModal) history.replaceState(Object.assign({}, cur, { pdxtlScroll: d.scrollTop || 0 }), '', location.href);
+      } catch (eS) {}
+    }, { passive: true });
+    d.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+      if (!a) return;
+      try {
+        sessionStorage.setItem('pdxtl_modal_return', JSON.stringify({ pid: pid, scroll: d.scrollTop || 0, ts: Date.now() }));
+        var cur = history.state || {};
+        history.replaceState(Object.assign({}, cur, { pdxtlModal: pid, pdxtlScroll: d.scrollTop || 0 }), '', location.href);
+      } catch (eA) {}
+    }, true);
+    var closeBtn = d.querySelector('.pdxtl-close');
+    if (closeBtn) closeBtn.addEventListener('click', function () {
+      if (window._pdxtlClosingFromPop) return;
+      try {
+        if (history.state && history.state.pdxtlModal) history.back();
+      } catch (eB) {}
+    });
   }
+
+  function restoreCounterFromHistory() {
+    var st = null;
+    try { st = history.state; } catch (e) { st = null; }
+    var saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem('pdxtl_modal_return') || 'null'); } catch (e2) { saved = null; }
+    var pid = (st && st.pdxtlModal) || (saved && saved.pid) || '';
+    if (!pid) return;
+    if (saved && saved.ts && Date.now() - saved.ts > 30 * 60 * 1000) return;
+    if (document.getElementById('pdxtl-dialog')) return;
+    openCounter(pid);
+    var d = document.getElementById('pdxtl-dialog');
+    var y = (st && st.pdxtlScroll) || (saved && saved.scroll) || 0;
+    if (d && y) d.scrollTop = y;
+    try { sessionStorage.removeItem('pdxtl_modal_return'); } catch (e3) {}
+  }
+  if (typeof window.addEventListener === 'function') window.addEventListener('popstate', function () {
+    var d = document.getElementById('pdxtl-dialog');
+    var st = history.state || {};
+    if (st.pdxtlModal) {
+      restoreCounterFromHistory();
+      return;
+    }
+    if (d) {
+      var close = d.querySelector('.pdxtl-close');
+      window._pdxtlClosingFromPop = true;
+      if (close) close.click();
+      window._pdxtlClosingFromPop = false;
+    }
+  });
+  if (typeof window.addEventListener === 'function') window.addEventListener('pageshow', function () {
+    setTimeout(restoreCounterFromHistory, 400);
+  });
 
   function pidFromPage() {
     try {
@@ -1670,7 +1737,7 @@
     '@keyframes pdxtl-swap{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(180deg)}90%{transform:rotate(360deg)}}' +
     '@media (prefers-reduced-motion: reduce){.pdxtl-counter-ico{animation:none}}' +
     '.pdxtl-counter:focus-visible{outline:2px solid #fff;outline-offset:2px}' +
-    '.pdxtl-counter-line{display:flex;justify-content:center;align-items:center;width:100%}' +
+    '.pdxtl-counter-line{display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%}' +'.pdxtl-counter-wrap{display:flex;flex-direction:column;align-items:center;gap:.2rem;width:100%}' +'.pdxtl-counter{padding:.42rem .95rem;border:1.5px solid rgba(251,191,36,.85);border-radius:.65rem;background:linear-gradient(180deg,rgba(251,191,36,.28),rgba(120,80,10,.35));box-shadow:0 2px 0 rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.18);font-size:.82rem}' +'.pdxtl-counter-note{display:block;font-size:.68rem;line-height:1.25;color:#d6c48a;text-align:center}' +'.pdxtl-fold-sum{display:flex;align-items:center;gap:.45rem;cursor:pointer;list-style:none;padding:.45rem .55rem}' +'.pdxtl-fold-sum::-webkit-details-marker{display:none}' +'.pdxtl-fold-years{margin-left:auto;flex:none;font-size:.72rem;color:#fcd34d;white-space:nowrap}' +'.pdxtl-fold:not([open]) .pdxtl-counter-topic,.pdxtl-fold:not([open]) .pdxtl-flipcard-body{display:none}' +
     '.pdxtl-dialog{box-sizing:border-box;width:min(780px,calc(100vw - 20px));max-height:88vh;overflow:auto;padding:1rem;border:1px solid rgba(255,255,255,.2);border-radius:.8rem;background:#0b1426;color:#dbe6f5;font-size:.85rem;text-align:left}' +
     '.pdxtl-dialog::backdrop{background:rgba(0,0,0,.7)}' +
     '.pdxtl-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:.7rem;margin-bottom:.5rem}' +
