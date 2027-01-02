@@ -112,6 +112,19 @@ try {
         return Response.json(docs.length ? docs : [{ readTime: 'now' }]);
       }
       if (u.startsWith(FS + '/comments_v2?documentId=')) return Response.json({});
+      if (u.startsWith(FS + '/comments_v2?') && (opts.method || 'GET') === 'GET') {
+        const q = new URL(u).searchParams;
+        assert.equal(q.get('mask.fieldPaths'), 'pid');
+        // One document per page exercises pagination.
+        const all = [...fsDocs.entries()];
+        const start = Number(q.get('pageToken') || 0);
+        const per = Math.max(1, Math.ceil(all.length / 2));
+        const page = all.slice(start, start + per);
+        return Response.json({
+          documents: page.map(([id, d]) => ({ name: fsDoc(id, d).name, fields: { pid: { stringValue: d.pid } } })),
+          ...(start + per < all.length ? { nextPageToken: String(start + per) } : {}),
+        });
+      }
       const m = u.slice((FS + '/comments_v2/').length).split('?');
       const id = decodeURIComponent(m[0]);
       if (!fsDocs.has(id)) return new Response('{}', { status: 404 });
@@ -309,7 +322,7 @@ try {
       fetch: (url, opts) => rawCall(url, opts),
       setInterval: () => 1,
       renderChatMessages() {}, cancelChatReply() {}, cancelReply() {},
-      _loadCommentsAndRender() {}, _syncCommentCountToUI() {},
+      _loadCommentsAndRender() {}, _syncCommentCountToUI() {}, _recordCommentCountPost() {},
     };
     ctx.window = ctx;
     vm.createContext(ctx);
@@ -433,6 +446,89 @@ try {
   await settle();
   check(fsDocs.get('lc_old_person_b').likes === 1 && other.firestoreWrites.length === 0, 'like on a Firestore politician comment goes through the server');
   check(!/onSnapshot/.test(section(src, '  function _startCommentsRealtimeListener()', '  function _loadCommentsAndRender()')), 'politician comments no longer open a Firestore listener');
+  // Card counts: one batched server request combines Firestore and database comments.
+  const countsCall = async (query = '') => {
+    const res = await rawCall('/api/legacy-comments/counts' + query);
+    return { status: res.status, data: await res.json() };
+  };
+  const expected = () => {
+    const hidden = new Set(sqlite.prepare("select content_id from pdx_ugc_hidden where kind='chat_message'").all().map(r => r.content_id));
+    const all = new Map();
+    for (const r of sqlite.prepare('select id, pid from pdx_legacy_comments').all()) all.set(r.id, r.pid);
+    for (const [id, d] of fsDocs) if (!all.has(id)) all.set(id, d.pid);
+    const out = {};
+    for (const [id, pid] of all) if (pid && !hidden.has(id)) out[pid] = (out[pid] || 0) + 1;
+    return out;
+  };
+  const listCalls = () => external.filter(e => e.url.includes('/comments_v2?pageSize=')).length;
+  let beforeList = listCalls();
+  const allCounts = await countsCall();
+  check(allCounts.status === 200, 'counts endpoint answers');
+  assert.deepEqual(allCounts.data.counts, expected());
+  passed++;
+  check(allCounts.data.counts['person-b'] >= 3, 'counts include Firestore and database comments');
+  check(listCalls() - beforeList >= 2, 'counts follow Firestore pagination');
+  check(external.filter(e => e.url.includes('/comments_v2?pageSize=')).every(e => e.opts.headers.Authorization === 'Bearer test-admin-token'), 'counts read Firestore with server credentials');
+  check(!JSON.stringify(allCounts.data).includes('Existing politician comment'), 'counts expose no comment text');
+
+  beforeList = listCalls();
+  const subset = await countsCall('?pid=person-b&pid=nobody');
+  assert.deepEqual(subset.data.counts, { 'person-b': expected()['person-b'], nobody: 0 });
+  passed++;
+  check(listCalls() === beforeList, 'repeated count requests use the cache');
+  check((await countsCall('?pid=' + 'x'.repeat(201))).status === 400, 'oversized count pid is rejected');
+
+  sqlite.prepare("insert into pdx_ugc_hidden(kind,content_id) values ('chat_message','lc_old_person_b')").run();
+  check((await countsCall('?pid=person-b')).data.counts['person-b'] === subset.data.counts['person-b'] - 1, 'hidden comments are removed from cached counts immediately');
+  sqlite.prepare("delete from pdx_ugc_hidden where kind='chat_message' and content_id='lc_old_person_b'").run();
+
+  const countPost = await call({ ...base('comment'), pid: 'count-new-person' });
+  check(countPost.status === 201, 'comment for a new politician is posted');
+  fsDocs.set(countPost.data.comment.id, { pid: 'count-new-person', name: 'Visitor', text: 'New comment', created_at: 1 });
+  check((await countsCall('?pid=count-new-person')).data.counts['count-new-person'] === 1, 'posting invalidates cached counts');
+
+  // A fresh browser with no local storage renders the server counts on its cards.
+  function countBrowser(pids) {
+    const env = environment();
+    const chips = pids.map(pid => {
+      const span = { textContent: '0' };
+      return { pid, span, getAttribute: () => pid, querySelector: () => span };
+    });
+    const requests = [];
+    env.document.querySelectorAll = sel => sel === '[data-comment-pid]' ? chips : [];
+    env.db = { collection() { throw new Error('direct Firestore access'); } };
+    env._initCommentButtons = () => {};
+    env._commentCounts = {};
+    env._syncCommentCountToUI = (pid, n) => { env._commentCounts[pid] = n; chips.filter(c => c.pid === pid).forEach(c => { c.span.textContent = n; }); };
+    env.fetch = (url, opts) => { requests.push(url); return rawCall(url, opts); };
+    vm.runInContext(section(src, '  var _commentCountsServer = null;', '  function _startVotesListener()'), env);
+    return { env, chips, requests };
+  }
+  const fresh = countBrowser(['person-b', 'count-new-person', 'nobody']);
+  const first = fresh.env._loadCommentCounts();
+  await Promise.all([first, fresh.env._loadCommentCounts()]);
+  check(fresh.requests.length === 1 && fresh.requests[0] === '/api/legacy-comments/counts', 'all card counts load in one server request');
+  check(Number(fresh.chips[0].span.textContent) === expected()['person-b'], 'fresh browser shows the politician comment count');
+  check(Number(fresh.chips[1].span.textContent) === 1 && Number(fresh.chips[2].span.textContent) === 0, 'other cards show their own counts');
+  check(fresh.env.localStorage.getItem('pdx_local_comments_v3') === null, 'loading counts does not copy comments into local storage');
+  await fresh.env._loadCommentCounts();
+  check(fresh.requests.length === 1, 'browser reuses recent counts');
+  check(!/_commentsColl\s*\(|db\.collection\(['"]comments_v2['"]\)/.test(src), 'politician comment code has no direct Firestore reads');
+
+  const freshPost = await call({ ...base('comment'), pid: 'count-failure' });
+  check(freshPost.status === 201, 'another post invalidates the count cache');
+  console.error = () => {};
+  firestoreFails = true;
+  const failedCounts = await countsCall();
+  check(failedCounts.status === 500 && !failedCounts.data.counts, 'failed Firestore count read does not return misleading counts');
+  firestoreFails = false;
+  console.error = originalError;
+  check((await countsCall()).status === 200, 'counts recover after a failed read');
+
+  const reportLookup = await reports.loadContent('chat_message', 'lc_old_person_b', 'Bearer member');
+  check(reportLookup && reportLookup.body === 'Existing politician comment', 'reported Firestore comment can be loaded');
+  check(external.at(-1).opts.headers.Authorization === 'Bearer test-admin-token', 'report lookup uses server credentials');
+
   delete process.env.FIREBASE_SERVICE_ACCOUNT;
 
   const fetchThroughServer = m.fetch;

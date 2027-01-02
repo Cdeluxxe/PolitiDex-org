@@ -106,6 +106,79 @@ async function voteFirestoreComment(sa, id, likes, dislikes) {
   return json({ ok: true, id, likes: next.likes, dislikes: next.dislikes });
 }
 
+// Comment-count chips: one cached snapshot serves every visitor.
+const COUNTS_TTL_MS = 30000;
+let countsCache = null;
+let countsInFlight = null;
+let countsGeneration = 0;
+
+function invalidateCounts() {
+  countsGeneration++;
+  countsCache = null;
+  countsInFlight = null;
+}
+
+async function loadCountEntries(sa) {
+  const entries = new Map();
+  const rows = await db.select({ id: pdxLegacyComments.id, pid: pdxLegacyComments.pid }).from(pdxLegacyComments);
+  for (const r of rows) if (r.pid) entries.set(r.id, r.pid);
+  if (sa) {
+    const token = await adminToken(sa);
+    let pageToken = "";
+    do {
+      const params = new URLSearchParams({ pageSize: "300", "mask.fieldPaths": "pid" });
+      if (pageToken) params.set("pageToken", pageToken);
+      const res = await fetch(FIRESTORE_DOCS + "/comments_v2?" + params.toString(), {
+        headers: { Authorization: "Bearer " + token },
+      });
+      if (!res.ok) throw new Error("Firestore count read failed: " + res.status);
+      const data = await res.json();
+      for (const doc of data.documents || []) {
+        const id = String(doc.name || "").split("/").pop();
+        const pid = doc.fields && doc.fields.pid ? restVal(doc.fields.pid) : null;
+        if (id && typeof pid === "string" && pid && !entries.has(id)) entries.set(id, pid);
+      }
+      pageToken = data.nextPageToken || "";
+    } while (pageToken);
+  }
+  return entries;
+}
+
+async function commentCounts(url) {
+  const wanted = [...new Set(url.searchParams.getAll("pid"))];
+  if (wanted.length > 100 || wanted.some((p) => !p || p.length > 200)) return bad("Which discussions?");
+  const raw = process.env.FIREBASE_SERVICE_ACCOUNT || "";
+  const sa = parseServiceAccount(raw);
+  if (raw && !sa) throw new Error("Firebase service account is not readable.");
+  const key = sa ? sa.client_email : "";
+  let entries;
+  if (countsCache && countsCache.key === key && countsCache.until > Date.now()) {
+    entries = countsCache.entries;
+  } else {
+    if (!countsInFlight || countsInFlight.key !== key) {
+      const generation = countsGeneration;
+      const flight = { key };
+      flight.promise = loadCountEntries(sa).then((loaded) => {
+        if (generation === countsGeneration) countsCache = { key, entries: loaded, until: Date.now() + COUNTS_TTL_MS };
+        return loaded;
+      }).finally(() => {
+        if (countsInFlight === flight) countsInFlight = null;
+      });
+      countsInFlight = flight;
+    }
+    entries = await countsInFlight.promise;
+  }
+  // Apply moderation on every request so a removed comment drops out immediately.
+  const hidden = await hiddenIds("chat_message");
+  const totals = new Map(wanted.map((p) => [p, 0]));
+  for (const [id, pid] of entries) {
+    if (hidden.has(id)) continue;
+    if (wanted.length && !totals.has(pid)) continue;
+    totals.set(pid, (totals.get(pid) || 0) + 1);
+  }
+  return json({ counts: Object.fromEntries(totals) });
+}
+
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
@@ -154,6 +227,8 @@ export async function handleLegacyComments(req) {
     const url = new URL(req.url);
     const path = url.pathname.replace(/^\/api\/legacy-comments/, "").replace(/\/+$/, "");
     const method = req.method.toUpperCase();
+
+    if (method === "GET" && path === "/counts") return await commentCounts(url);
 
     if (method === "GET" && path === "") {
       const pid = url.searchParams.get("pid") || "";
@@ -300,6 +375,7 @@ export async function handleLegacyComments(req) {
         createdAt: new Date(now),
       });
     }
+    invalidateCounts();
     return json({ comment: message }, 201);
   } catch (e) {
     console.error("legacy comments error:", e?.message || e);
