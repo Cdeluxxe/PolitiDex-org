@@ -1204,6 +1204,7 @@
       if (typeof updateNavAuth === 'function') updateNavAuth(PDXAuth.user, PDXAuth.state);
     } catch (e) {}
     try { if (typeof _fbAuthResolve === 'function') _fbAuthResolve(); } catch (e) {}
+    try { if (window.PDXPostAuth) window.PDXPostAuth.refresh(); } catch (e) {}
 
     var jobs = _pdxAuthOwnJobs(user);
     _authSubs.slice().forEach(function (rec) {
@@ -1305,7 +1306,6 @@
 // The server verifies every write; this only decides what the page shows.
 (function () {
   var callbacks = [];
-  var listening = false;
   var expired = false;
   var gates = {};
   var hidden = new Map();
@@ -1324,15 +1324,6 @@
   function notify() {
     Object.keys(gates).forEach(function (id) { gates[id](); });
     callbacks.forEach(function (cb) { try { cb(); } catch (e) { console.warn(e); } });
-  }
-  function listen() {
-    if (listening) return;
-    try {
-      if (auth && typeof auth.onAuthStateChanged === 'function') {
-        listening = true;
-        auth.onAuthStateChanged(notify);
-      }
-    } catch (e) {}
   }
   function hide(el, off) {
     if (!el) return;
@@ -1430,7 +1421,6 @@
         }
       }
     };
-    listen();
     gates[id]();
   }
 
@@ -1451,7 +1441,7 @@
     open: open,
     post: post,
     composer: composer,
-    subscribe: function (cb) { callbacks.push(cb); listen(); },
+    subscribe: function (cb) { callbacks.push(cb); },
     refresh: notify,
     settled: settled
   };

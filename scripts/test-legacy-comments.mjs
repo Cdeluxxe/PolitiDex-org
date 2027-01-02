@@ -47,7 +47,7 @@ delete process.env.CONTEXT;
 const originalFetch = globalThis.fetch;
 const originalError = console.error;
 try {
-  for (const file of ['20270101001211_pdx_ugc_reports.sql', '20270101001212_pdx_legacy_comments.sql', '20270101001218_pdx_legacy_comments_author.sql']) {
+  for (const file of ['20270101001211_pdx_ugc_reports.sql', '20270101001212_pdx_legacy_comments.sql', '20270101001222_pdx_legacy_comments_author.sql']) {
     sqlite.exec(fs.readFileSync(path.join(ROOT, 'netlify/database/migrations', file), 'utf8')
       .replace(/SERIAL PRIMARY KEY/g, 'INTEGER PRIMARY KEY AUTOINCREMENT')
       .replace(/TIMESTAMPTZ/g, 'TEXT')
