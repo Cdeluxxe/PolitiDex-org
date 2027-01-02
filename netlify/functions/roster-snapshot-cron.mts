@@ -7,9 +7,10 @@ import type { Config } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
 import { ROSTER_STORE, runSnapshot } from "../lib/roster-snapshot-core.mjs";
 
-export default async (): Promise<void> => {
+export default async (_req?: Request, context?: { deploy?: { context?: string } }): Promise<void> => {
+  const deploy = context?.deploy?.context;
   await runSnapshot({
-    env: process.env as Record<string, string | undefined>,
+    env: { ...(process.env as Record<string, string | undefined>), ...(deploy ? { CONTEXT: deploy } : {}) },
     fetchFn: fetch,
     store: getStore(ROSTER_STORE),
     log: (l: string) => console.log(l),

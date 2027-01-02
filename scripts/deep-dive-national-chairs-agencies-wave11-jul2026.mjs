@@ -211,7 +211,7 @@ const NEW = {
     roster: { name: 'Dan Goldman', office: 'U.S. Representative', state: 'New York', party: 'D', score: 56, icon: '🔎', issues: ['Oversight & Rule of Law', 'Gun Safety', 'Israel', 'Democracy'] },
     label: 'Dan Goldman — 🔎 U.S. Representative (D-NY)',
     cards: [
-      { topic: 'Oversight & Rule of Law', icon: '⚖️', pos: 'support', issueKey: 'democracy_balance', issueStance: 'support',
+      { topic: 'Oversight & Rule of Law', icon: '⚖️', pos: 'support', issueKey: 'checks_balances', issueStance: 'support',
         text: "A former federal prosecutor who was lead counsel in the first Trump impeachment, Goldman focuses on oversight, the rule of law, and checks on executive power.",
         evidence: 'Member of the House Judiciary and Oversight Committees.', source: S.goldman },
       { topic: 'Gun Safety', icon: '🔫', pos: 'support', issueKey: 'gun_safety', issueStance: 'support',

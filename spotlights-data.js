@@ -4817,7 +4817,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
             { id: 'ariel_defay', name: 'Ariel Defay', office: 'Utah State Representative', icon: '🏛', topic: 'AI & Technology', stance: 'mixed' },
             { id: 'cruz', name: 'Ted Cruz', office: 'U.S. Senator · Texas', icon: '🏛', topic: 'Tech & AI Regulation', stance: 'opposed' },
             { id: 'brinker_harding', name: 'Brinker Harding', office: 'Utah State Representative', icon: '🏛', topic: 'Technology & Defense', stance: 'opposed' },
-            { id: 'tcamp', name: 'Tyler Clancy', office: 'Utah State Representative', icon: '🏛', topic: 'Data & Technology', stance: 'opposed' },
+            { id: 'tyler_clancy', name: 'Tyler Clancy', office: 'Utah State Representative', icon: '🏛', topic: 'Data & Technology', stance: 'opposed' },
             { id: 'burgum', name: 'Doug Burgum', office: 'U.S. Secretary of the Interior', icon: '🇺🇸', topic: 'AI Power Demand', stance: 'opposed' },
             // Committee chairs & cabinet · top-down federal wave (July 2026)
             { id: 'klobuchar', name: 'Amy Klobuchar', office: 'U.S. Senator · Minnesota', icon: '⚖️', topic: 'AI Guardrails', stance: 'supported' },
@@ -6011,7 +6011,7 @@ Object.assign((window.SPOTLIGHTS = window.SPOTLIGHTS || {}),
             { id: 'paul_a_cutler', name: 'Paul Cutler', office: 'Utah State Representative', icon: '🏛', topic: 'Artificial Intelligence Policy', stance: 'mixed' },
             { id: 'cox', name: 'Spencer Cox', office: 'Governor of Utah', icon: '🏛', topic: 'Technology Guardrails', stance: 'mixed' },
             { id: 'cruz', name: 'Ted Cruz', office: 'U.S. Senator · Texas', icon: '🏛', topic: 'Tech & AI Regulation', stance: 'opposed' },
-            { id: 'tcamp', name: 'Tyler Clancy', office: 'Utah State Representative', icon: '🏛', topic: 'Data & Technology', stance: 'opposed' },
+            { id: 'tyler_clancy', name: 'Tyler Clancy', office: 'Utah State Representative', icon: '🏛', topic: 'Data & Technology', stance: 'opposed' },
             { id: 'brinker_harding', name: 'Brinker Harding', office: 'Utah State Representative', icon: '🏛', topic: 'Technology & Defense', stance: 'opposed' }
           ]
         }

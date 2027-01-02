@@ -744,6 +744,31 @@
     try { return /[?&]nocache=1(&|$)/.test(location.search); } catch (e) { return false; }
   }
 
+  // ── Two different people named Stephen Miller ────────────────────────────
+  // stephen_miller is the White House official. The Firestore document stored
+  // under that id recorded the Utah House District 41 candidate, who is now
+  // stephen_miller_ut. Every live source (daily snapshot, browser cache, REST
+  // and SDK reads) passes through this mapping.
+  function _pdxIsLegacyUtahMiller(id, obj) {
+    return id === 'stephen_miller' && !!obj && /^(utah|ut)$/i.test(String(obj.state || '').trim());
+  }
+  function _pdxLivePid(id, obj) {
+    return _pdxIsLegacyUtahMiller(id, obj) ? 'stephen_miller_ut' : id;
+  }
+  function _pdxSplitLiveDocs(docs) {
+    if (!docs || !_pdxIsLegacyUtahMiller('stephen_miller', docs.stephen_miller)) return docs;
+    var out = {};
+    var hasNew = Object.prototype.hasOwnProperty.call(docs, 'stephen_miller_ut');
+    Object.keys(docs).forEach(function (id) {
+      if (id === 'stephen_miller') {
+        if (!hasNew) out.stephen_miller_ut = docs[id];
+      } else out[id] = docs[id];
+    });
+    return out;
+  }
+  window.PDXLiveRosterPid = _pdxLivePid;
+  window.PDXSplitLiveRoster = _pdxSplitLiveDocs;
+
   // Ids the index says exist. A document the index did not list does not exist,
   // so asking for it one by one would be a billed read that can only answer
   // "not found". _pdxEnsureFullProfile consults this (only once a complete index
@@ -811,8 +836,9 @@
       if (!snap) { _pdxLoadIndexFromCacheOrServer(); return; }
       var ids = {}, c = 0;
       // A pristine copy for the saved cache, before PROFILES adds its flags.
-      var raw = JSON.parse(JSON.stringify(snap.docs));
-      Object.keys(snap.docs).forEach(function (id) { ids[id] = 1; _pdxApplyLite(id, snap.docs[id]); c++; });
+      var snapDocs = _pdxSplitLiveDocs(snap.docs);
+      var raw = JSON.parse(JSON.stringify(snapDocs));
+      Object.keys(snapDocs).forEach(function (id) { ids[id] = 1; _pdxApplyLite(id, snapDocs[id]); c++; });
       window._pdxIndexIds = ids;
       // Keep it in this browser too, stamped with the snapshot's own time, so a
       // later outage still has a saved copy to fall back on.
@@ -826,6 +852,7 @@
     cachedP.then(function (cached) {
       if (cached && (Date.now() - cached.t) < _PDX_INDEX_TTL_MS && cached.t <= Date.now() + 60000) {
         var ids = {}, c = 0;
+        cached.docs = _pdxSplitLiveDocs(cached.docs);
         Object.keys(cached.docs).forEach(function (id) { ids[id] = 1; _pdxApplyLite(id, cached.docs[id]); c++; });
         window._pdxIndexIds = ids;
         _pdxIndexDone(c, 'cached ' + Math.round((Date.now() - cached.t) / 60000) + ' min ago, 0 reads');
@@ -838,7 +865,7 @@
   function _pdxLoadIndexFromServer(stale) {
     return _pdxAuthToken().then(function (tok) {
       var headers = tok ? { Authorization: 'Bearer ' + tok } : {};
-      var count = 0, pages = 0, raw = {};
+      var count = 0, pages = 0, raw = {}, legacyUtah = false;
       function page(token) {
         return fetch(_pdxIndexUrl(token), { headers: headers }).then(function (r) {
           if (!r.ok) throw _pdxHttpErr(r.status);
@@ -851,8 +878,22 @@
             var obj = {};
             for (var k in fields) obj[k] = _pdxRestVal(fields[k]);
             // Keep a pristine copy for the cache before PROFILES adds its flags.
-            raw[id] = JSON.parse(JSON.stringify(obj));
-            _pdxApplyLite(id, obj);
+            var live = (id === 'stephen_miller' && _pdxIsLegacyUtahMiller(id, obj)) ? 'stephen_miller_ut' : id;
+            if (live !== id) {
+              if (Object.prototype.hasOwnProperty.call(raw, live)) return;
+              legacyUtah = true;
+            } else if (id === 'stephen_miller_ut' && legacyUtah) {
+              // An explicit document under the new id outranks the legacy one.
+              raw[id] = JSON.parse(JSON.stringify(obj));
+              if (!window._pdxFullIds.has(id) || !PROFILES[id]) {
+                obj.__lite = true;
+                PROFILES[id] = _pdxFixPhoto(id, obj);
+              }
+              legacyUtah = false;
+              return;
+            }
+            raw[live] = JSON.parse(JSON.stringify(obj));
+            _pdxApplyLite(live, obj);
             count++;
           });
           if (data.nextPageToken) return page(data.nextPageToken).catch(function (e) {
@@ -874,6 +915,7 @@
         window._pdxQuotaHit = true;
         if (stale && stale.docs) {
           var ids = {}, c = 0;
+          stale.docs = _pdxSplitLiveDocs(stale.docs);
           Object.keys(stale.docs).forEach(function (id) { ids[id] = 1; _pdxApplyLite(id, stale.docs[id]); c++; });
           window._pdxIndexIds = ids;
           console.warn('⚠️ Roster read failed (' + (err && err.message) + '); using the saved copy from ' +
@@ -902,9 +944,12 @@
     }
     db.collection('politicians').get().then(function (querySnapshot) {
       console.log('📥 Fetched full politicians collection (fallback). Count:', querySnapshot.size);
-      querySnapshot.forEach(function (doc) {
-        PROFILES[doc.id] = _pdxFixPhoto(doc.id, doc.data());
-        window._pdxFullIds.add(doc.id);
+      var liveDocs = {};
+      querySnapshot.forEach(function (doc) { liveDocs[doc.id] = doc.data(); });
+      liveDocs = _pdxSplitLiveDocs(liveDocs);
+      Object.keys(liveDocs).forEach(function (id) {
+        PROFILES[id] = _pdxFixPhoto(id, liveDocs[id]);
+        window._pdxFullIds.add(id);
       });
       window._pdxRosterState = 'done'; _pdxRenderRosterStatus();
       _firestoreLoaded = true;
@@ -944,7 +989,29 @@
       if (typeof window.PDXDataChanged === 'function') window.PDXDataChanged();
       return Promise.resolve(PROFILES[id] || null);
     }
-    var pr = db.collection('politicians').doc(id).get().then(function (doc) {
+    var col = db.collection('politicians');
+    var read = col.doc(id).get();
+    if (id === 'stephen_miller_ut') {
+      // Before the stored Utah document is moved, it is still filed under the
+      // legacy id. The explicit document under the new id always wins.
+      read = read.then(function (doc) {
+        if (doc.exists) return doc;
+        return col.doc('stephen_miller').get().then(function (old) {
+          if (old.exists && !_pdxIsLegacyUtahMiller('stephen_miller', old.data())) {
+            return { exists: false, data: function () { return null; } };
+          }
+          return old;
+        });
+      });
+    } else if (id === 'stephen_miller') {
+      read = read.then(function (doc) {
+        if (doc.exists && _pdxIsLegacyUtahMiller(id, doc.data())) {
+          return { exists: false, data: function () { return null; } };
+        }
+        return doc;
+      });
+    }
+    var pr = read.then(function (doc) {
       if (doc.exists) {
         var full = doc.data() || {};
         var merged = Object.assign({}, PROFILES[id] || {}, full);
