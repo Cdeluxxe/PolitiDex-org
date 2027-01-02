@@ -2032,6 +2032,13 @@
     function _elCardStanceChip(it) {
       if (!it || !it.issueKey) return '';
       var dir = '', inferred = false;
+      // Each side of a flip shows the direction of that dated statement.
+      if (it.flipStatement) dir = String(it.statedStance || '').toLowerCase();
+      if (it.flipStatement && _EL_CSTANCE[dir]) {
+        var fm = _EL_CSTANCE[dir];
+        return '<span class="el-cstance ' + fm.cls + '" title="' + _esc('Position in this statement') + '">' +
+          '<span class="el-cstance-ico" aria-hidden="true">' + fm.ico + '</span>' + fm.lbl + '</span>';
+      }
       try {
         if (typeof window._polPositionMap === 'function') {
           var pm = window._polPositionMap(it.id, { name: it.name }) || {};
@@ -5623,7 +5630,7 @@
             id: id, name: base.name || rec.name || id, office: base.office || rec.office || '',
             district: base.district || rec.district || rec.state || '',
             headline: topic + ' — ' + (n === 0 ? 'earlier position' : 'later position') + ' (' + String(e.date || '').slice(0, 4) + ')',
-            facts: '“' + quote + '”',
+            facts: quote,
             date: String(e.date || ''),
             issueKey: topicKey,
             issueLabel: (imap[topicKey] || {}).label || topic,
@@ -5633,7 +5640,7 @@
             typeKey: typeKey, typeLabel: (EL_TYPES[typeKey] || {}).label || '',
             url: e.sourceUrl, sourceUrl: e.sourceUrl, timestamp: String(e.timestamp || ''), interview: null,
             sourceLabel: String(e.sourceLabel || e.sourceType || ''),
-            bills: [], stated: true, statedStance: e.direction || '',
+            bills: [], stated: true, flipStatement: true, statedStance: e.direction || '',
             statedEvidence: quote, provenance: 'curated', key: entry
           };
           var cached = _flipSideCache[entry];
