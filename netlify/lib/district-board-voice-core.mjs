@@ -88,6 +88,7 @@
 
 import crypto from "node:crypto";
 import { authorHash, normalizeSeatKey } from "./district-voice-core.mjs";
+import { filterFields, REJECT_MESSAGE } from "./content-filter.mjs";
 import { CAP_COPY, DAILY_COMMENTS, dayStart, memberFor } from "./membership-core.mjs";
 import { holderFor, previousFor, threadFor } from "./general-room-core.mjs";
 
@@ -2947,13 +2948,17 @@ export async function handle(req, deps) {
     const body = normalizeBody(payload.body);
     if (!body) return json({ error: COPY.empty, code: "empty" }, 400);
     if ([...body].length > POST_MAX) return json({ error: COPY.tooLong, code: "too_long" }, 400);
-    values = { seatKey: verdict.seatKey, issueKey: null, holderPid: holder.pid, body, authorHash: hash };
+    const cleanGeneral = filterFields({ body });
+    if (!cleanGeneral.ok) return json({ error: REJECT_MESSAGE, code: "content_filter" }, 400);
+    values = { seatKey: verdict.seatKey, issueKey: null, holderPid: holder.pid, body: cleanGeneral.fields.body, authorHash: hash };
   } else {
     const issueRaw = String(payload.issueKey == null ? "" : payload.issueKey).trim().toLowerCase();
     const issueOk = /^[a-z0-9_]+$/.test(issueRaw) ? !!(await deps.issueExists(issueRaw)) : false;
     const post = checkPost({ issueKey: issueRaw, issueOk, body: payload.body });
     if (!post.ok) return json({ error: post.message, code: post.code }, post.status);
-    values = { seatKey: verdict.seatKey, issueKey: post.issueKey, body: post.body, authorHash: hash };
+    const cleanPost = filterFields({ body: post.body });
+    if (!cleanPost.ok) return json({ error: REJECT_MESSAGE, code: "content_filter" }, 400);
+    values = { seatKey: verdict.seatKey, issueKey: post.issueKey, body: cleanPost.fields.body, authorHash: hash };
   }
   let saved;
   if (await memberFor(deps, user)) {

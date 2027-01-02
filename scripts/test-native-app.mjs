@@ -14,7 +14,7 @@ assert.ok(aasa.applinks.details[0].components.some((c) => c["/"] === "/p/*"));
 assert.ok(aasa.applinks.details[0].components.some((c) => c["/"] === "/issue*"));
 
 const assetlinks = JSON.parse(fs.readFileSync(path.join(root, ".well-known/assetlinks.json"), "utf8"));
-assert.equal(assetlinks[0].target.package_name, "fyi.politidex.app");
+assert.equal(assetlinks[0].target.package_name, "org.politidex.app");
 
 // 2. Verify native-app-bridge.js is inert in regular web browsers and active in Capacitor
 const bridgeSrc = fs.readFileSync(path.join(root, "native-app-bridge.js"), "utf8");

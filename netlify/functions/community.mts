@@ -51,12 +51,16 @@ import {
   ceeSuggestions,
   ceePromoted,
 } from "../../db/schema.js";
+import { filterFields, REJECT_MESSAGE } from "../lib/content-filter.mjs";
+import { loadBlocks, hidesUid, dropBlockedTree, authorBlocksViewer } from "../lib/user-blocks.mjs";
+import { hiddenIds } from "../lib/ugc-reports.mjs";
 // The roster, used as the allow-list for `linked_politician_ids`. This file is
 // generated from cmp-data.js by scripts/gen-share-index.mjs, so it is exactly the
 // set of profiles the site can render — a lead pinned to an id that has no
 // profile could never be answered. NOTE: regenerate it when profiles are added,
 // or leads for the new people will be rejected.
 import shareIndex from "../../db/share-index.json" with { type: "json" };
+import { checkLimits, clientIp, tooManyRequests } from "../lib/rate-limit.js";
 
 
 // The site's Firebase project — the audience every valid ID token must carry.
@@ -77,6 +81,8 @@ const FLAG_REASONS = new Set([
   "misinformation",
   "bad_faith",
   "off_topic",
+  "harassment_or_threat",
+  "hate_speech",
   "other",
 ]);
 // A contribution is either a "lead" (a tip to look into) or "evidence" (a concrete
@@ -378,7 +384,7 @@ function shapePost(
   counts: Record<string, number>,
   commentCount: number,
   viewerReactions: string[],
-  extra: { suggestCount?: number; viewerSuggested?: boolean } = {}
+  extra: { suggestCount?: number; viewerSuggested?: boolean; mine?: boolean } = {}
 ) {
   return {
     id: p.id,
@@ -398,6 +404,7 @@ function shapePost(
     dupOf: p.dupOf || null,
     authorName: p.authorName,
     status: p.status,
+    mine: !!extra.mine,
     suggestedForReview: p.suggestedForReview,
     suggestCount: extra.suggestCount || 0,
     viewerSuggested: !!extra.viewerSuggested,
@@ -448,6 +455,9 @@ async function listPosts(req: Request, viewer: AuthUser | null): Promise<Respons
   // Issue-tag filter (jsonb array) is applied in JS for clarity.
   if (issue) rows = rows.filter((p) => (p.issueKeys || []).includes(issue));
 
+  const blocks = await loadBlocks(viewer);
+  rows = rows.filter((p) => !hidesUid(blocks, p.authorUid));
+
   const ids = rows.map((r) => r.id);
   const [counts, comments, viewer$, suggCounts, viewerSugg] = await Promise.all([
     reactionCountsFor(ids),
@@ -459,6 +469,7 @@ async function listPosts(req: Request, viewer: AuthUser | null): Promise<Respons
 
   let shaped = rows.map((p) =>
     shapePost(p, counts[p.id] || {}, comments[p.id] || 0, viewer$[p.id] || [], {
+      mine: !!viewer && p.authorUid === viewer.uid,
       suggestCount: suggCounts[p.id] || 0,
       viewerSuggested: viewerSugg.has(p.id),
     })
@@ -483,9 +494,13 @@ async function listPosts(req: Request, viewer: AuthUser | null): Promise<Respons
 async function createPost(req: Request, viewer: AuthUser | null): Promise<Response> {
   if (!viewer || viewer.isAnonymous) return unauth();
   const body = await req.json().catch(() => ({}));
-  const headline = clampStr(body.headline, 200);
+  let headline = clampStr(body.headline, 200);
   if (!headline) return bad("A headline is required.");
-  const summary = clampStr(body.summary, 5000);
+  let summary = clampStr(body.summary, 5000);
+  const clean = filterFields({ headline, summary });
+  if (!clean.ok) return bad(REJECT_MESSAGE);
+  headline = clean.fields.headline;
+  summary = clean.fields.summary;
   let sourceUrl = clampStr(body.sourceUrl, 500) || null;
   // Only accept http(s) links.
   if (sourceUrl && !/^https?:\/\//i.test(sourceUrl)) sourceUrl = `https://${sourceUrl}`;
@@ -572,6 +587,8 @@ async function getPost(
   if (!post) return notFound();
   // Hidden posts are visible only to a moderator (so they can restore them).
   if (post.status === "removed" && !viewer?.isModerator) return notFound();
+  const blocks = await loadBlocks(viewer);
+  if (hidesUid(blocks, post.authorUid) && !viewer?.isModerator) return notFound();
 
   const [counts, commentCount, viewer$] = await Promise.all([
     reactionCountsFor([id]),
@@ -586,12 +603,14 @@ async function getPost(
     .where(and(eq(ceeComments.postId, id), eq(ceeComments.status, "active")))
     .orderBy(ceeComments.createdAt);
 
-  const comments = commentRows.map((c) => ({
+  const shownComments = dropBlockedTree(commentRows, (c) => hidesUid(blocks, c.authorUid));
+  const comments = shownComments.map((c) => ({
     id: c.id,
     parentId: c.parentId,
     authorName: c.authorName,
     body: c.body,
     createdAt: c.createdAt,
+    mine: !!viewer && c.authorUid === viewer.uid,
   }));
 
   // Has the viewer already flagged / suggested this post?
@@ -615,6 +634,7 @@ async function getPost(
 
   return ok({
     post: shapePost(post, counts[id] || {}, commentCount[id] || 0, viewer$[id] || [], {
+      mine: !!viewer && post.authorUid === viewer.uid,
       suggestCount: suggCounts[id] || 0,
       viewerSuggested,
     }),
@@ -625,6 +645,9 @@ async function getPost(
   });
 }
 
+const blockedReply = () =>
+  json({ error: "You can't reply here because this member has blocked you." }, 403);
+
 async function addComment(
   id: number,
   req: Request,
@@ -634,8 +657,14 @@ async function addComment(
   const [post] = await db.select().from(ceePosts).where(eq(ceePosts.id, id));
   if (!post || post.status === "removed") return notFound();
   const body = await req.json().catch(() => ({}));
-  const text = clampStr(body.body, 5000);
+  let text = clampStr(body.body, 5000);
   if (!text) return bad("Comment cannot be empty.");
+  const clean = filterFields({ text });
+  if (!clean.ok) return bad(REJECT_MESSAGE);
+  text = clean.fields.text;
+  const blocks = await loadBlocks(viewer);
+  if (hidesUid(blocks, post.authorUid)) return notFound();
+  if (authorBlocksViewer(blocks, post.authorUid)) return blockedReply();
 
   let parentId: number | null = null;
   if (body.parentId != null) {
@@ -643,10 +672,13 @@ async function addComment(
     if (!isNaN(pid)) {
       // Ensure the parent belongs to this post.
       const [parent] = await db
-        .select({ id: ceeComments.id })
+        .select({ id: ceeComments.id, authorUid: ceeComments.authorUid })
         .from(ceeComments)
         .where(and(eq(ceeComments.id, pid), eq(ceeComments.postId, id)));
-      if (parent) parentId = pid;
+      if (parent) {
+        parentId = pid;
+        if (authorBlocksViewer(blocks, parent.authorUid)) return blockedReply();
+      }
     }
   }
 
@@ -1268,12 +1300,15 @@ function publicViewer(viewer: AuthUser | null) {
 // verified and promoted into the curated Locker, with the contributor credited.
 // Read-only and open to everyone — it is how the community sees sourcing scale
 // without losing trust.
-async function promotedList(): Promise<Response> {
-  const rows = await db
+async function promotedList(viewer: AuthUser | null): Promise<Response> {
+  const blocks = await loadBlocks(viewer);
+  const all = await db
     .select()
     .from(ceePromoted)
     .orderBy(desc(ceePromoted.createdAt))
     .limit(100);
+  const hiddenPromoted = await hiddenIds("community_promoted");
+  const rows = all.filter((r) => !hiddenPromoted.has(String(r.id)) && !hidesUid(blocks, r.contributorUid || ""));
   const items = rows.map((r) => ({
     id: r.id,
     postId: r.postId,
@@ -1301,6 +1336,16 @@ export default async (req: Request): Promise<Response> => {
 
   try {
     // /posts
+    // Every write is rate-limited per signed-in account and per IP, so one
+    // account or machine cannot flood the board.
+    if (method === "POST" || method === "DELETE" || method === "PUT") {
+      const decision = await checkLimits("community:write", [
+        { cls: "user", id: viewer?.uid || "", limit: { max: 60, windowSeconds: 600 } },
+        { cls: "ip", id: clientIp(req), limit: { max: 120, windowSeconds: 600 } },
+      ]);
+      if (!decision.ok) return tooManyRequests(decision.retryAfter);
+    }
+
     if (path === "/posts" || path === "") {
       if (method === "GET") return await listPosts(req, viewer);
       if (method === "POST") return await createPost(req, viewer);
@@ -1314,7 +1359,7 @@ export default async (req: Request): Promise<Response> => {
 
     // /promoted — public credit wall of graduated contributions
     if (path === "/promoted" && method === "GET") {
-      return await promotedList();
+      return await promotedList(viewer);
     }
 
     // /posts/:id and sub-resources

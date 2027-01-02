@@ -8486,20 +8486,23 @@ window.PDXLazy = (function () {
         <div id="auth-form-wrap" class="space-y-4">
           <!-- Name field (only for Signup) -->
           <div id="auth-field-name" class="hidden">
-            <label class="font-condensed text-xs tracking-widest uppercase text-steel-400 block mb-1.5">Full Name</label>
+            <label for="auth-name" class="font-condensed text-xs tracking-widest uppercase text-steel-400 block mb-1.5">Full Name</label>
             <input id="auth-name" type="text" placeholder="John Doe" class="w-full bg-navy-900/80 border border-white/10 rounded-xl px-4 py-3 text-white text-sm font-body placeholder-steel-500/60 focus:border-steel-400/50 focus:outline-none transition-colors" style="background:rgba(10,15,30,0.7);" />
           </div>
 
           <!-- Email field -->
           <div>
-            <label class="font-condensed text-xs tracking-widest uppercase text-steel-400 block mb-1.5">Email Address</label>
+            <label for="auth-email" class="font-condensed text-xs tracking-widest uppercase text-steel-400 block mb-1.5">Email Address</label>
             <input id="auth-email" type="email" placeholder="you@example.com" class="w-full bg-navy-900/80 border border-white/10 rounded-xl px-4 py-3 text-white text-sm font-body placeholder-steel-500/60 focus:border-steel-400/50 focus:outline-none transition-colors" style="background:rgba(10,15,30,0.7);" />
           </div>
 
           <!-- Password field -->
           <div>
-            <label class="font-condensed text-xs tracking-widest uppercase text-steel-400 block mb-1.5">Password</label>
+            <label for="auth-password" class="font-condensed text-xs tracking-widest uppercase text-steel-400 block mb-1.5">Password</label>
             <input id="auth-password" type="password" placeholder="••••••••" class="w-full bg-navy-900/80 border border-white/10 rounded-xl px-4 py-3 text-white text-sm font-body placeholder-steel-500/60 focus:border-steel-400/50 focus:outline-none transition-colors" style="background:rgba(10,15,30,0.7);" />
+            <div id="auth-forgot-wrap" class="text-right font-condensed text-xs tracking-wider" style="margin-top:4px;">
+              <a id="auth-forgot-link" href="#auth-reset-form" aria-controls="auth-reset-form" onclick="event.preventDefault();openPasswordReset();" class="text-crimson-400 hover:text-crimson-300 font-700 underline" style="display:inline-block;padding:6px 0;text-decoration:underline;">Forgot password?</a>
+            </div>
           </div>
 
           <!-- Submit Button -->
@@ -8536,6 +8539,20 @@ window.PDXLazy = (function () {
             <span id="auth-google-label">Google Sign-In</span>
           </button>
         </div>
+
+        <!-- Password reset -->
+        <form id="auth-reset-form" class="hidden space-y-4" novalidate onsubmit="event.preventDefault();submitPasswordReset();">
+          <p class="text-sm text-steel-300 leading-relaxed">Enter the email address for your account and we'll send you a link to reset your password.</p>
+          <div>
+            <label for="auth-reset-email" class="font-condensed text-xs tracking-widest uppercase text-steel-400 block mb-1.5">Email Address</label>
+            <input id="auth-reset-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" required placeholder="you@example.com" aria-describedby="auth-reset-status" class="w-full bg-navy-900/80 border border-white/10 rounded-xl px-4 py-3 text-white text-sm font-body placeholder-steel-500/60 focus:border-steel-400/50 focus:outline-none transition-colors" style="background:rgba(10,15,30,0.7);" />
+          </div>
+          <p id="auth-reset-status" role="status" aria-live="polite" aria-atomic="true" class="text-sm leading-relaxed" style="color:#e5e9f0;overflow-wrap:anywhere;"></p>
+          <button id="auth-reset-submit" type="submit" class="w-full bg-crimson-600 hover:bg-crimson-500 active:bg-crimson-400 text-white font-condensed font-700 text-xs tracking-widest uppercase py-3 rounded-xl transition-all btn-glow shadow-lg shadow-crimson-600/10">Send Reset Link</button>
+          <div class="text-center text-xs text-steel-400 mt-2 font-condensed tracking-wider">
+            <button id="auth-reset-back" type="button" onclick="backToSignInFromReset()" class="text-crimson-400 hover:text-crimson-300 font-700 underline" style="min-height:36px;padding:6px 4px;">Back to Sign In</button>
+          </div>
+        </form>
       </div>
     </div>
   </div>
@@ -10343,9 +10360,13 @@ window.PDXLazy = (function () {
       btn.textContent = 'SUBMITTING...';
       btn.style.opacity = '0.6';
 
-      fetch('/api/submit-claim', {
+      Promise.resolve(user.getIdToken ? user.getIdToken() : null).catch(function() { return null; })
+      .then(function(token) {
+      var headers = { 'Content-Type': 'application/json' };
+      if (token) headers.Authorization = 'Bearer ' + token;
+      return fetch('/api/submit-claim', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: headers,
         body: JSON.stringify({
           uid: user.uid,
           politician: politician,
@@ -10355,23 +10376,14 @@ window.PDXLazy = (function () {
           displayName: displayName || null
         })
       })
+      })
       .then(function(res) {
         if (!res.ok) return res.json().then(function(d) { throw new Error(d.error || 'Submission failed'); });
         return res.json();
       })
       .then(function() {
-        db.collection('claims').add({
-          uid: user.uid,
-          politician: politician,
-          verdict: verdict,
-          claim: claim,
-          evidenceUrl: evidenceUrl,
-          displayName: displayName || user.displayName || '',
-          likes: 0,
-          dislikes: 0,
-          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-          status: 'pending'
-        }).catch(function(e) { console.warn('Firestore claims write failed:', e); });
+        // The server stored the claim (filtered) — browsers no longer write Firestore.
+        if (typeof window._htReloadClaims === 'function') window._htReloadClaims();
 
         document.getElementById('claim-politician').value = '';
         document.getElementById('claim-verdict').value = '';
@@ -10619,18 +10631,23 @@ window.PDXLazy = (function () {
       }
     }
 
+    window._htReloadClaims = function() { _htLoadClaims(); };
+
     function _htLoadClaims() {
       var track = document.getElementById('ht-track');
       if (!track) return;
       _htWireTabs();
 
-      db.collection('claims')
-        .orderBy('createdAt', 'desc')
-        .limit(30)
-        .get()
-        .then(function(snapshot) {
+      // Claims are read through the server; browsers cannot read the Firestore
+      // "claims" collection under the live rules.
+      fetch('/api/claims', { headers: { Accept: 'application/json' } })
+        .then(function(res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function(data) {
           _htDocs = [];
-          snapshot.forEach(function(doc) { _htDocs.push({ id: doc.id, d: doc.data() }); });
+          ((data && data.claims) || []).forEach(function(c) { _htDocs.push({ id: c.id, d: c }); });
           _htRenderStats();
           _htRenderView();
         })
@@ -10661,14 +10678,26 @@ window.PDXLazy = (function () {
     window.htVote = function(claimId, voteType, btn) {
       var user = typeof auth !== 'undefined' ? auth.currentUser : null;
       if (!user || user.isAnonymous) { _htShowSignin(); return; }
-      var ref = db.collection('claims').doc(claimId);
-      var field = voteType === 'like' ? 'likes' : 'dislikes';
-      ref.update(
-        Object.fromEntries ? Object.fromEntries([[field, firebase.firestore.FieldValue.increment(1)]]) :
-        (function() { var o = {}; o[field] = firebase.firestore.FieldValue.increment(1); return o; })()
-      ).then(function() {
+      Promise.resolve(user.getIdToken ? user.getIdToken() : null).catch(function() { return null; })
+      .then(function(token) {
+        var headers = { 'Content-Type': 'application/json' };
+        if (token) headers.Authorization = 'Bearer ' + token;
+        return fetch('/api/claims/vote', {
+          method: 'POST',
+          headers: headers,
+          body: JSON.stringify({ id: claimId, vote: voteType })
+        });
+      })
+      .then(function(res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function(data) {
         var item = _htFind(claimId);
-        if (item) {
+        if (item && data) {
+          if (typeof data.likes === 'number') item.d.likes = data.likes;
+          if (typeof data.dislikes === 'number') item.d.dislikes = data.dislikes;
+        } else if (item) {
           if (voteType === 'like') item.d.likes = (item.d.likes || 0) + 1;
           else item.d.dislikes = (item.d.dislikes || 0) + 1;
         }

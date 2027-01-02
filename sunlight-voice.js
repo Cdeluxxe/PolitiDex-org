@@ -156,7 +156,7 @@
   function commentsHtml(r, open) {
     var max = (r.limits && r.limits.postMax) || 280;
     var list = (r.comments || []).map(function (c) {
-      return '<li class="pdxsv-c"><p>' + esc(c.body) + '</p><span class="pdxsv-dim">' + esc(dateLine(c.createdAt)) + (c.mine ? ' · yours' : '') + '</span></li>';
+      return '<li class="pdxsv-c" data-ugc-kind="sunlight_comment" data-ugc-id="' + esc(String(c.id)) + '"' + (c.mine ? ' data-ugc-mine="1"' : '') + '><p>' + esc(c.body) + '</p><span class="pdxsv-dim">' + esc(dateLine(c.createdAt)) + (c.mine ? ' · yours' : '') + '</span></li>';
     }).join('');
     return '<div class="pdxsv-comments">' +
       '<h4 class="pdxsv-h4">' + esc(COPY.commentsHd) + '</h4>' +

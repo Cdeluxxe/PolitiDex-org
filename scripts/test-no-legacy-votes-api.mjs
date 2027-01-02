@@ -248,8 +248,13 @@ ok(!LD_CODE.includes("PDXVotingRecord"),
    "like-dislike.js now reaches into PDXVotingRecord — the like chips are not a record surface");
 // Firestore is still the only store for a like, and the dead read fallback did
 // not get replaced by an invented count.
-has(LD_CODE, "db.collection('votes')",
-    "like-dislike.js no longer writes the Firestore 'votes' collection — that is the only store a like has");
+// Firestore is still the only production store for a like, but browsers can no
+// longer write it under the locked rules. The chips send each change to
+// /api/shared-votes, and the server applies it to the Firestore 'votes' collection.
+has(LD_CODE, "'/api/shared-votes'",
+    "like-dislike.js no longer sends likes to /api/shared-votes — the server writes the Firestore 'votes' collection, the only store a like has");
+ok(!LD_CODE.includes("db.collection('votes')"),
+   "like-dislike.js touches the Firestore 'votes' collection directly again — the locked rules deny that");
 must(LD_CODE.includes("_startVotesListener"), "like-dislike.js no longer defines _startVotesListener — this probe is stale");
 
 // ─────────────────────────────────────────────────────────────────────────────

@@ -368,6 +368,7 @@
       }
     }
 
+    var micRequestPending = false;
     async function toggleMicRecording() {
       if (activeRecorder && activeRecorder.state === 'recording') {
         try { activeRecorder.stop(); } catch (e) {}
@@ -377,7 +378,16 @@
         appendMessage('system', 'Voice recording is not available in this browser — type your thoughts below or use Manual Mode.');
         return;
       }
+      if (micRequestPending) return;
+      micRequestPending = true;
       try {
+        if (root.PDXCompassOverlay && typeof root.PDXCompassOverlay.interruptForMic === 'function') {
+          root.PDXCompassOverlay.interruptForMic();
+        }
+        try {
+          var synth = root.speechSynthesis;
+          if (synth && synth.cancel && (synth.speaking || synth.pending)) synth.cancel();
+        } catch (e) {}
         activeStream = await root.navigator.mediaDevices.getUserMedia({ audio: true });
         recordedChunks = [];
         var mimeType = (root.MediaRecorder.isTypeSupported && root.MediaRecorder.isTypeSupported('audio/webm')) ? 'audio/webm' : '';
@@ -410,7 +420,14 @@
         if (waveEl) waveEl.hidden = false;
         if (micLabelEl) micLabelEl.textContent = 'Stop Listening';
       } catch (err) {
-        appendMessage('system', 'Microphone permission was not granted — you can type right here anytime.');
+        if (activeStream) {
+          try { activeStream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+          activeStream = null;
+        }
+        activeRecorder = null;
+        appendMessage('system', 'Microphone permission was not granted — allow microphone access in your browser or Android app settings and try again, or type right here.');
+      } finally {
+        micRequestPending = false;
       }
     }
 

@@ -1287,3 +1287,16 @@
     // the chrome from parking on "Checking account…" forever.
     _pdxAuthAnnounce(null);
   }
+
+  // UGC safety: Block buttons, the blocked-members list on /me, and early
+  // content-filter feedback. Loaded here because every signed-in page loads
+  // this file. The server stays the authority for filtering and blocking.
+  try {
+    if (!document.querySelector('script[data-pdx-ugc-safety]')) {
+      var ugc = document.createElement('script');
+      ugc.src = '/ugc-safety.js';
+      ugc.defer = true;
+      ugc.setAttribute('data-pdx-ugc-safety', '1');
+      (document.head || document.documentElement).appendChild(ugc);
+    }
+  } catch (e) {}

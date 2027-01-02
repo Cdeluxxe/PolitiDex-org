@@ -42,16 +42,21 @@ await test("roster-seats/michigan.js has 38 Senators and 110 House members (incl
   assert.equal(rosterRows.matt_hall.office, "State House Speaker");
   assert.equal(rosterRows.ranjeev_puri.office, "State House Democratic Leader");
   // Jan. 1, 2027 changeover: Winnie Brinks left the Senate when her term ended
-  // December 31, 2026, so she is no longer a roster-seats row. Her cmp-data row
-  // must read Former with that term end.
+  // December 31, 2026, so she is no longer a roster-seats row. Same pid, she is
+  // now Michigan's Lieutenant Governor and keeps her former Senate office.
   assert.equal(rosterRows.winnie_brinks, undefined, "Winnie Brinks is no longer a seated Michigan row");
   {
     const sb = {};
     sb.window = sb;
     (await import("node:vm")).runInNewContext(fs.readFileSync(path.join(ROOT, "cmp-data.js"), "utf8"), sb);
     const wb = sb.window.CMP_DATA.winnie_brinks;
-    assert.equal(wb.office, "Former State Senate Majority Leader");
-    assert.equal(wb.termEnd, "2026-12-31");
+    assert.equal(wb.office, "Lieutenant Governor");
+    assert.equal(wb.termStart, "2027-01-01");
+    assert.equal(wb.termEnd, undefined);
+    assert.equal(wb.district, undefined);
+    assert.equal(wb.heldOffice, "Former State Senate Majority Leader");
+    assert.equal(wb.heldDistrict, "SD 29");
+    assert.equal(sb.window.CMP_DATA.garlin_gilchrist.office, "Secretary of State");
   }
 });
 
@@ -101,7 +106,8 @@ await test("db/mi-legislature-votes.json has 90 official roll calls (45 House + 
   };
   // Jan. 1, 2027 changeover. These rolls are the 2025-2026 session. A voter who
   // has since left (Former, term ended 2026-12-31) or who moved to the other
-  // chamber is no longer a roster-seats row of this chamber, but did cast these
+  // chamber or a statewide executive office is no longer a roster-seats row of
+  // this chamber, but did cast these
   // votes. Count them for the chamber they voted in, and nobody else.
   {
     const vm = await import("node:vm");
@@ -116,7 +122,15 @@ await test("db/mi-legislature-votes.json has 90 official roll calls (45 House + 
       if (!row) continue;
       const left = /^Former /.test(row.office || "") && row.termEnd === "2026-12-31" && isLeg(row.office.replace(/^Former /, ""));
       const moved = row.termStart === "2027-01-01" && (valid.H.has(id) || valid.S.has(id));
-      if (left || moved) valid[r.c].add(id);
+      // A 2025-2026 legislator who moved to a statewide executive office keeps
+      // the votes cast in the chamber recorded as their former held office.
+      const held = String(row.heldOffice || "");
+      const heldChamber = /^Former /.test(held) && /Senate/i.test(held) ? "S"
+        : /^Former /.test(held) && /House/i.test(held) ? "H" : null;
+      const toExecutive = row.state === "Michigan" && row.termStart === "2027-01-01"
+        && !/^Former /.test(row.office || "") && isLeg(held.replace(/^Former /, ""))
+        && heldChamber === r.c;
+      if (left || moved || toExecutive) valid[r.c].add(id);
     }
   }
   const perBill = new Map();

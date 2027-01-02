@@ -856,9 +856,10 @@ for (const leak of ["handle", "displayName", "avatar", "photoURL", "email"]) {
 const postShape = (fn.match(/verified:\s*!!p\.verifiedResident/g) || []).length;
 ok(postShape >= 1, "a post is returned as body, source, verified, timestamp and id");
 
-// The flag control is honest about being a stub, and it moves nothing.
-has(fn, "recorded: true", "the report control records intent");
-has(fn, "stub: true", "the report control says it is a stub");
+// The flag control stores a report for moderators, and it moves nothing itself.
+has(fn, "recorded: true", "the report control records the report");
+has(fn, "saveReport(viewer", "the report control saves the report to the moderator queue");
+lacks(fn, "stub: true", "the report control is no longer a stub");
 has(fn, "COPY.flagRecorded", "the report control returns the one sentence about what it promises");
 lacks(fn, "update(ddPosts)", "a report updates no post");
 lacks(fn, "delete(ddPosts)", "a report deletes no post");

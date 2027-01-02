@@ -154,7 +154,7 @@
       'for a district in another state yet.',
     badge: 'verified in this district',
     flag: 'Report',
-    flagRecorded: 'Reported. This records your intent; review comes later.',
+    flagRecorded: 'Reported. A moderator will review it.',
     pollQuestion: 'On this issue in this district, where do you stand?',
     pollNoVotes: 'No votes yet.',
     pollCountsNote: 'Counts only, and a neighbor\'s post is not a vote — nobody\'s answer here is ' +
@@ -969,7 +969,7 @@
   function postHtml(p, badge) {
     var id = parseInt(String(p && p.id), 10);
     var src = (p && p.sourceUrl) ? String(p.sourceUrl) : '';
-    return '<li class="pdxdr-post">' +
+    return '<li class="pdxdr-post"' + (id > 0 ? ' data-ugc-kind="district_post" data-ugc-id="' + id + '"' : '') + '>' +
         '<p class="pdxdr-postbody">' + esc(p && p.body) + '</p>' +
         (src ? '<p class="pdxdr-postsrc"><a href="' + esc(src) + '" rel="nofollow noopener"' +
           ' target="_blank">' + esc(src) + '</a></p>' : '') +
@@ -1370,25 +1370,21 @@
   }
 
   // ── REPORT ────────────────────────────────────────────────────────────────
-  // A stub that records intent, and it says exactly that when it succeeds. It
-  // moves nothing: no post is hidden, reordered or scored by being reported,
-  // because there is no column in these tables for a report to move.
+  // Opens the shared report dialog. Reports go to the moderator queue; a report
+  // itself does not hide, reorder or score the post.
   function flag(postId, btn) {
     var id = parseInt(String(postId), 10);
     if (!(id > 0)) return false;
-    if (btn) { try { btn.disabled = true; } catch (e) {} }
-    api('/flag', { method: 'POST', body: { postId: id, reason: 'reader_report' } })
-      .then(function (res) {
-        if (btn) {
-          try {
-            btn.textContent = res.ok ? 'Reported' : COPY.flag;
-            btn.disabled = !!res.ok;
-            btn.title = res.ok
-              ? COPY.flagRecorded
-              : refusal(res, 'That did not send.');
-          } catch (e) {}
-        }
-      });
+    if (window.PDXUgcSafety && window.PDXUgcSafety.openReport) {
+      window.PDXUgcSafety.openReport('district_post', String(id), btn);
+      return false;
+    }
+    if (btn) {
+      try {
+        btn.title = 'Reporting is loading. Try again in a moment.';
+        btn.textContent = 'Try Report again';
+      } catch (e) {}
+    }
     return false;
   }
 

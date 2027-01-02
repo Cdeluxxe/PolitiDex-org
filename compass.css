@@ -58,13 +58,10 @@ body {
 .cp-hero-id { display: flex; align-items: center; gap: 1rem; min-width: 0; flex: 1 1 22rem; }
 .cp-emblem {
   flex: none;
-  width: 3.6rem; height: 3.6rem;
-  border-radius: 999px;
-  background: rgba(245, 215, 122, 0.15);
-  border: 2px solid var(--cp-gold);
+  width: 4.5rem; height: 4.5rem;
   display: grid; place-items: center;
-  font-size: 1.9rem;
 }
+.cp-emblem picture, .cp-emblem img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .cp-eyebrow {
   margin: 0 0 0.25rem;
   font: 700 0.82rem/1 'Barlow Condensed', system-ui, sans-serif;
