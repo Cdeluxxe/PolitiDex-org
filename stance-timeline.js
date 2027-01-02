@@ -1166,18 +1166,231 @@
     ensureCss();
     return '<button type="button" class="pdxtl-counter" data-pdxtl-counter="' + esc(pid) + '" aria-haspopup="dialog">Changed stances: ' + n + '</button>';
   }
+  function counterIssueKey(key) {
+    var rt = resultTopicAny(key);
+    return rt && rt.parent ? rt.parent : key;
+  }
+  function counterRelated(key) {
+    var rt = resultTopicAny(key);
+    var out = [];
+    if (rt && rt.parent) out.push(rt.key);
+    return out;
+  }
+  function counterPerson(pid) {
+    try {
+      var PL = window.PDXPersonLink;
+      if (PL && typeof PL.pid === 'function') return PL.pid(pid) || pid;
+    } catch (e) {}
+    return pid;
+  }
+  function counterIcon(key) {
+    try {
+      var T = window.PDXStanceTree;
+      var rt = resultTopicAny(key);
+      if (rt && rt.icon) return String(rt.icon);
+      var m = window.ISSUE_MAP && window.ISSUE_MAP[key];
+      var labels = [m && m.label];
+      var C = window.PDXIssueColors;
+      var core = C && C.coreKeyFor ? C.coreKeyFor(counterIssueKey(key)) : '';
+      var list = window.CORE_NATIONAL_ISSUES || [];
+      for (var i = 0; i < list.length; i++) if (list[i] && list[i].key === core) labels.push(list[i].label);
+      for (var j = 0; j < labels.length; j++) {
+        var hit = /^([^A-Za-z0-9'"“(]+)\s+/.exec(String(labels[j] || ''));
+        if (hit) return hit[1].trim();
+      }
+      if (T && typeof T.placeOf === 'function') {
+        var place = T.placeOf(counterIssueKey(key));
+        for (var n = 0; place && n < list.length; n++) if (list[n] && list[n].key === place.topic) {
+          var h = /^([^A-Za-z0-9'"“(]+)\s+/.exec(String(list[n].label || ''));
+          if (h) return h[1].trim();
+        }
+      }
+    } catch (e) {}
+    return '📌';
+  }
+  function counterSkin(key) {
+    var k = counterIssueKey(key);
+    try {
+      var T = window.PDXStanceTree;
+      if (T && typeof T.placeOf === 'function') {
+        var pl = T.placeOf(k);
+        if (pl && pl.skin && pl.skin.style) return String(pl.skin.style);
+      }
+    } catch (e) {}
+    try {
+      if (window.PDXIssueColors && typeof window.PDXIssueColors.styleFor === 'function')
+        return String(window.PDXIssueColors.styleFor(k) || '');
+    } catch (e2) {}
+    return '';
+  }
+  function counterLockerHref(pid, key, entry) {
+    var k = counterIssueKey(key), rel = counterRelated(key);
+    return '/evidence?pol=' + encodeURIComponent(pid) + '&issue=' + encodeURIComponent(k) +
+      '&flip=' + encodeURIComponent(rel.length ? rel.join(',') : '1') +
+      (entry ? '&entry=' + encodeURIComponent(entry) : '');
+  }
+  function counterLockerEntries(pid, key) {
+    var keys = [counterIssueKey(key)].concat(counterRelated(key));
+    var out = [], seen = Object.create(null);
+    var sources = [];
+    var P = (window.CMP_DATA || {})[pid] || {};
+    var R = (window.PROFILES || {})[pid] || {};
+    if (Array.isArray(R.spotlight)) sources = sources.concat(R.spotlight);
+    else if (Array.isArray(P.spotlight)) sources = sources.concat(P.spotlight);
+    try { if (window.SPOTLIGHT_DATA && Array.isArray(window.SPOTLIGHT_DATA[pid])) sources = sources.concat(window.SPOTLIGHT_DATA[pid]); } catch (e) {}
+    try {
+      var L = window.PDXProfileLocker;
+      if (L && typeof L.items === 'function') sources = sources.concat(L.items(pid) || []);
+    } catch (e2) {}
+    sources.forEach(function (it) {
+      if (!it || !it.headline || keys.indexOf(it.issueKey) < 0) return;
+      if (it.hidden || (it.review && it.review.status === 'hidden')) return;
+      if (it.pipeline && it.pipeline.strength && it.pipeline.strength !== 'strong') return;
+      var url = (it.media && it.media.url) || (it.source && it.source.url) || '';
+      if (!safeUrl(url)) return;
+      var entry = pid + '|' + String(it.headline).toLowerCase().replace(/\s+/g, ' ').trim().slice(0, 80);
+      if (seen[entry]) return;
+      seen[entry] = 1;
+      out.push({ headline: String(it.headline), date: String(it.date || ''), url: url, entry: entry });
+    });
+    return out;
+  }
+  function counterVoice(kind) {
+    // Two speech bubbles: the first voice turns into the later one.
+    var wave = kind === 'then'
+      ? '<path d="M10 13h2m3-3v6m3-9v12m3-8v4m3-2h2"/>'
+      : '<path d="M10 15h2m3-2h2m3-3v6m3-8v10m3-6h2"/>';
+    return '<svg class="pdxtl-voice" viewBox="0 0 32 28" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
+      (kind === 'then'
+        ? '<path d="M7 3h20a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H14l-7 4v-4H5a3 3 0 0 1-3-3V6a3 3 0 0 1 5-3z"/>'
+        : '<path d="M5 3h22a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3h-2v4l-7-4H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"/>') +
+      wave + '</svg>';
+  }
+  function counterReversal() {
+    return '<div class="pdxtl-reversal" aria-hidden="true"><span class="pdxtl-reversal-line"></span>' +
+      '<span class="pdxtl-reversal-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M6 12h19m-5-5 5 5-5 5"/><path d="M26 21H7m5-5-5 5 5 5"/></svg></span>' +
+      '<span class="pdxtl-reversal-word">Flip</span><span class="pdxtl-reversal-line"></span></div>';
+  }
   function counterListHtml(pid) {
-    return '<ol class="pdxtl-list">' + flipsFor(pid).map(function (x) {
-      var f = x.flip, a = f.promise;
-      return '<li class="pdxtl-row" data-pdxtl-counter-issue="' + esc(x.issueKey) + '">' +
-        '<div class="pdxtl-counter-topic">' + esc(issueName(x.issueKey)) + '</div>' +
-        '<div class="pdxtl-head"><b>' + (a.campaign ? 'Said while campaigning' : 'First said') + '</b><span>' + esc(plainDate(a.date)) + '</span>' +
-        '<span class="pdxtl-dir d-' + esc(a.direction) + '">' + esc(phrase(x.issueKey, a.direction)) + '</span></div>' +
-        '<p class="pdxtl-quote">' + esc(a.quote) + '</p><div class="pdxtl-srcline">' + sourceLink(a) + '</div>' +
-        '<div class="pdxtl-head" style="margin-top:.45rem"><b>Changed stance</b><span>' + esc(plainDate(f.date)) + '</span>' +
-        '<span class="pdxtl-dir d-' + esc(f.direction) + '">' + esc(phrase(x.issueKey, f.direction)) + '</span></div>' +
-        '<p class="pdxtl-quote">' + esc(f.quote) + '</p><div class="pdxtl-srcline">' + sourceLink(f) + '</div></li>';
+    return '<ol class="pdxtl-list pdxtl-fliplist">' + flipsFor(pid).map(function (x) {
+      var key = x.issueKey, f = x.flip, a = f.promise;
+      var k = counterIssueKey(key), name = issueName(key);
+      var who = counterPerson(pid);
+      var profile = '/p/' + encodeURIComponent(who);
+      var issueHref = '/i/' + encodeURIComponent(k) + '?pid=' + encodeURIComponent(who);
+      try {
+        var F = window.PDXIssueFamily;
+        if (F && typeof F.profileUrl === 'function') issueHref = F.profileUrl(k, pid) || issueHref;
+      } catch (e) {}
+      var core = '';
+      try { if (window.PDXIssueColors && window.PDXIssueColors.topicLabel) core = window.PDXIssueColors.topicLabel(k) || ''; } catch (e2) {}
+      var scored = scoredEntry(pid, key);
+      var entries = counterLockerEntries(pid, key);
+      var side = function (e, kind) {
+        var then = kind === 'then';
+        var title = then ? (e.campaign ? 'Said while campaigning' : 'First said') : 'Changed stance';
+        var isScored = !!scored && scored.direction === e.direction &&
+          (scored.date === e.date || scored.sourceUrl === e.sourceUrl);
+        return '<div class="pdxtl-position pdxtl-position-' + kind + (isScored ? ' is-scored' : '') + '">' +
+          '<div class="pdxtl-position-top">' + counterVoice(kind) +
+            '<span class="pdxtl-position-when">' + (then ? 'Then' : 'Now') + '</span>' +
+            '<span class="pdxtl-position-year">' + esc(yearOf(e.date)) + '</span></div>' +
+          '<div class="pdxtl-position-stance">' + esc(phrase(key, e.direction)) + '</div>' +
+          (isScored ? '<span class="pdxtl-position-score">Scoring basis</span>' : '') +
+        '</div>';
+      };
+      var proof = function (e, kind) {
+        var then = kind === 'then';
+        var title = then ? (e.campaign ? 'Said while campaigning' : 'First said') : 'Changed stance';
+        return '<div class="pdxtl-proof-item">' +
+          '<div class="pdxtl-head"><b>' + title + '</b><span>' + esc(plainDate(e.date)) + '</span>' +
+          '<span class="pdxtl-dir d-' + esc(e.direction) + '">' + esc(phrase(key, e.direction)) + '</span></div>' +
+          '<p class="pdxtl-quote">' + esc(e.quote) + '</p><div class="pdxtl-srcline">' + sourceLink(e) + '</div>' +
+          (safeUrl(e.sourceUrl) ? '<a class="pdxtl-entrylink" href="' + esc(counterLockerHref(pid, key, 'flip|' + pid + '|' + key + '|' + kind + '|' + e.date + '|' + e.sourceUrl)) + '">Open this statement in the Evidence Locker <span aria-hidden="true">↗</span></a>' : '') +
+        '</div>';
+      };
+      var timeline = timelineOf(cardFor(pid, key));
+      var extra = timeline.filter(function (e) {
+        return !((e.date === a.date && e.quote === a.quote) || (e.date === f.date && e.quote === f.quote));
+      });
+      var attrs = ' data-pdxtl-go-pid="' + esc(pid) + '" data-pdxtl-go-key="' + esc(key) + '"';
+      var parentNote = k !== key ? '<span class="pdxtl-topic-core">Related issue: ' + esc(issueName(k)) + '</span>' :
+        (core && core !== name ? '<span class="pdxtl-topic-core">' + esc(core) + '</span>' : '');
+      return '<li class="pdxtl-row pdxtl-flipcard" data-pdxtl-counter-issue="' + esc(key) + '" style="' + esc(counterSkin(key)) + '">' +
+        '<h3 class="pdxtl-counter-topic"><a class="pdxtl-topic-link" href="' + esc(issueHref) + '" aria-label="' + esc(name + ' — open the issue page') + '">' +
+          '<span class="pdxtl-topic-icon" aria-hidden="true">' + esc(counterIcon(key)) + '</span>' +
+          '<span class="pdxtl-topic-text"><span class="pdxtl-topic-name">' + esc(name) + '</span>' + parentNote + '</span>' +
+          '<span class="pdxtl-topic-go" aria-hidden="true">Issue page ›</span></a></h3>' +
+        '<div class="pdxtl-flipcard-body">' +
+          '<div class="pdxtl-comparison">' + side(a, 'then') + counterReversal() + side(f, 'now') + '</div>' +
+          '<p class="pdxtl-counter-label">' + esc(flipStanceLabel(pid, key)) + '</p>' +
+          '<p class="pdxtl-counter-basis">' + flipBasisHtml(pid, key) + '</p>' +
+          '<div class="pdxtl-counter-proof">' + proof(a, 'then') + proof(f, 'now') + '</div>' +
+          (extra.length ? '<details class="pdxtl-more-proof"><summary>Other dated statements on this issue (' + extra.length + ')</summary><ul>' +
+            extra.map(function (e) {
+              return '<li><div class="pdxtl-head"><b>' + esc(plainDate(e.date)) + '</b>' +
+                (e.direction ? '<span class="pdxtl-dir d-' + esc(e.direction) + '">' + esc(phrase(key, e.direction)) + '</span>' : '') + '</div>' +
+                '<p class="pdxtl-quote">' + esc(e.quote) + '</p><div class="pdxtl-srcline">' + sourceLink(e) + '</div></li>';
+            }).join('') + '</ul></details>' : '') +
+          '<div class="pdxtl-dive">' +
+            '<a class="pdxtl-dive-link" href="' + esc(profile + '#stance-' + encodeURIComponent(k)) + '" data-pdxtl-go="proof"' + attrs + '>⚖️ View word vs. action proof</a>' +
+            '<a class="pdxtl-dive-link" href="' + esc(profile + '#flip-evidence-' + encodeURIComponent(k)) + '" data-pdxtl-go="evidence"' + attrs + '>🧩 Connected evidence</a>' +
+            '<a class="pdxtl-dive-link" href="' + esc(counterLockerHref(pid, key)) + '">📂 Evidence Locker: ' + esc(k === key ? name : issueName(k)) + '</a>' +
+          '</div>' +
+          (entries.length ? '<details class="pdxtl-more-proof"><summary>Evidence Locker entries (' + entries.length + ')</summary><ul>' +
+            entries.map(function (it) {
+              return '<li><a class="pdxtl-src" href="' + esc(counterLockerHref(pid, key, it.entry)) + '">' + esc(it.headline) + '</a>' +
+                (it.date ? ' <span class="pdxtl-type">· ' + esc(it.date) + '</span>' : '') + '</li>';
+            }).join('') + '</ul></details>' : '') +
+        '</div></li>';
     }).join('') + '</ol>';
+  }
+  function evidenceAnchor(pid, key) {
+    try {
+      if (typeof window._pdxEvAnchor === 'function') return window._pdxEvAnchor(pid, key);
+    } catch (e) {}
+    return 'evd-issue-' + String(pid || '').replace(/[^a-z0-9_-]/gi, '') + '-' + String(key || '').replace(/[^a-z0-9_-]/gi, '');
+  }
+  function showEvidence(pid, key) {
+    var id = evidenceAnchor(pid, key), el = null;
+    try {
+      if (typeof window._pdxRevealTarget === 'function') window._pdxRevealTarget(id);
+      el = document.getElementById(id);
+      if (!el) {
+        if (typeof window._pdxRevealTarget === 'function') window._pdxRevealTarget('pdxsec-evidence');
+        el = document.getElementById(id);
+      }
+      if (el) {
+        if (typeof window._pdxNavJump === 'function') window._pdxNavJump(id);
+        else el.scrollIntoView({ block: 'center' });
+        if (el.tagName === 'DETAILS') el.open = true;
+        el.classList.remove('pdxtl-landed');
+        void el.offsetWidth;
+        el.classList.add('pdxtl-landed');
+        setTimeout(function () { el.classList.remove('pdxtl-landed'); }, 2200);
+        return 'evidence';
+      }
+    } catch (e) {}
+    return '';
+  }
+  function evidenceDeepLink() {
+    var m = /^#flip-evidence-(.+)$/.exec(location.hash || '');
+    if (!m) return false;
+    try {
+      var key = decodeURIComponent(m[1]), pid = pidFromPage();
+      if (pid && showEvidence(pid, key)) return true;
+    } catch (e) {}
+    return false;
+  }
+  function startEvidenceDeepLink() {
+    if (!/^#flip-evidence-/.test(location.hash || '')) return;
+    var tries = 0;
+    var timer = setInterval(function () {
+      tries++;
+      if (tries > 40) { clearInterval(timer); return; }
+      if (tries >= 4 && evidenceDeepLink()) clearInterval(timer);
+    }, 500);
   }
   function openCounter(pid) {
     var old = document.getElementById('pdxtl-dialog');
@@ -1185,14 +1398,54 @@
     var d = document.createElement('dialog');
     d.id = 'pdxtl-dialog';
     d.className = 'pdxtl-dialog';
+    d.setAttribute('aria-labelledby', 'pdxtl-dialog-title');
+    var previous = document.activeElement;
     var person = (window.CMP_DATA || {})[pid] || (window.PROFILES || {})[pid] || {};
-    d.innerHTML = '<div class="pdxtl-dialog-head"><h2>' + esc((person.name ? person.name + ' · ' : '') + 'Changed stances: ' + flipsFor(pid).length) + '</h2>' +
+    d.innerHTML = '<div class="pdxtl-dialog-head"><h2 id="pdxtl-dialog-title">' + esc((person.name ? person.name + ' · ' : '') + 'Changed stances: ' + flipsFor(pid).length) + '</h2>' +
       '<button type="button" class="pdxtl-close" aria-label="Close">Close</button></div>' +
       counterListHtml(pid) + '<p class="pdxtl-rule">' + esc(ruleText()) + '</p>';
     document.body.appendChild(d);
-    var close = function () { if (d.close && d.open) d.close(); d.remove(); };
+    var close = function () {
+      if (d.close && d.open) d.close();
+      d.remove();
+      if (previous && previous.isConnected && typeof previous.focus === 'function') {
+        try { previous.focus({ preventScroll: true }); } catch (e) {}
+      }
+    };
     d.querySelector('.pdxtl-close').addEventListener('click', close);
-    d.addEventListener('click', function (ev) { ev.stopPropagation(); if (ev.target === d) close(); });
+    d.addEventListener('cancel', function (ev) { ev.preventDefault(); close(); });
+    d.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      if (ev.target === d) { close(); return; }
+      var go = ev.target && ev.target.closest ? ev.target.closest('[data-pdxtl-go]') : null;
+      if (!go || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      var who = go.getAttribute('data-pdxtl-go-pid'), key = go.getAttribute('data-pdxtl-go-key');
+      if (pidFromPage() !== who && counterPerson(pidFromPage()) !== counterPerson(who)) return;
+      var k = counterIssueKey(key), kind = go.getAttribute('data-pdxtl-go');
+      var done = false;
+      // Close first so the profile underneath is no longer inert.
+      close();
+      if (kind === 'proof') {
+        try {
+          var CS = window.PDXConsistency;
+          if (CS && typeof CS.openGap === 'function') done = CS.openGap(who, k, { arrival: false }) !== false;
+        } catch (e) { done = false; }
+        if (!done) {
+          try { history.replaceState(history.state, '', '#stance-' + encodeURIComponent(k)); } catch (e2) {}
+          done = deepLink();
+        }
+      } else {
+        done = !!showEvidence(who, k);
+        if (done) {
+          try { history.replaceState(history.state, '', '#flip-evidence-' + encodeURIComponent(k)); } catch (e3) {}
+        } else {
+          try { history.replaceState(history.state, '', '#stance-' + encodeURIComponent(k)); } catch (e4) {}
+          done = deepLink();
+        }
+      }
+      ev.preventDefault();
+      if (!done) location.assign(go.getAttribute('href'));
+    });
     if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', '');
   }
 
@@ -1424,7 +1677,7 @@
     '.pdxtl-counter{display:inline-flex;align-items:center;justify-content:center;margin:.35rem auto;padding:.3rem .7rem;border:1px solid rgba(251,191,36,.6);border-radius:999px;background:rgba(251,191,36,.13);color:#fcd34d;font:inherit;font-size:.76rem;font-weight:700;cursor:pointer;position:relative;z-index:2}' +
     '.pdxtl-counter:focus-visible{outline:2px solid #fff;outline-offset:2px}' +
     '.pdxtl-counter-line{display:flex;justify-content:center;align-items:center;width:100%}' +
-    '.pdxtl-dialog{box-sizing:border-box;width:min(560px,calc(100vw - 28px));max-height:80vh;overflow:auto;padding:1rem;border:1px solid rgba(255,255,255,.2);border-radius:.8rem;background:#0b1426;color:#dbe6f5;font-size:.85rem;text-align:left}' +
+    '.pdxtl-dialog{box-sizing:border-box;width:min(780px,calc(100vw - 20px));max-height:88vh;overflow:auto;padding:1rem;border:1px solid rgba(255,255,255,.2);border-radius:.8rem;background:#0b1426;color:#dbe6f5;font-size:.85rem;text-align:left}' +
     '.pdxtl-dialog::backdrop{background:rgba(0,0,0,.7)}' +
     '.pdxtl-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:.7rem;margin-bottom:.5rem}' +
     '.pdxtl-dialog h2{font-size:1.05rem;font-weight:700;margin:0}' +
@@ -1485,7 +1738,51 @@
     '.pdxgap-hmeta .pdxgap-stance .pdxor-stance.pdxtl-flip-label{font-size:.98rem;line-height:1.2}' +
     '.pdxwa-oc-said.pdxtl-flip-label{white-space:normal;overflow-wrap:anywhere}' +
     '.pdxwa-oc-main>.pdxtl-flip-basis{font-size:.7rem}' +
-    '.pdxtl-cmp{margin-top:.35rem;font-size:.74rem;text-align:left;color:#b9cae3}.pdxtl-cmp>summary{cursor:pointer}';
+    '.pdxtl-cmp{margin-top:.35rem;font-size:.74rem;text-align:left;color:#b9cae3}.pdxtl-cmp>summary{cursor:pointer}' +
+    '.pdxtl-dialog-head .pdxtl-close{flex:none;min-height:40px;min-width:58px}.pdxtl-dialog-head h2{font-size:1.1rem;line-height:1.25;margin:0}' +
+    '.pdxtl-dialog :is(a,button,summary):focus-visible{outline:2px solid #f5c842;outline-offset:2px}' +
+    '.pdxtl-fliplist{display:grid;gap:.85rem;margin-top:.7rem}' +
+    '.pdxtl-fliplist>.pdxtl-flipcard{padding:0;margin:0;overflow:hidden;border:1px solid color-mix(in srgb,var(--pdx-ic,#94a3b8) 55%,transparent);border-left:5px solid var(--pdx-ic,#94a3b8);border-radius:.75rem;background:#0a0f1e;min-width:0;animation:pdxtl-enter .22s ease-out both}' +
+    '.pdxtl-flipcard .pdxtl-counter-topic{margin:0;font-size:1rem;line-height:1.25}' +
+    '.pdxtl-topic-link{display:flex;align-items:center;gap:.6rem;min-height:44px;padding:.65rem .75rem;background:linear-gradient(90deg,var(--pdx-ic-wash,rgba(148,163,184,.16)),var(--pdx-ic-soft,rgba(148,163,184,.08)));color:var(--pdx-ic-ink,#cbd5e1);text-decoration:none}' +
+    '.pdxtl-topic-link:hover .pdxtl-topic-name{text-decoration:underline}' +
+    '.pdxtl-topic-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:34px;height:34px;border:1px solid var(--pdx-ic,#94a3b8);border-radius:50%;background:rgba(10,15,30,.65);font-size:1.05rem}' +
+    '.pdxtl-topic-text{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0;overflow-wrap:anywhere}' +
+    '.pdxtl-topic-name{font-weight:800;color:var(--pdx-ic-ink,#e2e8f0);color:color-mix(in srgb,var(--pdx-ic-ink,#e2e8f0) 72%,#fff)}' +
+    '.pdxtl-topic-core{font-size:.7rem;font-weight:600;color:#cbd5e1}' +
+    '.pdxtl-topic-go{flex:none;font-size:.7rem;font-weight:700;color:#e2e8f0}' +
+    '.pdxtl-flipcard-body{padding:.75rem;overflow-wrap:anywhere}' +
+    '.pdxtl-comparison{display:grid;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);align-items:stretch;gap:4px}' +
+    '.pdxtl-position{position:relative;display:flex;flex-direction:column;gap:.4rem;padding:.6rem;border-radius:.85rem;min-width:0;border:1px solid rgba(196,181,253,.5);background:rgba(139,110,230,.12)}' +
+    '.pdxtl-position-then{border-bottom-left-radius:.2rem}' +
+    '.pdxtl-position-now{border-bottom-right-radius:.2rem;border-color:color-mix(in srgb,var(--pdx-ic,#94a3b8) 65%,transparent);background:var(--pdx-ic-soft,rgba(148,163,184,.12))}' +
+    '.pdxtl-position-top{display:flex;align-items:center;gap:.3rem;flex-wrap:wrap}' +
+    '.pdxtl-voice{width:28px;height:25px;flex:none}' +
+    '.pdxtl-position-then .pdxtl-voice{color:#d8ccff}.pdxtl-position-now .pdxtl-voice{color:#e2e8f0}' +
+    '.pdxtl-position-when{font-family:"Barlow Condensed",sans-serif;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#e2e8f0}' +
+    '.pdxtl-position-year{margin-left:auto;font-family:"Barlow Condensed",sans-serif;font-size:1.15rem;font-weight:700;color:#fff}' +
+    '.pdxtl-position-stance{font-size:.88rem;font-weight:700;line-height:1.3;color:#fff}' +
+    '.pdxtl-position-score{align-self:flex-start;margin-top:auto;padding:.08rem .38rem;border:1px solid rgba(251,191,36,.65);border-radius:999px;color:#fcd34d;font-size:.65rem;font-weight:700}' +
+    '.pdxtl-reversal{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;color:#fcd34d}' +
+    '.pdxtl-reversal-line{width:1px;flex:0 1 12px;background:rgba(251,191,36,.45)}' +
+    '.pdxtl-reversal-icon{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:1.5px solid rgba(251,191,36,.75);border-radius:50%;background:#172033}' +
+    '.pdxtl-reversal-icon svg{width:23px;height:23px}' +
+    '.pdxtl-reversal-word{font-family:"Barlow Condensed",sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}' +
+    '.pdxtl-counter-label{margin:.7rem 0 .2rem;font-weight:700;line-height:1.4;color:#f1f5f9}' +
+    '.pdxtl-counter-basis{margin:0 0 .4rem;font-size:.75rem;color:#fcd34d}' +
+    '.pdxtl-counter-proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin-top:.5rem}' +
+    '.pdxtl-proof-item{border-top:1px solid rgba(255,255,255,.12);padding-top:.5rem;min-width:0;font-size:.8rem}' +
+    '.pdxtl-entrylink{display:inline-block;margin-top:.35rem;color:#d8ccff;font-size:.74rem;text-decoration:underline;text-underline-offset:2px}' +
+    '.pdxtl-more-proof{margin-top:.6rem;font-size:.78rem;color:#cbd5e1}' +
+    '.pdxtl-more-proof>summary{cursor:pointer;padding:.3rem 0;font-weight:600;color:#dbe6f5}' +
+    '.pdxtl-more-proof ul{margin:.35rem 0 0;padding-left:1.1rem;display:grid;gap:.5rem}' +
+    '.pdxtl-dive{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem;padding-top:.65rem;border-top:1px solid rgba(255,255,255,.1)}' +
+    '.pdxtl-dive-link{display:inline-flex;align-items:center;min-height:40px;box-sizing:border-box;padding:.35rem .6rem;border:1px solid rgba(147,197,253,.45);border-radius:.5rem;background:rgba(59,130,246,.1);color:#dbeafe;font-size:.76rem;font-weight:600;text-decoration:none}' +
+    '.pdxtl-dive-link:hover{background:rgba(59,130,246,.22);text-decoration:underline}' +
+    '.pdxtl-landed{outline:2px solid #f5c842!important;outline-offset:2px}' +
+    '@media(max-width:600px){.pdxtl-dialog{padding:.7rem}.pdxtl-flipcard-body{padding:.6rem}.pdxtl-counter-proof{grid-template-columns:minmax(0,1fr)}.pdxtl-topic-go{font-size:0}.pdxtl-topic-go::after{content:"›";font-size:1.2rem}.pdxtl-comparison{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:3px}.pdxtl-reversal-icon{width:30px;height:30px}.pdxtl-position{padding:.5rem}.pdxtl-voice{width:23px;height:21px}.pdxtl-position-top{gap:.2rem}.pdxtl-dive-link{flex:1 1 100%}}' +
+    '@keyframes pdxtl-enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}' +
+    '@media(prefers-reduced-motion:reduce){.pdxtl-fliplist>.pdxtl-flipcard{animation:none}}';
 
   function deepLink() {
     try {
@@ -1606,7 +1903,9 @@
           }
         }, 500);
       }
+      startEvidenceDeepLink();
       window.addEventListener('hashchange', deepLink);
+      window.addEventListener('hashchange', startEvidenceDeepLink);
     } catch (e) {}
   }
 

@@ -481,20 +481,6 @@
     badsoft:  { c: '#fb923c', c2: '#fdba74', bg: 'rgba(251,146,60,.20)', b: 'rgba(251,146,60,.85)' }
   };
 
-  // Crossed swords between the Word and Action counts beside the scale.
-  function swordsSvg() {
-    return '<svg class="pdxv3-swords" viewBox="0 0 32 32" aria-hidden="true" focusable="false">' +
-      '<g stroke-linecap="round" fill="none">' +
-        '<path d="M6 4 L24 24" stroke="#e6eefb" stroke-width="2.6"/>' +
-        '<path d="M26 4 L8 24" stroke="#e6eefb" stroke-width="2.6"/>' +
-        '<path d="M3 21 L11 27" stroke="#e2c477" stroke-width="2.4"/>' +
-        '<path d="M29 21 L21 27" stroke="#e2c477" stroke-width="2.4"/>' +
-        '<path d="M6 25 L4 29" stroke="#c9a24a" stroke-width="3"/>' +
-        '<path d="M26 25 L28 29" stroke="#c9a24a" stroke-width="3"/>' +
-      '</g>' +
-    '</svg>';
-  }
-
   function scaleSvg(pct, wordN, actionN) {
     // The beam tilts with how far the read sits from an even split (level at
     // 50%), capped so the pans stay inside the frame. A higher read lifts the
@@ -506,18 +492,18 @@
         '<path d="M175 78 V160 M140 163 H210" stroke="#e6eefb" stroke-width="5"/>' +
         '<g transform="rotate(' + tilt.toFixed(2) + ' 175 86)">' +
           '<path d="M56 86 H294" stroke="#e6eefb" stroke-width="5"/>' +
-          '<g transform="rotate(' + back + ' 64 86)">' +
+          '<g class="pdxv3-scale-pan" data-pdxv3-jump="pdxsec-stancetree" transform="rotate(' + back + ' 64 86)">' +
             '<path d="M64 86 L26 128 M64 86 L102 128" stroke="#9fb4d4" stroke-width="2"/>' +
-            '<path d="M18 128 H110 Q106 162 64 162 Q22 162 18 128 Z" stroke="#c4b5fd" stroke-width="3.2" fill="#140f2e"/>' +
+            '<path d="M18 128 H110 Q106 162 64 162 Q22 162 18 128 Z" stroke="#c4b5fd" stroke-width="3.2" fill="#140f2e" pointer-events="all"/>' +
             (typeof wordN === 'number'
               ? '<text class="pdxv3-scale-n" x="64" y="146" text-anchor="middle" font-size="22" font-weight="700" font-family="Barlow Condensed, sans-serif" fill="#efe9ff" stroke="none">' + wordN + '</text>' +
                 '<text x="64" y="158" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1.5" font-family="Barlow Condensed, sans-serif" fill="#d8ccff" stroke="none">WORD</text>'
               : '<text x="64" y="149" text-anchor="middle" font-size="19" font-weight="700" letter-spacing="1.5" font-family="Barlow Condensed, sans-serif" fill="#d8ccff" stroke="none">WORD</text>') +
             '<circle cx="64" cy="86" r="4.5" fill="#cbd9ec" stroke="none"/>' +
           '</g>' +
-          '<g transform="rotate(' + back + ' 286 86)">' +
+          '<g class="pdxv3-scale-pan" data-pdxv3-jump="pdxsec-voting" transform="rotate(' + back + ' 286 86)">' +
             '<path d="M286 86 L248 128 M286 86 L324 128" stroke="#9fb4d4" stroke-width="2"/>' +
-            '<path d="M240 128 H332 Q328 162 286 162 Q244 162 240 128 Z" stroke="#93c5fd" stroke-width="3.2" fill="#0a1530"/>' +
+            '<path d="M240 128 H332 Q328 162 286 162 Q244 162 240 128 Z" stroke="#93c5fd" stroke-width="3.2" fill="#0a1530" pointer-events="all"/>' +
             (typeof actionN === 'number'
               ? '<text class="pdxv3-scale-n" x="286" y="146" text-anchor="middle" font-size="22" font-weight="700" font-family="Barlow Condensed, sans-serif" fill="#eaf3ff" stroke="none">' + actionN + '</text>' +
                 '<text x="286" y="158" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1.5" font-family="Barlow Condensed, sans-serif" fill="#cfe3ff" stroke="none">ACTION</text>'
@@ -990,13 +976,15 @@
         '</button>' +
       '</div>' +
       ((window.PDXStanceTimeline && window.PDXStanceTimeline.counterHtml(pid)) ? '<div class="pdxtl-counter-line">' + window.PDXStanceTimeline.counterHtml(pid) + '</div>' : '') +
-      '<div class="pdxv3-vsline" data-pdxv3-vsline="1">' +
-        '<span class="pdxv3-vs-pair" role="img" aria-label="' + esc(tested + ' ' + (tested === 1 ? 'stance' : 'stances') + ' tested vs ' + lensActionN + ' ' + (exH ? (lensActionN === 1 ? 'action' : 'actions') : (lensActionN === 1 ? 'vote' : 'votes'))) + '">' +
-          '<span class="pdxv3-vs-n w"><b>' + tested + '</b><span class="l">Word</span></span>' +
-          '<span class="pdxv3-vs-x">' + swordsSvg() + '<span class="vs">vs</span></span>' +
-          '<span class="pdxv3-vs-n a"><b>' + lensActionN + '</b><span class="l">Action</span></span>' +
-        '</span>' +
-        '<button type="button" class="pdxv3-vs-jump" data-pdxv3-jump="pdxsec-stancetree" aria-label="View stances: jump to the stances breakdown">View stances <span aria-hidden="true">↓</span></button>' +
+      '<div class="pdxv3-vsline" data-pdxv3-vsline="1" role="group" aria-label="Word and Action counts">' +
+        '<button type="button" class="pdxv3-vs-n w" data-pdxv3-jump="pdxsec-stancetree" aria-label="' + esc('Word: ' + tested + ' ' + (tested === 1 ? 'stance' : 'stances') + ' tested — jump to All Issues by Topic') + '">' +
+          '<span class="n"><b>' + tested + '</b><span class="l">Word</span></span>' +
+          '<span class="go">View stances <span aria-hidden="true">↓</span></span>' +
+        '</button>' +
+        '<button type="button" class="pdxv3-vs-n a" data-pdxv3-jump="pdxsec-voting" aria-label="' + esc('Action: ' + lensActionN + ' ' + (exH ? (lensActionN === 1 ? 'action' : 'actions') + ' — open all actions' : (lensActionN === 1 ? 'vote' : 'votes') + ' — open all votes')) + '">' +
+          '<span class="n"><b>' + lensActionN + '</b><span class="l">Action</span></span>' +
+          '<span class="go">' + (exH ? 'View actions' : 'View votes') + ' <span aria-hidden="true">↓</span></span>' +
+        '</button>' +
       '</div>' +
       '<svg class="pdxv3-branch" viewBox="0 0 350 32" aria-hidden="true">' +
         '<path class="w" d="M62 1 V24"/><path class="w" d="M56 18 L62 26 L68 18"/>' +
