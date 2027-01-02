@@ -242,7 +242,7 @@ const FIXTURES = [
   ["ut-sd-7", "stephanie_hollist", "Stephanie Hollist", false],
   ["ut-hd-15", "defay_h15", "Ariel Defay", false],
   ["ut-hd-16", "bob_j_stevenson_ut", "Bob J Stevenson", false],
-  ["ut-cd-2", "maloy", "Celeste Maloy", true],
+  ["ut-cd-2", "bmoore", "Blake Moore", true],
 ];
 for (const [alias, pid, name, join] of FIXTURES) {
   const { M, html } = band1(alias, join);
@@ -371,7 +371,7 @@ const opened = (who, html, label, n, pid, name, alias) => {
   const html = voice({ state: "Utah", city: "Layton", county: "Davis County", district: "2", stateSenateDistrict: "7", stateHouseDistrict: "16" });
   opened("Layton", html, "State House", 16, "bob_j_stevenson_ut", "Bob J Stevenson", "ut-hd-16");
   opened("Layton", html, "State Senate", 7, "stephanie_hollist", "Stephanie Hollist", "ut-sd-7");
-  opened("Layton", html, "U.S. House", 2, "maloy", "Celeste Maloy", "ut-cd-2");
+  opened("Layton", html, "U.S. House", 2, "bmoore", "Blake Moore", "ut-cd-2");
 }
 {
   const html = voice({ state: "Utah", city: "Fillmore", county: "Millard County", district: "4", stateSenateDistrict: "27", stateHouseDistrict: "29" });

@@ -157,7 +157,7 @@ section("2 · the composer, the poll and the residency check, and no offline cop
   // below, and the election-day wave's) are v517's seats, and each is on the
   // composer lists like any other FED_VOICED board.
   eq(FED.filter((b) => b.readOnly).length, 0, "v517: no federal board is read-only");
-  eq(FED.filter((b) => isEveryBoardSeat(b.seat) && !EDAY.has(b.seat)).map((b) => b.seat).join(","), "co-house-1,co-house-2,me-house-1,me-house-2,mi-house-5,mi-house-6,mi-house-9,mi-house-12,mn-house-2,mn-house-5,mn-house-6,ne-house-2", "the read-only federal boards");
+  eq(FED.filter((b) => isEveryBoardSeat(b.seat) && !EDAY.has(b.seat)).map((b) => b.seat).join(","), "co-house-1,co-house-2,co-house-4,me-house-1,me-house-2,mi-house-5,mi-house-6,mi-house-9,mi-house-12,mn-house-2,mn-house-5,mn-house-6,ne-house-2", "the read-only federal boards");
   eq(FED.filter((b) => EDAY.has(b.seat) && !isEveryBoardSeat(b.seat)).length, 0, "every election-day House board was read-only until v517");
   for (const b of FED.filter((x) => x.readOnly)) no(CORE, `"${b.seat}"`, `${b.seat}: a read-only board is on the server's COMPOSER_SEATS`);
   for (const b of FED_VOICED) {
@@ -284,7 +284,7 @@ for (const [alias, pid, name] of FIXTURES) {
   must(typeof M.personLinkHtml === "function" || typeof M.boardForPid === "function", "district-board.js: no person-file door to test");
   const door = (pid) => (typeof M.boardForPid === "function" ? (M.boardForPid(pid) || {}).alias || "" : M.personLinkHtml(pid));
   const maloy = door("maloy");
-  ok(String(maloy).indexOf("ut-cd-2") >= 0, "Maloy's person-file door is still UT-2's");
+  ok(String(maloy).indexOf("ut-cd-3") >= 0, "Maloy's person-file door is now UT-3's");
   for (const b of FED.filter((x) => x.usHouse && x.district <= 4)) {
     no(String(door(w.pdxSeatedMemberFor(`ut-house-${b.district}`))), b.alias,
       `${b.alias}: a Utah member's door never opens another state's district ${b.district}`);
