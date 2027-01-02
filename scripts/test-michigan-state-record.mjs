@@ -42,16 +42,21 @@ await test("roster-seats/michigan.js has 38 Senators and 110 House members (incl
   assert.equal(rosterRows.matt_hall.office, "State House Speaker");
   assert.equal(rosterRows.ranjeev_puri.office, "State House Democratic Leader");
   // Jan. 1, 2027 changeover: Winnie Brinks left the Senate when her term ended
-  // December 31, 2026, so she is no longer a roster-seats row. Her cmp-data row
-  // must read Former with that term end.
+  // December 31, 2026, so she is no longer a roster-seats row. Same pid, she is
+  // now Michigan's Lieutenant Governor and keeps her former Senate office.
   assert.equal(rosterRows.winnie_brinks, undefined, "Winnie Brinks is no longer a seated Michigan row");
   {
     const sb = {};
     sb.window = sb;
     (await import("node:vm")).runInNewContext(fs.readFileSync(path.join(ROOT, "cmp-data.js"), "utf8"), sb);
     const wb = sb.window.CMP_DATA.winnie_brinks;
-    assert.equal(wb.office, "Former State Senate Majority Leader");
-    assert.equal(wb.termEnd, "2026-12-31");
+    assert.equal(wb.office, "Lieutenant Governor");
+    assert.equal(wb.termStart, "2027-01-01");
+    assert.equal(wb.termEnd, undefined);
+    assert.equal(wb.district, undefined);
+    assert.equal(wb.heldOffice, "Former State Senate Majority Leader");
+    assert.equal(wb.heldDistrict, "SD 29");
+    assert.equal(sb.window.CMP_DATA.garlin_gilchrist.office, "Secretary of State");
   }
 });
 
