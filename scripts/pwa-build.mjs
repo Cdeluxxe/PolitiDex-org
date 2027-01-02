@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const SKIP = new Set(["admin.html", "p.html", "sunlight-governance.html"]);
-const HEAD = /<head>\s*<meta charset="UTF-8"\s*\/>\s*<meta name="viewport"[^>]*>/i;
+const HEAD = /<head>\s*<meta charset="UTF-8"\s*\/?>\s*<meta name="viewport"[^>]*>/i;
 
 export function addPwa(root, pages) {
   let changed = 0;

@@ -345,6 +345,12 @@
     link.id = CSS_ID;
     link.rel = 'stylesheet';
     link.href = '/compass-overlay.css';
+    var settled = function () {
+      try { doc.documentElement.setAttribute('data-pdx-compass-css', '1'); } catch (e) {}
+      try { placeDockControls(); } catch (e2) {}
+    };
+    link.addEventListener('load', settled);
+    link.addEventListener('error', settled);
     (doc.head || doc.documentElement).appendChild(link);
   }
 
@@ -447,7 +453,7 @@
         '<p class="pdx-co-set-meter" id="pdx-co-set-meter"></p>' +
         '<p class="pdx-co-set-note">Nothing is saved without your click.</p>' +
         '<div class="pdx-co-set-actions">' +
-          '<button type="button" class="cp-btn" id="pdx-co-clear-chat">Clear local Compass chat history</button>' +
+          '<button type="button" class="cp-btn" id="pdx-co-clear-chat">Clear history</button>' +
           '<button type="button" class="cp-btn cp-btn-danger" id="pdx-co-reset-prefs">Reset saved preferences</button>' +
         '</div>' +
       '</fieldset>' +
@@ -518,8 +524,9 @@
     var clearChat = sec.querySelector('#pdx-co-clear-chat');
     if (clearChat) {
       clearChat.addEventListener('click', function () {
+        try { if (ss()) ss().removeItem(CHAT_KEY); } catch (e) {}
         try { if (ls()) ls().removeItem(CHAT_KEY); } catch (e) {}
-        note('Local Compass chat history cleared.');
+        note('Compass chat history cleared.');
       });
     }
     var resetPrefs = sec.querySelector('#pdx-co-reset-prefs');
@@ -1387,20 +1394,41 @@
     sc.defer = true;
     (doc.head || doc.documentElement).appendChild(sc);
   })();
+  (function loadCompassHistory() {
+    if (root.PDXCompassHistory || typeof doc.createElement !== 'function' || doc.getElementById('pdx-compass-history-js')) return;
+    var sc = doc.createElement('script');
+    sc.id = 'pdx-compass-history-js';
+    sc.src = '/compass-history.js';
+    sc.defer = true;
+    (doc.head || doc.documentElement).appendChild(sc);
+  })();
+  // Chat history lives for the browser session only (sessionStorage): it follows
+  // the visitor from page to page during the visit and is gone when they leave.
+  // Signed-in accounts also keep it server-side (compass-history.js).
+  function chatStore() { try { return root.sessionStorage || null; } catch (e) { return null; } }
+  // Older builds saved this chat in localStorage. Move it into this session
+  // once, then remove it so no chat stays on the device.
+  try {
+    var legacyChat = ls() && ls().getItem(CHAT_KEY);
+    if (legacyChat !== null && legacyChat !== undefined) {
+      if (chatStore() && !chatStore().getItem(CHAT_KEY)) chatStore().setItem(CHAT_KEY, legacyChat);
+      ls().removeItem(CHAT_KEY);
+    }
+  } catch (e) {}
   function saveChat() {
     try {
-      if (!ui || !ui.log || !ls()) return;
+      if (!ui || !ui.log || !chatStore()) return;
       var items = Array.prototype.slice.call(ui.log.children).slice(-40).map(function (d) {
         var role = d.className.replace('pdx-co-msg pdx-co-msg-', '');
         if (role === 'compass pdx-co-msg-ack' && d.getAttribute('data-compass-ack-spoken') === '1') role = 'compass';
         return { role: role, text: d.textContent };
       });
-      ls().setItem(CHAT_KEY, JSON.stringify(items));
+      chatStore().setItem(CHAT_KEY, JSON.stringify(items));
     } catch (e) {}
   }
   function restoreChat() {
     try {
-      var raw = ls() && ls().getItem(CHAT_KEY);
+      var raw = chatStore() && chatStore().getItem(CHAT_KEY);
       if (!raw || !ui || !ui.log || ui.log.children.length) return;
       var items = JSON.parse(raw);
       if (!Array.isArray(items)) return;
@@ -9736,7 +9764,7 @@
   }
   function compassMinimized() { try { return !!(ss() && ss().getItem(MINIMIZED_KEY) === '1'); } catch (e) { return false; } }
   function chatSessionOpen() { try { return !!(ss() && ss().getItem(CHAT_OPEN_KEY) === '1'); } catch (e) { return false; } }
-  function hasSavedChat() { try { var raw = ls() && ls().getItem(CHAT_KEY); var a = raw ? JSON.parse(raw) : null; return Array.isArray(a) && a.length > 0; } catch (e) { return false; } }
+  function hasSavedChat() { try { var raw = ss() && ss().getItem(CHAT_KEY); var a = raw ? JSON.parse(raw) : null; return Array.isArray(a) && a.length > 0; } catch (e) { return false; } }
   function currentPath() { return String((root.location && root.location.pathname) || '/').toLowerCase().replace(/\.html$/, '').replace(/\/+$/, '') || '/'; }
   function savedLocation() { try { var raw = ls() && ls().getItem(LOC_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
   function syncStopButton() {

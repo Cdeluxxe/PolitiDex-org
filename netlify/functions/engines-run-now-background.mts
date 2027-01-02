@@ -20,7 +20,7 @@ export const RUNNERS: Record<string, () => Promise<any>> = {
   "exec-fr": async () => (await import("./exec-fr-cron.mts")).default(),
   floor: async () => (await import("./crec-floor-cron.mts")).default(),
   discovery: async () => (await import("./discover-campaign-sites-cron.mts")).default(),
-  health: async () => (await import("./vr-health-cron.mts")).default(),
+  health: async () => (await import("./vr-health-cron.mts")).runHealth(true),
 };
 
 export async function handle(req: Request, deps: { auth?: any; store?: any; runners?: Record<string, () => Promise<any>>; now?: () => Date; log?: (l: string) => void } = {}): Promise<{ ok: boolean; reason?: string }> {

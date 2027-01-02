@@ -47,6 +47,7 @@
 // re-suggesting the same thing each minute; each is capped too.
 
 import { RELATED_ISSUE_KEYS } from "./related-issue-keys.mjs";
+import { isRunOutage } from "./raw-ingest-hosts.mjs";
 import { foldCampaignPagesRuns } from "./campaign-pages-health.mjs";
 import { isPlausibleNewKey, fitsExistingKey, suggestFit } from "./unplaced-topic.mjs";
 
@@ -268,15 +269,35 @@ export function foldRun(doc, { lines = [], report = {}, now = new Date(), relate
     d.entries.push(e);
     if (!prev) added.push(e);
   }
+  const skipped = (error) => /^host skipped\s*[—-]\s*/i.test(String(error || ""));
+  // Older runs counted pages that were never fetched because another page on
+  // their host failed. Those entries do not represent repeated failed pulls.
+  d.entries = d.entries.filter((e) => !(e.type === "fail" && skipped(e.details?.last_error)));
+  for (const [k, f] of Object.entries(d.fails)) {
+    if (skipped(f?.last_error)) {
+      d.fails[k] = { ...f, count: 0, reported: false };
+    }
+  }
+  const outage = report?.host_health?.outage === true || isRunOutage(Array.isArray(report?.results) ? report.results : []);
   for (const r of Array.isArray(report?.results) ? report.results : []) {
     if (!r?.url) continue;
     const k = r.url;
-    if (r.ok) { if (d.fails[k]) delete d.fails[k]; continue; }
-    const f = d.fails[k] || { count: 0, first_failed_at: ts, reported: false };
+    if (r.ok) {
+      if (d.fails[k]) delete d.fails[k];
+      d.entries = d.entries.filter((e) => !(e.type === "fail" && e.details?.url === k));
+      continue;
+    }
+    if (r.host_skipped || r.error_class === "host_skipped" || skipped(r.error)) continue;
+    if (r.error_class === "local_fd" || outage) continue;
+    const f = { ...(d.fails[k] || { count: 0, first_failed_at: ts, reported: false }) };
     f.count += 1; f.last_failed_at = ts; f.last_error = r.error || "unknown error";
     if (!f.reported && f.count >= failThreshold) {
       f.reported = true;
+      d.entries = d.entries.filter((e) => !(e.type === "fail" && e.details?.url === k));
       push("fail", { url: k, consecutive_failures: f.count, first_failed_at: f.first_failed_at, last_error: f.last_error });
+    } else if (f.reported) {
+      const i = d.entries.findIndex((e) => e.type === "fail" && e.details?.url === k);
+      if (i >= 0) d.entries[i] = { ...d.entries[i], details: { ...d.entries[i].details, consecutive_failures: f.count, last_error: f.last_error } };
     }
     delete d.fails[k]; d.fails[k] = f; // keep most recent last for the cap
   }
@@ -338,7 +359,15 @@ export function isJunkKeyEntry(entry, opts = {}) {
  *  <key>". The hint is added to a COPY for display; the log is never rewritten. */
 export function visibleEntries(doc, { limit = MAX_ENTRIES, type, surnames, peopleIds, vocab, fitVocab } = {}) {
   const list = recentEntries(doc, { limit: MAX_ENTRIES, type });
-  const kept = list.filter((e) => !isJunkKeyEntry(e, { surnames, peopleIds, vocab })).slice(0, Math.max(0, limit));
+  const tracked = doc?.fails && typeof doc.fails === "object" ? doc.fails : null;
+  const evicted = tracked && Object.keys(tracked).length >= MAX_FAILS_TRACKED;
+  const visible = (e) => {
+    if (e?.type !== "fail") return !isJunkKeyEntry(e, { surnames, peopleIds, vocab });
+    if (/^host skipped\s*[—-]\s*/i.test(String(e.details?.last_error || ""))) return false;
+    if (!tracked || evicted || !e.details?.url) return true;
+    return Boolean(tracked[e.details.url]);
+  };
+  const kept = list.filter(visible).slice(0, Math.max(0, limit));
   if (!fitVocab) return kept;
   return kept.map((e) => {
     if (e?.type !== "key" || e.details?.note === SCORER_GAP_NOTE) return e;

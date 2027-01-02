@@ -128,6 +128,25 @@
       '<p class="pdxif-sunlight-n">' + esc(SUNLIGHT_NOTE[k]) + '</p>' +
       '</aside>';
   }
+  function mountInitialTopicNav(k) {
+    if (window.PDXIssueSubtopicTree && window.PDX_ISSUE_SUBTOPIC_DATA) return;
+    var tpl = document.getElementById('pdx-issue-nav');
+    if (!tpl || !tpl.content || tpl.getAttribute('data-key') !== k) return;
+    var head = el(ID_HEAD), title = document.getElementById('pdx-issue-file-title');
+    if (!head || !head.parentNode) return;
+    var nodes = tpl.content.cloneNode(true);
+    ['pdx-issue-subtopic-core', 'pdx-issue-subtopic-strip'].forEach(function (id) {
+      var old = document.getElementById(id);
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+    });
+    var core = nodes.querySelector('#pdx-issue-subtopic-core');
+    var strip = nodes.querySelector('#pdx-issue-subtopic-strip');
+    if (strip) head.parentNode.insertBefore(strip, head.nextSibling);
+    if (core) {
+      if (title && title.parentNode) title.parentNode.insertBefore(core, title);
+      else head.parentNode.insertBefore(core, head);
+    }
+  }
   var _istPromise = null;
   function loadSubtopicTree(k) {
     function run() {
@@ -1571,21 +1590,97 @@
   bindFoldTaps();
   var _howOfficialData = null;
 
+  // Direct topic pages reserve the final position of the combined bill list.
+  // Until the record arrives, phones would otherwise paint a separate bill list
+  // and then replace it with the ledger, moving everything below the letterhead.
+  var _loadingTimer = null, _loadingPoll = null, _loadingKey = '';
+  var _loadingStart = 0, _loadingSawBusy = false, _loadingDone = false, _billsReady = '';
+  function stopTopicLoadingTimers() {
+    if (_loadingTimer) clearTimeout(_loadingTimer);
+    if (_loadingPoll) clearInterval(_loadingPoll);
+    _loadingTimer = null;
+    _loadingPoll = null;
+  }
+  function resetTopicLoading() {
+    stopTopicLoadingTimers();
+    _loadingKey = '';
+    _billsReady = '';
+  }
+  function syncTopicLoading(k) {
+    var overlay = el(ID);
+    if (!overlay || !overlay.setAttribute) return;
+    var direct = false;
+    try { direct = /^\/i\/[^/]+\/?$/.test(location.pathname); } catch (e) {}
+    if (!direct) { resetTopicLoading(); overlay.removeAttribute('data-pdx-loading'); return; }
+    if (_loadingKey !== k) {
+      stopTopicLoadingTimers();
+      _loadingKey = k;
+      _loadingStart = Date.now();
+      _loadingSawBusy = false;
+      _loadingDone = false;
+      _loadingTimer = setTimeout(function () {
+        _loadingTimer = null;
+        _loadingDone = true;
+        stopTopicLoadingTimers();
+        var o = el(ID);
+        if (o) o.removeAttribute('data-pdx-loading');
+      }, 15000);
+      _loadingPoll = setInterval(function () {
+        if (!_open || _key !== _loadingKey) { stopTopicLoadingTimers(); return; }
+        try { syncTopicLoading(_key); } catch (e2) {}
+      }, 500);
+    }
+    var pending = false;
+    try {
+      if (!_loadingDone) {
+        var c = census(k);
+        var led = el(ID_LEDGER), bills = el(ID_TOPIC_BILLS);
+        var hasMeasures = !!(led && led.querySelector('section.d1-led-meas ul.d1-led-bills'));
+        var busy = reading(c);
+        if (busy) _loadingSawBusy = true;
+        pending = busy;
+        // The first paint can precede the start of the read itself.
+        if (!pending && !_loadingSawBusy && !hasMeasures && (!c || (!c.people && !c.measures)) &&
+            Date.now() - _loadingStart < 2000) pending = true;
+        // The ledger can arrive before the separate bill list. Keep the combined
+        // position until that list has arrived and the two have been merged.
+        if (!pending && hasMeasures && bills && !bills.hidden && _billsReady !== k &&
+            !bills.querySelector('.pdxif-topics')) pending = true;
+      }
+    } catch (e3) { pending = false; }
+    if (pending) overlay.setAttribute('data-pdx-loading', '1');
+    else {
+      _loadingDone = true;
+      stopTopicLoadingTimers();
+      overlay.removeAttribute('data-pdx-loading');
+    }
+  }
+
   function paintTopicBills(key) {
     var host = el(ID_TOPIC_BILLS);
     if (!host) return;
     var k = String(key || '');
-    try { host.hidden = !k; } catch (e) {}
+    if (host.hidden && host.getAttribute('data-pdx-unified') === k) {
+      try { unifyBillLists(k); } catch (e0) { host.hidden = !k; }
+    } else {
+      try { host.hidden = !k; } catch (e) {}
+    }
     if (!k) { try { host.innerHTML = ''; } catch (e2) {} return; }
     loadBillSearch(function (rows) {
       if (_key && k !== _key) return;
       loadHowOfficial(function (official) {
         if (_key && k !== _key) return;
-        try { host.innerHTML = topicBillsHtml(k, rows, official); } catch (e) { return; }
+        try { host.innerHTML = topicBillsHtml(k, rows, official); } catch (e) {
+          _billsReady = k;
+          try { syncTopicLoading(k); } catch (e6s) {}
+          return;
+        }
+        _billsReady = k;
         try { host.hidden = false; } catch (e2) {}
         _howOfficialData = official || _howOfficialData;
         fillBillHow(host, k);
         try { unifyBillLists(k); } catch (e3) {}
+        try { syncTopicLoading(k); } catch (e4s) {}
         // The plain lines and the official timeline can land after this paint;
         // run the merge again once they have, so added bills get their line.
         if (!official) loadHowOfficial(function (o2) {
@@ -1766,6 +1861,8 @@
 
     _key = k;
     _open = true;
+    try { mountInitialTopicNav(k); } catch (e) {}
+    try { syncTopicLoading(k); } catch (e) {}
     try { overlay.hidden = false; } catch (e) {}
     try { overlay.setAttribute('aria-hidden', 'false'); } catch (e) {}
     try {
@@ -1904,6 +2001,7 @@
     if (headHost) { try { headHost.innerHTML = headHtml(_key); } catch (e) {} }
     paintTopicBills(_key);
     paintSunlight(_key);
+    try { syncTopicLoading(_key); } catch (e) {}
     if (scroller && prevScroll > 0) {
       try { scroller.scrollTop = prevScroll; } catch (eS) {}
       if (typeof requestAnimationFrame === 'function') {
@@ -1944,6 +2042,7 @@
     if (sunlightHost) { try { sunlightHost.innerHTML = ''; sunlightHost.hidden = true; } catch (e) {} }
     _key = '';
     _open = false;
+    resetTopicLoading();
     unwatchModal();
     try { document.body.style.overflow = ''; } catch (e) {}
     if (!opts.keepAddress) {

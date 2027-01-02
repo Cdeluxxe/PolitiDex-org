@@ -106,7 +106,7 @@ eq(usHouse, 4, "four congressional boards ride the fallback, all Utah's");
 {
   const P = R("person.html");
   const sm = P.indexOf('<script defer src="/seated-member.js"></script>');
-  const db = P.indexOf('<script defer src="/district-board.js"></script>');
+  const db = P.indexOf('<script defer src="/district-board-links.js"></script>');
   ok(sm > 0 && db > sm, "person.html loads seated-member.js ahead of district-board.js");
   ok(!/src="\/voter-hub-location\.js"/.test(P), "person.html does not load voter-hub-location.js");
 }

@@ -2545,6 +2545,7 @@
   <url><loc>https://politidex.fyi/i/congress_oversight</loc></url>
   <url><loc>https://politidex.fyi/i/congress_pay</loc></url>
   <url><loc>https://politidex.fyi/i/contraception_access</loc></url>
+  <url><loc>https://politidex.fyi/i/corporate_bailouts</loc></url>
   <url><loc>https://politidex.fyi/i/corporate_tax_rate</loc></url>
   <url><loc>https://politidex.fyi/i/cost_living</loc></url>
   <url><loc>https://politidex.fyi/i/counter_extremism</loc></url>
@@ -2577,6 +2578,7 @@
   <url><loc>https://politidex.fyi/i/edu_balance</loc></url>
   <url><loc>https://politidex.fyi/i/edu_college_cost</loc></url>
   <url><loc>https://politidex.fyi/i/edu_parental</loc></url>
+  <url><loc>https://politidex.fyi/i/education_dept</loc></url>
   <url><loc>https://politidex.fyi/i/election_integrity</loc></url>
   <url><loc>https://politidex.fyi/i/election_security</loc></url>
   <url><loc>https://politidex.fyi/i/electoral_college</loc></url>
@@ -2956,4 +2958,108 @@
   <url><loc>https://politidex.fyi/align</loc></url>
   <url><loc>https://politidex.fyi/find</loc></url>
   <url><loc>https://politidex.fyi/reps</loc></url>
+  <url><loc>https://politidex.fyi/does-my-senator-vote-the-way-they-talk</loc></url>
+  <url><loc>https://politidex.fyi/does-my-representative-vote-the-way-they-talk</loc></url>
+  <url><loc>https://politidex.fyi/compare</loc></url>
+  <url><loc>https://politidex.fyi/compare/katie-britt-vs-tommy-tuberville</loc></url>
+  <url><loc>https://politidex.fyi/compare/dan-sullivan-vs-lisa-murkowski</loc></url>
+  <url><loc>https://politidex.fyi/compare/mark-kelly-vs-ruben-gallego</loc></url>
+  <url><loc>https://politidex.fyi/compare/john-boozman-vs-tom-cotton</loc></url>
+  <url><loc>https://politidex.fyi/compare/adam-schiff-vs-alex-padilla</loc></url>
+  <url><loc>https://politidex.fyi/compare/john-hickenlooper-vs-michael-bennet</loc></url>
+  <url><loc>https://politidex.fyi/compare/chris-murphy-vs-richard-blumenthal</loc></url>
+  <url><loc>https://politidex.fyi/compare/chris-coons-vs-lisa-blunt-rochester</loc></url>
+  <url><loc>https://politidex.fyi/compare/ashley-moody-vs-rick-scott</loc></url>
+  <url><loc>https://politidex.fyi/compare/jon-ossoff-vs-raphael-warnock</loc></url>
+  <url><loc>https://politidex.fyi/compare/brian-schatz-vs-mazie-hirono</loc></url>
+  <url><loc>https://politidex.fyi/compare/jim-risch-vs-mike-crapo</loc></url>
+  <url><loc>https://politidex.fyi/compare/dick-durbin-vs-tammy-duckworth</loc></url>
+  <url><loc>https://politidex.fyi/compare/jim-banks-vs-todd-young</loc></url>
+  <url><loc>https://politidex.fyi/compare/chuck-grassley-vs-joni-ernst</loc></url>
+  <url><loc>https://politidex.fyi/compare/jerry-moran-vs-roger-marshall</loc></url>
+  <url><loc>https://politidex.fyi/compare/mitch-mcconnell-vs-rand-paul</loc></url>
+  <url><loc>https://politidex.fyi/compare/bill-cassidy-vs-john-kennedy</loc></url>
+  <url><loc>https://politidex.fyi/compare/angus-king-vs-susan-collins</loc></url>
+  <url><loc>https://politidex.fyi/compare/angela-alsobrooks-vs-chris-van-hollen</loc></url>
+  <url><loc>https://politidex.fyi/compare/ed-markey-vs-elizabeth-warren</loc></url>
+  <url><loc>https://politidex.fyi/compare/elissa-slotkin-vs-gary-peters</loc></url>
+  <url><loc>https://politidex.fyi/compare/amy-klobuchar-vs-tina-smith</loc></url>
+  <url><loc>https://politidex.fyi/compare/eric-schmitt-vs-josh-hawley</loc></url>
+  <url><loc>https://politidex.fyi/compare/steve-daines-vs-tim-sheehy</loc></url>
+  <url><loc>https://politidex.fyi/compare/deb-fischer-vs-pete-ricketts</loc></url>
+  <url><loc>https://politidex.fyi/compare/catherine-cortez-masto-vs-jacky-rosen</loc></url>
+  <url><loc>https://politidex.fyi/compare/jeanne-shaheen-vs-maggie-hassan</loc></url>
+  <url><loc>https://politidex.fyi/compare/andy-kim-vs-cory-booker</loc></url>
+  <url><loc>https://politidex.fyi/compare/ben-ray-lujan-vs-martin-heinrich</loc></url>
+  <url><loc>https://politidex.fyi/compare/chuck-schumer-vs-kirsten-gillibrand</loc></url>
+  <url><loc>https://politidex.fyi/compare/ted-budd-vs-thom-tillis</loc></url>
+  <url><loc>https://politidex.fyi/compare/john-hoeven-vs-kevin-cramer</loc></url>
+  <url><loc>https://politidex.fyi/compare/james-lankford-vs-kevin-hern</loc></url>
+  <url><loc>https://politidex.fyi/compare/jeff-merkley-vs-ron-wyden</loc></url>
+  <url><loc>https://politidex.fyi/compare/dave-mccormick-vs-john-fetterman</loc></url>
+  <url><loc>https://politidex.fyi/compare/jack-reed-vs-sheldon-whitehouse</loc></url>
+  <url><loc>https://politidex.fyi/compare/john-thune-vs-mike-rounds</loc></url>
+  <url><loc>https://politidex.fyi/compare/bill-hagerty-vs-marsha-blackburn</loc></url>
+  <url><loc>https://politidex.fyi/compare/john-cornyn-vs-ted-cruz</loc></url>
+  <url><loc>https://politidex.fyi/compare/john-curtis-vs-mike-lee</loc></url>
+  <url><loc>https://politidex.fyi/compare/bernie-sanders-vs-peter-welch</loc></url>
+  <url><loc>https://politidex.fyi/compare/mark-warner-vs-tim-kaine</loc></url>
+  <url><loc>https://politidex.fyi/compare/maria-cantwell-vs-patty-murray</loc></url>
+  <url><loc>https://politidex.fyi/compare/jim-justice-vs-shelley-moore-capito</loc></url>
+  <url><loc>https://politidex.fyi/compare/ron-johnson-vs-tammy-baldwin</loc></url>
+  <url><loc>https://politidex.fyi/compare/cynthia-lummis-vs-john-barrasso</loc></url>
+  <url><loc>https://politidex.fyi/compare/donald-trump-vs-jon-ossoff</loc></url>
+  <url><loc>https://politidex.fyi/compare/jon-ossoff-vs-john-kennedy</loc></url>
+  <url><loc>https://politidex.fyi/compare/haley-stevens-vs-byron-donalds</loc></url>
+  <url><loc>https://politidex.fyi/compare/ilhan-omar-vs-byron-donalds</loc></url>
+  <url><loc>https://politidex.fyi/compare/alexandria-ocasio-cortez-vs-byron-donalds</loc></url>
+  <url><loc>https://politidex.fyi/compare/hakeem-jeffries-vs-byron-donalds</loc></url>
+  <url><loc>https://politidex.fyi/compare/chuck-schumer-vs-john-kennedy</loc></url>
+  <url><loc>https://politidex.fyi/compare/marco-rubio-vs-jon-ossoff</loc></url>
+  <url><loc>https://politidex.fyi/compare/chris-van-hollen-vs-john-kennedy</loc></url>
+  <url><loc>https://politidex.fyi/compare/gavin-newsom-vs-donald-trump</loc></url>
+  <url><loc>https://politidex.fyi/compare/thomas-massie-vs-haley-stevens</loc></url>
+  <url><loc>https://politidex.fyi/compare/barry-moore-vs-shomari-figures</loc></url>
+  <url><loc>https://politidex.fyi/compare/abraham-j-hamadeh-vs-adelita-s-grijalva</loc></url>
+  <url><loc>https://politidex.fyi/compare/bruce-westerman-vs-french-hill</loc></url>
+  <url><loc>https://politidex.fyi/compare/adam-gray-vs-david-g-valadao</loc></url>
+  <url><loc>https://politidex.fyi/compare/brittany-pettersen-vs-gabe-evans</loc></url>
+  <url><loc>https://politidex.fyi/compare/jahana-hayes-vs-jim-himes</loc></url>
+  <url><loc>https://politidex.fyi/compare/byron-donalds-vs-darren-soto</loc></url>
+  <url><loc>https://politidex.fyi/compare/austin-scott-vs-lucy-mcbath</loc></url>
+  <url><loc>https://politidex.fyi/compare/ed-case-vs-jill-n-tokuda</loc></url>
+  <url><loc>https://politidex.fyi/compare/bill-foster-vs-darin-lahood</loc></url>
+  <url><loc>https://politidex.fyi/compare/erin-houchin-vs-james-r-baird</loc></url>
+  <url><loc>https://politidex.fyi/compare/mariannette-miller-meeks-vs-randy-feenstra</loc></url>
+  <url><loc>https://politidex.fyi/compare/derek-schmidt-vs-sharice-davids</loc></url>
+  <url><loc>https://politidex.fyi/compare/thomas-massie-vs-andy-barr</loc></url>
+  <url><loc>https://politidex.fyi/compare/clay-higgins-vs-troy-a-carter</loc></url>
+  <url><loc>https://politidex.fyi/compare/chellie-pingree-vs-jared-golden</loc></url>
+  <url><loc>https://politidex.fyi/compare/andy-harris-vs-april-mcclain-delaney</loc></url>
+  <url><loc>https://politidex.fyi/compare/ayanna-pressley-vs-jake-auchincloss</loc></url>
+  <url><loc>https://politidex.fyi/compare/haley-stevens-vs-bill-huizenga</loc></url>
+  <url><loc>https://politidex.fyi/compare/ilhan-omar-vs-brad-finstad</loc></url>
+  <url><loc>https://politidex.fyi/compare/bennie-thompson-vs-michael-guest</loc></url>
+  <url><loc>https://politidex.fyi/compare/ann-wagner-vs-emanuel-cleaver</loc></url>
+  <url><loc>https://politidex.fyi/compare/ryan-k-zinke-vs-troy-downing</loc></url>
+  <url><loc>https://politidex.fyi/compare/don-bacon-vs-mike-flood</loc></url>
+  <url><loc>https://politidex.fyi/compare/dina-titus-vs-mark-e-amodei</loc></url>
+  <url><loc>https://politidex.fyi/compare/chris-pappas-vs-maggie-goodlander</loc></url>
+  <url><loc>https://politidex.fyi/compare/bonnie-watson-coleman-vs-christopher-h-smith</loc></url>
+  <url><loc>https://politidex.fyi/compare/alexandria-ocasio-cortez-vs-andrew-garbarino</loc></url>
+  <url><loc>https://politidex.fyi/compare/alma-s-adams-vs-brad-knott</loc></url>
+  <url><loc>https://politidex.fyi/compare/david-j-taylor-vs-emilia-strong-sykes</loc></url>
+  <url><loc>https://politidex.fyi/compare/frank-lucas-vs-josh-brecheen</loc></url>
+  <url><loc>https://politidex.fyi/compare/andrea-salinas-vs-cliff-bentz</loc></url>
+  <url><loc>https://politidex.fyi/compare/brendan-boyle-vs-brian-fitzpatrick</loc></url>
+  <url><loc>https://politidex.fyi/compare/gabe-amo-vs-seth-magaziner</loc></url>
+  <url><loc>https://politidex.fyi/compare/jim-clyburn-vs-joe-wilson</loc></url>
+  <url><loc>https://politidex.fyi/compare/andrew-ogles-vs-steve-cohen</loc></url>
+  <url><loc>https://politidex.fyi/compare/august-pfluger-vs-christian-d-menefee</loc></url>
+  <url><loc>https://politidex.fyi/compare/blake-moore-vs-burgess-owens</loc></url>
+  <url><loc>https://politidex.fyi/compare/bobby-scott-vs-h-morgan-griffith</loc></url>
+  <url><loc>https://politidex.fyi/compare/adam-smith-vs-dan-newhouse</loc></url>
+  <url><loc>https://politidex.fyi/compare/carol-d-miller-vs-riley-m-moore</loc></url>
+  <url><loc>https://politidex.fyi/compare/bryan-steil-vs-gwen-moore</loc></url>
+  <url><loc>https://politidex.fyi/compare/spencer-cox-vs-gavin-newsom</loc></url>
 </urlset>

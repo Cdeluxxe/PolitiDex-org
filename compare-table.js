@@ -1100,6 +1100,12 @@
     // Broken / Pending) is gone: promises were folded into ⚖️ Word vs Action in
     // #1488 and the profile stopped showing that ledger. What is left below is plain
     // office and status facts.
+    promiseBlock += row('💰 Money vs. Votes', pids.map(pid => {
+      if (window.PDXMoneyVotes && typeof window.PDXMoneyVotes.compareCellHtml === 'function') {
+        return window.PDXMoneyVotes.compareCellHtml(pid);
+      }
+      return '<div class="pdxmvv-cmp-cell" data-pdxmvv-cmp-pid="' + String(pid).replace(/[^a-z0-9_]/gi, '') + '"><span class="pdxmvv-cmp-sub">Not enough data yet</span></div>';
+    }), '');
     promiseBlock += sectionRow('🏛️ Office &amp; status');
     // `_psVals` is a HAS-A-CLOSED-LEDGER flag, not a figure. Nothing prints it. It
     // survives because the ordering logic (`thinLineup`) needs to know which picks
