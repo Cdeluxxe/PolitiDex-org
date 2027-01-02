@@ -5199,13 +5199,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  },
  // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
  // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
+ // == Jan. 1, 2027 statewide executive changeover (incoming Lieutenant Governor, Michigan) ==
+ // Winnie Brinks was sworn in on Jan. 1, 2027 as Michigan's Lieutenant Governor (michigan.gov/benson),
+ // succeeding Garlin Gilchrist II, now Secretary of State (Mich. Const. art. XI § 2: noon on Jan. 1).
+ // One pid; her Michigan Senate SD 29 record (Former State Senate Majority Leader through 2026-12-31),
+ // score, stances and votes are kept. Abbie Groff-Blaszak holds SD 29 from Jan. 1, 2027.
  "winnie_brinks": {
   "name": "Winnie Brinks",
   "photo": "https://www.senate.michigan.gov/media/5jqbbfz3/brinks.png?v=1dbd6c3cf22e920",
-  "office": "Former State Senate Majority Leader",
+  "office": "Lieutenant Governor",
   "state": "Michigan",
-  "district": "SD 29",
+  "heldOffice": "Former State Senate Majority Leader",
+  "heldDistrict": "SD 29",
   "party": "D",
+  "termStart": "2027-01-01",
   "score": 54,
   "kept": 0,
   "broken": 0,
@@ -5216,8 +5223,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Gun Safety",
    "Labor",
    "Clean Energy"
-  ],
-  "termEnd": "2026-12-31"
+  ]
  },
  "don_harmon": {
   "name": "Don Harmon",
@@ -80059,7 +80065,7 @@ window.CMP_CANDIDACIES = {
  // LA U.S. Senate · Republican
  "julia_letlow": { "office": "U.S. Senate Candidate", "state": "Louisiana", "partyFiled": "Republican", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // MI Lieutenant Governor · Democratic Party
- "winnie_brinks": { "office": "Lieutenant Governor Candidate", "state": "Michigan", "partyFiled": "Democratic Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
+ "winnie_brinks": { "office": "Lieutenant Governor Candidate", "state": "Michigan", "partyFiled": "Democratic Party", "candidacyStatus": "won", "nextElection": "2026-11-03" }, // seated Jan. 1, 2027
  // MI Lieutenant Governor · Republican Party
  "jay_deboyer": { "office": "Lieutenant Governor Candidate", "state": "Michigan", "partyFiled": "Republican Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // MI Secretary of State · Democratic Party
