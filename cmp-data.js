@@ -82353,9 +82353,9 @@ window.CMP_CANDIDACIES = {
  // AK Governor · Registered Republican
  "treg_taylor": { "office": "Governor Candidate", "state": "Alaska", "partyFiled": "Registered Republican", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // CA-1 · Democratic
- "mike_mcguire": { "office": "U.S. House Candidate (CA-1)", "state": "California", "district": "1", "partyFiled": "Democratic", "candidacyStatus": "active", "nextElection": "2026-11-03" },
+ "mike_mcguire": { "office": "U.S. House Candidate (CA-1)", "state": "California", "district": "1", "partyFiled": "Democratic", "candidacyStatus": "won", "nextElection": "2026-11-03" }, // seated Jan. 3, 2027
  // CA-11 · Democratic
- "wiener_ca": { "office": "U.S. House Candidate (CA-11)", "state": "California", "district": "11", "partyFiled": "Democratic", "candidacyStatus": "active", "nextElection": "2026-11-03" },
+ "wiener_ca": { "office": "U.S. House Candidate (CA-11)", "state": "California", "district": "11", "partyFiled": "Democratic", "candidacyStatus": "won", "nextElection": "2026-11-03" }, // seated Jan. 3, 2027
  // CO Attorney General · Democratic Party
  "jena_griswold": { "office": "Attorney General Candidate", "state": "Colorado", "partyFiled": "Democratic Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // CO Governor · Democratic Party
@@ -82367,9 +82367,9 @@ window.CMP_CANDIDACIES = {
  // IA U.S. Senate · Republican
  "ashley_hinson": { "office": "U.S. Senate Candidate", "state": "Iowa", "partyFiled": "Republican", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // KY U.S. Senate · Republican Party
- "andy_barr": { "office": "U.S. Senate Candidate", "state": "Kentucky", "partyFiled": "Republican Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
+ "andy_barr": { "office": "U.S. Senate Candidate", "state": "Kentucky", "partyFiled": "Republican Party", "candidacyStatus": "won", "nextElection": "2026-11-03" }, // seated Jan. 3, 2027
  // LA U.S. Senate · Republican
- "julia_letlow": { "office": "U.S. Senate Candidate", "state": "Louisiana", "partyFiled": "Republican", "candidacyStatus": "active", "nextElection": "2026-11-03" },
+ "julia_letlow": { "office": "U.S. Senate Candidate", "state": "Louisiana", "partyFiled": "Republican", "candidacyStatus": "won", "nextElection": "2026-11-03" }, // seated Jan. 3, 2027
  // MI Lieutenant Governor · Democratic Party
  "winnie_brinks": { "office": "Lieutenant Governor Candidate", "state": "Michigan", "partyFiled": "Democratic Party", "candidacyStatus": "won", "nextElection": "2026-11-03" }, // seated Jan. 1, 2027
  // MI Lieutenant Governor · Republican Party
@@ -82379,11 +82379,11 @@ window.CMP_CANDIDACIES = {
  // MI Governor · Democratic Party
  "jocelyn_benson": { "office": "Governor Candidate", "state": "Michigan", "partyFiled": "Democratic Party", "candidacyStatus": "won", "nextElection": "2026-11-03" }, // seated Jan. 1, 2027
  // MI-11 · Democratic Party
- "jeremy_moss": { "office": "U.S. House Candidate (MI-11)", "state": "Michigan", "district": "11", "partyFiled": "Democratic Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
+ "jeremy_moss": { "office": "U.S. House Candidate (MI-11)", "state": "Michigan", "district": "11", "partyFiled": "Democratic Party", "candidacyStatus": "won", "nextElection": "2026-11-03" }, // seated Jan. 3, 2027
  // MI Governor · Republican Party
  "john_james": { "office": "Governor Candidate", "state": "Michigan", "partyFiled": "Republican Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // MN U.S. Senate · Democratic-Farmer-Labor
- "peggy_flanagan": { "office": "U.S. Senate Candidate", "state": "Minnesota", "partyFiled": "Democratic-Farmer-Labor", "candidacyStatus": "active", "nextElection": "2026-11-03" },
+ "peggy_flanagan": { "office": "U.S. Senate Candidate", "state": "Minnesota", "partyFiled": "Democratic-Farmer-Labor", "candidacyStatus": "won", "nextElection": "2026-11-03" }, // seated Jan. 3, 2027
  // MN Governor · Democratic-Farmer-Labor
  "klobuchar": { "office": "Governor Candidate", "state": "Minnesota", "partyFiled": "Democratic-Farmer-Labor", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // MN Governor · Republican
@@ -82397,7 +82397,7 @@ window.CMP_CANDIDACIES = {
  // SC Governor · Republican
  "alan_wilson": { "office": "Governor Candidate", "state": "South Carolina", "partyFiled": "Republican", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // SD-AL · REP
- "marty_jackley": { "office": "U.S. House Candidate (SD-AL)", "state": "South Dakota", "district": "1", "partyFiled": "REP", "candidacyStatus": "active", "nextElection": "2026-11-03" },
+ "marty_jackley": { "office": "U.S. House Candidate (SD-AL)", "state": "South Dakota", "district": "1", "partyFiled": "REP", "candidacyStatus": "won", "nextElection": "2026-11-03" }, // seated Jan. 3, 2027
  // TN Governor · Republican
  "blackburn": { "office": "Governor Candidate", "state": "Tennessee", "partyFiled": "Republican", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // TX U.S. Senate · Republican
@@ -82407,7 +82407,7 @@ window.CMP_CANDIDACIES = {
  // WI Governor · Republican
  "thomas_tiffany": { "office": "Governor Candidate", "state": "Wisconsin", "partyFiled": "Republican", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // WY U.S. Senate · Republican
- "harriet_hageman": { "office": "U.S. Senate Candidate", "state": "Wyoming", "partyFiled": "Republican", "candidacyStatus": "active", "nextElection": "2026-11-03" },
+ "harriet_hageman": { "office": "U.S. Senate Candidate", "state": "Wyoming", "partyFiled": "Republican", "candidacyStatus": "won", "nextElection": "2026-11-03" }, // seated Jan. 3, 2027
  // ── Sitting Mississippi, Michigan, Tennessee and Vermont legislators who are
  // 2026 nominees for a DIFFERENT office. Each key is the member's own roster row.
  // The first seven were on the roster only as their federal or statewide
@@ -82418,13 +82418,13 @@ window.CMP_CANDIDACIES = {
  // MS-4 · Democratic
  "jeffrey_hulum": { "office": "U.S. House Candidate (MS-4)", "state": "Mississippi", "district": "4", "partyFiled": "Democratic", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // MI-4 · Democratic Party
- "sean_mccann": { "office": "U.S. House Candidate (MI-4)", "state": "Michigan", "district": "4", "partyFiled": "Democratic Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
+ "sean_mccann": { "office": "U.S. House Candidate (MI-4)", "state": "Michigan", "district": "4", "partyFiled": "Democratic Party", "candidacyStatus": "won", "nextElection": "2026-11-03" }, // seated Jan. 3, 2027
  // MI-13 · Democratic Party
- "donavan_mckinney": { "office": "U.S. House Candidate (MI-13)", "state": "Michigan", "district": "13", "partyFiled": "Democratic Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
+ "donavan_mckinney": { "office": "U.S. House Candidate (MI-13)", "state": "Michigan", "district": "13", "partyFiled": "Democratic Party", "candidacyStatus": "won", "nextElection": "2026-11-03" }, // seated Jan. 3, 2027
  // TN-9 · Republican
- "brent_taylor": { "office": "U.S. House Candidate (TN-9)", "state": "Tennessee", "district": "9", "partyFiled": "Republican", "candidacyStatus": "active", "nextElection": "2026-11-03" },
+ "brent_taylor": { "office": "U.S. House Candidate (TN-9)", "state": "Tennessee", "district": "9", "partyFiled": "Republican", "candidacyStatus": "won", "nextElection": "2026-11-03" }, // seated Jan. 3, 2027
  // TN-6 · Republican
- "johnny_garrett": { "office": "U.S. House Candidate (TN-6)", "state": "Tennessee", "district": "6", "partyFiled": "Republican", "candidacyStatus": "active", "nextElection": "2026-11-03" },
+ "johnny_garrett": { "office": "U.S. House Candidate (TN-6)", "state": "Tennessee", "district": "6", "partyFiled": "Republican", "candidacyStatus": "won", "nextElection": "2026-11-03" }, // seated Jan. 3, 2027
  // TN-9 · Democratic
  "justin_pearson": { "office": "U.S. House Candidate (TN-9)", "state": "Tennessee", "district": "9", "partyFiled": "Democratic", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // VT State Senate District Chittenden North · REPUBLICAN
@@ -82517,7 +82517,7 @@ window.CMP_CANDIDACIES = {
  // lists (db/roster-cross-office-candidacies-2026-nov.json is the record). Each
  // row above is untouched.
  // AL U.S. Senate · Republican
- "barry_moore": { "office": "U.S. Senate Candidate", "state": "Alabama", "partyFiled": "Republican", "candidacyStatus": "active", "nextElection": "2026-11-03" },
+ "barry_moore": { "office": "U.S. Senate Candidate", "state": "Alabama", "partyFiled": "Republican", "candidacyStatus": "won", "nextElection": "2026-11-03" }, // seated Jan. 3, 2027
  // AL Governor · Republican
  "tommy_tuberville": { "office": "Governor Candidate", "state": "Alabama", "partyFiled": "Republican", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // AZ Governor · REP
@@ -82527,11 +82527,11 @@ window.CMP_CANDIDACIES = {
  // KS Governor · Republican
  "ty_masterson": { "office": "Governor Candidate", "state": "Kansas", "partyFiled": "Republican", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // NH U.S. Senate · Democratic
- "chris_pappas": { "office": "U.S. Senate Candidate", "state": "New Hampshire", "partyFiled": "Democratic", "candidacyStatus": "active", "nextElection": "2026-11-03" },
+ "chris_pappas": { "office": "U.S. Senate Candidate", "state": "New Hampshire", "partyFiled": "Democratic", "candidacyStatus": "won", "nextElection": "2026-11-03" }, // seated Jan. 3, 2027
  // OH Lieutenant Governor · Republican
  "rob_mccolley": { "office": "Lieutenant Governor Candidate", "state": "Ohio", "partyFiled": "Republican", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // OH Secretary of State · Democratic
  "russo_oh": { "office": "Secretary of State Candidate", "state": "Ohio", "partyFiled": "Democratic", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // PA-3 · DEMOCRATIC
- "rabb_pa": { "office": "U.S. House Candidate (PA-3)", "state": "Pennsylvania", "district": "3", "partyFiled": "DEMOCRATIC", "candidacyStatus": "active", "nextElection": "2026-11-03" },
+ "rabb_pa": { "office": "U.S. House Candidate (PA-3)", "state": "Pennsylvania", "district": "3", "partyFiled": "DEMOCRATIC", "candidacyStatus": "won", "nextElection": "2026-11-03" }, // seated Jan. 3, 2027
 };

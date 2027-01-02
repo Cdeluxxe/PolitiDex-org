@@ -89,7 +89,15 @@ ok(REC.rows.every((r) => DECLARED_CANDIDACIES.pids.indexOf(r.pid) >= 0), "every 
 // with termEnd 2026-12-31. The November record still lists them, so a Former row
 // whose legislative term ended on that date still counts here.
 const leftAtChangeover = (row) => /^Former /.test(row.office) && row.termEnd === "2026-12-31";
-const expected = NOV.held.filter((h) => SIX.includes(h.state) && RO[h.pid] && !RO[h.pid].candidate && (!/^Former /.test(RO[h.pid].office) || leftAtChangeover(RO[h.pid])) && heldKind(String(RO[h.pid].office).replace(/^Former /, "")) !== seekKind(h.office));
+// Jan. 3, 2027: the 120th Congress began. Members who won the congressional seat
+// they sought now hold it; members who left Congress are Former. The November
+// record is still checked against the office each of them held on election day.
+const jan3Left = (row) => !!row && /^Former /.test(row.office) && row.termEnd === "2027-01-03";
+const jan3Winner = (pid) => {
+  const r = REC.rows.find((x) => x.pid === pid), row = RO[pid];
+  return !!r && !!row && row.termStart === "2027-01-03" && !/^Former /.test(row.office) && heldKind(row.office) === seekKind(r.office);
+};
+const expected = NOV.held.filter((h) => SIX.includes(h.state) && RO[h.pid] && !RO[h.pid].candidate && (!/^Former /.test(RO[h.pid].office) || leftAtChangeover(RO[h.pid]) || jan3Left(RO[h.pid])) && heldKind(jan3Winner(h.pid) ? REC.rows.find((r) => r.pid === h.pid).holds : String(RO[h.pid].office).replace(/^Former /, "")) !== seekKind(h.office));
 eq(REC.rows.map((r) => r.pid).sort().join(","), expected.map((h) => h.pid).sort().join(","), "the record is every sitting `held` member seeking a different office, and nobody else");
 for (const pid of ["barry_moore", "tommy_tuberville", "andy_biggs", "chris_pappas"]) ok(REC.rows.some((r) => r.pid === pid), `${pid}: in the record`);
 for (const r of REC.rows) {
@@ -105,10 +113,10 @@ for (const r of REC.rows) {
   eq(c.partyFiled, h.partyAsFiled, `${r.pid}: the party exactly as on the ballot`);
   eq(r.partyAsFiled, h.partyAsFiled, `${r.pid}: the record's party`);
   eq(r.nameAsFiled, h.nameAsFiled, `${r.pid}: the name as filed`);
-  eq(c.candidacyStatus, "active", `${r.pid}: actively running`);
+  eq(c.candidacyStatus, jan3Winner(r.pid) ? "won" : "active", `${r.pid}: ${jan3Winner(r.pid) ? "won and seated on Jan. 3, 2027" : "actively running"}`);
   eq(c.nextElection, "2026-11-03", `${r.pid}: on the November 3, 2026 ballot`);
   ok(NOV.states[r.state].sources.indexOf(r.source) >= 0, `${r.pid}: the source is one the November record read`);
-  ok(heldKind(RO[r.pid].office) !== seekKind(c.office), `${r.pid}: a different office from the one held (${RO[r.pid].office})`);
+  ok(heldKind(jan3Winner(r.pid) ? r.holds : RO[r.pid].office) !== seekKind(c.office), `${r.pid}: a different office from the one held on election day (${RO[r.pid].office})`);
   if (W0 && BEFORE) ok(!(W0.CMP_CANDIDACIES || {})[r.pid], `${r.pid}: had no candidacy before this pass`);
 }
 if (W0) for (const [pid, c] of Object.entries(W0.CMP_CANDIDACIES || {})) eq(JSON.stringify(CY[pid]), JSON.stringify(c), `${pid}: an existing candidacy is unchanged`);
@@ -134,6 +142,8 @@ for (const r of REC.rows) {
   ok(!row.candidate, `${r.pid}: a sitting record, not a candidate row`);
   eq(row.name, r.name, `${r.pid}: the record's own name`);
   if (leftAtChangeover(row)) eq(row.office, `Former ${r.holds}`, `${r.pid}: the row says the office held, marked Former after the January 1, 2027 changeover`);
+  else if (jan3Left(row)) eq(row.office, "Former " + r.holds, r.pid + ": the row says the office held, marked Former after the January 3, 2027 changeover");
+  else if (jan3Winner(r.pid)) eq(heldKind(row.office), seekKind(r.office), r.pid + ": the row says the office won and held from January 3, 2027");
   else eq(row.office, r.holds, `${r.pid}: the row still says the office held`);
   const [first, last] = [norm(row.name)[0], norm(row.name).slice(-1)[0]];
   const twins = Object.keys(RO).filter((p) => p !== r.pid && RO[p].state === row.state && norm(RO[p].name).slice(-1)[0] === last
@@ -217,8 +227,11 @@ section("3 · the person file shows the office held and the office sought");
     const race = r.office.replace(/ Candidate(?= \(|$)/, "");
     const m = /<div class="profile-running"[^>]*>([\s\S]*?)<\/div>/.exec(html);
     const line = m ? visible(m[1]).trim() : "";
+    if (jan3Winner(r.pid)) eq(line, "", r.pid + ": the seated member's file no longer says they are running");
+    else {
     ok(line.indexOf(`Running for ${race}`) >= 0, `${r.pid}: the file says "Running for ${race}" (${line})`);
     ok(line.indexOf(NAME[r.state]) >= 0, `${r.pid}: the line names ${NAME[r.state]}`);
+    }
     ok(html.indexOf(`<div class="profile-eyebrow">${RO[r.pid].office}</div>`) >= 0, `${r.pid}: the file still opens on the office held (${RO[r.pid].office})`);
     ok(REC.rows.filter((x) => x.pid !== r.pid).every((x) => html.indexOf(`data-pdx-candidacy="${x.pid}"`) < 0), `${r.pid}: no other person's candidacy on the file`);
   }
@@ -235,6 +248,19 @@ for (const r of REC.rows) {
   const w = boot(loc), w0 = boot(loc, true);
   const field = w._ballotCandidates(rk) || [];
   const row = field.find((x) => x.pid === r.pid);
+  if (jan3Winner(r.pid)) {
+    ok(!!row && row.status !== "candidate", label + ": seated member is no longer listed as a candidate");
+    ok(!(row && row.office === c.office), label + ": the row does not say the person is still running");
+    eq(field.filter((x) => x.pid === r.pid).length, 1, label + ": listed once");
+    ok((w0._ballotCandidates(rk) || []).every((x) => field.some((y) => y.pid === x.pid)), label + ": nobody already in the race left it");
+    const sf = w.pdxSeatField(rk), sf0 = w0.pdxSeatField(rk);
+    ok(sf.holders.indexOf(r.pid) !== -1, label + ": seated member is one of the seat holders");
+    ok(sf.candidacies.indexOf(r.pid) === -1, label + ": seated member is not on the field as a candidacy");
+    eq(JSON.stringify(sf.holders), JSON.stringify(sf0.holders), label + ": the seat holders are what they were");
+    w.pdxBallotWorkspaceOpen(rk);
+    eq(role(String(w.document.getElementById("bw-body").innerHTML), r.pid), "incumbent", label + ": the desk lists them as the incumbent");
+    continue;
+  }
   if (!ok(!!row, `${label}: in the race list`)) continue;
   eq(row.status, "candidate", `${label}: listed as a candidate`);
   eq(row.office, c.office, `${label}: the row names the office sought`);
@@ -251,12 +277,12 @@ for (const r of REC.rows) {
 }
 {
   const al = boot({ state: "Alabama", city: "", county: "", district: "1" });
-  ok(al._ballotCandidates("senate").some((x) => x.pid === "barry_moore" && x.status === "candidate"), "Alabama's Senate field lists Barry Moore as a candidate");
-  ok(al.pdxSeatField("senate").holders.indexOf("tommy_tuberville") !== -1, "Tuberville still holds his U.S. Senate seat there");
+  ok(al.pdxSeatField("senate").holders.indexOf("barry_moore") !== -1 && !al._ballotCandidates("senate").some((x) => x.pid === "barry_moore" && x.status === "candidate"), "Alabama's Senate seat is held by Barry Moore");
+  ok(al.pdxSeatField("senate").holders.indexOf("tommy_tuberville") === -1, "Tuberville left his U.S. Senate seat on Jan. 3, 2027");
   ok(al._ballotCandidates("governor").some((x) => x.pid === "tommy_tuberville" && x.status === "candidate"), "Alabama's Governor field lists Tuberville as a candidate");
   const nh = boot({ state: "New Hampshire", city: "", county: "", district: "1" });
-  ok(nh.pdxSeatField("house").holders.indexOf("chris_pappas") !== -1, "Pappas still holds NH-1");
-  ok(nh._ballotCandidates("senate").some((x) => x.pid === "chris_pappas" && x.status === "candidate"), "New Hampshire's Senate field lists Pappas as a candidate");
+  ok(nh.pdxSeatField("house").holders.indexOf("chris_pappas") === -1 && nh.pdxSeatField("house").holders.indexOf("stefany_shaheen") !== -1, "Stefany Shaheen holds NH-1 after Pappas moved to the Senate");
+  ok(nh.pdxSeatField("senate").holders.indexOf("chris_pappas") !== -1 && !nh._ballotCandidates("senate").some((x) => x.pid === "chris_pappas" && x.status === "candidate"), "New Hampshire's Senate seat is held by Pappas");
   const ut = boot({ state: "Utah", city: "Layton", county: "Davis County", district: "2", stateSenateDistrict: "7", stateHouseDistrict: "17" });
   for (const rk of ["senate", "governor", "house", "attorneygeneral", "secretaryofstate", "ltgovernor"])
     ok(ut._ballotCandidates(rk).every((x) => !REC.rows.some((r) => r.pid === x.pid)), `Utah ${rk}: no candidacy from this pass`);
