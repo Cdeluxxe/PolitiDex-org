@@ -1363,6 +1363,38 @@
   status = 200
 
 [[redirects]]
+  from = "/does-my-senator-vote-the-way-they-talk"
+  to = "/does-my-senator-vote-the-way-they-talk.html"
+  status = 200
+
+[[redirects]]
+  from = "/does-my-senator-vote-the-way-they-talk/"
+  to = "/does-my-senator-vote-the-way-they-talk.html"
+  status = 200
+
+[[redirects]]
+  from = "/does-my-representative-vote-the-way-they-talk"
+  to = "/does-my-representative-vote-the-way-they-talk.html"
+  status = 200
+
+[[redirects]]
+  from = "/does-my-representative-vote-the-way-they-talk/"
+  to = "/does-my-representative-vote-the-way-they-talk.html"
+  status = 200
+
+[[redirects]]
+  from = "/compare"
+  to = "/compare.html"
+  status = 200
+
+[[redirects]]
+  from = "/compare/"
+  to = "/compare.html"
+  status = 200
+
+# /compare/<a>-vs-<b> serves compare/<a>-vs-<b>.html through Netlify's pretty URLs.
+
+[[redirects]]
   from = "/courts"
   to = "/courts.html"
   status = 200

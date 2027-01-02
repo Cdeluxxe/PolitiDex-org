@@ -345,7 +345,7 @@ function hubHtml(index) {
 </head>
 <body>
   <main>
-    <nav><a href="/">PolitiDex</a> · <a href="/courts">Utah courts</a></nav>
+    <nav><a href="/">PolitiDex</a> · <a href="/courts">Utah courts</a> · <a href="/does-my-senator-vote-the-way-they-talk#utah">Utah senators</a> · <a href="/does-my-representative-vote-the-way-they-talk#utah">Utah representatives and governor</a> · <a href="/compare">Compare politicians</a></nav>
     <h1>Utah politicians</h1>
     <p>The Utah delegation in Congress, Utah's governor, current state legislators, and Utah judges. Each name opens that person's file, with sourced positions and the official record.</p>
     ${section("delegation", "Utah delegation in Congress", delegation)}
@@ -402,6 +402,42 @@ function build() {
     if (Object.keys(rec).length) people[pid] = rec;
   }
 
+  // Identifiers for the Person structured data on each profile.
+  {
+    const fec = existsSync(join(ROOT, "db/person-fec-ids.json")) ? (readJson("db/person-fec-ids.json").people || {}) : {};
+    const congress = new Map(
+      (existsSync(join(ROOT, "db/vr-member-map.json")) ? (readJson("db/vr-member-map.json").members || []) : []).map((m) => [m.slug, m]),
+    );
+    const roster = new Map(
+      (existsSync(join(ROOT, "db/federal-reps-by-district.json")) ? (readJson("db/federal-reps-by-district.json").members || []) : []).map((m) => [m.id, m]),
+    );
+    for (const pid of [...new Set([...Object.keys(peopleIndex), ...congress.keys(), ...Object.keys(fec)])].sort()) {
+      if (!peopleIndex[pid]) continue;
+      const info = peopleIndex[pid], f = fec[pid] || {}, c = congress.get(pid) || {}, m = roster.get(pid);
+      const entity = {};
+      const bio = f.bioguide || c.bioguide;
+      if (bio && /^[A-Z][0-9]{6}$/.test(bio)) entity.bioguide = bio;
+      if (Array.isArray(f.fec) && f.fec.length) entity.fec = f.fec.filter(Boolean);
+      const party = m?.party || c.party || { R: "Republican", D: "Democratic", I: "Independent" }[info.p];
+      if (party) entity.party = party;
+      const answer = [];
+      if (m?.role === "senator") {
+        answer.push({ u: "/does-my-senator-vote-the-way-they-talk#" + String(m.state).toLowerCase(), n: "Does my senator vote the way they talk?" });
+      } else if (m?.role === "representative" || /^Governor$/i.test(String(info.o || "").trim())) {
+        answer.push({ u: "/does-my-representative-vote-the-way-they-talk", n: "Does my representative vote the way they talk?" });
+      }
+      if (answer.length) entity.answers = answer;
+      if (Object.keys(entity).length) {
+        if (!people[pid]) {
+          // A member of Congress without a summary still gets official identifiers.
+          if (!entity.bioguide && !entity.answers) continue;
+          people[pid] = {};
+        }
+        people[pid].entity = entity;
+      }
+    }
+  }
+
   // Related profiles: same state, current office, excluding self. Prefer the
   // delegation and statewide officers, then legislators, capped.
   const utahish = Object.entries(index.people || {});
@@ -419,6 +455,25 @@ function build() {
     if (related.length) people[pid].related = related;
     if (/utah/i.test(state)) people[pid].utah = 1;
   }
+
+  // The live panel adds topic navigation after fetching it. Ship the snapshot
+  // with the page so the panel can reserve exactly that space from its first frame.
+  let tree = null;
+  try {
+    const doc = {
+      readyState: "loading",
+      addEventListener() {},
+      getElementById() { return null; },
+      createElement() { return {}; },
+      head: { appendChild() {} },
+    };
+    const win = {};
+    const ctx = { window: win, document: doc, location: { search: "" }, console, setTimeout };
+    vm.createContext(ctx);
+    vm.runInContext(readFileSync(join(ROOT, "issue-subtopic-tree-data.js"), "utf8"), ctx, { filename: "issue-subtopic-tree-data.js" });
+    vm.runInContext(readFileSync(join(ROOT, "issue-subtopic-tree.js"), "utf8"), ctx, { filename: "issue-subtopic-tree.js" });
+    tree = win.PDXIssueSubtopicTree || null;
+  } catch (e) { throw new Error("Could not build topic navigation: " + e.message); }
 
   const issues = {};
   const issueNames = index.issues || {};
@@ -450,6 +505,10 @@ function build() {
     const rec = {};
     if (cards.length) rec.cards = cards;
     if (bills.length) rec.bills = bills.slice(0, 8);
+    if (tree) {
+      const core = tree.coreHtml(key), strip = tree.stripHtml(key);
+      if (core || strip) rec.nav = { core, strip };
+    }
     if (Object.keys(rec).length) issues[key] = rec;
   }
 

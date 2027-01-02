@@ -735,6 +735,19 @@ const urls = [
   "/reps",
 ];
 
+// Direct-answer and head-to-head comparison pages, written by gen-seo-answers.mjs.
+{
+  const answerFile = path.join(ROOT, "db", "seo-answer-pages.json");
+  if (fs.existsSync(answerFile)) {
+    for (const u of JSON.parse(fs.readFileSync(answerFile, "utf8")).urls || []) {
+      if (!/^\/(?:compare(?:\/[a-z0-9-]+)?|does-my-(?:senator|representative)-vote-the-way-they-talk)$/.test(u)) {
+        throw new Error("gen-sitemap: unexpected SEO answer page " + u);
+      }
+      urls.push(u);
+    }
+  }
+}
+
 // Two addresses reaching the same page would be this file recommending a record
 // twice, and it would mean the enumerator had a collision it did not notice.
 const dupes = urls.filter((u, i) => urls.indexOf(u) !== i);
