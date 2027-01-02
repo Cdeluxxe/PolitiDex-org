@@ -385,3 +385,100 @@
 }
 .pdxmvv-fineprint a { color: var(--mvv-accent); text-decoration: none; }
 .pdxmvv-fineprint a:hover { text-decoration: underline; }
+
+/* ── Header card below the fixed-height Word vs Action scale ───────────── */
+.pdxmvv-hdr-wrap { position: relative; display: block; width: 100%; margin: .65rem 0 .35rem; }
+a.pdxmvv-hdr-badge {
+  position: relative; display: flex; flex-direction: column; align-items: stretch;
+  box-sizing: border-box; width: 100%; max-width: 100%; height: auto; min-height: 0;
+  margin: 0; padding: .7rem .85rem; gap: .35rem; overflow: visible;
+  white-space: normal; overflow-wrap: anywhere; text-align: left; line-height: 1.35;
+  background: rgba(15, 118, 110, .14);
+}
+a.pdxmvv-hdr-badge span { position: static; display: block; width: auto; height: auto; max-width: 100%; white-space: normal; overflow: visible; text-overflow: clip; }
+a.pdxmvv-hdr-badge .pdxmvv-hdr-kicker { font-size: .78rem; line-height: 1.2; }
+a.pdxmvv-hdr-badge .pdxmvv-hdr-val { font-family: 'Barlow', sans-serif; font-size: 1.05rem; font-weight: 700; letter-spacing: 0; line-height: 1.3; }
+a.pdxmvv-hdr-badge .pdxmvv-hdr-sub { font-size: .82rem; line-height: 1.4; color: #c7e8e2; }
+a.pdxmvv-hdr-badge .pdxmvv-hdr-meter {
+  display: block; width: 100%; height: 6px; border-radius: 999px; overflow: hidden;
+  background: rgba(148, 163, 184, .22);
+}
+a.pdxmvv-hdr-badge .pdxmvv-hdr-meter > span { display: block; height: 100%; border-radius: inherit; background: var(--mvv-accent); }
+a.pdxmvv-hdr-badge.is-nodata { background: rgba(30, 41, 59, .85); border: 1.5px solid rgba(148, 163, 184, .5); }
+a.pdxmvv-hdr-badge.is-nodata .pdxmvv-hdr-val { color: #f1f5f9; font-size: 1.02rem; }
+a.pdxmvv-hdr-badge.is-nodata .pdxmvv-hdr-sub { color: #cbd5e1; }
+a.pdxmvv-hdr-badge.is-nodata .pdxmvv-hdr-meter > span { background: #5eead4; }
+a.pdxmvv-hdr-badge .pdxmvv-hdr-more { color: var(--mvv-accent); font-weight: 600; }
+a.pdxmvv-hdr-badge:focus-visible { outline: 2px solid var(--mvv-accent); outline-offset: 2px; }
+
+/* ── Shared topic colors (issue-colors.js) ─────────────────────────────── */
+a.pdxmvv-topic-chip {
+  display: inline-block; box-sizing: border-box; max-width: 100%;
+  padding: .2rem .55rem; font-size: .75rem; line-height: 1.35;
+  white-space: normal; overflow-wrap: anywhere; font-weight: 600;
+}
+a.pdxmvv-topic-chip[data-ic="on"] {
+  color: var(--pdx-ic-ink);
+  background: var(--pdx-ic-soft);
+  border-color: var(--pdx-ic);
+}
+a.pdxmvv-topic-chip[data-ic="on"]:hover, a.pdxmvv-topic-chip[data-ic="on"]:focus-visible {
+  color: var(--pdx-ic-ink); border-color: var(--pdx-ic);
+  background: var(--pdx-ic-wash, var(--pdx-ic-soft));
+  text-decoration: underline;
+}
+
+/* ── Compact Follow the Money packaging ────────────────────────────────── */
+#pdxsec-money-votes.pdxmvv-sec {
+  box-sizing: border-box; max-width: 100%; padding: 1rem; margin: 1rem 0;
+  overflow-wrap: anywhere; scroll-margin-top: 5rem;
+}
+.pdxmvv-about { margin-top: .35rem; }
+.pdxmvv-about > summary { cursor: pointer; color: var(--mvv-accent); font-size: .8rem; line-height: 1.5; }
+.pdxmvv-list-more { margin-top: .4rem; margin-bottom: .35rem; }
+.pdxmvv-list-more > summary {
+  cursor: pointer; box-sizing: border-box; padding: .45rem .65rem;
+  border: 1px solid var(--mvv-border-soft); border-radius: 8px;
+  background: var(--mvv-bg-soft); color: var(--mvv-accent);
+  font-size: .8rem; font-weight: 600; line-height: 1.4;
+}
+.pdxmvv-list-more > summary:focus-visible, .pdxmvv-about > summary:focus-visible {
+  outline: 2px solid var(--mvv-accent); outline-offset: 2px;
+}
+.pdxmvv-list-more > ul { margin-top: .45rem; }
+#pdxsec-money-votes .pdxmvv-stats {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; margin-bottom: .8rem;
+}
+@media (min-width: 641px) {
+  #pdxsec-money-votes .pdxmvv-stats { grid-template-columns: 1.4fr 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  #modal-content #pdxsec-money-votes.pdxmvv-sec,
+  #pdxsec-money-votes.pdxmvv-sec { padding: .75rem; margin: .75rem 0; }
+  #pdxsec-money-votes .pdxmvv-head {
+    flex-direction: column; align-items: stretch; gap: .5rem;
+    padding-bottom: .6rem; margin-bottom: .65rem;
+  }
+  #pdxsec-money-votes .pdxmvv-eyebrow { font-size: .72rem; letter-spacing: .06em; line-height: 1.3; }
+  #pdxsec-money-votes .pdxmvv-title { margin: .15rem 0 0; font-size: 1.4rem; line-height: 1.1; }
+  #pdxsec-money-votes .pdxmvv-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; }
+  #pdxsec-money-votes .pdxmvv-btn { justify-content: center; text-align: center; padding: .4rem .45rem; line-height: 1.25; min-height: 36px; }
+  #pdxsec-money-votes .pdxmvv-stat { padding: .45rem .55rem; min-width: 0; border-radius: 8px; }
+  #pdxsec-money-votes .pdxmvv-stat-primary { grid-column: 1 / -1; background: var(--mvv-bg-soft); border-color: var(--mvv-border-soft); }
+  #pdxsec-money-votes .pdxmvv-stat-k { font-size: .72rem; line-height: 1.25; letter-spacing: .04em; }
+  #pdxsec-money-votes .pdxmvv-stat-v { margin-top: .1rem; font-size: 1.25rem; line-height: 1.15; overflow-wrap: normal; }
+  #pdxsec-money-votes .pdxmvv-stat-primary .pdxmvv-stat-v { font-family: 'Barlow', sans-serif; font-size: 1.15rem; font-weight: 700; }
+  #pdxsec-money-votes .pdxmvv-stat-s { margin-top: .12rem; font-size: .75rem; line-height: 1.3; }
+  #pdxsec-money-votes .pdxmvv-subh { margin: .85rem 0 .4rem; font-size: .88rem; line-height: 1.25; letter-spacing: .04em; }
+  #pdxsec-money-votes .pdxmvv-donors { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
+  #pdxsec-money-votes .pdxmvv-donor { padding: .4rem .55rem; border-radius: 8px; line-height: 1.3; }
+  #pdxsec-money-votes .pdxmvv-votes { gap: .45rem; }
+  #pdxsec-money-votes .pdxmvv-vote { padding: .55rem .6rem; border-radius: 8px; }
+  #pdxsec-money-votes .pdxmvv-vote-top { gap: .3rem; }
+  #pdxsec-money-votes .pdxmvv-bill-link { font-size: .88rem; line-height: 1.3; }
+  #pdxsec-money-votes .pdxmvv-pill { font-size: .7rem; letter-spacing: .02em; white-space: normal; line-height: 1.3; }
+  #pdxsec-money-votes .pdxmvv-groups { margin: .4rem 0 0; gap: .3rem; }
+  #pdxsec-money-votes .pdxmvv-group { font-size: .8rem; line-height: 1.4; }
+  #pdxsec-money-votes .pdxmvv-topics-row { gap: .3rem; margin-top: .45rem; }
+  #pdxsec-money-votes .pdxmvv-fineprint { margin-top: .7rem; padding-top: .55rem; }
+}

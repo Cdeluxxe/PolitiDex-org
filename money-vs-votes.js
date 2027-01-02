@@ -42,7 +42,7 @@
         return window.ISSUE_MAP[key].label || window.ISSUE_MAP[key].name || key;
       }
     } catch (e) {}
-    return String(key || '').replace(/_/g, ' ').replace(/w/g, function (c) { return c.toUpperCase(); });
+    return String(key || '').replace(/_/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
   }
   function load() {
     if (cachedData) return Promise.resolve(cachedData);
@@ -96,21 +96,52 @@
     return '';
   }
 
+  function topicChipHtml(ik, suffix) {
+    var attr = '';
+    try {
+      if (window.PDXIssueColors && typeof window.PDXIssueColors.skin === 'function') {
+        attr = window.PDXIssueColors.skin(ik).attr || '';
+      }
+    } catch (e) {}
+    return '<a class="pdxmvv-topic-chip" data-pdxmvv-chip="' + esc(ik) + '"' + attr + ' href="/i/' + encodeURIComponent(ik) + '#pdx-topic-lobbying">' + esc(issueLabel(ik)) + ' ' + (suffix || '→') + '</a>';
+  }
+
+  function colorTopicChips() {
+    var C = window.PDXIssueColors;
+    if (!C || typeof C.skin !== 'function') return;
+    var chips = document.querySelectorAll('.pdxmvv-topic-chip[data-pdxmvv-chip]:not([data-ic])');
+    for (var i = 0; i < chips.length; i++) {
+      try {
+        var sk = C.skin(chips[i].getAttribute('data-pdxmvv-chip'));
+        if (sk && sk.on) {
+          chips[i].setAttribute('style', sk.style);
+          chips[i].setAttribute('data-ic', 'on');
+        }
+      } catch (e) {}
+    }
+  }
+
   // ── 1. Profile Header Badge HTML ────────────────────────────────────────
   function badgeHtml(m) {
     if (!m) return '';
-    if (m.hasEnoughData && typeof m.matchPct === 'number') {
+    var scored = m.hasEnoughData && typeof m.matchPct === 'number';
+    var min = (cachedData && cachedData.minScoredVotes) || 5;
+    var fill = scored ? m.matchPct : Math.min(100, Math.round((m.scoredVotes / min) * 100));
+    var bar = '<span class="pdxmvv-hdr-meter" aria-hidden="true"><span style="width:' + Math.max(0, Math.min(100, fill)) + '%"></span></span>';
+    if (scored) {
       return '<a href="#pdxsec-money-votes" class="pdxmvv-hdr-badge" data-pdxmvv-badge="' + esc(m.pid) + '"' +
         ' aria-label="Money vs. Votes: votes match donor lobbying ' + m.matchPct + ' percent, matched ' + m.matchedVotes + ' of ' + m.scoredVotes + ' scored votes">' +
         '<span class="pdxmvv-hdr-kicker">Money vs. Votes</span>' +
-        '<span class="pdxmvv-hdr-val">Votes match donor lobbying: ' + m.matchPct + '%</span>' +
+        '<span class="pdxmvv-hdr-val">Votes match donor lobbying: ' + m.matchPct + '%</span>' + bar +
         '<span class="pdxmvv-hdr-sub">Matched ' + m.matchedVotes + ' of ' + m.scoredVotes + ' scored votes · Alignment, not proof ↓</span>' +
       '</a>';
     }
+    var remaining = Math.max(0, min - m.scoredVotes);
     return '<a href="#pdxsec-money-votes" class="pdxmvv-hdr-badge is-nodata" data-pdxmvv-badge="' + esc(m.pid) + '">' +
       '<span class="pdxmvv-hdr-kicker">Money vs. Votes</span>' +
-      '<span class="pdxmvv-hdr-val">Not enough data yet</span>' +
-      '<span class="pdxmvv-hdr-sub">' + m.scoredVotes + ' of ' + ((cachedData && cachedData.minScoredVotes) || 5) + ' scored votes needed · View donors ↓</span>' +
+      '<span class="pdxmvv-hdr-val">Not enough data yet</span>' + bar +
+      '<span class="pdxmvv-hdr-sub">' + m.scoredVotes + ' of ' + min + ' scored votes collected · ' + remaining + ' more needed</span>' +
+      '<span class="pdxmvv-hdr-sub pdxmvv-hdr-more">View donors and votes ↓</span>' +
     '</a>';
   }
 
@@ -143,6 +174,15 @@
       '<span>💰 Money vs. Votes: Not enough data yet</span></a>';
   }
 
+  function collapsibleList(items, limit, cls, label) {
+    var h = '<ul class="' + cls + '">' + items.slice(0, limit).join('') + '</ul>';
+    if (items.length > limit) {
+      h += '<details class="pdxmvv-list-more"><summary>' + (items.length - limit) + ' ' + esc(label) + '</summary>' +
+        '<ul class="' + cls + '">' + items.slice(limit).join('') + '</ul></details>';
+    }
+    return h;
+  }
+
   // ── 4. Profile "Follow the Money" Section ───────────────────────────────
   function renderProfileSection(m, topicFilter) {
     if (!m || !cachedData) return '';
@@ -155,13 +195,14 @@
       ? ('Matched ' + m.matchedVotes + ' of ' + m.scoredVotes + ' scored votes (' + m.oppositeVotes + ' opposite)')
       : (m.scoredVotes + ' scored vote' + (m.scoredVotes === 1 ? '' : 's') + ' on file — minimum ' + cachedData.minScoredVotes + ' required');
 
-    var donorsHtml = (m.topDonors || []).slice(0, 8).map(function (d) {
+    var donorItems = (m.topDonors || []).slice(0, 8).map(function (d) {
       return '<li class="pdxmvv-donor">' +
         '<div class="pdxmvv-donor-n"><a href="' + esc(d.fecUrl) + '" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">' + esc(d.name) + ' ↗</a></div>' +
         '<div class="pdxmvv-donor-m"><span>' + esc(d.industry || 'FEC PAC') + ' (' + esc((d.cycles || []).join('/')) + ')</span>' +
         '<span class="pdxmvv-donor-a">' + money(d.total) + '</span></div>' +
       '</li>';
-    }).join('');
+    });
+    var donorsHtml = collapsibleList(donorItems, 3, 'pdxmvv-donors', 'more donors');
 
     var filterBar = topicFilter
       ? '<div class="pdxmvv-filter-bar">' +
@@ -171,7 +212,7 @@
         '</div>'
       : '';
 
-    var votesHtml = votes.slice(0, 24).map(function (v) {
+    var voteItems = votes.map(function (v) {
       var cls = v.voteScored ? (v.voteMatched ? 'is-matched' : 'is-opposite') : 'is-unscored';
       var statusPill = v.voteScored
         ? (v.voteMatched
@@ -182,7 +223,7 @@
             : '<span class="pdxmvv-pill pdxmvv-pill-unscored">Position not stated · Unscored</span>');
 
       var bHref = billSlug(v.congress, v.number);
-      var groupsHtml = (v.donorGroups || []).map(function (g) {
+      var groupItems = (v.donorGroups || []).map(function (g) {
         var posText = g.position === 'support'
           ? '<b>Supported</b>'
           : g.position === 'oppose'
@@ -195,10 +236,11 @@
           ? ' · <a href="' + esc(g.ldaFilingUrl) + '" target="_blank" rel="noopener noreferrer">LDA filing (' + g.ldaReports + ') ↗</a>'
           : '';
         return '<li class="pdxmvv-group"><b>' + esc(g.name) + '</b> (<a href="' + esc(g.fecUrl) + '" target="_blank" rel="noopener noreferrer">' + money(g.donated) + ' PAC ↗</a>) — ' + posText + posLink + ldaLink + '</li>';
-      }).join('');
+      });
+      var groupsHtml = collapsibleList(groupItems, 2, 'pdxmvv-groups', 'more donor groups');
 
       var topicChips = (v.issues || []).slice(0, 5).map(function (ik) {
-        return '<a class="pdxmvv-topic-chip" href="/i/' + encodeURIComponent(ik) + '#pdx-topic-lobbying">' + esc(issueLabel(ik)) + ' →</a>';
+        return topicChipHtml(ik);
       }).join('');
 
       return '<li class="pdxmvv-vote ' + cls + '">' +
@@ -212,10 +254,11 @@
             statusPill +
           '</div>' +
         '</div>' +
-        '<ul class="pdxmvv-groups">' + groupsHtml + '</ul>' +
+        groupsHtml +
         (topicChips ? '<div class="pdxmvv-topics-row">' + topicChips + '</div>' : '') +
       '</li>';
-    }).join('');
+    });
+    var votesHtml = collapsibleList(voteItems, topicFilter ? 5 : 3, 'pdxmvv-votes', 'more votes');
 
     var sourcesHtml = (cachedData.sources || []).map(function (s) {
       return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + ' ↗</a>';
@@ -225,7 +268,7 @@
         '<div>' +
           '<div class="pdxmvv-eyebrow">Follow the Money · Separate from Word vs Action</div>' +
           '<h2 class="pdxmvv-title">Money vs. Votes — ' + esc(m.name) + '</h2>' +
-          '<p class="pdxmvv-lead">Compares ' + esc(m.name) + '&#39;s roll-call votes against bills lobbied by organizations whose PACs contributed to their campaign. Only votes with a primary-source documented group position are scored.</p>' +
+          '<details class="pdxmvv-about"><summary>How this is measured</summary><p class="pdxmvv-lead">Compares ' + esc(m.name) + '&#39;s roll-call votes against bills lobbied by organizations whose PACs contributed to their campaign. Only votes with a primary-source documented group position are scored.</p></details>' +
         '</div>' +
         '<div class="pdxmvv-actions">' +
           '<button type="button" class="pdxmvv-btn" data-pdxmvv-share="' + esc(m.pid) + '">Share Money vs. Votes card</button>' +
@@ -233,15 +276,15 @@
         '</div>' +
       '</div>' +
       '<div class="pdxmvv-stats">' +
-        '<div class="pdxmvv-stat"><div class="pdxmvv-stat-k">Donor Lobbying Match</div><div class="pdxmvv-stat-v">' + esc(pctDisplay) + '</div><div class="pdxmvv-stat-s">' + esc(pctSub) + '</div></div>' +
+        '<div class="pdxmvv-stat pdxmvv-stat-primary"><div class="pdxmvv-stat-k">Donor Lobbying Match</div><div class="pdxmvv-stat-v">' + esc(pctDisplay) + '</div><div class="pdxmvv-stat-s">' + esc(pctSub) + '</div></div>' +
         '<div class="pdxmvv-stat"><div class="pdxmvv-stat-k">FEC PAC Receipts (2024–26)</div><div class="pdxmvv-stat-v">' + money(m.pacSummary.totalDollars) + '</div><div class="pdxmvv-stat-s">' + m.pacSummary.totalPacs + ' PAC committees (direct 24K)</div></div>' +
         '<div class="pdxmvv-stat"><div class="pdxmvv-stat-k">Unscored Lobbying Votes</div><div class="pdxmvv-stat-v">' + m.unscoredVotes + '</div><div class="pdxmvv-stat-s">' + (m.splitVotes ? (m.splitVotes + ' donor-split; rest position not stated') : 'Lobbied, position not stated') + '</div></div>' +
       '</div>' +
       '<div class="pdxmvv-subh">Top FEC PAC Donors (2024 &amp; 2026 Cycles)</div>' +
-      '<ul class="pdxmvv-donors">' + donorsHtml + '</ul>' +
+      donorsHtml +
       '<div class="pdxmvv-subh">Vote-by-Vote Donor Lobbying Alignment (' + votes.length + ' bills)</div>' +
       filterBar +
-      '<ul class="pdxmvv-votes">' + votesHtml + '</ul>' +
+      votesHtml +
       '<div class="pdxmvv-fineprint">' +
         '<b>' + esc(cachedData.disclaimer) + '</b> ' + esc(cachedData.ldaSpendCaveat) + '<br>' +
         'Sources: ' + sourcesHtml + ' · Data as of ' + esc(cachedData.asOf) +
@@ -323,7 +366,7 @@
         '<b>' + esc(mv.name) + '</b> <span>' + esc(String(mv.vote).toUpperCase()) + esc(tag) + ' →</span></a>';
     }).join('');
     var topicChips = (b.issues || []).slice(0, 6).map(function (ik) {
-      return '<a class="pdxmvv-topic-chip" href="/i/' + encodeURIComponent(ik) + '#pdx-topic-lobbying">' + esc(issueLabel(ik)) + ' lobbying →</a>';
+      return topicChipHtml(ik, 'lobbying →');
     }).join('');
 
     return '<div class="pdxmvv-bill-unified" data-pdxmvv-bill="' + esc(b.billKey) + '" style="margin-top:0.85rem;padding-top:0.75rem;border-top:1px solid rgba(45,212,191,0.28);">' +
@@ -441,8 +484,11 @@
     if (wvaHero && !document.querySelector('[data-pdxmvv-badge="' + pid + '"]')) {
       var wrap = document.createElement('div');
       wrap.className = 'pdxmvv-hdr-wrap';
+      wrap.setAttribute('data-pdxmvv-wrap', pid);
       wrap.innerHTML = badgeHtml(m);
-      wvaHero.insertAdjacentElement('afterend', wrap);
+      // The Word vs Action scale has a fixed height; keep this card in normal flow below it.
+      var stage = wvaHero.closest('.pdxv3-stage') || wvaHero;
+      stage.insertAdjacentElement('afterend', wrap);
     }
 
     // 2) Small money icon on topic rows (.pdxtree-leaf[data-pdxtree-issue])
@@ -564,6 +610,7 @@
       mountBill(data);
       mountFindReps(data);
       hydrateCompare(data);
+      colorTopicChips();
     });
   }
 
