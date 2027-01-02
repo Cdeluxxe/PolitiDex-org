@@ -569,3 +569,103 @@ async function loadLiveVotingRecord(pid: string): Promise<any[]> {
       const ch = String(v.chamber || "").toLowerCase();
       const route =
         federal && v.session != null && v.rollNumber != null
+          ? "/vote/" + v.congress + "/" + ch + "/" + v.session + "/" + v.rollNumber
+          : null;
+      rows.push({
+        billNumber: v.number ? String(v.number) : "",
+        title: String(v.title || ""),
+        chamber: String(v.chamber || ""),
+        congress: v.congress ?? null,
+        session: v.session != null ? String(v.session) : String(ext.utahSession || ""),
+        rollNumber: v.rollNumber ?? null,
+        voteDate: isoDay(v.voteDate),
+        question: String(v.question || ""),
+        actionType: String(v.actionType || ""),
+        position: String(v.position || ""),
+        result: String(v.result || ""),
+        totals: v.totals && typeof v.totals === "object" ? v.totals : null,
+        issueKeys: [...new Set(effects.map((e) => e.issueKey))],
+        issueEffects: effects,
+        jurisdiction: federal ? "federal" : "state",
+        state: null,
+        route,
+        sourceUrl: v.sourceUrl ? String(v.sourceUrl) : null,
+      });
+      seen.add(String(v.number || "").replace(/\s+/g, "").toUpperCase() + "|" + isoDay(v.voteDate));
+    }
+
+    // State legislature rows mirrored in pdx_vote_actions (jurisdiction <> 'us').
+    try {
+      const stateRows = await db
+        .select({
+          jurisdiction: pdxVoteActions.jurisdiction,
+          chamber: pdxVoteActions.chamber,
+          session: pdxVoteActions.session,
+          rollNumber: pdxVoteActions.rollNumber,
+          voteDate: pdxVoteActions.voteDate,
+          billKey: pdxVoteActions.billKey,
+          measureNumber: pdxVoteActions.measureNumber,
+          state: pdxVoteActions.state,
+          vote: pdxVoteActions.vote,
+          question: pdxVoteActions.question,
+          voteKind: pdxVoteActions.voteKind,
+          result: pdxVoteActions.result,
+          topicTags: pdxVoteActions.topicTags,
+          sourceUrl: pdxVoteActions.sourceUrl,
+        })
+        .from(pdxVoteActions)
+        .where(and(eq(pdxVoteActions.politicianId, pid), ne(pdxVoteActions.jurisdiction, "us")))
+        .orderBy(desc(pdxVoteActions.voteDate))
+        .limit(LIVE_VOTING_RECORD_CAP);
+      for (const r of stateRows as any[]) {
+        const num = String(r.measureNumber || r.billKey || "");
+        const day = isoDay(r.voteDate);
+        if (seen.has(num.replace(/\s+/g, "").toUpperCase() + "|" + day)) continue;
+        const keys = [
+          ...new Set<string>(
+            Array.isArray(r.topicTags) ? r.topicTags.map((k: any) => String(k).trim().toLowerCase()).filter(Boolean) : []
+          ),
+        ];
+        rows.push({
+          billNumber: num,
+          title: "",
+          chamber: String(r.chamber || ""),
+          congress: null,
+          session: r.session != null ? String(r.session) : "",
+          rollNumber: r.rollNumber ?? null,
+          voteDate: day,
+          question: String(r.question || ""),
+          actionType: String(r.voteKind || ""),
+          position: String(r.vote || ""),
+          result: String(r.result || ""),
+          totals: null,
+          issueKeys: keys,
+          issueEffects: keys.map((k) => ({ issueKey: k, supportMeaning: "yea_supports" })),
+          jurisdiction: "state",
+          state: r.state ? String(r.state) : String(r.jurisdiction || "").toUpperCase() || null,
+          route: null,
+          sourceUrl: r.sourceUrl ? String(r.sourceUrl) : null,
+        });
+      }
+    } catch {
+      // State mirror unavailable: keep the vr_* rows.
+    }
+  } catch {
+    rows = [];
+    ok = false;
+  }
+  // Cache successes (including a genuine empty record); never cache a DB failure.
+  if (ok) {
+    liveVotingRecordCache.set(pid, { at: Date.now(), rows });
+    if (liveVotingRecordCache.size > 500) {
+      const first = liveVotingRecordCache.keys().next().value;
+      if (first) liveVotingRecordCache.delete(first);
+    }
+  }
+  return rows;
+}
+
+export const config: Config = {
+  path: "/api/stance-guide-agent",
+  method: "POST",
+};
