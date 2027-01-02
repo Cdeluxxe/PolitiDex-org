@@ -8,6 +8,7 @@ import { sql } from "drizzle-orm";
 import { db } from "../../db/index.js";
 import { pdxSharedVotes } from "../../db/schema.js";
 import { checkLimits, clientIp, tooManyRequests } from "./rate-limit.js";
+import { verifyUser } from "../../db/firebase-auth.js";
 import { DEFAULT_PROJECT_ID, getAccessToken, parseServiceAccount, restVal } from "./roster-snapshot-core.mjs";
 
 const FIRESTORE_DOCS = "https://firestore.googleapis.com/v1/projects/" + DEFAULT_PROJECT_ID +
@@ -159,6 +160,8 @@ export async function handleSharedVotes(req) {
     }
 
     if (method !== "POST") return json({ error: "Not found." }, 404);
+    const viewer = await verifyUser(req);
+    if (!viewer || viewer.isAnonymous) return json({ error: "Sign in to do that." }, 401);
     const body = await req.json().catch(() => null);
     if (!body || typeof body !== "object") return bad("Invalid request.");
     const pid = typeof body.pid === "string" ? body.pid : "";

@@ -47,16 +47,17 @@ delete process.env.CONTEXT;
 const originalFetch = globalThis.fetch;
 const originalError = console.error;
 try {
-  for (const file of ['20270101001211_pdx_ugc_reports.sql', '20270101001212_pdx_legacy_comments.sql']) {
+  for (const file of ['20270101001211_pdx_ugc_reports.sql', '20270101001212_pdx_legacy_comments.sql', '20270101001218_pdx_legacy_comments_author.sql']) {
     sqlite.exec(fs.readFileSync(path.join(ROOT, 'netlify/database/migrations', file), 'utf8')
       .replace(/SERIAL PRIMARY KEY/g, 'INTEGER PRIMARY KEY AUTOINCREMENT')
       .replace(/TIMESTAMPTZ/g, 'TEXT')
+      .replace(/ADD COLUMN IF NOT EXISTS/g, 'ADD COLUMN')
       .replace(/DEFAULT NOW\(\)/g, 'DEFAULT CURRENT_TIMESTAMP'));
   }
 
   const stubs = {
     db: 'export const db = globalThis.__legacyDb;',
-    auth: "export async function verifyUser(req) { return req.headers.get('authorization') === 'Bearer member' ? { uid: 'member' } : null; }",
+    auth: "export async function verifyUser(req) { const h = req.headers.get('authorization'); if (h === 'Bearer member') return { uid: 'verified-member', isAnonymous: false }; if (h === 'Bearer anonymous') return { uid: 'anon', isAnonymous: true }; return null; }",
     rate: [
       "export function clientIp() { return '127.0.0.1'; }",
       'export async function checkLimits() { return { ok: !globalThis.__legacyLimited, retryAfter: 10 }; }',
@@ -141,7 +142,7 @@ try {
   async function rawCall(url, opts = {}) {
     return endpoint.default(new Request(host + url, opts));
   }
-  async function call(body, token) {
+  async function call(body, token = 'member') {
     const headers = { 'content-type': 'application/json' };
     if (token) headers.authorization = 'Bearer ' + token;
     const res = body === undefined
@@ -154,6 +155,33 @@ try {
     kind, pid: 'person-a', name: 'Visitor', text: 'The published record shows this vote.',
     ...(kind === 'evidence' ? { source: 'https://example.org/record', evidenceType: 'correction' } : {}),
   });
+  // Guests, anonymous Firebase sessions and invalid tokens cannot write.
+  for (const token of [null, 'anonymous', 'expired']) {
+    for (const kind of ['chat', 'comment', 'evidence']) {
+      const before = count();
+      const r = await call({ ...base(kind), uid: 'verified-member', author_uid: 'verified-member' }, token);
+      check(r.status === 401 && r.data.error === 'Sign in to do that.', kind + ' blocks ' + (token || 'guest'));
+      check(count() === before, kind + ' stores nothing for ' + (token || 'guest'));
+    }
+    const headers = { 'content-type': 'application/json' };
+    if (token) headers.authorization = 'Bearer ' + token;
+    for (const route of ['/api/legacy-comments/vote', '/api/legacy-comments/vote/', '/api/legacy-comments/other']) {
+      const r = await rawCall(route, { method: 'POST', headers, body: JSON.stringify({ id: 'db_missing', likes: 1, dislikes: 0 }) });
+      check(r.status === 401, route + ' blocks ' + (token || 'guest'));
+    }
+    check((await rawCall('/api/legacy-comments?pid=person-a', { headers })).status === 200, 'reading stays public for ' + (token || 'guest'));
+  }
+  for (const kind of ['chat', 'comment', 'evidence']) {
+    const r = await call({ ...base(kind), uid: 'spoofed', author_uid: 'spoofed', authorUid: 'spoofed' }, 'member');
+    check(r.status === 201, kind + ' accepts a signed-in member');
+    const row = sqlite.prepare('select author_uid from pdx_legacy_comments where id=?').get(r.data.comment.id);
+    check(row.author_uid === 'verified-member', kind + ' stores the uid from the verified token');
+    check(!JSON.stringify(r.data).includes('verified-member') && !JSON.stringify(r.data).includes('spoofed'), kind + ' does not expose author ids');
+  }
+  const attributionRead = await call(undefined, null);
+  check(attributionRead.status === 200 && !JSON.stringify(attributionRead.data).includes('verified-member'), 'public reads do not expose author ids');
+  sqlite.exec('delete from pdx_legacy_comments');
+
   const rejected = ['I will kill you for this', 'You are a n1gger here', 'email me bob@example.com'];
 
   for (const kind of ['chat', 'comment', 'evidence']) {
@@ -167,7 +195,7 @@ try {
     check(named.status === 400 && named.data.code === 'content_filter', kind + ' filters display names');
 
     const ok = await call({ ...base(kind), name: 'shit visitor', text: 'This policy is shit, in my opinion.', likes: 999 });
-    check(ok.status === 201, kind + ' allows anonymous visitors to post');
+    check(ok.status === 201, kind + ' allows signed-in users to post');
     check(ok.data.comment.text.includes('This policy is s***'), kind + ' masks profanity in text');
     check(ok.data.comment.name === 's*** visitor', kind + ' masks profanity in names');
     check(ok.data.comment.likes === 0 && ok.data.comment.id.startsWith('db_'), kind + ' controls stored metadata');
@@ -185,7 +213,7 @@ try {
   check((await call({ ...base('chat'), text: 'x'.repeat(5001) })).status === 400, 'oversized text is rejected');
 
   const vote = (likes, dislikes) => rawCall('/api/legacy-comments/vote', {
-    method: 'POST', body: JSON.stringify({ id: comment.id, likes, dislikes }),
+    method: 'POST', headers: { authorization: 'Bearer member' }, body: JSON.stringify({ id: comment.id, likes, dislikes }),
   });
   check((await vote(1, 0)).status === 200, 'database comment accepts a vote');
   check((await vote(50, 0)).status === 400, 'large vote changes are rejected');
@@ -240,7 +268,7 @@ try {
   check(external.filter(e => e.url === FS + ':runQuery').every(e => e.opts.headers.Authorization === 'Bearer test-admin-token'), 'Firestore reads use server credentials');
 
   const fsVote = (id, likes, dislikes) => rawCall('/api/legacy-comments/vote', {
-    method: 'POST', body: JSON.stringify({ id, likes, dislikes }),
+    method: 'POST', headers: { authorization: 'Bearer member' }, body: JSON.stringify({ id, likes, dislikes }),
   });
   let vr = await fsVote('chat_old1', 1, 0);
   let vd = await vr.json();
@@ -325,7 +353,22 @@ try {
       _loadCommentsAndRender() {}, _syncCommentCountToUI() {}, _recordCommentCountPost() {},
     };
     ctx.window = ctx;
+    ctx.auth = {
+      currentUser: { uid: 'verified-member', isAnonymous: false, getIdToken: async () => 'member' },
+      onAuthStateChanged() {},
+    };
+    ctx.signinOpened = 0;
+    ctx.openAuthModal = () => { ctx.signinOpened++; };
+    ctx.setTimeout = () => 1;
+    ctx.location = { pathname: '/like', search: '', assign() {} };
+    ctx.URLSearchParams = URLSearchParams;
+    ctx.Map = Map;
     vm.createContext(ctx);
+    const boot = read('firebase-boot.js');
+    vm.runInContext(boot.slice(boot.indexOf('// Shared sign-in gate for public comments')), ctx);
+    for (const name of ['_commentRequiresSignIn', '_chatRequiresSignIn']) ctx[name] = () => !ctx.PDXPostAuth.requireUser();
+    ctx._syncCommentComposerAuth = () => {};
+    ctx._syncChatComposerAuth = () => {};
     return ctx;
   }
   const settle = async () => { for (let i = 0; i < 20; i++) await new Promise(r => setImmediate(r)); };

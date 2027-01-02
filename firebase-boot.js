@@ -1300,3 +1300,189 @@
       (document.head || document.documentElement).appendChild(ugc);
     }
   } catch (e) {}
+
+// Shared sign-in gate for public comments, evidence submissions and votes.
+// The server verifies every write; this only decides what the page shows.
+(function () {
+  var callbacks = [];
+  var listening = false;
+  var expired = false;
+  var gates = {};
+  var hidden = new Map();
+  var RETURN_KEY = 'pdx_comment_signin_return';
+
+  function user() {
+    try {
+      var u = (typeof auth !== 'undefined' && auth && auth.currentUser) ||
+        (window.firebase && firebase.auth && firebase.auth().currentUser);
+      return u && !u.isAnonymous ? u : null;
+    } catch (e) { return null; }
+  }
+  function checking() {
+    return !expired && !!window.PDXAuth && window.PDXAuth.state === 'unknown';
+  }
+  function notify() {
+    Object.keys(gates).forEach(function (id) { gates[id](); });
+    callbacks.forEach(function (cb) { try { cb(); } catch (e) { console.warn(e); } });
+  }
+  function listen() {
+    if (listening) return;
+    try {
+      if (auth && typeof auth.onAuthStateChanged === 'function') {
+        listening = true;
+        auth.onAuthStateChanged(notify);
+      }
+    } catch (e) {}
+  }
+  function hide(el, off) {
+    if (!el) return;
+    if (off) {
+      if (!hidden.has(el)) hidden.set(el, {
+        value: el.style.getPropertyValue('display'),
+        priority: el.style.getPropertyPriority('display')
+      });
+      el.style.setProperty('display', 'none', 'important');
+    } else if (hidden.has(el)) {
+      var prev = hidden.get(el);
+      hidden.delete(el);
+      el.style.removeProperty('display');
+      if (prev.value) el.style.setProperty('display', prev.value, prev.priority);
+    }
+  }
+  function safeReturn(raw) {
+    if (typeof raw !== 'string' || raw.charAt(0) !== '/' || raw.slice(0, 2) === '//' || raw.indexOf('\\') !== -1) return '';
+    try {
+      var u = new URL(raw, location.origin);
+      return u.origin === location.origin ? u.pathname + u.search + u.hash : '';
+    } catch (e) { return ''; }
+  }
+  function open() {
+    var overlay = document.getElementById('auth-overlay');
+    if (overlay && typeof window.openAuthModal === 'function') {
+      // Keep the sign-in sheet above the comment and evidence sheets.
+      overlay.style.zIndex = '150';
+      window.openAuthModal();
+      return;
+    }
+    try { sessionStorage.setItem(RETURN_KEY, location.pathname + location.search + location.hash); } catch (e) {}
+    location.assign('/?comment_signin=1');
+  }
+  function requireUser() {
+    if (user()) return true;
+    open();
+    notify();
+    return false;
+  }
+  function post(url, body) {
+    var u = user();
+    if (!u) {
+      open();
+      notify();
+      return Promise.reject(new Error('Sign in to do that.'));
+    }
+    return Promise.resolve().then(function () { return u.getIdToken(); }).then(function (t) {
+      if (!t) throw new Error('Sign in to do that.');
+      return fetch(url, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', Authorization: 'Bearer ' + t },
+        body: JSON.stringify(body)
+      });
+    }).then(function (res) {
+      if (res.status === 401) open();
+      return res;
+    });
+  }
+
+  function composer(id, opts) {
+    if (gates[id]) { gates[id](); return; }
+    var anchor = document.getElementById(opts.anchor);
+    if (!anchor) return;
+    anchor = opts.container ? opts.container(anchor) : anchor;
+    var targets = opts.targets();
+    var prompt = document.createElement('div');
+    prompt.id = id;
+    prompt.className = 'pdx-comment-signin';
+    prompt.setAttribute('role', 'status');
+    prompt.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.03);color:#e2e8f0;font-size:14px;';
+    var message = document.createElement('p');
+    message.style.cssText = 'margin:0;flex:1 1 200px;line-height:1.4;';
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = opts.label || 'Sign in to comment';
+    button.style.cssText = 'padding:9px 18px;border:0;border-radius:999px;background:#2563eb;color:#fff;font-weight:700;cursor:pointer;';
+    button.addEventListener('click', open);
+    prompt.appendChild(message);
+    prompt.appendChild(button);
+    anchor.parentNode.insertBefore(prompt, anchor);
+
+    gates[id] = function () {
+      var u = user();
+      targets.forEach(function (t) { hide(t, !u); });
+      prompt.style.display = !u && !(opts.suppress && opts.suppress()) ? 'flex' : 'none';
+      message.textContent = checking() ? 'Checking your account…' :
+        (opts.message || 'Anyone can read this discussion. Sign in with a free account to join it.');
+      button.hidden = checking();
+      if (u && opts.name) {
+        var input = document.getElementById(opts.name);
+        if (input && !input.value) {
+          input.value = u.displayName || 'Member';
+          if (opts.onName) opts.onName();
+        }
+      }
+    };
+    listen();
+    gates[id]();
+  }
+
+  var pendingReturn = null;
+  function settled() {
+    if (pendingReturn === null) return false;
+    var back = pendingReturn;
+    pendingReturn = null;
+    try { sessionStorage.removeItem(RETURN_KEY); } catch (e) {}
+    if (!back) return false;
+    location.assign(back);
+    return true;
+  }
+
+  window.PDXPostAuth = {
+    user: user,
+    requireUser: requireUser,
+    open: open,
+    post: post,
+    composer: composer,
+    subscribe: function (cb) { callbacks.push(cb); listen(); },
+    refresh: notify,
+    settled: settled
+  };
+
+  setTimeout(function () {
+    if (window.PDXAuth && window.PDXAuth.state === 'unknown') { expired = true; notify(); }
+  }, 6000);
+
+  // Pages without their own sign-in sheet send the reader to the homepage one.
+  try {
+    var params = new URLSearchParams(location.search);
+    if ((location.pathname === '/' || location.pathname === '/index.html') && params.get('comment_signin') === '1') {
+      pendingReturn = safeReturn(sessionStorage.getItem(RETURN_KEY));
+      var start = function () {
+        var waited = 0;
+        (function attempt() {
+          var ready = typeof window.openAuthModal === 'function' && document.getElementById('auth-overlay');
+          if (!ready || (checking() && waited < 6000)) {
+            waited += 100;
+            if (waited <= 8000) setTimeout(attempt, 100);
+            return;
+          }
+          var cleanUrl = new URL(location.href);
+          cleanUrl.searchParams.delete('comment_signin');
+          history.replaceState(history.state, '', cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
+          if (user()) { settled(); return; }
+          open();
+        })();
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+      else start();
+    }
+  } catch (e) {}
+})();

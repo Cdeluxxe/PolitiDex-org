@@ -218,12 +218,14 @@
     var btn = form.querySelector('button');
     var key = form.elements && form.elements.key ? form.elements.key.value : '';
     var note = form.elements && form.elements.note ? form.elements.note.value : '';
+    if (!window.PDXPostAuth || !window.PDXPostAuth.user()) {
+      if (msg) msg.textContent = 'Sign in to send a flag.';
+      if (window.PDXPostAuth) window.PDXPostAuth.open();
+      else location.assign('/?comment_signin=1');
+      return;
+    }
     if (btn) btn.disabled = true;
-    fetch(FLAG_ENDPOINT, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', accept: 'application/json' },
-      body: JSON.stringify({ kind: 'dirkey_flag', politician_id: form.getAttribute('data-pid'), key: key, note: note })
-    }).then(function (r) {
+    window.PDXPostAuth.post(FLAG_ENDPOINT, { kind: 'dirkey_flag', politician_id: form.getAttribute('data-pid'), key: key, note: note }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       if (form.elements && form.elements.note) form.elements.note.value = '';
       if (msg) msg.textContent = 'Thanks. Your flag was sent.';

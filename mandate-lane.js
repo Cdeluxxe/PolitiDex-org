@@ -148,6 +148,7 @@
   }
 
   function handleAgendaVote(btn, pid, dir) {
+    if (!window.PDXPostAuth || !window.PDXPostAuth.requireUser()) return;
     const card  = btn.closest('.card-holo');
     const upBtn   = card.querySelector('.agenda-vote-up');
     const downBtn = card.querySelector('.agenda-vote-down');
@@ -186,11 +187,8 @@
     if (typeof _updateMandateVoteTotal === 'function') _updateMandateVoteTotal();
     localStorage.setItem('pdx_agenda_voted', JSON.stringify(_agendaVoted));
     if (upDelta !== 0 || downDelta !== 0) {
-      fetch('/api/shared-votes', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ pid: pid, likes: upDelta, dislikes: downDelta })
-      }).then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); })
+      window.PDXPostAuth.post('/api/shared-votes', { pid: pid, likes: upDelta, dislikes: downDelta })
+        .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); })
         .catch(function(e) { console.warn("agenda vote write error:", e); });
     }
     // The Firestore write above is the whole of it. A mirror POST to /api/votes
@@ -280,6 +278,14 @@
     document.getElementById('af-btn-label').textContent = 'Submit Idea →';
     document.getElementById('af-submit-btn').disabled = false;
     document.getElementById('af-submit-btn').style.opacity = '1';
+    if (window.PDXPostAuth) {
+      window.PDXPostAuth.composer('agenda-signin-prompt', {
+        anchor: 'agenda-form-wrap',
+        targets: function () { return [document.getElementById('agenda-form-wrap'), document.getElementById('af-submit-btn')]; },
+        label: 'Sign in to submit an idea',
+        message: 'Anyone can read the community proposals. Sign in with a free account to share your own idea.'
+      });
+    }
     overlay.style.display = 'flex';
     overlay.style.alignItems = 'center';
     overlay.style.justifyContent = 'center';
@@ -443,6 +449,7 @@
   });
 
   function submitAgendaIdea() {
+    if (!window.PDXPostAuth || !window.PDXPostAuth.requireUser()) return;
     const title  = document.getElementById('af-title').value.trim();
     const desc   = document.getElementById('af-desc').value.trim();
     const catSel = document.getElementById('af-category');
@@ -499,13 +506,10 @@
   // Netlify Database behind /api/mandate-proposals; this client fetches the list,
   // renders cards, submits new proposals, and records one-click support.
   //
-  // Identity today is a lightweight, anonymous "participant key" minted once per
-  // browser and kept in localStorage. It is sent as submitterKey / voterKey so
-  // the server can attribute a submission and enforce one-support-per-proposal.
-  // When real auth arrives, swap _participantKey() for the signed-in uid and the
-  // rest of this file is unchanged. Locally-supported ids are also cached so the
-  // board renders instantly and correctly even before the network round-trips —
-  // a belt-and-suspenders guard on top of the server's unique constraint.
+  // Identity is the signed-in account, verified by the server. An older browser
+  // participant key is kept only so people can undo support they gave before
+  // sign-in became required.
+
   (function () {
     'use strict';
 
@@ -514,17 +518,25 @@
     var LS_SUPPORTED = 'pdx_proposal_supported';   // { [id]: true } cache
     var REFRESH_MS = 25000;                          // gentle live refresh cadence
 
-    // ── Participant identity (stable, anonymous, per-browser) ────────────────
+    // ── Previous browser identity: retained only for older support votes ─────
     function _participantKey() {
-      var k = null;
-      try { k = localStorage.getItem(LS_KEY); } catch (e) {}
-      if (!k) {
-        k = (window.crypto && crypto.randomUUID)
-          ? crypto.randomUUID()
-          : 'pk-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
-        try { localStorage.setItem(LS_KEY, k); } catch (e) {}
-      }
-      return k;
+      try { return localStorage.getItem(LS_KEY) || ''; } catch (e) { return ''; }
+    }
+
+    function _publicRead(url) {
+      var u = window.PDXPostAuth && window.PDXPostAuth.user();
+      var token = u ? Promise.resolve().then(function () { return u.getIdToken(); }).catch(function () { return null; }) : Promise.resolve(null);
+      return token.then(function (t) {
+        var headers = { 'Accept': 'application/json' };
+        if (t) headers.Authorization = 'Bearer ' + t;
+        return fetch(url, { headers: headers })
+          .then(function (r) { if (!r.ok) throw new Error('list failed'); return r.json(); });
+      });
+    }
+
+    function _memberPost(url, body) {
+      if (!window.PDXPostAuth) return Promise.reject(new Error('Sign in to do that.'));
+      return window.PDXPostAuth.post(url, body);
     }
 
     // ── Local cache of which proposals this browser has supported ────────────
@@ -614,22 +626,16 @@
     function apiList(sort) {
       var url = API_BASE + '?sort=' + encodeURIComponent(sort || 'top') +
                 '&key=' + encodeURIComponent(_participantKey());
-      return fetch(url, { headers: { 'Accept': 'application/json' } })
-        .then(function (r) { if (!r.ok) throw new Error('list failed'); return r.json(); });
+      return _publicRead(url);
     }
     function apiSubmit(data) {
-      return fetch(API_BASE, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      return _memberPost(API_BASE, {
           title: data.title,
           description: data.description,
           category: data.category || null,
           submitterName: data.submitterName || '',
-          submitterKey: _participantKey(),
           // Optional politician links chosen in the submit modal's picker.
           linkedPoliticianIds: Array.isArray(data.linkedPoliticianIds) ? data.linkedPoliticianIds : []
-        })
       }).then(function (r) {
         return r.json().then(function (body) {
           if (!r.ok) throw new Error(body && body.error ? body.error : 'Submit failed');
@@ -638,11 +644,8 @@
       });
     }
     function apiSupport(id) {
-      return fetch(API_BASE + '/' + id + '/support', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ voterKey: _participantKey() })
-      }).then(function (r) {
+      return _memberPost(API_BASE + '/' + id + '/support', { voterKey: _participantKey() })
+      .then(function (r) {
         return r.json().then(function (body) {
           if (!r.ok) throw new Error(body && body.error ? body.error : 'Support failed');
           return body; // { supported, supportCount }
@@ -659,8 +662,7 @@
     function apiByPolitician(pid) {
       var url = API_BASE + '?politician=' + encodeURIComponent(pid) +
                 '&key=' + encodeURIComponent(_participantKey());
-      return fetch(url, { headers: { 'Accept': 'application/json' } })
-        .then(function (r) { if (!r.ok) throw new Error('related failed'); return r.json(); });
+      return _publicRead(url);
     }
 
     function relatedSectionHTML(list) {
@@ -1009,6 +1011,7 @@
     var _supportInFlight = {};
     window.toggleProposalSupport = function (id, btn) {
       if (_supportInFlight[id]) return;
+      if (!window.PDXPostAuth || !window.PDXPostAuth.requireUser()) return;
       _supportInFlight[id] = true;
 
       var countEl = document.getElementById('pp-count-' + id);
