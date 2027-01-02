@@ -82,11 +82,11 @@ check("bill links get the bill-link class", mdBlock.includes("pdx-co-bill-link")
 
 console.log("\n4 · Mic mute on one tap, including buffered speech");
 const micFn = overlay.slice(overlay.indexOf("function toggleMicMuted()"), overlay.indexOf("function ensureGlimpse"));
-check("buffered speech is submitted before the mic is muted", micFn.includes("voiceTurnBuf.hasPending()") && micFn.includes("flushNow") && micFn.indexOf("flushNow") < micFn.indexOf("setMicMuted(true)"));
+check("buffered speech is submitted before the mic is muted", micFn.includes("voiceTurnBuf.hasPending()") && micFn.includes("flushNow") && micFn.indexOf("flushNow") < micFn.indexOf("setMicMuted(true)", micFn.indexOf("if (!micMuted() && voiceLoop)")));
 check("flush happens before the listening loop is stopped", micFn.indexOf("flushNow") < micFn.indexOf("stopVoiceLoop"));
 check("an unmuted listening mic still mutes in that same tap", /if \(!micMuted\(\) && voiceLoop\) \{[\s\S]*?setMicMuted\(true\);/.test(micFn));
 check("with no buffered speech the tap still mutes", micFn.includes("setMicMuted(true)"));
-check("open chat mic that shows Mute mic mutes even if listening paused", micFn.includes("!ui.chat.hidden") && micFn.indexOf("!ui.chat.hidden") < micFn.indexOf("if (micMuted() || !voiceLoop)"));
+check("open chat shows an idle microphone as muted and the next tap starts listening", overlay.includes("var cmm = micMuted() || (!voiceLoop && !recorderActive());") && micFn.includes("if (micMuted() || !voiceLoop)") && !micFn.includes("if (!micMuted() && !voiceLoop && ui && ui.chat"));
 
 console.log("\n5 · Full-screen modal layout");
 const css = R("compass-overlay.css");

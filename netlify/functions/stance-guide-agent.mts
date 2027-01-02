@@ -149,28 +149,38 @@ async function callVoiceModel(opts: { audioBase64: string; mimeType: string; mod
     throw new Error("gemini_gateway_not_configured");
   }
   const genAI = new GoogleGenAI({}); // Netlify AI Gateway injects GEMINI_API_KEY & GOOGLE_GEMINI_BASE_URL
-  const res = await genAI.models.generateContent({
-    model: opts.model || DEFAULT_VOICE_MODEL,
-    contents: [
-      {
-        role: "user",
-        parts: [
+  const mimeType = String(opts.mimeType || "audio/webm").split(";")[0].trim().toLowerCase() || "audio/webm";
+  const models = Array.from(new Set([opts.model || DEFAULT_VOICE_MODEL, DEFAULT_VOICE_MODEL, "gemini-3.8-flash"]));
+  let lastError: unknown = null;
+  for (const model of models) {
+    try {
+      const res = await genAI.models.generateContent({
+        model,
+        contents: [
           {
-            text: "Transcribe the user's spoken words verbatim. Do not paraphrase, summarize, or add punctuation that changes meaning. Return only the exact transcript text.",
-          },
-          {
-            inlineData: {
-              mimeType: opts.mimeType || "audio/webm",
-              data: opts.audioBase64,
-            },
+            role: "user",
+            parts: [
+              {
+                text: "Transcribe the user's spoken words verbatim. Do not paraphrase, summarize, or add punctuation that changes meaning. Return only the exact transcript text.",
+              },
+              {
+                inlineData: {
+                  mimeType,
+                  data: opts.audioBase64,
+                },
+              },
+            ],
           },
         ],
-      },
-    ],
-  });
-
-  return { transcript: (res.text || "").trim() };
+      });
+      return { transcript: (res.text || "").trim() };
+    } catch (err) {
+      lastError = err;
+    }
+  }
+  throw lastError || new Error("voice_transcription_failed");
 }
+
 
 // ── 3-tier Compass usage caps (Colt, Dec 24 2026) ────────────────────────────
 // Tier 1  Guest (signed out):              5 AI replies/day, 15/month → Join the People
