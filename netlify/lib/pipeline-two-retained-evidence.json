@@ -115,5 +115,47 @@
    "link": "https://www.govinfo.gov/content/pkg/CHRG-119hhrg64303/html/CHRG-119hhrg64303.htm",
    "excerpt": "Because limited gas pipeline capacity in New England regions restrict supply and raise prices, power plants had to opt for more expensive and less efficient fuel oil."
   }
+ },
+ {
+  "pid": "trump",
+  "key": "legal_immigration_limits",
+  "stance": "support",
+  "replacementUrl": "https://web.archive.org/web/20160929155137id_/https://www.donaldjtrump.com/policies/immigration/",
+  "source": {
+   "type": "Archived Trump campaign website (Wayback Machine capture 2016-09-29)",
+   "label": "Archived Trump campaign website (Wayback Machine capture 2016-09-29)",
+   "url": "https://web.archive.org/web/20160929155137id_/https://www.donaldjtrump.com/policies/immigration/",
+   "link": "https://web.archive.org/web/20160929155137id_/https://www.donaldjtrump.com/policies/immigration/",
+   "date": "2016-09-29",
+   "excerpt": "Establish new immigration controls to boost wages and to ensure that open jobs are offered to American workers first."
+  }
+ },
+ {
+  "pid": "trump",
+  "key": "legal_immigration_limits",
+  "stance": "support",
+  "replacementUrl": "https://web.archive.org/web/20160929155137id_/https://www.donaldjtrump.com/policies/immigration/",
+  "source": {
+   "type": "Archived Trump campaign website (Wayback Machine capture 2015-12-31)",
+   "label": "Archived Trump campaign website (Wayback Machine capture 2015-12-31)",
+   "url": "https://web.archive.org/web/20151231145521id_/https://www.donaldjtrump.com/positions/immigration-reform",
+   "link": "https://web.archive.org/web/20151231145521id_/https://www.donaldjtrump.com/positions/immigration-reform",
+   "date": "2015-12-31",
+   "excerpt": "The J-1 visa jobs program for foreign youth will be terminated and replaced with a resume bank for inner city youth provided to all corporate subscribers to the J-1 visa program."
+  }
+ },
+ {
+  "pid": "trump",
+  "key": "legal_immigration_limits",
+  "stance": "support",
+  "replacementUrl": "https://web.archive.org/web/20160929155137id_/https://www.donaldjtrump.com/policies/immigration/",
+  "source": {
+   "type": "Archived Trump campaign website (Wayback Machine capture 2015-12-31)",
+   "label": "Archived Trump campaign website (Wayback Machine capture 2015-12-31)",
+   "url": "https://web.archive.org/web/20151231145521id_/https://www.donaldjtrump.com/positions/immigration-reform",
+   "link": "https://web.archive.org/web/20151231145521id_/https://www.donaldjtrump.com/positions/immigration-reform",
+   "date": "2015-12-31",
+   "excerpt": "increase fees on all temporary visas issued to Mexican CEOs and diplomats (and if necessary cancel them); increase fees on all border crossing cards – of which we issue about 1 million to Mexican nationals each year (a major source of visa overstays); increase fees on all NAFTA worker visas from Mexico (another major source of overstays); and increase fees at ports of entry to the United States from Mexico"
+  }
  }
 ]
