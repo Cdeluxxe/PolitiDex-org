@@ -131,12 +131,18 @@ const previewReq = (url, method = 'GET', body, headers = {}) => new Request('htt
 
 // ── Preview (no service account): database fallback ──
 delete process.env.FIREBASE_SERVICE_ACCOUNT;
-let res = await votesFn.default(previewReq('/api/shared-votes', 'POST', { pid: 'trump', likes: 1, dislikes: 0 }));
+const MEMBER = { authorization: 'Bearer member' };
+for (const headers of [{}, { authorization: 'Bearer guest' }, { authorization: 'Bearer expired' }]) {
+  const blocked = await votesFn.default(previewReq('/api/shared-votes', 'POST', { pid: 'trump', likes: 1, dislikes: 0, uid: 'member' }, headers));
+  check(blocked.status === 401 && (await blocked.json()).error === 'Sign in to do that.', 'shared votes reject guests: ' + JSON.stringify(headers));
+}
+check(sqlite.prepare('select count(*) as n from pdx_shared_votes').get().n === 0, 'blocked shared votes store nothing');
+let res = await votesFn.default(previewReq('/api/shared-votes', 'POST', { pid: 'trump', likes: 1, dislikes: 0 }, MEMBER));
 check(res.status === 200 && (await res.json()).likes === 1, 'preview vote creates tally');
-res = await votesFn.default(previewReq('/api/shared-votes', 'POST', { pid: 'trump', likes: -1, dislikes: 1 }));
+res = await votesFn.default(previewReq('/api/shared-votes', 'POST', { pid: 'trump', likes: -1, dislikes: 1 }, MEMBER));
 let body = await res.json();
 check(body.likes === 0 && body.dislikes === 1, 'preview vote applies switch');
-res = await votesFn.default(previewReq('/api/shared-votes', 'POST', { pid: 'trump', likes: -1, dislikes: 0 }));
+res = await votesFn.default(previewReq('/api/shared-votes', 'POST', { pid: 'trump', likes: -1, dislikes: 0 }, MEMBER));
 check((await res.json()).likes === 0, 'tally never goes below zero');
 res = await votesFn.default(previewReq('/api/shared-votes'));
 body = await res.json();
@@ -144,11 +150,11 @@ check(body.store === 'db' && body.votes.trump.dislikes === 1, 'preview batched r
 check(calls.length === 0, 'preview never calls Firestore');
 
 for (const badBody of [{ pid: 'a/b', likes: 1 }, { pid: 'trump', likes: 2 }, { pid: 'trump', likes: 0, dislikes: 0 }, { pid: 'trump', likes: 0.5 }, { likes: 1 }]) {
-  res = await votesFn.default(previewReq('/api/shared-votes', 'POST', badBody));
+  res = await votesFn.default(previewReq('/api/shared-votes', 'POST', badBody, MEMBER));
   check(res.status === 400, 'rejects invalid vote ' + JSON.stringify(badBody));
 }
 globalThis.__fsLimited = true;
-res = await votesFn.default(previewReq('/api/shared-votes', 'POST', { pid: 'trump', likes: 1 }));
+res = await votesFn.default(previewReq('/api/shared-votes', 'POST', { pid: 'trump', likes: 1 }, MEMBER));
 check(res.status === 429, 'vote writes are rate limited');
 globalThis.__fsLimited = false;
 
@@ -184,10 +190,14 @@ check(body.store === 'fs' && body.votes.trump.likes === 5 && body.votes['agenda-
 check(calls.length > 0 && calls.every(c => c.auth === 'Bearer admin-token'), 'Firestore reads use server credentials');
 res = await votesFn.default(req('/api/shared-votes?pid=nobody'));
 check((await res.json()).votes.nobody.likes === 0, 'unknown id reads as zero');
-res = await votesFn.default(req('/api/shared-votes', 'POST', { pid: 'trump', likes: 1, dislikes: -1 }));
+for (const headers of [{}, { authorization: 'Bearer guest' }, { authorization: 'Bearer expired' }]) {
+  const blocked = await votesFn.default(req('/api/shared-votes', 'POST', { pid: 'trump', likes: 1 }, headers));
+  check(blocked.status === 401, 'Firestore shared votes reject guests: ' + JSON.stringify(headers));
+}
+res = await votesFn.default(req('/api/shared-votes', 'POST', { pid: 'trump', likes: 1, dislikes: -1 }, MEMBER));
 body = await res.json();
 check(body.likes === 6 && body.dislikes === 1 && fsVotes.trump.likes === 6, 'production vote updates Firestore');
-res = await votesFn.default(req('/api/shared-votes', 'POST', { pid: 'newperson', likes: 1 }));
+res = await votesFn.default(req('/api/shared-votes', 'POST', { pid: 'newperson', likes: 1 }, MEMBER));
 check((await res.json()).likes === 1 && fsVotes.newperson.likes === 1, 'first vote creates the Firestore tally');
 res = await votesFn.default(req('/api/shared-votes'));
 check((await res.json()).votes.trump.likes === 6, 'write clears the cached read');
@@ -208,7 +218,7 @@ delete process.env.FIREBASE_SERVICE_ACCOUNT;
 const ld = read('like-dislike.js'), ml = read('mandate-lane.js'), ix = read('index.html');
 check(!/db\.collection\('votes'\)/.test(ld), 'like-dislike.js does not read or write Firestore votes');
 check(!/onSnapshot/.test(ld.slice(ld.indexOf('function _startVotesListener'), ld.indexOf('function initDirLikes'))), 'votes loader opens no listeners');
-check(ld.includes("fetch('/api/shared-votes'"), 'like-dislike.js uses the shared votes endpoint');
+check(ld.includes("window.PDXPostAuth.post('/api/shared-votes'"), 'like-dislike.js uses the shared votes endpoint');
 check(ld.includes("collection('users').doc(user.uid).collection('votes')"), 'personal vote history still saves to the owner path');
 check(!/collection\('votes'\)/.test(ml) && ml.includes("/api/shared-votes"), 'mandate agenda votes use the server');
 check(!/collection\('claims'\)/.test(ix), 'index.html does not touch Firestore claims');

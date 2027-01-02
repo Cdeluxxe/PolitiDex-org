@@ -186,6 +186,7 @@ function json(data, status = 200) {
   });
 }
 const bad = (error) => json({ error }, 400);
+const unauth = () => json({ error: "Sign in to do that." }, 401);
 
 function dto(r) {
   return {
@@ -227,6 +228,13 @@ export async function handleLegacyComments(req) {
     const url = new URL(req.url);
     const path = url.pathname.replace(/^\/api\/legacy-comments/, "").replace(/\/+$/, "");
     const method = req.method.toUpperCase();
+
+    // Reading is public. Every write needs a real, verified account.
+    let viewer = null;
+    if (method !== "GET") {
+      viewer = await verifyUser(req);
+      if (!viewer || viewer.isAnonymous) return unauth();
+    }
 
     if (method === "GET" && path === "/counts") return await commentCounts(url);
 
@@ -295,10 +303,6 @@ export async function handleLegacyComments(req) {
 
     if (method !== "POST" || path !== "") return json({ error: "Not found." }, 404);
 
-    if (req.headers.has("authorization")) {
-      const viewer = await verifyUser(req);
-      if (!viewer) return json({ error: "Your sign-in expired. Reload the page and try again." }, 401);
-    }
     const body = await req.json().catch(() => null);
     if (!body || typeof body !== "object") return bad("Invalid request.");
     const kind = typeof body.kind === "string" && Object.hasOwn(KINDS, body.kind) ? KINDS[body.kind] : null;
@@ -352,7 +356,8 @@ export async function handleLegacyComments(req) {
 
     if (useFirestore) {
       const token = await adminToken(sa);
-      const fields = Object.fromEntries(Object.entries(message).map(([k, v]) => [k, encode(v)]));
+      // Store the verified author without exposing account ids in public reads.
+      const fields = Object.fromEntries(Object.entries({ ...message, author_uid: viewer.uid }).map(([k, v]) => [k, encode(v)]));
       const res = await fetch(
         "https://firestore.googleapis.com/v1/projects/" + DEFAULT_PROJECT_ID +
         "/databases/(default)/documents/comments_v2?documentId=" + encodeURIComponent(message.id),
@@ -366,6 +371,7 @@ export async function handleLegacyComments(req) {
     } else {
       await db.insert(pdxLegacyComments).values({
         id: message.id,
+        authorUid: viewer.uid,
         pid: message.pid,
         name: message.name,
         text: message.text,

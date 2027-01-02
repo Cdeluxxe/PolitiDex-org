@@ -541,7 +541,7 @@ function nameSlug(s: string): string {
 export function positionsOnFile(pid: string, name: string, keys: PipelineKeys | null): number {
   const rec = POSITIONS[pid] || {};
   const curated = Number(rec.n) > 0 ? Number(rec.n) : 0;
-  const ids = [pid, ...(rec.a || []), nameSlug(name)];
+  const ids = [pid, ...(rec.a || []), ...(pid === "stephen_miller_ut" ? [] : [nameSlug(name)])];
   return curated + pipelineFill(keys, ids, rec.k || []).length;
 }
 // "12 documented positions on file" — the page's own noun, or "" for none.

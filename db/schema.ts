@@ -2597,6 +2597,7 @@ export const pdxLegacyComments = pgTable(
   "pdx_legacy_comments",
   {
     id: text().primaryKey(),
+    authorUid: text("author_uid"),
     pid: text().notNull(),
     name: text().notNull(),
     text: text().notNull(),

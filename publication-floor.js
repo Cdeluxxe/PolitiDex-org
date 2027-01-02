@@ -162,6 +162,8 @@
     if (pid && aliases[pid] && isList(s[aliases[pid]])) return s[aliases[pid]];
     var d = sources(src).roster[pid];
     var nameSlug = d && d.name ? stanceSlug(d.name) : '';
+    // A different person shares this display name; use only this person's own id.
+    if (pid === 'stephen_miller_ut') nameSlug = '';
     if (nameSlug && isList(s[nameSlug])) return s[nameSlug];
     if (nameSlug && aliases[nameSlug] && isList(s[aliases[nameSlug]])) return s[aliases[nameSlug]];
     return null;
