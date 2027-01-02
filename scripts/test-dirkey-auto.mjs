@@ -186,9 +186,20 @@ function boot(pid, { autoTable = auto, posts = [] } = {}) {
   };
   const ctx = { window: { _pdxCurrentProfileId: pid }, document, fetch, console, setTimeout };
   ctx.window.window = ctx.window; ctx.window.document = document;
+  const bootAuth = { currentUser: { uid: 'member', isAnonymous: false, getIdToken: async () => 'member-token' } };
+  const authWindow = {
+    openAuthModal() { authWindow.opened++; }, opened: 0,
+  };
+  const authCtx = { window: authWindow, auth: bootAuth, fetch, console, setTimeout() {}, URLSearchParams,
+    URL, Map, location: { pathname: '/person', search: '', assign() { authWindow.opened++; } },
+    document: { getElementById: (id) => (id === 'auth-overlay' ? { style: {} } : null) } };
+  vm.createContext(authCtx);
+  const bootCode = R('firebase-boot.js');
+  vm.runInContext(bootCode.slice(bootCode.indexOf('// Shared sign-in gate for public comments')), authCtx);
+  ctx.window.PDXPostAuth = authWindow.PDXPostAuth;
   vm.createContext(ctx);
   vm.runInContext(`var window = this.window; ${R('person-directional-keys.js')}`, ctx);
-  return { api: ctx.window.PDXPersonDirectionalKeys, body, posts };
+  return { api: ctx.window.PDXPersonDirectionalKeys, body, posts, bootAuth, authWindow };
 }
 const tick = () => new Promise((r) => setTimeout(r, 0));
 // The per-row review labels ("Under review" / "Cross-checked") are the only
@@ -263,7 +274,7 @@ t('a flag records person id, key, optional note and timestamp — and nothing el
 });
 t('the flag control sends those fields to the existing endpoint and leaves the public row as it was', async () => {
   const posts = [];
-  const { body, api } = boot(AUTO_PID, { posts });
+  const { body, api, bootAuth, authWindow } = boot(AUTO_PID, { posts });
   await tick(); await tick(); await tick();
   const host = find(body, '#pdx-dirkeys');
   const before = host.innerHTML;
@@ -276,6 +287,17 @@ t('the flag control sends those fields to the existing endpoint and leaves the p
     querySelector: (s) => (s === 'button' ? btn : msg), elements: { key: { value: key }, note: { value: 'Quote is from a menu.' } } };
   let prevented = false;
   assert.equal(host.listeners.submit.length, 1);
+  const member = bootAuth.currentUser;
+  for (const guest of [null, { uid: 'anon', isAnonymous: true, getIdToken: async () => 'anon' }]) {
+    bootAuth.currentUser = guest;
+    const opened = authWindow.opened;
+    host.listeners.submit[0]({ target: form, preventDefault() {} });
+    await tick(); await tick(); await tick();
+    assert.equal(posts.length, 0, 'guest flag is not sent');
+    assert.equal(authWindow.opened, opened + 1, 'guest flag opens sign-in');
+    assert.equal(btn.disabled, false);
+  }
+  bootAuth.currentUser = member;
   host.listeners.submit[0]({ target: form, preventDefault() { prevented = true; } });
   await tick(); await tick(); await tick();
   assert.ok(prevented);
@@ -327,7 +349,10 @@ t('no migration, no new function, and the worker precache list is untouched', ()
     'netlify/database/migrations/20261219000000_create_pdx_fec_money_tables/migration.sql',
     'netlify/database/migrations/20261219000000_create_pdx_fec_money_tables/snapshot.json',
     // The curator-only campaign-pages lane health route for /admin (read-only).
-    'netlify/functions/campaign-pages-health-admin.mts'];
+    'netlify/functions/campaign-pages-health-admin.mts',
+    // Signed-in comment authors (a later pass's migration).
+    'netlify/database/migrations/20270101001222_pdx_legacy_comments_author.sql',
+    'netlify/database/migrations/20270101001223_ensure_pdx_shared_votes.sql'];
   if (added != null) assert.deepEqual(added.split('\n').filter((l) => /^(?:\?\?|A)/.test(l) && !LATER.some((f) => l.endsWith(' ' + f))), [], 'no new function or migration file');
   const sw = R('sw.js');
   for (const f of ['person-directional-keys.js', 'person-directional-keys-auto.json', 'person-directional-keys.json']) assert.ok(!sw.includes(`'/${f}'`), `${f} is not precached`);

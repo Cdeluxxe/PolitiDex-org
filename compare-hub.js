@@ -336,6 +336,7 @@
     function closeAuthModal() {
       const overlay = document.getElementById('auth-overlay');
       overlay.style.opacity = '0';
+      if (window.PDXPostAuth && window.PDXPostAuth.settled()) return;
       // THE SHEET CLOSING IS THE SETTLE. A reader who came from a district
       // board's Join (/?join=1&next=/district/…) is sent back to that board
       // whether they signed in or dismissed — PDXReturn owns the intent and
