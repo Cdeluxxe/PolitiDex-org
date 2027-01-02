@@ -1,6 +1,6 @@
 {
   "_generatedBy": "scripts/gen-issue-keys.mjs (from ISSUE_MAP in alignment-tool.js)",
-  "count": 272,
+  "count": 276,
   "keys": [
     "aca_subsidies",
     "ai_content_labels",
@@ -64,6 +64,7 @@
     "disability_services",
     "disaster_resilience",
     "doge",
+    "drinking_water",
     "e_verify",
     "econ_balance",
     "econ_corp_account",
@@ -159,6 +160,7 @@
     "lands_local",
     "lands_preserve",
     "law_school_accreditation",
+    "legal_immigration_limits",
     "lgbtq_rights",
     "line_item_veto",
     "lobbying_revolving_door",
@@ -237,6 +239,7 @@
     "snap_nutrition_rules",
     "social_security",
     "sound_money",
+    "special_prosecutor",
     "state_standing",
     "states_federal_power",
     "stock_trading_ban",
@@ -265,6 +268,7 @@
     "ukraine_policy",
     "union_rights",
     "usaid_foreign_aid",
+    "vaccine_policy",
     "venezuela_policy",
     "veterans",
     "voter_id",
@@ -935,6 +939,13 @@
       "us doge service",
       "doge service",
       "doge codification"
+    ],
+    "drinking_water": [
+      "drinking water",
+      "safe drinking water act",
+      "drinking water standards",
+      "pfas",
+      "lead and copper rule"
     ],
     "e_verify": [
       "e-verify",
@@ -2041,6 +2052,13 @@
       "american bar association",
       "aba accreditation"
     ],
+    "legal_immigration_limits": [
+      "limit legal immigration",
+      "immigration levels",
+      "immigration controls",
+      "visa fees",
+      "j-1 visa"
+    ],
     "lgbtq_rights": [
       "lgbtq",
       "lgbt",
@@ -2794,6 +2812,11 @@
       "severance tax in gold",
       "inflation hedge"
     ],
+    "special_prosecutor": [
+      "special prosecutor for hillary clinton",
+      "investigate hillary clinton",
+      "hillary clinton special prosecutor"
+    ],
     "state_standing": [
       "state standing",
       "cause of action",
@@ -3106,6 +3129,14 @@
       "global health aid",
       "rescission foreign aid",
       "state department aid"
+    ],
+    "vaccine_policy": [
+      "vaccine policy",
+      "vaccine policies",
+      "vaccination",
+      "vaccines",
+      "vaccinate",
+      "acip"
     ],
     "venezuela_policy": [
       "venezuela",
