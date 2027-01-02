@@ -73,6 +73,7 @@ function page(storage = new Map(), options = {}) {
     pdxEngines: { cards: () => cards }
   };
   window.window = window;
+  vm.runInNewContext(read('admin-alerts.js'), window);
   vm.runInNewContext(read('admin-layout.js'), window);
   const layout = window.pdxAdminLayout;
   function flush() { while (timers.length) timers.shift()(); }

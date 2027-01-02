@@ -24,7 +24,7 @@ export async function pullCheck(store?: any) {
 }
 
 // The latest scoring pass (crec-floor-score-cron): counts + recent promotions.
-async function scoringState() {
+export async function scoringState() {
   try {
     const st: any = await getStore(SCORE_STATE_STORE).get(SCORE_STATE_KEY, { type: "json" });
     const l = st?.latest;

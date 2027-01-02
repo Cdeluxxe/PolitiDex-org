@@ -397,7 +397,7 @@ export async function checkHealth(deps: HealthCheckDeps) {
 // One builder for both readers: GET /api/vr-ingest/status (bearer) and
 // GET /api/admin/vr-health (the curator's Firebase login). Re-evaluates the
 // failure check so the answer is current between nightly runs.
-export async function healthSection(deps: { store?: JsonStore | null; execStateStore?: JsonStore | null; now?: () => number } = {}) {
+export async function healthSection(deps: { store?: JsonStore | null; execStateStore?: JsonStore | null; now?: () => number; write?: boolean } = {}) {
   let store = deps.store;
   if (store === undefined) {
     try { store = getStore(HEALTH_STORE) as unknown as JsonStore; } catch { store = null; }
@@ -411,7 +411,7 @@ export async function healthSection(deps: { store?: JsonStore | null; execStateS
     try { return await s.get(key, { type: "json" }); } catch { return null; }
   };
   let check: any;
-  try { check = await checkHealth({ store: store ?? null, execStateStore, now: deps.now }); }
+  try { check = await checkHealth({ store: store ?? null, execStateStore, now: deps.now, write: deps.write }); }
   catch (e: any) { check = { error: `health check failed: ${e?.message || e}` }; }
   const [failureLog, parity, vrLatest, vrHistory, vrRun, execRun, execCursor] = await Promise.all([
     get(store, HEALTH_FAILURE_LOG_KEY),

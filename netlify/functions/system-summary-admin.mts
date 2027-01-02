@@ -104,16 +104,64 @@ export type Deps = {
   engineJobs?: () => Promise<any>;
 };
 
+// The attention report reads the same inputs without recording a snapshot.
+// Each input has its own timeout, so one slow query does not hide the others.
+export async function readOnlySystemSummary(timeoutMs = 5000, deps: Deps = {}): Promise<any> {
+  const res = await buildResponse(deps, timeoutMs);
+  return res.json();
+}
+
 export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
   const who = await requireAdmin(req, deps.auth);
   if (!who.ok) return json(who.status, { error: who.status === 401 ? "sign in required" : "not the curator account" });
+  return buildResponse(deps);
+}
+
+async function buildResponse(deps: Deps, readOnlyTimeoutMs?: number): Promise<Response> {
+  const readOnly = readOnlyTimeoutMs !== undefined;
+  const deadline = Date.now() + (readOnlyTimeoutMs ?? 0);
   const now = (deps.now ?? (() => new Date()))();
   const notes: string[] = [];
   const safe = async <T>(label: string, fn: () => Promise<T>): Promise<T | null> => {
-    try { return await fn(); } catch (e: any) { notes.push(`${label} unavailable — ${e?.message || e}`); return null; }
+    let timer: any;
+    try {
+      if (!readOnly) return await fn();
+      return await Promise.race([
+        Promise.resolve().then(fn),
+        new Promise<never>((_, reject) => {
+          timer = setTimeout(() => reject(new Error(`timed out after ${readOnlyTimeoutMs} ms`)), Math.max(0, deadline - Date.now()));
+        }),
+      ]);
+    } catch (e: any) { notes.push(`${label} unavailable — ${e?.message || e}`); return null; }
+    finally { if (timer) clearTimeout(timer); }
   };
   const rotation = () => deps.rotationStore ?? getStore(ROTATION_STORE_NAME);
-  const env: any = deps.switchEnv ?? await switchedEnv({ ...(deps.switchStore !== undefined ? { store: deps.switchStore } : {}), log: (l: string) => notes.push(l) });
+  const loadEnv = () => switchedEnv({ ...(deps.switchStore !== undefined ? { store: deps.switchStore } : {}), log: (l: string) => notes.push(l) });
+  const env: any = deps.switchEnv ?? (readOnly ? ((await safe("engine switches", loadEnv)) ?? process.env) : await loadEnv());
+  const readEngineJobs = () => safe("engine run status", async () => {
+    if (deps.engineJobs) return deps.engineJobs();
+    const hb = (job: string) => readOnly ? safe(`engine ${job} heartbeat`, () => readJson(rotation(), heartbeatKey(job))) : readJson(rotation(), heartbeatKey(job)).catch(() => null);
+    const part = async <T>(label: string, fn: () => Promise<T>) => {
+      if (readOnly) return await safe(label, fn);
+      try { return await fn(); } catch { return null; }
+    };
+    const [fec, ptrDb, ldaDb, ptrHb, ldaHb, billHb, billState, stateVotesHb, aipacHb] = await Promise.all([
+      part("FEC runs", dbFecRuns), part("stock trades", () => dbPersonStats("pdx_ptr_trades")), part("lobbying", () => dbPersonStats("pdx_lda_lobbying")),
+      hb("ptr-trades"), hb("lda-lobbying"), hb("bill-provisions"),
+      part("bill provisions state", () => readJson(getStore(PROVISIONS_STORE_NAME), PROVISIONS_STATE_KEY)),
+      hb("state-votes"), hb("aipac-fec"),
+    ]);
+    return {
+      fec,
+      ptr: ptrDb || ptrHb ? { db: ptrDb, hb: ptrHb } : null,
+      lda: ldaDb || ldaHb ? { db: ldaDb, hb: ldaHb } : null,
+      aipac: aipacHb ? { hb: aipacHb } : null,
+      bills: billHb || billState ? { hb: billHb, last_run: (billState as any)?.lastRun ?? null } : null,
+      // Whether the key is set — a boolean only; the key never leaves this function.
+      stateVotes: { hb: stateVotesHb, has_key: !!process.env.OPENSTATES_API_KEY },
+    };
+  });
+  const earlyEngineJobs = readOnly ? readEngineJobs() : null;
   const [baseline, ledger, sugg, crec, stances, formalPids, floorTotals, discoveryBudget, snapshots, heartbeat, youtubeUnits] = await Promise.all([
     safe("Locker baseline counts", () => readJson(rotation(), BASELINE_CACHE_KEY)),
     safe("campaign-pages ledger", () => readJson(rotation(), CAMPAIGN_PAGES_LEDGER_KEY)),
@@ -129,26 +177,7 @@ export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
     safe("raw-ingest heartbeat", () => deps.heartbeat ? deps.heartbeat() : readJson(rotation(), RAW_INGEST_HEARTBEAT_KEY)),
     safe("YouTube units today", () => deps.youtubeUnits ? deps.youtubeUnits() : readYoutubeUnits(rotation(), now)),
   ]);
-  const engineJobs = await safe("engine run status", async () => {
-    if (deps.engineJobs) return deps.engineJobs();
-    const hb = (job: string) => readJson(rotation(), heartbeatKey(job)).catch(() => null);
-    const part = async <T>(fn: () => Promise<T>) => { try { return await fn(); } catch { return null; } };
-    const [fec, ptrDb, ldaDb, ptrHb, ldaHb, billHb, billState, stateVotesHb, aipacHb] = await Promise.all([
-      part(dbFecRuns), part(() => dbPersonStats("pdx_ptr_trades")), part(() => dbPersonStats("pdx_lda_lobbying")),
-      hb("ptr-trades"), hb("lda-lobbying"), hb("bill-provisions"),
-      part(() => readJson(getStore(PROVISIONS_STORE_NAME), PROVISIONS_STATE_KEY)),
-      hb("state-votes"), hb("aipac-fec"),
-    ]);
-    return {
-      fec,
-      ptr: ptrDb || ptrHb ? { db: ptrDb, hb: ptrHb } : null,
-      lda: ldaDb || ldaHb ? { db: ldaDb, hb: ldaHb } : null,
-      aipac: aipacHb ? { hb: aipacHb } : null,
-      bills: billHb || billState ? { hb: billHb, last_run: (billState as any)?.lastRun ?? null } : null,
-      // Whether the key is set — a boolean only; the key never leaves this function.
-      stateVotes: { hb: stateVotesHb, has_key: !!process.env.OPENSTATES_API_KEY },
-    };
-  });
+  const engineJobs = await (earlyEngineJobs ?? readEngineJobs());
   const promotionEnabled = deps.promotionEnabled ?? stancePromotionEnabled(env);
   const cpRuns = sugg ? normaliseDoc(sugg).campaign_pages_runs : null;
   const body = buildSystemSummary({
@@ -167,7 +196,7 @@ export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
     locker_politicians: body.locker ? body.locker.politicians : null,
     stance_politicians: body.stances ? body.stances.politicians : null,
   }, { now });
-  if (snap.changed) {
+  if (snap.changed && !readOnly) {
     await safe("system-summary snapshot write", async () => {
       if (deps.writeSnapshots) return deps.writeSnapshots({ samples: snap.samples });
       const store = rotation();
