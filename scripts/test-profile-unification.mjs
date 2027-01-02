@@ -229,11 +229,10 @@ has(text(embed), "behind this record",
 // The other half of the merge: a president has no roll call, so the congressional
 // voting section must not mount at all — an empty vote table on a president is vote
 // vocabulary by implication.
-eq(win._renderVotingRecord(PRES, PP), "",
-  "the congressional voting section renders for a president — presidents cast no roll-call votes");
-ok(/PDXExecRecord[\s\S]{0,200}eligible\(id\)/.test(VR),
-  "voting-record.js no longer gates on the executive office, so the section is only empty by\n" +
-  "    accident of the data rather than by design");
+ok(/Executive Actions/.test(String(win._renderVotingRecord(PRES, PP) || "")),
+  "the president's full record is not the executive-worded navigable record");
+ok(!/Voting Record<\/div>/.test(String(win._renderVotingRecord(PRES, PP) || "")),
+  "the president's record shell uses roll-call wording");
 // …and it still mounts for a member.
 ok(String(win._renderVotingRecord(REP, RP) || "").length > 0,
   "the congressional voting section stopped rendering for a member of Congress");

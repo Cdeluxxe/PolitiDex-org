@@ -1919,6 +1919,22 @@
     // the right edge so the header doubles as the card's top action row.
     function _catHeadHtml(it, bmWhere) {
       var c = _catOf(it) || { label: 'Other / General', icon: '🎯' };
+      // One compact breadcrumb, coloured by the core issue, instead of the
+      // category name stacked over the child issue name.
+      if (it && it.issueKey) {
+        var bits = _issueTreeBits(it.issueKey);
+        var child = it.issueLabel || it.issueKey;
+        var crumb = bits.parent
+          ? '<button type="button" class="el-cat-head-btn" data-core-all="' + _esc(bits.coreKey) + '" title="See all evidence in ' + _esc(bits.parent) + '"><span class="el-cat-head-label">' + _esc(bits.parent) + '</span></button>' +
+            '<span class="el-crumb-sep" aria-hidden="true">›</span>' +
+            '<button type="button" class="el-issue el-issue-btn el-crumb-child" data-el-issue="' + _esc(it.issueKey) + '" title="See all evidence on ' + _esc(child) + '">' + _esc(child) + '</button>'
+          : '<button type="button" class="el-issue el-issue-btn el-crumb-child" data-el-issue="' + _esc(it.issueKey) + '" title="See all evidence on ' + _esc(child) + '">' +
+            (bits.core ? '<span class="el-core-mark">Core issue</span>' : '') + _esc(child) + '</button>';
+        return '<div class="el-cat-head el-issue-crumb"' + bits.skin + '>' + crumb +
+          _tagDotHtml(it) +
+          (bmWhere ? _bmHtml(it, bmWhere) : '') +
+        '</div>';
+      }
       return '<div class="el-cat-head el-cat-c-' + _esc(_catKeyOf(it)) + '">' +
         '<button type="button" class="el-cat-head-btn" data-el-cat="' + _esc(_catKeyOf(it)) +
           '" title="See all evidence in ' + _esc(c.label) + '">' +
@@ -2128,7 +2144,7 @@
         ? '<button type="button" class="el-btn el-btn-remove" data-rm-key="' + _esc(it.key) +
             '" data-rm-coll="' + _esc(opts.collId) + '">✕ Remove</button>'
         : '<span class="el-card-hint">Details &amp; connections →</span>';
-      var issueChip = it.issueKey ? '<button type="button" class="el-issue el-issue-btn" data-el-issue="' + _esc(it.issueKey) + '" title="See all evidence on ' + _esc(it.issueLabel) + '">' + _esc(it.issueLabel) + '</button>' : '';
+      var issueChip = '';
       var mandateChip = (it.issueKey && typeof window._pdxMandateChip === 'function')
         ? window._pdxMandateChip(it.issueKey, { compact: true }) : '';
       var dateChip = it.date ? '<span class="el-date">' + _esc(it.date) + '</span>' : '';
@@ -2992,9 +3008,7 @@
           '</div>'
         : '';
 
-      var issueChip = it.issueKey
-        ? '<button type="button" class="el-issue el-issue-btn" data-el-issue="' + _esc(it.issueKey) + '" title="See all evidence on ' + _esc(it.issueLabel) + '">' + _esc(it.issueLabel) + '</button>'
-        : '<span class="el-issue">General</span>';
+      var issueChip = it.issueKey ? '' : '<span class="el-issue">General</span>';
       var dateChip = it.date ? '<span class="el-date">' + _esc(it.date) + '</span>' : '';
       // Hero media: the video gets a large cinematic thumbnail, a bill its record
       // tile, and a quote-bearing type its pull-quote. When the quote already
@@ -4367,6 +4381,38 @@
 
     // Group the lens's items by the active mode, returning ordered groups each
     // with a label, icon, optional CSS modifier, and newest-first items.
+    function _issueTreeBits(key) {
+      var out = { skin: '', parent: '', core: false, coreKey: '' };
+      if (!key || key === '__general') return out;
+      try {
+        var C = window.PDXIssueColors;
+        if (C && typeof C.skin === 'function') out.skin = C.skin(key).attr || '';
+        var ci = (typeof window.coreIssueForKey === 'function') ? window.coreIssueForKey(key) : null;
+        if (ci && ci.key) {
+          out.coreKey = ci.key;
+          if (ci.key === key) out.core = true;
+          else out.parent = ci.label || '';
+        }
+      } catch (e) {}
+      return out;
+    }
+    function _treeNavHtml(items) {
+      var key = _polIssueSel && _polIssueSel !== '__general' ? _polIssueSel : '';
+      if (!key) return '';
+      var bits = _issueTreeBits(key);
+      if (!bits.coreKey || bits.core) return '';
+      var sibs = _polSubIssueList(items, bits.coreKey).filter(function (r) { return r.key !== key; });
+      var childLbl = '';
+      _polSubIssueList(items, bits.coreKey).forEach(function (r) { if (r.key === key) childLbl = r.label; });
+      return '<nav class="el-tree-nav"' + bits.skin + ' aria-label="Issue tree">' +
+        '<button type="button" data-core-all="' + _esc(bits.coreKey) + '">↑ ' + _esc(bits.parent || 'Core issue') + '</button>' +
+        '<span class="el-tree-crumb">' + _esc(bits.parent) + ' › ' + _esc(childLbl || key) + '</span>' +
+        (sibs.length ? '<span class="el-tree-crumb">Siblings:</span>' + sibs.map(function (r) {
+          return '<button type="button" data-tree-sib="' + _esc(r.key) + '">' + _esc(r.label) + '</button>';
+        }).join('') : '') +
+      '</nav>';
+    }
+
     function _polGroups(items) {
       var mode = _polGroupBy, groups = {}, order = [];
       function bucket(key, label, icon, cls, rank) {
@@ -4632,10 +4678,13 @@
       if (!core) return '';
       var subs = _polSubIssueList(items, core.key);
       var allOn = (_polCoreSel === core.key && !_polIssueSel);
-      return '<div class="el-pol-core-drop" id="el-pol-core-drop">' +
+      var dropSkin = '';
+      try { var Cd = window.PDXIssueColors; if (Cd && typeof Cd.skin === 'function') dropSkin = Cd.skin(core.key).attr || ''; } catch (e) { dropSkin = ''; }
+      return '<div class="el-pol-core-drop" id="el-pol-core-drop"' + dropSkin + '>' +
         '<div class="el-pol-core-drop-head">' +
-          '<span class="el-pol-core-drop-title">' + _esc(core.label) + ' · sub-issues</span>' +
-          '<button type="button" class="el-pol-core-drop-all' + (allOn ? ' active' : '') + '" data-core-all="' + _esc(core.key) + '">All in this issue</button>' +
+          '<span class="el-pol-core-drop-title"><span class="el-core-mark">Core issue</span>' + _esc(core.label) + ' › sub-issues</span>' +
+          '<button type="button" class="el-pol-core-drop-all' + (allOn ? ' active' : '') + '"' + dropSkin + ' data-core-all="' + _esc(core.key) + '">All in this issue</button>' +
+          '<button type="button" class="el-tree-up" data-tree-up="1">↑ Up to core issues</button>' +
         '</div>' +
         '<div class="el-pol-core-drop-list">' +
           (subs.length ? subs.map(_polSubChipHtml).join('') : '<span class="el-pol-core-drop-title">No sub-issues on file.</span>') +
@@ -4715,7 +4764,7 @@
               });
               return '<button type="button" class="el-pol-core-chip' + (on ? ' active' : '') + (open ? ' is-open' : '') +
                 '"' + _coreSkin(c.key) + ' data-core="' + _esc(c.key) + '" aria-pressed="' + (on ? 'true' : 'false') +
-                '" aria-expanded="' + (open ? 'true' : 'false') + '">' + _esc(c.label) +
+                '" aria-expanded="' + (open ? 'true' : 'false') + '"><span class="el-core-mark">Core issue</span>' + _esc(c.label) +
                 (n ? ' <span class="el-pol-core-n">' + n + '</span>' : '') +
                 ' <span class="el-pol-core-caret" aria-hidden="true">' + (open ? '▴' : '▾') + '</span></button>';
             }).join('') +
@@ -4870,9 +4919,13 @@
         var g = groups[_gi];
         var _its = g.items.slice(0, _budget);
         _budget -= _its.length; _rendered += _its.length;
+        var tree = (_polGroupBy === 'issue' || !_polGroupBy) ? _issueTreeBits(g.key) : { skin: '', parent: '', core: false };
+        var parentBit = tree.parent
+          ? '<span class="el-polgrp-parent">' + _esc(tree.parent) + ' › </span>'
+          : (tree.core ? '<span class="el-core-mark">Core issue</span>' : '');
         _parts.push('<section class="el-polgrp' + (g.cls ? ' ' + g.cls : '') + '">' +
-          '<div class="el-polgrp-head">' +
-            '<span class="el-polgrp-title"><span class="el-polgrp-ico" aria-hidden="true">' + _esc(g.icon) + '</span>' + _esc(g.label) + '</span>' +
+          '<div class="el-polgrp-head"' + tree.skin + '>' +
+            '<span class="el-polgrp-title">' + parentBit + '<span class="el-polgrp-ico" aria-hidden="true">' + _esc(g.icon) + '</span>' + _esc(g.label) + '</span>' +
             '<span class="el-polgrp-n">' + g.items.length + '</span>' +
           '</div>' +
           '<div class="el-grid">' + _its.map(function (it) { return _cardHtml(it); }).join('') + '</div>' +
@@ -4882,7 +4935,7 @@
         _parts.push('<div class="el-window-more" id="el-pol-more-sentinel" style="text-align:center;padding:0.75rem 0;">' +
           '<button type="button" class="el-pol-add-chip" id="el-pol-more-btn">Show more (' + (_total - _rendered) + ' more)</button></div>');
       }
-      results.innerHTML = _parts.join('');
+      results.innerHTML = _treeNavHtml(_polFootprintItems(_polSel)) + _parts.join('');
       if (_rendered < _total) {
         var _mb = document.getElementById('el-pol-more-btn');
         if (_mb) _mb.addEventListener('click', _polGrowWindow);
@@ -4969,6 +5022,20 @@
           if (rm) { _polRemove(rm.getAttribute('data-pol-rm')); return; }
           if (e.target.closest('#el-pol-clear')) { _polClear(); return; }
           if (e.target.closest('#el-pol-back')) { _setView('all'); return; }
+          if (e.target.closest('[data-tree-up]')) {
+            _polCoreOpen = '';
+            _polCoreSel = '';
+            _polIssueSel = '';
+            _renderPolSummaryAndResults(_polRoster());
+            return;
+          }
+          var sib = e.target.closest('[data-tree-sib]');
+          if (sib) {
+            _polIssueSel = sib.getAttribute('data-tree-sib') || '';
+            _polCoreSel = '';
+            _renderPolSummaryAndResults(_polRoster());
+            return;
+          }
           var coreClear = e.target.closest('#el-pol-core-clear');
           if (coreClear) {
             _polCoreSel = ''; _polIssueSel = ''; _polCoreOpen = ''; _polSubFind = ''; _polSubFindRaw = '';

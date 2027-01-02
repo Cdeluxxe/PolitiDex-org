@@ -194,6 +194,12 @@
       '.vr-group-other>.vr-group-sum .vr-group-title::before{content:"\\25B8  ";color:#8fb4e8;}',
       '.vr-group-other[open]>.vr-group-sum .vr-group-title::before{content:"\\25BE  ";}',
       '.vr-group-head{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem;flex-wrap:wrap;}',
+      '.vr-scope{display:flex;flex-direction:column;gap:.45rem;margin:.6rem 0 .4rem;padding:.6rem;border:1px solid rgba(148,163,184,.25);border-radius:.75rem;background:rgba(11,17,32,.45);}',
+      '.vr-scope-row{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;}',
+      '.vr-scope-chip{font:inherit;font-size:.74rem;font-weight:700;padding:.28rem .6rem;border-radius:999px;border:1px solid rgba(148,163,184,.4);background:rgba(255,255,255,.04);color:#d6e2f5;cursor:pointer;}',
+      '.vr-scope-chip.is-active{background:#f5c842;border-color:#f5c842;color:#0d1526;}',
+      '.vr-search{flex:1 1 10rem;min-width:0;font:inherit;font-size:.78rem;padding:.32rem .6rem;border-radius:.55rem;border:1px solid rgba(148,163,184,.35);background:rgba(11,17,32,.6);color:#e6eefb;}',
+      '.vr-scope-note{margin:0;font-size:.74rem;line-height:1.4;color:#b9c8e0;}',
       '.vr-group-title{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:.98rem;letter-spacing:.02em;color:#eef4ff;}',
       '.vr-group-n{font-size:.68rem;color:#7596c0;background:rgba(255,255,255,.06);border-radius:999px;padding:.06rem .45rem;}',
       '.vr-group-omni{font-size:.68rem;color:#c4b5fd;background:rgba(124,58,237,.14);border:1px solid rgba(124,58,237,.3);border-radius:999px;padding:.06rem .45rem;}',
@@ -2735,6 +2741,104 @@
       '</div>';
   }
 
+  function recordId(it) {
+    try { return PDXVotingRecord._measureKey(it); } catch (e) { return ''; }
+  }
+  // The actions the active Word vs Action lens counts — the same set behind the
+  // "N actions" figure on the lens buttons and the Action tile. Executive
+  // "All Actions" counts mapped actions only, while memberRecords('all') hands
+  // back every record on file, so the unmapped ones are dropped here too.
+  function lensActionRecords(pid) {
+    var VR = window.PDXVotingRecord;
+    if (!VR || typeof VR.memberRecords !== 'function') return null;
+    var recs = null;
+    try { recs = VR.memberRecords(pid); } catch (e) { recs = null; }
+    if (!recs) return null;
+    var lens = '';
+    try { lens = VR.billFocusLens(); } catch (e) { lens = ''; }
+    var exec = false;
+    try { exec = typeof VR.usesExecutiveLenses === 'function' && VR.usesExecutiveLenses(pid); } catch (e) { exec = false; }
+    if (exec && (!lens || lens === 'all' || lens === 'focused')) {
+      recs = recs.filter(function (r) {
+        if (!r) return false;
+        var n = 0;
+        try { n = VR._distinctIssueCount(r) || 0; } catch (e) { n = 0; }
+        return n >= 1 || ((r.issues || []).length > 0);
+      });
+    }
+    return recs;
+  }
+  function lensActionSet(pid) {
+    var recs = lensActionRecords(pid);
+    if (!recs) return null;
+    var set = Object.create(null);
+    recs.forEach(function (r) { var k = recordId(r); if (k) set[k] = 1; });
+    return set;
+  }
+  function lensScopeLabel(pid) {
+    var VR = window.PDXVotingRecord;
+    var lens = '';
+    try { lens = VR.billFocusLens(); } catch (e) { lens = ''; }
+    var exec = false, gov = false;
+    try { exec = VR.usesExecutiveLenses(pid); gov = VR.usesGovernorLenses(pid); } catch (e) {}
+    if (gov) {
+      try {
+        var fl = VR.governorLensFlags(lens);
+        var names = [];
+        if (fl.signed) names.push('Signed');
+        if (fl.ordered) names.push('Ordered');
+        if (fl.board) names.push('Board-approved');
+        return names.length ? names.join(' + ') : 'Signed';
+      } catch (e) { return 'Signed'; }
+    }
+    if (exec) return lens === 'bundled' ? 'Bills Signed or Vetoed' : 'All Actions';
+    if (lens === 'focused') return 'Focused';
+    if (lens === 'bundled') return 'Omnibus Bills';
+    return 'All Votes';
+  }
+  function recordSearchText(it) {
+    if (!it) return '';
+    var bits = [it.title, it.number, it.action, it.actionType, it.measureType, it.position];
+    (it.issues || []).forEach(function (m) {
+      if (m && m.issueKey) { bits.push(m.issueKey); try { bits.push(issueLabel(m.issueKey)); } catch (e) {} }
+    });
+    return bits.filter(Boolean).join(' ').toLowerCase();
+  }
+  function lensScopeBarHtml() {
+    var pid = _state.id;
+    var recs = lensActionRecords(pid);
+    if (!recs) return '';
+    var n = recs.length;
+    var allN = (_state.base && _state.base.items && _state.base.items.length) || (_state.data && _state.data.summary && _state.data.summary.totalRecords) || _state.items.length;
+    var scope = _state.filters.lensScope || 'scored';
+    var label = lensScopeLabel(pid);
+    var dir = _state.filters.alignment || '';
+    function chip(attr, val, text, on) {
+      return '<button type="button" class="vr-scope-chip' + (on ? ' is-active' : '') + '" ' + attr + '="' + val + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + text + '</button>';
+    }
+    return '<div class="vr-scope" data-vr-scopebar="1">' +
+      '<div class="vr-scope-row" role="group" aria-label="Which actions to show">' +
+        chip('data-vr-scope', 'scored', 'Scored in ' + esc(label) + ' · ' + n, scope === 'scored') +
+        chip('data-vr-scope', 'all', 'All on file · ' + allN, scope !== 'scored') +
+      '</div>' +
+      '<div class="vr-scope-row" role="group" aria-label="Direction">' +
+        chip('data-vr-dir', '', 'Any direction', !dir) +
+        chip('data-vr-dir', 'consistent', 'Backs up', dir === 'consistent') +
+        chip('data-vr-dir', 'contradicts', 'Contradicts', dir === 'contradicts') +
+        chip('data-vr-dir', 'mixed', 'Mixed', dir === 'mixed') +
+      '</div>' +
+      '<div class="vr-scope-row">' +
+        '<input type="search" class="vr-search" data-vr-search="1" placeholder="Search this record…" aria-label="Search this record" value="' + escAttr(_state.filters.q || '') + '">' +
+        '<button type="button" class="vr-scope-chip' + (_state.filters.sort === 'date' ? ' is-active' : '') + '" data-vr-datesort="date" aria-pressed="' + (_state.filters.sort === 'date' ? 'true' : 'false') + '">Newest first</button>' +
+        '<button type="button" class="vr-scope-chip' + (_state.filters.sort === 'date_asc' ? ' is-active' : '') + '" data-vr-datesort="date_asc" aria-pressed="' + (_state.filters.sort === 'date_asc' ? 'true' : 'false') + '">Oldest first</button>' +
+        '<button type="button" class="vr-scope-chip' + (!_state.filters.sort ? ' is-active' : '') + '" data-vr-datesort="" aria-pressed="' + (!_state.filters.sort ? 'true' : 'false') + '">Group by issue</button>' +
+      '</div>' +
+      '<p class="vr-scope-note">' + (scope === 'scored'
+        ? 'Showing the <b>' + n + '</b> ' + (n === 1 ? 'action' : 'actions') + ' counted in <b>' + esc(label) + '</b>, the same count as the Word vs Action lens above.'
+        : 'Showing every record on file. Actions counted in <b>' + esc(label) + '</b> (' + n + ') are listed first.') + '</p>' +
+    '</div>';
+  }
+
   // Render the body (summary + filters + list + load-more) into the section.
   function rwRetitleSection() {
     try {
@@ -2759,7 +2863,24 @@
     if (!root) return;
     rwRetitleSection();
 
-    var filteredItems = filterItemsByAlignment(_state.items, _state.filters.alignment, pm, _state.filters.issue);
+    var lensSet = lensActionSet(_state.id);
+    var scope = _state.filters.lensScope || 'scored';
+    var scopedItems = _state.items;
+    if (lensSet && scope === 'scored') {
+      scopedItems = scopedItems.filter(function (it) { return !!lensSet[recordId(it)]; });
+    }
+    var q = String(_state.filters.q || '').trim().toLowerCase();
+    if (q) {
+      scopedItems = scopedItems.filter(function (it) { return recordSearchText(it).indexOf(q) !== -1; });
+    }
+    var filteredItems = filterItemsByAlignment(scopedItems, _state.filters.alignment, pm, _state.filters.issue);
+    // Showing everything: the actions that feed the current Word vs Action lens
+    // come first, so the scored set is never buried under unscored records.
+    if (lensSet && scope !== 'scored') {
+      var inLens = [], outLens = [];
+      filteredItems.forEach(function (it) { (lensSet[recordId(it)] ? inLens : outLens).push(it); });
+      filteredItems = inLens.concat(outLens);
+    }
     var uiLimit = _state.uiLimit || 20;
     var shownItems = filteredItems.slice(0, uiLimit);
 
@@ -2810,6 +2931,7 @@
       offlineNote +
       quickJump +
       renderSummary({ summary: data.summary, items: _state.items }, pm) +
+      lensScopeBarHtml() +
       renderFilters() +
       // At most one teaching note, chosen by priority — see teachHtml().
       teachHtml(_state.items) +
@@ -3109,10 +3231,26 @@
         savePrefs({ omniNoteHidden: true });
         return;
       }
+      var scopeBtn = e.target.closest('[data-vr-scope]');
+      if (scopeBtn) { _state.filters.lensScope = scopeBtn.getAttribute('data-vr-scope') || 'scored'; _state.uiLimit = 20; renderBody(); return; }
+      var dirBtn = e.target.closest('[data-vr-dir]');
+      if (dirBtn) { _state.filters.alignment = dirBtn.getAttribute('data-vr-dir') || ''; _state.uiLimit = 20; renderBody(); return; }
+      var dateBtn = e.target.closest('[data-vr-datesort]');
+      if (dateBtn) { _state.filters.sort = dateBtn.getAttribute('data-vr-datesort') || ''; applyFilters(); return; }
       var chip = e.target.closest('[data-vr-issue]');
       if (chip) { _state.filters.issue = chip.getAttribute('data-vr-issue') || ''; applyFilters(); return; }
       if (e.target.closest('[data-vr-ui-more]')) { _state.uiLimit = (_state.uiLimit || 20) + 20; renderBody(); return; }
       if (e.target.closest('[data-vr-more]')) { loadMore(); return; }
+    });
+
+    section.addEventListener('input', function (e) {
+      var box = e.target.closest('[data-vr-search]');
+      if (!box) return;
+      _state.filters.q = box.value || '';
+      _state.uiLimit = 20;
+      renderBody();
+      var again = section.querySelector('[data-vr-search]');
+      if (again) { again.focus(); var v = again.value; again.value = ''; again.value = v; }
     });
 
     section.addEventListener('change', function (e) {
@@ -3134,10 +3272,13 @@
     // full voting record →", got a yes for the President, and printed a promise of a
     // roll-call list that can never fill. The office decides here, once, before the
     // anchor exists at all.
-    try {
-      var E = window.PDXExecRecord;
-      if (E && typeof E.eligible === 'function' && E.eligible(id)) return '';
-    } catch (e) {}
+    //
+    // The President is the one office that gate kept out, and the drawer it left
+    // behind was the short curated "Full Record of Formal Actions" — a flat list
+    // with no way to navigate, and no sign of the actions the Word vs Action lens
+    // counts. This shell already words itself for an executive record
+    // (recordWording → "Executive Actions"), groups by issue and filters, so the
+    // President gets the same navigable record governors and legislators have.
     injectStyles();
     // Register the pending hydrate job; _pdxInitVotingRecord picks it up post-render.
     window.__pdxVotingPending = { id: id, p: p };
@@ -3249,6 +3390,22 @@
     } catch (e) {}
   }
 
+  // Count links on the Word vs Action scales land here: open the full record
+  // narrowed to the actions the current lens counts.
+  window._pdxVotingRecordShowLens = function () {
+    window.__pdxVotingLensScope = 'scored';
+    if (_state && _state.filters) {
+      _state.filters.lensScope = 'scored';
+      _state.filters.alignment = '';
+      _state.filters.q = '';
+      _state.uiLimit = 20;
+      if (document.getElementById('pdx-vr-body')) renderBody();
+    }
+  };
+  if (typeof window.addEventListener === 'function') window.addEventListener('pdx-bill-focus-changed', function () {
+    if (_state && document.getElementById('pdx-vr-body') && _state.data) renderBody();
+  });
+
   window._pdxInitVotingRecord = function () {
     var job = window.__pdxVotingPending;
     window.__pdxVotingPending = null;
@@ -3284,7 +3441,8 @@
       uiLimit: 20,
       filters: {
         issue: '', alignment: '', chamber: '', actionType: '', position: '', from: '', to: '',
-        sort: (prefs.sort || ''), hideProcedural: !!prefs.hideProcedural
+        sort: (prefs.sort || ''), hideProcedural: !!prefs.hideProcedural,
+        lensScope: 'scored', q: ''
       },
       facets: { issues: [], chambers: [], actionTypes: [] },
       // focusKey: a record key (see _pdxRecordKey) that the NEXT paint should scroll

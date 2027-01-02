@@ -109,6 +109,9 @@
   }
   function jump(target) {
     try {
+      if (target === 'pdxsec-voting' && typeof window._pdxVotingRecordShowLens === 'function') {
+        window._pdxVotingRecordShowLens();
+      }
       if (window._pdxNavJump) { window._pdxNavJump(target); return; }
       var e = document.getElementById(target);
       if (e && e.scrollIntoView) e.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -246,6 +249,12 @@
     if (n === null || !(n > 0) || n >= 20) return '';
     return '<span class="pdx-early-note pdxv3-early-note">Early record: only ' + n + ' scored check' + (n === 1 ? '' : 's') + ' so far</span>';
   }
+  // Path from the selected lens's counts down into the score. The stem starts
+  // under the active detail column (data-lens-cols / data-lens-slot) and runs to
+  // the score built below, so "28 → 89 → score" can be followed by eye.
+  function lensFlowHtml() {
+    return '<div class="pdxv3-lens-flow" aria-hidden="true"><span class="pdxv3-lens-flow-stem"></span><span class="pdxv3-lens-flow-cap">feeds the score below ↓</span></div>';
+  }
   function lensControlsHtml(pid, lens) {
     var lc = lensCounts(pid);
     noteDeckRotation(lens);
@@ -268,6 +277,9 @@
           tip: 'Approvals by state boards where the governor appointed a majority of sitting members, or the votes of the governor\'s own appointees where the governor appointed a minority (each counted at ' + bw + '× a signed bill).' }
       ];
       var govDetails = [];
+      var govActiveIdx = [];
+      slices.forEach(function (sl, ix) { if (sl.n && flags[sl.key]) govActiveIdx.push(ix); });
+      var govSlot = govActiveIdx.length === 1 ? ['left', 'center', 'right'][govActiveIdx[0]] : 'center';
       var govButtons = slices.map(function (sl) {
         var entry = govSnap && govSnap[sl.lensId];
         var empty = !sl.n;
@@ -289,7 +301,7 @@
       return '<div class="pdxv3-lens-wrap" data-pdxv3-exec-lenses="1" data-pdxv3-gov-lenses="1">' +
         '<div class="pdxv3-lens-top"><span class="pdxv3-lens-k">Filter by action type — view alone or stack</span>' + governorInfoHtml() + '</div>' +
         '<div class="pdxv3-exec-row"><div class="pdxv3-exec-toggles pdxv3-gov-toggles" role="group" aria-label="Filter governor Word vs Action by action type (stackable)">' + govButtons + '</div></div>' +
-        '<div class="pdxv3-deck-details pdxv3-exec-details">' + govDetails.join('') + '</div>' +
+        '<div class="pdxv3-deck-details pdxv3-exec-details" data-lens-slot="' + govSlot + '">' + govDetails.join('') + '</div>' + lensFlowHtml() +
         '<p class="pdxv3-lens-note"><span class="showing">Showing:</span> <b>' + esc(shown.title) + ':</b> ' + esc(shown.body) +
         lensEarlyHtml(pid, activeKey, true, false) + '</p></div>';
     }
@@ -321,7 +333,7 @@
       return '<div class="pdxv3-lens-wrap" data-pdxv3-exec-lenses="1">' +
         '<div class="pdxv3-lens-top"><span class="pdxv3-lens-k">Filter by action type</span>' + executiveInfoHtml(pid) + '</div>' +
         '<div class="pdxv3-exec-row"><div class="pdxv3-exec-toggles" role="group" aria-label="Filter Word vs Action by action type">' + exButtons + '</div></div>' +
-        '<div class="pdxv3-deck-details pdxv3-exec-details pdxv3-exec-details-two">' + exDetails.join('') + '</div>' +
+        '<div class="pdxv3-deck-details pdxv3-exec-details pdxv3-exec-details-two" data-lens-slot="' + (selected === 'bundled' ? 'right' : 'left') + '">' + exDetails.join('') + '</div>' + lensFlowHtml() +
         '<p class="pdxv3-lens-note"><span class="showing">Showing:</span> <b>' +
         (selected === 'bundled' ? 'Bills Signed or Vetoed' : 'All Actions') + ':</b> ' + esc(executiveExplainer(pid, selected)) +
         lensEarlyHtml(pid, selected, true, selected === 'bundled' && !lc.bundled) + '</p></div>';
@@ -392,7 +404,7 @@
           '<span aria-hidden="true">ⓘ</span> What&#39;s the difference?</button>' +
       '</div>' +
       '<div class="pdxv3-lens-bar pdxv3-deck"' + (ex ? ' data-pdxv3-deck-exec="1"' : '') + ' role="group" aria-label="Filter Word vs Action by ' + (ex ? 'action scope' : 'bill type') + ' — use left and right arrow keys to rotate">' + btns + '</div>' +
-      '<div class="pdxv3-deck-details">' + details + '</div>' +
+      '<div class="pdxv3-deck-details" data-lens-slot="' + (['all','focused','bundled'].indexOf(lens) === 0 ? 'left' : (['all','focused','bundled'].indexOf(lens) === 2 ? 'right' : 'center')) + '">' + details + '</div>' + lensFlowHtml() +
       (deckTipHtml(ex)) +
       (open
         ? '<div class="pdxv3-lens-explain" id="pdxv3-lens-explain" role="note">' +

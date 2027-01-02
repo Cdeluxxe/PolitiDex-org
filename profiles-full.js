@@ -7514,7 +7514,12 @@
         // belongs in the votes drawer. Emitting the spine sentinel between them lets
         // PDXProfileSpine split this block where it should be split, without moving
         // a line of the markup that builds either half.
+        // The drawer carries the live, navigable record (#pdx-voting-record) for
+        // every office, the President included, so the curated annotated selection
+        // is not repeated underneath it as a second flat list.
         return _vrHighlightsSection +
+          '<!--PDXSP:dw:votes-->' +
+          ((typeof window._renderVotingRecord === 'function') ? '' :
           '<!--PDXSP:dw:votes-->' +
           '<div class="modal-section">' +
           '<div class="modal-section-title">' + (_vrActionLane
@@ -7534,7 +7539,7 @@
           '<p style="font-size:0.6rem;color:#4e72a0;line-height:1.5;margin:0.5rem 0 0;text-align:center;">' + (_vrActionLane
             ? 'Executive actions from the Federal Register, GPO, White House and state executive records.'
             : 'Voting data from Congress.gov, Clerk.house.gov, Senate.gov roll calls, and state legislative records.') + '</p>' +
-        '</div>';
+'</div>');
       })()}
 
       <!--PDXSP:record-->
