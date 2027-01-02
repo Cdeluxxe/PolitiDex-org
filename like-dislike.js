@@ -105,6 +105,24 @@
     return user && !user.isAnonymous;
   }
 
+  // Shared like/dislike tallies live in Firestore "votes", which the browser
+  // rules no longer let browsers read or write. One server request reads every
+  // tally; writes send a +1/-1 change and the server applies it.
+  function _sharedVoteWrite(pid, likes, dislikes, label) {
+    return fetch('/api/shared-votes', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ pid: pid, likes: likes, dislikes: dislikes })
+    }).then(function(res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).then(function(data) {
+      if (data && typeof data.likes === 'number') _likeCounts[pid] = Math.max(0, data.likes);
+      if (data && typeof data.dislikes === 'number') _dislikeCounts[pid] = Math.max(0, data.dislikes);
+      _syncVoteUI(pid);
+    }).catch(function(e) { console.warn(label, e); });
+  }
+
   function _saveUserVoteToFirestore(basePid, voteType) {
     var user = auth.currentUser;
     if (!user || user.isAnonymous) return;
@@ -131,11 +149,7 @@
       _dislikedPids.delete(basePid);
       _dislikeCounts[basePid] = Math.max(0, (_dislikeCounts[basePid] || 0) - 1);
       localStorage.setItem('pdx_disliked_pids', JSON.stringify(Array.from(_dislikedPids)));
-      _ldAuthReady().then(function() {
-        setDoc(db.collection('votes').doc(basePid), {
-          dislikes: firebase.firestore.FieldValue.increment(-1)
-        }, { merge: true }).catch(function(e) { console.warn('votes undo dislike error:', e); });
-      });
+      _sharedVoteWrite(basePid, 0, -1, 'votes undo dislike error:');
     }
 
     _likedPids.add(basePid);
@@ -144,13 +158,7 @@
 
     localStorage.setItem('pdx_liked_pids', JSON.stringify(Array.from(_likedPids)));
 
-    _ldAuthReady().then(function() {
-      setDoc(db.collection('votes').doc(basePid), {
-        likes: firebase.firestore.FieldValue.increment(1)
-      }, { merge: true }).catch(function(e) {
-        console.warn('votes write error:', e);
-      });
-    });
+    _sharedVoteWrite(basePid, 1, 0, 'votes write error:');
 
     _saveUserVoteToFirestore(basePid, 'like');
   }
@@ -168,11 +176,7 @@
       _likedPids.delete(basePid);
       _likeCounts[basePid] = Math.max(0, (_likeCounts[basePid] || 0) - 1);
       localStorage.setItem('pdx_liked_pids', JSON.stringify(Array.from(_likedPids)));
-      _ldAuthReady().then(function() {
-        setDoc(db.collection('votes').doc(basePid), {
-          likes: firebase.firestore.FieldValue.increment(-1)
-        }, { merge: true }).catch(function(e) { console.warn('votes undo like error:', e); });
-      });
+      _sharedVoteWrite(basePid, -1, 0, 'votes undo like error:');
     }
 
     _dislikedPids.add(basePid);
@@ -181,13 +185,7 @@
 
     localStorage.setItem('pdx_disliked_pids', JSON.stringify(Array.from(_dislikedPids)));
 
-    _ldAuthReady().then(function() {
-      setDoc(db.collection('votes').doc(basePid), {
-        dislikes: firebase.firestore.FieldValue.increment(1)
-      }, { merge: true }).catch(function(e) {
-        console.warn('votes write error:', e);
-      });
-    });
+    _sharedVoteWrite(basePid, 0, 1, 'votes write error:');
 
     _saveUserVoteToFirestore(basePid, 'dislike');
   }
@@ -1100,56 +1098,52 @@
     _syncCommentCountToUI(pid, count);
   }
 
+  var _votesPollTimer = null;
+  var _votesLoadInFlight = null;
+  function _loadSharedVotes() {
+    if (_votesLoadInFlight) return _votesLoadInFlight;
+    // One batched request for every politician's tally. This replaces the
+    // collection listener and, when that failed, one listener per politician.
+    _votesLoadInFlight = fetch('/api/shared-votes', { headers: { Accept: 'application/json' } })
+      .then(function(res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function(data) {
+        var votes = (data && data.votes && typeof data.votes === 'object') ? data.votes : {};
+        Object.keys(_likeCounts).forEach(function(pid) {
+          if (!Object.prototype.hasOwnProperty.call(votes, pid)) {
+            _likeCounts[pid] = 0;
+            _dislikeCounts[pid] = 0;
+          }
+        });
+        Object.keys(votes).forEach(function(pid) {
+          var v = votes[pid] || {};
+          _likeCounts[pid] = (typeof v.likes === 'number') ? Math.max(0, v.likes) : 0;
+          _dislikeCounts[pid] = (typeof v.dislikes === 'number') ? Math.max(0, v.dislikes) : 0;
+        });
+        _votesDataLoaded = true;
+        if (typeof _refreshAllVoteUI === 'function') _refreshAllVoteUI();
+        else Object.keys(votes).forEach(function(pid) { _syncVoteUI(pid); });
+      })
+      .catch(function(e) {
+        // Leave the chips at the counts they already hold rather than inventing a number.
+        console.warn('shared votes read failed:', e);
+      })
+      .finally(function() { _votesLoadInFlight = null; });
+    return _votesLoadInFlight;
+  }
+
   function _startVotesListener() {
     if (_votesListenerActive) return;
     _votesListenerActive = true;
-
-    _ldAuthReady().then(function() {
-      db.collection('votes').onSnapshot(function(snapshot) {
-        // Only react to documents that actually changed. The first snapshot
-        // reports every doc as "added" (so the initial load still fills in all
-        // counts), but later snapshots previously re-ran _syncVoteUI for the
-        // entire collection on every single vote anywhere — a full DOM re-sync
-        // of every politician's chips per write. docChanges() narrows that to
-        // just the rows that moved.
-        snapshot.docChanges().forEach(function(change) {
-          var doc = change.doc;
-          var pid = doc.id;
-          var data = doc.data();
-          _likeCounts[pid] = (typeof data.likes === 'number') ? Math.max(0, data.likes) : 0;
-          _dislikeCounts[pid] = (typeof data.dislikes === 'number') ? Math.max(0, data.dislikes) : 0;
-          _syncVoteUI(pid);
-        });
-        _votesDataLoaded = true;
-      }, function(err) {
-        console.warn('votes collection onSnapshot error, trying document-level listeners:', err);
-        var pids = Object.keys(PROFILES);
-        pids.forEach(function(pid) {
-          db.collection('votes').doc(pid).onSnapshot(function(doc) {
-            if (doc.exists) {
-              var data = doc.data();
-              _likeCounts[pid] = (typeof data.likes === 'number') ? Math.max(0, data.likes) : 0;
-              _dislikeCounts[pid] = (typeof data.dislikes === 'number') ? Math.max(0, data.dislikes) : 0;
-            } else {
-              _likeCounts[pid] = 0;
-              _dislikeCounts[pid] = 0;
-            }
-            _votesDataLoaded = true;
-            _syncVoteUI(pid);
-          }, function(e) {
-            // Last resort, and it is a dead end by design. This used to fan out to
-            // a GET on the retired /api/votes path — one request PER POLITICIAN,
-            // every time the per-document listener errored, against an endpoint
-            // that was never deployed. That fan-out was the single loudest 404 on
-            // the site (169,076 requests in a month). Popularity counts live in
-            // Firestore and nowhere else, so when Firestore cannot be read there
-            // is no second source to ask: report it and leave the chips at the
-            // zeroes they already hold rather than manufacturing a number.
-            console.warn('votes doc onSnapshot error for ' + pid + '; leaving counts unread:', e);
-          });
-        });
-      });
-    });
+    _loadSharedVotes();
+    if (!_votesPollTimer && typeof setInterval === 'function') {
+      _votesPollTimer = setInterval(function() {
+        if (typeof document !== 'undefined' && document.hidden) return;
+        _loadSharedVotes();
+      }, 30000);
+    }
   }
 
   function initDirLikes() {

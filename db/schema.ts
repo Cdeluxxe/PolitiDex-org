@@ -2609,3 +2609,31 @@ export const pdxLegacyComments = pgTable(
     index("pdx_legacy_comments_pid_idx").on(t.pid, t.createdAt),
   ]
 );
+
+// Preview-only fallback stores for shared Firestore tallies and community claims.
+// Production reads and writes the Firestore "votes" and "claims" collections
+// through the server; deploy previews lack the service account and use these.
+export const pdxSharedVotes = pgTable("pdx_shared_votes", {
+  pid: text().primaryKey(),
+  likes: integer().notNull().default(0),
+  dislikes: integer().notNull().default(0),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const pdxClaims = pgTable(
+  "pdx_claims",
+  {
+    id: text().primaryKey(),
+    uid: text().notNull(),
+    politician: text().notNull(),
+    verdict: text().notNull(),
+    claim: text().notNull(),
+    evidenceUrl: text("evidence_url").notNull(),
+    displayName: text("display_name").notNull().default(""),
+    likes: integer().notNull().default(0),
+    dislikes: integer().notNull().default(0),
+    status: text().notNull().default("pending"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [index("pdx_claims_created_idx").on(t.createdAt)]
+);
