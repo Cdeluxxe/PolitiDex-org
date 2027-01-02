@@ -3365,3 +3365,95 @@ body:has(#pdx-compass-glimpse:not([hidden])) #pdx-compass-karaoke { display: non
   #pdx-compass-overlay .pdx-co-chat .pdx-co-livebar .pdx-co-status { font-size: 0.7rem; margin-right: 0.1rem; }
   #pdx-compass-overlay .pdx-co-chat .pdx-co-livebar .pdx-co-more > summary { padding: 0.2rem 0.32rem; }
 }
+
+
+/* Mobile Compass chat fills the visible screen and stays above the keyboard. */
+@media (max-width: 900px), (max-height: 500px) and (pointer: coarse) {
+  html body #pdx-compass-overlay[data-mode="chat"]:not([hidden]) {
+    position: fixed !important;
+    inset: auto 0 var(--pdx-co-full-bottom, 0px) 0 !important;
+    top: var(--pdx-co-full-top, 0px) !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: var(--pdx-co-full-height, 100dvh) !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: stretch !important;
+    transform: none !important;
+    box-sizing: border-box !important;
+    z-index: 2147483005 !important;
+  }
+  html body #pdx-compass-overlay[data-mode="chat"] section.pdx-co-card.pdx-co-chat:not([hidden]) {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    padding-top: calc(0.6rem + env(safe-area-inset-top, 0px)) !important;
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px)) !important;
+    padding-left: calc(0.85rem + env(safe-area-inset-left, 0px)) !important;
+    padding-right: calc(0.85rem + env(safe-area-inset-right, 0px)) !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+  html body #pdx-compass-overlay[data-mode="chat"] .pdx-co-chat .pdx-co-chat-body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+  html body #pdx-compass-overlay[data-mode="chat"] .pdx-co-chat .pdx-co-log {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+  }
+  html body #pdx-compass-overlay[data-mode="chat"] .pdx-co-orb-wrap {
+    display: none !important;
+  }
+}
+.pdx-co-tourbar-btn[data-tour="skip"][disabled] {
+  opacity: 0.55;
+  cursor: default;
+}
+.pdx-co-tourbar-btn[data-tour="skip"]:not([disabled]) {
+  border-color: rgba(245, 197, 66, 0.85);
+  color: #fff;
+  min-height: 40px;
+}
+
+@media (max-width: 640px) {
+  html body #pdx-compass-tourbar:not([hidden]) {
+    width: calc(100% - 16px);
+    box-sizing: border-box;
+    padding: 0.35rem 0.5rem;
+    z-index: 2147483006;
+  }
+  html body #pdx-compass-tourbar .pdx-co-tourbar-pills {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+  html body #pdx-compass-tourbar [data-tour="skip"] {
+    order: 1;
+    flex: 1 0 auto;
+  }
+}
+
+/* A full-screen mobile chat covers the tour controls underneath it. */
+@media (max-width: 900px), (max-height: 500px) and (pointer: coarse) {
+  html body #pdx-compass-overlay[data-mode="chat"]:not([hidden]) {
+    z-index: 2147483007 !important;
+  }
+  body:has(#pdx-compass-overlay[data-mode="chat"]:not([hidden])) #pdx-compass-tourbar {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}

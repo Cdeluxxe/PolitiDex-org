@@ -3,6 +3,46 @@
  "changes": [
   {
    "date": "2027-01-01",
+   "pid": "gretchen_whitmer",
+   "state": "michigan",
+   "stateName": "Michigan",
+   "change": "removed",
+   "name": "Gretchen Whitmer",
+   "office": "Governor",
+   "seat": "Michigan"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "jocelyn_benson",
+   "state": "michigan",
+   "stateName": "Michigan",
+   "change": "added",
+   "name": "Jocelyn Benson",
+   "office": "Governor",
+   "seat": "Michigan"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "deb_haaland",
+   "state": "new-mexico",
+   "stateName": "New Mexico",
+   "change": "added",
+   "name": "Deb Haaland",
+   "office": "Governor",
+   "seat": "New Mexico"
+  },
+  {
+   "date": "2027-01-01",
+   "pid": "michelle_lujan_grisham",
+   "state": "new-mexico",
+   "stateName": "New Mexico",
+   "change": "removed",
+   "name": "Michelle Lujan Grisham",
+   "office": "Governor",
+   "seat": "New Mexico"
+  },
+  {
+   "date": "2027-01-01",
    "pid": "adams_nd",
    "state": "north-dakota",
    "stateName": "North Dakota",
@@ -10324,46 +10364,6 @@
    "stateName": "Kansas",
    "change": "added",
    "name": "Avery Anderson",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "barb_wasinger_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Barb Wasinger",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "barbara_ballard_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Barbara Ballard",
-   "office": "Kansas State Representative",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "beverly_gossage_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Beverly Gossage",
-   "office": "Kansas State Senator",
-   "seat": "Kansas"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "bill_bloom_ks",
-   "state": "kansas",
-   "stateName": "Kansas",
-   "change": "added",
-   "name": "Bill Bloom",
    "office": "Kansas State Representative",
    "seat": "Kansas"
   }

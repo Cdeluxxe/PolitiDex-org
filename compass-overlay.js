@@ -508,6 +508,7 @@
           else u.lang = 'en-US'; // no voice object: avoid a British-female browser default
           u.pitch = (VOICE_PRESETS[st.voicePreset] || {}).pitch || 1;
           u.rate = SPEED_RATES[st.voiceSpeed] || 1;
+          logSpokenText(u.text);
           root.speechSynthesis.speak(u);
           note('Playing ' + ((VOICE_PRESETS[st.voicePreset] || {}).label || 'voice') + (v ? ' · ' + v.name : ' · browser default voice') + '.');
         } catch (e) { note('Voice playback is not available in this browser.'); }
@@ -772,8 +773,57 @@
     syncCompassMinimizedActivity();
   }
 
+  function audibleMedia(a) {
+    try {
+      return !!(a && !a.paused && !a.ended && !a.muted && a.volume > 0 &&
+        a.src && a.src.indexOf('data:audio/wav') !== 0 &&
+        (typeof a.readyState !== 'number' || a.readyState >= 2));
+    } catch (e) { return false; }
+  }
+  function compassIsAudible() {
+    try {
+      if (typeof compassPaused !== 'undefined' && compassPaused) return false;
+      if (typeof andrewBufferSource !== 'undefined' && andrewBufferSource &&
+          typeof unlockCtx !== 'undefined' && unlockCtx && unlockCtx.state === 'running') return true;
+      if (typeof andrewActive !== 'undefined' && andrewActive && typeof andrewEl !== 'undefined' && audibleMedia(andrewEl)) return true;
+      if (typeof clipActive !== 'undefined' && clipActive && clipActive.started && typeof clipEl !== 'undefined' && audibleMedia(clipEl)) return true;
+      if (typeof turnAckState !== 'undefined' && turnAckState && !turnAckState.done && audibleMedia(turnAckState.audio)) return true;
+      var synth = root.speechSynthesis;
+      if (synth && !synth.paused && typeof audibleUtterances !== 'undefined') {
+        for (var i = 0; i < audibleUtterances.length; i++) {
+          if (audibleUtterances[i] && audibleUtterances[i].pdxAudible) return true;
+        }
+      }
+    } catch (e) {}
+    return false;
+  }
+  function microphoneIsCapturing() {
+    try {
+      if (typeof recorder !== 'undefined' && recorder && recorder.state === 'recording') {
+        if (typeof recStream === 'undefined' || !recStream) return false;
+        var tracks = recStream.getTracks();
+        return tracks.some(function (t) { return t.readyState === 'live' && !t.muted; });
+      }
+      if (typeof recog !== 'undefined' && recog && recog.pdxStarted && typeof voiceLoop !== 'undefined' && voiceLoop &&
+          typeof micMuted === 'function' && !micMuted()) return true;
+    } catch (e) {}
+    return false;
+  }
+  var audibleUtterances = [];
+  function trackAudibleUtterance(u) {
+    audibleUtterances.forEach(function (x) { if (x) x.pdxAudible = false; });
+    audibleUtterances = [u];
+    u.pdxAudible = true;
+  }
+  function clearAudibleUtterances() {
+    audibleUtterances.forEach(function (x) { if (x) x.pdxAudible = false; });
+    audibleUtterances = [];
+  }
+
   function setState(next) {
     var target = next || 'idle';
+    if (target === 'speaking' && !compassIsAudible()) target = 'idle';
+    if (target === 'listening' && !microphoneIsCapturing()) target = 'idle';
     var changed = target !== state;
     state = target;
     if (target === 'thinking' && changed) { compassTurnPending = true; compassUnreadReply = false; }
@@ -917,7 +967,7 @@
             '<label class="sr-only" for="pdx-co-input" style="position:absolute;left:-9999px">Your question for Compass</label>' +
             '<textarea id="pdx-co-input" class="pdx-co-input" rows="1" inputmode="text" enterkeyhint="send" autocomplete="off" autocapitalize="sentences" autocorrect="on" spellcheck="true" placeholder="What\'s on your mind — a bill, an issue, someone in office?"></textarea>' +
             '<button type="submit" class="pdx-co-btn pdx-co-btn-gold pdx-co-btn-sm">Send</button>' +
-            '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-chat-mic" data-co="mic" aria-pressed="false" aria-label="Unmute mic — start listening" title="Mic mute / unmute (never interrupts Compass)"><span class="pdx-co-chat-mic-ico" aria-hidden="true">&#127908;</span><span class="pdx-co-mic-label">Unmute mic</span></button>' +
+            '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-chat-mic" data-co="mic" aria-pressed="false" aria-label="Unmute mic — start listening" title="Unmute mic to talk (stops Compass) / mute mic"><span class="pdx-co-chat-mic-ico" aria-hidden="true">&#127908;</span><span class="pdx-co-mic-label">Unmute mic</span></button>' +
           '</form>' +
           '<div class="pdx-co-gap-submit" hidden>' +
             '<form class="pdx-co-gap-form" novalidate>' +
@@ -1264,6 +1314,7 @@
 
   function appendMessage(role, text) {
     if (!ui || !ui.log || !text) return;
+    if (!restoringChat && !ui.log.children.length) restoreChat();
     // Shared history with the Eye: remember what the visitor asked Compass, and
     // open the reply with what they were just looking at or searching.
     if (!restoringChat && role === 'user') {
@@ -1293,6 +1344,39 @@
     if (!restoringChat) saveChat();
   }
 
+  function logSpokenText(text) {
+    if (!ui || !ui.log || !text) return;
+    var line = String(text).trim();
+    if (!line) return;
+    try {
+      restoreChat();
+      var norm = function (v) {
+        return String(v || '').toLowerCase().replace(/po-lit-e-dex/g, 'politidex')
+          .replace(/[^a-z0-9]+/g, ' ').trim();
+      };
+      var bare = function (v) {
+        return typeof formatForSpeech === 'function' ? formatForSpeech(v) : String(v || '');
+      };
+      var target = norm(bare(line));
+      var children = ui.log.children;
+      for (var i = children.length - 1; i >= 0; i--) {
+        var d = children[i];
+        if (d.classList.contains('pdx-co-msg-user')) break;
+        if (!d.classList.contains('pdx-co-msg-compass')) continue;
+        var existing = norm(bare(d.textContent));
+        if (existing && target && (' ' + existing + ' ').indexOf(' ' + target + ' ') !== -1) {
+          saveChat();
+          return;
+        }
+      }
+      // Shared context was already attached to the written reply, if any.
+      var pendingContext = sharedHistoryContextPending;
+      sharedHistoryContextPending = false;
+      try { appendMessage('compass', line.replace(/Po-lit-e-Dex/gi, 'PolitiDex')); }
+      finally { sharedHistoryContextPending = pendingContext; }
+    } catch (e) {}
+  }
+
   var restoringChat = false;
   var sharedHistoryContextPending = false;
   (function loadSharedHistory() {
@@ -1307,7 +1391,9 @@
     try {
       if (!ui || !ui.log || !ls()) return;
       var items = Array.prototype.slice.call(ui.log.children).slice(-40).map(function (d) {
-        return { role: d.className.replace('pdx-co-msg pdx-co-msg-', ''), text: d.textContent };
+        var role = d.className.replace('pdx-co-msg pdx-co-msg-', '');
+        if (role === 'compass pdx-co-msg-ack' && d.getAttribute('data-compass-ack-spoken') === '1') role = 'compass';
+        return { role: role, text: d.textContent };
       });
       ls().setItem(CHAT_KEY, JSON.stringify(items));
     } catch (e) {}
@@ -1403,6 +1489,12 @@
         if (compassBackPopTimer) { clearTimeout(compassBackPopTimer); compassBackPopTimer = null; }
         return;
       }
+      if (typeof tourActive !== 'undefined' && tourActive) {
+        compassBackSentinel = false;
+        tourOwnsBackSentinel = false;
+        skipWelcomeTour();
+        return;
+      }
       if (!compassBackSentinel && !isCompassExpandedOrGuiding()) return;
       compassBackSentinel = false;
       try { if (glimpseEl) glimpseEl.hidden = true; } catch (e) {}
@@ -1454,7 +1546,7 @@
     ui.root.setAttribute('data-mode', 'idle');
     ui.orb.setAttribute('aria-expanded', 'false');
     markWelcomed(true);
-    var keepListening = !micMuted() && !firstIntroLocked && !micButtonLocked();
+    var keepListening = !micMuted() && !firstIntroLocked && !micButtonLocked() && (voiceLoop || recorderActive());
     if (keepListening) {
       inPlaceVoice = true;
       if (!voiceLoop) startInPlaceListening();
@@ -1517,25 +1609,73 @@
     } catch (e) { andrewEl = null; }
     return andrewEl;
   }
+  // Prime each output element synchronously inside the visitor's gesture.
+  // Never pause or replace a real reply that started after this silent primer.
+  var audioPrimers = [];
+  function primeOutputElement(a, busy) {
+    if (!a || busy) return;
+    var primer = null;
+    for (var i = 0; i < audioPrimers.length; i++) if (audioPrimers[i].el === a) primer = audioPrimers[i];
+    if (primer && (primer.pending || primer.unlocked)) return;
+    if (a.src && a.src.indexOf('data:audio/wav') !== 0 && !a.ended &&
+        !(a === andrewEl && !andrewActive && !andrewUnlocked)) return;
+    if (!a.paused) return;
+    if (!primer) {
+      primer = { el: a, pending: false, unlocked: false };
+      audioPrimers.push(primer);
+    }
+    try {
+      if (!a.src || a.ended || (a === andrewEl && !andrewActive && !andrewUnlocked && a.src.indexOf('data:audio/wav') !== 0)) a.src = SILENT_WAV;
+      a.muted = false;
+      a.volume = 1;
+      primer.pending = true;
+      var silentSrc = a.src;
+      var finish = function () {
+        primer.pending = false;
+        primer.unlocked = true;
+        // A real clip or reply may now own this element.
+        if (a.src === silentSrc) {
+          try { a.pause(); } catch (e) {}
+        }
+        if (a === andrewEl && a.src === silentSrc) andrewUnlocked = true;
+      };
+      var pr = a.play();
+      if (pr && pr.then) pr.then(finish).catch(function () { primer.pending = false; });
+      else finish();
+    } catch (e) { if (primer) primer.pending = false; }
+  }
+
   // Call inside a user gesture: unlock the reply audio element for later plays.
   function unlockAndrewAudio() {
     andrewGestureAt = Date.now();
     if (andrewPendingGesture) {
       var pend = andrewPendingGesture;
       andrewPendingGesture = null;
-      try { pend(); } catch (e) {}
+      if (!voiceMuted()) {
+        try { pend(); } catch (e) {}
+        return;
+      }
     }
-    if (andrewUnlocked) return;
     var a = ensureAndrewEl();
     if (!a) return;
+    if (!andrewUnlocked && !andrewActive) primeOutputElement(a, false);
     try {
-      if (!a.src) a.src = SILENT_WAV;
-      var pr = a.play();
-      if (pr && pr.then) pr.then(function () { andrewUnlocked = true; try { a.pause(); } catch (e) {} }).catch(function () {});
-      else andrewUnlocked = true;
+      if (typeof turnAckEl !== 'undefined') primeOutputElement(ensureTurnAckEl(), !!(turnAckState && turnAckState.speaking));
+      if (typeof clipEl !== 'undefined') primeOutputElement(ensureClipEl(), !!clipActive);
+    } catch (e) {}
+    try {
+      var AC = root.AudioContext || root.webkitAudioContext;
+      if (AC) {
+        if (!unlockCtx) unlockCtx = new AC();
+        if (unlockCtx.state !== 'running' && unlockCtx.state !== 'closed' && unlockCtx.resume) {
+          var rp = unlockCtx.resume();
+          if (rp && rp.catch) rp.catch(function () {});
+        }
+      }
     } catch (e) {}
   }
   function andrewIsPlaying() {
+    if (typeof andrewBufferSource !== 'undefined' && andrewActive && andrewBufferSource) return true;
     return !!(andrewActive && andrewEl && !andrewEl.paused && !andrewEl.ended);
   }
   var andrewDoneTimer = null;
@@ -1544,6 +1684,7 @@
   }
   function stopAndrew() {
     clearAndrewDoneTimer();
+    if (typeof stopAndrewBuffer === 'function') stopAndrewBuffer();
     try { if (typeof andrewKaraokeStop === 'function') andrewKaraokeStop(); } catch (e) {}
     andrewSeq++;
     andrewActive = false;
@@ -1566,9 +1707,82 @@
     return false;
   }
 
+  // Short requests start speaking sooner and recover better from upstream
+  // connection resets than one long text-to-speech request.
+  function splitAndrewText(text) {
+    var max = 180;
+    var parts = [];
+    var sentences = String(text || '').match(/[^.!?]+(?:[.!?]+["')\]]*|$)|[.!?]+/g) || [String(text || '')];
+    var current = '';
+    function pushCurrent() {
+      if (current.trim()) parts.push(current.trim());
+      current = '';
+    }
+    sentences.forEach(function (sentence) {
+      sentence = sentence.trim();
+      if (!sentence) return;
+      if (current && current.length + 1 + sentence.length > max) pushCurrent();
+      while (sentence.length > max) {
+        var cut = sentence.lastIndexOf(' ', max);
+        if (cut < max / 2) cut = max;
+        parts.push(sentence.slice(0, cut).trim());
+        sentence = sentence.slice(cut).trim();
+      }
+      if (sentence) current += (current ? ' ' : '') + sentence;
+    });
+    pushCurrent();
+    return parts;
+  }
+
+  function fetchAndrewChunk(text, seq) {
+    function attempt(n) {
+      return Promise.resolve().then(function () {
+        if (seq !== andrewSeq) throw new Error('superseded');
+        var controller = typeof root.AbortController === 'function' ? new root.AbortController() : null;
+        var options = { credentials: 'same-origin' };
+        if (controller) options.signal = controller.signal;
+        return new Promise(function (resolve, reject) {
+          var timer = setTimeout(function () {
+            if (controller) { try { controller.abort(); } catch (e) {} }
+            reject(new Error('tts timeout'));
+          }, 9000);
+          Promise.resolve().then(function () {
+            return root.fetch(ANDREW_TTS_URL + encodeURIComponent(text), options);
+          }).then(function (r) {
+            if (!r.ok) throw new Error('tts ' + r.status);
+            var ct = r.headers && typeof r.headers.get === 'function' ? r.headers.get('content-type') : '';
+            if (ct && !/audio|octet-stream/i.test(ct)) throw new Error('tts invalid content');
+            return r.blob();
+          }).then(function (blob) {
+            if (!blob || !blob.size) throw new Error('empty');
+            clearTimeout(timer);
+            resolve(blob);
+          }).catch(function (e) { clearTimeout(timer); reject(e); });
+        });
+      }).catch(function (e) {
+        if (seq !== andrewSeq || n >= 1) throw e;
+        return new Promise(function (resolve) { setTimeout(resolve, 350); }).then(function () { return attempt(n + 1); });
+      });
+    }
+    // Attach a handler immediately because later chunks may fail before they play.
+    var promise = attempt(0);
+    promise.catch(function () {});
+    return promise;
+  }
+
+  var andrewBufferSource = null;
+  function stopAndrewBuffer() {
+    if (!andrewBufferSource) return;
+    var source = andrewBufferSource;
+    andrewBufferSource = null;
+    try { source.onended = null; source.stop(); } catch (e) {}
+    try { source.disconnect(); } catch (e) {}
+  }
+
   // Play text in Andrew's voice. Resolves via cb.onEnd / cb.onFail.
   function playAndrew(text, cb) {
     cb = cb || {};
+    logSpokenText(text);
     if (compassDisconnected || isCompassMinimizedState()) { if (cb.onEnd) cb.onEnd(); return; }
     var a = ensureAndrewEl();
     if (!a || typeof root.fetch !== 'function') { if (cb.onFail) cb.onFail('no-audio'); return; }
@@ -1578,66 +1792,236 @@
     var seq = andrewSeq;
     andrewActive = true;
     var spokenText = formatForSpeech(text).slice(0, 900);
-    root.fetch(ANDREW_TTS_URL + encodeURIComponent(spokenText), { credentials: 'same-origin' }).then(function (r) {
-      if (!r.ok) throw new Error('tts ' + r.status);
-      return r.blob();
-    }).then(function (blob) {
-      // A superseded reply must not clear the active state of the reply now playing.
-      if (seq !== andrewSeq) return;
-      if (isCompassMinimizedState()) { andrewActive = false; return; }
-      if (!blob || !blob.size) throw new Error('empty');
-      var url = URL.createObjectURL(blob);
-      andrewUrl = url;
-      a.src = url;
-      a.muted = false;
-      a.volume = 1;
-      var ended = false;
-      a.onended = function () {
-        if (seq !== andrewSeq || ended) return;
-        ended = true;
-        andrewActive = false;
-        andrewKaraokeStop();
-        if (state === 'speaking') setState('idle');
-        if (cb.onEnd) cb.onEnd();
-        resumeListeningAfterCompassAudio();
-      };
-      a.onerror = function () {
-        if (seq !== andrewSeq || ended) return;
-        ended = true;
-        andrewActive = false;
-        andrewKaraokeStop();
-        if (cb.onFail) cb.onFail('error');
-      };
-      var tryPlay = function () {
-        var pr;
-        try { pr = a.play(); } catch (e) { pr = null; }
-        if (pr && pr.then) {
-          pr.then(function () {
-            if (seq !== andrewSeq) return;
-            andrewUnlocked = true;
-            setState('speaking');
-            andrewKaraokeStart(seq, spokenText);
-            if (cb.onStart) cb.onStart();
-          }).catch(function () {
-            if (seq !== andrewSeq || ended) return;
-            // Autoplay refused (e.g. arrival on a new page with no gesture yet):
-            // play on the visitor's next tap instead of dropping the reply.
-            andrewPendingGesture = function () { if (seq === andrewSeq) tryPlay(); };
-            if (cb.onBlocked) cb.onBlocked();
-          });
-        } else {
-          setState('speaking');
-          andrewKaraokeStart(seq, spokenText);
-        }
-      };
-      a.ontimeupdate = function () { if (seq === andrewSeq) andrewKaraokeFromAudio(); };
-      tryPlay();
-    }).catch(function (e) {
+    var parts = splitAndrewText(spokenText);
+    if (!parts.length) { andrewActive = false; if (cb.onEnd) cb.onEnd(); return; }
+    var requests = parts.map(function (part) { return fetchAndrewChunk(part, seq); });
+    var started = false;
+    var offsets = [0];
+
+    function fail(index, reason) {
       if (seq !== andrewSeq) return;
       andrewActive = false;
-      if (cb.onFail) cb.onFail(String(e && e.message || e));
-    });
+      andrewPendingGesture = null;
+      stopAndrewBuffer();
+      try { a.pause(); } catch (e) {}
+      if (state === 'speaking') setState('idle');
+      if (cb.onFail) cb.onFail(String(reason && reason.message || reason), parts.slice(index).join(' '));
+    }
+
+    function playPart(index) {
+      requests[index].then(function (blob) {
+        // A superseded reply must not clear the active state of the reply now playing.
+        if (seq !== andrewSeq) return;
+        if (voiceMuted() || compassDisconnected || isCompassMinimizedState()) {
+          andrewActive = false;
+          if (state === 'speaking') setState('idle');
+          if (cb.onEnd) cb.onEnd();
+          return;
+        }
+        if (andrewUrl) { try { URL.revokeObjectURL(andrewUrl); } catch (e) {} }
+        var url = URL.createObjectURL(blob);
+        andrewUrl = url;
+        a.src = url;
+        a.muted = false;
+        a.volume = 1;
+        var ended = false;
+        var watchdog = null;
+        var usingWebAudio = false;
+        var webAttempted = false;
+        var lastTime = -1;
+        var lastProgress = Date.now();
+
+        function clearWatchdog() {
+          if (watchdog) { clearInterval(watchdog); watchdog = null; }
+        }
+        function markStarted() {
+          if (seq !== andrewSeq || ended) return;
+          setState('speaking');
+          if (!started) {
+            started = true;
+            andrewKaraokeStart(seq, spokenText);
+            if (cb.onStart) cb.onStart();
+          }
+        }
+        function silentStatus() {
+          if (state === 'speaking' && !compassIsAudible()) setState('idle');
+        }
+        function finishPart(duration) {
+          if (seq !== andrewSeq || ended) return;
+          ended = true;
+          clearWatchdog();
+          stopAndrewBuffer();
+          andrewPendingGesture = null;
+          silentStatus();
+          if (index + 1 < parts.length) {
+            offsets[index + 1] = offsets[index] + (isFinite(duration) && duration > 0 ? duration : parts[index].split(/\s+/).length * 0.36);
+            playPart(index + 1);
+            return;
+          }
+          andrewActive = false;
+          andrewKaraokeStop();
+          if (state === 'speaking') setState('idle');
+          if (cb.onEnd) cb.onEnd();
+          resumeListeningAfterCompassAudio();
+        }
+        function partFailed(reason) {
+          if (seq !== andrewSeq || ended) return;
+          ended = true;
+          clearWatchdog();
+          andrewKaraokeStop();
+          fail(index, reason);
+        }
+        function waitForTap(blocked) {
+          if (seq !== andrewSeq || ended) return;
+          clearWatchdog();
+          silentStatus();
+          andrewUnlocked = false;
+          audioPrimers = audioPrimers.filter(function (p) { return p.el !== a; });
+          andrewPendingGesture = function () {
+            if (seq === andrewSeq && !ended) {
+              webAttempted = false;
+              tryPlay();
+            }
+          };
+          if (blocked && cb.onBlocked) cb.onBlocked();
+          else if (!cb.onBlocked) {
+            try { setGlimpse('Tap anywhere to hear Compass.', 'muted', 7000); } catch (e) {}
+          }
+        }
+
+        // An independent Web Audio output survives mobile audio-element stalls
+        // after microphone use or a change of application state.
+        function tryWebAudio(reason, autoplayBlocked) {
+          if (seq !== andrewSeq || ended) return;
+          clearWatchdog();
+          try { a.pause(); } catch (e) {}
+          silentStatus();
+          var ctx = unlockCtx;
+          if (webAttempted || !ctx || ctx.state !== 'running' || typeof blob.arrayBuffer !== 'function' || typeof ctx.decodeAudioData !== 'function') {
+            if (autoplayBlocked) waitForTap(true);
+            else partFailed(reason);
+            return;
+          }
+          webAttempted = true;
+          usingWebAudio = true;
+          var decodeTimer = setTimeout(function () {
+            if (seq !== andrewSeq || ended || andrewBufferSource) return;
+            usingWebAudio = false;
+            partFailed('web audio timeout');
+          }, 4000);
+          blob.arrayBuffer().then(function (data) {
+            return new Promise(function (resolve, reject) {
+              var result = ctx.decodeAudioData(data, resolve, reject);
+              if (result && result.then) result.then(resolve, reject);
+            });
+          }).then(function (buffer) {
+            clearTimeout(decodeTimer);
+            if (seq !== andrewSeq || ended) return;
+            if (voiceMuted()) { finishPart(0); return; }
+            if (ctx.state !== 'running' || compassPaused) {
+              usingWebAudio = false;
+              waitForTap(true);
+              return;
+            }
+            var source = ctx.createBufferSource();
+            source.buffer = buffer;
+            source.connect(ctx.destination);
+            andrewBufferSource = source;
+            source.onended = function () {
+              if (andrewBufferSource !== source) return;
+              andrewBufferSource = null;
+              finishPart(buffer.duration);
+            };
+            source.start(0);
+            if (ctx.state === 'running') markStarted();
+            var startedAt = Date.now();
+            watchdog = setInterval(function () {
+              if (seq !== andrewSeq || ended) { clearWatchdog(); return; }
+              if (compassPaused) { startedAt += 300; return; }
+              if (ctx.state !== 'running' || Date.now() - startedAt > (buffer.duration + 4) * 1000) {
+                stopAndrewBuffer();
+                clearWatchdog();
+                silentStatus();
+                partFailed('web audio stopped');
+                return;
+              }
+              if (state !== 'speaking') setState('speaking');
+            }, 300);
+          }).catch(function (e) {
+            clearTimeout(decodeTimer);
+            if (seq !== andrewSeq || ended) return;
+            usingWebAudio = false;
+            stopAndrewBuffer();
+            silentStatus();
+            if (autoplayBlocked) waitForTap(true);
+            else partFailed(e || reason);
+          });
+        }
+
+        a.onended = function () {
+          if (seq !== andrewSeq || ended || usingWebAudio) return;
+          finishPart(a.duration);
+        };
+        a.onerror = function () {
+          if (seq !== andrewSeq || ended || usingWebAudio) return;
+          if (a.src !== url) return;
+          tryWebAudio('error', false);
+        };
+        a.onplaying = function () {
+          if (seq !== andrewSeq || ended || usingWebAudio) return;
+          if (a.src === url) markStarted();
+        };
+        a.ontimeupdate = function () {
+          if (seq !== andrewSeq || ended || usingWebAudio) return;
+          andrewKaraokeFromAudio();
+          if (audibleMedia(a) && a.currentTime > 0 && state !== 'speaking' && !compassPaused) markStarted();
+        };
+
+        var tryPlay = function () {
+          if (seq !== andrewSeq || ended || usingWebAudio) return;
+          if (voiceMuted()) { finishPart(0); return; }
+          if (typeof compassPaused !== 'undefined' && compassPaused) return;
+          clearWatchdog();
+          lastProgress = Date.now();
+          lastTime = a.currentTime;
+          watchdog = setInterval(function () {
+            if (seq !== andrewSeq || ended || usingWebAudio) { clearWatchdog(); return; }
+            if (compassPaused) { lastProgress = Date.now(); silentStatus(); return; }
+            if (voiceMuted()) { clearWatchdog(); try { a.pause(); } catch (e) {} finishPart(0); return; }
+            if (audibleMedia(a) && a.currentTime !== lastTime) {
+              lastTime = a.currentTime;
+              lastProgress = Date.now();
+              if (state !== 'speaking') markStarted();
+            } else {
+              silentStatus();
+              if (Date.now() - lastProgress >= 3500) tryWebAudio('playback stalled', false);
+            }
+          }, 350);
+          var pr;
+          try { pr = a.play(); } catch (e) { pr = Promise.reject(e); }
+          if (pr && pr.then) {
+            pr.then(function () {
+              if (seq !== andrewSeq || ended || usingWebAudio) return;
+              andrewUnlocked = true;
+              if (audibleMedia(a)) markStarted();
+            }).catch(function (err) {
+              if (seq !== andrewSeq || ended || usingWebAudio) return;
+              if (typeof compassPaused !== 'undefined' && compassPaused) return;
+              clearWatchdog();
+              silentStatus();
+              tryWebAudio(err || 'playback failed', !!(err && (err.name === 'NotAllowedError' || err.name === 'AbortError')));
+            });
+          } else {
+            if (audibleMedia(a)) markStarted();
+          }
+        };
+        andrewChunkState = parts.length > 1 ? { seq: seq, index: index, offsets: offsets, text: spokenText } : null;
+        tryPlay();
+      }).catch(function (e) { fail(index, e); });
+    }
+    playPart(0);
   }
+  var andrewChunkState = null;
 
   var MINI_TOUR_KEY = 'pdx_compass_mini_tour_v1';
   var MINI_PAGE_TOURS = [
@@ -1750,6 +2134,7 @@
   function runArrivalMiniPageTour(opts) {
     opts = opts || {};
     if (tourActive || heroActive || firstIntroLocked) return false;
+    if (recorderActive() || (userInterruptedCompass && voiceLoop)) return false;
     if (typeof isCompassTucked === 'function' && isCompassTucked()) return false;
     var curPath = (root.location && root.location.pathname) || '/';
     var tour = findMiniPageTourForPath(curPath);
@@ -1870,8 +2255,11 @@
     }, 450);
   }
 
+  var pendingSynthGesture = null;
   function stopSpeaking() {
     speakSeq++;
+    pendingSynthGesture = null;
+    if (typeof clearAudibleUtterances === 'function') clearAudibleUtterances();
     stopAndrew();
     try { stopClip(); } catch (e) {}
     activeUtterance = null;
@@ -1897,7 +2285,7 @@
     }
     stopSpeaking();
     pauseRecognitionForSpeechSafe();
-    setState('speaking');
+    if (state === 'speaking') setState('idle');
     var mySeq = andrewSeq + 1;
     playAndrew(text, {
       onStart: function () {
@@ -1911,8 +2299,12 @@
         }
       },
       onEnd: done,
-      onBlocked: function () { clearAndrewDoneTimer(); setState('idle'); },
-      onFail: function () { clearAndrewDoneTimer(); speakSynthFallback(text, done); }
+      onBlocked: function () {
+        clearAndrewDoneTimer();
+        setState('idle');
+        try { setGlimpse('Tap anywhere to hear Compass.', 'muted', 7000); } catch (e) {}
+      },
+      onFail: function (reason, remaining) { clearAndrewDoneTimer(); speakSynthFallback(remaining || text, done); }
     });
   }
 
@@ -1928,7 +2320,12 @@
 
   function speak(text, onDone) {
     if (turnAckState && !turnAckState.done && turnAckState.speaking && !speakAfterAck) {
-      afterTurnAck(function () { speakAfterAck = true; try { speak(text, onDone); } finally { speakAfterAck = false; } });
+      var queuedGeneration = queuedSpeechGeneration;
+      afterTurnAck(function () {
+        if (queuedGeneration !== queuedSpeechGeneration) return;
+        speakAfterAck = true;
+        try { speak(text, onDone); } finally { speakAfterAck = false; }
+      });
       return;
     }
     if (turnAckState && turnAckState.done) turnAckState = null;
@@ -1947,19 +2344,21 @@
 
   var lastSpokenReply = '';
   var speakAfterAck = false;
-  // Browser speechSynthesis only if the Andrew endpoint is unreachable, and
-  // only with a recognized male voice (never a female system voice).
+  var queuedSpeechGeneration = 0;
+  // Browser speechSynthesis only if the Andrew endpoint is unreachable.
+  // Prefer a male voice, but use an available voice rather than leaving the reply silent.
   function speakSynthFallback(text, onDone) {
     var s = readSettings();
     var finished = false;
     function done() { if (finished) return; finished = true; if (typeof onDone === 'function') { try { onDone(); } catch (e) {} } }
     if (isCompassMinimizedState() || !s.voiceAutoSpeak || !text || s.voicePreset === 'text_only' || voiceMuted()) { setState('idle'); done(); return; }
     try {
-      var mv = pickLockedMaleVoice(listVoices() || []);
-      if (!mv) { setState('idle'); done(); return; }
+      var availableVoices = listVoices() || [];
+      var fallbackVoice = pickLockedMaleVoice(availableVoices) || pickVoice(s.voicePreset);
     } catch (e) { setState('idle'); done(); return; }
     stopClip();
     if (typeof compassPaused !== 'undefined') compassPaused = false;
+    logSpokenText(text);
     try {
       if (!root.speechSynthesis || typeof root.SpeechSynthesisUtterance !== 'function') { setState('idle'); done(); return; }
       var synth = root.speechSynthesis;
@@ -1975,7 +2374,7 @@
         try { synth.cancel(); } catch (eC) {}
       }
       var u = new root.SpeechSynthesisUtterance(formatForSpeech(text));
-      var v = pickVoice(s.voicePreset);
+      var v = fallbackVoice;
       if (v) { u.voice = v; if (v.lang) u.lang = v.lang; }
       else u.lang = 'en-US'; // no voice object: avoid a British-female browser default
       var basePitch = (VOICE_PRESETS[s.voicePreset] || {}).pitch || 1;
@@ -1985,21 +2384,40 @@
       u.onstart = function () {
         if (mySeq !== speakSeq) return;
         started = true;
+        trackAudibleUtterance(u);
         setState('speaking');
       };
       u.onend = function () {
+        u.pdxAudible = false;
         if (activeUtterance === u) activeUtterance = null;
         if (mySeq !== speakSeq) return;
         if (state === 'speaking') setState('idle');
         done();
       };
-      u.onerror = function () {
+      u.onerror = function (ev) {
+        u.pdxAudible = false;
         if (activeUtterance === u) activeUtterance = null;
         if (mySeq !== speakSeq) return;
         if (state === 'speaking') setState('idle');
+        if (!started && ev && ev.error === 'not-allowed') {
+          waitForSpeechTap();
+          return;
+        }
         done();
       };
-      setState('speaking');
+      var synthRetriedOnTap = false;
+      var waitForSpeechTap = function () {
+        u.pdxAudible = false;
+        if (state === 'speaking') setState('idle');
+        if (synthRetriedOnTap) { done(); return; }
+        synthRetriedOnTap = true;
+        pendingSynthGesture = function () {
+          if (mySeq !== speakSeq || voiceMuted()) { done(); return; }
+          speakSynthFallback(text, done);
+        };
+        try { setGlimpse('Tap anywhere to hear Compass.', 'muted', 7000); } catch (e) {}
+      };
+      if (state === 'speaking') setState('idle');
       var doSpeak = function () {
         if (mySeq !== speakSeq || voiceMuted()) {
           if (state === 'speaking') setState('idle');
@@ -2017,6 +2435,13 @@
           if (mySeq !== speakSeq || started) return;
           try { if (synth.paused && typeof synth.resume === 'function') synth.resume(); } catch (eN) {}
         }, 320);
+        setTimeout(function () {
+          if (mySeq !== speakSeq || started || finished || pendingSynthGesture) return;
+          u.pdxAudible = false;
+          if (activeUtterance === u) activeUtterance = null;
+          try { synth.cancel(); } catch (e) {}
+          waitForSpeechTap();
+        }, 3500);
       };
       // If we just aborted SpeechRecognition or canceled prior TTS, give Android Chrome
       // a short breath (~120ms) to release audio focus before calling speak().
@@ -2030,12 +2455,86 @@
     } catch (e) { setState('idle'); done(); }
   }
 
+  // Every new document (including a profile reached through Compass or an
+  // installed PWA) gets its own audio unlock on the visitor's next gesture.
+  function unlockOnVisitorGesture(ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    if (ev.type === 'keydown' && (ev.key === 'Shift' || ev.key === 'Control' || ev.key === 'Alt' || ev.key === 'Meta' || ev.key === 'Escape')) return;
+    var control = t.closest('[data-dock="mic"], [data-co="mic"], [data-co="mic-legacy"], [data-co="talk"], [data-co-bar="mic"], [data-co-bar="talk"], [data-hero="mic"], .pdx-co-form button[type="submit"], [data-co-topic], [data-co-sunlight="ask"]');
+    var mic = t.closest('[data-dock="mic"], [data-co="mic"], [data-co="mic-legacy"], [data-co="talk"], [data-co-bar="mic"], [data-co-bar="talk"], [data-hero="mic"]');
+    var stopping = t.closest('[data-dock="playback"], [data-dock="pause"], [data-co="voice-mute"], [data-co="pause"], [data-co="playback-pause"], [data-co="stop-compass"], [data-tour="mute"], [data-tour="skip"], [data-hero="dismiss"]');
+    if (voiceMuted()) {
+      if (control) { try { unlockSpeech(); } catch (e) {} }
+      return;
+    }
+    if (stopping) return;
+    if (mic) {
+      // Starting the microphone takes precedence over a pending spoken reply.
+      if (ev.type === 'click') {
+        if (micMuted()) {
+          pendingSynthGesture = null;
+          andrewPendingGesture = null;
+        }
+        try { unlockSpeech(); } catch (e) {}
+      }
+      return;
+    }
+    if (pendingSynthGesture) {
+      var retrySynth = pendingSynthGesture;
+      pendingSynthGesture = null;
+      try { unlockAndrewAudio(); retrySynth(); } catch (e) {}
+      return;
+    }
+    if (control && ev.type === 'click') {
+      try { unlockSpeech(); } catch (e) {}
+      return;
+    }
+    if (andrewPendingGesture) {
+      var pending = andrewPendingGesture;
+      andrewPendingGesture = null;
+      try {
+        if (unlockCtx && unlockCtx.state !== 'running' && unlockCtx.resume) {
+          var resumed = unlockCtx.resume();
+          if (resumed && resumed.catch) resumed.catch(function () {});
+        }
+        pending();
+      } catch (e) {}
+      // Still allow a blocked reply to use Web Audio on this gesture.
+      try {
+        var AC = root.AudioContext || root.webkitAudioContext;
+        if (AC && !unlockCtx) unlockCtx = new AC();
+        if (unlockCtx && unlockCtx.state !== 'running' && unlockCtx.resume) {
+          var again = unlockCtx.resume();
+          if (again && again.catch) again.catch(function () {});
+        }
+      } catch (e) {}
+      return;
+    }
+    if (!andrewUnlocked || (unlockCtx && unlockCtx.state !== 'running')) {
+      try { unlockAndrewAudio(); } catch (e) {}
+    }
+  }
+  doc.addEventListener('click', unlockOnVisitorGesture, true);
+  doc.addEventListener('touchend', unlockOnVisitorGesture, { capture: true, passive: true });
+  doc.addEventListener('keydown', unlockOnVisitorGesture, true);
+
+  doc.addEventListener('submit', function (ev) {
+    if (ev.target && ev.target.classList && ev.target.classList.contains('pdx-co-form')) {
+      try { unlockSpeech(); } catch (e) {}
+    }
+  }, true);
+
   /* Mobile speech unlock: iOS/Android only allow speechSynthesis after a speak()
      that started inside a user gesture. Prime it with a silent utterance on the
      first tap of Talk / Send / the orb / the hear cue. */
   var speechPrimed = false;
   function unlockSpeech() {
     try { unlockAndrewAudio(); } catch (e) {}
+    try {
+      if (!(typeof compassPaused !== 'undefined' && compassPaused) &&
+          root.speechSynthesis && root.speechSynthesis.paused && root.speechSynthesis.resume) root.speechSynthesis.resume();
+    } catch (e) {}
     if (speechPrimed) return;
     try {
       if (!root.speechSynthesis || typeof root.SpeechSynthesisUtterance !== 'function') return;
@@ -2181,6 +2680,12 @@
   }
 
   function handleResult(res, spoken) {
+    if (res && res.transcript && !res.interrupted && isWelcomeTourRequest(res.transcript)) {
+      stopTurnAck();
+      requestWelcomeTour(res.transcript);
+      finishCompassTurnForResult(res);
+      return;
+    }
     var keepCompact = !!(spoken && inPlaceVoice && ui && ui.chat.hidden);
     if (!res) {
       stopTurnAck();
@@ -3103,6 +3608,7 @@
     text = String(text || '').trim();
     if (!text) return;
     claimTurnSeq++;
+    if (isWelcomeTourRequest(text)) { requestWelcomeTour(text); return; }
     if (tryHandsFreeCursorCommand(text, false)) {
       cancelActiveTourForQuery();
       return;
@@ -3176,6 +3682,25 @@
   }
 
   function stopMic(discard) {
+    var managedSubmit = recorderManaged && !discard && recorder && recorder.state === 'recording';
+    if (!managedSubmit && (recorderPending || recorderManaged)) {
+      recorderSeq++;
+      recorderPending = false;
+      recorderManaged = false;
+    }
+    cleanupRecorderMonitor();
+    if (managedSubmit) {
+      try { recorder.stop(); } catch (e) {
+        recorderSeq++;
+        recorderManaged = false;
+        if (recStream) { try { recStream.getTracks().forEach(function (t) { t.stop(); }); } catch (e2) {} }
+        recStream = null;
+        recorder = null;
+        setMicMuted(true);
+        setState('idle');
+      }
+      return;
+    }
     if (recorder && recorder.state === 'recording') {
       if (discard) recorder.onstop = null;
       try { recorder.stop(); } catch (e) {}
@@ -3211,7 +3736,11 @@
   var recogRapidEnds = 0;
   var recogInputFocused = false;
   var lastMicUiMode = null;
-  function SR() { return root.SpeechRecognition || root.webkitSpeechRecognition || null; }
+  function SR() {
+    var ua = (root.navigator && root.navigator.userAgent) || '';
+    if (/Firefox\/|FxiOS\//i.test(ua)) return null;
+    return root.SpeechRecognition || root.webkitSpeechRecognition || null;
+  }
 
   function isNoiseFragment(text) {
     var clean = String(text || '').replace(/[^a-z0-9\s]/gi, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
@@ -3307,7 +3836,7 @@
     ui.mic.classList.toggle('is-live-listening', mode === 'listening');
     ui.mic.classList.toggle('is-live-speaking', mode === 'speaking');
     if (ui.micLabel && ui.mic && ui.mic.classList.contains('pdx-co-chat-mic')) {
-      var cmmNow = micMuted();
+      var cmmNow = micMuted() || (!voiceLoop && !(typeof recorderActive === 'function' && recorderActive()));
       ui.micLabel.textContent = cmmNow ? 'Unmute mic' : 'Mute mic';
     } else if (ui.micLabel) {
       if (mode === 'idle') ui.micLabel.textContent = 'Talk';
@@ -3329,7 +3858,7 @@
     if (voiceRestartTimer) { clearTimeout(voiceRestartTimer); voiceRestartTimer = null; }
     if (voiceTurnBuf) { voiceTurnBuf.cancel(); voiceTurnBuf = null; }
     if (recog) { var r = recog; recog = null; try { r.onend = null; r.onresult = null; r.onerror = null; r.abort(); } catch (e) {} }
-    if (recorder && recorder.state === 'recording') stopMic(true);
+    if ((recorder && recorder.state === 'recording') || recorderPending || recorderManaged) stopMic(true);
     var g = readGuided();
     if (g && g.liveVoice) { g.liveVoice = false; writeGuided(g); }
     setMicUi('idle');
@@ -3359,6 +3888,7 @@
     text = String(text || '').trim();
     if (!text || isNoiseFragment(text)) { afterSpokenReply(); return; }
     claimTurnSeq++;
+    if (isWelcomeTourRequest(text)) { requestWelcomeTour(text); return; }
     if (tryHandsFreeCursorCommand(text, true)) {
       cancelActiveTourForQuery();
       return;
@@ -3545,7 +4075,7 @@
           }
           if (!voiceLoop) return;
           if (micMuted() || echoGateClosed()) { afterSpokenReply(); return; }
-          if (firstIntroLocked) { afterSpokenReply(); return; } // Fix 7: ignore speech during the first welcome intro
+          if (firstIntroLocked && firstIntroMicLocked) { afterSpokenReply(); return; } // brief initial hold
           setMicUi('busy');
           sendVoiceTranscript(finalText);
         }
@@ -3559,6 +4089,7 @@
     r.onresult = function (ev) {
       // Drop anything heard while muted or while Compass audio could leak in.
       if (recog !== r || micMuted() || echoGateClosed()) return;
+      if (!r.pdxStarted && r.onstart) r.onstart({});
       try {
         var finals = '';
         var interims = '';
@@ -3577,7 +4108,13 @@
     };
     r.onerror = function (ev) {
       var err = ev && ev.error;
-      if (err === 'not-allowed' || err === 'service-not-allowed') {
+      if (err !== 'no-speech' && recog !== r) return;
+      if (err === 'service-not-allowed' || err === 'language-not-supported') {
+        failed = true;
+        fallbackRecognitionToRecorder();
+        return;
+      }
+      if (err === 'not-allowed') {
         failed = true;
         setMicMuted(true);
         stopVoiceLoop('Microphone permission was not granted — you can type right here anytime.');
@@ -3594,7 +4131,7 @@
         recogRapidEnds++;
         if (recogRapidEnds >= 5 && !(buf === voiceTurnBuf && buf.hasPending())) {
           failed = true;
-          stopVoiceLoop('Mic paused — tap Talk when you are ready to speak.');
+          fallbackRecognitionToRecorder();
           syncDockControls();
         }
       }
@@ -3625,7 +4162,7 @@
       if (!recogGotSpeech && elapsed < 700) {
         recogRapidEnds++;
         if (recogRapidEnds >= 3) {
-          stopVoiceLoop('Mic paused — tap Talk when you are ready to speak.');
+          fallbackRecognitionToRecorder();
           syncDockControls();
           return;
         }
@@ -3638,11 +4175,42 @@
         if (voiceLoop && !recog && !micMuted() && !recogInputFocused && ui && listeningSurfaceOpen() && !andrewActive && !andrewIsPlaying() && !clipIsPlaying() && state !== 'thinking' && state !== 'speaking') startRecognitionTurn(false);
       }, delay);
     };
+    var recognitionStarted = false;
+    r.onstart = function () {
+      if (recog !== r || !voiceLoop || micMuted()) return;
+      recognitionStarted = true;
+      r.pdxStarted = true;
+      setMicUi('listening');
+      setState('listening');
+      syncDockControls();
+    };
+    r.pdxStarted = false;
     try { r.start(); } catch (e) { recog = null; return false; }
     try { if (typeof syncDockControls === 'function') syncDockControls(); } catch (e) {}
-    setMicUi('listening');
-    setState('listening');
+    setTimeout(function () {
+      if (recog !== r || recognitionStarted || !voiceLoop || micMuted()) return;
+      fallbackRecognitionToRecorder();
+    }, 15000);
     return true;
+  }
+
+  function fallbackRecognitionToRecorder() {
+    if (voiceTurnBuf && voiceTurnBuf.hasPending()) {
+      voiceTurnBuf.flushNow();
+      return;
+    }
+    var keepInPlace = !!(ui && ui.chat.hidden);
+    stopVoiceLoop();
+    if (canRecordMic()) {
+      setMicMuted(false);
+      inPlaceVoice = keepInPlace;
+      startRecorderTurn(true);
+    } else {
+      setMicMuted(true);
+      setState('idle');
+      reportMicError(null, 'Voice listening is not available in this browser — you can type right here anytime.');
+      syncDockControls();
+    }
   }
 
   function bargeInSpeech() {
@@ -3660,7 +4228,9 @@
 
   function toggleMic() {
     if (compassDisconnected) { syncDockControls(); return; }
-    if (micButtonLocked()) return; // locked muted during the first welcome intro
+    if (!voiceLoop && !recorderActive() && (firstIntroLocked || firstIntroMicLocked || heroActive || tourActive || miniTourActive || walkthroughActive)) {
+      interruptCompassForMic();
+    }
     clearFirstIntroMicCue();
     if (micMuted() && firstIntroHandoffStarted) firstIntroUserUnmutedMic = true;
     if (micMuted()) { setMicMuted(false); syncDockControls(); }
@@ -3688,29 +4258,258 @@
       if (startRecognitionTurn(false)) return;
       voiceLoop = false;
     }
-    startRecorderTurn();
+    startRecorderTurn(true);
   }
 
-  function startRecorderTurn() {
+  var recorderPending = false;
+  var recorderManaged = false;
+  var recorderSeq = 0;
+  var recorderMonitor = null;
+  var micInterruptionSeq = 0;
+  var userInterruptedCompass = false;
+
+  function recorderActive() {
+    return !!(recorderPending || (recorder && recorder.state === 'recording'));
+  }
+  function nativeAndroidCompass() {
+    var c = root.Capacitor;
+    try {
+      return !!(c && typeof c.isNativePlatform === 'function' && c.isNativePlatform() &&
+        (typeof c.getPlatform !== 'function' || c.getPlatform() === 'android'));
+    } catch (e) { return false; }
+  }
+  function canRecordMic() {
+    return !!(root.navigator && root.navigator.mediaDevices &&
+      typeof root.navigator.mediaDevices.getUserMedia === 'function' && typeof root.MediaRecorder === 'function');
+  }
+  function useRecordedMic() {
+    var android = /Android/i.test((root.navigator && root.navigator.userAgent) || '');
+    return canRecordMic() && (nativeAndroidCompass() || android || !SR());
+  }
+  function cleanupRecorderMonitor() {
+    if (recorderMonitor) {
+      var cleanup = recorderMonitor;
+      recorderMonitor = null;
+      try { cleanup(); } catch (e) {}
+    }
+  }
+  function micErrorMessage(err) {
+    var name = err && err.name;
+    if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
+      return 'No microphone was found — you can type right here anytime.';
+    }
+    if (name === 'NotReadableError' || name === 'TrackStartError') {
+      return 'The microphone is busy or unavailable. Close other apps using it and tap Unmute mic to try again.';
+    }
+    if (nativeAndroidCompass()) {
+      return 'Microphone permission was not granted. Tap Unmute mic to allow it, or enable Microphone in Android Settings > Apps > PolitiDex > Permissions. You can also type here.';
+    }
+    return 'Microphone permission was not granted. Allow microphone access in your browser settings and tap Unmute mic to try again, or type here.';
+  }
+  function reportMicError(err, message) {
+    var msg = message || micErrorMessage(err);
+    appendMessage('system', msg);
+    if (ui && ui.chat && ui.chat.hidden) {
+      try { setGlimpse(msg, 'muted', 7000); } catch (e) {}
+    }
+  }
+
+  // An explicit tap to unmute always takes priority over Compass output.
+  function interruptCompassForMic() {
+    micInterruptionSeq++;
+    var wasHero = !!(heroActive || heroEl);
+    var guiding = wasHero || tourActive || miniTourActive || walkthroughActive || introActive ||
+      firstIntroLocked || firstIntroMicLocked || !!activeWalkthrough;
+    if (guiding) {
+      userInterruptedCompass = true;
+      firstIntroUserStopped = true;
+      firstIntroUserUnmutedMic = true;
+    }
+    if (tourActive) {
+      try { endTour(true); } catch (e) { tourActive = false; }
+    }
+    if (miniTourTimer || miniTourRetryTimer || miniTourActive) {
+      try { stopMiniPageTour(false); } catch (e) {}
+    }
+    if (walkthroughActive || activeWalkthrough) {
+      try { stopGuidedWalkthrough(); } catch (e) {}
+      try { cancelWalkthrough(); } catch (e) {}
+    }
+    try { if (guidedAnswerRunning()) stopGuidedAnswer(); } catch (e) {}
+    if (introActive) {
+      var chatWasHidden = !ui || !ui.chat || ui.chat.hidden;
+      try { cancelIntro(true); } catch (e) {}
+      if (ui && !chatWasHidden) {
+        ui.chat.hidden = false;
+        ui.root.setAttribute('data-mode', 'chat');
+        ui.orb.setAttribute('aria-expanded', 'true');
+      }
+    }
+    if (wasHero || guiding || firstIntroHandoffStarted) {
+      heroSkipped = true;
+      heroSpeechState = 'muted';
+      firstIntroHandoffStarted = true;
+      firstIntroHandoffDone = true;
+      if (heroWatchdog) { clearTimeout(heroWatchdog); heroWatchdog = null; }
+      clearHeroTimers();
+    }
+    firstIntroLocked = false;
+    firstIntroMicLocked = false;
+    clearFirstIntroMicCue();
+    if (ui && ui.root) {
+      ui.root.removeAttribute('data-first-intro');
+      if (guiding) ui.root.setAttribute('data-first-intro-mic', 'unlocked');
+    }
+    try { stopTurnAck(); } catch (e) {}
+    andrewPendingGesture = null;
+    stopSpeaking();
+    stopClip();
+    compassPaused = false;
+    try {
+      if (root.speechSynthesis && root.speechSynthesis.paused && root.speechSynthesis.resume) root.speechSynthesis.resume();
+    } catch (e) {}
+    if (wasHero) {
+      heroNoFollowup = true;
+      var lead = heroLeadWelcome;
+      heroLeadWelcome = false;
+      markWelcomed(true);
+      dockHero(true);
+      if (lead && ui && ui.chat.hidden) handOffToWelcome();
+    }
+    try { hideFollowup(); } catch (e) {}
+    try { karaokeStopTimers(); karaokeHide(); } catch (e) {}
+    try { showHearCue(false); } catch (e) {}
+    if (state === 'speaking') setState('idle');
+    compassAudioWasActive = false;
+    compassAudioQuietSince = 0;
+    if (voiceRestartTimer) { clearTimeout(voiceRestartTimer); voiceRestartTimer = null; }
+    try { ensureDockControls(); placeDockControls(); } catch (e) {}
+  }
+
+  function monitorRecordedSpeech(stream, rec) {
+    var started = Date.now(), heard = false, loudSamples = 0, lastSound = started;
+    var AC = root.AudioContext || root.webkitAudioContext;
+    var ctx = null, source = null, analyser = null, data = null;
+    try {
+      if (AC) {
+        ctx = new AC();
+        source = ctx.createMediaStreamSource(stream);
+        analyser = ctx.createAnalyser();
+        analyser.fftSize = 1024;
+        source.connect(analyser);
+        data = new Uint8Array(analyser.fftSize);
+        if (ctx.state === 'suspended' && ctx.resume) {
+          var resumed = ctx.resume();
+          if (resumed && resumed.catch) resumed.catch(function () {});
+        }
+      }
+    } catch (e) { analyser = null; }
+    var timer = setInterval(function () {
+      if (recorder !== rec || rec.state !== 'recording') { cleanupRecorderMonitor(); return; }
+      var now = Date.now();
+      var analyzing = !!(analyser && ctx && ctx.state === 'running');
+      if (analyzing) {
+        try {
+          analyser.getByteTimeDomainData(data);
+          var sum = 0;
+          for (var i = 0; i < data.length; i++) {
+            var v = (data[i] - 128) / 128;
+            sum += v * v;
+          }
+          if (Math.sqrt(sum / data.length) > 0.025) {
+            loudSamples++;
+            if (loudSamples >= 2) heard = true;
+            if (heard) lastSound = now;
+          } else loudSamples = 0;
+        } catch (e) {}
+      }
+      if ((heard && now - lastSound >= 2000) || now - started >= 15000) {
+        stopMic(analyzing && !heard);
+        setMicMuted(true);
+        if (state === 'idle' && ui && ui.chat.hidden) setGlimpse('Mic muted — tap the mic to talk again.', 'muted', 3000);
+        syncDockControls();
+      } else if (analyzing && !heard && now - started >= 10000) {
+        stopMic(true);
+        setMicMuted(true);
+        if (ui && ui.chat.hidden) setGlimpse('No speech heard — tap the mic to talk again.', 'muted', 3500);
+        syncDockControls();
+      }
+    }, 150);
+    recorderMonitor = function () {
+      clearInterval(timer);
+      try { if (source) source.disconnect(); } catch (e) {}
+      try { if (ctx) { var closed = ctx.close(); if (closed && closed.catch) closed.catch(function () {}); } } catch (e) {}
+    };
+  }
+
+  function startRecorderTurn(managed) {
     if (recorder && recorder.state === 'recording') { stopMic(false); return; }
-    if (!root.navigator || !root.navigator.mediaDevices || !root.navigator.mediaDevices.getUserMedia || typeof root.MediaRecorder !== 'function') {
-      appendMessage('system', 'Voice is not available in this browser — you can type right here anytime.');
+    if (recorderPending) return;
+    if (!canRecordMic()) {
+      setMicMuted(true);
+      if (state === 'listening') setState('idle');
+      reportMicError(null, 'Voice is not available in this browser — you can type right here anytime.');
+      syncDockControls();
       return;
     }
-    root.navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+    var seq = ++recorderSeq;
+    recorderPending = true;
+    recorderManaged = !!managed;
+    var requestStream = null;
+    var permission;
+    try {
+      // Called directly from the tap so Android Chrome and the Capacitor WebView
+      // can show their microphone permission prompt.
+      permission = root.navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+      });
+    } catch (e) { permission = Promise.reject(e); }
+    Promise.resolve(permission).then(function (stream) {
+      if (seq !== recorderSeq) {
+        stream.getTracks().forEach(function (t) { t.stop(); });
+        return;
+      }
+      requestStream = stream;
+      recorderPending = false;
       recStream = stream;
       recChunks = [];
-      recorder = new root.MediaRecorder(stream);
-      var rec = recorder;
+      var options = {};
+      try {
+        if (typeof root.MediaRecorder.isTypeSupported === 'function') {
+          var types = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus', 'audio/mp4'];
+          for (var i = 0; i < types.length; i++) {
+            if (root.MediaRecorder.isTypeSupported(types[i])) { options.mimeType = types[i]; break; }
+          }
+        }
+      } catch (e) {}
+      var rec;
+      try { rec = new root.MediaRecorder(stream, options); }
+      catch (e) { rec = new root.MediaRecorder(stream); }
+      recorder = rec;
       if (controller && controller.setActiveRecorder) controller.setActiveRecorder(rec);
-      rec.ondataavailable = function (ev) { if (ev.data && ev.data.size > 0) recChunks.push(ev.data); };
+      var chunks = [];
+      recChunks = chunks;
+      rec.ondataavailable = function (ev) { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
       rec.onstop = function () {
-        var chunks = recChunks.slice();
-        var type = rec.mimeType || 'audio/webm';
-        if (recStream) { try { recStream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} recStream = null; }
-        recorder = null;
-        if (ui && ui.mic) { ui.mic.setAttribute('aria-pressed', 'false'); if (ui.micLabel) ui.micLabel.textContent = 'Unmute mic'; }
-        if (!chunks.length) { setState('idle'); return; }
+        try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+        if (recorder === rec) {
+          cleanupRecorderMonitor();
+          recorder = null;
+          recStream = null;
+        }
+        if (managed) {
+          if (seq === recorderSeq) {
+            recorderManaged = false;
+            setMicMuted(true);
+          }
+        }
+        if (seq === recorderSeq && ui && ui.mic) {
+          ui.mic.setAttribute('aria-pressed', 'false');
+          if (ui.micLabel) ui.micLabel.textContent = 'Unmute mic';
+          try { syncDockControls(); } catch (e) {}
+        }
+        if (!chunks.length) { if (seq === recorderSeq) setState('idle'); return; }
+        var type = rec.mimeType || (chunks[0] && chunks[0].type) || 'audio/webm';
         var blob = new Blob(chunks, { type: type });
         lastInputWasVoice = true;
         setState('thinking');
@@ -3721,12 +4520,54 @@
           return c.sendVoiceAudio(r[0], String(blob.type || 'audio/webm').split(';')[0].trim() || 'audio/webm').then(function (res) { handleResult(res, true); });
         }).catch(function () { handleResult({ fallback_to_manual: true }); });
       };
-      rec.start();
+      rec.onerror = function (ev) {
+        if (recorder !== rec) return;
+        stopMic(true);
+        setMicMuted(true);
+        setState('idle');
+        reportMicError(ev && ev.error);
+        syncDockControls();
+      };
+      stream.getTracks().forEach(function (track) {
+        if (track && typeof track.addEventListener === 'function') {
+          track.addEventListener('ended', function () {
+            if (recorder !== rec || rec.state !== 'recording') return;
+            stopMic(false);
+            setMicMuted(true);
+            if (state === 'listening') setState('idle');
+            syncDockControls();
+          });
+          ['mute', 'unmute'].forEach(function (name) {
+            track.addEventListener(name, function () {
+              if (recorder !== rec || rec.state !== 'recording') return;
+              setState(microphoneIsCapturing() ? 'listening' : 'idle');
+            });
+          });
+        }
+      });
+      if (managed) rec.start(250); else rec.start();
+      if (managed) {
+        setMicMuted(false);
+        monitorRecordedSpeech(stream, rec);
+      }
       if (ui && ui.mic) { ui.mic.setAttribute('aria-pressed', 'true'); if (ui.micLabel) ui.micLabel.textContent = 'Done'; }
       setState('listening');
-    }).catch(function () {
-      appendMessage('system', 'Microphone permission was not granted — you can type right here anytime.');
+      if (managed && ui && ui.chat.hidden) setGlimpse('Listening… tap the mic again to send.', 'listening');
+      syncDockControls();
+    }).catch(function (err) {
+      if (seq !== recorderSeq) return;
+      recorderPending = false;
+      cleanupRecorderMonitor();
+      if (requestStream) { try { requestStream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} }
+      recorder = null;
+      recStream = null;
+      if (managed || !voiceLoop) setMicMuted(true);
+      recorderManaged = false;
+      if (state === 'listening') setState('idle');
+      reportMicError(err);
+      syncDockControls();
     });
+    syncDockControls();
   }
 
   /* ── Topic chips: canonical PDXIssueColors + CORE_NATIONAL_ISSUES order ── */
@@ -7788,6 +8629,7 @@
       if (ev && ev.type === 'keydown' && (ev.key === 'Shift' || ev.key === 'Control' || ev.key === 'Alt' || ev.key === 'Meta')) return;
       if (ev && ev.target && ev.target.closest && ev.target.closest('.pdx-co-hear')) { cleanup(); return; }
       cleanup();
+      if (ev && ev.target && ev.target.closest && ev.target.closest('[data-dock="mic"], [data-co="mic"], [data-co="mic-legacy"], [data-co="talk"], [data-co-bar="mic"], [data-co-bar="talk"], [data-hero="mic"]')) return;
       unlockAudioSync();
       speakHeroIntro(true);
     };
@@ -7826,12 +8668,14 @@
       u.onstart = function () {
         started = true;
         if (heroSpeechState === 'muted') return;
+        trackAudibleUtterance(u);
         heroSpeechState = 'speaking';
         showHearCue('mute');
         setHeroCaptionSpeaking(true);
         setState('speaking');
       };
       u.onend = function () {
+        u.pdxAudible = false;
         if (heroSpeechState === 'muted') return;
         heroSpeechState = 'done';
         showHearCue(false);
@@ -7839,6 +8683,7 @@
         if (state === 'speaking') setState('idle');
       };
       u.onerror = function (ev) {
+        u.pdxAudible = false;
         var err = ev && ev.error;
         if (heroSpeechState === 'muted' || heroSpeechState === 'done') return;
         if (!started && err !== 'interrupted' && err !== 'canceled') {
@@ -7883,7 +8728,7 @@
   /* Fix 7: uninterrupted first welcome intro + "ready to listen" handoff */
   var HERO_READY_HANDOFF = "I'm your AI guide for PolitiDex — now you can unmute your mic anytime to talk with me whenever you're ready.";
   var firstIntroHandoffStarted = false;
-  var firstIntroMicLocked = false; // mic button locked (muted) while the first welcome intro clip plays
+  var firstIntroMicLocked = false; // first welcome intro is playing; an explicit unmute overrides it
   var firstIntroMicCue = false;    // brief pulse/pointer cue on the mic button after unlock
   var firstIntroMicCueTimer = null;
   var firstIntroUserStopped = false;
@@ -7922,6 +8767,9 @@
     try { if (voiceLoop) stopVoiceLoop(); } catch (e) {}
     try { pauseRecognitionForSpeech(); } catch (e) {}
     if (ui && ui.root) ui.root.setAttribute('data-first-intro', 'locked');
+    setTimeout(function () {
+      if (firstIntroLocked) unlockFirstIntroMic();
+    }, 2000);
   }
   function releaseFirstIntroLock() {
     if (!firstIntroLocked) return;
@@ -7991,9 +8839,10 @@
       var hp = (VOICE_PRESETS[s.voicePreset] || VOICE_PRESETS.british_concierge).pitch || 0.9;
       u.pitch = (v && !isMaleVoice(v)) ? Math.min(hp, 0.85) : hp;
       u.rate = SPEED_RATES[s.voiceSpeed] || 1;
-      u.onstart = function () { heroSpeechState = 'speaking'; setState('speaking'); };
-      u.onend = finish;
-      u.onerror = finish;
+      u.onstart = function () { trackAudibleUtterance(u); heroSpeechState = 'speaking'; setState('speaking'); };
+      u.onend = function () { u.pdxAudible = false; finish(); };
+      u.onerror = function () { u.pdxAudible = false; finish(); };
+      logSpokenText(HERO_READY_HANDOFF);
       heroSpeechState = 'starting';
       root.speechSynthesis.speak(u);
       heroLater(finish, Math.min(20000, 3000 + HERO_READY_HANDOFF.length * 90));
@@ -8038,7 +8887,7 @@
         if (leadTap) {
           handOffToWelcome();
           // Compass walks through the four pick-a-direction choices on the welcome.
-          heroLater(function () { if (welcomeOpen()) startTour(); }, 450);
+          heroLater(function () { if (!firstIntroUserStopped && !userInterruptedCompass && welcomeOpen()) startTour(); }, 450);
         }
       })();
     }, 1200);
@@ -8062,8 +8911,17 @@
       '<div class="pdx-co-hero-actions">' +
         '<button type="button" class="pdx-co-tap-start pdx-co-tap-start--hero" data-hero="start"><span aria-hidden="true"><img class="pdx-co-tap-start-emblem" src="/assets/compass-truth-north.png" alt="" aria-hidden="true" width="20" height="20" /></span> Tap to let Compass introduce PolitiDex</button>' +
         '<button type="button" class="pdx-co-hero-dismiss" data-hero="dismiss">Not right now</button>' +
+        '<button type="button" class="pdx-co-hero-dismiss" data-hero="mic" aria-label="Unmute mic — start listening">&#127908; Unmute mic</button>' +
       '</div>';
     el.addEventListener('click', function (ev) {
+      var heroMic = ev.target && ev.target.closest && ev.target.closest('[data-hero="mic"]');
+      if (heroMic) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        ensureDockControls();
+        toggleMicMuted();
+        return;
+      }
       var dismiss = ev.target && ev.target.closest && ev.target.closest('[data-hero="dismiss"]');
       if (dismiss) {
         ev.preventDefault();
@@ -8096,8 +8954,13 @@
         heroLeadWelcome = false;
         heroNoFollowup = true;
         dockHero(true);
+        releaseFirstIntroLock();
+        firstIntroMicLocked = false;
+        if (ui && ui.root) ui.root.setAttribute('data-first-intro-mic', 'unlocked');
+        syncDockControls();
         handOffToWelcome();
-        setTimeout(function () { if (welcomeOpen()) startTour(); }, 450);
+        var startInterruption = micInterruptionSeq;
+        setTimeout(function () { if (startInterruption === micInterruptionSeq && welcomeOpen()) startTour(); }, 450);
         return;
       }
       if (startBtn || heroSpeechState === 'waiting') {
@@ -8241,6 +9104,7 @@
 
   function startHeroIntro(opts) {
     if (!ui || heroActive) return;
+    if (userInterruptedCompass && !(opts && opts.replay)) return;
     var s = readSettings();
     if (!s.floating || !s.welcome || s.defaultMode === 'quiet') return;
     // One overlay at a time: the Compass card never opens on top of the welcome.
@@ -8480,6 +9344,9 @@
     var nextBottom = Math.round(gap + chrome + 8);
     var nextMax = Math.max(220, Math.round(vv.height - chrome - 16));
     ui.root.classList.add('pdx-co-vv');
+    ui.root.style.setProperty('--pdx-co-full-top', Math.round(vv.offsetTop || 0) + 'px');
+    ui.root.style.setProperty('--pdx-co-full-height', Math.round(vv.height || layoutH) + 'px');
+    ui.root.style.setProperty('--pdx-co-full-bottom', Math.round(gap) + 'px');
     if (lastVvBottom === null || Math.abs(nextBottom - lastVvBottom) >= 2) {
       lastVvBottom = nextBottom;
       ui.root.style.setProperty('--pdx-co-vv-bottom', nextBottom + 'px');
@@ -8583,8 +9450,7 @@
       else if (act === 'pause') toggleCompassPauseOnly();
       else if (act === 'playback-pause') toggleCompassPlaybackPause();
       else if (act === 'mic') {
-        // Compass fix #7 modal: the composer mic button is Mic Mute / Unmute.
-        // It only mutes/unmutes the visitor's mic and never interrupts Compass.
+        // Unmuting interrupts Compass and starts listening; muting leaves output alone.
         toggleMicMuted();
       }
       else if (act === 'mic-legacy') {
@@ -8816,8 +9682,28 @@
     setTimeout(resumeCompassPageNav, 350);
     setTimeout(resumeGuidedWalkthrough, 480);
     setTimeout(resumeHandsFreeCursor, 650);
+    setInterval(function () {
+      if (!ui) return;
+      if (state === 'speaking' && !compassIsAudible()) setState('idle');
+      else if (state === 'listening' && !microphoneIsCapturing()) setState('idle');
+      else if (state === 'idle' && microphoneIsCapturing()) setState('listening');
+      if (ui.status) {
+        var label = String(ui.status.textContent || '');
+        if ((/^Listening/.test(label) && !microphoneIsCapturing()) ||
+            (/^Speaking/.test(label) && !compassIsAudible())) ui.status.textContent = 'Ready';
+      }
+    }, 250);
     mountBillExplainerChip();
     setTimeout(speakCarriedReplyOnArrival, 500);
+    try {
+      var requestedTourAt = ss() && ss().getItem('pdx_compass_requested_tour');
+      if (requestedTourAt) {
+        ss().removeItem('pdx_compass_requested_tour');
+        if (Date.now() - Number(requestedTourAt) < 60000) {
+          setTimeout(function () { requestWelcomeTour('Show me around'); }, 1200);
+        }
+      }
+    } catch (e) {}
     watchWelcomeExtras();
     return ui.root;
   }
@@ -9442,6 +10328,9 @@
 
   function pauseCompassPlayback() {
     var didPause = false;
+    if (andrewBufferSource && unlockCtx && unlockCtx.state === 'running') {
+      try { unlockCtx.suspend(); didPause = true; } catch (e) {}
+    }
     if (clipActive && clipEl && !clipEl.paused) {
       try { clipEl.pause(); } catch (e) {}
       karaokeStopTimers();
@@ -9476,6 +10365,12 @@
   function resumeCompassPlayback() {
     if (!compassPaused) return false;
     compassPaused = false;
+    if (unlockCtx && unlockCtx.state === 'suspended' && unlockCtx.resume) {
+      try {
+        var resumeCtx = unlockCtx.resume();
+        if (resumeCtx && resumeCtx.catch) resumeCtx.catch(function () {});
+      } catch (e) {}
+    }
     if (clipActive && clipEl && clipEl.paused) {
       try {
         var p = clipEl.play();
@@ -9485,8 +10380,8 @@
     } else if (tourActive && tourClipKey && !tourEnding) {
       tourSpeak(tourClipKey, tourSeq);
     }
-    if (andrewActive && andrewEl && andrewEl.paused && !andrewEl.ended && andrewEl.src && !/^data:/.test(andrewEl.src)) {
-      try { var ap = andrewEl.play(); if (ap && ap.catch) ap.catch(function () {}); setState('speaking'); } catch (e) {}
+    if (!andrewBufferSource && andrewActive && andrewEl && andrewEl.paused && !andrewEl.ended && andrewEl.src && !/^data:/.test(andrewEl.src)) {
+      try { var ap = andrewEl.play(); if (ap && ap.then) ap.then(function () { setState('speaking'); }, function () { setState('idle'); }); } catch (e) {}
     }
     if (turnAckState && turnAckState.audio && turnAckState.audio.paused && !turnAckState.done) {
       try { var ackP = turnAckState.audio.play(); if (ackP && ackP.catch) ackP.catch(function () {}); } catch (eAck) {}
@@ -9643,6 +10538,15 @@
     } catch (e) {}
   }
 
+  function keepSpokenAck(st) {
+    if (!st || st.ackLogged) return;
+    st.ackLogged = true;
+    if (st.el && st.el.parentNode && ui && ui.log) {
+      st.el.setAttribute('data-compass-ack-spoken', '1');
+      saveChat();
+    } else logSpokenText(st.text);
+  }
+
   // Browser voice only if the Compass-voice clip cannot play.
   function speakTurnAckFallback(st) {
     st.audio = null;
@@ -9657,6 +10561,7 @@
       u.rate = 1.05;
       st.utter = u;
       st.speaking = true;
+      u.onstart = function () { keepSpokenAck(st); };
       u.onend = function () { if (turnAckState === st) turnAckFinish(st); };
       u.onerror = function () { if (turnAckState === st) turnAckFinish(st); };
       synth.speak(u);
@@ -9670,7 +10575,10 @@
     st.audio = a;
     st.speaking = true;
     try {
-      a.onplaying = function () { started = true; };
+      a.onplaying = function () {
+        started = true;
+        keepSpokenAck(st);
+      };
       a.onended = function () { if (turnAckState === st) turnAckFinish(st); };
       a.onerror = function () { if (turnAckState === st && !started) speakTurnAckFallback(st); };
       a.src = CLIP_BASE + 'acks/' + st.key + '.mp3' + CLIP_VERSION;
@@ -9699,7 +10607,7 @@
       if (st.audio) { try { st.audio.pause(); } catch (eA) {} }
       else { try { var sy = root.speechSynthesis; if (sy && sy.cancel) sy.cancel(); } catch (e) {} }
     }
-    if (st.el && st.el.parentNode) st.el.parentNode.removeChild(st.el);
+    if (st.el && st.el.parentNode && st.el.getAttribute('data-compass-ack-spoken') !== '1') st.el.parentNode.removeChild(st.el);
     turnAckFinish(st);
     turnAckState = null;
   }
@@ -9713,6 +10621,7 @@
     turnAckState = st;
     try {
       if (ui && ui.log) {
+        restoreChat();
         var d = doc.createElement('div');
         d.className = 'pdx-co-msg pdx-co-msg-compass pdx-co-msg-ack';
         d.setAttribute('data-compass-ack', '1');
@@ -9760,6 +10669,7 @@
     if (!a) { if (cb.onBlocked) cb.onBlocked('no-audio'); return; }
     var entry = { key: key, cb: cb, started: false, seq: seq };
     clipActive = entry;
+    if (CLIP_TEXT[key]) logSpokenText(CLIP_TEXT[key]);
     var retried = false;
     try {
       a.src = CLIP_BASE + key + '.mp3' + CLIP_VERSION;
@@ -9768,6 +10678,7 @@
       try { a.currentTime = 0; } catch (e) {}
     } catch (e) {}
     a.onplaying = function () {
+      if (seq === clipSeq && entry.started && !compassPaused && audibleMedia(a)) setState('speaking');
       if (seq !== clipSeq || entry.started) return;
       entry.started = true;
       clipUnlocked = true;
@@ -9961,13 +10872,18 @@
   // Streamed / chunked MP3s can report duration NaN or Infinity until fully
   // buffered; fall back to a spoken-rate estimate (~165 wpm) so the highlight runs.
   function andrewKaraokeDuration() {
+    if (andrewChunkState && andrewChunkState.seq === andrewSeq) {
+      return Math.max(2, karaokeWords.length * 0.36);
+    }
     var d = andrewEl ? andrewEl.duration : NaN;
     if (d && isFinite(d) && d > 0) return d;
     return Math.max(2, karaokeWords.length * 0.36);
   }
   function andrewKaraokeFromAudio() {
     if (!andrewKaraoke || !andrewEl) return;
-    karaokeProgress(andrewEl.currentTime / andrewKaraokeDuration());
+    var t = andrewEl.currentTime;
+    if (andrewChunkState && andrewChunkState.seq === andrewSeq) t += andrewChunkState.offsets[andrewChunkState.index] || 0;
+    karaokeProgress(t / andrewKaraokeDuration());
   }
   function andrewKaraokeTick() {
     if (andrewKaraokeRaf) { try { cancelAnimationFrame(andrewKaraokeRaf); } catch (e) {} }
@@ -10227,20 +11143,15 @@
     var v = dockCtlEl.querySelector('[data-dock="voice"]');
     var p = dockCtlEl.querySelector('[data-dock="pause"]');
     var t = dockCtlEl.querySelector('[data-dock="tuck"]');
-    var mm = micMuted() || (!voiceLoop && !compassDisconnected), vm = voiceMuted();
+    var mm = micMuted() || (!voiceLoop && !recorderActive() && !compassDisconnected), vm = voiceMuted();
     m.innerHTML = mm ? ICON_MIC_OFF : ICON_MIC;
     m.setAttribute('aria-pressed', mm ? 'true' : 'false');
     m.setAttribute('aria-label', mm ? 'Unmute mic — start listening' : 'Mute mic — stop listening');
     m.title = mm ? 'Unmute mic (start listening)' : 'Mute mic (stop listening)';
-    var micLocked = micButtonLocked();
-    m.classList.toggle('is-locked', micLocked);
-    m.setAttribute('aria-disabled', micLocked ? 'true' : 'false');
-    if (micLocked) {
-      m.setAttribute('aria-label', 'Mic muted — mic unlocks after welcome');
-      m.title = 'Mic unlocks after welcome';
-    }
-    m.classList.toggle('is-mic-cue', !micLocked && firstIntroMicCue && mm);
-    if (!micLocked && firstIntroMicCue && mm) m.title = 'Unmute mic to talk with Compass whenever you are ready';
+    m.classList.toggle('is-locked', false);
+    m.setAttribute('aria-disabled', 'false');
+    m.classList.toggle('is-mic-cue', firstIntroMicCue && mm);
+    if (firstIntroMicCue && mm) m.title = 'Unmute mic to talk with Compass whenever you are ready';
     m.classList.toggle('is-off', mm);
     /* Dedicated Voice mute/unmute button (removed from dock; guarded if present) */
     if (v) {
@@ -10291,10 +11202,10 @@
       // Modal composer Mic Mute / Unmute button
       var cm = ui.root.querySelector('.pdx-co-chat-mic');
       if (cm) {
-        var cmm = micMuted();
+        var cmm = micMuted() || (!voiceLoop && !recorderActive());
         cm.setAttribute('aria-pressed', cmm ? 'true' : 'false');
         cm.setAttribute('aria-label', cmm ? 'Unmute mic — start listening' : 'Mute mic — stop listening');
-        cm.title = cmm ? 'Unmute mic (Compass keeps going)' : 'Mute mic (Compass keeps going)';
+        cm.title = cmm ? 'Unmute mic (stop Compass and start listening)' : 'Mute mic (Compass keeps going)';
         cm.classList.toggle('is-off', cmm);
         var ci = cm.querySelector('.pdx-co-chat-mic-ico');
         if (ci) ci.innerHTML = cmm ? '&#127908;&#10060;' : '&#127908;';
@@ -10360,13 +11271,28 @@
   }
 
   function toggleMicMuted() {
-    if (micButtonLocked()) { syncDockControls(); return; } // locked muted during the first welcome intro
-    if (compassDisconnected) {
-      // While Compass is disconnected, the mic button only flips the visitor's
-      // mic mute setting. It never reconnects or restarts Compass.
-      setMicMuted(!micMuted());
+    // Microphone toggles only unlock speaker output; they never change its mute setting.
+    try { unlockSpeech(); } catch (e) {}
+    if (recorderManaged && recorderActive()) {
+      if (recorderPending) {
+        stopMic(true);
+      } else {
+        // Finish this recording and send it to Compass.
+        stopMic(false);
+      }
+      setMicMuted(true);
       syncDockControls();
       return;
+    }
+    if (compassDisconnected) {
+      if (!micMuted()) {
+        setMicMuted(true);
+        syncDockControls();
+        return;
+      }
+      // Explicitly unmuting reconnects Compass so the visitor can talk.
+      compassDisconnected = false;
+      disconnectedLoopWasOn = false;
     }
     clearFirstIntroMicCue();
     // One tap = one toggle. A tap on a mic that is ON mutes right away.
@@ -10389,45 +11315,35 @@
       syncDockControls();
       return;
     }
-    // The open chat's mic button reads the stored mute flag only, so an unmuted
-    // mic whose listening loop paused still shows "Mute mic". A tap there mutes.
-    if (!micMuted() && !voiceLoop && ui && ui.chat && !ui.chat.hidden) {
-      setMicMuted(true);
-      syncDockControls();
-      return;
-    }
+    // An idle microphone is off even if a previous listening session left the
+    // stored preference unmuted. The next tap starts listening again.
     // Mic shows OFF whenever it is not actually listening: a tap turns it ON and
     // starts listening (never flips an idle mic into "muted").
     if (micMuted() || !voiceLoop) {
-      if (firstIntroHandoffStarted) firstIntroUserUnmutedMic = true;
+      interruptCompassForMic();
       setMicMuted(false);
-      if (ui && !ui.chat.hidden) {
-        if (!voiceLoop) { micTapStartsListening = true; try { toggleMic(); } finally { micTapStartsListening = false; } }
+      recogInputFocused = false;
+      try { if (ui && ui.input && doc.activeElement === ui.input) ui.input.blur(); } catch (e) {}
+      unlockSpeech();
+      compassAudioWasActive = false;
+      compassAudioQuietSince = 0;
+      if (useRecordedMic()) {
+        inPlaceVoice = !!(ui && ui.chat.hidden);
+        startRecorderTurn(true);
       } else {
         micTapStartsListening = true;
-        try { startInPlaceListening(); } finally { micTapStartsListening = false; }
+        try {
+          if (ui && !ui.chat.hidden) {
+            if (!voiceLoop) toggleMic();
+          } else {
+            startInPlaceListening();
+          }
+        } finally { micTapStartsListening = false; }
+        if (!voiceLoop && !recorderActive()) setMicMuted(true);
       }
-      // If listening could not start, stay honestly OFF.
-      if (!voiceLoop) setMicMuted(true);
       syncDockControls();
       return;
     }
-    var v = !micMuted();
-    if (!v && firstIntroHandoffStarted) firstIntroUserUnmutedMic = true;
-    setMicMuted(v);
-    if (v) {
-      // Mute ONLY the user's mic — NEVER stop, cancel, or interrupt Compass while
-      // it is thinking, speaking, or running the tour.
-      try { stopVoiceLoop(); } catch (e) {}
-      try { if (recorder && recorder.state === 'recording') stopMic(true); } catch (e) {}
-      if (ui && ui.chat.hidden && state !== 'thinking' && state !== 'speaking' && !tourActive) {
-        setGlimpse('Mic muted — Compass is not listening. Tap the mic to talk again.', 'muted', 3500);
-      }
-    } else if (!firstIntroLocked && ui && ui.chat.hidden) {
-      // Unmuting the mic while docked / minimized starts listening in place.
-      startInPlaceListening();
-    }
-    syncDockControls();
   }
 
   /* ── Talk in place (docked / minimized / top bar) + compact top glimpse ── */
@@ -10664,17 +11580,19 @@
   function startInPlaceListening() {
     if (!ui) return false;
     if (compassDisconnected) return false;
-    if (micButtonLocked()) { setGlimpse('Mic unlocks after welcome.', 'waiting', 2500); return false; }
+    if (firstIntroLocked || firstIntroMicLocked || heroActive || tourActive || miniTourActive || walkthroughActive) {
+      interruptCompassForMic();
+    }
     clearFirstIntroMicCue();
     if (firstIntroHandoffStarted) firstIntroUserUnmutedMic = true;
-    // Explicit mic tap after the mic unlocks: start listening right away even if
-    // the AI-guide handoff is still finishing (speech during the lock is ignored
-    // by the turn buffer, and the intro audio is never interrupted).
-    if (firstIntroLocked && !micTapStartsListening) { setGlimpse('Compass is finishing the welcome intro — ready to listen in a moment.', 'waiting', 3000); return false; }
     if (micMuted()) setMicMuted(false);
     unlockSpeech();
     if (!ui.chat.hidden) { if (!voiceLoop) toggleMic(); return true; }
     inPlaceVoice = true;
+    if (!voiceLoop && useRecordedMic() && micTapStartsListening) {
+      startRecorderTurn(true);
+      return true;
+    }
     if (voiceLoop) {
       if (!recog && !micMuted() && !recogInputFocused && state !== 'thinking' && state !== 'speaking') {
         if (voiceRestartTimer) { clearTimeout(voiceRestartTimer); voiceRestartTimer = null; }
@@ -10694,7 +11612,14 @@
       }
       voiceLoop = false;
     }
+    if (canRecordMic()) {
+      inPlaceVoice = true;
+      startRecorderTurn(true);
+      return true;
+    }
     inPlaceVoice = false;
+    setMicMuted(true);
+    if (state === 'listening') setState('idle');
     setGlimpse('Voice listening is not available in this browser — tap the Compass emblem to type.', 'muted', 5000);
     syncDockControls();
     return false;
@@ -10714,6 +11639,8 @@
     setVoiceMuted(v);
     if (v) {
       stopClip();
+      andrewPendingGesture = null;
+      if (andrewActive || activeUtterance) stopSpeaking();
       try { if (root.speechSynthesis && root.speechSynthesis.cancel) root.speechSynthesis.cancel(); } catch (e) {}
       if (heroSpeechState === 'speaking' || heroSpeechState === 'starting' || heroSpeechState === 'waiting') muteHeroVoice(false);
       showHearCue(false);
@@ -10923,7 +11850,9 @@
       ev.preventDefault();
       var k = b.getAttribute('data-tour');
       if (k === 'next') tourNext(true);
-      else if (k === 'skip') endTour(true);
+      else if (k === 'skip') {
+        if (!b.disabled && b.getAttribute('aria-disabled') !== 'true') skipWelcomeTour();
+      }
       else if (k === 'mute') toggleVoiceMuted();
     });
     doc.body.appendChild(el);
@@ -11004,14 +11933,132 @@
     setTimeout(function () { if (tourActive && target) aimNeedleAt(target); placeKaraoke(); placeDockControls(); }, 760);
   }
 
+  function isWelcomeTourRequest(text) {
+    var t = String(text || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+    t = t.replace(/^(hey |ok |okay |please )*(compass )?(please )*/, '');
+    t = t.replace(/ (please|compass)$/, '').trim();
+    return /^(can you |could you |would you |will you )?(please )?(show me around( politidex| the site| this site| here)?|give me (a|the) (tour|welcome tour)|take me on (a|the) tour|start (the |a )?(welcome |guided )?tour|(welcome|guided) tour|tour( me)?( the site)?|show me the site|walk me through (the )?site)$/.test(t);
+  }
+
+  var tourOwnsBackSentinel = false;
+  var tourSkipTimer = null;
+  var requestedWelcomeTour = false;
+
+  function closeChatForWelcomeTour() {
+    if (!ui) return;
+    if (handoffTimer) { clearTimeout(handoffTimer); handoffTimer = null; }
+    try { cancelIntro(true); } catch (e) {}
+    if (ui.input) {
+      ui.input.value = '';
+      try { ui.input.blur(); } catch (e) {}
+      autoGrowInput();
+    }
+    recogInputFocused = false;
+    ui.welcome.hidden = true;
+    ui.chat.hidden = true;
+    ui.root.setAttribute('data-mode', 'idle');
+    ui.orb.setAttribute('aria-expanded', 'false');
+    markChatSessionOpen(false);
+    if (compassBackSentinel) tourOwnsBackSentinel = true;
+    // Reuse the chat's Back entry for the tour. Calling history.back() here
+    // races with the tour and can take the visitor away from the page.
+    pushCompassBackSentinel();
+    if (compassBackSentinel) tourOwnsBackSentinel = true;
+    try { ensureDockControls(); syncDockControls(); } catch (e) {}
+    syncDrawerToViewport();
+    syncUnifiedSurface();
+    try { placeDockControls(); } catch (e) {}
+  }
+
+  function requestWelcomeTour(text) {
+    restoreChat();
+    appendMessage('user', text);
+    queuedSpeechGeneration++;
+    setMicMuted(true);
+    stopVoiceLoop();
+    stopMic(true);
+    stopTurnAck();
+    stopSpeaking();
+    stopClip();
+    stopMiniPageTour(false);
+    firstIntroLocked = false;
+    firstIntroMicLocked = false;
+    if (ui.root) {
+      ui.root.removeAttribute('data-first-intro');
+      ui.root.setAttribute('data-first-intro-mic', 'unlocked');
+    }
+    try { unlockSpeech(); } catch (e) {}
+    setState('idle');
+    closeChatForWelcomeTour();
+    releaseWelcomeHold();
+    var interruption = micInterruptionSeq;
+    var request = ++welcomeTourRequestSeq;
+
+    function begin() {
+      if (interruption !== micInterruptionSeq || request !== welcomeTourRequestSeq) return;
+      if (ui && !ui.chat.hidden) return;
+      var coach = root.PDXCoach;
+      if (!coach || typeof coach._open !== 'function') {
+        // No welcome component available: use the homepage and keep the request.
+        try {
+          ss().setItem('pdx_compass_requested_tour', String(Date.now()));
+          root.location.assign('/');
+        } catch (e) {}
+        return;
+      }
+      var existing = doc.getElementById('pdx-first-visit-coach');
+      if (existing && !tourTiles().some(Boolean) && typeof coach._close === 'function') {
+        coach._close('skip');
+      }
+      if (!doc.getElementById('pdx-first-visit-coach')) coach._open('loc');
+      try { welcomeExtras(); } catch (e) {}
+      var tries = 0;
+      (function attempt() {
+        if (interruption !== micInterruptionSeq || request !== welcomeTourRequestSeq) return;
+        if (ui && !ui.chat.hidden) return;
+        if (startTour()) { requestedWelcomeTour = true; return; }
+        if (++tries < 15) { setTimeout(attempt, 100); return; }
+        appendMessage('system', 'The welcome tour could not open here. Try again from the homepage.');
+      })();
+    }
+    if (root.PDXCoach) begin();
+    else {
+      var script = doc.createElement('script');
+      var settled = false;
+      var loaded = function () { if (settled) return; settled = true; begin(); };
+      script.src = '/first-visit-coach.js';
+      script.onload = loaded;
+      script.onerror = loaded;
+      (doc.head || doc.documentElement).appendChild(script);
+      setTimeout(loaded, 5000);
+    }
+  }
+  var welcomeTourRequestSeq = 0;
+
+  function skipWelcomeTour() {
+    if (tourActive) {
+      try { markTutorialDone(); } catch (e) {}
+      finishTourReturn();
+    }
+    // Skip leaves both the narration and the welcome overlay.
+    try {
+      var coach = root.PDXCoach;
+      if (doc.getElementById('pdx-first-visit-coach') && coach && typeof coach._close === 'function') coach._close('skip');
+    } catch (e) {}
+    markWelcomed(true);
+    setState('idle');
+  }
+
   function startTour() {
     if (!ui) return false;
     var tiles = tourTiles();
     if (!tiles.some(Boolean)) return false;
+    queuedSpeechGeneration++;
+    stopSpeaking();
     hideFollowup();
     dismissHandoffGlimpse();
     if (heroActive) dockHero(true);
-    if (ui.root.getAttribute('data-mode') === 'chat') sitBack();
+    if (ui.root.getAttribute('data-mode') === 'chat' || !ui.chat.hidden) closeChatForWelcomeTour();
     stopClip();
     try { if (root.speechSynthesis && root.speechSynthesis.cancel) root.speechSynthesis.cancel(); } catch (e) {}
     showHearCue(false);
@@ -11027,6 +12074,23 @@
     ensureDockControls();
     var bar = ensureTourBar();
     bar.hidden = false;
+    if (!wasTour) {
+      requestedWelcomeTour = false;
+      var skipButton = bar.querySelector('[data-tour="skip"]');
+      if (tourSkipTimer) clearTimeout(tourSkipTimer);
+      skipButton.disabled = true;
+      skipButton.setAttribute('aria-disabled', 'true');
+      skipButton.textContent = 'Skip';
+      tourSkipTimer = setTimeout(function () {
+        tourSkipTimer = null;
+        skipButton.disabled = false;
+        skipButton.setAttribute('aria-disabled', 'false');
+        skipButton.textContent = 'Skip tour';
+        firstIntroMicLocked = false;
+        if (ui && ui.root) ui.root.setAttribute('data-first-intro-mic', 'unlocked');
+        placeTourBar();
+      }, 2000);
+    }
     preloadClips();
     try { preloadTurnAcks(); } catch (eAck) {}
     tourGo(0);
@@ -11129,6 +12193,19 @@
   function finishTourReturn() {
     if (!tourActive) return;
     tourActive = false;
+    requestedWelcomeTour = false;
+    if (tourSkipTimer) { clearTimeout(tourSkipTimer); tourSkipTimer = null; }
+    if (tourOwnsBackSentinel) {
+      tourOwnsBackSentinel = false;
+      setTimeout(function () {
+        if (tourActive || !ui || !ui.chat.hidden) {
+          if (tourActive && compassBackSentinel) tourOwnsBackSentinel = true;
+          return;
+        }
+        if (!ui.welcome.hidden) return;
+        clearCompassBackSentinel(false);
+      }, 0);
+    }
     tourEnding = false;
     tourClipKey = null;
     tourSeq++;
@@ -11192,8 +12269,9 @@
       if (heroSpeechState !== 'waiting') { cleanup(); return; }
       if (ev && ev.type === 'keydown' && (ev.key === 'Shift' || ev.key === 'Control' || ev.key === 'Alt' || ev.key === 'Meta')) return;
       var onCue = ev && ev.target && ev.target.closest && ev.target.closest('.pdx-co-hear');
+      var onMic = ev && ev.target && ev.target.closest && ev.target.closest('[data-dock="mic"], [data-co="mic"], [data-co="mic-legacy"], [data-co="talk"], [data-co-bar="mic"], [data-co-bar="talk"], [data-hero="mic"]');
       cleanup();
-      if (onCue) return; // cue click handler plays it
+      if (onCue || onMic) return; // microphone controls take priority over the greeting
       unlockAudioSync();
       playHeroClip(true);
     };
@@ -11273,7 +12351,7 @@
   }
 
   function syncTopBarMuteButtons(mm, vm) {
-    mm = !!mm || !voiceLoop; // honest: mic reads OFF until it is actually listening
+    mm = !!mm || (!voiceLoop && !recorderActive()); // honest: mic reads OFF until it is actually listening
     var eye = doc.getElementById('pdx-eye');
     if (!eye) return;
     var m = eye.querySelector('[data-co-bar="mic"]');
@@ -11293,11 +12371,9 @@
       m.setAttribute('aria-pressed', mm ? 'true' : 'false');
       m.setAttribute('aria-label', mm ? 'Unmute mic — start listening' : 'Mute mic — stop listening');
       m.title = mm ? 'Unmute mic (start listening)' : 'Mute mic (stop listening)';
-      var barLocked = micButtonLocked();
-      m.classList.toggle('is-locked', barLocked);
-      m.setAttribute('aria-disabled', barLocked ? 'true' : 'false');
-      if (barLocked) { m.setAttribute('aria-label', 'Mic muted — mic unlocks after welcome'); m.title = 'Mic unlocks after welcome'; }
-      m.classList.toggle('is-mic-cue', !barLocked && firstIntroMicCue && mm);
+      m.classList.toggle('is-locked', false);
+      m.setAttribute('aria-disabled', 'false');
+      m.classList.toggle('is-mic-cue', firstIntroMicCue && mm);
       m.classList.toggle('is-off', mm);
     }
     if (v) {
@@ -11359,7 +12435,8 @@
         openWelcome();
       }
     } catch (e) { openWelcome(); }
-    setTimeout(function () { startTour(); }, 90);
+    var launchInterruption = micInterruptionSeq;
+    setTimeout(function () { if (launchInterruption === micInterruptionSeq) startTour(); }, 90);
     return true;
   }
 
@@ -11584,7 +12661,7 @@
     writeSettings: writeSettings,
     pageKind: pageKind,
     mount: mountOverlay,
-    replayIntro: function () { markWelcomed(false); if (ui && !welcomeOpen()) startHeroIntro(); },
+    replayIntro: function () { markWelcomed(false); if (ui && !welcomeOpen()) { userInterruptedCompass = false; startHeroIntro({ replay: true }); } },
     guideTo: guideTo,
     clearHighlight: clearHighlight,
     pointAndTeach: pointAndTeach,
@@ -11640,6 +12717,7 @@
     voiceMuted: voiceMuted,
     toggleVoiceMuted: toggleVoiceMuted,
     toggleMicMuted: toggleMicMuted,
+    interruptForMic: interruptCompassForMic,
     toggleCompassPause: toggleCompassPause,
     toggleCompassPauseOnly: toggleCompassPauseOnly,
     pauseCompassPlayback: pauseCompassPlayback,

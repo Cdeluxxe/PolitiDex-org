@@ -128,6 +128,7 @@ import {
   residencyClaim,
   residencyStateAllowed,
 } from "../lib/district-room-core.mjs";
+import { checkLimits, clientIp, tooManyRequests } from "../lib/rate-limit.js";
 
 // ── Helpers ──────────────────────────────────────────────────────────────
 function json(data: unknown, status = 200): Response {
@@ -879,6 +880,15 @@ export default async (req: Request): Promise<Response> => {
     const url = new URL(req.url);
     const path = url.pathname.replace(/^\/api\/district-room/, "") || "/";
     const method = req.method.toUpperCase();
+
+    if (method === "POST") {
+      const writer = await verifyUser(req);
+      const decision = await checkLimits("district-room:write", [
+        { cls: "user", id: writer && !writer.isAnonymous ? writer.uid : "", limit: { max: 60, windowSeconds: 600 } },
+        { cls: "ip", id: clientIp(req), limit: { max: 120, windowSeconds: 600 } },
+      ]);
+      if (!decision.ok) return tooManyRequests(decision.retryAfter);
+    }
 
     if (path === "/" || path === "") {
       if (method === "GET") return await readRoom(req);

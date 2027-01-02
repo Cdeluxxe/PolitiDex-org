@@ -267,25 +267,29 @@
           subFactor: bw + '×',
           tip: 'Approvals by state boards where the governor appointed a majority of sitting members, or the votes of the governor\'s own appointees where the governor appointed a minority (each counted at ' + bw + '× a signed bill).' }
       ];
+      var govDetails = [];
       var govButtons = slices.map(function (sl) {
         var entry = govSnap && govSnap[sl.lensId];
         var empty = !sl.n;
         var pct = !empty && entry && typeof entry.pct === 'number' ? (Math.round(entry.pct * 10) / 10) + '%' : '—';
         var active = !empty && !!flags[sl.key];
+        govDetails.push('<div class="pdxv3-deck-detail' + (active ? ' is-active' : '') + '" data-pdxv3-detail="' + sl.lensId + '">' +
+          '<span class="ct">' + sl.n + ' ' + (sl.n === 1 ? 'action' : 'actions') + (sl.subFactor ? ' · ' + esc(sl.subFactor) : '') + '</span>' +
+          lensChecksHtml(pid, sl.lensId, empty, true) + '</div>');
         return '<button type="button" class="pdxv3-lens-btn' + (active ? ' is-active' : '') + (empty ? ' is-empty' : '') + '"' +
           ' data-pdxv3-lens="' + sl.lensId + '" data-pdxv3-gov-toggle="' + sl.key + '" data-pdxv3-exec-toggle="1" data-deck-score="' + esc(pct) + '"' +
           ' aria-pressed="' + (active ? 'true' : 'false') + '" title="' + esc(sl.tip) + '"' +
           (empty ? ' disabled aria-disabled="true"' : '') + '>' +
           '<span class="lb">' + esc(sl.label) + '</span>' +
           '<span class="pdxv3-deck-pct">' + esc(pct) + '</span>' +
-          '<span class="ct">' + sl.n + ' ' + (sl.n === 1 ? 'action' : 'actions') + (sl.subFactor ? ' · ' + esc(sl.subFactor) : '') + '</span>' +
-          lensChecksHtml(pid, sl.lensId, empty, true) + '</button>';
+          '</button>';
       }).join('');
       var shown = governorShowingSummary(flags);
       var activeKey = VRg && typeof VRg.governorLensFromFlags === 'function' ? VRg.governorLensFromFlags(flags) : lens;
       return '<div class="pdxv3-lens-wrap" data-pdxv3-exec-lenses="1" data-pdxv3-gov-lenses="1">' +
         '<div class="pdxv3-lens-top"><span class="pdxv3-lens-k">Filter by action type — view alone or stack</span>' + governorInfoHtml() + '</div>' +
         '<div class="pdxv3-exec-row"><div class="pdxv3-exec-toggles pdxv3-gov-toggles" role="group" aria-label="Filter governor Word vs Action by action type (stackable)">' + govButtons + '</div></div>' +
+        '<div class="pdxv3-deck-details pdxv3-exec-details">' + govDetails.join('') + '</div>' +
         '<p class="pdxv3-lens-note"><span class="showing">Showing:</span> <b>' + esc(shown.title) + ':</b> ' + esc(shown.body) +
         lensEarlyHtml(pid, activeKey, true, false) + '</p></div>';
     }
@@ -293,6 +297,7 @@
       var exSnap = null;
       try { exSnap = window.PDXBranchFair.lensScores(pid); } catch (e) {}
       var selected = lens === 'bundled' ? 'bundled' : 'all';
+      var exDetails = [];
       var exButtons = ['all', 'bundled'].map(function (id) {
         var entry = exSnap && exSnap[id];
         var n = id === 'all' ? lc.all : lc.bundled;
@@ -300,20 +305,23 @@
         var label = id === 'all' ? 'All Actions' : 'Bills Signed or Vetoed';
         var pct = !empty && entry && typeof entry.pct === 'number' ? (Math.round(entry.pct * 10) / 10) + '%' : '—';
         var active = id === selected;
+        exDetails.push('<div class="pdxv3-deck-detail' + (active ? ' is-active' : '') + '" data-pdxv3-detail="' + id + '">' +
+          '<span class="ct">' + n + ' ' + (n === 1 ? 'action' : 'actions') + '</span>' +
+          lensChecksHtml(pid, id, empty, true) + '</div>');
         return '<button type="button" class="pdxv3-lens-btn' + (active ? ' is-active' : '') + (empty ? ' is-empty' : '') + '"' +
           ' data-pdxv3-lens="' + id + '" data-pdxv3-exec-toggle="1" data-deck-score="' + esc(pct) + '"' +
           ' aria-pressed="' + (active ? 'true' : 'false') + '" title="' + esc(executiveExplainer(pid, id)) + '"' +
           (empty ? ' disabled aria-disabled="true"' : '') + '>' +
           '<span class="lb">' + esc(label) + '</span>' +
           '<span class="pdxv3-deck-pct">' + esc(pct) + '</span>' +
-          '<span class="ct">' + n + ' ' + (n === 1 ? 'action' : 'actions') + '</span>' +
-          lensChecksHtml(pid, id, empty, true) + '</button>';
+          '</button>';
       }).join('');
       // Compact toggles (Dec 29, 2026): the description lives only in the one
       // "Showing:" line below, which follows the selected toggle.
       return '<div class="pdxv3-lens-wrap" data-pdxv3-exec-lenses="1">' +
         '<div class="pdxv3-lens-top"><span class="pdxv3-lens-k">Filter by action type</span>' + executiveInfoHtml(pid) + '</div>' +
         '<div class="pdxv3-exec-row"><div class="pdxv3-exec-toggles" role="group" aria-label="Filter Word vs Action by action type">' + exButtons + '</div></div>' +
+        '<div class="pdxv3-deck-details pdxv3-exec-details pdxv3-exec-details-two">' + exDetails.join('') + '</div>' +
         '<p class="pdxv3-lens-note"><span class="showing">Showing:</span> <b>' +
         (selected === 'bundled' ? 'Bills Signed or Vetoed' : 'All Actions') + ':</b> ' + esc(executiveExplainer(pid, selected)) +
         lensEarlyHtml(pid, selected, true, selected === 'bundled' && !lc.bundled) + '</p></div>';
@@ -325,6 +333,8 @@
       { id: 'bundled', label: ex ? 'Multi-Topic' : 'Omnibus Bills', sub: '4+ topics', n: lc.bundled }
     ];
     var btns = '';
+    var details = '';
+    var selectedEarly = '';
     // 3-card rotating deck. Ring order All Votes -> Focused -> Omnibus Bills:
     // the active view is the front-center card; the previous ring entry peeks
     // out on the left behind it and the next ring entry peeks out on the right.
@@ -352,13 +362,16 @@
         ' data-deck-score="' + esc(pctStr) + '"' +
         ' aria-pressed="' + (isAct ? 'true' : 'false') + '"' +
         (isAct ? '' : ' tabindex="0"') +
+        ' aria-label="' + esc(p.label + ', ' + pctStr + ', ' + p.sub + ', ' + sub) + '"' +
         (empty ? ' disabled aria-disabled="true" title="No ' + esc(p.label) + ' mapped for this member"' : '') + '>' +
         '<span class="lb">' + esc(p.label) + '</span>' +
-        (p.sub ? '<span class="sb">' + esc(p.sub) + '</span>' : '') +
         '<span class="pdxv3-deck-pct">' + esc(pctStr) + '</span>' +
-        '<span class="ct">' + esc(sub) + '</span>' +
-        lensEarlyHtml(pid, p.id, isAct, empty) +
       '</button>';
+      details += '<div class="pdxv3-deck-detail' + (isAct ? ' is-active' : '') + '" data-pdxv3-detail="' + p.id + '">' +
+        '<span class="sb">' + esc(p.sub) + '</span>' +
+        '<span class="ct">' + esc(sub) + '</span>' +
+      '</div>';
+      if (isAct) selectedEarly = lensEarlyHtml(pid, p.id, true, empty);
       deckSlots[p.id] = slot;
     }
     deckFromSlots = null;
@@ -379,6 +392,7 @@
           '<span aria-hidden="true">ⓘ</span> What&#39;s the difference?</button>' +
       '</div>' +
       '<div class="pdxv3-lens-bar pdxv3-deck"' + (ex ? ' data-pdxv3-deck-exec="1"' : '') + ' role="group" aria-label="Filter Word vs Action by ' + (ex ? 'action scope' : 'bill type') + ' — use left and right arrow keys to rotate">' + btns + '</div>' +
+      '<div class="pdxv3-deck-details">' + details + '</div>' +
       (deckTipHtml(ex)) +
       (open
         ? '<div class="pdxv3-lens-explain" id="pdxv3-lens-explain" role="note">' +
@@ -391,7 +405,7 @@
               'Compare them to see if a rep&#39;s score changes when omnibus bills are separated out. Every vote still counts equally.</p>') +
           '</div>'
         : '') +
-      '<p class="pdxv3-lens-note"><span class="showing">Showing:</span> ' + note + '</p>' +
+      '<p class="pdxv3-lens-note"><span class="showing">Showing:</span> ' + note + selectedEarly + '</p>' +
     '</div>';
   }
 

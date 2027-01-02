@@ -7,6 +7,7 @@
 import type { Config } from "@netlify/functions";
 import { verifyUser } from "../../db/firebase-auth.js";
 import { hiddenIds, moderateReport, reportQueue, saveReport } from "../lib/ugc-reports.mjs";
+import { checkLimits, clientIp, tooManyRequests } from "../lib/rate-limit.js";
 
 function json(data: unknown, status = 200): Response {
   return new Response(JSON.stringify(data), {
@@ -24,6 +25,13 @@ export default async (req: Request): Promise<Response> => {
     }
     const viewer = await verifyUser(req);
     if (!viewer || viewer.isAnonymous) return json({ error: "Sign in to do that." }, 401);
+    if (method === "POST") {
+      const decision = await checkLimits("reports:write", [
+        { cls: "user", id: viewer.uid, limit: { max: 30, windowSeconds: 600 } },
+        { cls: "ip", id: clientIp(req), limit: { max: 60, windowSeconds: 600 } },
+      ]);
+      if (!decision.ok) return tooManyRequests(decision.retryAfter);
+    }
     const authorization = req.headers.get("authorization") || "";
     if (path === "" && method === "POST") {
       const res = await saveReport(viewer, await req.json().catch(() => ({})), authorization);
