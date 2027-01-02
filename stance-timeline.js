@@ -1405,7 +1405,18 @@
       '<button type="button" class="pdxtl-close" aria-label="Close">Close</button></div>' +
       counterListHtml(pid) + '<p class="pdxtl-rule">' + esc(ruleText()) + '</p>';
     document.body.appendChild(d);
+    // Escape closes only this dialog, leaving the profile underneath open.
+    // Capture on window runs before the profile's own Escape handlers.
+    var onKey = function (ev) {
+      if (ev.key !== 'Escape' && ev.key !== 'Esc') return;
+      if (!d.isConnected) { window.removeEventListener('keydown', onKey, true); return; }
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      close();
+    };
+    window.addEventListener('keydown', onKey, true);
     var close = function () {
+      window.removeEventListener('keydown', onKey, true);
       if (d.close && d.open) d.close();
       d.remove();
       if (previous && previous.isConnected && typeof previous.focus === 'function') {
