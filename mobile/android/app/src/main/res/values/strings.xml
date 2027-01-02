@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">PolitiDex</string>
+    <string name="title_activity_main">PolitiDex</string>
+    <string name="package_name">org.politidex.app</string>
+    <string name="custom_url_scheme">org.politidex.app</string>
+</resources>

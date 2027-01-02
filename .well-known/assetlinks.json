@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "org.politidex.app",
+      "sha256_cert_fingerprints": [
+        "F5:1F:E1:AE:64:B1:4C:7B:9F:48:16:E0:AC:B3:0D:7A:FD:2C:9D:82:96:5A:9C:E0:C3:FB:86:97:B9:C8:64:3D",
+        "B1:D6:10:B1:D6:5A:C7:50:1C:F3:0F:2F:16:A9:06:D5:3D:20:37:3C:1E:BA:E1:F9:A5:72:CC:9C:7E:3A:0C:F7"
+      ]
+    }
+  }
+]

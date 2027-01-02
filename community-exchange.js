@@ -58,6 +58,8 @@
     { key: 'misinformation', label: 'Misinformation' },
     { key: 'bad_faith', label: 'Bad faith / trolling' },
     { key: 'off_topic', label: 'Off topic' },
+    { key: 'harassment_or_threat', label: 'Harassment or threat' },
+    { key: 'hate_speech', label: 'Hate speech' },
     { key: 'other', label: 'Other' }
   ];
   // What a contribution IS. "Evidence" is offered for the curated record and must
@@ -241,7 +243,7 @@
         '<div class="cee-card-actions">' +
           '<button class="cee-link-btn" data-open="' + post.id + '">💬 Discuss</button>' +
           '<button class="cee-suggest-cta cee-suggest' + (post.viewerSuggested ? ' done' : '') + '" data-suggest="' + post.id + '" title="' + (post.viewerSuggested ? 'You suggested this for the Evidence Locker' : 'Suggest this post for the curated Evidence Locker') + '">' + suggestInner(post) + '</button>' +
-          '<button class="cee-link-btn cee-flag" data-flag="' + post.id + '">🚩 Flag</button>' +
+          '<button class="cee-link-btn cee-flag" data-flag="' + post.id + '"' + (post.mine ? ' data-ugc-owner="1"' : '') + '>🚩 Report</button>' +
         '</div>' +
       '</div>';
   }
@@ -628,7 +630,7 @@
       '<div id="cee-detail-reactions"></div>' +
       '<div class="cee-card-actions">' +
         '<button class="cee-suggest-cta cee-suggest' + (p.viewerSuggested ? ' done' : '') + '" data-suggest="' + p.id + '" title="' + (p.viewerSuggested ? 'You suggested this for the Evidence Locker' : 'Suggest this post for the curated Evidence Locker') + '">' + suggestInner(p) + '</button>' +
-        '<button class="cee-link-btn cee-flag' + (d.viewerFlagged ? ' done' : '') + '" data-flag="' + p.id + '">🚩 ' + (d.viewerFlagged ? 'Flagged' : 'Flag') + '</button>' +
+        '<button class="cee-link-btn cee-flag' + (d.viewerFlagged ? ' done' : '') + '" data-flag="' + p.id + '"' + (p.mine ? ' data-ugc-owner="1"' : '') + '>🚩 ' + (d.viewerFlagged ? 'Reported' : 'Report') + '</button>' +
       '</div>' +
       '<p class="cee-suggest-hint' + (p.viewerSuggested ? ' ok' : '') + '" id="cee-suggest-msg">' +
         (p.viewerSuggested
@@ -661,7 +663,7 @@
     comments.forEach(function (c) { (byParent[c.parentId || 0] = byParent[c.parentId || 0] || []).push(c); });
     function node(c) {
       var kids = (byParent[c.id] || []).map(node).join('');
-      return '<div class="cee-comment">' +
+      return '<div class="cee-comment" data-ugc-kind="community_comment" data-ugc-id="' + c.id + '"' + (c.mine ? ' data-ugc-mine="1"' : '') + '>' +
         '<div class="cee-comment-meta"><b>' + esc(c.authorName) + '</b> · ' + ago(c.createdAt) + '</div>' +
         '<div class="cee-comment-body">' + esc(c.body) + '</div>' +
         '<button class="cee-comment-reply" data-reply="' + c.id + '" data-name="' + esc(c.authorName) + '">↩ Reply</button>' +
@@ -706,19 +708,19 @@
     var modal = document.getElementById('cee-modal');
     var prev = modal.innerHTML; detailOpenId = detailOpenId; // keep context
     modal.innerHTML = '' +
-      '<div class="cee-modal-head"><div class="cee-modal-title">🚩 Flag this post</div><button class="cee-close" data-close>×</button></div>' +
-      '<p class="cee-sub" style="text-align:left;margin-bottom:0.9rem;">Flag content that may be spam, misinformation, or bad faith. A moderator will review it.</p>' +
+      '<div class="cee-modal-head"><div class="cee-modal-title">🚩 Report this post</div><button class="cee-close" data-close>×</button></div>' +
+      '<p class="cee-sub" style="text-align:left;margin-bottom:0.9rem;">Report content that may be spam, misinformation, or bad faith. A moderator will review it.</p>' +
       '<div class="cee-field"><label>Reason</label><select class="cee-select" id="cee-flag-reason">' + opts + '</select></div>' +
       '<div class="cee-field"><label>Note (optional)</label><textarea class="cee-textarea" id="cee-flag-note" maxlength="1000" placeholder="Anything the moderator should know."></textarea></div>' +
       '<div style="display:flex;gap:0.6rem;justify-content:flex-end;align-items:center;"><div class="cee-form-msg" id="cee-flag-msg" style="margin-right:auto;"></div>' +
         '<button class="cee-btn cee-btn-ghost" data-close>Cancel</button>' +
-        '<button class="cee-btn cee-btn-gold" id="cee-flag-submit">Submit Flag</button></div>';
+        '<button class="cee-btn cee-btn-gold" id="cee-flag-submit">Submit Report</button></div>';
     document.getElementById('cee-flag-submit').addEventListener('click', function () {
       var body = { reason: document.getElementById('cee-flag-reason').value, note: document.getElementById('cee-flag-note').value.trim() };
       api('/posts/' + postId + '/flag', { method: 'POST', body: body }).then(function (res) {
         var msg = document.getElementById('cee-flag-msg');
-        if (!res.ok) { msg.className = 'cee-form-msg err'; msg.textContent = (res.data && res.data.error) || 'Could not flag.'; return; }
-        msg.className = 'cee-form-msg ok'; msg.textContent = 'Thank you — flagged for review.';
+        if (!res.ok) { msg.className = 'cee-form-msg err'; msg.textContent = (res.data && res.data.error) || 'Could not send your report.'; return; }
+        msg.className = 'cee-form-msg ok'; msg.textContent = 'Thank you — reported for review.';
         setTimeout(closeOverlay, 900);
       });
     });
@@ -1062,7 +1064,7 @@
       var items = (res.ok && res.data && res.data.promoted) || [];
       if (!items.length) { wrap.style.display = 'none'; return; }
       grid.innerHTML = items.map(function (g) {
-        return '<div class="cee-grad-card">' +
+        return '<div class="cee-grad-card" data-ugc-report="community_promoted" data-ugc-report-id="' + esc(String(g.id)) + '">' +
           '<div class="cee-grad-card-top">' + kindPill(g.kind) + strengthPill(g.strength) +
             (g.categoryKey ? '<span class="cee-pill cee-pill-cat">' + esc(catLabel(g.categoryKey)) + '</span>' : '') + '</div>' +
           '<div class="cee-grad-hl">' + esc(g.headline) + '</div>' +

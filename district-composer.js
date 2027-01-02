@@ -2836,7 +2836,7 @@
 
   function postHtml(p) {
     var lb = issueLabel(p.issueKey);
-    return '<li class="pdxdc-post">' +
+    return '<li class="pdxdc-post" data-ugc-kind="voice_take" data-ugc-id="' + esc(String(p.id)) + '"' + (p.mine === true ? ' data-ugc-mine="1"' : '') + '>' +
       '<p class="pdxdc-post-meta">' +
         (lb ? '<span class="pdxdc-post-issue">' + esc(lb) + '</span>' : '') +
         (when(p.createdAt) ? '<span>' + esc(when(p.createdAt)) + '</span>' : '') +
@@ -3231,7 +3231,7 @@
     }).catch(function () { return { ok: false, status: 0, data: {} }; }).then(function (res) {
       _paying = false;
       var url = res.ok && res.data && typeof res.data.url === 'string' ? res.data.url : '';
-      if (/^https:\/\/checkout\.stripe\.com\//.test(url)) { window.location.assign(url); return; }
+      if (/^https:\/\/checkout\.stripe\.com\//.test(url)) { if (window.__pdxNative && window.__pdxNative.isNative()) { window.__pdxNative.openWebsiteMembership(url); return; } window.location.assign(url); return; }
       // Already covered (the yearly plan, starts left, or done): no pay button.
       if (res.ok && res.data && (res.data.included || res.data.verified || Number(res.data.tries) > 0)) _pay = null;
       var said = (res.data && (res.data.message || res.data.error)) || '';

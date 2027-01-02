@@ -36,6 +36,8 @@ import {
   pdxForumVotes,
   pdxForumFlags,
 } from "../../db/schema.js";
+import { filterFields, REJECT_MESSAGE } from "../lib/content-filter.mjs";
+import { loadBlocks, hidesUid, dropBlockedTree, authorBlocksViewer } from "../lib/user-blocks.mjs";
 import { verifyUser, publicViewer, type AuthUser } from "../../db/firebase-auth.js";
 
 // Friendly, fixed topic buckets. Validated rather than trusting the client.
@@ -59,7 +61,15 @@ const LINK_TYPES = new Set([
   "other",
 ]);
 // Reactive civility floor — the only reasons the open board is moderated for.
-const FLAG_REASONS = new Set(["spam", "hate", "personal_attack", "off_topic", "other"]);
+const FLAG_REASONS = new Set([
+  "spam",
+  "hate",
+  "personal_attack",
+  "off_topic",
+  "harassment_or_threat",
+  "hate_speech",
+  "other",
+]);
 
 // ── Helpers ──────────────────────────────────────────────────────────────
 function json(data: unknown, status = 200): Response {
@@ -275,16 +285,18 @@ async function listThreads(req: Request, viewer: AuthUser | null): Promise<Respo
   if (topic && TOPICS.has(topic)) where.push(eq(pdxForumThreads.topic, topic));
   if (linkRef) where.push(eq(pdxForumThreads.linkRef, linkRef));
 
-  const rows = await db
+  let rows = await db
     .select()
     .from(pdxForumThreads)
     .where(and(...where))
     .orderBy(desc(pdxForumThreads.createdAt))
     .limit(200);
 
+  const blocks = await loadBlocks(viewer);
+  rows = rows.filter((t) => !hidesUid(blocks, t.authorUid));
   const ids = rows.map((r) => r.id);
   const viewerVotes = await viewerVotesFor("thread", ids, viewer?.uid || "");
-  let shaped = rows.map((t) => shapeThread(t, viewerVotes[t.id] || 0));
+  let shaped = rows.map((t) => ({ ...shapeThread(t, viewerVotes[t.id] || 0), mine: !!viewer && t.authorUid === viewer.uid }));
 
   if (sort === "new") {
     // already newest-first
@@ -300,9 +312,13 @@ async function listThreads(req: Request, viewer: AuthUser | null): Promise<Respo
 async function createThread(req: Request, viewer: AuthUser | null): Promise<Response> {
   if (!viewer || viewer.isAnonymous) return unauth();
   const body = await req.json().catch(() => ({}));
-  const title = clampStr(body.title, 200);
+  let title = clampStr(body.title, 200);
   if (!title) return bad("A title is required.");
-  const text = clampStr(body.body, 8000);
+  let text = clampStr(body.body, 8000);
+  const clean = filterFields({ title, text });
+  if (!clean.ok) return bad(REJECT_MESSAGE);
+  title = clean.fields.title;
+  text = clean.fields.text;
   const topic = TOPICS.has(body.topic) ? body.topic : "general";
 
   // Optional app reference — context only, never an import.
@@ -334,6 +350,8 @@ async function getThread(id: number, viewer: AuthUser | null): Promise<Response>
   if (!thread) return notFound();
   // Removed threads are visible only to a moderator (so they can restore them).
   if (thread.status === "removed" && !viewer?.isModerator) return notFound();
+  const blocks = await loadBlocks(viewer);
+  if (hidesUid(blocks, thread.authorUid) && !viewer?.isModerator) return notFound();
 
   const replyRows = await db
     .select()
@@ -341,13 +359,14 @@ async function getThread(id: number, viewer: AuthUser | null): Promise<Response>
     .where(and(eq(pdxForumReplies.threadId, id), eq(pdxForumReplies.status, "active")))
     .orderBy(pdxForumReplies.createdAt);
 
-  const replyIds = replyRows.map((r) => r.id);
+  const shownReplies = dropBlockedTree(replyRows, (r) => hidesUid(blocks, r.authorUid));
+  const replyIds = shownReplies.map((r) => r.id);
   const [threadVote, replyVotes] = await Promise.all([
     viewerVotesFor("thread", [id], viewer?.uid || ""),
     viewerVotesFor("reply", replyIds, viewer?.uid || ""),
   ]);
 
-  const replies = replyRows.map((r) => ({
+  const replies = shownReplies.map((r) => ({
     id: r.id,
     parentId: r.parentId,
     authorName: r.authorName,
@@ -355,26 +374,36 @@ async function getThread(id: number, viewer: AuthUser | null): Promise<Response>
     score: r.score,
     createdAt: r.createdAt,
     viewerVote: replyVotes[r.id] || 0,
+    mine: !!viewer && r.authorUid === viewer.uid,
   }));
 
   return ok({
-    thread: shapeThread(thread, threadVote[id] || 0),
+    thread: { ...shapeThread(thread, threadVote[id] || 0), mine: !!viewer && thread.authorUid === viewer.uid },
     replies,
     viewer: publicViewer(viewer),
   });
 }
 
+const blockedReply = () =>
+  json({ error: "You can't reply here because this member has blocked you." }, 403);
+
 async function addReply(id: number, req: Request, viewer: AuthUser | null): Promise<Response> {
   if (!viewer || viewer.isAnonymous) return unauth();
   const [thread] = await db
-    .select({ id: pdxForumThreads.id, status: pdxForumThreads.status })
+    .select({ id: pdxForumThreads.id, status: pdxForumThreads.status, authorUid: pdxForumThreads.authorUid })
     .from(pdxForumThreads)
     .where(eq(pdxForumThreads.id, id));
   if (!thread || thread.status === "removed") return notFound();
 
   const body = await req.json().catch(() => ({}));
-  const text = clampStr(body.body, 8000);
+  let text = clampStr(body.body, 8000);
   if (!text) return bad("Reply cannot be empty.");
+  const clean = filterFields({ text });
+  if (!clean.ok) return bad(REJECT_MESSAGE);
+  text = clean.fields.text;
+  const blocks = await loadBlocks(viewer);
+  if (hidesUid(blocks, thread.authorUid)) return notFound();
+  if (authorBlocksViewer(blocks, thread.authorUid)) return blockedReply();
 
   let parentId: number | null = null;
   if (body.parentId != null) {
@@ -382,10 +411,13 @@ async function addReply(id: number, req: Request, viewer: AuthUser | null): Prom
     if (!isNaN(pid)) {
       // Ensure the parent reply belongs to this thread.
       const [parent] = await db
-        .select({ id: pdxForumReplies.id })
+        .select({ id: pdxForumReplies.id, authorUid: pdxForumReplies.authorUid })
         .from(pdxForumReplies)
         .where(and(eq(pdxForumReplies.id, pid), eq(pdxForumReplies.threadId, id)));
-      if (parent) parentId = pid;
+      if (parent) {
+        parentId = pid;
+        if (authorBlocksViewer(blocks, parent.authorUid)) return blockedReply();
+      }
     }
   }
 

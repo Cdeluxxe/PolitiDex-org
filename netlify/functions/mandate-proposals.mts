@@ -70,6 +70,7 @@ import { db } from "../../db/index.js";
 import { pdxProposals, pdxProposalVotes } from "../../db/schema.js";
 import { checkLimits, clientIp, tooManyRequests, type Limit } from "../lib/rate-limit.js";
 import { moderationPage, notifyNewProposal, verifyHideToken } from "../lib/mandate-moderation.mjs";
+import { filterFields, REJECT_MESSAGE } from "../lib/content-filter.mjs";
 
 // ── Validation limits (defense in depth; the client validates too) ───────────
 const TITLE_MIN = 4;
@@ -291,12 +292,18 @@ async function createProposal(req: Request): Promise<Response> {
     return json({ error: "Invalid JSON body" }, 400);
   }
 
-  const title = clean(body?.title, TITLE_MAX);
-  const description = clean(body?.description, DESC_MAX);
-  const category = clean(body?.category, CATEGORY_MAX) || null;
+  let title = clean(body?.title, TITLE_MAX);
+  let description = clean(body?.description, DESC_MAX);
+  let category = clean(body?.category, CATEGORY_MAX) || null;
   const submitterKey = clean(body?.submitterKey, KEY_MAX) || null;
   // Empty name → "Anonymous" so the participation flow never demands a real name.
-  const submitterName = clean(body?.submitterName, NAME_MAX) || "Anonymous";
+  let submitterName = clean(body?.submitterName, NAME_MAX) || "Anonymous";
+  const cleaned = filterFields({ title, description, submitterName, category });
+  if (!cleaned.ok) return json({ error: REJECT_MESSAGE, code: "content_filter" }, 400);
+  title = cleaned.fields.title;
+  description = cleaned.fields.description;
+  submitterName = cleaned.fields.submitterName;
+  category = cleaned.fields.category;
   // Optional links to the politicians/races this reform targets — both stay []
   // when the submitter skips the (optional) picker.
   const linkedPoliticianIds = cleanIdArray(body?.linkedPoliticianIds);

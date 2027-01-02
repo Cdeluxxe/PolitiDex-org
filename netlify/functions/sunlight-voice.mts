@@ -29,7 +29,9 @@ import { db } from "../../db/index.js";
 import { ceeItemComments, ceeItemVotes, voiceMembership, voiceResidency } from "../../db/schema.js";
 import { verifyUser } from "../../db/firebase-auth.js";
 import { checkLimits, clientIp, tooManyRequests } from "../lib/rate-limit.js";
-import { TARGET_PREFIXES, handle } from "../lib/sunlight-voice-core.mjs";
+import { TARGET_PREFIXES, handle, commentTarget } from "../lib/sunlight-voice-core.mjs";
+import { composerSeat } from "../lib/district-board-voice-core.mjs";
+import { loadBlocks, hidesSeatHash } from "../lib/user-blocks.mjs";
 
 const deps = {
   verifyUser,
@@ -149,6 +151,20 @@ const deps = {
 
 export default async (req: Request): Promise<Response> => {
   try {
+    if (req.method.toUpperCase() === "GET") {
+      const seatKey = composerSeat(new URL(req.url).searchParams.get("seat"));
+      const wrapped = {
+        ...deps,
+        listComments: async (target: string, cap: number) => {
+          const rows = await deps.listComments(target, cap);
+          if (!seatKey || !Array.isArray(rows) || !rows.length || target !== commentTarget(seatKey)) return rows;
+          const blocks = await loadBlocks(await verifyUser(req));
+          if (!blocks.seatHashes.size) return rows;
+          return rows.filter((r: any) => !hidesSeatHash(blocks, seatKey, r.authorUid));
+        },
+      };
+      return await handle(req, wrapped);
+    }
     return await handle(req, deps);
   } catch (err) {
     console.error("sunlight-voice error", err);

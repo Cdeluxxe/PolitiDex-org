@@ -33,6 +33,7 @@ export function addPwa(root, pages) {
       [/^<meta\b.*\bname=["']apple-mobile-web-app-title["']/i, '<meta name="apple-mobile-web-app-title" content="PolitiDex" />'],
       [/^<link\b.*\brel=["']apple-touch-icon["']/i, '<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />'],
       [/^<script\b.*\bsrc=["']\/pwa-install(?:\.[0-9a-f]{10})?\.js["']/i, '<script defer src="/pwa-install.js"></script>'],
+      [/^<script\b.*\bsrc=["']\/native-app-bridge(?:\.[0-9a-f]{10})?\.js["']/i, '<script defer src="/native-app-bridge.js"></script>'],
     ];
     for (const [re, tag] of want) if (!has(re)) add.push("  " + tag + "\n");
     if (!add.length) continue;

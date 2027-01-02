@@ -39,6 +39,8 @@ import {
   ceeItemCommentVotes,
   ceeItemFlags,
 } from "../../db/schema.js";
+import { filterFields, REJECT_MESSAGE } from "../lib/content-filter.mjs";
+import { loadBlocks, hidesUid, dropBlockedTree, authorBlocksViewer } from "../lib/user-blocks.mjs";
 import { verifyUser, publicViewer, type AuthUser } from "../../db/firebase-auth.js";
 
 // Allowed enum-like values — validated rather than trusting the client.
@@ -49,6 +51,8 @@ const FLAG_REASONS = new Set([
   "misinformation",
   "spam",
   "off_topic",
+  "harassment_or_threat",
+  "hate_speech",
   "other",
 ]);
 
@@ -186,8 +190,10 @@ async function getThread(
     .where(eq(ceeItemComments.targetId, target))
     .orderBy(ceeItemComments.createdAt);
 
-  const visible = commentRows.filter(
-    (c) => c.status === "active" || showRemoved
+  const blocks = await loadBlocks(viewer);
+  const visible = dropBlockedTree(
+    commentRows.filter((c) => c.status === "active" || showRemoved),
+    (c) => !showRemoved && hidesUid(blocks, c.authorUid)
   );
   const commentIds = visible.map((c) => c.id);
 
@@ -320,8 +326,11 @@ async function addComment(req: Request, viewer: AuthUser | null): Promise<Respon
   const body = await req.json().catch(() => ({}));
   const target = validTarget(body.target);
   if (!target) return bad("Invalid item.");
-  const text = clampStr(body.body, 2000);
+  let text = clampStr(body.body, 2000);
   if (!text) return bad("Comment cannot be empty.");
+  const clean = filterFields({ text });
+  if (!clean.ok) return bad(REJECT_MESSAGE);
+  text = clean.fields.text;
   if (text.length < 2) return bad("Comment is too short.");
 
   // Source-link rule: a comment offered as new evidence / a strong claim MUST
@@ -340,9 +349,24 @@ async function addComment(req: Request, viewer: AuthUser | null): Promise<Respon
     const pid = parseInt(body.parentId, 10);
     if (!isNaN(pid)) {
       const [parent] = await db
-        .select({ id: ceeItemComments.id, parentId: ceeItemComments.parentId })
+        .select({ id: ceeItemComments.id, parentId: ceeItemComments.parentId, authorUid: ceeItemComments.authorUid })
         .from(ceeItemComments)
         .where(and(eq(ceeItemComments.id, pid), eq(ceeItemComments.targetId, target)));
+      if (parent) {
+        const blocks = await loadBlocks(viewer);
+        // Replying to a comment, or into a reply chain, whose author blocked you.
+        const chain = [parent.authorUid];
+        if (parent.parentId != null) {
+          const [top] = await db
+            .select({ authorUid: ceeItemComments.authorUid })
+            .from(ceeItemComments)
+            .where(eq(ceeItemComments.id, parent.parentId));
+          if (top) chain.push(top.authorUid);
+        }
+        if (chain.some((uid) => authorBlocksViewer(blocks, uid))) {
+          return json({ error: "You can't reply here because this member has blocked you." }, 403);
+        }
+      }
       // Only one level of nesting: a reply to a reply attaches to the top parent.
       if (parent) parentId = parent.parentId ?? parent.id;
     }
