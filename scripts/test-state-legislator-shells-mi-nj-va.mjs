@@ -436,6 +436,14 @@ section("3b · the January 1, 2027 holders");
       const old = CURRENT.CMP_DATA[previous];
       if (old.termEnd === "2026-12-31") {
         eq(CURRENT._pdxStateLegSeat(st, ch, d) === previous, false, "2027: former member " + previous + " still holds " + key);
+      } else if (previous === "winnie_brinks" && key === "Michigan|statesenate|29") {
+        // Winnie Brinks left SD 29 for Lieutenant Governor on Jan. 1, 2027.
+        eq(old.office, "Lieutenant Governor", "2027: Winnie Brinks moved to Lieutenant Governor");
+        eq(old.state, "Michigan", "2027: Winnie Brinks Lieutenant Governor state");
+        eq(old.termStart, "2027-01-01", "2027: Winnie Brinks Lieutenant Governor start");
+        eq(old.heldOffice, "Former State Senate Majority Leader", "2027: Winnie Brinks keeps her Senate history");
+        eq(old.heldDistrict, "SD 29", "2027: Winnie Brinks keeps her former Senate district");
+        eq(CURRENT._pdxStateLegSeat(st, ch, d) === previous, false, "2027: mover " + previous + " still holds " + key);
       } else {
         // A member who changed seats must now hold another 2027 seat.
         ok(Object.entries(CHANGED_2027).some(([other, pair]) => other !== key && pair[1] === previous), "2027: " + previous + " left " + key + " without ending the term or moving");
